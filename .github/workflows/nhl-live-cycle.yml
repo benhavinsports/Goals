@@ -1,5 +1,9 @@
 name: NHL True Blender live cycle
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/nhl-live-validation.json"
   workflow_dispatch:
   schedule:
     - cron: "*/15 * * * *"
@@ -29,6 +33,7 @@ jobs:
       - name: Execute official NHL lifecycle
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          TRIGGER_EVENT: ${{ github.event_name }}
         run: python scripts/automatic_blender_cycle.py
       - name: Preserve compact run outputs
         if: always()
