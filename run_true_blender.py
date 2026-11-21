@@ -75,7 +75,7 @@ async def _persist_checkpoint_to_github(state: Path) -> None:
     print("BLENDER_CHECKPOINT_GIT: canonical state committed and pushed for Pages publication", flush=True)
 
 
-def run(date, stage, state_dir="state", output_dir="runs"):
+async def run(date, stage, state_dir="state", output_dir="runs"):
     state = Path(state_dir)
     output = Path(output_dir)
     state.mkdir(parents=True, exist_ok=True)
