@@ -8,6 +8,7 @@ import argparse
 import asyncio
 import json
 import os
+import subprocess
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -38,7 +39,43 @@ from nhl_true_blender_engine.engine import execute, MASTER, OVERLAY
 from nhl_true_blender_engine.storage import open_db
 from nhl_true_blender_engine.source_recovery import recovery_snapshot
 
-async def run(date, stage, state_dir="state", output_dir="runs"):
+async def _persist_checkpoint_to_github(state: Path) -> None:
+    """Commit compact canonical state so Pages can publish before puck drop."""
+    subprocess.run(
+        ["python", "-m", "scripts.ledger_persistence", "prepare"],
+        check=True, timeout=180
+    )
+    paths = [
+        "state/site_runs", "state/site_cards", "state/site_gates",
+        "state/survivor_cohorts", "state/history",
+        "state/true_blender.sqlite.chunks.json",
+    ]
+    paths.extend(str(p) for p in sorted(state.glob("true_blender.sqlite.gz.part-*")))
+    subprocess.run(["git", "add", "-A", *paths], check=True, timeout=60)
+    changed = subprocess.run(
+        ["git", "diff", "--cached", "--quiet"],
+        check=False, timeout=30
+    ).returncode
+    if changed == 0:
+        print("BLENDER_CHECKPOINT_GIT: no new canonical state to commit", flush=True)
+        return
+    subprocess.run(
+        ["git", "config", "user.name", "github-actions[bot]"],
+        check=True, timeout=30
+    )
+    subprocess.run(
+        ["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"],
+        check=True, timeout=30
+    )
+    subprocess.run(
+        ["git", "commit", "-m", f"Save canonical Blender checkpoint {datetime.now(timezone.utc).isoformat()}"],
+        check=True, timeout=60
+    )
+    subprocess.run(["git", "push", "origin", "HEAD:main"], check=True, timeout=120)
+    print("BLENDER_CHECKPOINT_GIT: canonical state committed and pushed for Pages publication", flush=True)
+
+
+def run(date, stage, state_dir="state", output_dir="runs"):
     state = Path(state_dir)
     output = Path(output_dir)
     state.mkdir(parents=True, exist_ok=True)
@@ -123,6 +160,8 @@ async def run(date, stage, state_dir="state", output_dir="runs"):
         try:
             from scripts.publish_site_state import export_run as _export_checkpoint
             _checkpoint = _export_checkpoint(con, date, stage, result, state)
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                _persist_checkpoint_to_github(state)
             print(
                 "BLENDER_INITIAL_CHECKPOINT: "
                 + json.dumps({
