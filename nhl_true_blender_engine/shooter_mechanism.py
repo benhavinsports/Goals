@@ -65,6 +65,8 @@ def mechanism_events(events, player_id, slate_date):
             'playerId':str(player_id),'gameId':gid,
             'eventId':source_id if provider==SOURCE_TYPE else None,
             'sourceRecordId':source_id if provider==MONEYPUCK_SOURCE_TYPE else None,
+            'sourceIdentityIsDatasetRecordNotNhlEventId':
+                provider==MONEYPUCK_SOURCE_TYPE,
             'sourceType':provider,
             'date':played.isoformat(),'type':event['type'],'shotType':shot,
             'x':event.get('x'),'y':event.get('y'),'originZones':zones,
