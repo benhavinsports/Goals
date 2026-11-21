@@ -12,6 +12,8 @@ on:
       - 'state/site_gates/**'
       - 'state/history/**'
       - 'state/true_blender.sqlite.gz'
+      - 'state/true_blender.sqlite.chunks.json'
+      - 'state/true_blender.sqlite.gz.part-*'
       - 'nhl_true_blender_engine/dashboard_export.py'
       - 'scripts/refresh_selected_gate_exports.py'
       - '.github/workflows/deploy-pages.yml'
