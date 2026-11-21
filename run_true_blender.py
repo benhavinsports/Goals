@@ -115,6 +115,33 @@ async def run(date, stage, state_dir="state", output_dir="runs"):
         attach(con, snapshot, date, stage)
         result = execute(con, snapshot, date, stage)
         contradiction_research = result.get('g17ReviewSummary')
+
+        # Publish the first projected/confirmed decision checkpoint immediately.
+        # Do not hold the initial canonical Core and run receipt until every
+        # later game's puck-drop freeze. The recovery loop continues below and
+        # may refresh the same original engine decision; it never owns picks.
+        try:
+            from scripts.publish_site_state import export_run as _export_checkpoint
+            _checkpoint = _export_checkpoint(con, date, stage, result, state)
+            print(
+                "BLENDER_INITIAL_CHECKPOINT: "
+                + json.dumps({
+                    "cardSavedByEngine": bool(result.get("card")),
+                    "publishedToSite": bool(_checkpoint.get("publishedToSite")),
+                    "cardId": _checkpoint.get("cardId"),
+                    "publicationDecision": _checkpoint.get("publicationDecision"),
+                }, default=str),
+                flush=True
+            )
+        except Exception as exc:
+            # Publication transport failure must be visible, but must not
+            # stop the original evidence recovery and gate execution.
+            print(
+                f"BLENDER_INITIAL_CHECKPOINT_PUBLICATION_ERROR: "
+                f"{type(exc).__name__}: {exc}",
+                flush=True
+            )
+
         # Keep searching every still-pre-puck game at its first
         # nonpassing original gate. A source returning no usable observation
         # is not a terminal result: the next complete refresh searches again.
