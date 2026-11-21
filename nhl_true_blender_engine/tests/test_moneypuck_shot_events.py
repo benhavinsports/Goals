@@ -95,3 +95,5 @@ def test_mechanism_validator_accepts_both_providers_without_conflating_ids():
         "OFFICIAL_NHL_DATED_PBP_SHOT_MECHANISM",
     }
     assert all(row["date"] < "2026-11-21" for row in result)
+    mp_row = next(row for row in result if row["sourceType"] == SOURCE_TYPE)
+    assert mp_row["sourceIdentityIsDatasetRecordNotNhlEventId"] is True
