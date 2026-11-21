@@ -16,6 +16,12 @@ The integrated selection authority is `nhl_true_blender_engine.engine.execute`. 
 
 The old repository is used as source material only. All new commits and future repairs are in this repository.
 
+## Multi-source shooter-mechanism research
+
+G4 collects player-owned shot-type evidence from both official NHL dated play-by-play and the published MoneyPuck season shot-event ZIP. MoneyPuck rows are joined to official NHL game IDs/dates and stable NHL player IDs; their provider record IDs are never mislabeled as NHL event IDs. This evidence supplements G4 only. It does not replace official appearance/boxscore reconciliation, recent pressure, goal-credit ownership, or deployment evidence. Provider failures are retained as source failures and the pregame recovery loop continues searching; no gate verdict is fabricated.
+
+MoneyPuck attribution: https://moneypuck.com/data.htm. Its published shot-event dataset excludes blocked attempts and its archive freshness is not assumed by the engine.
+
 ## Critical fidelity note
 
 The retrieved conformance contract documents the full G0–G18 and 16 overlay operations, their ownership map and their timing. It does **not** contain a verbatim numbered list of the user's separate 17 scoring-alignment situations. The engine must not fabricate or substitute those 17 situations. Exact situation definitions and pairing logic must be recovered from the original user-authored material before claiming that the 17-situation layer is implemented.
