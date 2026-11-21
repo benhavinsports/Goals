@@ -126,11 +126,19 @@ async def run(date, stage, state_dir="state", output_dir="runs"):
         # A short pause prevents hammering providers when a source has not yet
         # published a new observation. There is deliberately no retry-count cap.
         recovery_round=0
+        print("PREGAME_SOURCE_RECOVERY: started; continuing until each game's puck-drop freeze", flush=True)
         while True:
             retry_snapshot=recovery_snapshot(con,snapshot,date,stage,result)
             if not retry_snapshot['games']:
+                print("PREGAME_SOURCE_RECOVERY: no remaining pre-puck games; recovery complete", flush=True)
                 break
             recovery_round += 1
+            print(
+                f"PREGAME_SOURCE_RECOVERY: pass={recovery_round}; "
+                f"games_remaining={len(retry_snapshot['games'])}; "
+                f"game_ids={','.join(str(g['id']) for g in retry_snapshot['games'])}",
+                flush=True
+            )
             if recovery_round > 1:
                 await asyncio.sleep(60)
                 retry_snapshot=recovery_snapshot(con,snapshot,date,stage,result)
@@ -166,6 +174,12 @@ async def run(date, stage, state_dir="state", output_dir="runs"):
             contradiction_research=result.get('g17ReviewSummary')
             after=_census(con,date,stage,result.get('games'))
             remaining=recovery_snapshot(con,snapshot,date,stage,result)
+            print(
+                f"PREGAME_SOURCE_RECOVERY: pass={recovery_round} complete; "
+                f"remaining_pregame_games={len(remaining['games'])}; "
+                f"first_nonpassing_gates={after.get('firstNonpassingGateDispositionCounts',{})}",
+                flush=True
+            )
             feedback.append({
                 'pass':recovery_round,
                 'affectedGameIds':affected_game_ids,
