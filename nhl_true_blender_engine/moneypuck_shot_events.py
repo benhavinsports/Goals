@@ -110,6 +110,7 @@ def normalize_moneypuck_rows(
         seen.add(key)
         event = {
             "playerId": pid,
+            "shooterId": pid,
             "gameId": gid,
             "sourceRecordId": source_record_id,
             "date": played,
