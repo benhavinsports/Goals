@@ -1,0 +1,375 @@
+name: Deploy NHL True Blender site to GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'index.html'
+      - 'runs/**'
+      - 'state/site_cards/**'
+      - 'state/site_runs/**'
+      - 'state/survivor_cohorts/**'
+      - 'state/site_gates/**'
+      - 'state/history/**'
+      - 'state/true_blender.sqlite.gz'
+      - 'nhl_true_blender_engine/dashboard_export.py'
+      - 'scripts/refresh_selected_gate_exports.py'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+  # Resync saved canonical GitHub state independently of engine dispatch.
+  # The GitHub Actions GITHUB_TOKEN suppresses push-triggered workflows.
+  schedule:
+    - cron: '13,43 * * * *'
+permissions:
+  contents: read
+  actions: read # deploy-pages v4 must read the uploaded github-pages artifact
+  pages: write
+  id-token: write
+concurrency:
+  # Avoid stale generic 'pages' group locks and supersede queued older site
+  # builds. This never changes saved Core evidence or state.
+  group: nhl-true-blender-pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Rebuild read-only Core evidence from saved source receipts
+        run: |
+          python scripts/ledger_persistence.py restore
+          python -m scripts.refresh_selected_gate_exports
+      - name: Prepare verified run data
+        shell: bash
+        run: |
+          mkdir -p site/data
+          python - <<'PY'
+          import json, pathlib, datetime, sqlite3
+          root=pathlib.Path('state')
+          from scripts.preserved_core_receipt import verified_original_receipt
+          status_files=sorted((root/'site_runs').glob('????-??-??.json'))
+          card_files=sorted((root/'site_cards').glob('????-??-??.json'))
+          dates=sorted({p.stem for p in status_files+card_files})
+          # Browse every preserved authoritative card without calling ChatGPT.
+          # Evidence drilldowns are exported ONLY from saved selected-player
+          # pre-puck gate receipts; a mismatch never falls back to invented PASS.
+          archive=[]
+          slate_dir=pathlib.Path('site/data/slates')
+          slate_dir.mkdir(parents=True,exist_ok=True)
+          def same_upstream_core(date, legs):
+              # G18 only assembles actual survivors: never display three of
+              # four source-qualified players as a verified card.
+              run_path=root/'site_runs'/f'{date}.json'
+              if not run_path.exists():
+                  return True
+              run=json.loads(run_path.read_text(encoding='utf-8'))
+              if run.get('executionPurpose')=='FROZEN_CORE_CONTINUATION':
+                  from scripts.frozen_core_continuation import verify_frozen_continuation
+                  try:
+                      proof=verify_frozen_continuation(root,date,run)
+                      return proof.get('verified') is True
+                  except (AssertionError,ValueError,KeyError,OSError,TypeError):
+                      return False
+              survivors=run.get('preCoreQualifiedSurvivors')
+              if not isinstance(survivors,list) or not survivors:
+                  return True  # Grade-only or older receipts are not reparsed.
+              # Survivors G16's saved cross-game finalist competition retained.
+              from nhl_true_blender_engine.core_identity import expected_core_ids
+              before=expected_core_ids(run)
+              if before is None:
+                  return False
+              after=[(str(x.get('gameId')),str(x.get('playerId')))
+                     for x in legs]
+              return (len(before)==len(after) and
+                      len(set(before))==len(before) and set(before)==set(after))
+          def saved_original_proof(date,card):
+              return verified_original_receipt(root,date,card) if card else None
+
+          for saved_path in card_files:
+              saved=json.loads(saved_path.read_text(encoding='utf-8'))
+              if not (saved.get('verified') is True and saved.get('status')
+                      in ('G18_SOURCE_VERIFIED','FROZEN_GRADED')):
+                  continue
+              saved_legs=json.loads(saved.get('legsJson','[]'))
+              if not isinstance(saved_legs,list) or not saved_legs:
+                  continue
+              saved_date=saved_path.stem
+              current_match=same_upstream_core(saved_date,saved_legs)
+              original_proof=saved_original_proof(saved_date,saved)
+              # A later incomplete projected/confirmed research pass must not
+              # REMOVE an independently certified earlier, still-locked card.
+              # The archived gate receipts must independently prove EVERY
+              # original gate before the old selection is visible.
+              if original_proof is None:
+                  # An old verified flag or a nonconflicting newer run is
+                  # not proof that the saved recipients passed pre-puck gates.
+                  # Preserve the historical card/grade in state, but do not
+                  # advertise an unsupported archived selection as verified.
+                  print('::warning::Saved Core has no independent source proof for '+saved_date)
+                  continue
+              if not current_match:
+                  print('::warning::Current research incomplete; retaining only source-verified prior G18 receipt for '+saved_date)
+              entry={
+                  'date':saved_date,'cardId':saved.get('cardId'),
+                  'fingerprint':saved.get('fingerprint'),
+                  'revision':saved.get('revision'),
+                  'stage':saved.get('stage'),
+                  'cardStatus':saved.get('status'),
+                  'current_legs':saved_legs,
+                  'verified':True,
+                  'savedOriginalEvidenceVerified':bool(original_proof),
+                  'currentRunSourceMatch':current_match,
+              }
+              raw_gates=root/'site_gates'/f'{saved_date}.json'
+              if raw_gates.exists():
+                  matrix=json.loads(raw_gates.read_text(encoding='utf-8'))
+                  saved_keys={(str(l.get('gameId')),str(l.get('playerId')))
+                              for l in saved_legs}
+                  matrix_keys={(str(l.get('gameId')),str(l.get('playerId')))
+                               for l in matrix.get('legs',[])}
+                  if (matrix.get('cardId')==entry['cardId'] and
+                      matrix.get('fingerprint')==entry['fingerprint'] and
+                      saved_keys==matrix_keys):
+                      (slate_dir/f'{saved_date}.json').write_text(json.dumps(
+                          matrix,default=str))
+                      entry['hasGateEvidence']=True
+                  else:
+                      entry['hasGateEvidence']=False
+                      entry['gateEvidenceError']='Card ID, fingerprint or selected recipients do not match saved evidence'
+              else:
+                  entry['hasGateEvidence']=False
+              archive.append(entry)
+          archive.sort(key=lambda row:row['date'],reverse=True)
+          pathlib.Path('site/data/cards-archive.json').write_text(
+              json.dumps({'cards':archive,'singleAuthoritativeCardPerSlate':True},
+                         default=str))
+
+          # Retain all previous official season history in the repository.
+          # GitHub Pages displays the newest cumulative frozen-grade report;
+          # no ungraded game or synthetic calibration example is published.
+          history_files=sorted((root/'history').glob('????-??.json'))
+          if history_files:
+              history=json.loads(history_files[-1].read_text(encoding='utf-8'))
+              if history.get('source')!='FROZEN_SQLITE_CARDS_PLUS_OFFICIAL_NHL_GOAL_GRADES':
+                  raise ValueError('Refusing unverifiable season history')
+              if history.get('officiallyGradedSlates')!=len(history.get('allOfficialGrades',[])):
+                  raise ValueError('Season summary and official ledger are inconsistent')
+          else:
+              history={'status':'AWAITING_OFFICIAL_GRADED_SLATES',
+                       'officiallyGradedSlates':0,'wins':0,'losses':0,
+                       'legHits':0,'legOpportunities':0,
+                       'monthlyThreeSlateCalibration':{},
+                       'verifiedAutomaticGuardPatches':[],
+                       'allOfficialGrades':[],'noSelectionsOrRetroactiveGradesInvented':True}
+          # The official grade ledger and season calibration stay in GitHub;
+          # public Pages never exports internal performance reports.
+          if dates:
+              date=dates[-1]
+              status_path=root/'site_runs'/f'{date}.json'
+              card_path=root/'site_cards'/f'{date}.json'
+              status=json.loads(status_path.read_text()) if status_path.exists() else {}
+              # A later incomplete research pass must not blank the public
+              # record of a previously fully source-certified game-survivor
+              # cohort. This is DISPLAY ONLY and always marked PROJECTED when
+              # backed by an older projected source receipt.
+              from scripts.public_survivor_snapshot import choose_public_survivors
+              archive=root/'survivor_cohorts'/f'{date}.json'
+              snapshot=json.loads(archive.read_text(encoding='utf-8')) if archive.is_file() else None
+              display_pool,display_meta=choose_public_survivors(status,snapshot,date)
+              is_archived=display_meta['origin']=='LAST_FULLY_SOURCE_CERTIFIED_PREPUCK_COHORT'
+              if is_archived:
+                  print('::warning::Current review incomplete; showing previous full pre-puck source-certified game survivors as '+display_meta['sourceStage'])
+              # Pages reads actual gate receipts (if present) from the saved
+              # stage that generated the displayed cohort, never the newer
+              # unverified phase. Missing stage receipts remain unverified.
+              game_gate_receipts={} if is_archived else (status.get('gameSurvivorGateReceipts') or {})
+              if not game_gate_receipts and display_pool:
+                  from scripts.publish_site_state import _public_survivor_gate_cards
+                  db_path=root/'true_blender.sqlite'
+                  if db_path.exists():
+                      with sqlite3.connect(str(db_path), timeout=60) as source_db:
+                          source_db.row_factory=sqlite3.Row
+                          game_gate_receipts=_public_survivor_gate_cards(
+                              source_db,date,display_meta['sourceStage'],display_pool)
+                  print('Read-only survivor gate receipts prepared:',len(game_gate_receipts))
+              card=json.loads(card_path.read_text()) if card_path.exists() else None
+              # A postgame official grade updates the SAME locked Core,
+              # never creates a replacement selection. Keep both states
+              # publishable while rejecting fabricated grade assertions.
+              if card and not (card.get('verified') is True and
+                  card.get('status') in ('G18_SOURCE_VERIFIED','FROZEN_GRADED')):
+                  manifest_path=root/'core_retractions'/f'{date}.json'
+                  if (card.get('verified') is False and
+                      card.get('status')=='RETRACTED_UNAUTHORIZED_G18' and
+                      manifest_path.is_file()):
+                      original=json.loads(manifest_path.read_text(encoding='utf-8'))
+                      if (original.get('originalFingerprint')!=card.get('fingerprint')
+                          or original.get('cardId')!=card.get('cardId')):
+                          raise ValueError('Retraction identity does not match immutable evidence')
+                      # The bad card is visible only in the audit artifact,
+                      # never rendered as the current Core or fake verified pick.
+                      card=None
+                  else:
+                      raise ValueError('Refusing unverified Core card')
+              legs=json.loads(card['legsJson']) if card else []
+              saved_proof=saved_original_proof(date,card)
+              current_match=same_upstream_core(date,legs) if card else False
+              if card and saved_proof is None:
+                  print('::warning::Latest Core lacks independent saved pre-puck proof for '+date)
+                  card=None
+                  legs=[]
+              elif card and not current_match:
+                  print('::warning::Latest runner is unresolved; independently verified prior G18 card is preserved, not recertified by this run: '+date)
+              grade_report=None
+              if card and card.get('gradeJson'):
+                  grade_report=json.loads(card['gradeJson'])
+                  if grade_report:
+                      count=grade_report.get('legs')
+                      hits=grade_report.get('hits')
+                      result=grade_report.get('result')
+                      sources=grade_report.get('officialSources') or []
+                      if (count!=len(legs) or type(hits) is not int
+                          or not 0<=hits<=count or
+                          result!=('WIN' if hits==count else 'LOSS')
+                          or not sources or not all(
+                            isinstance(u,str) and u.startswith('https://')
+                            for u in sources)):
+                          raise ValueError('Invalid frozen Core official grade evidence')
+              if card and card.get('status')=='FROZEN_GRADED' and not grade_report:
+                  raise ValueError('Frozen graded card missing official evidence')
+              # The immutable published card stores the original labels.
+              # A newer G18 source audit may establish a different path for
+              # the SAME selected player without authorizing a replacement.
+              # Publish that evidence as a separate view, NEVER modify legs,
+              # fingerprint, cardId, revision or the frozen original label.
+              audited=[]
+              if card and status.get('slateDate')==date:
+                  by_recipient={
+                      (str(row.get('gameId')),str(row.get('playerId'))):row
+                      for row in status.get('preCoreQualifiedSurvivors',[])
+                      if isinstance(row,dict)
+                  }
+                  for leg in legs:
+                      record=by_recipient.get((
+                          str(leg.get('gameId')),str(leg.get('playerId'))))
+                      if not record:
+                          continue
+                      proof=record.get('pathClassificationEvidence') or {}
+                      path=record.get('routeLabel')
+                      if (path not in ('PRIMARY','TRANSFER','WHO')
+                          or proof.get('path')!=path
+                          or proof.get('selectionIndependentOfLabel') is not True
+                          or proof.get('pathQuotaApplied') is not False
+                          or (proof.get('positiveDirectGateEvidence') or {}).get(
+                              'G0ThruG17SourcePass') is not True
+                          or not proof.get('sourceUrls')):
+                          continue
+                      # The pregame watch freezes each leg at puck drop.
+                      # Do not revise a label using a post-puck source run.
+                      started=leg.get('startUTC')
+                      observed=status.get('updatedUTC')
+                      if started and observed:
+                          if (datetime.datetime.fromisoformat(
+                                  observed.replace('Z','+00:00')) >=
+                              datetime.datetime.fromisoformat(
+                                  started.replace('Z','+00:00'))):
+                              continue
+                      audited.append({
+                          'gameId':str(leg['gameId']),
+                          'playerId':str(leg['playerId']),
+                          'player':leg['player'],
+                          'originalLockedPath':leg['path'],
+                          'auditedPath':path,
+                          'rationale':proof.get('rationale'),
+                          'originalScoringLane':proof.get('originalScoringLane'),
+                          'scoringLane':proof.get('scoringLane'),
+                          'sourceUrls':proof['sourceUrls'],
+                          'reviewedAtUTC':observed,
+                          'sameLockedRecipient':True,
+                          'doesNotReplaceCard':True,
+                      })
+              payload={
+                  'date':date,'stage':card.get('stage') if card else status.get('stage'),
+                  'publishedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  'lastEngineRunUTC':status.get('updatedUTC'),
+                  'games':status.get('games'),'g0Directions':status.get('g0Directions'),
+                  'gateRows':status.get('gateRows'),
+                  'eligibleSkaterRows':status.get('eligibleSkaterRows'),
+                  'g0Complete':status.get('g0Complete',0),
+                  'g0TwoGoalieDirectionDecisions':status.get('g0TwoGoalieDirectionDecisions',{}),
+                  'g0OfficialPbpFallback':status.get('g0OfficialPbpFallback',{}),
+                  'bothGoaliesRequiredBeforeG0PlayerElimination':status.get('bothGoaliesRequiredBeforeG0PlayerElimination',False),
+                  'missingByGate':status.get('missingByGate',{}),
+                  'gateCertification':status.get('gateCertification',{}),
+                  'selectionFunnel':status.get('selectionFunnel',{}),
+                  'g16FinalistCompetition':status.get('g16FinalistCompetition'),
+                  'gameSurvivorPool':display_pool,
+                  'gameSurvivorDisplayProvenance':display_meta,
+                  'gameSurvivorDisplayStage':display_meta.get('sourceStage'),
+                  'gameSurvivorGateReceipts':game_gate_receipts,
+                  'survivorOnlyCertification':status.get('survivorOnlyCertification'),
+                  'nonselectedGateAuditIsDiagnosticOnly':True,
+                  'historicalShiftCoverage':status.get('historicalShiftCoverage',{}),
+                  'currentRunFullyCertified':status.get('currentRunFullyCertified'),
+                  'publicationDecision':status.get('publicationDecision'),
+                  'oldCoreRetractedByRuleCorrection':(
+                      (root/'core_retractions'/f'{date}.json').is_file()
+                      and (root/'site_cards'/f'{date}.json').is_file()
+                      and not bool(card and card.get('verified') is True)),
+                  'retainedOriginalLockedCard':bool(card and saved_proof) or status.get('retainedOriginalLockedCard',False),
+                  'savedOriginalGateEvidenceVerified':bool(card and saved_proof),
+                  'currentReviewMatchesSavedCore':bool(card and current_match),
+                  'independentOverlaySourceGaps':status.get('independentOverlaySourceGaps',[]),
+                  'errors':status.get('errors',[]),
+                  'nonselectedGameResearchNotes':status.get('nonselectedGameResearchNotes',[]),
+                  'card':{'cardId':card['cardId'],'current_legs':legs,
+                          'revision':card.get('revision'),'fingerprint':card.get('fingerprint')}
+                          if card else None,
+                  'verified':bool(card),
+                  'pathAudit':audited,
+                  'pathAuditIsSeparateFromOriginalFrozenCard':True,
+              }
+              pathlib.Path('site/data/latest.json').write_text(json.dumps(payload,default=str))
+          else:
+              pathlib.Path('site/data/latest.json').write_text(json.dumps({
+                  'date':None,'stage':None,'card':None,'verified':False,
+                  'status':'AWAITING_FIRST_ENGINE_RUN',
+                  'publishedAt':datetime.datetime.now(datetime.timezone.utc).isoformat()
+              }))
+
+          PY
+      - name: Verify dashboard is deployment entry point
+        run: |
+          test -s site/index.html
+          grep -q '<title>True Blender | The NHL Scouting Deck</title>' site/index.html
+          grep -q 'id="core-cards"' site/index.html
+          ! grep -q 'id="leg-detail"' site/index.html
+          grep -q 'id="slate-select"' site/index.html
+          test -s site/styles.css
+          test -s site/app.js
+          test -s site/public-deck.css
+          ! grep -q 'id="results"' site/index.html
+          ! grep -q 'id="grade-summary"' site/index.html
+          ! grep -q 'id="season-summary"' site/index.html
+          # The official season ledger is GitHub-only, never exposed by Pages.
+          rm -f site/data/season-history.json
+          node --check site/gate-facts.js
+          node --check site/pool-deck.js
+          node --check site/app.js
+          node --test site/tests/card-flip.test.cjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      # GitHub's artifact listing can lag immediately after a successful upload.
+      # Keep the one Pages artifact; do not create duplicate deployments.
+      - name: Allow Pages artifact metadata to become readable
+        run: sleep 12
+      - id: deployment
+        uses: actions/deploy-pages@v4
