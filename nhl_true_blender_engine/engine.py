@@ -466,7 +466,7 @@ def release_matched_to_g0_target(player,goalie_profile,defensive_coverage=None):
     matching=[r for r in routes if r.get('zone') in weak
               and isinstance(r.get('sog'),int)
               and isinstance(r.get('ownedGoals'),int)
-              and r['sog']>=r['ownedGoals']>=0]
+              and r['sog']>=r['ownedGoals']>0]
     if not matching:
         return player
     # G0 remains first. Among the player's OWN observed shots against G0's
@@ -475,9 +475,11 @@ def release_matched_to_g0_target(player,goalie_profile,defensive_coverage=None):
     # because the skater scored more historical goals from another goalie-weak
     # area. Every eligible route still requires separately verified G5/G9.
     defense=(defensive_coverage.get('data') or {}) if receipt(defensive_coverage) else {}
-    green=set(defense.get('greenWeakZones') or [])
-    jointly_sourced=[x for x in matching if x['zone'] in green]
-    considered=jointly_sourced if jointly_sourced else matching
+    # A player's documented GOALS in the goalie's conceded-goal origin are
+    # the scorer alignment. Defensive shot-volume classifications are reviewed
+    # independently at G9 and cannot select or suppress the scoring lane.
+    jointly_sourced=[]
+    considered=matching
     # Selecting from multiple goalie-and-defense viable origins by historic
     # goal count is not a TONIGHT decision. A sole verified route is enough;
     # otherwise every alternative must be defeated by source-comparable
@@ -1401,9 +1403,10 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
         if isinstance(route,dict) and route.get('zone') in weak
         and isinstance(route.get('sog'),int)
         and isinstance(route.get('ownedGoals'),int)
-        and route['sog']>=route['ownedGoals']>=0
+        and route['sog']>=route['ownedGoals']>0
     })
-    selected_goalie_overlap=bool(release and release.get('zone') in weak)
+    selected_goalie_overlap=bool(release and release.get('zone') in weak
+        and type(release.get('ownedGoals')) is int and release['ownedGoals']>0)
     overlap=selected_goalie_overlap or bool(goalie_aligned_routes)
     source_steps(['Step3','Step10'],[])
     emit('G5',bool(weak and release) and overlap,
@@ -1446,7 +1449,11 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
                   'neutralWhenAbsent':not receipt(market),'neverRankingShortcut':True})
     coverage=game.get('coverage',{}).get(attack_team)
     coverage_data=evidence_data(coverage)
-    match=bool(coverage_data and release and release['zone'] in coverage_data.get('greenWeakZones',[]))
+    # G9 independently reviews opposing-team defensive coverage. Historical
+    # attempt volume is context, not a second veto on a G5 goal-to-goal match.
+    # Only independently established strong defensive counterevidence rejects.
+    match=bool(receipt(coverage) and release and overlap and
+        release['zone'] not in coverage_data.get('redStrongZones',[]))
     zone_concession=(coverage_data.get('zoneConcessions') or {}).get(
         release['zone']) if coverage_data and release else None
     g9_sources=sorted(set(
@@ -1460,6 +1467,9 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
                    'coverageSourceType':coverage_data.get('sourceType') if coverage_data else None,
                    'coverageComparison':coverage_data.get('comparison') if coverage_data else None,
                    'zoneConcessionEvidence':zone_concession,
+                   'independentDefensiveCoverageReviewed':bool(receipt(coverage)),
+                   'goalieGoalZoneAlignmentFromG5':bool(overlap),
+                   'shotVolumeNotGoalScoringVeto':True,
                    'lowShotVolumeNotStrengthEvidence':bool(
                        coverage_data and coverage_data.get(
                            'lowShotVolumeIsNotEvidenceOfDefensiveStrength') is True)},
