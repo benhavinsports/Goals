@@ -62,6 +62,7 @@ async def run(date, stage, state_dir="state", output_dir="runs"):
             pregame_snapshot=pregame_only_snapshot(snapshot,cycle_now)
             if recovery_round > 1 and not pregame_snapshot.get("games"):
                 break
+            async with _Client() as client:
                 print("BLENDER collecting official history and goalie peer evidence", flush=True)
                 historical = await collect_history(client, con, pregame_snapshot, date, stage)
                 # This event payload is an in-memory input to the later goalie
