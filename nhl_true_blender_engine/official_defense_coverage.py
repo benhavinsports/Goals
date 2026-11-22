@@ -1,4 +1,4 @@
-"""Opponent defensive shot-origin concessions from actual NHL play-by-play.
+"""Opponent defensive GOAL-origin concessions from actual NHL play-by-play.
 
 Uses the complete available pre-slate current-season team-game pool, actual
 shot ownership and official rink coordinates. Zones are conservative PROXY
@@ -65,7 +65,7 @@ def detailed_shot_origin_zone(x,y):
 
 
 def summarize_concessions(events,game_meta):
-    """Count ALL opponent shot attempts by rink origin, not only on-net shots."""
+    """Keep shot totals as context, but measure opponent goals by rink origin."""
     by_team=defaultdict(lambda:{
         "totalAttempts":0,"totalShots":0,"goalsAgainst":0,
         "bins":defaultdict(int),"onNetBins":defaultdict(int),
@@ -120,11 +120,10 @@ def make_coverage(con,snapshot,date,stage,events,game_meta,shift_receipts=None,
             if abbrev and pid:
                 abbr_to_id[abbrev]=str(pid)
     by_team=summarize_concessions(events,game_meta)
-    # Compare each target club with OTHER clubs only. A lower share/rate of
-    # shots from an area is not proof that its defense is strong there.
-    minimum_peer_attempts=MIN_DEFENSE_SOURCE_SHOTS
+    # G9 defensive goal concessions are independently recorded team goals
+    # against, never attempts or shots-on-goal as substitutes for goals.
+    # Compare the same observed historical game sample to other clubs.
     minimum_peer_games=6
-    minimum_zone_attempts=MIN_ZONE_SHOTS
     now=(historical_replay_observed_at or
          datetime.now(timezone.utc).isoformat(timespec="seconds"))
     count=0;fail=[]
@@ -132,68 +131,51 @@ def make_coverage(con,snapshot,date,stage,events,game_meta,shift_receipts=None,
         for attacker,defender in ((game["away"],game["home"]),(game["home"],game["away"])):
             pid=abbr_to_id.get(defender)
             row=by_team.get(pid) if pid else None
-            if (not row or row["totalAttempts"]<minimum_peer_attempts
-                    or len(row["gameIds"])<minimum_peer_games):
+            if not row or len(row["gameIds"])<minimum_peer_games:
                 fail.append({"gameId":str(game["id"]),"defender":defender,
-                            "reason":"Not enough independently sourced historical shot attempts across six games"})
+                            "reason":"Not enough independently sourced historical defensive games"})
                 continue
             green={};red={};detail={}
             for z in ("Low Slot","High Slot","Point","L Circle","R Circle",
                       "L Point","R Point","Center Point"):
-                peers=[]
-                peer_on_net=[]
+                peer_goal_rates=[]
                 for peer_id,peer in by_team.items():
                     if peer_id==pid:
                         continue
-                    games=len(peer["gameIds"])
-                    if (peer["totalAttempts"]<minimum_peer_attempts
-                            or games<minimum_peer_games):
+                    peer_games=len(peer["gameIds"])
+                    if peer_games<minimum_peer_games:
                         continue
-                    peers.append(peer["bins"].get(z,0)/games)
-                    peer_on_net.append(peer["onNetBins"].get(z,0)/games)
-                if len(peers)<6 or len(peer_on_net)!=len(peers):
+                    peer_goal_rates.append(peer["goalBins"].get(z,0)/peer_games)
+                if len(peer_goal_rates)<6:
                     continue
-                peer_median=median(peers)
-                peer_on_net_median=median(peer_on_net)
-                attempts=row["bins"].get(z,0)
                 games=len(row["gameIds"])
-                per_game=attempts/games
-                on_net=row["onNetBins"].get(z,0)
                 goals=row["goalBins"].get(z,0)
+                goals_per_game=goals/games
+                peer_goal_median=median(peer_goal_rates)
+                # Shots/attempts remain descriptive context only. A positive
+                # defensive weakness is observed GOALS conceded in this area,
+                # above the same-source peer baseline. Missing or low goal
+                # counts are not automatically a 'strong defense' verdict.
+                goal_concession_supported=(goals>0 and
+                    goals_per_game>peer_goal_median)
                 info={
-                    "attemptsAgainst":attempts,
-                    "onNetShotsAgainst":on_net,
                     "goalsAgainst":goals,
+                    "goalsAgainstPerGame":goals_per_game,
+                    "peerMedianGoalsAgainstPerGame":peer_goal_median,
+                    "gameCount":games,
+                    "peerTeamsCompared":len(peer_goal_rates),
+                    "attemptsAgainst":row["bins"].get(z,0),
+                    "onNetShotsAgainst":row["onNetBins"].get(z,0),
                     "allAttemptsAgainst":row["totalAttempts"],
                     "allOnNetShotsAgainst":row["totalShots"],
-                    "attemptsPerGame":per_game,
-                    "peerMedianAttemptsPerGame":peer_median,
-                    "onNetShotsPerGame":on_net/games,
-                    "peerMedianOnNetShotsPerGame":peer_on_net_median,
-                    "attemptShare":attempts/row["totalAttempts"],
-                    "gameCount":games,
-                    "peerTeamsCompared":len(peers),
                     "classification":BIN_SPEC,
-                    "attemptTypes":["goal","shot-on-goal","missed-shot","blocked-shot"],
+                    "attemptsAndShotsAreContextOnly":True,
+                    "independentGoalConcessionReview":True,
+                    "positiveConcessionBases":(
+                        ["GOALS_AGAINST_PEER"] if goal_concession_supported else []),
                 }
-                # G9 has TWO physical, separately measured positive ways an
-                # opponent actually permits shots in the skater's own origin:
-                # all attempted shots OR shots that reached the goalie.
-                # The old one-metric path discarded a real attack lane when
-                # blocked/missed attempts were merely lower than peers, even
-                # though independently recorded on-net concessions were HIGH.
-                # Neither path uses the opposing GOALIE's saves, market odds,
-                # player reputation, or a proxy red/strong-defense verdict.
-                attempt_supported=(attempts>=minimum_zone_attempts and
-                                   per_game>peer_median)
-                on_net_supported=(on_net>=MIN_ZONE_ON_NET_SHOTS and
-                                  on_net/games>peer_on_net_median)
-                info["positiveConcessionBases"]=(
-                    (["ATTEMPTS_AGAINST_PEER"] if attempt_supported else [])+
-                    (["ON_NET_SHOTS_AGAINST_PEER"] if on_net_supported else []))
-                info["independentOnNetConcessionReview"]=True
                 detail[z]=info
-                if attempt_supported or on_net_supported:
+                if goal_concession_supported:
                     green[z]=info
             urls=sorted(row["sourceUrls"])
             shift_team=(shift_receipts or {}).get("byDefendingTeamId",{}).get(pid,{})
@@ -203,8 +185,8 @@ def make_coverage(con,snapshot,date,stage,events,game_meta,shift_receipts=None,
                 "sourceType":"OFFICIAL_HISTORICAL_NHL_PLAY_BY_PLAY",
                 "greenWeakZones":list(green),"redStrongZones":list(red),
                 "zoneConcessions":detail,
-                "comparison":"RECENT_OPPONENT_SHOT_ATTEMPT_ORIGIN_RATE_PER_GAME_VS_OTHER_TEAM_MEDIAN",
-                "additionalPositiveEvidenceMethod":"RECENT_OPPONENT_ON_NET_SHOTS_PER_GAME_VS_OTHER_TEAM_MEDIAN",
+                "comparison":"OBSERVED_OPPONENT_GOALS_AGAINST_PER_GAME_VS_OTHER_TEAM_MEDIAN",
+                "additionalPositiveEvidenceMethod":"OBSERVED_GOALS_CONCEDED_BY_RINK_ORIGIN",
                 "method":BIN_SPEC,
                 "derivedCirclePointAreas":True,
                 "derivedAreasNotExactNhlEdgeTrackingPolygons":True,
@@ -236,11 +218,9 @@ def make_coverage(con,snapshot,date,stage,events,game_meta,shift_receipts=None,
                 count+=1
     return {"coverageAttackSides":count,
             "targetSides":2*len(snapshot.get("games",[])),
-            "peerComparison":"OTHER_TEAM_MEDIAN_SHOT_ATTEMPTS_PER_GAME",
-            "minimumPeerAttempts":minimum_peer_attempts,
+            "peerComparison":"OTHER_TEAM_MEDIAN_GOALS_AGAINST_PER_GAME",
             "minimumPeerGames":minimum_peer_games,
-            "minimumZoneAttempts":minimum_zone_attempts,
-             "minimumZoneOnNetShots":MIN_ZONE_ON_NET_SHOTS,
+            "attemptsAndShotsNotUsedForG9Classification":True,
             "failedSources":fail[:15],
             "sourceType":"OFFICIAL_HISTORICAL_NHL_PLAY_BY_PLAY",
             "zonesAreConservativeDerivedRinkAreas":True,
