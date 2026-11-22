@@ -910,7 +910,28 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
                                   rival['release']['sourceUrl']],
                 }
             if route['zone']==base['zone']:
-                return None  # two scorers (or neither), no shots-only tiebreak
+                # Restore the original direct-recipient goal-count comparison
+                # from the earlier g10-5-live-challengers-only implementation:
+                # two credited finishers are NOT tied merely because both
+                # have at least one goal in the exact scorer/goalie-weak lane.
+                # Only observed OWN goals in the SAME rink origin separate.
+                # Never use shots-on-net as a tiebreak for credited goals.
+                if own_goals!=rival_goals:
+                    return {
+                        'result':'CANDIDATE' if own_goals>rival_goals else 'RIVAL',
+                        'comparison':'SAME_ORIGIN_CREDITED_GOAL_RECIPIENT_SEPARATION',
+                        'candidateCreditedGoalsInLane':own_goals,
+                        'rivalCreditedGoalsInLane':rival_goals,
+                        'candidateZone':base['zone'],
+                        'rivalZone':route['zone'],
+                        'sameGoalieWeakScoringOrigin':True,
+                        'shotCountsNotUsedForRecipient':True,
+                        'noGoalWeightsOrOdds':True,
+                        'notProofOfFutureGoal':True,
+                        'sourceUrls':[candidate['release']['sourceUrl'],
+                                      rival['release']['sourceUrl']],
+                    }
+                return None  # equal actual goals: never resolve on shots alone
             return _tonight_route_comparison(
                 base['zone'],route['zone'],goalie_weak_zones,opponent_coverage)
         route_comparisons=[(x,compare_owned_goal_route(x)) for x in viable]
@@ -968,7 +989,7 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
             'allViableRivalRouteComparisons':[
                 {'zone':x['zone'],'matchup':proof} for x,proof in route_comparisons],
             'decisionBasis':decision_basis,
-            'historicalTotalsCannotSetRecipient':True,
+            'historicalShotTotalsCannotSetRecipient':True,
             'historicalGoalCountsNotUsedAsRankingWeights':True,
             'sameLane':target['zone']==base['zone'],
             'rivalAlternateGoalieWeakLane':target['zone']!=base['zone'],
