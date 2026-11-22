@@ -93,12 +93,109 @@ def _canonical_deployment_payload(payload):
     return data
 
 
+# Shared source vocabulary: preserve every provider's original fields while
+# adding only exact, unambiguous aliases consumed by the existing gate engine.
+# These are terminology equivalences, not new evidence or gate decisions.
+_COMMON_FIELD_ALIASES = {
+    "player_id": ("playerId", "nhlPlayerId", "skaterId", "athleteId"),
+    "team": ("teamAbbrev", "teamCode", "team_abbreviation"),
+    "game_id": ("gameId", "nhlGameId", "matchId"),
+    "sourceDate": ("publishedDate", "reportDate", "asOfDate", "gameDate"),
+    "sourceUrl": ("url", "source_url", "reportUrl"),
+}
+_KIND_FIELD_ALIASES = {
+    "GOALIE_PROFILE": {
+        "weakZones": ("weak_zones", "weakAreas", "vulnerableZones", "goalsAgainstAreas"),
+        "strengthZones": ("strength_zones", "strongAreas", "strengthAreas"),
+        "sample": ("sampleSize", "goalieSample", "observations"),
+        "counterevidence": ("counterEvidence", "baselineComparison", "comparisonBaseline"),
+        "goalMouthEvidence": ("goal_mouth_evidence", "shotLocationEvidence", "goalAgainstByLocation"),
+        "baselineGoalMouthEvidence": ("baseline_goal_mouth_evidence", "leagueBaselineByLocation"),
+    },
+    "GOALIE_STARTER": {
+        "goalieId": ("goalie_id", "nhlGoalieId", "playerId"),
+        "status": ("starterStatus", "goalieStatus", "designation"),
+    },
+    "PLAYER_DEPLOYMENT": {
+        "EV": ("evenStrength", "evenStrengthLine", "forwardLine", "lineAssignment", "line"),
+        "PP": ("powerPlay", "powerPlayUnit", "ppUnit", "powerplayUnit"),
+        "role": ("deploymentRole", "positionRole", "usage"),
+        "status": ("assignmentStatus", "lineupStatus"),
+    },
+    "PLAYER_GAME_LOG": {
+        "appearances": ("games", "gameByGame", "recentGames", "logs"),
+        "shotsOnGoal": ("shots", "sog", "shots_on_goal"),
+        "goals": ("goalCount", "goalsScored"),
+    },
+    "PLAYER_RECENT_ORIGIN": {
+        "zoneCounts": ("shotOrigins", "shotLocations", "originCounts", "zones"),
+        "sampleGameIds": ("gameIds", "sampleGames", "gamesIncluded"),
+    },
+    "PLAYER_SHOT_MECHANISM": {
+        "mechanisms": ("shotTypes", "scoringMechanisms", "shotMechanisms"),
+        "release": ("releaseType", "shotRelease", "releaseProfile"),
+    },
+    "PLAYER_GOAL_EVENTS": {
+        "events": ("goals", "goalEvents", "scoringPlays"),
+    },
+    "PLAYER_OFFICIAL_GOALS": {
+        "officialGoalTotal": ("goals", "goalCount", "officialGoals"),
+    },
+    "PLAYER_FINISH_CREDIT": {
+        "finishOwnership": ("goalCredit", "scoringCredit", "finishCredit"),
+    },
+    "PLAYER_STATUS": {
+        "status": ("playerStatus", "availability", "rosterStatus"),
+    },
+    "MATCH_CONTEXT": {
+        "venue": ("rink", "arena", "location"),
+        "startUTC": ("startTimeUTC", "gameTimeUTC", "scheduledStart"),
+    },
+    "TEAM_COVERAGE": {
+        "coverage": ("defensiveCoverage", "coverageType", "scheme"),
+        "vulnerabilities": ("weaknesses", "defensiveVulnerabilities", "coverageWeaknesses"),
+    },
+}
+
+def _canonical_evidence_payload(kind, payload):
+    """Canonicalize equivalent provider vocabulary without discarding raw wording."""
+    data = dict(payload or {})
+    aliases = dict(_COMMON_FIELD_ALIASES)
+    aliases.update(_KIND_FIELD_ALIASES.get(kind, {}))
+    for canonical, variants in aliases.items():
+        if data.get(canonical) is not None and data.get(canonical) != "":
+            continue
+        for variant in variants:
+            value = data.get(variant)
+            if value is not None and value != "":
+                data[canonical] = value
+                break
+    if kind == "PLAYER_DEPLOYMENT":
+        data = _canonical_deployment_payload(data)
+    # Equivalent rink-area labels are normalized only for known exact terms.
+    for field in ("zone", "shotOrigin", "location", "area"):
+        value = data.get(field)
+        if isinstance(value, str):
+            normalized = " ".join(value.casefold().replace("_", " ").replace("-", " ").split())
+            zone_aliases = {
+                "high slot": "HIGH_SLOT", "slot high": "HIGH_SLOT",
+                "low slot": "LOW_SLOT", "slot low": "LOW_SLOT",
+                "left circle": "LEFT_CIRCLE", "left faceoff circle": "LEFT_CIRCLE",
+                "right circle": "RIGHT_CIRCLE", "right faceoff circle": "RIGHT_CIRCLE",
+                "net front": "NET_FRONT", "front of net": "NET_FRONT",
+                "crease": "CREASE", "behind net": "BEHIND_NET",
+                "point": "POINT", "blue line": "POINT",
+            }
+            if normalized in zone_aliases:
+                data.setdefault("canonical"+field[0].upper()+field[1:], zone_aliases[normalized])
+    return data
+
+
 def ingest(con, record):
     if record.get('kind') not in KINDS:
         raise ValueError('Unsupported evidence kind: '+str(record.get('kind')))
-    if record['kind']=='PLAYER_DEPLOYMENT':
-        record=dict(record)
-        record['payload']=_canonical_deployment_payload(record.get('payload'))
+    record=dict(record)
+    record['payload']=_canonical_evidence_payload(record['kind'],record.get('payload'))
     if record['kind']=='GOALIE_PROFILE':
         data=record.get('payload',{})
         if data.get('goalMouthEvidence') is not None:
