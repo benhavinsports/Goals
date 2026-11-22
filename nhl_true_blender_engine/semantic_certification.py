@@ -78,9 +78,10 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
                  bool(mechanism.get('sourceIds')),
                  'G4_SHOT_ORIGIN_IS_NOT_FINISHING_MECHANISM')
     elif gate=='G5':
-        need(bool(e.get('shooterZone')) and
-             e.get('shooterZone') in (e.get('weakZones') or {}),
-             'G5_OWN_RELEASE_NOT_IN_GOALIE_WEAK_AREA')
+        need(bool(e.get('goalieAlignedOwnRoutes')) and
+             all(zone in (e.get('weakZones') or {})
+                 for zone in e.get('goalieAlignedOwnRoutes',[])),
+             'G5_NO_CREDITED_SCORER_GOALS_IN_GOALIE_CONCEDED_ZONE')
     elif gate=='G6':
         d=e.get('deployment') or {}
         need(bool(d.get('EV')) and d.get('status') in ('PROJECTED','CONFIRMED'),
@@ -101,39 +102,15 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
         need(e.get('neverRankingShortcut') is True and
              ('neutralWhenAbsent' in e),'G8_NEUTRAL_REVIEW_NOT_RECORDED')
     elif gate=='G9':
-        need(bool(e.get('shooterZone')) and
-             e.get('shooterZone') in (e.get('greenTarget') or []) and
-             e.get('shooterZone') not in (e.get('redAvoid') or []),
-             'G9_OPPONENT_DEFENSE_ROUTE_NOT_PROVED')
-        need(e.get('coverageSourceType')=='OFFICIAL_HISTORICAL_NHL_PLAY_BY_PLAY' and
-             e.get('coverageComparison')==
-             'RECENT_OPPONENT_SHOT_ATTEMPT_ORIGIN_RATE_PER_GAME_VS_OTHER_TEAM_MEDIAN',
-             'G9_LEGACY_OR_UNVERIFIED_COVERAGE_METHOD')
-        z=e.get('zoneConcessionEvidence') or {}
-        # Independent real shot-attempt concession OR independently
-        # observed on-net concession can prove the SAME opponent-defense
-        # weakness. Neither a goalie weakness nor absence of shots passes G9.
-        scoped=(type(z.get('gameCount')) is int and z['gameCount']>=6 and
-                type(z.get('peerTeamsCompared')) is int and
-                z['peerTeamsCompared']>=6)
-        attempts=(type(z.get('attemptsAgainst')) is int and
-                  z['attemptsAgainst']>=16 and
-                  type(z.get('attemptsPerGame')) in (int,float) and
-                  type(z.get('peerMedianAttemptsPerGame')) in (int,float) and
-                  z['attemptsPerGame']>z['peerMedianAttemptsPerGame'] and
-                  'ATTEMPTS_AGAINST_PEER' in (z.get('positiveConcessionBases') or
-                                            ['ATTEMPTS_AGAINST_PEER']))
-        on_net=(type(z.get('onNetShotsAgainst')) is int and
-                z['onNetShotsAgainst']>=12 and
-                type(z.get('onNetShotsPerGame')) in (int,float) and
-                type(z.get('peerMedianOnNetShotsPerGame')) in (int,float) and
-                z['onNetShotsPerGame']>z['peerMedianOnNetShotsPerGame'] and
-                z.get('independentOnNetConcessionReview') is True and
-                'ON_NET_SHOTS_AGAINST_PEER' in (z.get('positiveConcessionBases') or []))
-        need(scoped and (attempts or on_net),
-             'G9_POSITIVE_PER_GAME_CONCESSION_PROOF_MISSING')
-        need(e.get('lowShotVolumeNotStrengthEvidence') is True,
-             'G9_LOW_VOLUME_MUST_NOT_BE_CALLED_DEFENSIVE_STRENGTH')
+        # G9 is independent opponent defensive context, not another scorer
+        # qualification based on attempts/on-net volume. G5 already owns the
+        # scorer's credited-goal origin vs goalie conceded-goal origin.
+        need(e.get('independentDefensiveCoverageReviewed') is True and
+             e.get('goalieGoalZoneAlignmentFromG5') is True and
+             e.get('shotVolumeNotGoalScoringVeto') is True,
+             'G9_DEFENSIVE_COVERAGE_REVIEW_NOT_RECORDED')
+        need(e.get('shooterZone') not in (e.get('redAvoid') or []),
+             'G9_POSITIVE_DEFENSIVE_COUNTEREVIDENCE')
     elif gate=='G10':
         need(e.get('historicalDirectGoalRecipientVerified') is True and
              e.get('futureNotAssistOrFeederProven') is False,
