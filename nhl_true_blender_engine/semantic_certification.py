@@ -78,9 +78,12 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
                  bool(mechanism.get('sourceIds')),
                  'G4_SHOT_ORIGIN_IS_NOT_FINISHING_MECHANISM')
     elif gate=='G5':
-        need(bool(e.get('goalieAlignedOwnRoutes')) and
-             all(zone in (e.get('weakZones') or {})
-                 for zone in e.get('goalieAlignedOwnRoutes',[])),
+        need((bool(e.get('goalieAlignedOwnRoutes')) and
+              all(zone in (e.get('weakZones') or {})
+                  for zone in e.get('goalieAlignedOwnRoutes',[]))) or
+             (e.get('shooterZone') in (e.get('weakZones') or {}) and
+              type(e.get('selectedRouteCreditedGoals')) is int and
+              e['selectedRouteCreditedGoals']>0),
              'G5_NO_CREDITED_SCORER_GOALS_IN_GOALIE_CONCEDED_ZONE')
     elif gate=='G6':
         d=e.get('deployment') or {}
