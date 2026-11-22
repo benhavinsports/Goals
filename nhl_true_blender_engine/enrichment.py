@@ -55,7 +55,7 @@ def _canonical_deployment_payload(payload):
                                "line_number","line","EV","evLine","evenStrengthLine"))
     if raw_forward is not None:
         value=str(raw_forward).strip().casefold()
-        match=re.fullmatch(r"(?:f|l|line|forward\\s*line)\\s*[-#:]?\\s*([1-4])",value)
+        match=re.fullmatch(r"(?:f|l|line|forward\s*line)\s*[-#:]?\s*([1-4])",value)
         ordinal={"first":1,"1st":1,"second":2,"2nd":2,
                  "third":3,"3rd":3,"fourth":4,"4th":4}
         if match:
@@ -69,7 +69,7 @@ def _canonical_deployment_payload(payload):
     raw_pair=first_present(("defensePair","defense_pair","defensivePair","pairNumber"))
     if raw_pair is not None:
         value=str(raw_pair).strip().casefold()
-        match=re.fullmatch(r"(?:d|pair|defense\\s*pair)\\s*[-#:]?\\s*([1-3])",value)
+        match=re.fullmatch(r"(?:d|pair|defense\s*pair)\s*[-#:]?\s*([1-3])",value)
         if match:
             data["canonicalEV"]=f"D{match.group(1)}"
         elif value in ("1","2","3"):
@@ -80,7 +80,7 @@ def _canonical_deployment_payload(payload):
                           "powerPlayLine","powerplay_unit","PP","pp"))
     if raw_pp is not None:
         value=str(raw_pp).strip().casefold()
-        match=re.fullmatch(r"(?:pp|power\\s*play|powerplay)(?:\\s*(?:unit|line))?\\s*[-#:]?\\s*([12])",value)
+        match=re.fullmatch(r"(?:pp|power\s*play|powerplay)(?:\s*(?:unit|line))?\s*[-#:]?\s*([12])",value)
         if match:
             data["canonicalPP"]=int(match.group(1))
         elif value in ("1","2"):
