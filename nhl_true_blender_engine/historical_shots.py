@@ -11,7 +11,9 @@ from .official_boxscore_history import collect_sampled_boxes
 from .official_defense_coverage import make_coverage,conservative_zone,detailed_shot_origin_zone
 from .shift_coverage import collect_shift_coverage
 from .secondary_sources import TEAM_SLUGS
-from .shooter_mechanism import mechanism_events, SOURCE_TYPE as MECHANISM_SOURCE
+from .shooter_mechanism import mechanism_events, MULTI_SOURCE_TYPE as MECHANISM_SOURCE
+from .moneypuck_shot_events import collect_moneypuck_shot_mechanisms, SOURCE_TYPE as MECHANISM_SOURCE_MP
+from .shooter_mechanism import SOURCE_TYPE as MECHANISM_SOURCE_NHL
 
 def _versioned_receipt_id(base,payload):
     """Append immutable source-data revisions; identical reruns stay idempotent."""
@@ -250,6 +252,26 @@ async def collect_history(client, con, snapshot, slate_date, stage,
     for event in coverage_events:
         if str(event["gameId"]) in mechanism_target_ids:
             mechanisms_by_shooter.setdefault(str(event["shooterId"]),[]).append(event)
+
+    # Continue G4 research with a second independently attributed provider.
+    # Its season archive is joined to the official NHL schedule and current
+    # eligible player IDs. It supplements shot-mechanism evidence only; it
+    # cannot replace official appearance, recent-pressure or goal-credit data.
+    target_player_ids={
+        str(player["id"])
+        for game in snapshot["games"]
+        for team in (game["away"],game["home"])
+        for player in (game.get("rosters",{}).get(team) or {}).get("data",{}).get("players",[])
+        if player.get("id") is not None
+    }
+    moneypuck_mechanisms,moneypuck_coverage = (
+        await collect_moneypuck_shot_mechanisms(
+            slate_date,coverage_ids,mechanism_target_ids,target_player_ids
+        )
+    )
+    for player_id,events in moneypuck_mechanisms.items():
+        mechanisms_by_shooter.setdefault(str(player_id),[]).extend(events)
+
     target_game_meta={gid:game_meta[gid] for gid in target_ids if gid in game_meta}
     # Only target-club games contribute to the candidate's actual appearances,
     # goal credits, pressure samples and historical defensive shift receipts.
@@ -291,16 +313,30 @@ async def collect_history(client, con, snapshot, slate_date, stage,
                 own_mechanisms=mechanism_events(
                     mechanisms_by_shooter.get(str(pid),[]),pid,slate_date)
                 if own_mechanisms:
+                    mechanism_source_urls=sorted({
+                        event["sourceUrl"] for event in own_mechanisms
+                        if event.get("sourceUrl")
+                    })
                     mechanisms={"sourceType":MECHANISM_SOURCE,"playerId":str(pid),
                         "slateDate":slate_date,"events":own_mechanisms,
+                        "sourceUrls":mechanism_source_urls,
+                        "providerCoverage":{
+                            "officialNhlPbpEvents":sum(
+                                event.get("sourceType",MECHANISM_SOURCE_NHL)==MECHANISM_SOURCE_NHL
+                                for event in own_mechanisms),
+                            "moneypuckEvents":sum(
+                                event.get("sourceType")==MECHANISM_SOURCE_MP
+                                for event in own_mechanisms),
+                        },
+                        "providersRemainSeparatelyIdentified":True,
                         "shotOriginIsNotArchetype":True,
                         "setupDependenceNotInferred":True}
                     ingest(con,{"evidence_id":_versioned_receipt_id(
-                            f"nhl-pbp-mechanism-{slate_date}-{stage}-{game['id']}-{pid}",
+                            f"multi-provider-mechanism-{slate_date}-{stage}-{game['id']}-{pid}",
                             mechanisms),
                         "slate_date":slate_date,"stage":stage,"game_id":game["id"],
                         "player_id":pid,"kind":"PLAYER_SHOT_MECHANISM",
-                        "source_url":own_mechanisms[0]['sourceUrl'],
+                        "source_url":mechanism_source_urls[0],
                         "observed_at":datetime.now(timezone.utc).isoformat(),
                         "payload":mechanisms})
                 source_urls_by_game={
@@ -362,6 +398,12 @@ async def collect_history(client, con, snapshot, slate_date, stage,
             "playerRecentHistoryWindowUnchanged":max_games,
             "G4OfficialPbpMechanismSourceWindow":"ALL_PRE_SLATE_TARGET_TEAM_GAMES",
             "G4OfficialPbpMechanismSourceGames":len(mechanism_target_ids),
+            "G4MultiProviderMechanismResearch":{
+                "officialNhlPbpGames":len(mechanism_target_ids),
+                "moneyPuck":moneypuck_coverage,
+                "sourceFailureIsNotGateElimination":True,
+                "providerEventsRemainSeparatelyIdentified":True,
+            },
             "G4MechanismEventsDoNotExtendRecentScoringPressure":True,
             # Ephemeral in-process handoff. The driver POPs this before
             # writing run JSON; no extra raw league-wide events are persisted.
