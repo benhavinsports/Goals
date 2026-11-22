@@ -195,7 +195,15 @@ def ingest(con, record):
     if record.get('kind') not in KINDS:
         raise ValueError('Unsupported evidence kind: '+str(record.get('kind')))
     record=dict(record)
-    record['payload']=_canonical_evidence_payload(record['kind'],record.get('payload'))
+    original_payload=dict(record.get('payload') or {})
+    normalized_payload=_canonical_evidence_payload(record['kind'],original_payload)
+    if normalized_payload != original_payload:
+        # Semantic normalization changes the stored projection, not the
+        # provider's immutable receipt. Version the normalized receipt ID so
+        # it cannot collide with an earlier raw-payload receipt restored from
+        # the persistent SQLite cache.
+        record['evidence_id']=str(record['evidence_id'])+'::semantic-v1'
+    record['payload']=normalized_payload
     if record['kind']=='GOALIE_PROFILE':
         data=record.get('payload',{})
         if data.get('goalMouthEvidence') is not None:
