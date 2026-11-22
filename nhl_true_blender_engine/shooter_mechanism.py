@@ -8,6 +8,7 @@ from __future__ import annotations
 from datetime import date
 from urllib.parse import urlsplit
 from .official_defense_coverage import conservative_zone, detailed_shot_origin_zone
+from .enrichment import _canonical_rink_zone
 
 SOURCE_TYPE='OFFICIAL_NHL_DATED_PBP_SHOT_MECHANISM'
 MONEYPUCK_SOURCE_TYPE='MONEYPUCK_SHOT_EVENT_CSV'
@@ -58,9 +59,12 @@ def mechanism_events(events, player_id, slate_date):
         if key in seen:
             continue
         seen.add(key)
+        # Use the same canonical zone vocabulary as normalized release,
+        # goalie and defense evidence. Otherwise "Low Slot" and "LOW_SLOT"
+        # fail the selected-lane join and erase valid mechanism observations.
         zones=sorted(set(filter(None,(
-            conservative_zone(event.get('x'),event.get('y')),
-            detailed_shot_origin_zone(event.get('x'),event.get('y'))))))
+            _canonical_rink_zone(conservative_zone(event.get('x'),event.get('y'))),
+            _canonical_rink_zone(detailed_shot_origin_zone(event.get('x'),event.get('y')))))))
         rows.append({
             'playerId':str(player_id),'gameId':gid,
             'eventId':source_id if provider==SOURCE_TYPE else None,
@@ -93,7 +97,8 @@ def shooter_mechanism(player, release, slate_date=None):
             checked=mechanism_events(events,player.get('id'),data['slateDate'])
         except (KeyError,ValueError):
             checked=[]
-        rows=[e for e in checked if release.get('zone') in e['originZones']]
+        selected_zone=_canonical_rink_zone(release.get('zone'))
+        rows=[e for e in checked if selected_zone in e['originZones']]
     types=sorted({e['shotType'] for e in rows})
     raw=player.get('release') or {}
     archetype=(raw.get('data') or {}).get('archetype')
