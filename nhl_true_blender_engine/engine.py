@@ -12,6 +12,18 @@ from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Any
 from .storage import save_card, save_gates, log_job, get_card, fingerprint, game_started, stamp
+
+_STARTED_STATES={'LIVE','CRIT','OFF','FINAL','GAME_OVER'}
+def _is_game_started(game,now):
+    if game.get('gameState') in _STARTED_STATES:
+        return True
+    start=game.get('startUTC') or game.get('startTimeUTC')
+    if not start:
+        # Legacy/historical snapshots without a scheduled timestamp are not
+        # proof that a game started; live NHL schedule rows always have one.
+        return False
+    return game_started({**game,'startUTC':start},now)
+
 from .overlay_checks import independent_overlay, STEP_ORDER
 from .rival_scope import g17_resolved_without_eliminated_rivals
 from .semantic_certification import nonblocking_overlay_review
@@ -279,9 +291,12 @@ def all_goalie_branches(game, stage):
     return by_team
 
 
-def g0_full_slate(games, stage):
+def g0_full_slate(games, stage, now=None):
+    now=now or datetime.now(timezone.utc)
     scan=[]; error=[]
     for game in games:
+        if _is_game_started(game,now):
+            continue  # Per-game puck-drop freeze: no new G0 research or audit.
         for attacker,defender in ((game['away'],game['home']), (game['home'],game['away'])):
             branches=all_goalie_branches(game,stage).get(defender,[])
             proofs=[]
@@ -1008,8 +1023,10 @@ def adjudicate_scoring_path(player, teammates, release, goalie_profile, coverage
         'independentDefenseAreaDirectlyMatched':bool(zone and zone in
             (cover.get('greenWeakZones') or [])),
         'historicallyCreditedIndependentGoalRecipient':bool(
-            own.get('recipient') is True and
             own.get('creditedGoalsVerified') is True and
+            (own.get('recipient') is True or (
+                finisher.get('fullSeasonGoalCreditsReconciledAgainstEdgeOrigins') is True and
+                finisher.get('seasonAndReleaseGoalCreditsConsistent') is True)) and
             receipt(player.get('release')) and credited_finisher and
             g15.get('disposition')=='PASS'),
         'allRelevantChallengersReviewed':bool(dispositions.get('G10.5',{}).get('disposition')=='PASS'
@@ -1458,12 +1475,34 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
                 and x.get('gameId') for x in season_goal_games)
         and sum(x['goals'] for x in season_goal_games)==
             season_data['officialPastSeasonGoals'])
+    edge_routes=(release.get('allRoutes') or []) if release else []
+    edge_full_own_goal_reconciliation=bool(
+        verified_season_goals and receipt(player.get('release')) and
+        isinstance(release,dict) and
+        release.get('sourceType')=='NHL_EDGE_SHOT_ORIGIN_PEER_PERCENTILE' and
+        isinstance(edge_routes,list) and len(edge_routes)>0 and
+        all(isinstance(row,dict) and bool(row.get('zone')) and
+            type(row.get('sog')) is int and row['sog']>=0 and
+            type(row.get('ownedGoals')) is int and
+            0<=row['ownedGoals']<=row['sog'] for row in edge_routes) and
+        len({row.get('zone') for row in edge_routes})==len(edge_routes) and
+        sum(row['ownedGoals'] for row in edge_routes)==
+            season_data['officialPastSeasonGoals'] and
+        release.get('attempts',0)>0 and
+        (season_history or {}).get('sourceUrl') !=
+            player['release']['sourceUrl'] and
+        season_data['officialPastSeasonGoals']>0)
     sample_goals=bool(rec and type(rec.get('officialGoals')) is int
                       and rec['officialGoals']>0)
+    # A zero in the recent-eight sample cannot erase an independently
+    # reconciled full-season goal record. Accept the season path only when
+    # every NHL EDGE own-origin goal total reconciles exactly to the separate
+    # official dated NHL game log; otherwise the recent recipient proof remains
+    # required. No goal, lane, or scorer is inferred.
     historic_direct=bool(
         receipt(ownership) and own.get('creditedGoalsVerified') is True
-        and own.get('recipient') is True and rec and
-        (sample_goals or verified_season_goals)
+        and (own.get('recipient') is True or edge_full_own_goal_reconciliation)
+        and rec and (sample_goals or verified_season_goals)
         and (own_goals is None or
              (type(own_goals) is int and own_goals>=0))
         and (not season_supplement or
@@ -1473,15 +1512,19 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'historicalDirectGoalRecipientVerified':historic_direct,
           'historicalDirectGoalRecipientVerificationMethod':
               'RECENT_DATED_PBP_BOXSCORE' if sample_goals else
+              'FULL_SEASON_GAME_LOG_PLUS_ALL_EDGE_ORIGIN_GOAL_RECONCILIATION'
+              if edge_full_own_goal_reconciliation else
               'FULL_SEASON_GAME_LOG' if verified_season_goals else None,
           'independentOfficialSeasonGoalHistory':season_data if verified_season_goals else None,
+          'fullSeasonGoalCreditsReconciledAgainstEdgeOrigins':edge_full_own_goal_reconciliation,
           'directGoalProofIsHistoricalNotTonight':True,
           'futureAssistsVsGoalRecipientUnresolved':True,
           'futureNotAssistOrFeederProven':False,
           'G10_5AndG17MustSeparatelyReviewRecipientCompetition':True},
          eliminate=bool(own and own.get('recipient') is False),
          source_ids=sorted(set(x['sourceUrl'] for x in
-             (ownership, season_history if verified_season_goals else None)
+             (ownership, season_history if verified_season_goals else None,
+              player.get('release') if edge_full_own_goal_reconciliation else None)
              if receipt(x))))
     # The first teammate-qualification pass ends at G10, precisely before
     # recipient comparisons. Previously it ran G10.5–G17 (and their source
@@ -1616,23 +1659,6 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
         verified_season_goals and release and
         type(release.get('ownedGoals')) is int and
         release['ownedGoals']<=season_data['officialPastSeasonGoals'])
-    edge_routes=(release.get('allRoutes') or []) if release else []
-    edge_full_own_goal_reconciliation=bool(
-        verified_season_goals and receipt(player.get('release')) and
-        isinstance(release,dict) and
-        release.get('sourceType')=='NHL_EDGE_SHOT_ORIGIN_PEER_PERCENTILE' and
-        isinstance(edge_routes,list) and len(edge_routes)>0 and
-        all(isinstance(row,dict) and bool(row.get('zone')) and
-            type(row.get('sog')) is int and row['sog']>=0 and
-            type(row.get('ownedGoals')) is int and
-            0<=row['ownedGoals']<=row['sog'] for row in edge_routes) and
-        len({row.get('zone') for row in edge_routes})==len(edge_routes) and
-        sum(row['ownedGoals'] for row in edge_routes)==
-            season_data['officialPastSeasonGoals'] and
-        release.get('attempts',0)>0 and
-        (season_history or {}).get('sourceUrl') !=
-            player['release']['sourceUrl'] and
-        season_data['officialPastSeasonGoals']>0)
     # One direct finishing proof already in THIS chosen lane remains the
     # strongest form of historical route attribution. The independent
     # full-season cross-origin option is NOT a claim he scored from this
@@ -1641,7 +1667,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
         type(release.get('ownedGoals')) is int and
         release['ownedGoals']>0)
     finish_corrob=bool(
-        own and own.get('recipient') is True and
+        own and own.get('creditedGoalsVerified') is True and
+        (own.get('recipient') is True or edge_full_own_goal_reconciliation) and
         receipt(ownership) and rec and
         (sample_goals or season_release_consistent) and
         receipt(player.get('release')) and release and
@@ -3032,8 +3059,8 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
                 'gameSurvivorPool':[]}
     prior_card=get_card(con,date)
     frozen_games=sorted(str(l['gameId']) for l in (prior_card or {}).get('current_legs',[])
-                        if game_started(l,now))
-    scan,g0_direction_notes=g0_full_slate(games,stage)
+                        if _is_game_started(l,now))
+    scan,g0_direction_notes=g0_full_slate(games,stage,now=now)
     # Unselected opposing directions are audited, not fatal to the G0-selected side.
     errors=[]
     # Postgame learning is audit-only: original gate verdicts alone select scorers.
@@ -3053,6 +3080,8 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
     # market, arbitrary weights, or alphabetic tiebreaks.
     selected_directions={}
     for match in games:
+        if _is_game_started(match,now):
+            continue
         options=[x for x in scan if x['gameId']==str(match['id'])]
         # HARD G0 DEPENDENCY: both source-backed starter profiles must be
         # observed, even when one is independently measured as stronger/no
@@ -3126,10 +3155,7 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
         gid=str(match['id'])
         if gid in selected_directions:
             continue
-        started=match.get('gameState') in ('LIVE','CRIT','OFF','FINAL') or (
-            match.get('startUTC') and
-            datetime.fromisoformat(match['startUTC'].replace('Z','+00:00'))<=now)
-        if started:
+        if _is_game_started(match,now):
             continue
         for attacker,defender in ((match['away'],match['home']),
                                   (match['home'],match['away'])):
@@ -3231,9 +3257,7 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
                        for x in g16_receipt['finalists']}
     # Phase B records the one authoritative G0-G18 trace for each skater.
     for match in games:
-        is_started=match.get('gameState') in ('LIVE','CRIT','OFF','FINAL') or (
-            match.get('startUTC') and datetime.fromisoformat(match['startUTC'].replace('Z','+00:00')) <= now)
-        if is_started:
+        if _is_game_started(match,now):
             # Not eligible for new selection; frozen cards remain in storage.
             pool_entry(match,'STARTED_NOT_ELIGIBLE_FOR_NEW_SELECTION')
             continue
@@ -3344,7 +3368,11 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
                        furthestFirstNonPassGate=MASTER[max(furthest)] if furthest else None,
                        reason='no candidate passed every pre-Core gate G0-G17')
         if len(all_per_game)==1:
-            qualified.append(all_per_game[0])
+            # A G0-G17 survivor remains visible even if G18 cannot classify
+            # its original scoring path. Only path-classified survivors enter
+            # the final cross-game Core assembly.
+            if all_per_game[0]['candidate'].get('route') is not None:
+                qualified.append(all_per_game[0])
         elif len(all_per_game)>1:
             # G18 is the final Core CARD, not a new game-level scorer ranker.
             # Keep all fully qualified source receipts; require the original
@@ -3394,7 +3422,8 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
         # per-game G0-G17 qualification is NOT conditional on a G18 label.
         # Missing final path evidence fails G18 with explicit audit gaps,
         # rather than vanishing a real pre-Core survivor at G10.5.
-        selected=key in final_keys and candidate['preCoreQualified']
+        selected=(key in final_keys and candidate['preCoreQualified']
+                  and candidate.get('route') is not None)
         proof={
             'candidateEligibleForCrossGameFinal':bool(candidate['preCoreQualified']),
             'pathClassificationEvidence':candidate['pathEvidence'],
@@ -3416,7 +3445,9 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
         records.append(gate_record(match,key[1],'G18',disposition,proof,urls))
     # Exactly one authoritative row for every original gate per skater.
     # Only the true final Core recipients are allowed a G18 PASS.
-    save_gates(con,date,stage,records,now=now)
+    frozen_g0_game_ids={str(g['id']) for g in games if _is_game_started(g,now)}
+    save_gates(con,date,stage,records,now=now,
+               preserve_frozen_g0_game_ids=frozen_g0_game_ids)
     selection_errors += verify_complete_matrix(games,records,scan,now,selected_directions)
     # A game that has already started cannot be newly picked. Such a game is
     # excluded from the candidate pool above, but does not veto later games.
@@ -3499,7 +3530,10 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
                     for x in unresolved_branch_analyses),
             'unresolvedG0ResearchDoesNotSelect':True,
             'unresolvedG0ResearchExamples':unresolved_branch_analyses[:20],
-            'uniqueGameSurvivors':len(qualified),
+            # Count G0-G17 game survivors independently of whether G18
+            # can classify their final scoring path. Pathless survivors stay
+            # visible but are not included in the Core finalist pool.
+            'uniqueGameSurvivors':sum(1 for x in game_pool.values() if x.get('status')=='SURVIVOR'),
             'g16FinalistCompetition':g16_receipt,
             'preCoreQualifiedSurvivors':all_survivor_receipts,
             'gameSurvivorPool':_finish_pool(games,game_pool,card,g16_receipt),
