@@ -264,7 +264,7 @@ def ingest(con, record):
         # provider's immutable receipt. Version the normalized receipt ID so
         # it cannot collide with an earlier raw-payload receipt restored from
         # the persistent SQLite cache.
-        record['evidence_id']=str(record['evidence_id'])+'::semantic-v1'
+        record['evidence_id']=str(record['evidence_id'])+'::semantic-v2'
     record['payload']=normalized_payload
     if record['kind']=='GOALIE_PROFILE':
         data=record.get('payload',{})
