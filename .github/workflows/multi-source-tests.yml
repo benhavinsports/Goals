@@ -1,0 +1,28 @@
+name: Multi-source evidence integration
+on:
+  push:
+    branches: [main]
+    paths:
+      - "nhl_true_blender_engine/moneypuck_shot_events.py"
+      - "nhl_true_blender_engine/historical_shots.py"
+      - "nhl_true_blender_engine/shooter_mechanism.py"
+      - "tests/**"
+      - ".github/workflows/multi-source-tests.yml"
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r nhl_true_blender_engine/requirements.txt
+      - name: Compile evidence adapters and engine
+        run: python -m compileall -q nhl_true_blender_engine
+      - name: Test provider normalization, identity, and G4 handoff
+        run: python -m unittest discover -s tests -v
