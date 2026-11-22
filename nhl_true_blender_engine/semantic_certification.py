@@ -109,9 +109,9 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
         # qualification based on attempts/on-net volume. G5 already owns the
         # scorer's credited-goal origin vs goalie conceded-goal origin.
         need(e.get('independentDefensiveCoverageReviewed') is True and
-             e.get('goalieGoalZoneAlignmentFromG5') is True and
+             e.get('defensiveGoalConcessionsActuallyReviewed') is True and
              e.get('shotVolumeNotGoalScoringVeto') is True,
-             'G9_DEFENSIVE_COVERAGE_REVIEW_NOT_RECORDED')
+             'G9_DEFENSIVE_GOAL_CONCESSIONS_NOT_REVIEWED')
         need(e.get('shooterZone') not in (e.get('redAvoid') or []),
              'G9_POSITIVE_DEFENSIVE_COUNTEREVIDENCE')
     elif gate=='G10':
