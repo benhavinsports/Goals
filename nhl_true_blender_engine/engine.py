@@ -1382,18 +1382,34 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'opposingGoalieBranchReviewed':direction_ok},
          source_ids=list(filter(None,[goalie_profile['sourceUrl'],
              goalie_profile['data'].get('goalieProfileSourceUrl')])))
-    mechanism=shooter_mechanism(player,release,game.get('date'))
+    # player_releases() already built the source-validated mechanism
+    # review from this slate's attached PLAYER_SHOT_MECHANISM receipt.
+    # Reuse that exact review; a second call with game.get('date') can compare
+    # a UTC schedule date to the ET slate receipt date and falsely empty it.
+    mechanism=(release or {}).get('mechanismReview') or {}
     source_steps(['Step5','Step7'],[])
     emit('G4',bool(release and mechanism.get('supported')),
          {'archetype':mechanism.get('archetype'),
           'ownRelease':release,'individualMechanismReview':mechanism},
          source_ids=sorted(set([player.get('release',{}).get('sourceUrl','')]+
                               mechanism.get('sourceIds',[]))))
-    overlap=bool(release and release['zone'] in weak)
+    # G5 owns the direct shooter-origin / opposing-goalie weak-area
+    # comparison. A separately unresolved G9 defense route must not suppress
+    # a real G0 goalie-lane overlap or make G5 repeat G9's decision.
+    goalie_aligned_routes=sorted({
+        str(route.get('zone')) for route in ((release or {}).get('allRoutes') or [])
+        if isinstance(route,dict) and route.get('zone') in weak
+        and isinstance(route.get('sog'),int)
+        and isinstance(route.get('ownedGoals'),int)
+        and route['sog']>=route['ownedGoals']>=0
+    })
+    selected_goalie_overlap=bool(release and release.get('zone') in weak)
+    overlap=selected_goalie_overlap or bool(goalie_aligned_routes)
     source_steps(['Step3','Step10'],[])
-    emit('G5',bool(weak and release) and overlap and
-         not (release or {}).get('tonightRouteUnresolved',False),
-         {'shooterZone':release['zone'] if release else None,'weakZones':weak,
+    emit('G5',bool(weak and release) and overlap,
+         {'shooterZone':release['zone'] if release else None,
+          'goalieAlignedOwnRoutes':goalie_aligned_routes,
+          'weakZones':weak,
           'goalieStrengthZones':strong,
           'tonightRouteSelectionBasis':(release or {}).get('tonightRouteSelectionBasis'),
           'historicalTotalsCannotResolveTonightRoute':True,
