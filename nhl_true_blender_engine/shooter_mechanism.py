@@ -93,7 +93,13 @@ def shooter_mechanism(player, release, slate_date=None):
             checked=mechanism_events(events,player.get('id'),data['slateDate'])
         except (KeyError,ValueError):
             checked=[]
-        rows=[e for e in checked if release.get('zone') in e['originZones']]
+        # G4 is the shooter's own mechanism review: release/action/quality
+        # evidence belongs to the player regardless of which opposing-goalie
+        # lane G0/G5 later selects. Exact shooter-to-goalie lane alignment is
+        # G5's responsibility; filtering G4 by release.zone duplicated G5 and
+        # made a valid player mechanism appear NOT_EXECUTED whenever their
+        # historical shot-origin sample did not include tonight's selected lane.
+        rows=checked
     types=sorted({e['shotType'] for e in rows})
     raw=player.get('release') or {}
     archetype=(raw.get('data') or {}).get('archetype')
@@ -109,7 +115,7 @@ def shooter_mechanism(player, release, slate_date=None):
         'supported':supported,
         'archetype':('observed '+', '.join(types)+' release') if types else
                     archetype if explicit else None,
-        'observedShotTypes':types,'selectedOrigin':release.get('zone'),
+        'observedShotTypes':types,'releaseOriginReference':release.get('zone'),
         'ownMechanismEvents':rows,
         'sourceIds':sorted({e['sourceUrl'] for e in rows} |
                            ({raw['sourceUrl']} if explicit else set())),
