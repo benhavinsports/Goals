@@ -568,8 +568,9 @@ def _tonight_route_comparison(candidate_zone, rival_zone, goalie_zones, coverage
     One opposing goalie is shared between the players; no skater's historical
     GOALS can declare a winner. NHL EDGE league and source-consistent PBP
     sampled-peer percentiles are *different populations*, not interchangeable.
-    The defender may be independently vulnerable in on-net shots OR attempts.
-    Compare identical methods only; otherwise preserve unresolved status.
+    The defender's own historical GOALS conceded by the exact scoring area
+    are independently compared across teams. Shots and attempts are context,
+    not a goal-scoring decision. Compare like-for-like goal evidence only.
     """
     if not isinstance(goalie_zones,dict) or not isinstance(coverage,dict):
         return None
@@ -597,41 +598,23 @@ def _tonight_route_comparison(candidate_zone, rival_zone, goalie_zones, coverage
             pct=sampled
         else:
             return None
-        supported=defense.get("positiveConcessionBases") or []
-        options={}
-        onnet=defense.get("onNetShotsPerGame")
-        peer_net=defense.get("peerMedianOnNetShotsPerGame")
-        if ("ON_NET_SHOTS_AGAINST_PEER" in supported and
-            defense.get("independentOnNetConcessionReview") is True and
-            type(onnet) in (int,float) and type(peer_net) in (int,float) and
-            onnet>peer_net>0):
-            options["G9_ON_NET_VS_PEERS"]=onnet/peer_net
-        attempts=defense.get("attemptsPerGame")
-        peer_attempts=defense.get("peerMedianAttemptsPerGame")
-        if ("ATTEMPTS_AGAINST_PEER" in supported and
-            type(attempts) in (int,float) and
-            type(peer_attempts) in (int,float) and
-            attempts>peer_attempts>0):
-            options["G9_ATTEMPTS_VS_PEERS"]=attempts/peer_attempts
-        if not options:
+        goal_rate=defense.get("goalsAgainstPerGame")
+        conceded=defense.get("goalsAgainst")
+        if not (defense.get("independentGoalConcessionReview") is True
+                and type(conceded) is int and conceded>=0
+                and type(goal_rate) in (int,float) and goal_rate>=0):
             return None
-        return {"savePercentile":pct, "goaliePeerMethod":method,
-                "defensiveMethods":options,"goalieSource":goalie.get("sourceUrl")}
+        return {"savePercentile":pct,"goaliePeerMethod":method,
+                "defensiveGoalRate":goal_rate,
+                "goalConcessionSource":defense.get("sourceUrl"),
+                "goalieSource":goalie.get("sourceUrl")}
     a,b=observed(candidate_zone),observed(rival_zone)
     if a is None or b is None or a["goaliePeerMethod"]!=b["goaliePeerMethod"]:
         return None
-    # On-net direct scoring opportunity is the first common comparable
-    # method. When not shared, attempts against peers is independently
-    # admissible under the original G9. No combined scoring weights.
-    common=set(a["defensiveMethods"]) & set(b["defensiveMethods"])
-    if "G9_ON_NET_VS_PEERS" in common:
-        method="G9_ON_NET_VS_PEERS"
-    elif "G9_ATTEMPTS_VS_PEERS" in common:
-        method="G9_ATTEMPTS_VS_PEERS"
-    else:
-        return None
-    a_exposure=a["defensiveMethods"][method]
-    b_exposure=b["defensiveMethods"][method]
+    # G9's independent defense comparator uses actual goals conceded/game.
+    a_exposure=a["defensiveGoalRate"]
+    b_exposure=b["defensiveGoalRate"]
+    method="G9_GOALS_CONCEDED_PER_GAME"
     a_better=(a["savePercentile"]<=b["savePercentile"] and
               a_exposure>=b_exposure)
     b_better=(b["savePercentile"]<=a["savePercentile"] and
@@ -643,7 +626,8 @@ def _tonight_route_comparison(candidate_zone, rival_zone, goalie_zones, coverage
             "comparableGoaliePeerMethod":a["goaliePeerMethod"],
             "comparableDefenseConcessionMethod":method,
             "sourceScope":"SAME_OPPONENT_GOALIE_AND_DEFENSE_PREPUCK",
-            "noHistoricalGoalsUsedForDecision":True,
+            "scorerHistoricalGoalTotalsDoNotRankRecipients":True,
+            "defensiveEvidenceUsesActualConcededGoals":True,
             "notGoalMouthAnatomy":True,"noWeightsOrOdds":True}
 
 
@@ -864,8 +848,13 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
             all_routes=[{'zone':release['zone'],'sog':release.get('attempts'),
                          'ownedGoals':release.get('ownedGoals')}]
         goalie_areas=set(goalie_weak_zones or {})
-        defensive_areas=(set(defense_weak_zones)
-                         if defense_weak_zones is not None else None)
+        # All independently documented defensive goal-concession zones
+        # remain viable; missing a positive green classification does not
+        # prove a rival's scored-goal route is absent.
+        observed_defense=(opponent_coverage or {}).get('zoneConcessions') or {}
+        red_defense=set((opponent_coverage or {}).get('redStrongZones') or [])
+        defensive_areas=(set(observed_defense)-red_defense
+                         if observed_defense else None)
         viable=[x for x in all_routes if
                 x.get('zone') in goalie_areas and
                 (defensive_areas is None or x['zone'] in defensive_areas) and
@@ -1022,8 +1011,11 @@ def adjudicate_scoring_path(player, teammates, release, goalie_profile, coverage
         'independentOwnScoringSource':receipt(player.get('release')),
         'observedOwnOnNetShotsInSelectedLane':own_lanes_shot,
         'goalieWeakAreaDirectlyMatched':bool(zone and zone in (goalie_data.get('weakZones') or {})),
-        'independentDefenseAreaDirectlyMatched':bool(zone and zone in
-            (cover.get('greenWeakZones') or [])),
+        # G18 assembles G9's completed independent review; absence from
+        # an elevated-goals green list cannot impose a new G18 veto.
+        'independentDefenseAreaDirectlyMatched':bool(
+            dispositions.get('G9',{}).get('disposition')=='PASS'
+            and zone in (cover.get('zoneConcessions') or {})),
         'historicallyCreditedIndependentGoalRecipient':bool(
             own.get('creditedGoalsVerified') is True and
             (own.get('recipient') is True or (
@@ -1450,13 +1442,14 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
                   'neutralWhenAbsent':not receipt(market),'neverRankingShortcut':True})
     coverage=game.get('coverage',{}).get(attack_team)
     coverage_data=evidence_data(coverage)
-    # G9 independently reviews opposing-team defensive coverage. Historical
-    # attempt volume is context, not a second veto on a G5 goal-to-goal match.
-    # Only independently established strong defensive counterevidence rejects.
-    match=bool(receipt(coverage) and release and overlap and
-        release['zone'] not in coverage_data.get('redStrongZones',[]))
+    # G9 independently reviews team defensive coverage of this scored-goal
+    # origin, without inheriting G5's verdict or reusing shot volume as goals.
     zone_concession=(coverage_data.get('zoneConcessions') or {}).get(
         release['zone']) if coverage_data and release else None
+    match=bool(receipt(coverage) and release and
+        isinstance(zone_concession,dict) and
+        zone_concession.get('independentGoalConcessionReview') is True and
+        release['zone'] not in coverage_data.get('redStrongZones',[]))
     g9_sources=sorted(set(
         ([coverage['sourceUrl']] if receipt(coverage) else [])+
         [u for u in ((coverage_data or {}).get('sourceUrls') or [])
@@ -1468,7 +1461,11 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
                    'coverageSourceType':coverage_data.get('sourceType') if coverage_data else None,
                    'coverageComparison':coverage_data.get('comparison') if coverage_data else None,
                    'zoneConcessionEvidence':zone_concession,
-                   'independentDefensiveCoverageReviewed':bool(receipt(coverage)),
+                   'independentDefensiveCoverageReviewed':bool(
+                       receipt(coverage) and isinstance(zone_concession,dict)),
+                   'defensiveGoalConcessionsActuallyReviewed':bool(
+                       isinstance(zone_concession,dict) and
+                       zone_concession.get('independentGoalConcessionReview') is True),
                    'goalieGoalZoneAlignmentFromG5':bool(overlap),
                    'shotVolumeNotGoalScoringVeto':True,
                    'lowShotVolumeNotStrengthEvidence':bool(
