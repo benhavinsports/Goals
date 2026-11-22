@@ -46,7 +46,11 @@ def extract_events(raw, game_id, played_date):
             "eventId": str(event.get("eventId") or event.get("sortOrder")),
             "shooterId": str(shooter),
             "goalieId": str(details["goalieInNetId"]) if details.get("goalieInNetId") else None,
-            "type": typ, "shotType": details.get("shotType"),
+            "type": typ,
+            # Preserve the actual shot-action label across NHL payload revisions.
+            "shotType": (details.get("shotType")
+                         or details.get("shotTypeDescKey")
+                         or details.get("shotTypeDescription")),
             "period":(event.get("periodDescriptor") or {}).get("number"),
             "timeInPeriod":event.get("timeInPeriod"),
             "situationCode":event.get("situationCode"),
@@ -249,9 +253,17 @@ async def collect_history(client, con, snapshot, slate_date, stage,
     # appearance zeros, recent own-route pressure and goal reconciliation
     # retain their original recent-eight-game inputs without modification.
     mechanisms_by_shooter={}
+    mechanism_event_counts={"targetTeamPbpShotEvents":0,
+                            "targetTeamPbpEventsWithAction":0,
+                            "targetTeamPbpEventsWithoutAction":0}
     for event in coverage_events:
         if str(event["gameId"]) in mechanism_target_ids:
             mechanisms_by_shooter.setdefault(str(event["shooterId"]),[]).append(event)
+            mechanism_event_counts["targetTeamPbpShotEvents"]+=1
+            if isinstance(event.get("shotType"),str) and event["shotType"].strip():
+                mechanism_event_counts["targetTeamPbpEventsWithAction"]+=1
+            else:
+                mechanism_event_counts["targetTeamPbpEventsWithoutAction"]+=1
 
     # Continue G4 research with a second independently attributed provider.
     # Its season archive is joined to the official NHL schedule and current
@@ -390,6 +402,7 @@ async def collect_history(client, con, snapshot, slate_date, stage,
 
     errors=schedule_errors+pbp_errors
     return {"historicalGames":len(target_ids),"shotEvents":len(target_events),
+            "G4MechanismEventAudit":mechanism_event_counts,
             "coveragePeerGames":len(coverage_ids),
             "coveragePeerTeams":len(league_teams),
             "coveragePeerEvents":len(coverage_events),
