@@ -7,6 +7,7 @@ from nhl_true_blender_engine.moneypuck_shot_events import (
 from nhl_true_blender_engine.shooter_mechanism import (
     SOURCE_TYPE as NHL_SOURCE,
     mechanism_events,
+    shooter_mechanism,
 )
 
 
@@ -75,6 +76,36 @@ class MultiSourceMechanismTests(unittest.TestCase):
         )
         self.assertIsNone(next(r for r in result if r["sourceType"] == MONEYPUCK_SOURCE)["eventId"])
         self.assertEqual(next(r for r in result if r["sourceType"] == NHL_SOURCE)["eventId"], "45")
+
+    def test_combined_provider_receipt_reaches_original_g4_evaluator(self):
+        url = "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip"
+        event = {
+            "playerId": "8470001", "gameId": "2026020001",
+            "sourceRecordId": "mp-row-1",
+            "sourceIdentityIsDatasetRecordNotNhlEventId": True,
+            "sourceType": MONEYPUCK_SOURCE, "date": "2026-11-20",
+            "type": "shot-on-goal", "shotType": "Wrist",
+            "sourceUrl": url, "x": 80, "y": 5,
+        }
+        from nhl_true_blender_engine.official_defense_coverage import conservative_zone
+        zone = conservative_zone(80, 5)
+        player = {
+            "id": "8470001",
+            "shotMechanism": {
+                "observedAt": "2026-11-21T12:00:00Z",
+                "sourceUrl": url,
+                "data": {
+                    "sourceType": "MULTI_PROVIDER_DATED_SHOT_MECHANISM",
+                    "playerId": "8470001",
+                    "slateDate": "2026-11-21",
+                    "events": [event],
+                },
+            },
+        }
+        result = shooter_mechanism(player, {"zone": zone}, "2026-11-21")
+        self.assertTrue(result["supported"])
+        self.assertEqual(result["observedShotTypes"], ["Wrist"])
+        self.assertEqual(result["ownMechanismEvents"][0]["sourceType"], MONEYPUCK_SOURCE)
 
     def test_failed_source_does_not_become_gate_elimination(self):
         from pathlib import Path
