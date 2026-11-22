@@ -11,7 +11,7 @@ permissions:
   contents: write
   actions: write
 concurrency:
-  group: nhl-true-blender-live-cycle-clean-20261121
+  group: nhl-true-blender-live-cycle-single-pass-20261121
   cancel-in-progress: false
 jobs:
   live-cycle:
