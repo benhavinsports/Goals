@@ -322,7 +322,7 @@ async def collect_history(client, con, snapshot, slate_date, stage,
                         "sourceUrls":mechanism_source_urls,
                         "providerCoverage":{
                             "officialNhlPbpEvents":sum(
-                                event.get("sourceType")==MECHANISM_SOURCE_NHL
+                                event.get("sourceType",MECHANISM_SOURCE_NHL)==MECHANISM_SOURCE_NHL
                                 for event in own_mechanisms),
                             "moneypuckEvents":sum(
                                 event.get("sourceType")==MECHANISM_SOURCE_MP
