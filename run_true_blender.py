@@ -56,123 +56,119 @@ async def run(date, stage, state_dir="state", output_dir="runs"):
                 flush=True)
         feedback=[]
         recovery_round=0
-        while True:
-            recovery_round += 1
-            cycle_now=datetime.now(timezone.utc)
-            pregame_snapshot=pregame_only_snapshot(snapshot,cycle_now)
-            if recovery_round > 1 and not pregame_snapshot.get("games"):
-                break
-            async with _Client() as client:
-                print("BLENDER collecting official history and goalie peer evidence", flush=True)
-                historical = await collect_history(client, con, pregame_snapshot, date, stage)
-                # This event payload is an in-memory input to the later goalie
-                # fallback, not a JSON report or persistent duplicate database.
-                league_goalie_peer_events=historical.pop("_goaliePeerPbpEvents",[])
-                context_research = await collect_context(client, con, pregame_snapshot, date, stage)
-                edge_research = await collect_edge(client, con, pregame_snapshot, date, stage)
-                season_goal_research = await collect_season_goal_history(client, con, pregame_snapshot, date, stage)
-                goal_tracking = {'status': 'DISABLED_BY_DEFAULT', 'reason': 'Historical sprite archive is supplemental, not G0 anatomical evidence'}
-                if os.environ.get('ENABLE_GOAL_SPRITES') == '1':
-                    goal_tracking = await collect_goal_sprites(client, pregame_snapshot, date, max_goals=12)
-            print("BLENDER collecting secondary sources, lineups, deployment and projected starters", flush=True)
-            source_research = await collect_secondary(con, pregame_snapshot, date, stage)
-            source_research['parsedLineups']=await fetch_and_ingest_lineups(
-                con,pregame_snapshot,date,stage)
-            source_research['additionalStructuredDeployment']=await fetch_and_ingest_additional_deployment(
-                con,pregame_snapshot,date,stage)
-            source_research['datedEdgehallaProjection']=await collect_edgehalla_deployment(
-                con,pregame_snapshot,date,stage)
-            # Independent dated NHL.com projected goalie listings are researched
-            # rather than treating ambiguous generic EXPECTED branches as final.
-            # These do not claim team confirmation or overwrite confirmed goalies.
-            from nhl_true_blender_engine.nhl_projected_goalies import collect_nhl_projected_goalies
-            source_research['officialNhlProjectedGoalies']=await collect_nhl_projected_goalies(
-                con,pregame_snapshot,date,stage)
-            # The primary third-party markdown sometimes still contains YESTERDAY's
-            # header at sunrise; do not stop G0 for all 11 current-day games.
-            # Collect dated, matchup-scoped projected goalie IDs from an additional
-            # public source. Preserve EXPECTED/PROJECTED vs CONFIRMED and require
-            # exact official NHL roster ID matching before using any branch.
-            source_research['datedGoalieProjections']=await collect_dated_goalie_projections(
-                con,pregame_snapshot,date,stage)
-            source_research['datedIndependentStartingGoalies']=await collect_dfo_goalies(
-                con,pregame_snapshot,date,stage)
-            async with _Client() as client:
-                source_research['officialPregameDressed']=await collect_official_dressed(
-                    client,con,pregame_snapshot,date,stage)
-            csv_dir = os.environ.get('MONEYPUCK_CSV_DIR')
-            if csv_dir and Path(csv_dir, 'skaters.csv').exists():
-                source_research['moneypuck'] = import_moneypuck(
-                    con, pregame_snapshot, date, stage, csv_dir,
-                    os.environ.get('MONEYPUCK_EXPORT_ASOF'))
-            # Starters and projected lines are attached before independently
-            # measured EDGE comparisons; a skater is never picked before full G0.
-            print("BLENDER attaching collected evidence and deriving source-supported attack routes", flush=True)
+        recovery_round += 1
+        cycle_now=datetime.now(timezone.utc)
+        pregame_snapshot=pregame_only_snapshot(snapshot,cycle_now)
+        if recovery_round > 1 and not pregame_snapshot.get("games"):
+        async with _Client() as client:
+            print("BLENDER collecting official history and goalie peer evidence", flush=True)
+            historical = await collect_history(client, con, pregame_snapshot, date, stage)
+            # This event payload is an in-memory input to the later goalie
+            # fallback, not a JSON report or persistent duplicate database.
+            league_goalie_peer_events=historical.pop("_goaliePeerPbpEvents",[])
+            context_research = await collect_context(client, con, pregame_snapshot, date, stage)
+            edge_research = await collect_edge(client, con, pregame_snapshot, date, stage)
+            season_goal_research = await collect_season_goal_history(client, con, pregame_snapshot, date, stage)
+            goal_tracking = {'status': 'DISABLED_BY_DEFAULT', 'reason': 'Historical sprite archive is supplemental, not G0 anatomical evidence'}
+            if os.environ.get('ENABLE_GOAL_SPRITES') == '1':
+                goal_tracking = await collect_goal_sprites(client, pregame_snapshot, date, max_goals=12)
+        print("BLENDER collecting secondary sources, lineups, deployment and projected starters", flush=True)
+        source_research = await collect_secondary(con, pregame_snapshot, date, stage)
+        source_research['parsedLineups']=await fetch_and_ingest_lineups(
+            con,pregame_snapshot,date,stage)
+        source_research['additionalStructuredDeployment']=await fetch_and_ingest_additional_deployment(
+            con,pregame_snapshot,date,stage)
+        source_research['datedEdgehallaProjection']=await collect_edgehalla_deployment(
+            con,pregame_snapshot,date,stage)
+        # Independent dated NHL.com projected goalie listings are researched
+        # rather than treating ambiguous generic EXPECTED branches as final.
+        # These do not claim team confirmation or overwrite confirmed goalies.
+        from nhl_true_blender_engine.nhl_projected_goalies import collect_nhl_projected_goalies
+        source_research['officialNhlProjectedGoalies']=await collect_nhl_projected_goalies(
+            con,pregame_snapshot,date,stage)
+        # The primary third-party markdown sometimes still contains YESTERDAY's
+        # header at sunrise; do not stop G0 for all 11 current-day games.
+        # Collect dated, matchup-scoped projected goalie IDs from an additional
+        # public source. Preserve EXPECTED/PROJECTED vs CONFIRMED and require
+        # exact official NHL roster ID matching before using any branch.
+        source_research['datedGoalieProjections']=await collect_dated_goalie_projections(
+            con,pregame_snapshot,date,stage)
+        source_research['datedIndependentStartingGoalies']=await collect_dfo_goalies(
+            con,pregame_snapshot,date,stage)
+        async with _Client() as client:
+            source_research['officialPregameDressed']=await collect_official_dressed(
+                client,con,pregame_snapshot,date,stage)
+        csv_dir = os.environ.get('MONEYPUCK_CSV_DIR')
+        if csv_dir and Path(csv_dir, 'skaters.csv').exists():
+            source_research['moneypuck'] = import_moneypuck(
+                con, pregame_snapshot, date, stage, csv_dir,
+                os.environ.get('MONEYPUCK_EXPORT_ASOF'))
+        # Starters and projected lines are attached before independently
+        # measured EDGE comparisons; a skater is never picked before full G0.
+        print("BLENDER attaching collected evidence and deriving source-supported attack routes", flush=True)
+        attach(con, snapshot, date, stage)
+        derived_routes = derive_nhl_edge_attacks(con, pregame_snapshot, date, stage)
+        attach(con, snapshot, date, stage)
+        # Goalie-first fallback requires the exact independently sourced
+        # expected/confirmed starter identity from the parsed lineup report.
+        # NHL EDGE sometimes lacks qualifying current-season origin data.
+        # Reconstruct goalie-specific previous-game NHL PBP (not rink-to-net
+        # anatomy) BEFORE G0 chooses an attack side. Never pick by absence
+        # of the opponent's profile.
+        async with _Client() as client:
+            goalie_pbp_fallback = await collect_goalie_pbp_fallback(
+                client,con,pregame_snapshot,date,stage,
+                league_peer_events=league_goalie_peer_events)
+        source_research['independentGoaliePbpFallback']=goalie_pbp_fallback
+        attach(con, snapshot, date, stage)
+        scouting_path = os.environ.get('GOALIE_SCOUTING_JSON')
+        if scouting_path:
+            source_research['goalieScouting'] = ingest_scouting(
+                con, pregame_snapshot, date, stage, scouting_path)
             attach(con, snapshot, date, stage)
-            derived_routes = derive_nhl_edge_attacks(con, pregame_snapshot, date, stage)
-            attach(con, snapshot, date, stage)
-            # Goalie-first fallback requires the exact independently sourced
-            # expected/confirmed starter identity from the parsed lineup report.
-            # NHL EDGE sometimes lacks qualifying current-season origin data.
-            # Reconstruct goalie-specific previous-game NHL PBP (not rink-to-net
-            # anatomy) BEFORE G0 chooses an attack side. Never pick by absence
-            # of the opponent's profile.
-            async with _Client() as client:
-                goalie_pbp_fallback = await collect_goalie_pbp_fallback(
-                    client,con,pregame_snapshot,date,stage,
-                    league_peer_events=league_goalie_peer_events)
-            source_research['independentGoaliePbpFallback']=goalie_pbp_fallback
-            attach(con, snapshot, date, stage)
-            scouting_path = os.environ.get('GOALIE_SCOUTING_JSON')
-            if scouting_path:
-                source_research['goalieScouting'] = ingest_scouting(
-                    con, pregame_snapshot, date, stage, scouting_path)
-                attach(con, snapshot, date, stage)
-            initial_watch = await collect_watch(None, con, date, pregame_snapshot)
-            edge_g0_review = review_g0_goalie_origins(con, pregame_snapshot, date, stage)
-            # Independent contradiction evidence is reviewed at G17, not after G0.
-            attach(con, snapshot, date, stage)
-            # Source collection can span a game's scheduled puck drop. Freeze
-            # selection at the actual time the full G0-G18 engine begins, not at
-            # the earlier collection-start timestamp. Each game's own start time
-            # remains authoritative; later recovery cycles skip games already live.
-            execution_now=datetime.now(timezone.utc)
-            print("BLENDER executing original G0-G18 and overlay", flush=True)
-            result = execute(con, snapshot, date, stage, now=execution_now)
-            print(f"BLENDER first gate execution complete; Core present={bool(result.get('card'))}", flush=True)
-            contradiction_research = result.get('g17ReviewSummary')
-            # Keep searching every still-pre-puck game at its first
-            # nonpassing original gate. A source returning no usable observation
-            # is not a terminal result: the next complete refresh searches again.
-            # The only per-game end condition is the original puck-drop freeze.
-            # One authoritative workflow cycle performs the full source collection,
-            # executes the original G0-G18 engine, records its current evidence state,
-            # and returns so the canonical ledger can be saved and Pages refreshed.
-            # The serialized five-minute schedule starts the next full source cycle.
-            # There is no total retry limit: every scheduled cycle continues researching
-            # unresolved games until recovery_snapshot applies each game's puck-drop freeze.
+        initial_watch = await collect_watch(None, con, date, pregame_snapshot)
+        edge_g0_review = review_g0_goalie_origins(con, pregame_snapshot, date, stage)
+        # Independent contradiction evidence is reviewed at G17, not after G0.
+        attach(con, snapshot, date, stage)
+        # Source collection can span a game's scheduled puck drop. Freeze
+        # selection at the actual time the full G0-G18 engine begins, not at
+        # the earlier collection-start timestamp. Each game's own start time
+        # remains authoritative; later recovery cycles skip games already live.
+        execution_now=datetime.now(timezone.utc)
+        print("BLENDER executing original G0-G18 and overlay", flush=True)
+        result = execute(con, snapshot, date, stage, now=execution_now)
+        print(f"BLENDER first gate execution complete; Core present={bool(result.get('card'))}", flush=True)
+        contradiction_research = result.get('g17ReviewSummary')
+        # Keep searching every still-pre-puck game at its first
+        # nonpassing original gate. A source returning no usable observation
+        # is not a terminal result: the next complete refresh searches again.
+        # The only per-game end condition is the original puck-drop freeze.
+        # One authoritative workflow cycle performs the full source collection,
+        # executes the original G0-G18 engine, records its current evidence state,
+        # and returns so the canonical ledger can be saved and Pages refreshed.
+        # The serialized five-minute schedule starts the next full source cycle.
+        # There is no total retry limit: every scheduled cycle continues researching
+        # unresolved games until recovery_snapshot applies each game's puck-drop freeze.
 
-            remaining_snapshot=recovery_snapshot(
-                con,snapshot,date,stage,result,now=datetime.now(timezone.utc))
-            remaining_ids=[str(g['id']) for g in remaining_snapshot['games']]
-            feedback.append({
-                'cycle':recovery_round,
-                'researchedGameIds':[str(g['id']) for g in pregame_snapshot.get('games',[])],
-                'remainingPregameGameIdsAfterRefresh':remaining_ids,
-                'nextRefreshInSeconds':60 if remaining_ids else None,
-                'stopReason':'ALL_GAMES_AT_PUCK_DROP_FREEZE' if not remaining_ids else None,
-                'noFixedRefreshLimit':True,
-                'noAutomaticPasses':True
-            })
-            print(
-                f"BLENDER recovery cycle {recovery_round} complete: "
-                f"{len(remaining_ids)} unresolved pregame games remain; "
-                f"Core present={bool(result.get('card'))}",
-                flush=True
-            )
-            if not remaining_ids:
-                break
-            await asyncio.sleep(60)
+        remaining_snapshot=recovery_snapshot(
+            con,snapshot,date,stage,result,now=datetime.now(timezone.utc))
+        remaining_ids=[str(g['id']) for g in remaining_snapshot['games']]
+        feedback.append({
+            'cycle':recovery_round,
+            'researchedGameIds':[str(g['id']) for g in pregame_snapshot.get('games',[])],
+            'remainingPregameGameIdsAfterRefresh':remaining_ids,
+            'nextRefreshInSeconds':60 if remaining_ids else None,
+            'stopReason':'ALL_GAMES_AT_PUCK_DROP_FREEZE' if not remaining_ids else None,
+            'noFixedRefreshLimit':True,
+            'noAutomaticPasses':True
+        })
+        print(
+            f"BLENDER recovery cycle {recovery_round} complete: "
+            f"{len(remaining_ids)} unresolved pregame games remain; "
+            f"Core present={bool(result.get('card'))}",
+            flush=True
+        )
+        if not remaining_ids:
         result['evidenceFeedbackLoop']=feedback
         result['firstNonpassingGateAudit']=first_gate_audit(con,date,stage)
         execution_pregame_snapshot=pregame_only_snapshot(
