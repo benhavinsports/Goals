@@ -10,8 +10,6 @@ from urllib.parse import urlsplit
 from .official_defense_coverage import conservative_zone, detailed_shot_origin_zone
 
 SOURCE_TYPE='OFFICIAL_NHL_DATED_PBP_SHOT_MECHANISM'
-MONEYPUCK_SOURCE_TYPE='MONEYPUCK_SHOT_EVENT_CSV'
-MULTI_SOURCE_TYPE='MULTI_PROVIDER_DATED_SHOT_MECHANISM'
 ORIGIN_TAGS={'OBSERVED_OWN_SHOT_ORIGIN','UNKNOWN','UNVERIFIED',''}
 
 def mechanism_events(events, player_id, slate_date):
@@ -36,25 +34,12 @@ def mechanism_events(events, player_id, slate_date):
             continue
         parsed=urlsplit(url)
         gid=str(event.get('gameId') or '')
-        provider=event.get('sourceType') or SOURCE_TYPE
-        if provider==SOURCE_TYPE:
-            source_id=str(event.get('eventId') or '')
-            source_valid=bool(
-                parsed.scheme=='https' and parsed.netloc=='api-web.nhle.com'
-                and parsed.path==f'/v1/gamecenter/{gid}/play-by-play'
-                and source_id and source_id!='None')
-        elif provider==MONEYPUCK_SOURCE_TYPE:
-            source_id=str(event.get('sourceRecordId') or '')
-            source_valid=bool(
-                parsed.scheme=='https' and parsed.netloc=='peter-tanner.com'
-                and parsed.path.startswith('/moneypuck/downloads/shots_')
-                and parsed.path.endswith('.zip')
-                and source_id and event.get('sourceIdentityIsDatasetRecordNotNhlEventId') is True)
-        else:
-            source_valid=False
-        if not gid or not source_valid:
+        eid=str(event.get('eventId') or '')
+        if (parsed.scheme!='https' or parsed.netloc!='api-web.nhle.com' or
+                parsed.path!=f'/v1/gamecenter/{gid}/play-by-play' or
+                not gid or not eid or eid=='None'):
             continue
-        key=(provider,gid,source_id)
+        key=(gid,eid)
         if key in seen:
             continue
         seen.add(key)
@@ -62,12 +47,7 @@ def mechanism_events(events, player_id, slate_date):
             conservative_zone(event.get('x'),event.get('y')),
             detailed_shot_origin_zone(event.get('x'),event.get('y'))))))
         rows.append({
-            'playerId':str(player_id),'gameId':gid,
-            'eventId':source_id if provider==SOURCE_TYPE else None,
-            'sourceRecordId':source_id if provider==MONEYPUCK_SOURCE_TYPE else None,
-            'sourceIdentityIsDatasetRecordNotNhlEventId':
-                provider==MONEYPUCK_SOURCE_TYPE,
-            'sourceType':provider,
+            'playerId':str(player_id),'gameId':gid,'eventId':eid,
             'date':played.isoformat(),'type':event['type'],'shotType':shot,
             'x':event.get('x'),'y':event.get('y'),'originZones':zones,
             'period':event.get('period'),'timeInPeriod':event.get('timeInPeriod'),
@@ -82,7 +62,7 @@ def shooter_mechanism(player, release, slate_date=None):
     wrapper=player.get('shotMechanism') or {}
     data=wrapper.get('data') or {}
     rows=[]
-    if (data.get('sourceType') in (SOURCE_TYPE, MONEYPUCK_SOURCE_TYPE, MULTI_SOURCE_TYPE) and
+    if (data.get('sourceType')==SOURCE_TYPE and
             str(data.get('playerId'))==str(player.get('id')) and
             wrapper.get('observedAt') and wrapper.get('sourceUrl') and
             (slate_date is None or data.get('slateDate')==slate_date)):
