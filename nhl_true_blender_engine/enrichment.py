@@ -414,6 +414,41 @@ def attach(con, snapshot, date, stage):
                AND (stage IN (?, 'OFFICIAL')
                     OR (stage='CONFIRMED' AND kind IN ('GOALIE_STARTER','GOALIE_PROFILE')))
                ORDER BY observed_at ASC, rowid ASC""",(date,stage)).fetchall()
+    # A provider's dated starter report is one revisable observation for
+    # EACH game/team. Keeping *all* GOALIE_STARTER identities from the same
+    # provider's past updates can turn yesterday's or this morning's goalie
+    # into a second simultaneously 'CONFIRMED' starter after that provider
+    # explicitly names somebody else. That is a data-join defect, not a
+    # legitimate competing G0 goalkeeper source.
+    #
+    # Collapse only older versions of the SAME provider/game/team. Never
+    # collapse separate current providers, and preserve tied/latest source
+    # records if the same report itself still contains conflicting identities.
+    # Full immutable observations remain in the evidence ledger.
+    goalie_revisions={}
+    for row in rows:
+        if row['kind']!='GOALIE_STARTER':
+            continue
+        starter=json.loads(row['payload'])
+        key=(str(row['game_id']),str(starter.get('team') or ''),
+             str(row['source_url']))
+        goalie_revisions.setdefault(key,[]).append(row)
+    latest_goalie_receipt_ids=set()
+    for group in goalie_revisions.values():
+        observations=[]
+        for row in group:
+            observed=datetime.fromisoformat(
+                row['observed_at'].replace('Z','+00:00'))
+            if observed.tzinfo is None or observed.utcoffset() is None:
+                raise ValueError('Dated goalie-starter revision has no verified clock')
+            observations.append(observed)
+        latest=max(observations)
+        latest_goalie_receipt_ids.update(
+            row['evidence_id'] for row,observed in zip(group,observations)
+            if observed==latest)
+    rows=[row for row in rows if row['kind']!='GOALIE_STARTER'
+          or row['evidence_id'] in latest_goalie_receipt_ids]
+
     # Re-read each provider's current revision, not every role it reported
     # earlier today. Two CURRENT providers can disagree; one provider updating
     # its own projection is not an independent contradiction forever.
