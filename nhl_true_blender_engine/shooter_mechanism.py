@@ -62,7 +62,7 @@ def shooter_mechanism(player, release, slate_date=None):
     wrapper=player.get('shotMechanism') or {}
     data=wrapper.get('data') or {}
     rows=[]
-    if (data.get('sourceType')==SOURCE_TYPE and
+    if (data.get('sourceType') in (SOURCE_TYPE, MONEYPUCK_SOURCE_TYPE, MULTI_SOURCE_TYPE) and
             str(data.get('playerId'))==str(player.get('id')) and
             wrapper.get('observedAt') and wrapper.get('sourceUrl') and
             (slate_date is None or data.get('slateDate')==slate_date)):
