@@ -59,7 +59,6 @@ async def run(date, stage, state_dir="state", output_dir="runs"):
         recovery_round += 1
         cycle_now=datetime.now(timezone.utc)
         pregame_snapshot=pregame_only_snapshot(snapshot,cycle_now)
-        if recovery_round > 1 and not pregame_snapshot.get("games"):
         async with _Client() as client:
             print("BLENDER collecting official history and goalie peer evidence", flush=True)
             historical = await collect_history(client, con, pregame_snapshot, date, stage)
@@ -168,7 +167,6 @@ async def run(date, stage, state_dir="state", output_dir="runs"):
             f"Core present={bool(result.get('card'))}",
             flush=True
         )
-        if not remaining_ids:
         result['evidenceFeedbackLoop']=feedback
         result['firstNonpassingGateAudit']=first_gate_audit(con,date,stage)
         execution_pregame_snapshot=pregame_only_snapshot(
