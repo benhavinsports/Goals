@@ -848,9 +848,14 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
             all_routes=[{'zone':release['zone'],'sog':release.get('attempts'),
                          'ownedGoals':release.get('ownedGoals')}]
         goalie_areas=set(goalie_weak_zones or {})
-        # All independently documented defensive goal-concession zones
-        # remain viable; missing a positive green classification does not
-        # prove a rival's scored-goal route is absent.
+        # Rival viability requires OWN credited goals in the exact goalie-
+        # vulnerable scoring zone; a thousand shots without a goal there
+        # are not direct-recipient evidence. Preserve every source-reviewed
+        # teammate, including those with goals in other zones, in the
+        # G10.5 audit, without claiming those shots were goals.
+        # Independently documented defensive goal-concession zones remain
+        # viable; a missing positive green classification does not prove
+        # an evidenced goal route is absent.
         observed_defense=(opponent_coverage or {}).get('zoneConcessions') or {}
         red_defense=set((opponent_coverage or {}).get('redStrongZones') or [])
         defensive_areas=(set(observed_defense)-red_defense
@@ -860,7 +865,7 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
                 (defensive_areas is None or x['zone'] in defensive_areas) and
                 type(x.get('sog',x.get('attempts'))) is int and
                 type(x.get('ownedGoals')) is int and
-                x.get('sog',x.get('attempts'))>=x.get('ownedGoals')>=0]
+                x.get('sog',x.get('attempts'))>=x.get('ownedGoals')>0]
         if not viable:
             rows.append({'challengerId':str(rival['id']),
                          'status':'DIFFERENT_TARGET_LANE',
