@@ -310,6 +310,53 @@ def stable_payload(value):
             if k not in ("sourceWorkflowRunId", "sourceActionUrl")}
 
 
+def preserve_source_certified_core_pool(current, payload):
+    """Never erase a frozen G18 survivor card with an incomplete new G0-G17 pass.
+
+    A later research run may legitimately have a different, unqualified player
+    or no survivor for an already saved Core game. The only authoritative Core
+    remains the original G18 receipt, and the older public pool keeps exactly
+    those same recipients. This is read-only display continuity, not scoring
+    selection or an inference that the newer research passed.
+    """
+    if (current.get("date")!=payload.get("date") or
+            current.get("card",{}).get("fingerprint")!=
+            payload.get("card",{}).get("fingerprint") or
+            current.get("card",{}).get("revision")!=
+            payload.get("card",{}).get("revision")):
+        return payload
+    old_games={str(g.get("gameId")):g for g in
+               current.get("gameSurvivorPool") or []
+               if isinstance(g,dict)}
+    latest=payload.get("gameSurvivorPool") or []
+    by_id={str(g.get("gameId")):i for i,g in enumerate(latest)}
+    for leg in payload["card"]["current_legs"]:
+        gid=str(leg["gameId"])
+        previous=old_games.get(gid)
+        if not previous or previous.get("status")!="SURVIVOR":
+            continue
+        saved=previous.get("survivor") or {}
+        if str(saved.get("playerId"))!=str(leg["playerId"]):
+            continue  # not independent proof of THIS saved Core identity
+        index=by_id.get(gid)
+        if index is None:
+            continue
+        now=latest[index]
+        if (now.get("status")=="SURVIVOR" and
+                str((now.get("survivor") or {}).get("playerId"))==
+                str(leg["playerId"])):
+            continue
+        latest[index]={**previous,
+            "previouslySourceCertifiedCoreSurvivorRetained":True,
+            "laterIndependentResearchStage":payload.get("stage"),
+            "laterResearchNotEquivalentToFrozenG18Selection":True,
+            "laterResearchOutcome":now.get("status"),
+            "laterResearchReason":now.get("reason"),
+            "originalCoreUnchanged":True}
+    payload["gameSurvivorPool"]=latest
+    return payload
+
+
 def sync(root, date, token, run_id=None):
     payload = verified_export(root, date, run_id)
     if payload is None:
@@ -349,6 +396,7 @@ def sync(root, date, token, run_id=None):
                 if (current.get("cardStatus") == "FROZEN_GRADED" and
                         payload["cardStatus"] != "FROZEN_GRADED"):
                     raise RuntimeError("Refusing to erase an official frozen grade")
+                payload=preserve_source_certified_core_pool(current,payload)
                 if stable_payload(current) == stable_payload(payload):
                     print("Verified public card unchanged; skipping GitHub commit.")
                     return "UNCHANGED"
