@@ -878,15 +878,37 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
         # A different-lane rival wins if ANY own route is more exposed;
         # the candidate defeats the rival only if EVERY route is less
         # exposed. Identical lanes or conflicting evidence remain unresolved.
-        route_comparisons=[
-            (x,((_same_lane_tonight_shot_opportunity(
-                candidate,rival,base,x,goalie_weak_zones,defensive_areas)
-               or _same_lane_bounded_shot_opportunity(
-                candidate,rival,base,x,goalie_weak_zones,defensive_areas))
-                if x['zone']==base['zone'] else
-                _tonight_route_comparison(
-                    base['zone'],x['zone'],goalie_weak_zones,opponent_coverage)))
-            for x in viable]
+        # G10.5 separates *scoring recipients*. On-net volume is evidence
+        # of attempts, never proof that an uncredited rival owns the goal.
+        # Compare the actual sourced goal ownership of the specific goalie-
+        # weak scoring lane. Two demonstrated finishers remain unresolved
+        # in the same lane unless separate original evidence decides them.
+        def compare_owned_goal_route(route):
+            own_goals=base.get('ownedGoals')
+            rival_goals=route.get('ownedGoals')
+            if (type(own_goals) is not int or own_goals<0 or
+                    type(rival_goals) is not int or rival_goals<0 or
+                    not receipt(candidate.get('release')) or
+                    not receipt(rival.get('release'))):
+                return None
+            if (own_goals>0) != (rival_goals>0):
+                return {
+                    'result':'CANDIDATE' if own_goals>0 else 'RIVAL',
+                    'comparison':'EXACT_GOALIE_WEAK_AREA_CREDITED_GOAL_OWNERSHIP',
+                    'candidateHasCreditedLaneGoal':own_goals>0,
+                    'rivalHasCreditedLaneGoal':rival_goals>0,
+                    'candidateZone':base.get('zone'),
+                    'rivalZone':route.get('zone'),
+                    'shotVolumeNotGoalOwnership':True,
+                    'notProofOfFutureGoal':True,
+                    'sourceUrls':[candidate['release']['sourceUrl'],
+                                  rival['release']['sourceUrl']],
+                }
+            if route['zone']==base['zone']:
+                return None  # two scorers (or neither), no shots-only tiebreak
+            return _tonight_route_comparison(
+                base['zone'],route['zone'],goalie_weak_zones,opponent_coverage)
+        route_comparisons=[(x,compare_owned_goal_route(x)) for x in viable]
         rival_dominating=[
             (x,proof) for x,proof in route_comparisons
             if proof is not None and proof['result']=='RIVAL']
@@ -916,7 +938,7 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
         recent_tie_proof=(same_lane_proofs[0] if len(same_lane_proofs)==1 else
                           same_lane_proofs if same_lane_proofs else None)
         decision_basis=(
-            'TONIGHT_G0_G9_MATCHUP_PLUS_DATED_SAME_LANE_SHOT_RATE'
+            'EXACT_GOALIE_WEAK_AREA_CREDITED_GOAL_OWNERSHIP'
             if (dominates or defeated_by) and same_lane_proofs else
             'TONIGHT_OPPONENT_GOALIE_AND_DEFENSE_ALL_RIVAL_ROUTES'
             if dominates or defeated_by else
@@ -942,7 +964,7 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
                 {'zone':x['zone'],'matchup':proof} for x,proof in route_comparisons],
             'decisionBasis':decision_basis,
             'historicalTotalsCannotSetRecipient':True,
-            'historicalTotalsNeverOverrideMeasuredTonightMatchup':True,
+            'historicalGoalCountsNotUsedAsRankingWeights':True,
             'sameLane':target['zone']==base['zone'],
             'rivalAlternateGoalieWeakLane':target['zone']!=base['zone'],
             'allRivalJointlyViableZones':sorted({x['zone'] for x in viable}),
@@ -953,11 +975,11 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
             'noSeasonTotalInvented':True,
             'comparisonPriority':[
                 'G0 goalie peer vulnerability in tonight opponent lane',
-                'G9 tonight opponent defensive on-net exposure',
+                'G9 independently observed defensive goals conceded in scoring area',
                 'Every viable rival scoring lane compared, not just historical best'],
             'noFameOddsOrPPShortcut':True,
-            'sameLaneSeasonCumulativeCountsNotUsed':True,
-            'rule':'only source-qualified opponent matchup and dated same-lane shot-rate evidence decides; no season cumulative fallback',
+            'sameLaneShotsNeverDetermineGoalRecipient':True,
+            'rule':'sourced actual goal ownership and independent opponent goal-concession evidence decide; shot count cannot defeat a goal recipient',
         })
     return all_defeated,rows
 
