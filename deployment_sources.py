@@ -506,9 +506,9 @@ def fetch_web_search(team, team_name=None, slate_date=None):
                              'result':'search results parsed' if provider_count else 'no parseable result links'})
         except Exception as e:
             attempts.append({'provider':provider,'url':search_url,'result':f'search failed: {type(e).__name__}: {e}'})
-        # Search the second index if the first produced no candidates, or too few
-        # pages to provide meaningful fallback coverage.
-        if len(discovered)>=8: break
+        # Always query every independent search index. A rich result set from
+        # one index is not proof that other providers have no additional
+        # independently published lineup evidence.
     for url,title,provider in discovered[:12]:
         page_meta={'provider':provider,'url':url,'title':title,'parsedRows':0}
         try:
@@ -586,10 +586,14 @@ def fetch_deployment(team, team_name=None, mode='projected', slate_date=None, op
         and meta.get('dateVerified') is not False for meta in attempts)
     # Web search is discovery ONLY. The normal dated official-ID matching
     # still controls which evidence can pass G6; no undated source is promoted.
-    if (not by_identity or missing_players or partial_players or not dated_source):
-        rows,meta=fetch_web_search(team,team_name,slate_date=slate_date)
-        attempts.append(meta)
-        collected.extend(rows)
+    # Always continue to independent web discovery, even when the first
+    # structured provider set appears complete. Additional sources are needed
+    # to expose conflicts, corroborate player identities, and fill source gaps.
+    # Discovery results still require explicit structured assignments, dated
+    # provenance, and exact official-roster matching before ingestion.
+    rows,meta=fetch_web_search(team,team_name,slate_date=slate_date)
+    attempts.append(meta)
+    collected.extend(rows)
 
     # Preserve the fetched document URL, not a parser-local JSON path or a
     # human-readable provider label. Downstream G6 requires attributable URLs.
