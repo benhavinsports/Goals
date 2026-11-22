@@ -34,9 +34,71 @@ KIND_TO_FIELD={
 }
 
 
+def _canonical_deployment_payload(payload):
+    """Add canonical aliases for explicitly stated deployment facts.
+
+    Original provider keys/values remain untouched. Only unambiguous wording
+    variants are normalized; missing units and ambiguous labels stay missing.
+    """
+    import re
+    data=dict(payload or {})
+
+    def first_present(keys):
+        for key in keys:
+            value=data.get(key)
+            if value is not None and str(value).strip():
+                return value
+        return None
+
+    # Forward-line terminology: F1, L1, "Line 1", "First Line".
+    raw_forward=first_present(("forwardLine","forward_line","lineNumber",
+                               "line_number","line","EV","evLine","evenStrengthLine"))
+    if raw_forward is not None:
+        value=str(raw_forward).strip().casefold()
+        match=re.fullmatch(r"(?:f|l|line|forward\\s*line)\\s*[-#:]?\\s*([1-4])",value)
+        ordinal={"first":1,"1st":1,"second":2,"2nd":2,
+                 "third":3,"3rd":3,"fourth":4,"4th":4}
+        if match:
+            data["canonicalEV"]=f"F{match.group(1)}"
+        elif value in ordinal:
+            data["canonicalEV"]=f"F{ordinal[value]}"
+        elif value in ("1","2","3","4"):
+            data["canonicalEV"]=f"F{value}"
+
+    # Explicit defense-pair terminology remains distinct from forward lines.
+    raw_pair=first_present(("defensePair","defense_pair","defensivePair","pairNumber"))
+    if raw_pair is not None:
+        value=str(raw_pair).strip().casefold()
+        match=re.fullmatch(r"(?:d|pair|defense\\s*pair)\\s*[-#:]?\\s*([1-3])",value)
+        if match:
+            data["canonicalEV"]=f"D{match.group(1)}"
+        elif value in ("1","2","3"):
+            data["canonicalEV"]=f"D{value}"
+
+    # Power-play wording is normalized only when a unit number is explicit.
+    raw_pp=first_present(("powerPlayUnit","power_play_unit","ppUnit",
+                          "powerPlayLine","powerplay_unit","PP","pp"))
+    if raw_pp is not None:
+        value=str(raw_pp).strip().casefold()
+        match=re.fullmatch(r"(?:pp|power\\s*play|powerplay)(?:\\s*(?:unit|line))?\\s*[-#:]?\\s*([12])",value)
+        if match:
+            data["canonicalPP"]=int(match.group(1))
+        elif value in ("1","2"):
+            data["canonicalPP"]=int(value)
+
+    if data.get("canonicalEV") and not data.get("EV"):
+        data["EV"]=data["canonicalEV"]
+    if data.get("canonicalPP") is not None and data.get("PP") is None:
+        data["PP"]=data["canonicalPP"]
+    return data
+
+
 def ingest(con, record):
     if record.get('kind') not in KINDS:
         raise ValueError('Unsupported evidence kind: '+str(record.get('kind')))
+    if record['kind']=='PLAYER_DEPLOYMENT':
+        record=dict(record)
+        record['payload']=_canonical_deployment_payload(record.get('payload'))
     if record['kind']=='GOALIE_PROFILE':
         data=record.get('payload',{})
         if data.get('goalMouthEvidence') is not None:
