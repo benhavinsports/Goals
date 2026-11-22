@@ -31,7 +31,7 @@ def extract_events(raw, game_id, played_date):
     if not isinstance(plays, list):
         raise ValueError("Historical play-by-play missing plays")
     shots = []
-    for event in plays:
+    for event_index, event in enumerate(plays):
         typ = event.get("typeDescKey")
         if typ not in SHOT_TYPES:
             continue
@@ -43,7 +43,13 @@ def extract_events(raw, game_id, played_date):
             continue
         shots.append({
             "gameId": str(game_id), "date": played_date,
-            "eventId": str(event.get("eventId") or event.get("sortOrder")),
+            # Preserve source identity when a PBP revision omits both official
+            # eventId and sortOrder. The index is scoped to this immutable
+            # source game receipt and is not misrepresented as an NHL event ID.
+            "eventId": str(event.get("eventId") if event.get("eventId") is not None
+                           else event.get("sortOrder") if event.get("sortOrder") is not None
+                           else f"play-index-{event_index}"),
+            "sourceType": "OFFICIAL_NHL_DATED_PBP_SHOT_MECHANISM",
             "shooterId": str(shooter),
             "goalieId": str(details["goalieInNetId"]) if details.get("goalieInNetId") else None,
             "type": typ,
