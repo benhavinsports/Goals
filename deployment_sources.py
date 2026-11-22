@@ -620,6 +620,25 @@ def fetch_deployment(team, team_name=None, mode='projected', slate_date=None, op
         else:
             row['sourceUrl']=None
 
+    # Only slate-dated source assignments participate in G6's
+    # cross-provider reconciliation. A page retrieved on November 22 or an
+    # undated/current lineup page must not conflict with a November 21
+    # projected assignment. Keep every attempt in metadata above for audit;
+    # exclude only its stale/unverified assignment rows from the decision.
+    slate_collected=[]
+    for row in collected:
+        label=row.get('source')
+        freshness=source_dates.get((label,row.get('sourceUrl')), {})
+        source_day=str(row.get('sourceDate') or freshness.get('sourceDate') or '')[:10]
+        date_verified=(row.get('dateVerified') if row.get('dateVerified') is not None
+                       else freshness.get('dateVerified'))
+        if source_day and source_day!=str(slate_date):
+            continue
+        if date_verified is False:
+            continue
+        slate_collected.append(row)
+    collected=slate_collected
+
     # Aggregate by exact normalized full name. If two sources disagree about a
     # deployment dimension, keep the conflict visible and leave that dimension
     # unresolved rather than using arbitrary source order as a tie-break.
