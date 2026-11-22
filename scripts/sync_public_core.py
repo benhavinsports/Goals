@@ -42,13 +42,153 @@ def public_pool(run):
                  if k in game}
         survivor = game.get("survivor")
         if isinstance(survivor, dict):
+            # Keep the concrete scorer/goalie zone evidence that the existing
+            # public card-back reader needs, without raw event logs.
             entry["survivor"] = {k: survivor[k] for k in
                                  ("playerId", "player", "routeLabel",
-                                  "ownRouteZone", "gameId")
+                                  "ownRouteZone", "gameId", "attackTeam",
+                                  "goalieId", "goalieStatus", "ownedGoals",
+                                  "ownShotsOnGoal", "goalieSourceUrl",
+                                  "defenseSourceUrl", "deploymentSourceUrl",
+                                  "routeSource")
                                  if k in survivor}
+            dep = survivor.get("deployment") or {}
+            if isinstance(dep, dict):
+                entry["survivor"]["deployment"] = {
+                    k: dep[k] for k in
+                    ("EV", "PP", "line", "powerPlayUnit",
+                     "status", "sourceType") if k in dep}
+            area = survivor.get("independentOpponentDefense") or {}
+            if isinstance(area, dict):
+                entry["survivor"]["independentOpponentDefense"] = {
+                    k: area[k] for k in
+                    ("goalsAgainst", "gameCount", "goalsAgainstPerGame",
+                     "peerMedianGoalsAgainstPerGame",
+                     "independentGoalConcessionReview",
+                     "classification") if k in area}
+        for k in ("reason", "stoppedAt"):
+            if k in game:
+                entry[k] = game[k]
         if entry.get("gameId"):
             rows.append(entry)
     return rows
+
+
+# The public scorer cards need actual saved gate receipts, not a PASS
+# checklist or placeholder computed from a card's presence. Take only
+# independently recorded original data and reduce bulky raw event structures.
+MASTER = ("G0","G1","G2","G3","G4","G5","G6","G7","G8","G9",
+          "G10","G10.5","G11","G12","G13","G14","G15","G16","G17","G18")
+SELECTED_GATE_FIELDS = {
+    "G0": ("attacker","branchStatus","directionSelectedBeforeSkaters",
+           "selectedAttacker","selectedDefender","targetGoalie","weakZones"),
+    "G1": ("venueRestTravel",),
+    "G2": ("availability","fullPoolSize","position"),
+    "G3": ("goalieSample","goalieWeakZones"),
+    "G4": ("archetype","ownRelease"),
+    "G5": ("shooterZone","weakZones","goalieStrengthZones"),
+    "G6": ("deployment","deploymentConflict","projectedNotPromoted"),
+    "G7": ("distinctGoalDates","positiveDatedShotAppearances"),
+    "G8": ("neutralWhenAbsent","neverRankingShortcut"),
+    "G9": ("shooterZone","redAvoid","zoneConcessionEvidence"),
+    "G10": ("historicalDirectGoalRecipientVerified",
+            "historicalDirectGoalRecipientVerificationMethod"),
+    "G10.5": ("allAlternativesScanned","comparisonRows"),
+    "G11": ("shotContinuation",),
+    "G12": ("officialGoalsReconciled",),
+    "G13": ("date","jersey","name"),
+    "G14": ("whoAnomalyPhysicallySupported",),
+    "G15": ("directFinisherEvidenceMethod","matchedOriginHasHistoricalGoal",
+            "officialOwnedGoalsInMatchedOrigin","matchedOriginOwnOnNetShots",
+            "officialDatedSeasonGoals",
+            "fullSeasonGoalCreditsReconciledAgainstEdgeOrigins"),
+    "G16": ("crossGameFinalistCompetitionRunsAfterEveryGame",
+            "everyOtherActiveTeammate","includesDepthAndDefense"),
+    "G17": ("goalieBranch","sourceDerivedReviewResolved"),
+    "G18": ("G16FinalistDecision","G18CoreSlotGrantedOnlyAfterG16",
+            "pathClassificationEvidence"),
+}
+DEFENSE_FIELDS = ("goalsAgainst","gameCount","goalsAgainstPerGame",
+                  "peerMedianGoalsAgainstPerGame","independentGoalConcessionReview",
+                  "classification","attemptsAndShotsAreContextOnly")
+DEPLOYMENT_FIELDS = ("EV","PP","line","powerPlayUnit","status","sourceType")
+
+
+def public_gate_evidence(run, matrix, legs):
+    receipts = run.get("gameSurvivorGateReceipts") or {}
+    condensed = []
+    for leg in legs:
+        key = str(leg["gameId"]) + ":" + str(leg["playerId"])
+        rows = receipts.get(key)
+        if not rows:
+            matrix_leg = next((row for row in matrix.get("legs", [])
+                               if str(row.get("gameId")) == str(leg["gameId"])
+                               and str(row.get("playerId")) == str(leg["playerId"])), None)
+            rows = (matrix_leg or {}).get("gateDetails") or []
+        if len(rows) != len(MASTER) or [r.get("gate") for r in rows] != list(MASTER):
+            return []
+        output = []
+        overlay_count = 0
+        for row in rows:
+            if row.get("status") != "PASS" or row.get("prePuckRecord") is not True:
+                return []
+            gate = row["gate"]
+            raw = row.get("evidence") or {}
+            visible = {k:raw[k] for k in SELECTED_GATE_FIELDS[gate] if k in raw}
+            if isinstance(visible.get("deployment"),dict):
+                source=visible["deployment"]
+                visible["deployment"]={k:source[k] for k in DEPLOYMENT_FIELDS if k in source}
+            if isinstance(visible.get("venueRestTravel"),dict):
+                source=visible["venueRestTravel"]
+                visible["venueRestTravel"]={k:source[k] for k in
+                    ("awayRestDays","homeRestDays","slateDate") if k in source}
+            if isinstance(visible.get("zoneConcessionEvidence"),dict):
+                source=visible["zoneConcessionEvidence"]
+                visible["zoneConcessionEvidence"]={k:source[k] for k in DEFENSE_FIELDS
+                                                   if k in source}
+            if isinstance(visible.get("comparisonRows"),list):
+                visible["comparisonRows"]=[
+                    {k:r[k] for k in ("challengerId","status","sameLane")
+                     if k in r} for r in visible["comparisonRows"]]
+            if isinstance(visible.get("pathClassificationEvidence"),dict):
+                source=visible["pathClassificationEvidence"]
+                visible["pathClassificationEvidence"]={k:source[k]
+                    for k in ("path","rationale","scoringLane") if k in source}
+            if isinstance(visible.get("goalieStrengthZones"),dict):
+                # Only selected goalie weak zone plus historic strong-zone
+                # names matter to the public "separate review" statement.
+                visible["goalieStrengthZones"]={
+                    z: {"goalsAgainst": v.get("goalsAgainst"),
+                        "shotsAgainst": v.get("shotsAgainst")}
+                    for z,v in visible["goalieStrengthZones"].items()}
+            functions = row.get("originalFunctions")
+            if functions is None:
+                functions = raw.get("originalFunctionEvidence") or []
+            functions = [
+                {"step":f["step"],"status":f["status"]}
+                for f in functions if isinstance(f,dict)
+                and f.get("step") and f.get("status")]
+            overlay_count += len(functions)
+            urls = [x for x in row.get("sourceIds") or []
+                    if isinstance(x,str) and x.startswith("https://")]
+            if gate not in ("G8","G13") and not urls:
+                return []
+            output.append({
+                "gate":gate,"status":"PASS","prePuckRecord":True,
+                "sourceIds":urls[:8], "evidence":visible,
+                "originalFunctions":functions,
+            })
+        if overlay_count != 16:
+            return []
+        condensed.append({
+            "gameId":str(leg["gameId"]),
+            "playerId":str(leg["playerId"]),
+            "player":leg["player"],
+            "stageOfGateRecords":matrix.get("stage","PROJECTED"),
+            "selectedOriginalGateReceiptsComplete":True,
+            "gateDetails":output,
+        })
+    return condensed
 
 
 def verified_export(root, date, run_id=None):
@@ -99,7 +239,16 @@ def verified_export(root, date, run_id=None):
             raise ValueError("Official frozen grade evidence is invalid")
     else:
         grade = None
+    excerpts = public_gate_evidence(run, matrix, legs)
+    if not excerpts:
+        print("::warning::Independent saved G18 card exists, but selected gate "
+              "excerpts could not be validated; preserving previous website.")
+        return None
     payload = {
+        "selectedGateEvidence": excerpts,
+        "selectedGateEvidenceRepresentation": "CONDENSED_EXCERPTS_OF_ACTUAL_SAVED_SELECTED_GATE_RECEIPTS",
+        "gameCount": len(public_pool(run)) if run_matches else None,
+        "slateGameIds": [x["gameId"] for x in public_pool(run)] if run_matches else [],
         "date": date,
         "stage": saved["stage"],
         "verified": True,
