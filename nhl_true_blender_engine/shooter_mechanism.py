@@ -81,39 +81,19 @@ def shooter_mechanism(player, release, slate_date=None):
     wrapper=player.get('shotMechanism') or {}
     data=wrapper.get('data') or {}
     rows=[]
-    raw_events=data.get('events',[])
-    audit={
-        'receiptAttached':bool(wrapper),
-        'attachedEventCount':len(raw_events) if isinstance(raw_events,list) else 0,
-        'attachedSourceType':data.get('sourceType'),
-        'attachedPlayerId':str(data.get('playerId') or ''),
-        'playerIdMatches':str(data.get('playerId'))==str(player.get('id')),
-        'wrapperHasSourceUrl':bool(wrapper.get('sourceUrl')),
-        'wrapperHasObservedAt':bool(wrapper.get('observedAt')),
-        'slateDateMatches':slate_date is None or data.get('slateDate')==slate_date,
-        'revalidatedEventCount':0,
-        'eventsWithOriginZones':0,
-        'selectedLaneMatchCount':0,
-        'eventValidationRejectedCount':0,
-    }
-    receipt_valid=(
-        data.get('sourceType') in (SOURCE_TYPE, MONEYPUCK_SOURCE_TYPE, MULTI_SOURCE_TYPE) and
-        audit['playerIdMatches'] and wrapper.get('observedAt') and
-        wrapper.get('sourceUrl') and audit['slateDateMatches'])
-    if receipt_valid:
-        # Revalidate each persisted observation, then expose the exact count
-        # at every handoff so the first point of loss is observable.
-        events=[{**e,'shooterId':e.get('playerId')} for e in raw_events
-                if isinstance(e,dict)] if isinstance(raw_events,list) else []
+    if (data.get('sourceType') in (SOURCE_TYPE, MONEYPUCK_SOURCE_TYPE, MULTI_SOURCE_TYPE) and
+            str(data.get('playerId'))==str(player.get('id')) and
+            wrapper.get('observedAt') and wrapper.get('sourceUrl') and
+            (slate_date is None or data.get('slateDate')==slate_date)):
+        # Revalidate the observations, including the strict pre-slate date and
+        # actor/source IDs. A summary count or copied archetype is insufficient.
+        events=[{**e,'shooterId':e.get('playerId')} for e in data.get('events',[])
+                if isinstance(e,dict)]
         try:
             checked=mechanism_events(events,player.get('id'),data['slateDate'])
         except (KeyError,ValueError):
             checked=[]
-        audit['revalidatedEventCount']=len(checked)
-        audit['eventValidationRejectedCount']=max(0,len(events)-len(checked))
-        audit['eventsWithOriginZones']=sum(bool(e.get('originZones')) for e in checked)
         rows=[e for e in checked if release.get('zone') in e['originZones']]
-        audit['selectedLaneMatchCount']=len(rows)
     types=sorted({e['shotType'] for e in rows})
     raw=player.get('release') or {}
     archetype=(raw.get('data') or {}).get('archetype')
@@ -130,7 +110,7 @@ def shooter_mechanism(player, release, slate_date=None):
         'archetype':('observed '+', '.join(types)+' release') if types else
                     archetype if explicit else None,
         'observedShotTypes':types,'selectedOrigin':release.get('zone'),
-        'ownMechanismEvents':rows,'handoffAudit':audit,
+        'ownMechanismEvents':rows,
         'sourceIds':sorted({e['sourceUrl'] for e in rows} |
                            ({raw['sourceUrl']} if explicit else set())),
         'sourceObservedAt':wrapper.get('observedAt') if rows else raw.get('observedAt'),
