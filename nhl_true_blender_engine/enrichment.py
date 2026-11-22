@@ -157,39 +157,101 @@ _KIND_FIELD_ALIASES = {
     },
 }
 
+def _canonical_rink_zone(value):
+    """Normalize exact rink-zone synonyms while keeping left/right distinct."""
+    if not isinstance(value,str):
+        return value
+    key=" ".join(value.casefold().replace("_"," ").replace("-"," ").split())
+    aliases={
+        "low slot":"LOW_SLOT","slot low":"LOW_SLOT",
+        "high slot":"HIGH_SLOT","slot high":"HIGH_SLOT",
+        "left circle":"L_CIRCLE","l circle":"L_CIRCLE",
+        "left faceoff circle":"L_CIRCLE","left face-off circle":"L_CIRCLE",
+        "right circle":"R_CIRCLE","r circle":"R_CIRCLE",
+        "right faceoff circle":"R_CIRCLE","right face-off circle":"R_CIRCLE",
+        "left point":"L_POINT","l point":"L_POINT",
+        "right point":"R_POINT","r point":"R_POINT",
+        "net front":"NET_FRONT","front of net":"NET_FRONT",
+        "crease":"CREASE","behind net":"BEHIND_NET",
+        "point":"POINT","blue line":"POINT",
+        "outside left":"OUTSIDE_L","outside l":"OUTSIDE_L",
+        "outside right":"OUTSIDE_R","outside r":"OUTSIDE_R",
+    }
+    return aliases.get(key,value)
+
+
+def _normalize_zone_mapping(value):
+    if not isinstance(value,dict):
+        return value
+    result={}
+    for zone,detail in value.items():
+        canonical=_canonical_rink_zone(zone)
+        # Never resolve two different source entries by choosing one.
+        if canonical in result and result[canonical] != detail:
+            return dict(value)
+        result[canonical]=detail
+    return result
+
+
 def _canonical_evidence_payload(kind, payload):
     """Canonicalize equivalent provider vocabulary without discarding raw wording."""
-    data = dict(payload or {})
-    aliases = dict(_COMMON_FIELD_ALIASES)
-    aliases.update(_KIND_FIELD_ALIASES.get(kind, {}))
-    for canonical, variants in aliases.items():
-        if data.get(canonical) is not None and data.get(canonical) != "":
+    data=dict(payload or {})
+    aliases=dict(_COMMON_FIELD_ALIASES)
+    aliases.update(_KIND_FIELD_ALIASES.get(kind,{}))
+    for canonical,variants in aliases.items():
+        if data.get(canonical) is not None and data.get(canonical)!="":
             continue
         for variant in variants:
-            value = data.get(variant)
-            if value is not None and value != "":
-                data[canonical] = value
+            value=data.get(variant)
+            if value is not None and value!="":
+                data[canonical]=value
                 break
-    if kind == "PLAYER_DEPLOYMENT":
-        data = _canonical_deployment_payload(data)
-    # Equivalent rink-area labels are normalized only for known exact terms.
-    for field in ("zone", "shotOrigin", "location", "area"):
-        value = data.get(field)
-        if isinstance(value, str):
-            normalized = " ".join(value.casefold().replace("_", " ").replace("-", " ").split())
-            zone_aliases = {
-                "high slot": "HIGH_SLOT", "slot high": "HIGH_SLOT",
-                "low slot": "LOW_SLOT", "slot low": "LOW_SLOT",
-                "left circle": "LEFT_CIRCLE", "left faceoff circle": "LEFT_CIRCLE",
-                "right circle": "RIGHT_CIRCLE", "right faceoff circle": "RIGHT_CIRCLE",
-                "net front": "NET_FRONT", "front of net": "NET_FRONT",
-                "crease": "CREASE", "behind net": "BEHIND_NET",
-                "point": "POINT", "blue line": "POINT",
-            }
-            if normalized in zone_aliases:
-                data.setdefault("canonical"+field[0].upper()+field[1:], zone_aliases[normalized])
-    return data
+    if kind=="PLAYER_DEPLOYMENT":
+        data=_canonical_deployment_payload(data)
 
+    # Normalize nested fields the original gates actually consume.
+    for field in ("zone","shotOrigin","selectedOrigin"):
+        if isinstance(data.get(field),str):
+            raw=data[field]; canonical=_canonical_rink_zone(raw)
+            if canonical!=raw:
+                data.setdefault("source"+field[0].upper()+field[1:],raw)
+                data[field]=canonical
+    for field in ("weakZones","strengthZones","zoneConcessions","zoneCounts"):
+        if isinstance(data.get(field),dict):
+            normalized=_normalize_zone_mapping(data[field])
+            if normalized!=data[field]:
+                data.setdefault("source"+field[0].upper()+field[1:],data[field])
+                data[field]=normalized
+    for field in ("greenWeakZones","redStrongZones","originZones"):
+        if isinstance(data.get(field),list):
+            data.setdefault("source"+field[0].upper()+field[1:],list(data[field]))
+            data[field]=[_canonical_rink_zone(x) for x in data[field]]
+    for field in ("allRoutes","routes","byZone"):
+        rows=data.get(field)
+        if isinstance(rows,list):
+            normalized=[]
+            for row in rows:
+                if not isinstance(row,dict):
+                    normalized.append(row); continue
+                item=dict(row)
+                if isinstance(item.get("zone"),str):
+                    item.setdefault("sourceZone",item["zone"])
+                    item["zone"]=_canonical_rink_zone(item["zone"])
+                normalized.append(item)
+            data[field]=normalized
+    events=data.get("events")
+    if isinstance(events,list):
+        normalized=[]
+        for row in events:
+            if not isinstance(row,dict):
+                normalized.append(row); continue
+            item=dict(row)
+            if isinstance(item.get("originZones"),list):
+                item.setdefault("sourceOriginZones",list(item["originZones"]))
+                item["originZones"]=[_canonical_rink_zone(x) for x in item["originZones"]]
+            normalized.append(item)
+        data["events"]=normalized
+    return data
 
 def ingest(con, record):
     if record.get('kind') not in KINDS:
