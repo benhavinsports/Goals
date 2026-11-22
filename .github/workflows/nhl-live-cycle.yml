@@ -35,6 +35,17 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           TRIGGER_EVENT: ${{ github.event_name }}
         run: PYTHONPATH=. python scripts/automatic_blender_cycle.py
+      - name: Prepare read-only original selected-player gate receipts
+        run: python -m scripts.refresh_selected_gate_exports
+      - name: Publish verified canonical Core to existing public NHL Pages
+        env:
+          PUBLIC_SITE_PUSH_TOKEN: ${{ secrets.PUBLIC_SITE_PUSH_TOKEN }}
+        run: |
+          python scripts/sync_public_core.py --date "$BLENDER_EXECUTED_DATE"
+        # The selection engine and canonical card remain valid even if the
+        # cross-repo publishing credential is not installed yet. A failed
+        # mirror is explicitly recorded as a step error, never a fake success.
+        continue-on-error: true
       - name: Preserve compact run outputs
         if: always()
         uses: actions/upload-artifact@v4
@@ -44,5 +55,6 @@ jobs:
             runs/
             state/site_runs/
             state/site_cards/
+            state/site_gates/
           if-no-files-found: warn
           retention-days: 30
