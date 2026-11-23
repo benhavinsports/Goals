@@ -51,6 +51,17 @@ def freeze_pregame_inputs(con, snapshot, slate_date, stage, cutoff, output_dir):
     if con.in_transaction:
         return {"status": "UNCOMMITTED_SOURCE_EVIDENCE",
                 "cannotCallThisFrozen": True}
+    # A source snapshot containing a pre-existing authoritative card is
+    # continuation evidence, NOT an independent first-issuance replay.
+    # Do not mislabel locked-card persistence as new scorer accuracy.
+    has_card_table=con.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='cards'"
+    ).fetchone()
+    if has_card_table and con.execute(
+        "SELECT 1 FROM cards WHERE slate_date=?", (slate_date,)
+    ).fetchone():
+        return {"status": "EXISTING_CANONICAL_CARD_CONTINUATION",
+                "cannotCallThisFreshHistoricalSelection": True}
     rows = con.execute(
         "SELECT source_url, observed_at, evidence_id FROM evidence "
         "WHERE slate_date=? ORDER BY observed_at, evidence_id",
