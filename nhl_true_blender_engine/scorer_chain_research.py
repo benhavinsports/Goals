@@ -97,3 +97,53 @@ def reconcile_scorer_chains(player_id, teammate_ids, player_events,
             "physical scoring route, not proof of tonight's scorer."
         ),
     }
+
+def observe_existing_gate_chain(player_id, scorer_goal_events, goalie_goal_events,
+                                teammate_ids=()):
+    """Use the *existing* G5 source receipts; never alter a gate verdict.
+
+    The two collections already passed source validation in the original
+    engine. This observation preserves event IDs and scorer/assister roles
+    for G5, G10, G10.5, G12, G15 and G17 diagnostics.
+    """
+    player_id = str(player_id)
+    teammates = {str(i) for i in teammate_ids}
+    matches = []
+    owned = []
+    feeder = []
+    for e in scorer_goal_events or []:
+        if not isinstance(e, dict):
+            continue
+        scorer = str(e.get("scorerId") or e.get("playerId") or "")
+        assists = {str(i) for i in (e.get("assistIds") or [])}
+        if scorer and scorer != player_id:
+            if player_id in assists:
+                feeder.append(e.get("eventId"))
+            continue
+        owned.append(e.get("eventId"))
+        for g in goalie_goal_events or []:
+            if not isinstance(g, dict):
+                continue
+            shot = str(e.get("shotType") or "").casefold().strip()
+            conceded_shot = str(g.get("shotType") or "").casefold().strip()
+            origins = {str(z).casefold().replace("_", " ").strip()
+                       for z in (e.get("originZones") or [])}
+            conceded_origin = str(g.get("shotOrigin") or "").casefold().replace("_", " ").strip()
+            if shot and shot == conceded_shot and conceded_origin in origins:
+                matches.append({
+                    "ownedGoalEventId": e.get("eventId") or e.get("sourceRecordId"),
+                    "goalieConcededEventId": g.get("eventId"),
+                    "playerId": player_id,
+                    "shotType": e.get("shotType"),
+                    "shotOrigin": g.get("shotOrigin"),
+                    "assistIds": sorted(assists),
+                    "sourceUrls": [x for x in (e.get("sourceUrl"), g.get("sourceUrl")) if x],
+                })
+    return {
+        "historicalOwnedGoalEventIds": owned,
+        "historicalFeederOnlyEventIds": feeder,
+        "physicalFinisherGoalieMatches": matches,
+        "teammateIdsForExistingG10_5": sorted(teammates - {player_id}),
+        "isObservationNotSelection": True,
+        "futureGoalProven": False,
+    }
