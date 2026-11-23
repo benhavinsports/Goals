@@ -168,9 +168,16 @@ def ingest_lineups(con, snapshot, date, stage, text, observed_at):
                 "observed_at": observed_at,
                 "payload": {"team": goalie["team"], "goalieName": goalie["name"],
                             "goalieId": matched["id"],
-                            "status": "CONFIRMED" if goalie["status"] == "CONFIRMED" else "EXPECTED",
+                            # A secondary provider's word "Confirmed" is a source claim,
+                            # not independent team confirmation. Keep this branch EXPECTED;
+                            # only preserve the provider's raw label as provenance. G0 must
+                            # not let this claim supersede an official NHL dated projection
+                            # or a genuinely first-hand confirmed starter receipt.
+                            "status": "EXPECTED",
                             "identityMatched": True,
                             "starterSourceStatus": goalie["status"],
+                            "sourceReportedStatus": goalie["status"],
+                            "notIndependentTeamConfirmation": True,
                             "note": "Secondary lineup report; not independent team confirmation"}
             })
             matched_goalie_reports += 1
