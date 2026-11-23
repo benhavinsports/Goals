@@ -65,7 +65,8 @@ PATCH_IDS = (
     'UTA-G105-G17-2026-11-08','PATCH-NOV12-G10.5-EXPLICIT-SEPARATION',
     'PATCH-NOV12-G0-GOALIE-BRANCH-INTEGRITY','PATCH-NOV12-G7-MAP-COVERAGE-INTEGRITY',
     'PATCH_NOV23_G0_LATEST_SAME_SOURCE_STATUS_V1',
-    'PATCH_NOV23_G10_5_SAME_LANE_ONLY_V1'
+    'PATCH_NOV23_G10_5_SAME_LANE_ONLY_V1',
+    'PATCH_NOV23_G4_MECHANISM_INDEPENDENT_OF_GOAL_LANE_V1'
 )
 GATE_PATCHES = {
     'G0':['PATCH_2026_11_05_EXECUTION_MATRIX_V1','PATCH-NOV12-G0-GOALIE-BRANCH-INTEGRITY',
@@ -73,7 +74,8 @@ GATE_PATCHES = {
     'G1':['PATCH_2026_11_05_EXECUTION_MATRIX_V1'],
     'G2':['PATCH_2026_11_05_EXECUTION_MATRIX_V1'],
     'G3':['PATCH-NOV12-G0-GOALIE-BRANCH-INTEGRITY'],
-    'G4':['PATCH_2026_11_05_EXECUTION_MATRIX_V1'],
+    'G4':['PATCH_2026_11_05_EXECUTION_MATRIX_V1',
+          'PATCH_NOV23_G4_MECHANISM_INDEPENDENT_OF_GOAL_LANE_V1'],
     'G5':['PATCH-NOV12-G0-GOALIE-BRANCH-INTEGRITY'],
     'G6':['PATCH_2026_11_05_EXECUTION_MATRIX_V1'],
     'G7':['PATCH-NOV12-G7-MAP-COVERAGE-INTEGRITY','PATCH_OFFICIAL_SCORERS_V1'],
@@ -541,14 +543,14 @@ def complete_roster(game, team):
     return list(unique.values())
 
 
-def player_releases(p):
+def player_releases(p, slate_date=None):
     b=p.get('release')
     if not receipt(b):return None
     data=b['data']
     if not (data.get('archetype') and data.get('zone') and isinstance(data.get('attempts'), int)
             and isinstance(data.get('ownedGoals'),int)):
         return None
-    mechanism=shooter_mechanism(p,data)
+    mechanism=shooter_mechanism(p,data,slate_date)
     return {**data,'mechanismReview':mechanism,
             **({'archetype':mechanism['archetype']} if mechanism['supported'] else {})}
 
@@ -1360,7 +1362,8 @@ def _finish_pool(games,game_pool,card,g16_receipt):
 
 def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
                     stopped_before_g10_5=None, defer_g18=False, stop_at_g10=False,
-                    g17_review=None, stop_at_g16=False, cross_game_g16=None):
+                    g17_review=None, stop_at_g16=False, cross_game_g16=None,
+                    slate_date=None):
     d={}; proof=[]; deficient=[]; eliminated=False; first_elimination_gate=None
     # Teammates who passed G0-G10 (see stopped_before_g10_5). Only these are
     # meaningful G10.5/G16 challengers, for the master gate and its overlay.
@@ -1374,7 +1377,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
                     or str(x['id']) not in eliminated_before]
     weak=goalie_profile['data'].get('weakZones',{})
     strong=goalie_profile['data'].get('strengthZones',{})
-    release=player_releases(player)
+    release=player_releases(player,slate_date)
     rec=reconcile_logs(player)
     # Immutable source observations; G7, G11 and overlays decide independently.
     shot_review=observed_own_shot_appearances(evidence_data(player.get('pressure')) or {})
@@ -1529,17 +1532,23 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'opposingGoalieBranchReviewed':direction_ok},
          source_ids=list(filter(None,[goalie_profile['sourceUrl'],
              goalie_profile['data'].get('goalieProfileSourceUrl')])))
-    # player_releases() already built the source-validated mechanism
-    # review from this slate's attached PLAYER_SHOT_MECHANISM receipt.
-    # Reuse that exact review; a second call with game.get('date') can compare
-    # a UTC schedule date to the ET slate receipt date and falsely empty it.
-    mechanism=(release or {}).get('mechanismReview') or {}
+    # G4 evaluates the player's own dated shot-release mechanism independently
+    # of whether EDGE has already supplied a goal-origin route. If a release
+    # profile exists, reuse its validated mechanism review. If it does not,
+    # read the independent PLAYER_SHOT_MECHANISM receipt directly. G5 still
+    # requires actual credited goals in the opposing goalie's weak zone.
+    mechanism=(release or {}).get('mechanismReview')
+    if mechanism is None:
+        mechanism=shooter_mechanism(player,{},slate_date)
     source_steps(['Step5','Step7'],[])
-    emit('G4',bool(release and mechanism.get('supported')),
-         {'archetype':mechanism.get('archetype'),
-          'ownRelease':release,'individualMechanismReview':mechanism},
-         source_ids=sorted(set([player.get('release',{}).get('sourceUrl','')]+
-                              mechanism.get('sourceIds',[]))))
+    mechanism_sources=mechanism.get('sourceIds',[]) if isinstance(mechanism,dict) else []
+    release_source=(player.get('release') or {}).get('sourceUrl')
+    emit('G4',bool(mechanism and mechanism.get('supported')),
+         {'archetype':mechanism.get('archetype') if mechanism else None,
+          'ownRelease':release,'releaseEvidenceAvailable':bool(release),
+          'individualMechanismReview':mechanism,
+          'G5OwnGoalieLaneAlignmentRemainsSeparate':True},
+         source_ids=sorted(set(filter(None,[release_source]+mechanism_sources))))
     # G5 owns the direct shooter-origin / opposing-goalie weak-area
     # comparison. A separately unresolved G9 defense route must not suppress
     # a real G0 goalie-lane overlap or make G5 repeat G9's decision.
@@ -3345,7 +3354,7 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
                     player,branch,match.get('coverage',{}).get(attacker)) for player in players]
                 stopped=stopped_before_g10_5([
                     evaluate_skater(match,attacker,x,players,branch,stage,
-                                     stop_at_g10=True)[0]
+                                     stop_at_g10=True,slate_date=date)[0]
                     for x in scoped_players])
                 for player,scoped in zip(players,scoped_players):
                     # No _g0SelectedDirection: these are NOT proposed Core
@@ -3354,7 +3363,7 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
                     candidate,trace=evaluate_skater(
                         match,attacker,scoped,players,branch,stage,
                         stopped_before_g10_5=stopped,
-                         g17_review=review_at_g17)
+                         g17_review=review_at_g17,slate_date=date)
                     if candidate['dispositions']['G0']['disposition']=='PASS' or candidate['complete']:
                         raise ValueError('G0 research cannot become a certified scorer')
                     research_id=f'G0_RESEARCH:{attacker}:{goalie_id}:{player["id"]}'
@@ -3409,13 +3418,13 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
                 for person in team_players]
             stopped=stopped_before_g10_5([
                 evaluate_skater(scoped,attack,person,team_players,goalie,stage,
-                                stop_at_g10=True)[0]
+                                stop_at_g10=True,slate_date=date)[0]
                 for person in scoped_players])
             for person in scoped_players:
                 early,_=evaluate_skater(
                     scoped,attack,person,team_players,goalie,stage,
                     stopped_before_g10_5=stopped,
-                    stop_at_g16=True,defer_g18=True)
+                    stop_at_g16=True,defer_g18=True,slate_date=date)
                 if early['preG17Qualified']:
                     pre_g17_qualified.append({
                         'game':preliminary_game,'attackTeam':attack,
@@ -3471,7 +3480,7 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
             # No G10.5/G16/G17 decisions are computed before the rivals are scoped.
             stopped=stopped_before_g10_5([
                 evaluate_skater(scoped_game,team,x,players,branch,stage,
-                                 stop_at_g10=True)[0]
+                                 stop_at_g10=True,slate_date=date)[0]
                 for x in scoped_players])
             for scoped in scoped_players:
                 # Bind the G0 direction receipt to every skater checked after
@@ -3480,7 +3489,8 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
                                               stopped_before_g10_5=stopped,defer_g18=True,
                                                g17_review=review_at_g17,
                                                cross_game_g16=g16_decisions.get(
-                                                   (str(match['id']),str(scoped['id']))))
+                                                   (str(match['id']),str(scoped['id']))),
+                                               slate_date=date)
                 records+=traces
                 deferred_g18.append((match,result))
                 stop=next((g for g in MASTER[:-1] if
