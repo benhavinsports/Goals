@@ -2285,8 +2285,8 @@ def _route_vector(ev):
         or type(defense.get('gameCount')) is not int
         or defense['gameCount']<=0):
         return None
-    basis='G9_OFFICIAL_GOALS_CONCEDED_VS_SAME_ORIGIN_PEER'
-    defensively_comparable={basis:goals/peer_median}
+    basis='G9_OFFICIAL_GOALS_CONCEDED_PER_GAME'
+    defensively_comparable={basis:goals}
     preferred=('NHL_EDGE_LEAGUE_SAVEPCTG_PERCENTILE'
                if 'NHL_EDGE_LEAGUE_SAVEPCTG_PERCENTILE' in goalie_methods
                else sorted(goalie_methods)[0])
@@ -2311,7 +2311,7 @@ def _g16_shared_method(a,b):
     """Retain the exact common goalie comparators and independent G9 method."""
     common=_g16_shared_methods(a,b)
     if not common:return None
-    return '+'.join(common)+'|G9_OFFICIAL_GOALS_CONCEDED_VS_SAME_ORIGIN_PEER'
+    return '+'.join(common)+'|G9_OFFICIAL_GOALS_CONCEDED_PER_GAME'
 
 
 def _dominates(a,b):
@@ -2322,7 +2322,7 @@ def _dominates(a,b):
     """
     common=_g16_shared_methods(a,b)
     if not common:return False
-    g9='G9_OFFICIAL_GOALS_CONCEDED_VS_SAME_ORIGIN_PEER'
+    g9='G9_OFFICIAL_GOALS_CONCEDED_PER_GAME'
     for method in common:
         va=(1-a[5][method],a[2][g9],a[3],a[4])
         vb=(1-b[5][method],b[2][g9],b[3],b[4])
@@ -2387,7 +2387,7 @@ def g16_cross_game_finalists(finalists, required):
         'retainedPlayerIds':[rows[i]['playerId'] for i in retained],
         'excludedPlayerIds':[rows[i]['playerId'] for i in excluded],
         'comparisonDimensions':['G0 NHL EDGE league or source-proven stable PBP peer save-percentile (never mixed)',
-            'G9 independent actual goals conceded relative to the SAME ORIGIN goal-concession peer sample',
+            'G9 independent actual goals conceded per game in the source-matched rink origin',
             'G0 goalie starter status (CONFIRMED > EXPECTED/PROJECTED)',
             'G6 deployment source status (CONFIRMED > PROJECTED)',
             'Historical goals/shots: context only; NEVER a fallback selection'],
