@@ -114,7 +114,11 @@ def observe_existing_gate_chain(player_id, scorer_goal_events, goalie_goal_event
     for e in scorer_goal_events or []:
         if not isinstance(e, dict):
             continue
-        # The official shooter_mechanism normalizer records the goal actor as\n        # playerId, not scorerId. This is a credited GOAL event, not a shot.\n        if e.get("type") != "goal":\n            continue\n        scorer = str(e.get("scorerId") or e.get("playerId") or "")
+        # Official normalized events record the goal actor as playerId.
+        # A shot without goal credit cannot establish scorer ownership.
+        if e.get("type") != "goal":
+            continue
+        scorer = str(e.get("scorerId") or e.get("playerId") or "")
         assists = {str(i) for i in (e.get("assistIds") or [])}
         if scorer != player_id:
             if player_id in assists:
