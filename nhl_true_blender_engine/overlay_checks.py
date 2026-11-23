@@ -142,7 +142,10 @@ def independent_overlay(game,attacker,player,teammates,goalie,release,
          'individualMechanismReview':mechanism,
          'directOwnShotOrigin':zone,'goalieVulnerableAreas':sorted(weak),
          'sourceTaggedBeforeFinalPick':True}
-    emit('Step7',bool(own_mechanism and zone_match),tag,
+    # Step7 tags the shooter's OWN observed mechanism independently of the
+    # opposing-goalie zone comparison, which belongs to G5 / Step3. Do not
+    # duplicate G5 as a hidden G4 archetype veto.
+    emit('Step7',bool(own_mechanism),tag,
          sorted(set(src(raw_release,goalie)+mechanism['sourceIds'])))
     shifts=cov.get('shiftByShift') or cov.get('defensiveShiftEvents')
     # Step 8's original scope is independent TEAM defensive shift coverage.
