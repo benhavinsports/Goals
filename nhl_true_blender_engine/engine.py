@@ -2192,7 +2192,11 @@ def finalist_route_evidence(item):
     attack=item.get('attackTeam')
     coverage=(item['game'].get('coverage') or {}).get(attack)
     coverage_data=evidence_data(coverage) or {}
-    context=(item['game'].get('goaliePeerContexts') or {}).get(goalie_id)
+    # A separately recovered historical G16-only peer receipt must not
+    # retroactively alter the prior goalie-first G0 direction. In live runs,
+    # the ordinary source-backed goalie peer context remains available.
+    context=((item['game'].get('g16GoaliePeerContexts') or {}).get(goalie_id)
+             or (item['game'].get('goaliePeerContexts') or {}).get(goalie_id))
     peer_data=evidence_data(context) or {}
     if str(peer_data.get('goalieId'))!=goalie_id:
         context=None;peer_data={}
