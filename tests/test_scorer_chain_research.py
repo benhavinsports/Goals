@@ -37,10 +37,10 @@ def test_postcutoff_and_nonmatching_goalie_events_do_not_match():
 
 def test_existing_gate_observation_never_claims_unattributed_goal():
     from nhl_true_blender_engine.scorer_chain_research import observe_existing_gate_chain
-    own = [{**BASE, "eventId": "missing-owner", "originZones": ["slot"]},
-           {**BASE, "eventId": "other-scorer", "scorerId": "22",
+    own = [{**BASE, "eventId": "missing-owner", "type": "goal", "originZones": ["slot"]},
+           {**BASE, "eventId": "other-scorer", "type": "goal", "scorerId": "22",
             "assistIds": ["11"], "originZones": ["slot"]},
-           {**BASE, "eventId": "owned", "scorerId": "11",
+           {**BASE, "eventId": "owned", "type": "goal", "scorerId": "11",
             "assistIds": ["22"], "originZones": ["slot"]}]
     goalie = [{**BASE, "eventId": "goalie", "shotOrigin": "slot"}]
     result = observe_existing_gate_chain("11", own, goalie, ["22"])
@@ -48,3 +48,15 @@ def test_existing_gate_observation_never_claims_unattributed_goal():
     assert result["historicalFeederOnlyEventIds"] == ["other-scorer"]
     assert len(result["physicalFinisherGoalieMatches"]) == 1
     assert result["futureGoalProven"] is False
+
+
+def test_official_normalized_player_id_is_credited_goal_owner():
+    from nhl_true_blender_engine.scorer_chain_research import observe_existing_gate_chain
+    goal = {**BASE, "type": "goal", "playerId": "11",
+            "eventId": "official-goal", "originZones": ["slot"]}
+    shot = {**BASE, "type": "shot-on-goal", "playerId": "11",
+            "eventId": "shot-only", "originZones": ["slot"]}
+    conceded = {**BASE, "eventId": "goalie-concession", "shotOrigin": "slot"}
+    result = observe_existing_gate_chain("11", [goal, shot], [conceded])
+    assert result["historicalOwnedGoalEventIds"] == ["official-goal"]
+    assert len(result["physicalFinisherGoalieMatches"]) == 1
