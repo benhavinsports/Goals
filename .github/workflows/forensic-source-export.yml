@@ -1,4 +1,4 @@
-name: Forensic source snapshot export (research branch only)
+name: Forensic exact G16 branch source export (research only)
 on:
   push:
     branches:
@@ -20,7 +20,7 @@ jobs:
       - name: Checkout merged scorer repair
         uses: actions/checkout@v4
         with:
-          ref: db9cf351694187e562d4ea23b9979b078efb5b28
+          ref: cf9c399b0f2b9301fcb2d211fa2e57b56d20f182
           path: repaired
           persist-credentials: false
       - name: Package only source, never credentials or historical data
@@ -30,7 +30,7 @@ jobs:
           sha256sum scorer-source-pair.tar.gz > scorer-source-pair.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: scorer-source-pair
+          name: scorer-source-pair-g16
           path: |
             scorer-source-pair.tar.gz
             scorer-source-pair.sha256
