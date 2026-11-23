@@ -3687,6 +3687,49 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
         candidate['dispositions']['G18']={'disposition':disposition,'details':proof}
         candidate['complete']=disposition=='PASS'
         records.append(gate_record(match,key[1],'G18',disposition,proof,urls))
+    # Full source-roster reconciliation is deliberately separate from
+    # source-certified G18 selection. Both G0 attack directions are counted
+    # and every uncovered official ID remains visible, including late recalls.
+    canonical_seen={(str(row['gameId']),str(row['playerId']))
+                    for row in records if row['gate']=='G0' and
+                    not str(row['playerId']).startswith((
+                        'GOALIE_DIRECTION:', 'G0_RESEARCH:'))}
+    researched_seen={(str(row['gameId']),
+                      str((row.get('details') or {}).get('actualOfficialPlayerId')))
+                     for row in records if row['gate']=='G0' and
+                     str(row['playerId']).startswith('G0_RESEARCH:') and
+                     (row.get('details') or {}).get('actualOfficialPlayerId') is not None}
+    expected_official=[]
+    missing_rosters=[]
+    for match in games:
+        if _is_game_started(match,now):
+            continue
+        for team in (match['away'],match['home']):
+            wrapper=(match.get('rosters') or {}).get(team)
+            if not receipt(wrapper):
+                missing_rosters.append({'gameId':str(match['id']),'team':team})
+                continue
+            expected_official.extend(
+                (str(match['id']),team,str(person['id']))
+                for person in complete_roster(match,team))
+    untraced=[{'gameId':gid,'team':team,'playerId':pid}
+              for gid,team,pid in expected_official
+              if (gid,pid) not in canonical_seen and
+                 (gid,pid) not in researched_seen]
+    full_population_receipt={
+        'allOfficialEligibleRosterSkaters':len(expected_official),
+        'officialTeamRostersMissing':missing_rosters,
+        'canonicalGateTraced':sum((gid,pid) in canonical_seen
+                                  for gid,team,pid in expected_official),
+        'G0ResearchOnlyTraced':sum(
+            (gid,pid) not in canonical_seen and (gid,pid) in researched_seen
+            for gid,team,pid in expected_official),
+        'officialRosterSkatersWithNoG0ToG18Trace':len(untraced),
+        'untracedExamples':untraced[:40],
+        'fullSourcePopulationTraced':not missing_rosters and not untraced,
+        'researchOnlyNeverCoreEligible':True,
+        'countsArePrePuckEligibleTeamRostersNotConfirmedDressed':True,
+    }
     # Exactly one authoritative row for every original gate per skater.
     # Only the true final Core recipients are allowed a G18 PASS.
     frozen_g0_game_ids={str(g['id']) for g in games if _is_game_started(g,now)}
@@ -3788,6 +3831,7 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
                 x['masterAndOverlayChecks'] for x in opposite_direction_analyses),
             'oppositeG0ResearchNeverEligibleForCore':True,
             'oppositeG0ResearchExamples':opposite_direction_analyses[:20],
+            'fullOfficialRosterDecisionCoverage':full_population_receipt,
             # Count G0-G17 game survivors independently of whether G18
             # can classify their final scoring path. Pathless survivors stay
             # visible but are not included in the Core finalist pool.
