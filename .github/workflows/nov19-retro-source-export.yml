@@ -1,0 +1,27 @@
+name: Nov19 retrospective source recovery research only
+on:
+  push:
+    branches: [research/nov19-source-reconstruction]
+    paths:
+      - ".github/workflows/nov19-retro-source-export.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  historical-research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Retrieve historical source events before Nov19 only
+        run: python scripts/research_nov19_source_fetch.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nov19-retrospective-source-events
+          path: historical-source-backfill/
+          retention-days: 7
+          if-no-files-found: error
