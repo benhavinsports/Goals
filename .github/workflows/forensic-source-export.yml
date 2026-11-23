@@ -1,0 +1,38 @@
+name: Forensic source snapshot export (research branch only)
+on:
+  push:
+    branches:
+      - audit/scorer-fidelity-frozen-replay-20261123
+    paths:
+      - .github/workflows/forensic-source-export.yml
+permissions:
+  contents: read
+jobs:
+  source-pair:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pre-repair baseline
+        uses: actions/checkout@v4
+        with:
+          ref: 861d1823a380f011a9828f323663051ea419b2f5
+          path: old
+          persist-credentials: false
+      - name: Checkout merged scorer repair
+        uses: actions/checkout@v4
+        with:
+          ref: db9cf351694187e562d4ea23b9979b078efb5b28
+          path: repaired
+          persist-credentials: false
+      - name: Package only source, never credentials or historical data
+        shell: bash
+        run: |
+          tar --exclude='.git' -czf scorer-source-pair.tar.gz old repaired
+          sha256sum scorer-source-pair.tar.gz > scorer-source-pair.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scorer-source-pair
+          path: |
+            scorer-source-pair.tar.gz
+            scorer-source-pair.sha256
+          retention-days: 3
+          if-no-files-found: error
