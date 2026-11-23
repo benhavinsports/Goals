@@ -587,8 +587,18 @@ def release_matched_to_g0_target(player,goalie_profile,defensive_coverage=None):
     # A player's documented GOALS in the goalie's conceded-goal origin are
     # the scorer alignment. Defensive shot-volume classifications are reviewed
     # independently at G9 and cannot select or suppress the scoring lane.
-    jointly_sourced=[]
-    considered=matching
+    # Only independent G9 goal-concession receipts can support a route.
+    # Shot-volume alone is not evidence that a defender concedes goals.
+    concessions=defense.get('zoneConcessions') or {}
+    red=set(defense.get('redStrongZones') or [])
+    jointly_sourced=[r for r in matching if r['zone'] not in red
+                     and isinstance(concessions.get(r['zone']),dict)
+                     and concessions[r['zone']].get('independentGoalConcessionReview') is True]
+    # For multiple goalie-weak origins, compare only routes also supported
+    # by independent G9 goal concessions; retain unresolved routes in audit.
+    # A single goalie-aligned route still proceeds to the separate G9 gate.
+    considered=(jointly_sourced if len(matching)>1 and jointly_sourced
+                else matching)
     # Selecting from multiple goalie-and-defense viable origins by historic
     # goal count is not a TONIGHT decision. A sole verified route is enough;
     # otherwise every alternative must be defeated by source-comparable
