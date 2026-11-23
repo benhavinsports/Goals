@@ -5,7 +5,7 @@ no historical or live Core is predetermined by these unit tests.
 """
 import unittest
 from nhl_true_blender_engine.engine import (
-    _route_vector, _dominates, _g16_shared_method, g16_cross_game_finalists)
+    _route_vector, _dominates, _g16_shared_method, finalist_route_evidence,\n    g16_cross_game_finalists)
 
 
 def comparable_ev(goalie_rank, def_goals, def_peer, source_population='dated-PBP-cohort',
@@ -68,6 +68,19 @@ def item(game_id,pid,pct,goals,peer):
 
 
 class G16EvidenceFidelityTests(unittest.TestCase):
+    def test_g16_only_supplement_does_not_rewrite_g0_source_context(self):
+        record=item('game-A','a',.1,.6,.5)
+        game=record['game']
+        original_context=game['goaliePeerContexts']
+        game['g16GoaliePeerContexts']={'ag':original_context['ag']}
+        game['goaliePeerContexts']={}
+        ev=finalist_route_evidence(record)
+        self.assertEqual(ev['independentGoaliePbpPeerPopulationId'],
+                         'dated-PBP-cohort')
+        self.assertTrue(ev['independentGoaliePbpPeerPopulationStable'])
+        self.assertEqual(game['goaliePeerContexts'],{})
+        self.assertEqual(record['targetGoalie']['data']['goalieId'],'ag')
+
     def test_below_peer_defense_is_measured_not_missing(self):
         observed=comparable_ev(.26,.2,.21,edge_rank=.26)
         observed['opponentDefenseZone']['positiveConcessionBases']=[]
