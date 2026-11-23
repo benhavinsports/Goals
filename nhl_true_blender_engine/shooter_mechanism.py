@@ -67,6 +67,7 @@ def mechanism_events(events, player_id, slate_date):
             'sourceRecordId':source_id if provider==MONEYPUCK_SOURCE_TYPE else None,
             'sourceIdentityIsDatasetRecordNotNhlEventId':provider==MONEYPUCK_SOURCE_TYPE,
             'sourceType':provider,
+            'providerGameId':event.get('providerGameId') if provider==MONEYPUCK_SOURCE_TYPE else None,
             'date':played.isoformat(),'type':event['type'],'shotType':shot,
             'x':event.get('x'),'y':event.get('y'),'originZones':zones,
             'period':event.get('period'),'timeInPeriod':event.get('timeInPeriod'),
@@ -114,7 +115,14 @@ def shooter_mechanism(player, release, slate_date=None):
     # Independently credited goals are stronger finishing evidence than
     # shot-type counts. Preserve shot actions and GOAL actions separately;
     # never infer shot quality, puck-entry location or setup independence.
-    goal_events=[e for e in rows if e['type']=='goal']
+    # Only NHL official PBP identifies a credited goal in this independent
+    # mechanism review. A MoneyPuck GOAL is useful corroborating shot-action
+    # evidence, never an additional official goal for the same scorer.
+    # Keep both provider records; do not combine them as two goal credits.
+    goal_events=[e for e in rows if e['type']=='goal'
+                 and e['sourceType']==SOURCE_TYPE]
+    additional_provider_goals=[e for e in rows if e['type']=='goal'
+                               and e['sourceType']==MONEYPUCK_SOURCE_TYPE]
     own_goal_types=sorted({e['shotType'] for e in goal_events})
     selected_zone=release.get('zone')
     selected_lane_goals=[e for e in goal_events
@@ -122,6 +130,8 @@ def shooter_mechanism(player, release, slate_date=None):
     return {
         'ownCreditedShotTypeGoals':goal_events,
         'ownCreditedGoalShotTypes':own_goal_types,
+        'additionalProviderGoalEventObservations':additional_provider_goals,
+        'MoneyPuckShotActionsCannotDoubleCountOfficialGoals':True,
         'selectedGoalieWeakLaneOwnGoalEvents':selected_lane_goals,
         'selectedGoalieWeakLaneOwnGoalEventCount':len(selected_lane_goals),
         'mechanismGoalLinkIsEventLevel':True,

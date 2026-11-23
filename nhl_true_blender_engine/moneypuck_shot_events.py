@@ -46,17 +46,40 @@ def normalize_moneypuck_rows(
     """Normalize source shot rows without inventing event dates or player IDs."""
     target_game_ids = {str(x) for x in target_game_ids}
     target_player_ids = {str(x) for x in target_player_ids}
+    # MoneyPuck's season CSV uses shortened five-digit game IDs such as
+    # "20156"; NHL's official schedule uses "2026020156". Resolve ONLY
+    # against the actual independently fetched pre-slate NHL schedule.
+    # A missing or ambiguous source ID is never guessed or promoted.
+    shortened_official_ids = {}
+    for official_id in target_game_ids:
+        if (official_id in game_dates and len(official_id) == 10
+                and official_id.isdigit() and official_id[4:6] in ('02', '03')):
+            shortened_official_ids.setdefault(str(int(official_id[4:])),set()).add(official_id)
     output = {}
     seen = set()
+    source_game_id_resolutions = {"short_provider_id_joined":0,
+                                  "full_official_id_matched":0,
+                                  "ambiguous_provider_id":0}
     rejected = {"unknown_game": 0, "future_or_slate_game": 0,
                 "outside_player_pool": 0, "unusable_shot_type": 0,
                 "unmapped_event": 0, "missing_coordinates": 0}
 
     for row_number, row in enumerate(rows, start=1):
-        gid = str(row.get("game_id") or "").strip()
+        provider_gid = str(row.get("game_id") or "").strip()
+        gid = provider_gid
         if gid not in target_game_ids:
-            rejected["unknown_game"] += 1
-            continue
+            matches = (shortened_official_ids.get(provider_gid,set())
+                       if provider_gid.isdigit() and len(provider_gid) in (5,6)
+                       else set())
+            if len(matches) != 1:
+                rejected["unknown_game"] += 1
+                if len(matches) > 1:
+                    source_game_id_resolutions["ambiguous_provider_id"] += 1
+                continue
+            gid = next(iter(matches))
+            source_game_id_resolutions["short_provider_id_joined"] += 1
+        else:
+            source_game_id_resolutions["full_official_id_matched"] += 1
         played = str(game_dates.get(gid) or "")
         if not played or played >= slate_date:
             rejected["future_or_slate_game"] += 1
@@ -112,6 +135,8 @@ def normalize_moneypuck_rows(
             "playerId": pid,
             "shooterId": pid,
             "gameId": gid,
+            "providerGameId": provider_gid,
+            "providerGameIdResolvedOnlyAgainstNhlSchedule": True,
             "sourceRecordId": source_record_id,
             "date": played,
             "type": event_type,
@@ -132,6 +157,8 @@ def normalize_moneypuck_rows(
         "normalizedEvents": sum(len(v) for v in output.values()),
         "playersWithEvents": len(output),
         "rejectedRows": rejected,
+        "gameIdResolution": source_game_id_resolutions,
+        "shortProviderIdsNotGuessedWithoutOfficialSchedule": True,
         "sourceType": SOURCE_TYPE,
         "sourcePage": SOURCE_PAGE,
         "sourceUrl": source_url,
