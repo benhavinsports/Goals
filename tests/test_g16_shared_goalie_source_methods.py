@@ -5,7 +5,8 @@ no historical or live Core is predetermined by these unit tests.
 """
 import unittest
 from nhl_true_blender_engine.engine import (
-    _route_vector, _dominates, _g16_shared_method, finalist_route_evidence,\n    g16_cross_game_finalists)
+    _route_vector, _dominates, _g16_shared_method, finalist_route_evidence,
+    g16_cross_game_finalists)
 
 
 def comparable_ev(goalie_rank, def_goals, def_peer, source_population='dated-PBP-cohort',
