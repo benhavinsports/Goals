@@ -399,9 +399,19 @@ async def collect_goalie_pbp_fallback(client,con,snapshot,date,stage,max_games=1
                     peer_counts=reference_stats if fixed_cohort else None)
                     if pid in target_only else None)
                 if derived and derived["fullySourceComparedAreas"]>0:
+                    # The comparison cohort is stable ONLY when sourced from
+                    # the independently collected league-wide pre-slate PBP
+                    # set, never from today's projected starter collection.
+                    # Carry the same identity/proof to the peer receipt and
+                    # every observed vulnerable area, before it is persisted.
+                    for zone_row in derived.get("weakZones",{}).values():
+                        zone_row["samplePeerPopulationId"]=population
+                        zone_row["samplePeerPopulationStable"]=fixed_cohort
                     peer={**derived,"team":team,"goalieId":pid,
                           "status":branch["data"]["status"],
                           "samplePeerPopulationId":population,
+                          "samplePeerPopulationStable":fixed_cohort,
+                          "peerPopulationIndependentOfProjectedStarters":fixed_cohort,
                           "historicalSampleAsOf":date,
                           "peerSampleNeverLeagueEDGEPercentile":True,
                           "sourceGameIds":derived["sample"]["historicalGameIds"]}

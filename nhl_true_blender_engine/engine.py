@@ -2174,22 +2174,38 @@ def verify_complete_matrix(games, records, scan, now=None, selected_directions=N
 _STATUS_LEVEL={'CONFIRMED':2,'EXPECTED':1,'PROJECTED':1}
 
 
-def finalist_route_evidence(item):
-    """Carry THIS game's goalie, defense and scorer-route evidence into G16.
+def _g16_zone_name(value):
+    """Normalize exact same source rink-origin names, not a new scoring area."""
+    return str(value or '').strip().casefold().replace('_',' ').replace('-',' ')
 
-    Historical own goals and shots remain visible as source-backed finishing
-    context. When both opponent-specific matchup indicators are available,
-    they—not old scoring totals—determine cross-game separation.
+
+def finalist_route_evidence(item):
+    """Carry original G0 goalie and separate source-reviewed G9/G16 contexts.
+
+    Peer PBP never replaces a starter, the G0 target, or an NHL EDGE sample.
     """
     cand=item['candidate']; release=cand.get('release') or {}
     goalie=(item.get('targetGoalie') or {}).get('data') or {}
+    goalie_id=str(goalie.get('goalieId') or '')
     dep=evidence_data(cand['player'].get('deployment')) or {}
     zone=release.get('zone')
     attack=item.get('attackTeam')
     coverage=(item['game'].get('coverage') or {}).get(attack)
     coverage_data=evidence_data(coverage) or {}
+    # A separately recovered historical G16-only peer receipt must not
+    # retroactively alter the prior goalie-first G0 direction. In live runs,
+    # the ordinary source-backed goalie peer context remains available.
+    context=((item['game'].get('g16GoaliePeerContexts') or {}).get(goalie_id)
+             or (item['game'].get('goaliePeerContexts') or {}).get(goalie_id))
+    peer_data=evidence_data(context) or {}
+    if str(peer_data.get('goalieId'))!=goalie_id:
+        context=None;peer_data={}
+    peer_zone=next((value for name,value in
+                    (peer_data.get('weakZones') or {}).items()
+                    if _g16_zone_name(name)==_g16_zone_name(zone)),None)
     return {
         'gameId':str(item['game']['id']),
+        'slateDate':item['game'].get('date'),
         'playerId':str(cand['player']['id']),
         'player':cand['player'].get('name'),
         'routeZone':zone,
@@ -2199,6 +2215,12 @@ def finalist_route_evidence(item):
         'opponentDefenseZone':(coverage_data.get('zoneConcessions') or {}).get(zone),
         'goalieSamplePeerPopulationId':goalie.get('samplePeerPopulationId'),
         'goalieSamplePeerPopulationStable':goalie.get('samplePeerPopulationStable'),
+        'independentGoaliePbpPeerZone':peer_zone,
+        'independentGoaliePbpPeerPopulationId':peer_data.get('samplePeerPopulationId'),
+        'independentGoaliePbpPeerPopulationStable':peer_data.get('samplePeerPopulationStable'),
+        'independentGoaliePbpPeerSourceUrl':context.get('sourceUrl') if receipt(context) else None,
+        'independentGoaliePbpPeerSourceEvidenceId':context.get('evidenceId') if receipt(context) else None,
+        'independentGoaliePbpPeerSampleAsOf':peer_data.get('historicalSampleAsOf'),
         'goalieProfileSourceUrl':(item.get('targetGoalie') or {}).get('sourceUrl'),
         'defensiveCoverageSourceUrl':coverage.get('sourceUrl') if receipt(coverage) else None,
         'goalieStatus':goalie.get('status'),
@@ -2207,84 +2229,107 @@ def finalist_route_evidence(item):
 
 
 def _route_vector(ev):
-    """G16 compares opponent vulnerability only within identical peer methods.
+    """Preserve each genuine goalie peer method as separately comparable.
 
-    NHL EDGE league percentiles are NOT equivalent to locally measured
-    NHL PBP peer percentiles. PBP comparison requires the same independently
-    sourced, fixed pregame population; the collector must retain its ID.
-    G9 source-positive actual goals conceded in the shooter-matched area
-    determine the defensively exposed scoring route; shot volume is context.
+    Independent G9 goal concessions below peer median are still measured
+    defense evidence, never an 'unknown' source or an invented G9 elimination.
+    Cross-zone comparisons use the same region's sourced goal peer baseline.
+    Shot attempts never enter the recipient comparison.
     """
     goalie=ev.get('opponentGoalieZone') or {}
     defense=ev.get('opponentDefenseZone') or {}
-    league=goalie.get('leagueSavePctgPercentile')
-    sample=goalie.get('samplePeerSavePctgPercentile')
-    gshots=goalie.get('shotsAgainst')
-    ggoals=goalie.get('goalsAgainst')
+    gshots=goalie.get('shotsAgainst');ggoals=goalie.get('goalsAgainst')
     if (type(gshots) is not int or gshots<20 or type(ggoals) is not int
             or not 0<=ggoals<=gshots
             or not ev.get('goalieProfileSourceUrl')
             or not ev.get('defensiveCoverageSourceUrl')):
         return None
+    goalie_methods={}
+    league=goalie.get('leagueSavePctgPercentile')
     if type(league) in (int,float) and 0<=league<=1:
-        goalie_method='NHL_EDGE_LEAGUE_SAVEPCTG_PERCENTILE'
-        percentile=league
-    elif (type(sample) in (int,float) and 0<=sample<=1
-          and type(goalie.get('peerGoaliesSampled')) is int
-          and goalie['peerGoaliesSampled']>=4
-          and ev.get('goalieSamplePeerPopulationStable') is True
-          and ev.get('goalieSamplePeerPopulationId')):
-        goalie_method=('OFFICIAL_PBP_STABLE_PEERS:'+
-                       str(ev['goalieSamplePeerPopulationId']))
-        percentile=sample
-    else:
-        return None
-    # The original Blender scores GOALS, not shot volume. Reuse G9's
-    # already sourced opponent GOALS CONCEDED by the selected origin and
-    # its like-for-like historical peer baseline. Do not convert on-net
-    # shots or misses into a scorer edge at cross-game separation.
-    methods=defense.get('positiveConcessionBases') or []
+        goalie_methods['NHL_EDGE_LEAGUE_SAVEPCTG_PERCENTILE']=league
+    sample=goalie.get('samplePeerSavePctgPercentile')
+    if (type(sample) in (int,float) and 0<=sample<=1
+        and type(goalie.get('peerGoaliesSampled')) is int
+        and goalie['peerGoaliesSampled']>=4
+        and ev.get('goalieSamplePeerPopulationStable') is True
+        and ev.get('goalieSamplePeerPopulationId')):
+        goalie_methods['OFFICIAL_PBP_STABLE_PEERS:'+str(
+            ev['goalieSamplePeerPopulationId'])]=sample
+    peer=ev.get('independentGoaliePbpPeerZone') or {}
+    src=ev.get('independentGoaliePbpPeerSourceUrl')
+    src_sample=peer.get('samplePeerSavePctgPercentile')
+    if (isinstance(peer,dict)
+        and ev.get('independentGoaliePbpPeerPopulationStable') is True
+        and ev.get('independentGoaliePbpPeerPopulationId')
+        and ev.get('independentGoaliePbpPeerSampleAsOf')==ev.get('slateDate')
+        and isinstance(src,str) and src.startswith('https://')
+        and type(peer.get('shotsAgainst')) is int
+        and peer['shotsAgainst']>=20
+        and type(peer.get('goalsAgainst')) is int
+        and 0<peer['goalsAgainst']<=peer['shotsAgainst']
+        and type(peer.get('peerGoaliesSampled')) is int
+        and peer['peerGoaliesSampled']>=4
+        and type(src_sample) in (int,float) and 0<=src_sample<=1):
+        goalie_methods['OFFICIAL_PBP_STABLE_PEERS:'+str(
+            ev['independentGoaliePbpPeerPopulationId'])]=src_sample
+    if not goalie_methods:return None
     goals=defense.get('goalsAgainstPerGame')
-    peer=defense.get('peerMedianGoalsAgainstPerGame')
+    peer_median=defense.get('peerMedianGoalsAgainstPerGame')
     if (defense.get('independentGoalConcessionReview') is not True
-        or 'GOALS_AGAINST_PEER' not in methods
         or type(goals) not in (int,float)
-        or type(peer) not in (int,float)
-        or not (goals>peer>=0)):
+        or type(peer_median) not in (int,float)
+        or not (goals>=0 and peer_median>0)
+        or type(defense.get('goalsAgainst')) is not int
+        or defense['goalsAgainst']<0
+        or type(defense.get('gameCount')) is not int
+        or defense['gameCount']<=0):
         return None
-    available={'G9_OFFICIAL_GOALS_CONCEDED_PER_GAME':goals}
-    return (goalie_method+'|G9_OFFICIAL_GOALS_CONCEDED_PER_GAME',
-            1-percentile,available,
+    basis='G9_OFFICIAL_GOALS_CONCEDED_PER_GAME'
+    defensively_comparable={basis:goals}
+    preferred=('NHL_EDGE_LEAGUE_SAVEPCTG_PERCENTILE'
+               if 'NHL_EDGE_LEAGUE_SAVEPCTG_PERCENTILE' in goalie_methods
+               else sorted(goalie_methods)[0])
+    return (preferred+'|'+basis,1-goalie_methods[preferred],defensively_comparable,
             _STATUS_LEVEL.get(ev['goalieStatus'],0),
-            _STATUS_LEVEL.get(ev['deploymentStatus'],0))
+            _STATUS_LEVEL.get(ev['deploymentStatus'],0),goalie_methods)
+
+
+def _g16_shared_methods(a,b):
+    if not a or not b or len(a)<6 or len(b)<6:
+        return []
+    if not isinstance(a[5],dict) or not isinstance(b[5],dict):
+        return []
+    if not isinstance(a[2],dict) or not isinstance(b[2],dict):
+        return []
+    if not (set(a[2]) & set(b[2])):
+        return []
+    return sorted(set(a[5]) & set(b[5]))
 
 
 def _g16_shared_method(a,b):
-    """One compatible goalie peer population and one COMMON G9 method."""
-    if not a or not b:
-        return None
-    goalie_a=a[0].split('|',1)[0]
-    goalie_b=b[0].split('|',1)[0]
-    if goalie_a!=goalie_b or not isinstance(a[2],dict) or not isinstance(b[2],dict):
-        return None
-    common=set(a[2]) & set(b[2])
-    return ('G9_OFFICIAL_GOALS_CONCEDED_PER_GAME'
-            if 'G9_OFFICIAL_GOALS_CONCEDED_PER_GAME' in common else None)
+    """Retain the exact common goalie comparators and independent G9 method."""
+    common=_g16_shared_methods(a,b)
+    if not common:return None
+    return '+'.join(common)+'|G9_OFFICIAL_GOALS_CONCEDED_PER_GAME'
 
 
 def _dominates(a,b):
-    """Only source-comparable, source-positive goalie+defense dimensions.
+    """No invented ranking: require stronger route in EVERY shared method.
 
-    Compare only independently verified actual defensive GOALS conceded in
-    the matched rink origin. Shot attempts cannot manufacture domination.
+    A source family present on only one side cannot defeat the other; when
+    EDGE and fixed PBP are BOTH shared, contradictory rankings cannot decide.
     """
-    method=_g16_shared_method(a,b)
-    if method is None:
-        return False
-    va=(a[1],a[2][method],a[3],a[4])
-    vb=(b[1],b[2][method],b[3],b[4])
-    return all(x>=y for x,y in zip(va,vb)) and any(
-        x>y for x,y in zip(va,vb))
+    common=_g16_shared_methods(a,b)
+    if not common:return False
+    g9='G9_OFFICIAL_GOALS_CONCEDED_PER_GAME'
+    for method in common:
+        va=(1-a[5][method],a[2][g9],a[3],a[4])
+        vb=(1-b[5][method],b[2][g9],b[3],b[4])
+        if not (all(x>=y for x,y in zip(va,vb)) and
+                any(x>y for x,y in zip(va,vb))):
+            return False
+    return True
 
 
 def g16_cross_game_finalists(finalists, required):
@@ -2342,7 +2387,7 @@ def g16_cross_game_finalists(finalists, required):
         'retainedPlayerIds':[rows[i]['playerId'] for i in retained],
         'excludedPlayerIds':[rows[i]['playerId'] for i in excluded],
         'comparisonDimensions':['G0 NHL EDGE league or source-proven stable PBP peer save-percentile (never mixed)',
-            'G9 independently reviewed actual GOALS conceded per game by source-matched rink origin',
+            'G9 independent actual goals conceded per game in the source-matched rink origin',
             'G0 goalie starter status (CONFIRMED > EXPECTED/PROJECTED)',
             'G6 deployment source status (CONFIRMED > PROJECTED)',
             'Historical goals/shots: context only; NEVER a fallback selection'],

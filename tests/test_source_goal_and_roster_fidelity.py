@@ -119,7 +119,8 @@ class ScorerMechanismChainTests(unittest.TestCase):
             "independentGoalConcessionReview": True,
             "positiveConcessionBases": ["GOALS_AGAINST_PEER"],
             "goalsAgainstPerGame": .8,
-            "peerMedianGoalsAgainstPerGame": .4}}
+            "peerMedianGoalsAgainstPerGame": .4,
+            "goalsAgainst": 8, "gameCount": 10}}
         self.assertIsNotNone(_route_vector(goal_route))
 
 
