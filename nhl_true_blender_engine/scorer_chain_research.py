@@ -116,7 +116,7 @@ def observe_existing_gate_chain(player_id, scorer_goal_events, goalie_goal_event
             continue
         scorer = str(e.get("scorerId") or e.get("playerId") or "")
         assists = {str(i) for i in (e.get("assistIds") or [])}
-        if scorer and scorer != player_id:
+        if scorer != player_id:
             if player_id in assists:
                 feeder.append(e.get("eventId"))
             continue
