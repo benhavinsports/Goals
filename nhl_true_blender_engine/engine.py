@@ -3425,8 +3425,10 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
         team_players=complete_roster(preliminary_game,attack)
         if not team_players:
             continue
-        for original in all_goalie_branches(
-                preliminary_game,stage).get(direction['defender'],[]):
+        # Phase A must compare the exact same G0-adjudicated goalie
+        # snapshot used in Phase B. Re-running source preference here could
+        # create pre-G17 finalists against a goalie branch G18 never reviews.
+        for original in g0_selected_goalie_branches(preliminary_game,direction):
             goalie=g0_source_coherent_scorer_goalie(
                 preliminary_game,direction,original)
             scoped={**preliminary_game,'_g0SelectedDirection':direction}
