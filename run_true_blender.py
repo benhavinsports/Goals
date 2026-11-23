@@ -6,6 +6,7 @@ SQLite. Missing independent goalie/line/route evidence is reported, not invented
 from __future__ import annotations
 import argparse
 import asyncio
+import sqlite3
 import json
 import os
 from datetime import datetime
@@ -141,7 +142,7 @@ async def run(date, stage, state_dir="state", output_dir="runs"):
         try:
             pregame_replay_archive=freeze_pregame_inputs(
                 con,snapshot,date,stage,execution_now,output)
-        except (OSError,ValueError,TypeError,KeyError) as exc:
+        except (OSError,ValueError,TypeError,KeyError,sqlite3.Error) as exc:
             pregame_replay_archive={
                 'status':'ARCHIVE_NOT_VERIFIED',
                 'errorType':type(exc).__name__,
