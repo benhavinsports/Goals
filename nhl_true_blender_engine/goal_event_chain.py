@@ -29,7 +29,9 @@ def verified_goal_chain(event, slate_date=None):
         return None
     gid = _id(event.get("gameId"))
     event_id = event.get("eventId")
-    scorer = _id(event.get("scorerPlayerId") or event.get("shooterId") or event.get("playerId"))
+    # A shooting participant or fallback playerId is NOT an official goal
+    # scorer identity. Only the NHL's explicitly credited scorer qualifies.
+    scorer = _id(event.get("scorerPlayerId"))
     url = event.get("sourceUrl")
     played = event.get("date")
     if not (gid and scorer and event_id is not None
@@ -88,7 +90,7 @@ def source_recorded_goal_chains(player, slate_date):
     seen = set()
     out = []
     for event in data.get("events") or []:
-        if not isinstance(event, dict) or event.get("sourceType") not in (None, NHL_PBP):
+        if not isinstance(event, dict) or event.get("sourceType") != NHL_PBP:
             continue
         chain = verified_goal_chain(event, slate_date)
         if not chain or chain["scorerPlayerId"] != pid:
