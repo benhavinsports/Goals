@@ -2166,8 +2166,8 @@ def _route_vector(ev):
     NHL EDGE league percentiles are NOT equivalent to locally measured
     NHL PBP peer percentiles. PBP comparison requires the same independently
     sourced, fixed pregame population; the collector must retain its ID.
-    G9 can certify either on-net or shot-attempt concessions. Those methods
-    are also incomparable and never combined into an invented weighted score.
+    G9 source-positive actual goals conceded in the shooter-matched area
+    determine the defensively exposed scoring route; shot volume is context.
     """
     goalie=ev.get('opponentGoalieZone') or {}
     defense=ev.get('opponentDefenseZone') or {}
@@ -2193,31 +2193,22 @@ def _route_vector(ev):
         percentile=sample
     else:
         return None
+    # The original Blender scores GOALS, not shot volume. Reuse G9's
+    # already sourced opponent GOALS CONCEDED by the selected origin and
+    # its like-for-like historical peer baseline. Do not convert on-net
+    # shots or misses into a scorer edge at cross-game separation.
     methods=defense.get('positiveConcessionBases') or []
-    on_net=defense.get('onNetShotsPerGame')
-    on_net_peer=defense.get('peerMedianOnNetShotsPerGame')
-    attempts=defense.get('attemptsPerGame')
-    attempts_peer=defense.get('peerMedianAttemptsPerGame')
-    available={}
-    if ('ON_NET_SHOTS_AGAINST_PEER' in methods
-        and defense.get('independentOnNetConcessionReview') is True
-        and type(on_net) in (int,float) and type(on_net_peer) in (int,float)
-        and on_net>on_net_peer>0):
-        available['G9_INDEPENDENT_ON_NET_VS_PEERS']=on_net/on_net_peer
-    if ('ATTEMPTS_AGAINST_PEER' in methods
-        and type(attempts) in (int,float)
-        and type(attempts_peer) in (int,float)
-        and attempts>attempts_peer>0):
-        available['G9_OFFICIAL_ATTEMPTS_VS_PEERS']=attempts/attempts_peer
-    if not available:
+    goals=defense.get('goalsAgainstPerGame')
+    peer=defense.get('peerMedianGoalsAgainstPerGame')
+    if (defense.get('independentGoalConcessionReview') is not True
+        or 'GOALS_AGAINST_PEER' not in methods
+        or type(goals) not in (int,float)
+        or type(peer) not in (int,float)
+        or not (goals>peer>=0)):
         return None
-    # Preserve a readable preferred source label, but retain BOTH certified
-    # methods so pairwise G16 comparisons can select a genuinely SHARED
-    # method rather than erasing shot-attempt evidence on dual-proof routes.
-    preferred=('G9_INDEPENDENT_ON_NET_VS_PEERS'
-               if 'G9_INDEPENDENT_ON_NET_VS_PEERS' in available else
-               'G9_OFFICIAL_ATTEMPTS_VS_PEERS')
-    return (goalie_method+'|'+preferred,1-percentile,available,
+    available={'G9_OFFICIAL_GOALS_CONCEDED_PER_GAME':goals}
+    return (goalie_method+'|G9_OFFICIAL_GOALS_CONCEDED_PER_GAME',
+            1-percentile,available,
             _STATUS_LEVEL.get(ev['goalieStatus'],0),
             _STATUS_LEVEL.get(ev['deploymentStatus'],0))
 
@@ -2231,19 +2222,15 @@ def _g16_shared_method(a,b):
     if goalie_a!=goalie_b or not isinstance(a[2],dict) or not isinstance(b[2],dict):
         return None
     common=set(a[2]) & set(b[2])
-    if 'G9_INDEPENDENT_ON_NET_VS_PEERS' in common:
-        return 'G9_INDEPENDENT_ON_NET_VS_PEERS'
-    if 'G9_OFFICIAL_ATTEMPTS_VS_PEERS' in common:
-        return 'G9_OFFICIAL_ATTEMPTS_VS_PEERS'
-    return None
+    return ('G9_OFFICIAL_GOALS_CONCEDED_PER_GAME'
+            if 'G9_OFFICIAL_GOALS_CONCEDED_PER_GAME' in common else None)
 
 
 def _dominates(a,b):
     """Only source-comparable, source-positive goalie+defense dimensions.
 
-    If both have independently verified on-net evidence, compare on-net.
-    Otherwise compare shot attempts only when BOTH have valid attempts.
-    An unrelated historical-goal record cannot manufacture domination.
+    Compare only independently verified actual defensive GOALS conceded in
+    the matched rink origin. Shot attempts cannot manufacture domination.
     """
     method=_g16_shared_method(a,b)
     if method is None:
@@ -2309,13 +2296,13 @@ def g16_cross_game_finalists(finalists, required):
         'retainedPlayerIds':[rows[i]['playerId'] for i in retained],
         'excludedPlayerIds':[rows[i]['playerId'] for i in excluded],
         'comparisonDimensions':['G0 NHL EDGE league or source-proven stable PBP peer save-percentile (never mixed)',
-            'G9 source-positive on-net or shot-attempt concessions vs peers (never mixed)',
+            'G9 independently reviewed actual GOALS conceded per game by source-matched rink origin',
             'G0 goalie starter status (CONFIRMED > EXPECTED/PROJECTED)',
             'G6 deployment source status (CONFIRMED > PROJECTED)',
             'Historical goals/shots: context only; NEVER a fallback selection'],
         'rule':('Exclude a finalist only if >= requiredCoreSize finalists from '
                 'other games strictly dominate it on every dimension'),
-        'noWeightsSumsRatesOrTieBreaks':True,
+        'noWeightsSumsOrArtificialTieBreaks':True,
         'noStarPP1OrOddsPreference':True,
         'separated':len(retained)==required,
     }
