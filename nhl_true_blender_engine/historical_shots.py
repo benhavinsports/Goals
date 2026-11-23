@@ -181,6 +181,70 @@ def reconcile_player_sog_by_game(appearances,events,player_id):
             "pbpBoxscoreSogMismatches":mismatches}
 
 
+
+def reconcile_dated_pressure_with_official_pbp(
+        pressure, events, player_id, slate_date, pbp_verified_game_ids):
+    """Bind SOURCE-REPORTED dated SOG totals to their actual appearance IDs.
+
+    Some NHL-era archive receipts keep one SOG value per appearance in
+    recentAppearanceShots while appearances[i].shotsOnGoal is null. This is a
+    data shape mismatch, NOT absence of verified goal-route pressure.
+
+    Recover the value only when the original ordered source observations
+    independently match every official game PBP shooter-on-net event. A
+    mismatch, unverified game, conflicting value, or unobserved appearance
+    is NEVER filled or presumed zero. Caller stores a NEW source receipt,
+    preserving the original evidence unchanged. No G11 verdict is assigned.
+    """
+    if not isinstance(pressure, dict):
+        return None, {"reason":"NO_SOURCE_PRESSURE"}
+    appearances=pressure.get("appearances")
+    counts=pressure.get("recentAppearanceShots")
+    if (not isinstance(appearances,list) or not appearances
+        or not isinstance(counts,list) or len(counts)!=len(appearances)
+        or any(type(n) is not int or n<0 for n in counts)):
+        return None, {"reason":"NO_ALIGNED_APPEARANCE_SHOT_COUNTS"}
+    seen=set()
+    normalized=[]
+    pbp_games={str(x) for x in pbp_verified_game_ids}
+    event_dates={}
+    for event in events:
+        gid=str(event.get("gameId") or "")
+        day=str(event.get("date") or "")[:10]
+        if gid and len(day)==10:
+            event_dates.setdefault(gid,set()).add(day)
+    for row, count in zip(appearances,counts):
+        if not isinstance(row,dict):
+            return None, {"reason":"INVALID_SOURCE_APPEARANCE"}
+        gid=str(row.get("gameId") or "")
+        day=str(row.get("date") or "")[:10]
+        url=row.get("sourceUrl")
+        shots=row.get("shotsOnGoal")
+        if (not gid or gid in seen or gid not in pbp_games
+            or len(day)!=10 or day>=slate_date
+            or not isinstance(url,str)
+            or url != f"https://api-web.nhle.com/v1/gamecenter/{gid}/boxscore"
+            or event_dates.get(gid)!={day}
+            or (shots is not None and (type(shots) is not int or shots!=count))):
+            return None, {"reason":"UNVERIFIED_OR_CONFLICTING_SOURCE_APPEARANCE",
+                          "gameId":gid}
+        seen.add(gid)
+        normalized.append({**row,"shotsOnGoal":count})
+    reconciled=reconcile_player_sog_by_game(normalized,events,player_id)
+    if reconciled.get("pbpBoxscoreSogReconciled") is not True:
+        return None, {"reason":"OFFICIAL_PBP_AND_BOXSCORE_SHOTS_DISAGREE",
+                      "mismatches":reconciled.get("pbpBoxscoreSogMismatches",[])[:8]}
+    return normalized, {
+        **reconciled,
+        "sourceReportedShotsAlignedToOfficialAppearanceGameIds":True,
+        "historicalPbpGameDatesVerified":True,
+        "sourceCountsValidatedAgainstOfficialPbpEveryGame":True,
+        "newZeroShotAppearancesInvented":False,
+        "originalAppearanceRowsWereFullyDetailed":all(
+            type(row.get("shotsOnGoal")) is int for row in appearances),
+    }
+
+
 async def collect_history(client, con, snapshot, slate_date, stage,
                           max_games=8):
     """Collect the full available pre-slate season PBP source pool.
@@ -303,6 +367,9 @@ async def collect_history(client, con, snapshot, slate_date, stage,
     # six-game defensive sample.
     coverage_receipts=make_coverage(
         con,snapshot,slate_date,stage,coverage_events,game_meta,shift_receipts)
+    g11_pressure_reconciled=0
+    g11_appearance_source_verified=0
+    g11_appearance_source_unresolved=0
     for game in snapshot["games"]:
         for team in (game["away"],game["home"]):
             roster=(game.get("rosters",{}).get(team) or {}).get("data",{}).get("players",[])
@@ -311,17 +378,19 @@ async def collect_history(client, con, snapshot, slate_date, stage,
                 # Use the paired, source-verified boxscore/PBP appearance list.
                 # The later pooled shot collector must not replace this with
                 # undated aggregate counts or invent zero-shot appearances.
-                pressure_rows=con.execute("""SELECT payload FROM evidence
+                pressure_rows=con.execute("""SELECT evidence_id,payload FROM evidence
                     WHERE slate_date=? AND stage=? AND game_id=? AND player_id=?
                       AND kind='PLAYER_PRESSURE'
                     ORDER BY observed_at DESC, rowid DESC""",
                     (slate_date,stage,str(game["id"]),str(pid))).fetchall()
                 pressure_data={}
+                original_pressure_evidence_id=None
                 for pressure_row in pressure_rows:
                     candidate_data=json.loads(pressure_row["payload"])
                     if (isinstance(candidate_data.get("recentAppearanceShots"),list)
                         and isinstance(candidate_data.get("appearances"),list)):
                         pressure_data=candidate_data
+                        original_pressure_evidence_id=pressure_row["evidence_id"]
                         break
                 appearance_rows=pressure_data.get("appearances") or []
                 appearance_ids=[str(x.get("gameId") or "") for x in appearance_rows]
@@ -361,8 +430,41 @@ async def collect_history(client, con, snapshot, slate_date, stage,
                     gid:sorted({e["sourceUrl"] for e in sample_events
                                 if str(e.get("gameId"))==gid and e.get("sourceUrl")})
                     for gid in appearance_ids if gid}
-                sog_reconciliation=reconcile_player_sog_by_game(
-                    appearance_rows,sample_events,pid)
+                # Join independently dated NHL boxscore count arrays only
+                # after verifying every source game and NHL PBP total.
+                # The original unmodified pressure receipt remains persisted.
+                verified_appearances,source_review=reconcile_dated_pressure_with_official_pbp(
+                    pressure_data,sample_events,pid,slate_date,pbp_verified_ids)
+                if verified_appearances is not None:
+                    if any(row.get("shotsOnGoal") is None for row in appearance_rows):
+                        verified_pressure={
+                            **pressure_data,
+                            "appearances":verified_appearances,
+                            "sourceType":"OFFICIAL_NHL_BOXSCORE_PBP_DATED_PRESSURE_RECONCILED",
+                            "sourceEvidenceId":original_pressure_evidence_id,
+                            "sourceVerifiedAppearanceCount":len(verified_appearances),
+                            "originalMissingShotFieldsRestoredFromSourceCountArray":True,
+                            "independentOfficialPbpGameByGameReconciliation":True,
+                            "noUnobservedGamesOrZeroShotsInvented":True,
+                        }
+                        urls=sorted({row["sourceUrl"] for row in verified_appearances})
+                        ingest(con,{"evidence_id":_versioned_receipt_id(
+                            f"nhl-verified-dated-pressure-{slate_date}-{stage}-{game['id']}-{pid}",
+                            verified_pressure),
+                          "slate_date":slate_date,"stage":stage,"game_id":game["id"],
+                          "player_id":pid,"kind":"PLAYER_PRESSURE",
+                          "source_url":urls[0],
+                          "observed_at":datetime.now(timezone.utc).isoformat(),
+                          "payload":verified_pressure})
+                        g11_pressure_reconciled+=1
+                    appearance_rows=verified_appearances
+                    sog_reconciliation=source_review
+                    g11_appearance_source_verified+=1
+                else:
+                    sog_reconciliation=reconcile_player_sog_by_game(
+                        appearance_rows,sample_events,pid)
+                    if appearance_rows:
+                        g11_appearance_source_unresolved+=1
                 sample_complete=bool(appearance_rows) and (
                     len(appearance_ids)==len(set(appearance_ids)) and
                     all(gid and gid in pbp_verified_ids and source_urls_by_game.get(gid)
@@ -424,6 +526,14 @@ async def collect_history(client, con, snapshot, slate_date, stage,
                 "providerEventsRemainSeparatelyIdentified":True,
             },
             "G4MechanismEventsDoNotExtendRecentScoringPressure":True,
+            "G11OwnDatedPressureSourceReconciliation":{
+                "verifiedSourceAppearanceSamples":g11_appearance_source_verified,
+                "completedPreviouslyUndetailedPressureReceipts":g11_pressure_reconciled,
+                "unresolvedSourceAppearanceSamples":g11_appearance_source_unresolved,
+                "requiresExactBoxscorePbpShotsByNhlGameId":True,
+                "doesNotIssueGateVerdicts":True,
+                "doesNotInventZeroShotGames":True,
+            },
             # Ephemeral in-process handoff. The driver POPs this before
             # writing run JSON; no extra raw league-wide events are persisted.
             # This pre-slate official PBP pool is also suitable for a fair
