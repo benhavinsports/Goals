@@ -87,7 +87,7 @@ class G16EvidenceFidelityTests(unittest.TestCase):
         observed['opponentDefenseZone']['positiveConcessionBases']=[]
         vector=_route_vector(observed)
         self.assertIsNotNone(vector)
-        self.assertAlmostEqual(vector[2]['G9_OFFICIAL_GOALS_CONCEDED_VS_SAME_ORIGIN_PEER'],.2/.21)
+        self.assertAlmostEqual(vector[2]['G9_OFFICIAL_GOALS_CONCEDED_PER_GAME'],.2)
         self.assertNotIn('ATTEMPTS',str(vector).upper())
 
     def test_shared_pbp_cohort_cannot_be_confused_with_different_cohort(self):
