@@ -45,6 +45,12 @@ def freeze_pregame_inputs(con, snapshot, slate_date, stage, cutoff, output_dir):
                or cutoff >= _clock(g["startUTC"])]
     if started:
         return {"status": "NOT_FULL_SLATE_PREPUCK", "startedGameIds": started}
+    # sqlite3.backup() cannot safely copy an open writer's uncommitted
+    # transaction. Refuse to label it as frozen rather than hanging the
+    # scheduled scorer workflow or silently discarding writes.
+    if con.in_transaction:
+        return {"status": "UNCOMMITTED_SOURCE_EVIDENCE",
+                "cannotCallThisFrozen": True}
     rows = con.execute(
         "SELECT source_url, observed_at, evidence_id FROM evidence "
         "WHERE slate_date=? ORDER BY observed_at, evidence_id",
