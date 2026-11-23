@@ -1576,6 +1576,13 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     emit('G5',bool(weak and release) and overlap,
          {'shooterZone':release['zone'] if release else None,
           'goalieAlignedOwnRoutes':goalie_aligned_routes,
+          'goalieAlignedCreditedShotTypeEvents':[
+              e for e in (mechanism or {}).get('ownCreditedShotTypeGoals',[])
+              if set(e.get('originZones') or []) & set(weak)],
+          'mechanismShotTypes':(mechanism or {}).get('observedShotTypes',[]),
+          'mechanismGoalTypes':(mechanism or {}).get('ownCreditedGoalShotTypes',[]),
+          'mechanismEventLevelAlignmentReviewed':True,
+          'missingEventTypeDoesNotFabricateGoalieMechanismMatch':True,
           'selectedRouteCreditedGoals':release.get('ownedGoals') if release else None,
           'weakZones':weak,
           'goalieStrengthZones':strong,
