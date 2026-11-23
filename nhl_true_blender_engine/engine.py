@@ -3482,7 +3482,11 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
     # Original G16 source comparison now occurs before any G17 review.
     g16_receipt=None
     g16_decisions={}
-    if len(pre_g17_qualified)>required_core:
+    if pre_g17_qualified:
+        # Record the actual full-slate G16 source comparison even when the
+        # eligible preliminary pool equals or falls below Core size.
+        # A previous conditional skip left selected players with G16 PASS
+        # but NO cross-game comparison receipt at all.
         # Check the entire full-slate pool, even with multiple contenders
         # from one game. Same-game recipient separation remains governed by
         # G10.5/G17; G18 still requires one survivor from each game.
