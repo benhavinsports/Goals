@@ -60,7 +60,8 @@ def _zone(event):
 def summarize_goalie_origin_pbp(events):
     """Count only on-net official events with an exact goalieInNetId."""
     result=defaultdict(lambda:defaultdict(lambda:{
-        "shotsAgainst":0,"goalsAgainst":0,"gameIds":set(),"sourceUrls":set()}))
+        "shotsAgainst":0,"goalsAgainst":0,"gameIds":set(),"sourceUrls":set(),
+        "concededGoalShotTypes":defaultdict(int),"concededGoalEvents":[]}))
     event_keys=set()
     for e in events:
         if e.get("type") not in ON_NET or not e.get("goalieId"):
@@ -77,6 +78,16 @@ def summarize_goalie_origin_pbp(events):
         z=result[gid][zone]
         z["shotsAgainst"]+=1
         z["goalsAgainst"]+=int(e["type"]=="goal")
+        if e["type"]=="goal":
+            shot_type=e.get("shotType")
+            if isinstance(shot_type,str) and shot_type.strip():
+                z["concededGoalShotTypes"][shot_type.strip().casefold()]+=1
+                z["concededGoalEvents"].append({
+                    "goalieId":gid,"gameId":game_id,"eventId":event_id,
+                    "date":e.get("date"),"shotType":shot_type.strip(),
+                    "shotOrigin":zone,"sourceUrl":e.get("sourceUrl"),
+                    "actualCreditedGoalConceded":True,
+                    "approximateRinkOriginNotGoalMouth":True})
         z["gameIds"].add(game_id)
         if e.get("sourceUrl"):z["sourceUrls"].add(e["sourceUrl"])
     return result
@@ -116,6 +127,9 @@ def derive_independent_pbp_goalie_profile(goalie_id,zone_counts,peer_counts=None
             "peerGoalieIds":[pid for pid,pct in comparable],
             "peerGoaliesSampled":len(comparable),
             "originMap":"APPROXIMATE_NHL_PBP_RINK_COORDINATES",
+            "officialConcededGoalShotTypeCounts":dict(z["concededGoalShotTypes"]),
+            "officialConcededGoalEvents":list(z["concededGoalEvents"]),
+            "shotTypesReferOnlyToCreditedGoalsNotAllShots":True,
             "anatomicalGoalMouthWeaknessVerified":False}
         referenced.update(z["sourceUrls"])
         if n>=MIN_ORIGIN_SHOTS and len(comparable)>=MIN_COMPARABLE_PEERS:

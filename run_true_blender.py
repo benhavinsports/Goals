@@ -6,6 +6,7 @@ SQLite. Missing independent goalie/line/route evidence is reported, not invented
 from __future__ import annotations
 import argparse
 import asyncio
+import sqlite3
 import json
 import os
 from datetime import datetime
@@ -37,6 +38,7 @@ from datetime import timezone
 from nhl_true_blender_engine.engine import execute, MASTER, OVERLAY
 from nhl_true_blender_engine.storage import open_db
 from nhl_true_blender_engine.source_recovery import recovery_snapshot, pregame_only_snapshot
+from scripts.freeze_pregame_replay_inputs import freeze_pregame_inputs
 
 async def run(date, stage, state_dir="state", output_dir="runs"):
     state = Path(state_dir)
@@ -134,8 +136,21 @@ async def run(date, stage, state_dir="state", output_dir="runs"):
         # the earlier collection-start timestamp. Each game's own start time
         # remains authoritative; later recovery cycles skip games already live.
         execution_now=datetime.now(timezone.utc)
+        # Freeze BEFORE execute writes card/gate results, so the archive
+        # contains precisely the real evidence available to both versions.
+        # Archive errors never become arbitrary G0-G18 player blockers.
+        try:
+            pregame_replay_archive=freeze_pregame_inputs(
+                con,snapshot,date,stage,execution_now,output)
+        except (OSError,ValueError,TypeError,KeyError,sqlite3.Error) as exc:
+            pregame_replay_archive={
+                'status':'ARCHIVE_NOT_VERIFIED',
+                'errorType':type(exc).__name__,
+                'reason':str(exc)[:240],
+                'selectionGatesUnchanged':True}
         print("BLENDER executing original G0-G18 and overlay", flush=True)
         result = execute(con, snapshot, date, stage, now=execution_now)
+        result['pregameFrozenReplayInputArchive']=pregame_replay_archive
         print(f"BLENDER first gate execution complete; Core present={bool(result.get('card'))}", flush=True)
         contradiction_research = result.get('g17ReviewSummary')
         # Keep searching every still-pre-puck game at its first

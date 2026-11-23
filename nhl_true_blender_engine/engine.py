@@ -587,8 +587,18 @@ def release_matched_to_g0_target(player,goalie_profile,defensive_coverage=None):
     # A player's documented GOALS in the goalie's conceded-goal origin are
     # the scorer alignment. Defensive shot-volume classifications are reviewed
     # independently at G9 and cannot select or suppress the scoring lane.
-    jointly_sourced=[]
-    considered=matching
+    # Only independent G9 goal-concession receipts can support a route.
+    # Shot-volume alone is not evidence that a defender concedes goals.
+    concessions=defense.get('zoneConcessions') or {}
+    red=set(defense.get('redStrongZones') or [])
+    jointly_sourced=[r for r in matching if r['zone'] not in red
+                     and isinstance(concessions.get(r['zone']),dict)
+                     and concessions[r['zone']].get('independentGoalConcessionReview') is True]
+    # For multiple goalie-weak origins, compare only routes also supported
+    # by independent G9 goal concessions; retain unresolved routes in audit.
+    # A single goalie-aligned route still proceeds to the separate G9 gate.
+    considered=(jointly_sourced if len(matching)>1 and jointly_sourced
+                else matching)
     # Selecting from multiple goalie-and-defense viable origins by historic
     # goal count is not a TONIGHT decision. A sole verified route is enough;
     # otherwise every alternative must be defeated by source-comparable
@@ -1562,10 +1572,62 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     selected_goalie_overlap=bool(release and release.get('zone') in weak
         and type(release.get('ownedGoals')) is int and release['ownedGoals']>0)
     overlap=selected_goalie_overlap or bool(goalie_aligned_routes)
+    # G5's original physical-match review must join the PLAYER'S verified
+    # historical credited goal action with the TARGET GOALIE'S separately
+    # sourced conceded goal action. Rink origin is a same-named historical
+    # approximation, NOT evidence of glove/blocker/five-hole placement.
+    goalie_history=(game.get('goaliePeerContexts') or {}).get(goalie_id)
+    goalie_history_data=evidence_data(goalie_history) or {}
+    peer_areas=goalie_history_data.get('observedAreas') or {}
+    def _historical_zone_key(value):
+        return str(value or '').casefold().replace('_',' ').strip()
+    goalie_goal_events=[]
+    for area,row in peer_areas.items():
+        if (_historical_zone_key(area) in
+                {_historical_zone_key(z) for z in weak} and
+                isinstance(row,dict)):
+            goalie_goal_events.extend(row.get('officialConcededGoalEvents') or [])
+    scorer_goal_events=(mechanism or {}).get('ownCreditedShotTypeGoals') or []
+    physical_goal_mechanism_matches=[
+        {'scorerGoalGameId':own.get('gameId'),
+         'scorerGoalEventId':own.get('eventId') or own.get('sourceRecordId'),
+         'goalieConcededGoalGameId':allowed.get('gameId'),
+         'goalieConcededGoalEventId':allowed.get('eventId'),
+         'scoringShotType':own.get('shotType'),
+         'approximateMatchedRinkOrigin':allowed.get('shotOrigin'),
+         'scorerGoalSourceUrl':own.get('sourceUrl'),
+         'goalieConcededGoalSourceUrl':allowed.get('sourceUrl')}
+        for own in scorer_goal_events
+        for allowed in goalie_goal_events
+        if (isinstance(own.get('shotType'),str) and
+            own['shotType'].strip().casefold()==
+                str(allowed.get('shotType') or '').strip().casefold() and
+            _historical_zone_key(allowed.get('shotOrigin')) in
+                {_historical_zone_key(z) for z in own.get('originZones') or []})]
     source_steps(['Step3','Step10'],[])
     emit('G5',bool(weak and release) and overlap,
          {'shooterZone':release['zone'] if release else None,
           'goalieAlignedOwnRoutes':goalie_aligned_routes,
+          'goalieAlignedCreditedShotTypeEvents':[
+              e for e in (mechanism or {}).get('ownCreditedShotTypeGoals',[])
+              if set(e.get('originZones') or []) & set(weak)],
+          'mechanismShotTypes':(mechanism or {}).get('observedShotTypes',[]),
+          'mechanismGoalTypes':(mechanism or {}).get('ownCreditedGoalShotTypes',[]),
+          'mechanismEventLevelAlignmentReviewed':True,
+          'opposingGoalieHistoricalGoalShotTypesByMatchedOrigin':[
+              {'shotOrigin':area,
+               'shotTypes':detail.get('officialConcededGoalShotTypeCounts')}
+              for area,detail in peer_areas.items()
+              if isinstance(detail,dict) and
+              _historical_zone_key(area) in
+                  {_historical_zone_key(z) for z in weak}],
+          'scorerGoalieShotTypeGoalEventMatches':physical_goal_mechanism_matches[:60],
+          'historicalGoalTypeToGoalieConcessionMatchFound':bool(
+              physical_goal_mechanism_matches),
+          'historicalPbpPeerProvenance':(goalie_history or {}).get('sourceUrl'),
+          'historicalMechanismMatchNotTonightCertainty':True,
+          'pbpOriginsApproximateAndNotIdenticalToNhlEdgePolygons':True,
+          'missingEventTypeDoesNotFabricateGoalieMechanismMatch':True,
           'selectedRouteCreditedGoals':release.get('ownedGoals') if release else None,
           'weakZones':weak,
           'goalieStrengthZones':strong,
@@ -1574,7 +1636,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'tonightRouteUnresolved':(release or {}).get('tonightRouteUnresolved',False)},
          eliminate=bool(weak and release and not overlap),
          source_ids=list(filter(None,[player.get('release',{}).get('sourceUrl'),
-             goalie_profile['data'].get('goalieProfileSourceUrl'),goalie_profile['sourceUrl']])))
+             goalie_profile['data'].get('goalieProfileSourceUrl'),goalie_profile['sourceUrl'],
+             (goalie_history or {}).get('sourceUrl')])))
     dep=player.get('deployment')
     dep_data=evidence_data(dep)
     dep_ok=bool(dep_data and dep_data.get('EV') and dep_data.get('status') in ('PROJECTED','CONFIRMED') and not player.get('deploymentConflict'))
@@ -2149,8 +2212,8 @@ def _route_vector(ev):
     NHL EDGE league percentiles are NOT equivalent to locally measured
     NHL PBP peer percentiles. PBP comparison requires the same independently
     sourced, fixed pregame population; the collector must retain its ID.
-    G9 can certify either on-net or shot-attempt concessions. Those methods
-    are also incomparable and never combined into an invented weighted score.
+    G9 source-positive actual goals conceded in the shooter-matched area
+    determine the defensively exposed scoring route; shot volume is context.
     """
     goalie=ev.get('opponentGoalieZone') or {}
     defense=ev.get('opponentDefenseZone') or {}
@@ -2176,31 +2239,22 @@ def _route_vector(ev):
         percentile=sample
     else:
         return None
+    # The original Blender scores GOALS, not shot volume. Reuse G9's
+    # already sourced opponent GOALS CONCEDED by the selected origin and
+    # its like-for-like historical peer baseline. Do not convert on-net
+    # shots or misses into a scorer edge at cross-game separation.
     methods=defense.get('positiveConcessionBases') or []
-    on_net=defense.get('onNetShotsPerGame')
-    on_net_peer=defense.get('peerMedianOnNetShotsPerGame')
-    attempts=defense.get('attemptsPerGame')
-    attempts_peer=defense.get('peerMedianAttemptsPerGame')
-    available={}
-    if ('ON_NET_SHOTS_AGAINST_PEER' in methods
-        and defense.get('independentOnNetConcessionReview') is True
-        and type(on_net) in (int,float) and type(on_net_peer) in (int,float)
-        and on_net>on_net_peer>0):
-        available['G9_INDEPENDENT_ON_NET_VS_PEERS']=on_net/on_net_peer
-    if ('ATTEMPTS_AGAINST_PEER' in methods
-        and type(attempts) in (int,float)
-        and type(attempts_peer) in (int,float)
-        and attempts>attempts_peer>0):
-        available['G9_OFFICIAL_ATTEMPTS_VS_PEERS']=attempts/attempts_peer
-    if not available:
+    goals=defense.get('goalsAgainstPerGame')
+    peer=defense.get('peerMedianGoalsAgainstPerGame')
+    if (defense.get('independentGoalConcessionReview') is not True
+        or 'GOALS_AGAINST_PEER' not in methods
+        or type(goals) not in (int,float)
+        or type(peer) not in (int,float)
+        or not (goals>peer>=0)):
         return None
-    # Preserve a readable preferred source label, but retain BOTH certified
-    # methods so pairwise G16 comparisons can select a genuinely SHARED
-    # method rather than erasing shot-attempt evidence on dual-proof routes.
-    preferred=('G9_INDEPENDENT_ON_NET_VS_PEERS'
-               if 'G9_INDEPENDENT_ON_NET_VS_PEERS' in available else
-               'G9_OFFICIAL_ATTEMPTS_VS_PEERS')
-    return (goalie_method+'|'+preferred,1-percentile,available,
+    available={'G9_OFFICIAL_GOALS_CONCEDED_PER_GAME':goals}
+    return (goalie_method+'|G9_OFFICIAL_GOALS_CONCEDED_PER_GAME',
+            1-percentile,available,
             _STATUS_LEVEL.get(ev['goalieStatus'],0),
             _STATUS_LEVEL.get(ev['deploymentStatus'],0))
 
@@ -2214,19 +2268,15 @@ def _g16_shared_method(a,b):
     if goalie_a!=goalie_b or not isinstance(a[2],dict) or not isinstance(b[2],dict):
         return None
     common=set(a[2]) & set(b[2])
-    if 'G9_INDEPENDENT_ON_NET_VS_PEERS' in common:
-        return 'G9_INDEPENDENT_ON_NET_VS_PEERS'
-    if 'G9_OFFICIAL_ATTEMPTS_VS_PEERS' in common:
-        return 'G9_OFFICIAL_ATTEMPTS_VS_PEERS'
-    return None
+    return ('G9_OFFICIAL_GOALS_CONCEDED_PER_GAME'
+            if 'G9_OFFICIAL_GOALS_CONCEDED_PER_GAME' in common else None)
 
 
 def _dominates(a,b):
     """Only source-comparable, source-positive goalie+defense dimensions.
 
-    If both have independently verified on-net evidence, compare on-net.
-    Otherwise compare shot attempts only when BOTH have valid attempts.
-    An unrelated historical-goal record cannot manufacture domination.
+    Compare only independently verified actual defensive GOALS conceded in
+    the matched rink origin. Shot attempts cannot manufacture domination.
     """
     method=_g16_shared_method(a,b)
     if method is None:
@@ -2292,13 +2342,13 @@ def g16_cross_game_finalists(finalists, required):
         'retainedPlayerIds':[rows[i]['playerId'] for i in retained],
         'excludedPlayerIds':[rows[i]['playerId'] for i in excluded],
         'comparisonDimensions':['G0 NHL EDGE league or source-proven stable PBP peer save-percentile (never mixed)',
-            'G9 source-positive on-net or shot-attempt concessions vs peers (never mixed)',
+            'G9 independently reviewed actual GOALS conceded per game by source-matched rink origin',
             'G0 goalie starter status (CONFIRMED > EXPECTED/PROJECTED)',
             'G6 deployment source status (CONFIRMED > PROJECTED)',
             'Historical goals/shots: context only; NEVER a fallback selection'],
         'rule':('Exclude a finalist only if >= requiredCoreSize finalists from '
                 'other games strictly dominate it on every dimension'),
-        'noWeightsSumsRatesOrTieBreaks':True,
+        'noWeightsSumsOrArtificialTieBreaks':True,
         'noStarPP1OrOddsPreference':True,
         'separated':len(retained)==required,
     }
@@ -3383,6 +3433,50 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
                         'masterAndOverlayChecks':len(trace),
                         'g0Disposition':'NOT_EXECUTED',
                         'cannotEnterG18Card':True})
+    # Full-slate G2 census: retain source checks for the OTHER official
+    # roster in games where G0 selected one attacking direction. These are
+    # research-only skaters, never candidates for G18 on this run. Previously
+    # their original full G1-G17 evidence was lost at the direction decision.
+    opposite_direction_analyses=[]
+    for match in games:
+        gid=str(match['id'])
+        direction=selected_directions.get(gid)
+        if not direction or _is_game_started(match,now):
+            continue
+        attacker=direction['defender']
+        defender=direction['attacker']
+        players=complete_roster(match,attacker)
+        branches=all_goalie_branches(match,stage).get(defender,[])
+        for branch in branches:
+            goalie_id=str(branch['data'].get('goalieId') or 'UNKNOWN')
+            scoped_players=[release_matched_to_g0_target(
+                player,branch,match.get('coverage',{}).get(attacker))
+                for player in players]
+            stopped=stopped_before_g10_5([
+                evaluate_skater(match,attacker,p,players,branch,stage,
+                                stop_at_g10=True,slate_date=date)[0]
+                for p in scoped_players])
+            for p in scoped_players:
+                result,trace=evaluate_skater(
+                    match,attacker,p,players,branch,stage,
+                    stopped_before_g10_5=stopped,slate_date=date)
+                if result['dispositions']['G0']['disposition']=='PASS' or result['complete']:
+                    raise ValueError('Unselected G0 direction entered scorer selection')
+                research_id=f'G0_RESEARCH:{attacker}:{goalie_id}:{p["id"]}'
+                for row in trace:
+                    row['playerId']=research_id
+                    row['details']['g0ResearchOnly']=True
+                    row['details']['actualOfficialPlayerId']=str(p['id'])
+                    row['details']['researchGoalieId']=goalie_id
+                    row['details']['g0DirectionNotSelectedBySource']=True
+                    row['details']['cannotBeSelectedOrPublished']=True
+                if [row['gate'] for row in trace]!=EXECUTION_ORDER:
+                    raise ValueError('Unselected G0 research skipped master gates')
+                records.extend(trace)
+                opposite_direction_analyses.append({
+                    'gameId':gid,'attacker':attacker,'goalieId':goalie_id,
+                    'playerId':str(p['id']),'masterAndOverlayChecks':len(trace),
+                    'g0Disposition':'NOT_EXECUTED','cannotEnterG18Card':True})
     # Missing G0 direction remains a hard selection blocker. It is NOT
     # permission to skip the rest of the physical-evidence investigation.
     # game_pool: every game's own Blender outcome (the Core player pool).
@@ -3408,8 +3502,10 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
         team_players=complete_roster(preliminary_game,attack)
         if not team_players:
             continue
-        for original in all_goalie_branches(
-                preliminary_game,stage).get(direction['defender'],[]):
+        # Phase A must compare the exact same G0-adjudicated goalie
+        # snapshot used in Phase B. Re-running source preference here could
+        # create pre-G17 finalists against a goalie branch G18 never reviews.
+        for original in g0_selected_goalie_branches(preliminary_game,direction):
             goalie=g0_source_coherent_scorer_goalie(
                 preliminary_game,direction,original)
             scoped={**preliminary_game,'_g0SelectedDirection':direction}
@@ -3432,7 +3528,11 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
     # Original G16 source comparison now occurs before any G17 review.
     g16_receipt=None
     g16_decisions={}
-    if len(pre_g17_qualified)>required_core:
+    if pre_g17_qualified:
+        # Record the actual full-slate G16 source comparison even when the
+        # eligible preliminary pool equals or falls below Core size.
+        # A previous conditional skip left selected players with G16 PASS
+        # but NO cross-game comparison receipt at all.
         # Check the entire full-slate pool, even with multiple contenders
         # from one game. Same-game recipient separation remains governed by
         # G10.5/G17; G18 still requires one survivor from each game.
@@ -3633,6 +3733,49 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
         candidate['dispositions']['G18']={'disposition':disposition,'details':proof}
         candidate['complete']=disposition=='PASS'
         records.append(gate_record(match,key[1],'G18',disposition,proof,urls))
+    # Full source-roster reconciliation is deliberately separate from
+    # source-certified G18 selection. Both G0 attack directions are counted
+    # and every uncovered official ID remains visible, including late recalls.
+    canonical_seen={(str(row['gameId']),str(row['playerId']))
+                    for row in records if row['gate']=='G0' and
+                    not str(row['playerId']).startswith((
+                        'GOALIE_DIRECTION:', 'G0_RESEARCH:'))}
+    researched_seen={(str(row['gameId']),
+                      str((row.get('details') or {}).get('actualOfficialPlayerId')))
+                     for row in records if row['gate']=='G0' and
+                     str(row['playerId']).startswith('G0_RESEARCH:') and
+                     (row.get('details') or {}).get('actualOfficialPlayerId') is not None}
+    expected_official=[]
+    missing_rosters=[]
+    for match in games:
+        if _is_game_started(match,now):
+            continue
+        for team in (match['away'],match['home']):
+            wrapper=(match.get('rosters') or {}).get(team)
+            if not receipt(wrapper):
+                missing_rosters.append({'gameId':str(match['id']),'team':team})
+                continue
+            expected_official.extend(
+                (str(match['id']),team,str(person['id']))
+                for person in complete_roster(match,team))
+    untraced=[{'gameId':gid,'team':team,'playerId':pid}
+              for gid,team,pid in expected_official
+              if (gid,pid) not in canonical_seen and
+                 (gid,pid) not in researched_seen]
+    full_population_receipt={
+        'allOfficialEligibleRosterSkaters':len(expected_official),
+        'officialTeamRostersMissing':missing_rosters,
+        'canonicalGateTraced':sum((gid,pid) in canonical_seen
+                                  for gid,team,pid in expected_official),
+        'G0ResearchOnlyTraced':sum(
+            (gid,pid) not in canonical_seen and (gid,pid) in researched_seen
+            for gid,team,pid in expected_official),
+        'officialRosterSkatersWithNoG0ToG18Trace':len(untraced),
+        'untracedExamples':untraced[:40],
+        'fullSourcePopulationTraced':not missing_rosters and not untraced,
+        'researchOnlyNeverCoreEligible':True,
+        'countsArePrePuckEligibleTeamRostersNotConfirmedDressed':True,
+    }
     # Exactly one authoritative row for every original gate per skater.
     # Only the true final Core recipients are allowed a G18 PASS.
     frozen_g0_game_ids={str(g['id']) for g in games if _is_game_started(g,now)}
@@ -3729,6 +3872,12 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
                     for x in unresolved_branch_analyses),
             'unresolvedG0ResearchDoesNotSelect':True,
             'unresolvedG0ResearchExamples':unresolved_branch_analyses[:20],
+            'oppositeG0OfficialSkatersResearched':len(opposite_direction_analyses),
+            'oppositeG0SkaterGateChecks':sum(
+                x['masterAndOverlayChecks'] for x in opposite_direction_analyses),
+            'oppositeG0ResearchNeverEligibleForCore':True,
+            'oppositeG0ResearchExamples':opposite_direction_analyses[:20],
+            'fullOfficialRosterDecisionCoverage':full_population_receipt,
             # Count G0-G17 game survivors independently of whether G18
             # can classify their final scoring path. Pathless survivors stay
             # visible but are not included in the Core finalist pool.

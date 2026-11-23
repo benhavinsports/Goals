@@ -68,6 +68,11 @@ def normalize_games(payload, date):
         if not away or not home or not t or g.get('id') is None:
             raise SourceUnavailable('NHL official game missing ID/teams/start time')
         out.append({'id':str(g['id']),'date':date,'away':away,'home':home,
+                    # Official team IDs allow a separately verified pre-puck
+                    # game roster to reconcile genuine late recalls missed
+                    # by the general team-current roster feed.
+                    'awayTeamId':g.get('awayTeam',{}).get('id'),
+                    'homeTeamId':g.get('homeTeam',{}).get('id'),
                     'startUTC':t,'gameState':g.get('gameState') or 'UNKNOWN',
                     'venue':g.get('venue'),
                     'officialSourceUrl':payload['url'],'officialObservedAt':payload['observedAt'],

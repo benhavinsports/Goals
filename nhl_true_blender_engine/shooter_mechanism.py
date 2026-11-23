@@ -111,7 +111,21 @@ def shooter_mechanism(player, release, slate_date=None):
                    'rebound','poke','batting')))
     explicit=bool(explicit and raw.get('sourceUrl') and raw.get('observedAt'))
     supported=bool(types or explicit)
+    # Independently credited goals are stronger finishing evidence than
+    # shot-type counts. Preserve shot actions and GOAL actions separately;
+    # never infer shot quality, puck-entry location or setup independence.
+    goal_events=[e for e in rows if e['type']=='goal']
+    own_goal_types=sorted({e['shotType'] for e in goal_events})
+    selected_zone=release.get('zone')
+    selected_lane_goals=[e for e in goal_events
+                         if selected_zone and selected_zone in e['originZones']]
     return {
+        'ownCreditedShotTypeGoals':goal_events,
+        'ownCreditedGoalShotTypes':own_goal_types,
+        'selectedGoalieWeakLaneOwnGoalEvents':selected_lane_goals,
+        'selectedGoalieWeakLaneOwnGoalEventCount':len(selected_lane_goals),
+        'mechanismGoalLinkIsEventLevel':True,
+        'shotActionAloneNeverProvesGoal':True,
         'supported':supported,
         'archetype':('observed '+', '.join(types)+' release') if types else
                     archetype if explicit else None,
