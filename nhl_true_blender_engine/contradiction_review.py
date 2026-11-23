@@ -7,9 +7,9 @@ from __future__ import annotations
 from datetime import datetime,timezone
 import hashlib
 import json
-from .engine import (all_goalie_branches,challenger_proof,player_releases,
-                     release_matched_to_g0_target,g0_source_coherent_scorer_goalie,
-                     receipt,evidence_data)
+from .engine import (all_goalie_branches,g0_selected_goalie_branches,
+                     challenger_proof,player_releases,release_matched_to_g0_target,
+                     g0_source_coherent_scorer_goalie,receipt,evidence_data)
 from .enrichment import ingest
 
 SCOPE="DERIVED_CROSS_SOURCE_G17"
@@ -38,13 +38,15 @@ def review_all_candidates(con,snapshot,date,stage,selected_directions=None,
         for attacker,defender in directions:
             roster=(game.get("rosters",{}).get(attacker) or {}).get("data",{})
             teammates=roster.get("players",[])
-            branches=all_goalie_branches(game,stage).get(defender,[])
             if decision:
-                # No goalie selected by the reviewer: source coherence applies
-                # ONLY to the exact independently selected G0 attacker and
-                # official opposing goalie identity.
+                # G17 must inspect the immutable G0-selected goalie snapshot.
+                # Re-adjudicating starters here previously allowed G17 to use
+                # a different goalie identity/profile than G0/G5.
+                branches=g0_selected_goalie_branches(game,decision)
                 branches=[g0_source_coherent_scorer_goalie(game,decision,b)
                           for b in branches]
+            else:
+                branches=all_goalie_branches(game,stage).get(defender,[])
             for p in teammates:
                 if wanted is not None and str(p['id']) not in wanted:
                     continue
