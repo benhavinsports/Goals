@@ -1572,6 +1572,38 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     selected_goalie_overlap=bool(release and release.get('zone') in weak
         and type(release.get('ownedGoals')) is int and release['ownedGoals']>0)
     overlap=selected_goalie_overlap or bool(goalie_aligned_routes)
+    # G5's original physical-match review must join the PLAYER'S verified
+    # historical credited goal action with the TARGET GOALIE'S separately
+    # sourced conceded goal action. Rink origin is a same-named historical
+    # approximation, NOT evidence of glove/blocker/five-hole placement.
+    goalie_history=(game.get('goaliePeerContexts') or {}).get(goalie_id)
+    goalie_history_data=evidence_data(goalie_history) or {}
+    peer_areas=goalie_history_data.get('observedAreas') or {}
+    def _historical_zone_key(value):
+        return str(value or '').casefold().replace('_',' ').strip()
+    goalie_goal_events=[]
+    for area,row in peer_areas.items():
+        if (_historical_zone_key(area) in
+                {_historical_zone_key(z) for z in weak} and
+                isinstance(row,dict)):
+            goalie_goal_events.extend(row.get('officialConcededGoalEvents') or [])
+    scorer_goal_events=(mechanism or {}).get('ownCreditedShotTypeGoals') or []
+    physical_goal_mechanism_matches=[
+        {'scorerGoalGameId':own.get('gameId'),
+         'scorerGoalEventId':own.get('eventId') or own.get('sourceRecordId'),
+         'goalieConcededGoalGameId':allowed.get('gameId'),
+         'goalieConcededGoalEventId':allowed.get('eventId'),
+         'scoringShotType':own.get('shotType'),
+         'approximateMatchedRinkOrigin':allowed.get('shotOrigin'),
+         'scorerGoalSourceUrl':own.get('sourceUrl'),
+         'goalieConcededGoalSourceUrl':allowed.get('sourceUrl')}
+        for own in scorer_goal_events
+        for allowed in goalie_goal_events
+        if (isinstance(own.get('shotType'),str) and
+            own['shotType'].strip().casefold()==
+                str(allowed.get('shotType') or '').strip().casefold() and
+            _historical_zone_key(allowed.get('shotOrigin')) in
+                {_historical_zone_key(z) for z in own.get('originZones') or []})]
     source_steps(['Step3','Step10'],[])
     emit('G5',bool(weak and release) and overlap,
          {'shooterZone':release['zone'] if release else None,
@@ -1582,6 +1614,19 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'mechanismShotTypes':(mechanism or {}).get('observedShotTypes',[]),
           'mechanismGoalTypes':(mechanism or {}).get('ownCreditedGoalShotTypes',[]),
           'mechanismEventLevelAlignmentReviewed':True,
+          'opposingGoalieHistoricalGoalShotTypesByMatchedOrigin':[
+              {'shotOrigin':area,
+               'shotTypes':detail.get('officialConcededGoalShotTypeCounts')}
+              for area,detail in peer_areas.items()
+              if isinstance(detail,dict) and
+              _historical_zone_key(area) in
+                  {_historical_zone_key(z) for z in weak}],
+          'scorerGoalieShotTypeGoalEventMatches':physical_goal_mechanism_matches[:60],
+          'historicalGoalTypeToGoalieConcessionMatchFound':bool(
+              physical_goal_mechanism_matches),
+          'historicalPbpPeerProvenance':(goalie_history or {}).get('sourceUrl'),
+          'historicalMechanismMatchNotTonightCertainty':True,
+          'pbpOriginsApproximateAndNotIdenticalToNhlEdgePolygons':True,
           'missingEventTypeDoesNotFabricateGoalieMechanismMatch':True,
           'selectedRouteCreditedGoals':release.get('ownedGoals') if release else None,
           'weakZones':weak,
@@ -1591,7 +1636,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'tonightRouteUnresolved':(release or {}).get('tonightRouteUnresolved',False)},
          eliminate=bool(weak and release and not overlap),
          source_ids=list(filter(None,[player.get('release',{}).get('sourceUrl'),
-             goalie_profile['data'].get('goalieProfileSourceUrl'),goalie_profile['sourceUrl']])))
+             goalie_profile['data'].get('goalieProfileSourceUrl'),goalie_profile['sourceUrl'],
+             (goalie_history or {}).get('sourceUrl')])))
     dep=player.get('deployment')
     dep_data=evidence_data(dep)
     dep_ok=bool(dep_data and dep_data.get('EV') and dep_data.get('status') in ('PROJECTED','CONFIRMED') and not player.get('deploymentConflict'))
