@@ -24,6 +24,7 @@ class FrozenSourceTests(unittest.TestCase):
             con.execute("INSERT INTO evidence VALUES(?,?,?,?)",
                         ("2026-11-23", "https://api-web.nhle.com/v1/score/2026-11-23",
                          source, "pregame-source-1"))
+            con.commit()  # SQLite backup requires a committed source snapshot.
             snapshot = {"games": [{"id": "2026020456", "gameState": "PRE",
                                     "startUTC": (now+timedelta(hours=3)).isoformat()}]}
             result = freeze_pregame_inputs(
