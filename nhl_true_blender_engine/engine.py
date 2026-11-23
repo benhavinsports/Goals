@@ -1816,6 +1816,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     source_steps(['Step10.5'],rows)
     emit('G10.5',wins is True,
          {'comparisonRows':rows,'allAlternativesScanned':len(rows)==len(rivals),
+          'scorerChainResearchObservation':scorer_chain_observation,
           'noGuessTransfer':True,
           'challengersStoppedBeforeG10_5':{k:v for k,v in sorted(stopped.items())
                                            if k!=str(player['id'])} or None,
@@ -1857,7 +1858,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
          source_ids=sorted(set(([shots['sourceUrl']] if receipt(shots) else [])+
              ([player['recentOrigin']['sourceUrl']] if receipt(player.get('recentOrigin')) else []))))
     emit('G12',bool(own and own.get('creditedGoalsVerified') is True and rec is not None),
-         {'ownership':own,'officialGoalsReconciled':bool(rec)},
+         {'ownership':own,'officialGoalsReconciled':bool(rec),
+          'scorerChainResearchObservation':scorer_chain_observation},
          source_ids=sorted(set(x['sourceUrl'] for x in (
              ownership,player.get('gameLog'),player.get('mappedGoals'),
              player.get('officialGoalTotal')) if receipt(x))))
@@ -2040,6 +2042,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
                      cross_source_resolved),
          {'goalieBranch':goalie_profile['data'].get('goalieId'),
           'counterevidence':cdata,'retainsConflictingSources':True,
+          'scorerChainResearchObservation':scorer_chain_observation,
           'sourceDerivedReviewResolved':cross_source_resolved,
           'eliminatedRivalsIgnoredInRivalReview':g17_live['ignoredEliminatedRivals'] or None,
           'G10_5ResolvedRivalsExcludedFromG17':sorted(g10_5_resolved_rivals) or None},
