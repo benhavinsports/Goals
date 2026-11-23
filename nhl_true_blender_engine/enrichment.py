@@ -487,8 +487,13 @@ def attach(con, snapshot, date, stage):
                    row['observed_at'], row['rowid'] if 'rowid' in row.keys() else 0))
     refs=[]
     for row in rows:
-        kind=row['kind'];data=json.loads(row['payload'])
+        kind=row['kind']
         if kind not in KINDS:continue
+        # Source vocabulary normalization must be identical when reading
+        # legacy archived receipts and freshly ingested source evidence.
+        # Do not alter source bytes or infer a new physical scoring region:
+        # 'Low Slot', 'low_slot' and 'LOW_SLOT' are the same named area.
+        data=_canonical_evidence_payload(kind,json.loads(row['payload']))
         g=next((x for x in snapshot['games'] if x['id']==row['game_id']),None)
         if not g:continue
         wrapper={'sourceUrl':row['source_url'],'observedAt':row['observed_at'],'evidenceId':row['evidence_id'],'data':data}
