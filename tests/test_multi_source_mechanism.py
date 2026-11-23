@@ -52,6 +52,63 @@ class MultiSourceMechanismTests(unittest.TestCase):
         self.assertEqual(event["shotType"], "Wrist")
         self.assertEqual(event["shooterId"], "8470001")
 
+    def test_real_moneypuck_short_game_id_joins_only_verified_nhl_schedule(self):
+        # Live provider probe: 2026 MoneyPuck CSV has five-character game_id
+        # while NHL official season schedule carries ten-character IDs.
+        url = "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip"
+        rows = [{
+            "game_id": "20156",
+            "shooterPlayerId": "8470001",
+            "event": "GOAL", "shotType": "Wrist", "period": "1",
+            "time": "170", "arenaAdjustedXCord": "80",
+            "arenaAdjustedYCord": "5", "shotID": "mp-short-1",
+        }, {
+            "game_id": "20157", "shooterPlayerId": "8470001",
+            "event": "GOAL", "shotType": "Wrist", "period": "1",
+            "time": "170", "arenaAdjustedXCord": "80",
+            "arenaAdjustedYCord": "5", "shotID": "mp-missing",
+        }]
+        grouped, coverage = normalize_moneypuck_rows(
+            rows, game_dates={"2026020156": "2026-11-12"},
+            target_game_ids={"2026020156"},
+            target_player_ids={"8470001"}, slate_date="2026-11-23",
+            source_url=url)
+        self.assertEqual(coverage["normalizedEvents"], 1)
+        self.assertEqual(coverage["rejectedRows"]["unknown_game"], 1)
+        self.assertEqual(coverage["gameIdResolution"]["short_provider_id_joined"], 1)
+        self.assertEqual(grouped["8470001"][0]["gameId"], "2026020156")
+        self.assertEqual(grouped["8470001"][0]["providerGameId"], "20156")
+        self.assertTrue(grouped["8470001"][0][
+            "providerGameIdResolvedOnlyAgainstNhlSchedule"])
+
+    def test_two_provider_goals_do_not_double_count_official_goal(self):
+        url = "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip"
+        official = "https://api-web.nhle.com/v1/gamecenter/2026020156/play-by-play"
+        player = {"id": "8470001", "shotMechanism": {
+            "observedAt": "2026-11-23T12:00:00Z", "sourceUrl": official,
+            "data": {
+                "sourceType": "MULTI_PROVIDER_DATED_SHOT_MECHANISM",
+                "playerId": "8470001", "slateDate": "2026-11-23",
+                "events": [
+                    {"playerId": "8470001", "gameId": "2026020156",
+                     "eventId": "55", "type": "goal", "shotType": "Wrist",
+                     "sourceType": NHL_SOURCE, "date": "2026-11-12",
+                     "sourceUrl": official, "x": 80, "y": 5},
+                    {"playerId": "8470001", "gameId": "2026020156",
+                     "providerGameId": "20156", "sourceRecordId": "mp-shot-3",
+                     "sourceIdentityIsDatasetRecordNotNhlEventId": True,
+                     "type": "goal", "shotType": "Wrist",
+                     "sourceType": MONEYPUCK_SOURCE, "date": "2026-11-12",
+                     "sourceUrl": url, "x": 80, "y": 5},
+                ],
+            },
+        }}
+        result = shooter_mechanism(player, {"zone": "LOW_SLOT"}, "2026-11-23")
+        self.assertEqual(len(result["ownCreditedShotTypeGoals"]), 1)
+        self.assertEqual(len(result["additionalProviderGoalEventObservations"]), 1)
+        self.assertTrue(result["MoneyPuckShotActionsCannotDoubleCountOfficialGoals"])
+        self.assertEqual(len(result["ownMechanismEvents"]), 2)
+
     def test_mechanism_validation_accepts_both_sources_without_conflating_ids(self):
         mp_url = "https://peter-tanner.com/moneypuck/downloads/shots_2026.zip"
         nhl_url = "https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play"
