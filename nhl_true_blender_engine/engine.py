@@ -3400,6 +3400,50 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
                         'masterAndOverlayChecks':len(trace),
                         'g0Disposition':'NOT_EXECUTED',
                         'cannotEnterG18Card':True})
+    # Full-slate G2 census: retain source checks for the OTHER official
+    # roster in games where G0 selected one attacking direction. These are
+    # research-only skaters, never candidates for G18 on this run. Previously
+    # their original full G1-G17 evidence was lost at the direction decision.
+    opposite_direction_analyses=[]
+    for match in games:
+        gid=str(match['id'])
+        direction=selected_directions.get(gid)
+        if not direction or _is_game_started(match,now):
+            continue
+        attacker=direction['defender']
+        defender=direction['attacker']
+        players=complete_roster(match,attacker)
+        branches=all_goalie_branches(match,stage).get(defender,[])
+        for branch in branches:
+            goalie_id=str(branch['data'].get('goalieId') or 'UNKNOWN')
+            scoped_players=[release_matched_to_g0_target(
+                player,branch,match.get('coverage',{}).get(attacker))
+                for player in players]
+            stopped=stopped_before_g10_5([
+                evaluate_skater(match,attacker,p,players,branch,stage,
+                                stop_at_g10=True,slate_date=date)[0]
+                for p in scoped_players])
+            for p in scoped_players:
+                result,trace=evaluate_skater(
+                    match,attacker,p,players,branch,stage,
+                    stopped_before_g10_5=stopped,slate_date=date)
+                if result['dispositions']['G0']['disposition']=='PASS' or result['complete']:
+                    raise ValueError('Unselected G0 direction entered scorer selection')
+                research_id=f'G0_RESEARCH:{attacker}:{goalie_id}:{p["id"]}'
+                for row in trace:
+                    row['playerId']=research_id
+                    row['details']['g0ResearchOnly']=True
+                    row['details']['actualOfficialPlayerId']=str(p['id'])
+                    row['details']['researchGoalieId']=goalie_id
+                    row['details']['g0DirectionNotSelectedBySource']=True
+                    row['details']['cannotBeSelectedOrPublished']=True
+                if [row['gate'] for row in trace]!=EXECUTION_ORDER:
+                    raise ValueError('Unselected G0 research skipped master gates')
+                records.extend(trace)
+                opposite_direction_analyses.append({
+                    'gameId':gid,'attacker':attacker,'goalieId':goalie_id,
+                    'playerId':str(p['id']),'masterAndOverlayChecks':len(trace),
+                    'g0Disposition':'NOT_EXECUTED','cannotEnterG18Card':True})
     # Missing G0 direction remains a hard selection blocker. It is NOT
     # permission to skip the rest of the physical-evidence investigation.
     # game_pool: every game's own Blender outcome (the Core player pool).
@@ -3748,6 +3792,11 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
                     for x in unresolved_branch_analyses),
             'unresolvedG0ResearchDoesNotSelect':True,
             'unresolvedG0ResearchExamples':unresolved_branch_analyses[:20],
+            'oppositeG0OfficialSkatersResearched':len(opposite_direction_analyses),
+            'oppositeG0SkaterGateChecks':sum(
+                x['masterAndOverlayChecks'] for x in opposite_direction_analyses),
+            'oppositeG0ResearchNeverEligibleForCore':True,
+            'oppositeG0ResearchExamples':opposite_direction_analyses[:20],
             # Count G0-G17 game survivors independently of whether G18
             # can classify their final scoring path. Pathless survivors stay
             # visible but are not included in the Core finalist pool.
