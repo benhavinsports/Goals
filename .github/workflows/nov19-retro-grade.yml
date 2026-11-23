@@ -1,0 +1,70 @@
+name: Nov19 retrospective scorer outcome audit only
+on:
+  push:
+    branches: [research/nov19-source-reconstruction]
+    paths: [".github/workflows/nov19-retro-grade.yml"]
+permissions:
+  contents: read
+jobs:
+  historical-grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Independently grade frozen original and source-enriched experimental Core
+        run: |
+          python - <<'PY'
+          import json,urllib.request,time
+          from pathlib import Path
+          source='https://api-web.nhle.com/v1/gamecenter/'
+          original=[
+            ('2026020352','8476873','Mark Jankowski'),
+            ('2026020356','8477476','Artturi Lehkonen'),
+            ('2026020358','8480027','Jason Robertson')]
+          experiment=[
+            ('2026020354','8481601','Simon Holmstrom'),
+            ('2026020355','8478864','Kirill Kaprizov'),
+            ('2026020358','8480027','Jason Robertson')]
+          games={}
+          for game_id,_,_ in original+experiment:
+            if game_id in games:continue
+            uri=source+game_id+'/boxscore'
+            with urllib.request.urlopen(
+                urllib.request.Request(uri,headers={'User-Agent':'NHLScorerRetrospectiveAudit/1.0'}),timeout=25) as r:
+                game=json.load(r)
+            if str(game.get('id'))!=game_id or game.get('gameDate')!='2026-11-19' or game.get('gameState') not in ('OFF','FINAL'):
+                raise ValueError('Official final game identity/date not verified: '+game_id)
+            games[game_id]=game
+          def grade(rows):
+            out=[]
+            for gid,pid,name in rows:
+              game=games[gid]
+              stats=game['playerByGameStats']
+              skaters=[p for team in ('homeTeam','awayTeam')
+                       for group in ('forwards','defense')
+                       for p in stats[team][group]]
+              matches=[p for p in skaters if str(p.get('playerId'))==pid]
+              if len(matches)!=1 or type(matches[0].get('goals')) is not int:
+                raise ValueError('Official boxscore scorer identity not verified '+pid)
+              goals=matches[0]['goals']
+              out.append({'gameId':gid,'playerId':pid,'player':name,'officialGoals':goals,
+                'outcome':'HIT' if goals>0 else 'MISS','officialSource':source+gid+'/boxscore'})
+            hits=sum(p['officialGoals']>0 for p in out)
+            return {'legs':out,'hits':hits,'result':'WIN' if hits==3 else 'LOSS'}
+          audit={'date':'2026-11-19','officialGameDateVerified':True,
+                 'originalAuthoritative':grade(original),
+                 'experimentalRetrospective':grade(experiment),
+                 'experimentalNotOriginalFrozenCard':True,
+                 'noRetrospectiveClaimOfBlindPerformance':True,
+                 'gradeDoesNotModifyCoreOrSource':True}
+          Path('nov19-official-graded-comparison.json').write_text(json.dumps(audit,indent=2))
+          print(json.dumps(audit,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nov19-official-retrospective-grades
+          path: nov19-official-graded-comparison.json
+          retention-days: 7
