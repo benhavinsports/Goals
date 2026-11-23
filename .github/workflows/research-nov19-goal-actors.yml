@@ -1,0 +1,25 @@
+name: Research Nov19 official scorer vs assist goal chain
+on:
+  push:
+    branches: [research/full-season-3of3-scorer-20261123]
+    paths: ['.github/workflows/research-nov19-goal-actors.yml']
+permissions:
+  contents: read
+jobs:
+  historical-role-extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve source-verified scorer and assister identities for games before Nov19
+        run: python research/recover_nov19_goal_actor_chain.py
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: nov19-pre-slate-official-goal-actor-chain
+          path: research/nov19_historical_scorer_assist_actor_events.json.gz
+          retention-days: 7
+          if-no-files-found: error
