@@ -340,6 +340,50 @@ def g0_full_slate(games, stage, now=None):
 
 
 
+def g0_selected_goalie_branches(game, direction):
+    """Re-use the exact goalie identities and profiles adjudicated by G0.
+
+    Later gates must never re-run starter selection against a refreshed or
+    differently prioritized source set. The G0 receipt is the immutable
+    authority for which opposing goalie branch(es) the selected attack uses.
+    """
+    proofs=(direction or {}).get('targetGoalies') or []
+    if not proofs:
+        return []
+    defender=(direction or {}).get('defender')
+    raw=(game.get('goalies') or {}).get(defender,[])
+    out=[]
+    for proof in proofs:
+        gid=str(proof.get('goalieId') or '')
+        if not gid:
+            continue
+        matches=[b for b in raw if str((b.get('data') or {}).get('goalieId') or '')==gid]
+        # Keep non-G0 metadata from the matching source row, but the goalie
+        # identity, status, weak/strong areas, sample and counterevidence are
+        # copied from the actual G0 decision receipt, never re-selected.
+        source_match=next((b for b in matches
+                           if b.get('sourceUrl')==proof.get('sourceUrl')),
+                          matches[0] if matches else None)
+        data=dict((source_match or {}).get('data') or {})
+        for key in ('goalieId','status','weakZones','strengthZones','counterevidence',
+                    'sample','evidenceScope','sourceClass','goalieProfileSourceUrl',
+                    'goalieProfileEvidenceId','sameGoalieIdentitySourceUrls',
+                    'projectedBranchConflicts','officialProjectedLineupSourceUrls',
+                    'projectionAuthorityDecision','goalieTeam','sameCohortPbp'):
+            if key in proof:
+                data[key]=proof[key]
+        data['g0SelectedBranchSnapshot']=True
+        out.append({
+            **(source_match or {}),
+            'sourceUrl':proof.get('sourceUrl'),
+            'observedAt':proof.get('observedAt'),
+            'evidenceId':proof.get('goalieProfileEvidenceId') or
+                         (source_match or {}).get('evidenceId'),
+            'data':data,
+        })
+    return out
+
+
 def g0_source_coherent_scorer_goalie(game, direction, starter):
     """Carry the G0 deciding *source*, not an unrelated empty EDGE profile,
     into the original per-skater G0/G3/G5 route checks.
@@ -3348,9 +3392,12 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
         for p in players:
             if not p.get('release'):
                 p['archetypeEvidence']='NOT_ACQUIRED'
-        branches=all_goalie_branches(match,stage).get(opponent,[])
+        # G0 owns starter identity and profile selection. Never call the
+        # mutable starter adjudicator again here: that previously let G3/G5/G9
+        # consume a different goalie than the one that decided the attack side.
+        branches=g0_selected_goalie_branches(match,direction)
         if not branches:
-            errors.append(f"{match['id']} G0-selected opposing goalie branch missing for {opponent}")
+            errors.append(f"{match['id']} G0-selected opposing goalie snapshot missing for {opponent}")
             continue
         all_per_game=[]
         first_stops=defaultdict(int); furthest={}
@@ -3584,8 +3631,17 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
             'g0TwoGoalieDirectionDecisions':{
                 gid:{'attackingTeam':d['attacker'],'targetGoalieTeam':d['defender'],
                      'goalieSourceMethod':d.get('g0SelectionMethod') or 'SOURCE_WEAK_ZONE_SET_CONTAINMENT',
+                     'selectedGoalieIds':[str(x.get('goalieId')) for x in d.get('targetGoalies',[])],
+                     'selectedGoalieBranches':[{
+                         'goalieId':str(x.get('goalieId')),
+                         'starterStatus':x.get('status'),
+                         'starterSourceUrl':x.get('sourceUrl'),
+                         'goalieProfileSourceUrl':x.get('goalieProfileSourceUrl'),
+                         'weakZones':x.get('weakZones'),
+                     } for x in d.get('targetGoalies',[])],
                      'decisionEvidence':d.get('g0DecisionProof'),
                      'bothGoaliesReviewedFirst':True,
+                     'downstreamGatesReuseExactG0Branch':True,
                      'isAnatomicalWeaknessClaim':False}
                 for gid,d in selected_directions.items()},
             'g0Directions':len(scan),'g0Complete':sum(bool(x['goalieProfileEvidenced']) for x in scan),
