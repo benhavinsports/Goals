@@ -65,10 +65,33 @@ def certified_dressed_ids(game, response):
         for pid in goalies:
             roster_catalog[pid] = (team, "GOALIE")
         teams[team] = {"players": set(), "goalies": set()}
-    # Unrecognized roster spots can represent late official transactions. Do
-    # not silently map them to a different team or call a partial slate final.
-    if set(spot_ids) - set(roster_catalog):
-        return None, "UNRECONCILED_OFFICIAL_GAME_ROSTER_IDENTITIES"
+    # Genuine late recalls may be registered in the official, dated GAME
+    # roster before the team's general current-roster endpoint lists them.
+    # Resolve such players only when that SAME official event explicitly
+    # identifies their NHL team and position, corroborated by the scheduled
+    # NHL team's numerical identity. No guessed name/team or projected slot.
+    official_team_ids = {
+        str(game.get("awayTeamId")): game.get("away"),
+        str(game.get("homeTeamId")): game.get("home"),
+    }
+    known_ids = all(x not in (None, "", "None") for x in
+                    (game.get("awayTeamId"), game.get("homeTeamId")))
+    if not known_ids or len(official_team_ids) != 2:
+        official_team_ids = {}
+    for spot in spots:
+        pid = str(spot["playerId"])
+        if pid in roster_catalog:
+            # The official GAME roster's team identity must not contradict
+            # the pregame official team roster when provided.
+            mapped = official_team_ids.get(str(spot.get("teamId")))
+            if mapped and mapped != roster_catalog[pid][0]:
+                return None, "OFFICIAL_GAME_ROSTER_TEAM_ID_CONTRADICTION"
+            continue
+        team = official_team_ids.get(str(spot.get("teamId")))
+        position = str(spot.get("positionCode") or "").upper()
+        if not team or position not in ("C", "L", "R", "LW", "RW", "D"):
+            return None, "UNRECONCILED_OFFICIAL_GAME_ROSTER_IDENTITIES"
+        roster_catalog[pid] = (team, "SKATER")
     for pid in spot_ids:
         team, kind = roster_catalog[pid]
         teams[team]["players" if kind == "SKATER" else "goalies"].add(pid)
@@ -119,6 +142,39 @@ async def collect_official_dressed(client, con, snapshot, date, stage):
                             "dressedPlayerCount": sum(map(len, teams.values())) if teams else 0})
         if not teams:
             continue
+        # Supplement the actual official G2 skater pool with rosterSpots IDs
+        # that were validated above against the same pre-puck NHL game and
+        # schedule team IDs. The immutable current-roster receipt stays intact;
+        # the per-run snapshot explicitly names the supplemental source.
+        spot_by_id = {str(x["playerId"]): x for x in
+                      response["data"]["rosterSpots"]}
+        added = 0
+        for team, pids in teams.items():
+            wrapper = (game.get("rosters") or {}).get(team) or {}
+            existing = (wrapper.get("data") or {}).get("players") or []
+            known = {str(x.get("id")) for x in existing}
+            for pid in pids:
+                if pid in known:
+                    continue
+                spot = spot_by_id[pid]
+                first = spot.get("firstName") or {}
+                last = spot.get("lastName") or {}
+                first = first.get("default", "") if isinstance(first, dict) else first
+                last = last.get("default", "") if isinstance(last, dict) else last
+                existing.append({
+                    "id": pid, "name": (str(first) + " " + str(last)).strip(),
+                    "position": str(spot["positionCode"]).upper(),
+                    "jersey": spot.get("sweaterNumber"),
+                    "availability": "DRESSED",
+                    "officialGameRosterSupplement": True,
+                    "officialGameRosterSourceUrl": response["url"],
+                    "officialGameRosterObservedAt": response["observedAt"],
+                    "officialGameId": str(game["id"]),
+                    "notDeploymentOrPPProof": True,
+                })
+                known.add(pid)
+                added += 1
+        diagnostics[-1]["lateOfficialRosterSkatersRecovered"] = added
         # The NHL source may publish a game roster before game start, but it
         # never proves an even-strength line or a power-play unit. The stricter
         # G6 deployment check remains independent.
