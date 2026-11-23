@@ -63,10 +63,13 @@ PATCH_IDS = (
     'PATCH_2026_11_05_EXECUTION_MATRIX_V1','PATCH_G10_5_G16_COMPARE_V2',
     'PATCH_HISTORICAL_MULTIVERSION_OCT08_10_V1','TBL-G105-G17-2026-11-08',
     'UTA-G105-G17-2026-11-08','PATCH-NOV12-G10.5-EXPLICIT-SEPARATION',
-    'PATCH-NOV12-G0-GOALIE-BRANCH-INTEGRITY','PATCH-NOV12-G7-MAP-COVERAGE-INTEGRITY'
+    'PATCH-NOV12-G0-GOALIE-BRANCH-INTEGRITY','PATCH-NOV12-G7-MAP-COVERAGE-INTEGRITY',
+    'PATCH_NOV23_G0_LATEST_SAME_SOURCE_STATUS_V1',
+    'PATCH_NOV23_G10_5_SAME_LANE_ONLY_V1'
 )
 GATE_PATCHES = {
-    'G0':['PATCH_2026_11_05_EXECUTION_MATRIX_V1','PATCH-NOV12-G0-GOALIE-BRANCH-INTEGRITY'],
+    'G0':['PATCH_2026_11_05_EXECUTION_MATRIX_V1','PATCH-NOV12-G0-GOALIE-BRANCH-INTEGRITY',
+          'PATCH_NOV23_G0_LATEST_SAME_SOURCE_STATUS_V1'],
     'G1':['PATCH_2026_11_05_EXECUTION_MATRIX_V1'],
     'G2':['PATCH_2026_11_05_EXECUTION_MATRIX_V1'],
     'G3':['PATCH-NOV12-G0-GOALIE-BRANCH-INTEGRITY'],
@@ -78,7 +81,8 @@ GATE_PATCHES = {
     'G9':['PATCH_2026_11_05_EXECUTION_MATRIX_V1'],
     'G10':['PATCH_OFFICIAL_SCORERS_V1','PATCH_RECIPIENT_LOCK_V1'],
     'G10.5':['PATCH-NOV12-G10.5-EXPLICIT-SEPARATION','PATCH_G10_5_G16_COMPARE_V2',
-             'TBL-G105-G17-2026-11-08','UTA-G105-G17-2026-11-08'],
+             'TBL-G105-G17-2026-11-08','UTA-G105-G17-2026-11-08',
+             'PATCH_NOV23_G10_5_SAME_LANE_ONLY_V1'],
     'G11':['PATCH_2026_11_05_EXECUTION_MATRIX_V1'],
     'G12':['PATCH_OFFICIAL_SCORERS_V1','PATCH_RECIPIENT_LOCK_V1'],
     'G13':['PATCH_GATE13_CONTINUITY_V1'],
@@ -134,6 +138,63 @@ def all_goalie_branches(game, stage):
             if d.get('status') not in ('PROJECTED','EXPECTED','CONFIRMED'):
                 continue
             branches.append(b)
+        # One provider can revise the same goalie's starter status during
+        # the day (for example CONFIRMED -> EXPECTED). Resolve only repeated
+        # observations with the same goalie ID AND exact source URL, using
+        # the latest timestamp. Different providers and equal-time conflicts
+        # remain separate branches; older receipts stay in the audit history.
+        source_groups=defaultdict(list)
+        unattributed=[]
+        for branch in branches:
+            goalie_id=str(branch['data'].get('goalieId') or '')
+            source_url=str(branch.get('sourceUrl') or '')
+            if goalie_id and source_url:
+                source_groups[(goalie_id,source_url)].append(branch)
+            else:
+                unattributed.append(branch)
+        reconciled=list(unattributed)
+        profile_keys=('weakZones','strengthZones','sample','counterevidence',
+                      'sourceClass','sourceType')
+        for (goalie_id,source_url), observations in source_groups.items():
+            dated=[]
+            unknown_time=[]
+            for branch in observations:
+                raw=branch.get('observedAt')
+                try:
+                    observed=datetime.fromisoformat(str(raw).replace('Z','+00:00'))
+                    if observed.tzinfo is None:
+                        raise ValueError('naive source timestamp')
+                    dated.append((observed,branch))
+                except (TypeError,ValueError):
+                    unknown_time.append(branch)
+            if unknown_time or not dated:
+                reconciled.extend(observations)
+                continue
+            latest_at=max(observed for observed,_ in dated)
+            latest=[branch for observed,branch in dated if observed==latest_at]
+            older=[branch for observed,branch in dated if observed<latest_at]
+            signatures={
+                (branch['data'].get('status'),
+                 json.dumps({key:branch['data'].get(key) for key in profile_keys},
+                            sort_keys=True,default=str))
+                for branch in latest
+            }
+            selected=[latest[-1]] if len(signatures)==1 else latest
+            history=[{
+                'goalieId':goalie_id,
+                'status':branch['data'].get('status'),
+                'observedAt':branch.get('observedAt'),
+                'sourceUrl':source_url,
+                'starterSourceStatus':branch['data'].get('starterSourceStatus'),
+                'supersededByLaterSameSourceObservation':True,
+            } for branch in older]
+            for branch in selected:
+                if history:
+                    branch['data']['sameSourceSupersededStatusHistory']=history
+                branch['data']['sameSourceLatestObservationUsed']=True
+            reconciled.extend(selected)
+        branches=reconciled
+
         # A confirmed goalie replaces its expected branch, but an unconfirmed
         # matchup must retain its evidence-labelled EXPECTED/PROJECTED branch.
         # CONFIRMED describes the run phase, never an invented source status.
@@ -145,8 +206,8 @@ def all_goalie_branches(game, stage):
         conflict_rows=[]
         def keep_authoritative(selected,reason):
             nonlocal branches
-            selected_ids={str(b['data'].get('goalieId')) for b in selected}
-            excluded=[b for b in branches if str(b['data'].get('goalieId')) not in selected_ids]
+            selected_refs={id(b) for b in selected}
+            excluded=[b for b in branches if id(b) not in selected_refs]
             conflict_rows.extend({
                 'goalieId':str(b['data'].get('goalieId') or ''),
                 'status':b['data'].get('status'),
@@ -154,6 +215,8 @@ def all_goalie_branches(game, stage):
                 'sourceType':b['data'].get('starterSourceStatus') or b['data'].get('sourceType'),
                 'sourceReportedConfidence':b['data'].get('sourceConfidenceLabel'),
                 'reason':reason,
+                'sameSourceSupersededStatusHistory':b['data'].get(
+                    'sameSourceSupersededStatusHistory',[]),
                 'preservedAsCounterevidence':True,
             } for b in excluded)
             branches=selected
@@ -828,10 +891,9 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
     data remains valid challenger evidence.
 
     Old goals and release shots establish the skater's historical shooting
-    mechanism but cannot defeat a competing current recipient. G10.5 only
-    resolves distinct viable player lanes if tonight's goalie + defense
-    exposure independently separates EVERY rival viable route. Same-lane
-    teammates without direct matchup separation remain pending.
+    mechanism but cannot defeat a competing current recipient. G10.5 compares meaningful SAME-LANE recipients in the candidate's exact
+    G5-matched scorer/goalie origin. A rival's goals in a different rink area
+    remain visible context but cannot defeat or block this direct-lane comparison.
     """
     base=player_releases(candidate)
     rows=[]; all_defeated=True
@@ -880,13 +942,11 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
                          'status':'RELEASE_PROVENANCE_MISSING'})
             all_defeated=False
             continue
-        # A rival does not become a defeated goal recipient merely because
-        # its best scoring route differs from this candidate's route. G0 can
-        # identify MULTIPLE independently weak areas for the same goalie.
-        # G10.5 must compare the rival's strongest actually recorded OWN
-        # finishing route through ANY jointly viable G0+G9 area.
-        # Earlier code ignored goalie_weak_zones entirely and compared only
-        # the candidate's lane, falsely defeating other direct recipients.
+        # The master specification defines G10.5 as direct SAME-LANE
+        # recipient separation. Preserve every other rival origin in the
+        # audit, but do not let a different rink area veto the candidate's
+        # already G5-matched lane. G0 may expose several weak areas; those
+        # other areas are not same-lane challengers to this recipient.
         all_routes=release.get('allRoutes') or []
         if not all_routes and release.get('zone'):
             all_routes=[{'zone':release['zone'],'sog':release.get('attempts'),
@@ -904,7 +964,9 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
         red_defense=set((opponent_coverage or {}).get('redStrongZones') or [])
         defensive_areas=(set(observed_defense)-red_defense
                          if observed_defense else None)
+        candidate_zone=base.get('zone')
         viable=[x for x in all_routes if
+                x.get('zone')==candidate_zone and
                 x.get('zone') in goalie_areas and
                 (defensive_areas is None or x['zone'] in defensive_areas) and
                 type(x.get('sog',x.get('attempts'))) is int and
@@ -913,20 +975,19 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
         if not viable:
             rows.append({'challengerId':str(rival['id']),
                          'status':'DIFFERENT_TARGET_LANE',
-                         'candidateZone':base['zone'],
+                         'candidateZone':candidate_zone,
                          'rivalKnownAreas':[x.get('zone') for x in all_routes],
                          'G0GoalieWeakZones':sorted(goalie_areas),
                          'G9DefensiveWeakZones':sorted(defensive_areas) if defensive_areas is not None else None,
-                         'noneOfKnownRivalOriginsJointlyMatchG0G9':True,
+                         'noSourceVerifiedSameLaneOwnGoalRoute':True,
+                         'otherRivalZonesPreservedAsContext':True,
                          'notEvidenceRivalCannotScoreTonight':True,
                          'sourceUrls':[wrapper['sourceUrl']]})
             continue
-        # Compare ALL of the rival's separately verified viable routes
-        # against tonight's opposing goalie AND defense. Historic goals
-        # cannot pick the rival's route, defeat the rival, or break a tie.
-        # A different-lane rival wins if ANY own route is more exposed;
-        # the candidate defeats the rival only if EVERY route is less
-        # exposed. Identical lanes or conflicting evidence remain unresolved.
+        # Compare every separately verified OWN goal route in the exact
+        # candidate lane against the same goalie and defensive exposure.
+        # Other zones do not enter this recipient comparison. Historical goal
+        # credits can separate same-lane recipients; shot volume cannot.
         # G10.5 separates *scoring recipients*. On-net volume is evidence
         # of attempts, never proof that an uncredited rival owns the goal.
         # Compare the actual sourced goal ownership of the specific goalie-
