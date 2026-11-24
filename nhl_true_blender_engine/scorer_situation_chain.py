@@ -199,3 +199,46 @@ def scenario_gate_owners(situations):
         "G17":{"sourceContradictionsPreserved":True},
         "G18":{"originalCardLockOnly":True},
     }
+
+
+def separate_direct_recipients(candidate, relevant_teammates, scorer_chains):
+    """Original G10.5 redesigned around SAME real finishing situation.
+
+    Every relevant roster challenger is reviewed once. Comparison is symmetric:
+    neither player can independently 'defeat' the other using a different
+    historical lane or a larger historical goal count. Scored roles are
+    historical event facts, NOT predetermined future recipients.
+    """
+    pid = str(candidate["id"])
+    own = scorer_chains.get(pid) or []
+    rows = []
+    unresolved = False
+    for rival in relevant_teammates:
+        rid = str(rival.get("id") or "")
+        if not rid or rid == pid:
+            continue
+        their = scorer_chains.get(rid) or []
+        result = compare_scorer_situations(own, their)
+        decision = result["decision"]
+        if decision == "DIFFERENT_PHYSICAL_SCORING_SITUATIONS":
+            status = "DIFFERENT_FINISHING_OPPORTUNITY"
+        else:
+            # Historical setup/scorer dominance is not an actual prospective
+            # guarantee; preserve reciprocal and source-unknown cases.
+            status = "NO_DECISIVE_ROUTE_SEPARATION"
+            unresolved = True
+        rows.append({
+            "challengerId":rid, "status":status,
+            "decisionBasis":"ORIGINAL_G10_5_SCORER_FIRST_PHYSICAL_SITUATION",
+            "sameLane":any(x.get("origin")==y.get("origin") for x in own for y in their),
+            "situationComparison":result,
+            "candidate": {"physicalGoalEventRoutes":len(own)},
+            "challenger":{"physicalGoalEventRoutes":len(their)},
+            "seasonGoalTotalsNeverRankRecipients":True,
+            "samePhysicalScoringSituationRequired":True,
+            "futureGoalNotGuaranteed":True,
+            "sourceUrls":sorted(set(
+                x.get("ownGoalSourceUrl") for x in own+their
+                if x.get("ownGoalSourceUrl"))),
+        })
+    return (bool(own) and not unresolved), rows
