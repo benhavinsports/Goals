@@ -8,6 +8,7 @@ from __future__ import annotations
 from datetime import date
 from urllib.parse import urlsplit
 from .official_defense_coverage import conservative_zone, detailed_shot_origin_zone
+from .goal_event_chain import verified_goal_chain
 
 SOURCE_TYPE='OFFICIAL_NHL_DATED_PBP_SHOT_MECHANISM'
 MONEYPUCK_SOURCE_TYPE='MONEYPUCK_SHOT_EVENT_CSV'
@@ -73,6 +74,12 @@ def mechanism_events(events, player_id, slate_date):
             'period':event.get('period'),'timeInPeriod':event.get('timeInPeriod'),
             'situationCode':event.get('situationCode'),
             'goalieId':event.get('goalieId'),'sourceUrl':url,
+            'scorerPlayerId':(event.get('scorerPlayerId')
+                              if event['type']=='goal' and provider==SOURCE_TYPE else None),
+            'assist1PlayerId':(event.get('assist1PlayerId')
+                              if event['type']=='goal' and provider==SOURCE_TYPE else None),
+            'assist2PlayerId':(event.get('assist2PlayerId')
+                              if event['type']=='goal' and provider==SOURCE_TYPE else None),
         })
     return rows
 
@@ -123,6 +130,9 @@ def shooter_mechanism(player, release, slate_date=None):
                  and e['sourceType']==SOURCE_TYPE]
     additional_provider_goals=[e for e in rows if e['type']=='goal'
                                and e['sourceType']==MONEYPUCK_SOURCE_TYPE]
+    own_goal_chains=[chain for e in goal_events
+                     if (chain:=verified_goal_chain(e,slate_date)) is not None
+                     and chain['scorerPlayerId']==str(player.get('id'))]
     own_goal_types=sorted({e['shotType'] for e in goal_events})
     selected_zone=release.get('zone')
     selected_lane_goals=[e for e in goal_events
@@ -130,6 +140,12 @@ def shooter_mechanism(player, release, slate_date=None):
     return {
         'ownCreditedShotTypeGoals':goal_events,
         'ownCreditedGoalShotTypes':own_goal_types,
+        'ownCreditedGoalEventChains':own_goal_chains,
+        'actualScorerVersusCreditedAssistsDistinct':all(
+            chain['scorerPlayerId'] not in chain['creditedAssistPlayerIds']
+            for chain in own_goal_chains),
+        'creditedAssistNotGoalCredit':True,
+        'PbpAssistsDoNotIdentifyUncreditedSetupOrActualPassTrajectory':True,
         'additionalProviderGoalEventObservations':additional_provider_goals,
         'MoneyPuckShotActionsCannotDoubleCountOfficialGoals':True,
         'selectedGoalieWeakLaneOwnGoalEvents':selected_lane_goals,

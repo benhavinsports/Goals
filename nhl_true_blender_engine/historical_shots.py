@@ -38,7 +38,11 @@ def extract_events(raw, game_id, played_date):
         if (event.get("periodDescriptor") or {}).get("periodType") == "SO":
             continue
         details = event.get("details") or {}
-        shooter = details.get("shootingPlayerId") or details.get("scoringPlayerId")
+        # GOAL credit belongs ONLY to the NHL-supplied scorerPlayerId.
+        # A shootingPlayerId on another action cannot stand in for the
+        # credited scorer; an unverified goal actor is never manufactured.
+        shooter = (details.get("scoringPlayerId") if typ == "goal" else
+                   details.get("shootingPlayerId"))
         if not shooter:
             continue
         shots.append({
@@ -51,6 +55,12 @@ def extract_events(raw, game_id, played_date):
                            else f"play-index-{event_index}"),
             "sourceType": "OFFICIAL_NHL_DATED_PBP_SHOT_MECHANISM",
             "shooterId": str(shooter),
+            "scorerPlayerId": str(shooter) if typ == "goal" else None,
+            "assist1PlayerId": (str(details["assist1PlayerId"])
+                                if typ == "goal" and details.get("assist1PlayerId") else None),
+            "assist2PlayerId": (str(details["assist2PlayerId"])
+                                if typ == "goal" and details.get("assist2PlayerId") else None),
+            "creditedGoalEventChain": typ == "goal",
             "goalieId": str(details["goalieInNetId"]) if details.get("goalieInNetId") else None,
             "type": typ,
             # Preserve the actual shot-action label across NHL payload revisions.

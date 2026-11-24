@@ -1,0 +1,29 @@
+name: Research source export for frozen scorer-chain replay
+on:
+  push:
+    branches: [research/nov23-full-scorer-chain-recipient]
+    paths: [".github/workflows/research-scorer-source-export.yml"]
+permissions:
+  contents: read
+jobs:
+  source-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive exact research source commit only (no NHL run)
+        run: |
+          tar -czf scorer-chain-research-source.tar.gz \
+            nhl_true_blender_engine scripts tests \
+            requirements.txt engine.py nhl_data.py run_true_blender.py gate_executor.py \
+            2>/dev/null
+          sha256sum scorer-chain-research-source.tar.gz > scorer-chain-research-source.sha256
+          git rev-parse HEAD > source-commit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-scorer-chain-research-source
+          path: |
+            scorer-chain-research-source.tar.gz
+            scorer-chain-research-source.sha256
+            source-commit.txt
+          retention-days: 7

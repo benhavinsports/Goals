@@ -29,6 +29,8 @@ from .rival_scope import g17_resolved_without_eliminated_rivals
 from .semantic_certification import nonblocking_overlay_review
 from .route_continuation import observed_own_shot_appearances, observed_dated_recurrence
 from .shooter_mechanism import shooter_mechanism
+from .goal_event_chain import (same_lane_scorer_vs_feeder,
+    same_lane_goalie_conceded_goal_mechanism)
 from .recent_origin import independently_dated_origin_route, independently_bounded_origin_route
 
 # The user's 18 numbered scorer gates remain individually named and ordered.
@@ -403,6 +405,52 @@ def g0_full_slate(games, stage, now=None):
             if not complete:error.append(f"G0 {game['id']} {attacker} attacking {defender}: independent source-backed goalie sample or peer review incomplete")
     return scan,error
 
+
+
+def g0_source_matched_finishing_path(game, direction):
+    """G0 goalie-first feasibility: a documented OWN goal route exists on the
+    attacking team's complete roster against EACH independently sourced weak
+    goalie origin. This selects no skater; G4/G5 and G10.5 must still adjudicate
+    each recipient. Absence never proves that a future goal is impossible.
+    """
+    if not direction.get('goalieProfileEvidenced'):
+        return {'reviewed': False, 'positiveOwnGoalRoute': False}
+    goalies=direction.get('targetGoalies') or []
+    if len(goalies)!=1:
+        # Source uncertainty across starters stays a distinct G0 branch.
+        return {'reviewed': False, 'positiveOwnGoalRoute': False,
+                'reason':'STARTER_IDENTITY_NOT_UNIQUE'}
+    weak={str(z).upper().replace(' ','_') for z in
+          (goalies[0].get('weakZones') or {})}
+    if not weak:
+        return {'reviewed': True, 'positiveOwnGoalRoute': False,
+                'reason':'NO_SOURCE_REVIEWED_WEAK_SCORING_ORIGIN'}
+    roster=complete_roster(game,direction['attacker'])
+    eligible=[p for p in roster
+              if p.get('availability') not in ('OUT','SCRATCHED','INJURED')]
+    positive=0; sourced=0
+    for skater in eligible:
+        release=skater.get('release')
+        if not receipt(release):
+            continue
+        routes=(release.get('data') or {}).get('allRoutes') or []
+        if not isinstance(routes,list) or not routes:
+            continue
+        sourced+=1
+        if any(isinstance(route,dict) and
+               str(route.get('zone') or '').upper().replace(' ','_') in weak
+               and type(route.get('ownedGoals')) is int
+               and type(route.get('sog')) is int
+               and 0<route['ownedGoals']<=route['sog']
+               for route in routes):
+            positive+=1
+    return {'reviewed':True,'positiveOwnGoalRoute':positive>0,
+            'scorerPathCandidatesWithoutPreselection':positive,
+            'eligibleRosterSkaters':len(eligible),
+            'releasedMechanismSourceRows':sourced,
+            'notHistoricalShotVolumeOrOddsRanking':True,
+            'G4G5AndG10_5StillIndividuallyRequired':True,
+            'noPlayerNamedOrChosenAtG0':True}
 
 
 def g0_selected_goalie_branches(game, direction):
@@ -893,7 +941,8 @@ def _same_lane_bounded_shot_opportunity(candidate, rival, candidate_route,
 
 
 def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zones=None,
-                     opponent_coverage=None):
+                     opponent_coverage=None, goalie_mechanism_context=None,
+                     goalie_id=None):
     """Compare *every* skater's owned same-origin finishing route, not fame/PP1.
 
     NHL EDGE independently measures each skater's shots on goal and own goals
@@ -1033,22 +1082,35 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
                 # have at least one goal in the exact scorer/goalie-weak lane.
                 # Only observed OWN goals in the SAME rink origin separate.
                 # Never use shots-on-net as a tiebreak for credited goals.
-                if own_goals!=rival_goals:
-                    return {
-                        'result':'CANDIDATE' if own_goals>rival_goals else 'RIVAL',
-                        'comparison':'SAME_ORIGIN_CREDITED_GOAL_RECIPIENT_SEPARATION',
-                        'candidateCreditedGoalsInLane':own_goals,
-                        'rivalCreditedGoalsInLane':rival_goals,
-                        'candidateZone':base['zone'],
-                        'rivalZone':route['zone'],
-                        'sameGoalieWeakScoringOrigin':True,
-                        'shotCountsNotUsedForRecipient':True,
-                        'noGoalWeightsOrOdds':True,
-                        'notProofOfFutureGoal':True,
-                        'sourceUrls':[candidate['release']['sourceUrl'],
-                                      rival['release']['sourceUrl']],
-                    }
-                return None  # equal actual goals: never resolve on shots alone
+                # RESEARCH revision: competing credited finishers must be
+                # separated by a source-backed GOAL-EVENT ACTOR chain, not
+                # a ranking based on how many goals each scored last season.
+                # Do not mistake the credited passer for this event's scorer.
+                slate_date=((candidate.get('shotMechanism') or {}).get('data')
+                            or {}).get('slateDate')
+                chain=(same_lane_scorer_vs_feeder(candidate,rival,
+                    base['zone'],slate_date) if slate_date else None)
+                if chain is not None and chain['result'] in ('CANDIDATE','RIVAL'):
+                    return chain
+                if chain is not None and chain['result']=='UNSEPARATED':
+                    # Direct reciprocal scorer/assister evidence is a REAL
+                    # contradiction, not an excuse to select whichever
+                    # historical shot type matches a goalie source sample.
+                    return None
+                # Historical co-assists cannot automatically decide tonight's
+                # recipient. Independently compare each actor's OFFICIALLY
+                # credited own goal action against the target goalie's ACTUAL
+                # conceded-goal action from this specific rink origin.
+                # The original G5 has already reviewed this goalie branch;
+                # G10.5 adjudicates only the competing goal recipients.
+                mechanism=(same_lane_goalie_conceded_goal_mechanism(
+                    candidate,rival,base['zone'],slate_date,goalie_id,
+                    goalie_mechanism_context)
+                    if slate_date and goalie_id else None)
+                if mechanism is not None and mechanism['result'] in (
+                        'CANDIDATE','RIVAL'):
+                    return mechanism
+                return None  # No supported finishing-action winner; never rank by shots
             return _tonight_route_comparison(
                 base['zone'],route['zone'],goalie_weak_zones,opponent_coverage)
         route_comparisons=[(x,compare_owned_goal_route(x)) for x in viable]
@@ -1557,6 +1619,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
          {'archetype':mechanism.get('archetype') if mechanism else None,
           'ownRelease':release,'releaseEvidenceAvailable':bool(release),
           'individualMechanismReview':mechanism,
+          'officialOwnedGoalEventChains':(mechanism or {}).get('ownCreditedGoalEventChains',[]),
+          'creditedAssistantIdentityNeverCountedAsScorer':True,
           'G5OwnGoalieLaneAlignmentRemainsSeparate':True},
          source_ids=sorted(set(filter(None,[release_source]+mechanism_sources))))
     # G5 owns the direct shooter-origin / opposing-goalie weak-area
@@ -1622,6 +1686,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
               _historical_zone_key(area) in
                   {_historical_zone_key(z) for z in weak}],
           'scorerGoalieShotTypeGoalEventMatches':physical_goal_mechanism_matches[:60],
+          'scorerVerifiedGoalChain':(mechanism or {}).get('ownCreditedGoalEventChains',[])[:30],
+          'physicalGoalRouteVsOpponentReviewedWithoutCallingAssistsGoals':True,
           'historicalGoalTypeToGoalieConcessionMatchFound':bool(
               physical_goal_mechanism_matches),
           'historicalPbpPeerProvenance':(goalie_history or {}).get('sourceUrl'),
@@ -1769,6 +1835,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'directGoalProofIsHistoricalNotTonight':True,
           'futureAssistsVsGoalRecipientUnresolved':True,
           'futureNotAssistOrFeederProven':False,
+          'historicalScorerVersusAssistActorChains':(mechanism or {}).get('ownCreditedGoalEventChains',[])[:30],
+          'creditedAssistIsNotScoredGoal':True,
           'G10_5AndG17MustSeparatelyReviewRecipientCompetition':True},
          eliminate=bool(own and own.get('recipient') is False),
          source_ids=sorted(set(x['sourceUrl'] for x in
@@ -1795,7 +1863,9 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     # Use the actual G9 coverage finding and G4 shooter release, only now.
     wins,rows=challenger_proof(player,rivals,weak,
         (coverage_data or {}).get('greenWeakZones'),
-        opponent_coverage=coverage_data)
+        opponent_coverage=coverage_data,
+        goalie_mechanism_context=goalie_history_data,
+        goalie_id=goalie_id)
     # A same-route rival whose OWN direct evidence is strictly stronger owns
     # the route: that is a genuine G10.5 recipient-separation loss, not an
     # unresolved source gap. Unresolved rows (missing rival source, exact
@@ -1811,6 +1881,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     emit('G10.5',wins is True,
          {'comparisonRows':rows,'allAlternativesScanned':len(rows)==len(rivals),
           'noGuessTransfer':True,
+          'usesOfficialSameGoalScorerAndAssistActorsWhenSourceVerified':True,
+          'pastGoalCountAloneCannotDecideFutureFinisher':True,
           'challengersStoppedBeforeG10_5':{k:v for k,v in sorted(stopped.items())
                                            if k!=str(player['id'])} or None,
           'eliminatedChallengersExcluded':sorted(eliminated_before-{str(player['id'])}) or None,
@@ -1851,7 +1923,9 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
          source_ids=sorted(set(([shots['sourceUrl']] if receipt(shots) else [])+
              ([player['recentOrigin']['sourceUrl']] if receipt(player.get('recentOrigin')) else []))))
     emit('G12',bool(own and own.get('creditedGoalsVerified') is True and rec is not None),
-         {'ownership':own,'officialGoalsReconciled':bool(rec)},
+         {'ownership':own,'officialGoalsReconciled':bool(rec),
+          'scorerAndAssistantSourceActorChains':(mechanism or {}).get('ownCreditedGoalEventChains',[])[:30],
+          'officialCreditedAssistNotAnOwnedGoal':True},
          source_ids=sorted(set(x['sourceUrl'] for x in (
              ownership,player.get('gameLog'),player.get('mappedGoals'),
              player.get('officialGoalTotal')) if receipt(x))))
@@ -1944,6 +2018,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'seasonAndReleaseGoalCreditsConsistent':season_release_consistent if verified_season_goals else None,
           'independentSeasonLogSource':season_history.get('sourceUrl') if verified_season_goals else None,
           'futureGoalVersusAssistRoleNotProven':True,
+          'historicalScorerFinisherVsCreditedAssistEventChains':(mechanism or {}).get('ownCreditedGoalEventChains',[])[:30],
+          'noPastAssistsPromotedToIndependentFinish':True,
           'notASecondCopyOfG10RecipientBoolean':True},
          source_ids=sorted(set(x['sourceUrl'] for x in (
              ownership,player.get('release'),player.get('mappedGoals'),
@@ -2035,7 +2111,13 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'counterevidence':cdata,'retainsConflictingSources':True,
           'sourceDerivedReviewResolved':cross_source_resolved,
           'eliminatedRivalsIgnoredInRivalReview':g17_live['ignoredEliminatedRivals'] or None,
-          'G10_5ResolvedRivalsExcludedFromG17':sorted(g10_5_resolved_rivals) or None},
+          'G10_5ResolvedRivalsExcludedFromG17':sorted(g10_5_resolved_rivals) or None,
+          'historicalScorerVsAssisterChallengeEvidence':[
+              {'challengerId':x.get('challengerId'),
+               'comparison':(x.get('tonightMatchupComparison') or {}).get('comparison'),
+               'status':x.get('status')}
+              for x in rows],
+          'historicalDirectGoalChainNotFutureGoalCertainty':True},
          source_ids=[contradiction['sourceUrl']] if receipt(contradiction) else [])
     # Both independent tracks must pass. Neither may overwrite the other's
     # original verdict or masquerade as a completed source check.
@@ -3410,6 +3492,50 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
             errors.append(f"{match['id']} G0 source consensus exists but multiple potential opposing goalies remain; cannot bind unique scorer-to-goalie route")
             continue
         errors.append(f"{match['id']} G0 neither a shared official goalie-peer comparison nor unanimous projected-starter evidence distinguished the attacking direction")
+    # G0 originally chose the lower goalie peer percentile even when NONE of
+    # that attacking roster's sourced OWN GOALS came from the target's weak
+    # areas. The downstream G5 then eliminated the full side, while the
+    # opposite positive route was audited as research-only. Review BOTH
+    # goalie profiles FIRST; only if exactly ONE direction has an actual
+    # positive OWN-goal scoring-origin match may it resolve the attack
+    # direction. No skater is selected here and no weak zone is inferred.
+    for match in games:
+        if _is_game_started(match,now):
+            continue
+        gid=str(match['id'])
+        options=[x for x in scan if x['gameId']==gid]
+        if len(options)!=2 or not all(o['goalieProfileEvidenced']
+                                      for o in options):
+            continue
+        reviews=[(o,g0_source_matched_finishing_path(match,o)) for o in options]
+        positive=[(o,e) for o,e in reviews if
+                  e['reviewed'] and e['positiveOwnGoalRoute']]
+        if len(positive)!=1 or not all(e['reviewed'] for _,e in reviews):
+            continue
+        good,positive_review=positive[0]
+        earlier=selected_directions.get(gid)
+        if earlier and earlier.get('attacker')==good['attacker']:
+            earlier['positiveScorerGoalMechanismFeasibility']=positive_review
+            continue
+        # This is a direct G0 shooter-goal/goalie-weak-area alignment, not a
+        # star/odds/volume vote or permission to bypass G5/G10.5.
+        selected_directions[gid]={
+            **good,
+            'g0SelectionMethod':'GOALIE_FIRST_SOURCE_BACKED_OWN_GOAL_ROUTE_FEASIBILITY',
+            'g0SelectedOnlyAfterBothStarterProfiles':True,
+            'positiveScorerGoalMechanismFeasibility':positive_review,
+            'opposingSideReview':next(e for o,e in reviews
+                                     if o['attacker']!=good['attacker']),
+            'supersededGoalieOnlySelectionMethod':
+                (earlier or {}).get('g0SelectionMethod'),
+            'bothGoaliesReviewedFirst':True,
+            'G4G5AndG10_5RemainRequired':True}
+        # Drop only an earlier G0 unresolved-direction note for this game;
+        # positive original route proof now resolves it. Keep other errors.
+        errors=[e for e in errors if
+                not (e.startswith(gid+' G0 ') and
+                     'attack directions' in e or
+                     e.startswith(gid+' G0 neither'))]
     # G0 supplies the opponent context. G17 source verification happens
     # only at the independent G17 gate, never immediately following G0.
     g17_review_summary={'reviewedSkaters':0,'unresolved':0,
