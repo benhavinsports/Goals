@@ -131,7 +131,7 @@ def gate_record(game, player, gate, disposition, detail, source_ids=None):
                        # Preserve that difference without pretending that
                        # ID registration proves a gate's correction executed.
                        'appliedPatches':GATE_PATCHES.get(gate,[]),
-                       'requiredOriginalMasterPatches':list(
+                       'originalMasterRequiredPatchCount':len(
                            ORIGINAL_MASTER_REQUIRED_BINDINGS.get(gate,())),
                        'unregisteredOriginalMasterPatches':sorted(
                            set(ORIGINAL_MASTER_REQUIRED_BINDINGS.get(gate,()))
