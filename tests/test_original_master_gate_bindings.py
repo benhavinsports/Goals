@@ -36,8 +36,8 @@ class OriginalMasterGateSourceTests(unittest.TestCase):
                 self.assertEqual(detail["evidence"]["actualGoalActor"],"8471101")
                 self.assertEqual(detail["executionIndex"],MASTER.index(gate))
                 self.assertEqual(detail["sourceIds"],["https://api-web.nhle.com/v1/test"])
-                self.assertEqual(detail["requiredOriginalMasterPatches"],
-                                 list(ORIGINAL_MASTER_REQUIRED_BINDINGS[gate]))
+                self.assertEqual(detail["originalMasterRequiredPatchCount"],
+                                 len(ORIGINAL_MASTER_REQUIRED_BINDINGS[gate]))
                 self.assertEqual(detail["unregisteredOriginalMasterPatches"],
                                  sorted(set(ORIGINAL_MASTER_REQUIRED_BINDINGS[gate])
                                         -set(GATE_PATCHES[gate])))
