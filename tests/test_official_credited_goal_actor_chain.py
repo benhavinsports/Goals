@@ -5,7 +5,7 @@ Synthetic fixtures test identities, not a claim of predicting a future goal.
 import unittest
 from nhl_true_blender_engine.historical_shots import extract_events
 from nhl_true_blender_engine.shooter_mechanism import (
-    shooter_mechanism, SOURCE_TYPE)
+    shooter_mechanism, mechanism_events, SOURCE_TYPE)
 
 
 GAME = "2026020114"
@@ -47,7 +47,8 @@ class CreditedGoalActors(unittest.TestCase):
             "shotMechanism":{
                 "sourceUrl":URL,"observedAt":"2026-11-18T15:00:00Z",
                 "data":{"slateDate":SLATE,"playerId":FINISHER,
-                        "sourceType":SOURCE_TYPE,"events":data}}}
+                        "sourceType":SOURCE_TYPE,
+                        "events":mechanism_events(data,FINISHER,SLATE)}}}
         record=shooter_mechanism(player,{"zone":"LOW_SLOT"},SLATE)
         self.assertEqual(len(record["historicalGoalActorChain"]),1)
         chain=record["historicalGoalActorChain"][0]
