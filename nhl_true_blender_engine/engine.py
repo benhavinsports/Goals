@@ -912,7 +912,8 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
     # Cache on identical target goalie source, not player prominence. Each
     # teammate receives the very same goalie and defensive source context.
     coverage_wrapper={'data':opponent_coverage} if isinstance(opponent_coverage,dict) else None
-    cache_key=(id(goalie_history),slate_date,tuple(sorted(goalie_weak_zones or {})))
+    cache_key='|'.join((str(id(goalie_history)),str(id(opponent_coverage)),
+                        str(slate_date),','.join(sorted(goalie_weak_zones or {}))))
     def direct_for(own):
         cache=own.setdefault('_scorerDirectRouteSourceCache',{})
         if cache_key not in cache:
