@@ -1589,8 +1589,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
             'playerId':str(player['id']),'goalieId':goalie_id,
             'sourceEventKeys':sorted((
                 x['origin'],x['shotType'],str(x['strengthCode']),
-                x['ownGoalGameId'],x['ownGoalEventId'],
-                x['goalieConcededGoalGameId'],x['goalieConcededGoalEventId'])
+                x['sourceEventProvenanceSha256'])
                 for x in scoring_situations)},sort_keys=True).encode()).hexdigest()
     situation_owners=scenario_gate_owners(scoring_situations)
     # G4 evaluates the player's own dated shot-release mechanism independently
@@ -1608,7 +1607,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
          {'archetype':mechanism.get('archetype') if mechanism else None,
           'ownRelease':release,'releaseEvidenceAvailable':bool(release),
           'individualMechanismReview':mechanism,
-          'sourceCoherentFinishingSituations':situation_owners['G4'],
+          'sourceCoherentFinishingSituationCount':same_physical_situation_count,
+          'sourceCoherentFinishingSituationId':same_physical_situation_id,
           'G5OwnGoalieLaneAlignmentRemainsSeparate':True},
          source_ids=sorted(set(filter(None,[release_source]+mechanism_sources))))
     # G5 owns the direct shooter-origin / opposing-goalie weak-area
