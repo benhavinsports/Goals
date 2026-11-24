@@ -1,0 +1,33 @@
+name: Research pre-Nov19 official scorer and assist actor recovery
+on:
+  push:
+    branches: [research/nov24-official-goal-actors-full-slate]
+    paths:
+      - ".github/workflows/research-nov19-goal-actors.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify exact official actor extractor tests
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install -r nhl_true_blender_engine/requirements.txt
+          PYTHONPATH=. python -m pytest -q tests/test_official_credited_goal_actor_chain.py
+      - name: Fetch official historical GOAL and credited ASSISTS (NO live selections)
+        run: python scripts/research_nov19_goal_actor_chain_fetch.py
+      - name: Preserve source and explicit retrieval provenance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nov19-retrieved-official-credited-goal-actors
+          path: research/nov19-goal-actor-sources/
+          if-no-files-found: warn
+          retention-days: 7
