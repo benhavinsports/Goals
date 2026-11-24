@@ -220,7 +220,9 @@ def main():
     now = datetime.now(ET)
     manual_date = os.getenv("REQUESTED_DATE", "").strip()
     manual_mode = os.getenv("REQUESTED_MODE", "").strip().lower()
-    if os.getenv('TRIGGER_EVENT')=='push' and not manual_date and not manual_mode:
+    source_validation_push = (os.getenv('TRIGGER_EVENT')=='push'
+                              and not manual_date and not manual_mode)
+    if source_validation_push:
         # Only a change to this exact request file triggers the existing
         # production workflow. It supplies date/phase, never player names,
         # gate outcomes, replacements, scores, or another Core generator.
@@ -241,8 +243,12 @@ def main():
         day = now.date().isoformat()
     # Manual runs have an explicit phase. Otherwise the official NHL schedule
     # is authoritative for projected/confirmed/grade lifecycle transitions.
-    games = asyncio.run(official_games(day)) if not manual_mode else None
-    mode = manual_mode or choose_mode(games, now, date=day)
+    # A push request may ask for a research pass, but it cannot authorize
+    # PROJECTED selection once a game has reached puck drop. Consult the
+    # official schedule and keep the original per-game freeze intact.
+    games = asyncio.run(official_games(day)) if (source_validation_push or not manual_mode) else None
+    mode = (choose_mode(games, now, date=day) if source_validation_push
+            else manual_mode or choose_mode(games, now, date=day))
     github_env = os.getenv("GITHUB_ENV")
     if github_env:
         with open(github_env, "a", encoding="utf-8") as env:
