@@ -2071,8 +2071,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     # contradiction review after its original comparison has been decided.
     g10_5_resolved_rivals={str(row['challengerId']) for row in rows
         if row.get('status') in (
-            'DEFEATED','SOURCE_VERIFIED_ZERO_SHOTS_NO_DIRECT_LANE',
-            'DIFFERENT_TARGET_LANE') and row.get('challengerId') is not None}
+            'DEFEATED','SOURCE_VERIFIED_ZERO_SHOTS_NO_DIRECT_LANE')
+        and row.get('challengerId') is not None}
     g17_excluded_rivals=eliminated_before | g10_5_resolved_rivals
     # G17 source retrieval must precede Step14's independent source
     # evaluation, but neither may run until the full-slate G16 decision.
@@ -2103,6 +2103,18 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     g17_live=g17_resolved_without_eliminated_rivals(cdata,g17_excluded_rivals)
     if not cross_source_resolved and g17_live['resolved']:
         cross_source_resolved=True
+    # G16's *already source-qualified* alternate finishers may have a
+    # different G5 scoring origin. G10.5 correctly did not defeat those
+    # teammates (it only owns SAME-LANE separation). Do not treat their
+    # DIFFERENT_TARGET_LANE observation as proof of defeat at G17.
+    # Their independent goal routes remain a live competing-recipient
+    # contradiction until positive source evidence separates them.
+    different_lane_finishers=[
+        peer for peer in global_row.get('g17SameGameFinisherAlternatives',[])
+        if not peer.get('sameLane')]
+    same_game_finisher_unresolved=bool(different_lane_finishers)
+    if same_game_finisher_unresolved:
+        cross_source_resolved=False
     emit('G17',bool(cdata and cdata.get('goalieStrengthReview') is not None and
                      cdata.get('lineupDisagreementReview') is not None and
                      cdata.get('strongestRivalReview') is not None and
@@ -2110,6 +2122,9 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
          {'goalieBranch':goalie_profile['data'].get('goalieId'),
           'counterevidence':cdata,'retainsConflictingSources':True,
           'sourceDerivedReviewResolved':cross_source_resolved,
+          'unresolvedG16QualifiedDifferentLaneFinisherRivals':different_lane_finishers,
+          'differentLaneTeammateNotDefeatedBySameLaneG10_5':True,
+          'sameGameFinisherSeparationSourceResolved':not same_game_finisher_unresolved,
           'eliminatedRivalsIgnoredInRivalReview':g17_live['ignoredEliminatedRivals'] or None,
           'G10_5ResolvedRivalsExcludedFromG17':sorted(g10_5_resolved_rivals) or None,
           'historicalScorerVsAssisterChallengeEvidence':[
@@ -2455,12 +2470,37 @@ def g16_cross_game_finalists(finalists, required):
             for j,other in enumerate(vectors)
             if j!=i and rows[j]['playerId'] in by
             and rows[j]['gameId']!=ev['gameId']}
-        if len(by)>=required:
+        # A Core requires one recipient from EACH game. Multiple dominating
+        # skaters from the same game are not separate replacement legs.
+        dominating_games=sorted({rows[j]['gameId'] for j,other in
+            enumerate(vectors) if j!=i and other is not None
+            and rows[j]['gameId']!=ev['gameId'] and _dominates(other,vec)})
+        ev['dominatingDistinctGameIds']=dominating_games
+        ev['independentOtherGameAlternatives']=len(dominating_games)
+        if len(dominating_games)>=required:
             ev['g16Decision']='EXCLUDED_STRICTLY_DOMINATED_BY_A_FULL_CORE'
             excluded.append(i)
         else:
             ev['g16Decision']='RETAINED'
             retained.append(i)
+    # The original G10.5 compares only SAME-LANE goal recipients. Passing
+    # G10.5 is NOT proof that another G16-qualified teammate scoring from a
+    # DIFFERENT origin is defeated. Carry this exact unresolved same-game
+    # finisher competition into G17, before G18 assembles the Core.
+    for i,ev in enumerate(rows):
+        peers=[{
+            'playerId':other['playerId'],
+            'player':other.get('player'),
+            'routeZone':other.get('routeZone'),
+            'sameLane':(_g16_zone_name(ev.get('routeZone'))==
+                        _g16_zone_name(other.get('routeZone'))),
+            'sourceQualifiedBeforeG17':True,
+        } for j,other in enumerate(rows)
+          if i!=j and other['gameId']==ev['gameId']]
+        ev['g17SameGameFinisherAlternatives']=peers
+        ev['unresolvedG17DifferentLaneFinisherCompetition']=any(
+            not peer['sameLane'] for peer in peers)
+        ev['sameGamePlayersNeverCountAsOtherCoreGames']=True
     receipt_out={
         'gate':'G16','phase':'CROSS_GAME_FINALIST_COMPETITION',
         'requiredCoreSize':required,
@@ -2473,11 +2513,17 @@ def g16_cross_game_finalists(finalists, required):
             'G0 goalie starter status (CONFIRMED > EXPECTED/PROJECTED)',
             'G6 deployment source status (CONFIRMED > PROJECTED)',
             'Historical goals/shots: context only; NEVER a fallback selection'],
-        'rule':('Exclude a finalist only if >= requiredCoreSize finalists from '
-                'other games strictly dominate it on every dimension'),
+        'rule':('Exclude a finalist only if >= requiredCoreSize DISTINCT OTHER '
+                'GAMES have sourced dominators on every original dimension; '
+                'unresolved same-game qualified finishers advance to G17'),
         'noWeightsSumsOrArtificialTieBreaks':True,
         'noStarPP1OrOddsPreference':True,
-        'separated':len(retained)==required,
+        'separated':(len(retained)==required and
+                     len({rows[i]['gameId'] for i in retained})==required and
+                     all(not rows[i]['g17SameGameFinisherAlternatives']
+                         for i in retained)),
+        'distinctOtherGameDominatorsRequired':True,
+        'sameGameFinisherComparisonMustReachG17':True,
     }
     return [finalists[i] for i in retained],receipt_out
 
