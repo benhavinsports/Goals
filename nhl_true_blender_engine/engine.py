@@ -1802,6 +1802,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'directGoalProofIsHistoricalNotTonight':True,
           'futureAssistsVsGoalRecipientUnresolved':True,
           'futureNotAssistOrFeederProven':False,
+          'sharedPhysicalSituationAtG10':situation_owners['G10'],
           'G10_5AndG17MustSeparatelyReviewRecipientCompetition':True},
          eliminate=bool(own and own.get('recipient') is False),
          source_ids=sorted(set(x['sourceUrl'] for x in
@@ -1889,7 +1890,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
          source_ids=sorted(set(([shots['sourceUrl']] if receipt(shots) else [])+
              ([player['recentOrigin']['sourceUrl']] if receipt(player.get('recentOrigin')) else []))))
     emit('G12',bool(own and own.get('creditedGoalsVerified') is True and rec is not None),
-         {'ownership':own,'officialGoalsReconciled':bool(rec)},
+         {'ownership':own,'officialGoalsReconciled':bool(rec),
+          'sharedPhysicalSituationAtG12':situation_owners['G12']},
          source_ids=sorted(set(x['sourceUrl'] for x in (
              ownership,player.get('gameLog'),player.get('mappedGoals'),
              player.get('officialGoalTotal')) if receipt(x))))
@@ -1982,6 +1984,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'seasonAndReleaseGoalCreditsConsistent':season_release_consistent if verified_season_goals else None,
           'independentSeasonLogSource':season_history.get('sourceUrl') if verified_season_goals else None,
           'futureGoalVersusAssistRoleNotProven':True,
+          'sharedPhysicalSituationAtG15':situation_owners['G15'],
           'notASecondCopyOfG10RecipientBoolean':True},
          source_ids=sorted(set(x['sourceUrl'] for x in (
              ownership,player.get('release'),player.get('mappedGoals'),
@@ -2000,6 +2003,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'includesDepthAndDefense':True,
           'routeOwnedByStrongerRival':route_owned_by or None,
           'crossGameFinalistCompetitionRunsAfterEveryGame':True,
+          'sharedPhysicalSituationAtG16':situation_owners['G16'],
           'crossGameFinalistCompetition':({
               'decision':global_row.get('g16Decision'),
               'dominatedBy':global_row.get('dominatedBy',[]),
@@ -2034,7 +2038,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     g10_5_resolved_rivals={str(row['challengerId']) for row in rows
         if row.get('status') in (
             'DEFEATED','SOURCE_VERIFIED_ZERO_SHOTS_NO_DIRECT_LANE',
-            'DIFFERENT_TARGET_LANE') and row.get('challengerId') is not None}
+            'DIFFERENT_TARGET_LANE','DIFFERENT_FINISHING_OPPORTUNITY') and row.get('challengerId') is not None}
     g17_excluded_rivals=eliminated_before | g10_5_resolved_rivals
     # G17 source retrieval must precede Step14's independent source
     # evaluation, but neither may run until the full-slate G16 decision.
