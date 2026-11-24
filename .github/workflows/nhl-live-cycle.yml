@@ -41,7 +41,7 @@ jobs:
         env:
           PUBLIC_SITE_PUSH_TOKEN: ${{ secrets.PUBLIC_SITE_PUSH_TOKEN }}
         run: |
-          python scripts/sync_public_core.py --date "$BLENDER_EXECUTED_DATE"
+          python -m scripts.sync_public_core --date "$BLENDER_EXECUTED_DATE"
         # The selection engine and canonical card remain valid even if the
         # cross-repo publishing credential is not installed yet. A failed
         # mirror is explicitly recorded as a step error, never a fake success.
