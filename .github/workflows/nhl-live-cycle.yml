@@ -1,7 +1,7 @@
 name: NHL True Blender live cycle
 on:
   push:
-    branches: [main]
+    branches: [main, research/nov23-full-scorer-chain-recipient]
     paths:
       - ".github/nhl-live-validation.json"
   workflow_dispatch:
@@ -38,6 +38,7 @@ jobs:
       - name: Prepare read-only original selected-player gate receipts
         run: python -m scripts.refresh_selected_gate_exports
       - name: Publish verified canonical Core to existing public NHL Pages
+        if: github.ref == 'refs/heads/main'
         env:
           PUBLIC_SITE_PUSH_TOKEN: ${{ secrets.PUBLIC_SITE_PUSH_TOKEN }}
         run: |
