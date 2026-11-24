@@ -406,6 +406,52 @@ def g0_full_slate(games, stage, now=None):
 
 
 
+def g0_source_matched_finishing_path(game, direction):
+    """G0 goalie-first feasibility: a documented OWN goal route exists on the
+    attacking team's complete roster against EACH independently sourced weak
+    goalie origin. This selects no skater; G4/G5 and G10.5 must still adjudicate
+    each recipient. Absence never proves that a future goal is impossible.
+    """
+    if not direction.get('goalieProfileEvidenced'):
+        return {'reviewed': False, 'positiveOwnGoalRoute': False}
+    goalies=direction.get('targetGoalies') or []
+    if len(goalies)!=1:
+        # Source uncertainty across starters stays a distinct G0 branch.
+        return {'reviewed': False, 'positiveOwnGoalRoute': False,
+                'reason':'STARTER_IDENTITY_NOT_UNIQUE'}
+    weak={str(z).upper().replace(' ','_') for z in
+          (goalies[0].get('weakZones') or {})}
+    if not weak:
+        return {'reviewed': True, 'positiveOwnGoalRoute': False,
+                'reason':'NO_SOURCE_REVIEWED_WEAK_SCORING_ORIGIN'}
+    roster=complete_roster(game,direction['attacker'])
+    eligible=[p for p in roster
+              if p.get('availability') not in ('OUT','SCRATCHED','INJURED')]
+    positive=0; sourced=0
+    for skater in eligible:
+        release=skater.get('release')
+        if not receipt(release):
+            continue
+        routes=(release.get('data') or {}).get('allRoutes') or []
+        if not isinstance(routes,list) or not routes:
+            continue
+        sourced+=1
+        if any(isinstance(route,dict) and
+               str(route.get('zone') or '').upper().replace(' ','_') in weak
+               and type(route.get('ownedGoals')) is int
+               and type(route.get('sog')) is int
+               and 0<route['ownedGoals']<=route['sog']
+               for route in routes):
+            positive+=1
+    return {'reviewed':True,'positiveOwnGoalRoute':positive>0,
+            'scorerPathCandidatesWithoutPreselection':positive,
+            'eligibleRosterSkaters':len(eligible),
+            'releasedMechanismSourceRows':sourced,
+            'notHistoricalShotVolumeOrOddsRanking':True,
+            'G4G5AndG10_5StillIndividuallyRequired':True,
+            'noPlayerNamedOrChosenAtG0':True}
+
+
 def g0_selected_goalie_branches(game, direction):
     """Re-use the exact goalie identities and profiles adjudicated by G0.
 
@@ -3424,6 +3470,50 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
             errors.append(f"{match['id']} G0 source consensus exists but multiple potential opposing goalies remain; cannot bind unique scorer-to-goalie route")
             continue
         errors.append(f"{match['id']} G0 neither a shared official goalie-peer comparison nor unanimous projected-starter evidence distinguished the attacking direction")
+    # G0 originally chose the lower goalie peer percentile even when NONE of
+    # that attacking roster's sourced OWN GOALS came from the target's weak
+    # areas. The downstream G5 then eliminated the full side, while the
+    # opposite positive route was audited as research-only. Review BOTH
+    # goalie profiles FIRST; only if exactly ONE direction has an actual
+    # positive OWN-goal scoring-origin match may it resolve the attack
+    # direction. No skater is selected here and no weak zone is inferred.
+    for match in games:
+        if _is_game_started(match,now):
+            continue
+        gid=str(match['id'])
+        options=[x for x in scan if x['gameId']==gid]
+        if len(options)!=2 or not all(o['goalieProfileEvidenced']
+                                      for o in options):
+            continue
+        reviews=[(o,g0_source_matched_finishing_path(match,o)) for o in options]
+        positive=[(o,e) for o,e in reviews if
+                  e['reviewed'] and e['positiveOwnGoalRoute']]
+        if len(positive)!=1 or not all(e['reviewed'] for _,e in reviews):
+            continue
+        good,positive_review=positive[0]
+        earlier=selected_directions.get(gid)
+        if earlier and earlier.get('attacker')==good['attacker']:
+            earlier['positiveScorerGoalMechanismFeasibility']=positive_review
+            continue
+        # This is a direct G0 shooter-goal/goalie-weak-area alignment, not a
+        # star/odds/volume vote or permission to bypass G5/G10.5.
+        selected_directions[gid]={
+            **good,
+            'g0SelectionMethod':'GOALIE_FIRST_SOURCE_BACKED_OWN_GOAL_ROUTE_FEASIBILITY',
+            'g0SelectedOnlyAfterBothStarterProfiles':True,
+            'positiveScorerGoalMechanismFeasibility':positive_review,
+            'opposingSideReview':next(e for o,e in reviews
+                                     if o['attacker']!=good['attacker']),
+            'supersededGoalieOnlySelectionMethod':
+                (earlier or {}).get('g0SelectionMethod'),
+            'bothGoaliesReviewedFirst':True,
+            'G4G5AndG10_5RemainRequired':True}
+        # Drop only an earlier G0 unresolved-direction note for this game;
+        # positive original route proof now resolves it. Keep other errors.
+        errors=[e for e in errors if
+                not (e.startswith(gid+' G0 ') and
+                     'attack directions' in e or
+                     e.startswith(gid+' G0 neither'))]
     # G0 supplies the opponent context. G17 source verification happens
     # only at the independent G17 gate, never immediately following G0.
     g17_review_summary={'reviewedSkaters':0,'unresolved':0,
