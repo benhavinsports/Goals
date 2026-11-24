@@ -1092,6 +1092,11 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
                     base['zone'],slate_date) if slate_date else None)
                 if chain is not None and chain['result'] in ('CANDIDATE','RIVAL'):
                     return chain
+                if chain is not None and chain['result']=='UNSEPARATED':
+                    # Direct reciprocal scorer/assister evidence is a REAL
+                    # contradiction, not an excuse to select whichever
+                    # historical shot type matches a goalie source sample.
+                    return None
                 # Historical co-assists cannot automatically decide tonight's
                 # recipient. Independently compare each actor's OFFICIALLY
                 # credited own goal action against the target goalie's ACTUAL
