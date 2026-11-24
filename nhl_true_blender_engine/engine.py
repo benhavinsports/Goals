@@ -6,6 +6,7 @@ Only the uniquely defensible, fully evidenced survivors can be published.
 """
 from __future__ import annotations
 import json
+import hashlib
 from dataclasses import dataclass
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -1388,6 +1389,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
                     g17_review=None, stop_at_g16=False, cross_game_g16=None,
                     slate_date=None):
     d={}; proof=[]; deficient=[]; eliminated=False; first_elimination_gate=None
+    same_physical_situation_id=None
+    same_physical_situation_count=0
     # Teammates who passed G0-G10 (see stopped_before_g10_5). Only these are
     # meaningful G10.5/G16 challengers, for the master gate and its overlay.
     stopped=dict(stopped_before_g10_5 or {})
@@ -1438,6 +1441,15 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     # decision, and every independent step is executed exactly once.
     def emit(g, ok, detail, eliminate=False, source_ids=()):
         nonlocal eliminated,first_elimination_gate
+        # Cross-gate route identity is the same candidate/goalie/strength
+        # situation G4 and G5 sourced, not an independent per-gate score.
+        # Keep compact (historical state has a 100 MB persistence limit).
+        if same_physical_situation_id is not None and g in (
+            'G4','G5','G6','G7','G9','G10','G10.5','G11','G12','G15','G16','G17'):
+            detail={**detail,
+                    'samePhysicalFinishingSituationId':same_physical_situation_id,
+                    'samePhysicalFinishingSituationCount':same_physical_situation_count,
+                    'sameSituationEvidenceDoesNotProveFutureGoal':True}
         # Every candidate gets an ACTUAL G0-G18 source check. A previous
         # elimination is permanent, but it does NOT excuse skipping later
         # evidence checks or silently calling them completed.
@@ -1570,6 +1582,16 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
                 slate_date,defense_chain)
         return cache[scenario_cache_key]
     scoring_situations=shared_situations(player)
+    same_physical_situation_count=len(scoring_situations)
+    same_physical_situation_id=hashlib.sha256(
+        json.dumps({
+            'slateDate':slate_date,'gameId':str(game['id']),
+            'playerId':str(player['id']),'goalieId':goalie_id,
+            'sourceEventKeys':sorted((
+                x['origin'],x['shotType'],str(x['strengthCode']),
+                x['ownGoalGameId'],x['ownGoalEventId'],
+                x['goalieConcededGoalGameId'],x['goalieConcededGoalEventId'])
+                for x in scoring_situations)},sort_keys=True).encode()).hexdigest()
     situation_owners=scenario_gate_owners(scoring_situations)
     # G4 evaluates the player's own dated shot-release mechanism independently
     # of whether EDGE has already supplied a goal-origin route. If a release
