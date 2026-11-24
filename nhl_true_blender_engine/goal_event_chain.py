@@ -135,3 +135,87 @@ def same_lane_scorer_vs_feeder(candidate, rival, lane, slate_date):
         "notProofOfTonightGoal": True,
         "sourceUrls": urls,
     }
+
+def same_lane_goalie_conceded_goal_mechanism(
+        candidate, rival, lane, slate_date, goalie_id, goalie_context):
+    """G10.5 directly compares credited FINISHING actions against this
+    opponent's actual conceded-goal action, not total goals or shot volume.
+
+    A historical absence is not a prediction. Where both actors have verified
+    credited goals in the SAME lane and the goalie has independently sourced
+    concessions there, select a supported action only if exactly one actor's
+    scoring SHOT TYPE matches observed goalie goal-concession shot types.
+    Ties, absent roles and incomplete source data stay explicitly unresolved.
+    """
+    if not isinstance(goalie_context, dict) or not _id(goalie_id):
+        return None
+    def origin(value):
+        return str(value or "").upper().strip().replace(" ", "_")
+    target=origin(lane)
+    if not target:
+        return None
+    goal_events=[]
+    for area, observations in (goalie_context.get("observedAreas") or {}).items():
+        if origin(area)!=target or not isinstance(observations,dict):
+            continue
+        for event in observations.get("officialConcededGoalEvents") or []:
+            if not isinstance(event,dict) or event.get(
+                    "actualCreditedGoalConceded") is not True:
+                continue
+            if _id(event.get("goalieId"))!=_id(goalie_id):
+                continue
+            if not isinstance(event.get("date"),str) or (
+                    event["date"]>=slate_date):
+                continue
+            gid=_id(event.get("gameId"))
+            url=event.get("sourceUrl")
+            if not gid or not isinstance(url,str):
+                continue
+            parsed=urlsplit(url)
+            if not (parsed.scheme=="https" and
+                    parsed.netloc=="api-web.nhle.com" and
+                    parsed.path==f"/v1/gamecenter/{gid}/play-by-play"):
+                continue
+            if origin(event.get("shotOrigin"))!=target:
+                continue
+            if not isinstance(event.get("shotType"),str) or not event["shotType"].strip():
+                continue
+            goal_events.append(event)
+    if not goal_events:
+        return None
+    own=[]
+    for player in (candidate,rival):
+        exact=[e for e in source_recorded_goal_chains(player,slate_date)
+               if target in {origin(z) for z in e.get("originZones") or []}
+               and isinstance(e.get("shotType"),str) and e["shotType"].strip()]
+        if not exact:
+            # Missing a dated scorer receipt is NOT evidence of a losing
+            # mechanism and must not hand the other player a forced win.
+            return None
+        own.append(exact)
+    conceded_types={e["shotType"].lower().strip() for e in goal_events}
+    matched=[sorted({e["shotType"].lower().strip() for e in rows}
+                    & conceded_types) for rows in own]
+    if bool(matched[0])==bool(matched[1]):
+        return None  # Both finish the goalie-supported action, or neither.
+    return {
+        "result":"CANDIDATE" if matched[0] else "RIVAL",
+        "comparison":"OFFICIAL_CREDITED_GOAL_SHOT_ACTION_VS_GOALIE_CONCEDED_GOAL_ACTION",
+        "candidatePlayerId":_id(candidate.get("id")),
+        "rivalPlayerId":_id(rival.get("id")),
+        "goalieId":_id(goalie_id),"lane":target,
+        "candidateHistoricalScoringTypes":sorted(
+            {e["shotType"].lower().strip() for e in own[0]}),
+        "rivalHistoricalScoringTypes":sorted(
+            {e["shotType"].lower().strip() for e in own[1]}),
+        "goalieHistoricalConcededGoalTypes":sorted(conceded_types),
+        "candidateMatchedCreditedGoalActions":matched[0],
+        "rivalMatchedCreditedGoalActions":matched[1],
+        "bothRolesOfficiallyCredited":True,
+        "notAssistsOrShotVolume":True,
+        "noGoalTotalsTiebreak":True,
+        "notGoalMouthAnatomy":True,
+        "notProofOfTonightGoal":True,
+        "sourceUrls":sorted({e["sourceUrl"] for e in (
+            own[0]+own[1]+goal_events)}),
+    }
