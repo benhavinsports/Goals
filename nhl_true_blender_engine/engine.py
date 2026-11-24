@@ -29,7 +29,8 @@ from .rival_scope import g17_resolved_without_eliminated_rivals
 from .semantic_certification import nonblocking_overlay_review
 from .route_continuation import observed_own_shot_appearances, observed_dated_recurrence
 from .shooter_mechanism import shooter_mechanism
-from .goal_event_chain import same_lane_scorer_vs_feeder
+from .goal_event_chain import (same_lane_scorer_vs_feeder,
+    same_lane_goalie_conceded_goal_mechanism)
 from .recent_origin import independently_dated_origin_route, independently_bounded_origin_route
 
 # The user's 18 numbered scorer gates remain individually named and ordered.
@@ -940,7 +941,8 @@ def _same_lane_bounded_shot_opportunity(candidate, rival, candidate_route,
 
 
 def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zones=None,
-                     opponent_coverage=None):
+                     opponent_coverage=None, goalie_mechanism_context=None,
+                     goalie_id=None):
     """Compare *every* skater's owned same-origin finishing route, not fame/PP1.
 
     NHL EDGE independently measures each skater's shots on goal and own goals
@@ -1090,7 +1092,20 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
                     base['zone'],slate_date) if slate_date else None)
                 if chain is not None and chain['result'] in ('CANDIDATE','RIVAL'):
                     return chain
-                return None  # neither a proven directed chain nor a resolved recipient
+                # Historical co-assists cannot automatically decide tonight's
+                # recipient. Independently compare each actor's OFFICIALLY
+                # credited own goal action against the target goalie's ACTUAL
+                # conceded-goal action from this specific rink origin.
+                # The original G5 has already reviewed this goalie branch;
+                # G10.5 adjudicates only the competing goal recipients.
+                mechanism=(same_lane_goalie_conceded_goal_mechanism(
+                    candidate,rival,base['zone'],slate_date,goalie_id,
+                    goalie_mechanism_context)
+                    if slate_date and goalie_id else None)
+                if mechanism is not None and mechanism['result'] in (
+                        'CANDIDATE','RIVAL'):
+                    return mechanism
+                return None  # No supported finishing-action winner; never rank by shots
             return _tonight_route_comparison(
                 base['zone'],route['zone'],goalie_weak_zones,opponent_coverage)
         route_comparisons=[(x,compare_owned_goal_route(x)) for x in viable]
@@ -1843,7 +1858,9 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     # Use the actual G9 coverage finding and G4 shooter release, only now.
     wins,rows=challenger_proof(player,rivals,weak,
         (coverage_data or {}).get('greenWeakZones'),
-        opponent_coverage=coverage_data)
+        opponent_coverage=coverage_data,
+        goalie_mechanism_context=goalie_history_data,
+        goalie_id=goalie_id)
     # A same-route rival whose OWN direct evidence is strictly stronger owns
     # the route: that is a genuine G10.5 recipient-separation loss, not an
     # unresolved source gap. Unresolved rows (missing rival source, exact
