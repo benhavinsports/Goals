@@ -42,92 +42,123 @@ def _pre_slate(event, slate_date):
 
 def scorer_situations(player, target_goalie, target_goalie_id, game_id,
                       weak_zones, slate_date, defense=None):
-    """All pre-slate OFFICIAL owned GOAL actions matched to actual goalie GAs.
+    """One physical situation per (zone, shot type, strength), NO cross product.
 
-    A match joins two separately sourced past goals by rink origin/shot action,
-    not by goalie-mouth anatomy or an inferred future game event. Each
-    candidate's eligible scoring situations stay distinct by exact game,
-    target goalie, strength, mechanism and original credited scorer.
+    Preserve every sourced scorer GOAL ID and every independent conceded
+    GOAL ID in separate arrays; never fabricate an NHL goal or goalie-mouth
+    target, and never make historical shot totals a future-scorer ranking.
     """
-    pid = _pid(player.get("id"))
-    gid = _pid(game_id)
-    goalie_id = _pid(target_goalie_id)
-    result = []
+    import hashlib
+    import json
+    pid, gid, goalie_id = (_pid(player.get("id")), _pid(game_id),
+                           _pid(target_goalie_id))
     if not pid or not gid or not goalie_id or not isinstance(weak_zones, dict):
-        return result
+        return []
     weak = {_norm_zone(z) for z in weak_zones}
     own_receipt = player.get("shotMechanism") or {}
-    own_data = own_receipt.get("data") or {}
+    own = own_receipt.get("data") or {}
     goalie_receipt = target_goalie or {}
-    goalie_data = goalie_receipt.get("data") or {}
-    if (str(own_data.get("playerId")) != pid
-        or own_data.get("slateDate") != slate_date
+    goal = goalie_receipt.get("data") or {}
+    if (str(own.get("playerId"))!=pid or own.get("slateDate")!=slate_date
         or not own_receipt.get("sourceUrl")
-        or str(goalie_data.get("goalieId")) != goalie_id
+        or str(goal.get("goalieId"))!=goalie_id
         or not goalie_receipt.get("sourceUrl")):
-        return result
+        return []
+    hand = str(((player.get("handedness") or {}).get("data") or {}).get("shoots") or "").upper()
+    if hand not in ("L","R"):hand=None
     defense_zones = ((defense or {}).get("data") or {}).get("zoneConcessions") or {}
-    goalie_rows = []
-    for origin, data in (goalie_data.get("observedAreas") or {}).items():
-        zone = _norm_zone(origin)
+    goalie_by_route = {}
+    for name, data in (goal.get("observedAreas") or {}).items():
+        zone = _norm_zone(name)
         if zone not in weak or not isinstance(data, dict):
             continue
-        for event in data.get("officialConcededGoalEvents") or []:
-            if not isinstance(event, dict) or not _source_game_url(event):
+        for e in data.get("officialConcededGoalEvents") or []:
+            if not isinstance(e, dict) or not _source_game_url(e):
                 continue
-            if event.get("goalieId") and _pid(event["goalieId"]) != goalie_id:
+            if e.get("goalieId") and _pid(e["goalieId"])!=goalie_id:
                 continue
-            if event.get("date") and not _pre_slate(event, slate_date):
+            if e.get("date") and not _pre_slate(e, slate_date):
                 continue
-            goalie_rows.append((zone, event))
-    for own in own_data.get("events") or []:
-        if (not isinstance(own, dict) or own.get("type") != "goal"
-            or own.get("sourceType") != "OFFICIAL_NHL_DATED_PBP_SHOT_MECHANISM"
-            or _pid(own.get("scorerPlayerId")) != pid
-            or _pid(own.get("playerId") or own.get("shooterId")) != pid
-            or not _source_game_url(own) or not _pre_slate(own, slate_date)):
+            typ = _norm_shot(e.get("shotType"))
+            if not typ:continue
+            observed_hand = str(e.get("shooterHand") or "").upper()
+            if hand and observed_hand in ("L","R") and hand!=observed_hand:
+                continue
+            goalie_by_route.setdefault((zone,typ),{})[
+                (str(e["gameId"]),str(e["eventId"]))] = {
+                "gameId":str(e["gameId"]), "eventId":str(e["eventId"]),
+                "date":e.get("date"),"sourceUrl":e["sourceUrl"]}
+    groups = {}
+    for e in own.get("events") or []:
+        if (not isinstance(e, dict) or e.get("type")!="goal"
+            or e.get("sourceType")!="OFFICIAL_NHL_DATED_PBP_SHOT_MECHANISM"
+            or _pid(e.get("scorerPlayerId"))!=pid
+            or _pid(e.get("playerId") or e.get("shooterId"))!=pid
+            or not _source_game_url(e) or not _pre_slate(e, slate_date)):
             continue
-        typ = _norm_shot(own.get("shotType"))
-        if not typ:
-            continue
-        assists = sorted(set(filter(None, (
-            _pid(own.get("assist1PlayerId")), _pid(own.get("assist2PlayerId"))))))
-        if pid in assists:
-            continue
-        for own_zone in sorted({_norm_zone(z) for z in own.get("originZones") or []} & weak):
-            for allowed_zone, allowed in goalie_rows:
-                if allowed_zone != own_zone or _norm_shot(allowed.get("shotType")) != typ:
-                    continue
-                source_hand = str(((player.get("handedness") or {}).get("data") or {}).get("shoots") or "").upper()
-                goalie_hand = str(allowed.get("shooterHand") or "").upper()
-                if source_hand in ("L", "R") and goalie_hand in ("L", "R") and source_hand != goalie_hand:
-                    continue
-                defense_row = next((val for name,val in defense_zones.items()
-                                    if _norm_zone(name) == own_zone), None)
-                result.append({
-                    "playerId": pid, "gameId": gid, "opponentGoalieId": goalie_id,
-                    "origin": own_zone, "shotType": typ,
-                    "strengthCode": str(own.get("situationCode") or "") or None,
-                    "shooterHand": source_hand if source_hand in ("L", "R") else None,
-                    "officialScorerId": pid, "officialAssistIds": assists,
-                    "ownGoalGameId": str(own["gameId"]),
-                    "ownGoalEventId": str(own["eventId"]),
-                    "ownGoalSourceUrl": own["sourceUrl"],
-                    "goalieConcededGoalGameId": str(allowed["gameId"]),
-                    "goalieConcededGoalEventId": str(allowed["eventId"]),
-                    "goalieConcededGoalSourceUrl": allowed["sourceUrl"],
-                    "separateG9DefenseGoalReview": bool(
-                        isinstance(defense_row, dict)
+        typ = _norm_shot(e.get("shotType"))
+        if not typ:continue
+        strength = str(e.get("situationCode") or "") or None
+        assisted = sorted(set(filter(None, (
+            _pid(e.get("assist1PlayerId")),_pid(e.get("assist2PlayerId"))))))
+        if pid in assisted:continue
+        for zone in {_norm_zone(z) for z in e.get("originZones") or []} & weak:
+            allowed = goalie_by_route.get((zone,typ))
+            if not allowed:continue
+            key = (zone,typ,strength)
+            if key not in groups:
+                defense_row = next((v for name,v in defense_zones.items()
+                    if _norm_zone(name)==zone),None)
+                groups[key] = {
+                    "playerId":pid,"gameId":gid,"opponentGoalieId":goalie_id,
+                    "origin":zone,"shotType":typ,"strengthCode":strength,
+                    "shooterHand":hand,"officialScorerId":pid,
+                    "ownGoalEvents":{},
+                    "goalieConcededGoalEvents":allowed,
+                    "separateG9DefenseGoalReview":bool(
+                        isinstance(defense_row,dict)
                         and defense_row.get("independentGoalConcessionReview") is True),
-                    "historicalGoalCountsDoNotDetermineFutureRecipient": True,
-                    "notEvidenceOfTonightGoal": True,
-                })
-    unique = {(row["origin"], row["shotType"], row["strengthCode"],
-               row["ownGoalGameId"], row["ownGoalEventId"],
-               row["goalieConcededGoalGameId"], row["goalieConcededGoalEventId"]):row
-              for row in result}
-    return sorted(unique.values(), key=lambda x:(
-        x["origin"], x["shotType"], x["ownGoalGameId"], x["ownGoalEventId"]))
+                    "historicalGoalCountsDoNotDetermineFutureRecipient":True,
+                    "notEvidenceOfTonightGoal":True,
+                }
+            groups[key]["ownGoalEvents"][
+                (str(e["gameId"]),str(e["eventId"]))] = {
+                    "gameId":str(e["gameId"]),"eventId":str(e["eventId"]),
+                    "date":e["date"],"sourceUrl":e["sourceUrl"],
+                    "creditedAssistIds":assisted}
+    output=[]
+    for (zone,typ,strength),item in sorted(groups.items(),
+        key=lambda row:(row[0][0],row[0][1],str(row[0][2]))):
+        scorer_events=sorted(item.pop("ownGoalEvents").values(),
+            key=lambda e:(e["gameId"],e["eventId"]))
+        allowed_events=sorted(item.pop("goalieConcededGoalEvents").values(),
+            key=lambda e:(e["gameId"],e["eventId"]))
+        credited_assists=sorted({a for event in scorer_events
+            for a in event["creditedAssistIds"]})
+        identity={
+            "actor":pid,"targetGoalie":goalie_id,"gameId":gid,"zone":zone,
+            "shotType":typ,"strength":strength,"hand":hand,
+            "ownEventIds":[(x["gameId"],x["eventId"]) for x in scorer_events],
+            "allowedEventIds":[(x["gameId"],x["eventId"]) for x in allowed_events],
+        }
+        item.update({
+            "ownGoalEvents":scorer_events,
+            "goalieConcededGoalEvents":allowed_events,
+            "officialAssistIds":credited_assists,
+            "historicalOwnGoalEventCount":len(scorer_events),
+            "historicalGoalieConcededEventCount":len(allowed_events),
+            "ownGoalGameId":scorer_events[0]["gameId"],
+            "ownGoalEventId":scorer_events[0]["eventId"],
+            "ownGoalSourceUrl":scorer_events[0]["sourceUrl"],
+            "goalieConcededGoalGameId":allowed_events[0]["gameId"],
+            "goalieConcededGoalEventId":allowed_events[0]["eventId"],
+            "goalieConcededGoalSourceUrl":allowed_events[0]["sourceUrl"],
+            "sourceEventProvenanceSha256":hashlib.sha256(
+                json.dumps(identity,sort_keys=True).encode()).hexdigest(),
+            "noScorerGoalieEventCartesianProduct":True,
+        })
+        output.append(item)
+    return output
 
 
 def compare_scorer_situations(a, b):
@@ -164,9 +195,11 @@ def compare_scorer_situations(a, b):
                 "historicalGoalCountTiebreakUsed":False,
                 "futureScorerProven":False}
     candidate_scored_and_rival_fed = any(
-        challenger_id in x["officialAssistIds"] for x,y in possible)
+        challenger_id in event["creditedAssistIds"]
+        for x,y in possible for event in x["ownGoalEvents"])
     rival_scored_and_candidate_fed = any(
-        candidate_id in y["officialAssistIds"] for x,y in possible)
+        candidate_id in event["creditedAssistIds"]
+        for x,y in possible for event in y["ownGoalEvents"])
     if candidate_scored_and_rival_fed and not rival_scored_and_candidate_fed:
         observed="CANDIDATE_SCORER_RIVAL_ASSISTANT_HISTORICAL"
     elif rival_scored_and_candidate_fed and not candidate_scored_and_rival_fed:
@@ -194,7 +227,8 @@ def scenario_gate_owners(situations):
         "G10.5":{"needsSameSituationTeammateComparison":True},
         "G11":{"shotContinuationDoesNotSubstituteForScoredGoals":True},
         "G12":{"creditedAssistsNeverCountAsOwnGoals":True},
-        "G15":{"observedHistoricalAssistIds":[(s["ownGoalEventId"],s["officialAssistIds"]) for s in situations]},
+        "G15":{"observedHistoricalAssistIds":[(event["eventId"],event["creditedAssistIds"])
+            for s in situations for event in s["ownGoalEvents"]]},
         "G16":{"sameChainUsedForCrossGameComparison":True},
         "G17":{"sourceContradictionsPreserved":True},
         "G18":{"originalCardLockOnly":True},
