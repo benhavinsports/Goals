@@ -73,6 +73,16 @@ def mechanism_events(events, player_id, slate_date):
             'period':event.get('period'),'timeInPeriod':event.get('timeInPeriod'),
             'situationCode':event.get('situationCode'),
             'goalieId':event.get('goalieId'),'sourceUrl':url,
+            'scorerPlayerId':(event.get('scorerPlayerId')
+                              if provider==SOURCE_TYPE and event['type']=='goal' else None),
+            'assist1PlayerId':(event.get('assist1PlayerId')
+                              if provider==SOURCE_TYPE and event['type']=='goal' else None),
+            'assist2PlayerId':(event.get('assist2PlayerId')
+                              if provider==SOURCE_TYPE and event['type']=='goal' else None),
+            'historicalGoalCreditedActorIdentity':(
+                provider==SOURCE_TYPE and event['type']=='goal'
+                and str(event.get('scorerPlayerId') or '')==str(player_id)),
+            'historicalCreditedAssistIsNotOwnGoal':True,
         })
     return rows
 
@@ -129,6 +139,17 @@ def shooter_mechanism(player, release, slate_date=None):
                          if selected_zone and selected_zone in e['originZones']]
     return {
         'ownCreditedShotTypeGoals':goal_events,
+        'historicalGoalActorChain':[
+            {'gameId':e['gameId'],'eventId':e['eventId'],'date':e['date'],
+             'scorerPlayerId':e.get('scorerPlayerId'),
+             'assist1PlayerId':e.get('assist1PlayerId'),
+             'assist2PlayerId':e.get('assist2PlayerId'),
+             'opponentGoalieId':e.get('goalieId'),
+             'shotType':e.get('shotType'),'originZones':e.get('originZones'),
+             'situationCode':e.get('situationCode'),'sourceUrl':e['sourceUrl'],
+             'notEvidenceOfFutureGoalCredit':True}
+            for e in goal_events
+            if e.get('historicalGoalCreditedActorIdentity') is True],
         'ownCreditedGoalShotTypes':own_goal_types,
         'additionalProviderGoalEventObservations':additional_provider_goals,
         'MoneyPuckShotActionsCannotDoubleCountOfficialGoals':True,
