@@ -30,6 +30,7 @@ from .semantic_certification import nonblocking_overlay_review
 from .route_continuation import observed_own_shot_appearances, observed_dated_recurrence
 from .shooter_mechanism import shooter_mechanism
 from .recent_origin import independently_dated_origin_route, independently_bounded_origin_route
+from .original_master_patch_requirements import ORIGINAL_MASTER_REQUIRED_BINDINGS, original_master_patch_binding_audit
 
 # The user's 18 numbered scorer gates remain individually named and ordered.
 # G10.5 is the mandatory half-step between G10 and G11. G0 is the
@@ -125,7 +126,18 @@ def gate_record(game, player, gate, disposition, detail, source_ids=None):
     return {'gameId':str(game['id']),'playerId':str(player),'gate':gate,
             'disposition':disposition,
             'details':{'evidence':detail,'sourceIds':source_ids or [],
+                       # The original historical master may REQUIRE
+                       # additional bindings that are not registered here.
+                       # Preserve that difference without pretending that
+                       # ID registration proves a gate's correction executed.
                        'appliedPatches':GATE_PATCHES.get(gate,[]),
+                       'requiredOriginalMasterPatches':list(
+                           ORIGINAL_MASTER_REQUIRED_BINDINGS.get(gate,())),
+                       'unregisteredOriginalMasterPatches':sorted(
+                           set(ORIGINAL_MASTER_REQUIRED_BINDINGS.get(gate,()))
+                           - set(GATE_PATCHES.get(gate,()))),
+                       'patchIdRegistrationIsNotGateExecutionProof':True,
+                       'originalMasterRequirementsDoNotChangeVerdict':True,
                        'executionIndex':index,'executionPhase':phase}}
 
 
