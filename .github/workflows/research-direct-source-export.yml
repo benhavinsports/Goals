@@ -1,0 +1,37 @@
+name: Export exact source pair for Nov19 frozen replay
+on:
+  push:
+    branches: [research/nov24-all-direct-finishing-routes]
+    paths: [".github/workflows/research-direct-source-export.yml"]
+permissions:
+  contents: read
+jobs:
+  source-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: baseline
+      - uses: actions/checkout@v4
+        with:
+          ref: research/nov24-all-direct-finishing-routes
+          path: candidate
+      - name: Bundle exact immutable source pair (no live cycle)
+        run: |
+          tar -czf source-pair.tar.gz \
+            baseline/nhl_true_blender_engine baseline/scripts \
+            candidate/nhl_true_blender_engine candidate/scripts
+          git -C baseline rev-parse HEAD > baseline-sha.txt
+          git -C candidate rev-parse HEAD > candidate-sha.txt
+          sha256sum source-pair.tar.gz > source-pair-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-direct-finisher-source-pair
+          path: |
+            source-pair.tar.gz
+            source-pair-sha256.txt
+            baseline-sha.txt
+            candidate-sha.txt
+          retention-days: 5
