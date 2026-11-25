@@ -1,79 +1,64 @@
-"""Unrestricted Blender, Nov 24 reconstruction. Input: pregame event ledger + projected roster JSON.
+"""Goal-only unrestricted route evidence. Historical concessions are patterns, not rates.
+Selection requires independently evaluated recipient evidence; partial routes are retained.
 CLI: python unrestricted_blender.py ledger.json roster.json YYYY-MM-DD
-Roster: list of {team,player,player_id,goalie,pp} (pp boolean).
-Ledger: historicalOfficialPbpEvents and historicalGameMeta, as in archived replay.
 """
 import argparse
 import collections as c
 import json
 
-def goal_zone(event):
-    x,y=abs(float(event["x"])),abs(float(event["y"]))
-    return ("crease" if x>=82 and y<=9 else "inner_slot" if x>=65 and y<=15 else
-            "outer_slot" if x>=45 and y<=23 else "wide" if x>=45 else "high")
+def goal_zone(e):
+    if e.get("goalZone"): return e["goalZone"].lower().replace(" ","_")
+    if e.get("x") is None or e.get("y") is None: return None
+    x,y=abs(float(e["x"])),abs(float(e["y"]))
+    return "crease" if x>=82 and y<=9 else "inner_slot" if x>=65 and y<=15 else "outer_slot" if x>=45 and y<=23 else "wide" if x>=45 else "high"
 
 def historical_evidence(ledger, slate_date):
-    counts=c.defaultdict(c.Counter)
-    league=c.defaultdict(c.Counter)
-    own=c.defaultdict(c.Counter)
-    routes=c.defaultdict(set)
-    goalie_routes=c.defaultdict(set)
+    own,goalies,defenses=(c.defaultdict(list) for _ in range(3))
     for e in ledger["historicalOfficialPbpEvents"]:
-        if e["date"]>=slate_date or e["type"] not in ("goal","shot-on-goal") or not e.get("goalieId") or e.get("x") is None or e.get("y") is None:
-            continue
-        a=goal_zone(e)
-        g,t=str(e["goalieId"]),e["type"]
-        counts[g,a][t]+=1
-        league[a][t]+=1
-        if t!="goal": continue
-        p=str(e["shooterId"])
-        own[p][a]+=1
-        m=ledger["historicalGameMeta"].get(e["gameId"])
-        v=str(e.get("situationCode",""))
-        if not m or len(v)!=4 or not v.isdigit(): continue
-        i,j=(int(v[1]),int(v[2])) if str(e["ownerTeamId"])==str(m["awayTeamId"]) else (int(v[2]),int(v[1]))
-        r=("EV" if i==j else "PP" if i>j else "SH",a)
-        routes[p].add(r)
-        goalie_routes[g].add(r)
-    return counts,league,own,routes,goalie_routes
+        if e.get("type")!="goal" or not e.get("date") or e["date"]>=slate_date or e.get("credited") is False or not e.get("shooterId"): continue
+        if e.get("published_at") and e["published_at"][:10]>=slate_date: continue
+        m=ledger["historicalGameMeta"].get(str(e["gameId"]),ledger["historicalGameMeta"].get(e["gameId"],{}))
+        a,h,t=map(str,(m.get("awayTeamId"),m.get("homeTeamId"),e.get("ownerTeamId")))
+        opponent=h if t==a and a!="None" else a if t==h and h!="None" else None
+        r=dict(e,goalZone=goal_zone(e))
+        own[str(e["shooterId"])].append(r)
+        if e.get("goalieId") and not e.get("emptyNet"): goalies[str(e["goalieId"])].append(r)
+        if opponent: defenses[opponent].append(r)
+    return own,goalies,defenses
 
-def vulnerable_zones(g,counts,league):
-    weak=set()
-    for a,l in league.items():
-        n=sum(counts[g,a].values())
-        k=counts[g,a]["goal"]
-        rn=sum(l.values())-n
-        rk=l["goal"]-k
-        if n and rn and rk and k/n>rk/rn: weak.add(a)
-    return weak
+def compare(goal,register,fields):
+    out=[]
+    for e in register:
+        def norm(v): return str(v).strip().lower().replace(" ","_")
+        supported=[k for k in fields if goal.get(k) is not None and e.get(k) is not None and norm(goal[k])==norm(e[k])]
+        if supported: out.append({"event":e,"supported":supported})
+    return out
 
-def evaluate(ledger, roster, slate_date):
-    counts,league,own,routes,goalie_routes=historical_evidence(ledger,slate_date)
+def evaluate(ledger,roster,slate_date):
+    own,goalies,defenses=historical_evidence(ledger,slate_date)
     rows=[]
     for p in roster:
-        g,pid=str(p["goalie"]),str(p["player_id"])
-        weak=vulnerable_zones(g,counts,league)
-        aligned={r for r in routes[pid]&goalie_routes[g] if r[1] in weak and (r[0]=="EV" or (r[0]=="PP" and p["pp"]))}
-        score=max((own[pid][r[1]] for r in aligned),default=0)
-        rows.append(dict(team=p["team"],player=p["player"],goalie=g,weak_zones=";".join(sorted(weak)),aligned_routes=";".join(":".join(r) for r in sorted(aligned)),own_route_goals=score))
+        pid,g=str(p["player_id"]),str(p["goalie"])
+        opponent=p.get("opponent_team_id",p.get("opponentTeamId"))
+        routes=[]
+        for e in own[pid]:
+            routes.append({"goal":e,"goalie_witnesses":compare(e,goalies[g],("goalZone","goalieTarget","delivery","finishingAction")),"defense_witnesses":compare(e,defenses[str(opponent)],("opportunityOrigin","defensiveBreakdown"))})
+        rows.append({"team":p["team"],"player":p["player"],"player_id":pid,"goalie":g,"opponent_team_id":opponent,"routes":routes,"recipient_status":"unresolved"})
     return rows
 
 def select_core(rows):
-    candidates=sorted((r for r in rows if r["own_route_goals"]>0),key=lambda r:-r["own_route_goals"])
-    # Stable input order for ties mirrors the Nov 24 replay. Disclose a tie at the selection boundary.
-    boundary_tie=len(candidates)>3 and candidates[2]["own_route_goals"]==candidates[3]["own_route_goals"]
-    return {"core":candidates[:3] if len(candidates)>=3 else [],"qualified_count":len(candidates),"boundary_tie":boundary_tie,"grade":None}
+    # No volume ranking, roster-order tiebreak, or forced count.
+    # Do not mislabel partial historical matches as resolved predictions.
+    return {"core": [r for r in rows if r.get("recipient_status")=="resolved"],"qualified_count":sum(r.get("recipient_status")=="resolved" for r in rows),"grade":None,"status":"recipient_decision_not_integrated"}
 
 def grade_core(core,actual_scorer_ids_or_names):
-    if len(core)!=3: return {"grade":"INCOMPLETE","hits":None}
-    hits=sum(r["player"] in actual_scorer_ids_or_names for r in core)
-    return {"grade":"WIN" if hits==3 else "LOSS","hits":hits}
+    if not core:return {"grade":"INCOMPLETE","hits":None}
+    hits=sum(r["player"] in actual_scorer_ids_or_names or r.get("player_id") in actual_scorer_ids_or_names for r in core)
+    return {"grade":"WIN" if hits==len(core) else "LOSS","hits":hits}
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("ledger")
-    parser.add_argument("roster")
-    parser.add_argument("date")
+    for k in ("ledger","roster","date"):parser.add_argument(k)
     args=parser.parse_args()
     with open(args.ledger) as f: ledger=json.load(f)
     with open(args.roster) as f: roster=json.load(f)
