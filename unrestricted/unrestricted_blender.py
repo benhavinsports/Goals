@@ -63,7 +63,15 @@ def evaluate(ledger,roster,slate_date):
             r["competitors"]=competitors
             # Experimental hypothesis, not verified future ownership.
             r["recipient_supported"]=bool(same_unit or norm(e.get("delivery")) in ("self_recovery","own_rebound","self_created"))
-            r["aligned"]=bool(r["recipient_supported"] and any("finishingAction" in w["supported"] and ("goalZone" in w["supported"] or "goalieTarget" in w["supported"]) for w in r["goalie_witnesses"]) and not competitors)
+            # Keep evidence dimensions separate: missing evidence is not negative evidence.
+            r["goalie_patterns"]=[w["supported"] for w in r["goalie_witnesses"]]
+            r["defense_patterns"]=[w["supported"] for w in r["defense_witnesses"]]
+            r["recipient_supported"]=bool(partners or r["recipient_supported"])
+            r["joint_goalie"]=any("finishingAction" in w["supported"] and ("goalZone" in w["supported"] or "goalieTarget" in w["supported"]) for w in r["goalie_witnesses"])
+            r["joint_defense"]=any({"opportunityOrigin","defensiveBreakdown"}<=set(w["supported"]) for w in r["defense_witnesses"])
+            r["aligned"]=bool(r["recipient_supported"] and r["joint_goalie"] and r["joint_defense"])
+            r["competition_status"]="contested" if competitors else "no_documented_competitor"
+            r["evidence_status"]="supported_hypothesis" if r["aligned"] else "partial" if r["goalie_witnesses"] or r["defense_witnesses"] else "unknown"
         rows.append({"team":p["team"],"player":p["player"],"player_id":pid,"goalie":g,"opponent_team_id":opponent,"routes":routes,"recipient_status":"projected_candidate" if any(r["aligned"] for r in routes) else "unresolved"})
     return rows
 
