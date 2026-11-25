@@ -76,8 +76,10 @@ def evaluate(ledger,roster,slate_date):
     return rows
 
 def select_core(rows):
-    candidates=sorted((r for r in rows if r["own_route_goals"]>0),key=lambda r:-r["own_route_goals"])
-    boundary_tie=len(candidates)>3 and candidates[2]["own_route_goals"]==candidates[3]["own_route_goals"]
+    # Use the current evaluator's own route decisions, not the retired count field.
+    candidates=[dict(r,aligned_goal_count=sum(bool(route["aligned"]) for route in r["routes"])) for r in rows if any(route["aligned"] for route in r["routes"])]
+    candidates.sort(key=lambda r:-r["aligned_goal_count"])
+    boundary_tie=len(candidates)>3 and candidates[2]["aligned_goal_count"]==candidates[3]["aligned_goal_count"]
     return {"survivors":candidates,"core":candidates[:3],"qualified_count":len(candidates),"boundary_tie":boundary_tie,"grade":None}
 
 def grade_core(core,actual_scorer_ids_or_names):
