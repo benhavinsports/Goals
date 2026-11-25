@@ -37,22 +37,43 @@ def compare(goal,register,fields):
 def evaluate(ledger,roster,slate_date):
     own,goalies,defenses=historical_evidence(ledger,slate_date)
     rows=[]
+    def norm(v): return str(v).strip().lower().replace(" ","_")
+    def peers(p):
+        return [q for q in roster if q["team"]==p["team"] and str(q["goalie"])==str(p["goalie"]) and str(q["player_id"])!=str(p["player_id"])]
+    def creators(e):
+        return {str(v) for v in (e.get("creatorIds") or [e.get("assist1PlayerId"),e.get("assist2PlayerId")]) if v is not None}
     for p in roster:
         pid,g=str(p["player_id"]),str(p["goalie"])
         opponent=p.get("opponent_team_id",p.get("opponentTeamId"))
         routes=[]
         for e in own[pid]:
             routes.append({"goal":e,"goalie_witnesses":compare(e,goalies[g],("goalZone","goalieTarget","delivery","finishingAction")),"defense_witnesses":compare(e,defenses[str(opponent)],("opportunityOrigin","defensiveBreakdown"))})
-        rows.append({"team":p["team"],"player":p["player"],"player_id":pid,"goalie":g,"opponent_team_id":opponent,"routes":routes,"recipient_status":"unresolved"})
+        for r in routes:
+            e=r["goal"]
+            partners=[q for q in peers(p) if str(q["player_id"]) in creators(e)]
+            same_unit=[q for q in partners if p.get("projected_unit") is not None and p.get("projected_unit")==q.get("projected_unit")]
+            competitors=[]
+            for q in peers(p):
+                for v in own[str(q["player_id"])]:
+                    shared=creators(e)&creators(v)
+                    if shared and e.get("delivery") and v.get("delivery") and norm(e["delivery"])==norm(v["delivery"]):
+                        competitors.append({"player":q["player"],"shared_creators":sorted(shared),"goal":v})
+            r["projected_creators"]=[q["player"] for q in partners]
+            r["same_unit_creators"]=[q["player"] for q in same_unit]
+            r["competitors"]=competitors
+            # Experimental hypothesis, not verified future ownership.
+            r["recipient_supported"]=bool(same_unit or norm(e.get("delivery")) in ("self_recovery","own_rebound","self_created"))
+            r["aligned"]=bool(r["recipient_supported"] and any("finishingAction" in w["supported"] and ("goalZone" in w["supported"] or "goalieTarget" in w["supported"]) for w in r["goalie_witnesses"]) and not competitors)
+        rows.append({"team":p["team"],"player":p["player"],"player_id":pid,"goalie":g,"opponent_team_id":opponent,"routes":routes,"recipient_status":"projected_candidate" if any(r["aligned"] for r in routes) else "unresolved"})
     return rows
 
 def select_core(rows):
     # No volume ranking, roster-order tiebreak, or forced count.
     # Do not mislabel partial historical matches as resolved predictions.
-    return {"core": [r for r in rows if r.get("recipient_status")=="resolved"],"qualified_count":sum(r.get("recipient_status")=="resolved" for r in rows),"grade":None,"status":"recipient_decision_not_integrated"}
+    return {"core": [r for r in rows if r.get("recipient_status")=="projected_candidate"],"qualified_count":sum(r.get("recipient_status")=="projected_candidate" for r in rows),"grade":None,"status":"experimental_recipient_projection_unvalidated"}
 
 def grade_core(core,actual_scorer_ids_or_names):
-    if not core:return {"grade":"INCOMPLETE","hits":None}
+    if not core:return {"grade":"LOSS","hits":0}
     hits=sum(r["player"] in actual_scorer_ids_or_names or r.get("player_id") in actual_scorer_ids_or_names for r in core)
     return {"grade":"WIN" if hits==len(core) else "LOSS","hits":hits}
 
