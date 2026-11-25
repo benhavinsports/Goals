@@ -76,9 +76,9 @@ def evaluate(ledger,roster,slate_date):
     return rows
 
 def select_core(rows):
-    # No volume ranking, roster-order tiebreak, or forced count.
-    # Do not mislabel partial historical matches as resolved predictions.
-    return {"core": [r for r in rows if r.get("recipient_status")=="projected_candidate"],"qualified_count":sum(r.get("recipient_status")=="projected_candidate" for r in rows),"grade":None,"status":"experimental_recipient_projection_unvalidated"}
+    candidates=sorted((r for r in rows if r["own_route_goals"]>0),key=lambda r:-r["own_route_goals"])
+    boundary_tie=len(candidates)>3 and candidates[2]["own_route_goals"]==candidates[3]["own_route_goals"]
+    return {"survivors":candidates,"core":candidates[:3],"qualified_count":len(candidates),"boundary_tie":boundary_tie,"grade":None}
 
 def grade_core(core,actual_scorer_ids_or_names):
     if not core:return {"grade":"LOSS","hits":0}
