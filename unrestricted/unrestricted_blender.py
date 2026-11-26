@@ -130,15 +130,17 @@ def select_core(rows):
             break
         winner=tied[0]
         core.append(winner)
-        remaining=[r for r in remaining if r is not winner and (game_key(winner) is None or game_key(r)!=game_key(winner))]
+        remaining=[r for r in remaining if r["player_id"] != winner["player_id"]]
     return {"survivors":survivors,"core":core,"qualified_count":len(candidates),
             "boundary_tie":bool(remaining and len(core)<3),"unresolved_games":unresolved,
             "missing_game_identity":[r["player"] for r in unidentified],"grade":None}
 
 def grade_core(core,actual_scorer_ids_or_names):
-    if not core:return {"grade":None,"hits":0}
-    hits=sum(r["player"] in actual_scorer_ids_or_names or r.get("player_id") in actual_scorer_ids_or_names for r in core)
-    return {"grade":"WIN" if hits==len(core) else "LOSS","hits":hits}
+    actual={str(v) for v in actual_scorer_ids_or_names}
+    unique={str(r.get("player_id") or r["player"]):r for r in core}
+    hits=sum(str(r["player"]) in actual or str(r.get("player_id")) in actual for r in unique.values())
+    complete=len(core)==3 and len(unique)==3
+    return {"grade":"WIN" if complete and hits==3 else "LOSS","hits":hits,"required_hits":3,"execution_complete":complete}
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
