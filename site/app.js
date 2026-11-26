@@ -83,6 +83,92 @@ async function json(path){
  if(!res.ok)throw Error("Source file unavailable ("+res.status+")");
  return await res.json();
 }
+// Read-only public mirror of the Goals engine's saved G18 Core.
+// A public dashboard may display verified evidence but never chooses skaters.
+// Exact selected-player receipt subset from the saved private G18 run.
+function verifiedMirroredGateExcerpt(exported){
+ const legs=exported?.card?.current_legs||[];
+ const pages=exported?.selectedGateEvidence;
+ if(!Array.isArray(pages)||pages.length!==legs.length||!legs.length)return null;
+ const originals=new Set();
+ for(const leg of legs){
+  const page=pages.find(x=>String(x.gameId)===String(leg.gameId)&&
+    String(x.playerId)===String(leg.playerId));
+  if(!page||!Array.isArray(page.gateDetails)||
+     page.gateDetails.length!==MASTER.length||page.selectedOriginalGateReceiptsComplete!==true)return null;
+  const key=String(page.gameId)+":"+String(page.playerId);
+  if(originals.has(key))return null;
+  originals.add(key);
+  let overlays=0;
+  for(let i=0;i<MASTER.length;i++){
+   const row=page.gateDetails[i];
+   if(row?.gate!==MASTER[i]||row.status!=="PASS"||
+      row.prePuckRecord!==true||!Array.isArray(row.sourceIds)||
+      !row.evidence||typeof row.evidence!=="object"||
+      !Array.isArray(row.originalFunctions))return null;
+   if(!["G8","G13"].includes(row.gate)&&
+      !row.sourceIds.some(s=>typeof s==="string"&&s.startsWith("https://")))return null;
+   overlays+=row.originalFunctions.filter(f=>f.status==="PASS").length;
+  }
+  if(overlays!==16)return null;
+ }
+ return pages;
+}
+
+function mergePublicGoalsCore(latest,archive,exported){
+ const cards=Array.isArray(archive)?archive:[];
+ const card=exported?.card;
+ const legs=card?.current_legs;
+ if(!exported||exported.verified!==true||
+    !["G18_SOURCE_VERIFIED","FROZEN_GRADED"].includes(exported.cardStatus)||
+    exported.sourceRepo!=="benhavinsports/Goals"||
+    exported.selectedCoreFullyCertified!==true||
+    exported.selectedMasterGatesAllPass!==true||
+    exported.selectedOverlayGatesAllPass!==true||
+    (exported.selectedSourceAttributionGaps||[]).length!==0||
+    (exported.selectedExecutionOrderGaps||[]).length!==0||
+    !exported.date||!card||!card.cardId||
+    typeof card.fingerprint!=="string"||card.fingerprint.length!==64||
+    card.fingerprint!==exported.statusFingerprint||
+    !Array.isArray(legs)||![2,3].includes(legs.length)||
+    legs.some(leg=>!leg.gameId||!leg.playerId||
+       !["PRIMARY","TRANSFER","WHO"].includes(leg.path))||
+    new Set(legs.map(leg=>String(leg.gameId))).size!==legs.length||
+    (latest?.date&&latest.date>exported.date))return {latest,archive:cards};
+ const proof=verifiedMirroredGateExcerpt(exported);
+ const entry={
+    date:exported.date,cardId:card.cardId,stage:exported.stage,
+    verified:true,fingerprint:card.fingerprint,revision:card.revision,
+    current_legs:legs,cardStatus:exported.cardStatus,
+    grade:exported.postgameGrade||null,
+    hasGateEvidence:!!proof,
+    gateEvidenceError:"The selected-player source receipts are not fully mirrored. Missing evidence is not presented as verified."
+ };
+ const rebuilt=[entry,...cards.filter(x=>x.date!==entry.date)]
+    .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const published={
+    date:exported.date,stage:exported.stage,
+    verified:true,card,postgameGrade:exported.postgameGrade||null,
+    gameSurvivorPool:exported.gameSurvivorPool||[],
+    gameSurvivorGateReceipts:proof?Object.fromEntries(proof.map(x=>[
+      String(x.gameId)+":"+String(x.playerId),x.gateDetails
+    ])):{},
+    selectedGateEvidence:proof,
+    savedOriginalGateEvidenceVerified:!!proof,
+    originalSourceExcerptCondensed:exported.selectedGateEvidenceRepresentation||
+      "ORIGINAL_SOURCE_EXCERPT",
+    publicationDecision:"G18_SOURCE_VERIFIED_PUBLIC_MIRROR",
+    survivorOnlyCertification:true,currentRunFullyCertified:false,
+    gateCertification:{
+      selectedMasterGatesAllPass:true,selectedOverlayGatesAllPass:true,
+      selectedSourceAttributionGaps:[],selectedExecutionOrderGaps:[]
+    },
+    sourceActionUrl:exported.sourceActionUrl,
+    publicProjectionOnly:true
+ };
+ return {latest:published,archive:rebuilt};
+}
+
 function pill(text,cls="neutral"){
  const span=el("span","pill "+cls,text);
  return span;
@@ -173,7 +259,7 @@ function renderHeader(){
  setText("hero-sync",state.latest?.publishedAt?"Published "+etTime(state.latest.publishedAt):
     "Publication not available");
  const count=countSelected();
- setText("stat-legs",count?count+" / "+(count===2?"2":"3"):"—");
+ setText("stat-legs",count?String(count):"—");
  setText("stat-phase",saved?s.phase:"AWAITING");
  const valid=state.gateData?.legs?.every(x=>x.masterPassed===x.totalMaster
      &&x.overlayPassed===x.totalOverlay);
@@ -184,7 +270,7 @@ function renderHeader(){
       recent?.eligibleSkaterRows):"—");
  const notice=$("slate-notice");
  notice.replaceChildren();
- if(!s.today&&saved){
+ if(saved?.unrestricted){notice.appendChild(pill(saved.verified?"UNRESTRICTED · VERIFIED":"UNRESTRICTED · LOCK UNVERIFIED",saved.verified?"":"warning"));}else if(!s.today&&saved){
    notice.appendChild(pill("ARCHIVED · "+date,"warning"));
    notice.appendChild(el("p","","This is a previously locked slate, not a new pick for today. Select a different date to inspect another card."));
  }else if(saved){
@@ -210,7 +296,7 @@ function renderPicker(){
  select.disabled=false;
  for(const date of days){
    const archived=state.archive.find(x=>x.date===date);
-   const suffix=archived?" · locked Core":" · awaiting selection";
+   const suffix=archived?.unrestricted?" · unrestricted":archived?" · locked Core":" · awaiting selection";
    const o=el("option","",date+suffix);o.value=date;
    select.appendChild(o);
  }
@@ -246,7 +332,7 @@ function corePhotoTeams(leg){
  const gate=detailsData(leg)?.gateDetails?.find(x=>x.gate==="G0");
  const attacker=gate?.evidence?.selectedAttacker||gate?.evidence?.attacker;
  const match=String(leg.matchup||"").split("@");
- const teams=[attacker,...match].filter(x=>typeof x==="string"&&/^[A-Z]{3}$/.test(x));
+ const teams=[leg.team,attacker,...match].filter(x=>typeof x==="string"&&/^[A-Z]{3}$/.test(x));
  return [...new Set(teams)];
 }
 function corePhoto(leg){
@@ -279,7 +365,7 @@ function corePhoto(leg){
  }else art.classList.add("photo-unavailable");
  const shade=el("span","collector-photo-shade");
  shade.setAttribute("aria-hidden","true");art.appendChild(shade);
- const team=corePhotoTeams(leg)[0];
+ const team=leg.team||corePhotoTeams(leg)[0];
  if(team){
    const mark=el("img","collector-team-crest");
    mark.alt="";mark.loading="lazy";
@@ -293,6 +379,7 @@ function corePhoto(leg){
  return art;
 }
 function coreScoringStats(leg){
+ if(leg.unrestricted)return "Saved unrestricted selection";
  const ownRelease=detailsData(leg)?.gateDetails?.find(x=>x.gate==="G4")
    ?.evidence?.ownRelease||{};
  const survivor=(state.latest?.gameSurvivorPool||[]).find(x=>
@@ -316,7 +403,7 @@ function coreCard(leg,i){
  if(key===state.flippedLeg)button.classList.add("is-flipped");
  const inner=el("div","card-flip-inner");
  const front=el("div","card-face card-front");
- const teams=corePhotoTeams(leg),team=teams[0]||"NHL";
+ const teams=corePhotoTeams(leg),team=leg.team||teams[0]||"NHL";
  const top=el("div","card-head collector-masthead");
  top.appendChild(el("span","card-index","TRUE BLENDER"));
  top.appendChild(el("span","collector-series","PREMIER · "+String(i+1).padStart(2,"0")+"/03"));
@@ -348,7 +435,7 @@ function coreCard(leg,i){
  const data=detailsData(leg);
  const gateRows=data?.gateDetails;
  const g18=gateRows?.find(x=>x.gate==="G18")?.evidence||{};
- back.appendChild(NHLScouting.report({
+ if(leg.unrestricted){const report=el("div","scout-report");const head=el("div","scout-header");head.appendChild(el("strong","",leg.player));const close=el("button","scout-dismiss","CLOSE ✕");close.addEventListener("click",()=>toggleCardFlip(key));head.appendChild(close);report.appendChild(head);const body=el("div","scout-body");body.appendChild(el("h3","","Unrestricted scoring alignment"));body.appendChild(el("p","",leg.directRoute||"Scoring route not included in saved result"));body.appendChild(el("p","","Only evidence supplied by the unrestricted engine is displayed."));report.appendChild(body);back.appendChild(report);}else back.appendChild(NHLScouting.report({
    player:leg.player,team,matchup:leg.matchup,
    stage:data?.stageOfGateRecords||selectedEntry()?.stage,
    path:path.display,goalieId:leg.opposingGoalieId,
@@ -392,46 +479,18 @@ function detailsData(leg){
 }
 function renderPool(){
  const holder=$("pool-list");if(!holder)return;
- const pool=isLatest()?(state.latest?.gameSurvivorPool||[]):[];
- const byId=new Map(pool.map(g=>[String(g.gameId),g]));
- const allGames=state.gateData?.games||[];
- const games=allGames.length?allGames.map(g=>byId.get(String(g.gameId))||{
-    gameId:g.gameId,matchup:g.away+"@"+g.home,gameStartUTC:g.startUTC,
-    status:"SOURCE_RECEIPT_MISSING"}):pool;
- ElitePool.render({
-   holder,games,coreLegs:selectedEntry()?.current_legs||[],
-   latest:isLatest()?state.latest:null,
-   gates:MASTER,gateNames:EXPLAIN,facts:BlenderGateFacts,
-   date:state.selectedDate
- });
+ holder.replaceChildren();
+ const rows=state.latest?.survivors||[];
+ if(!rows.length){holder.appendChild(el("p","empty-state","No unrestricted survivor evidence published."));return;}
+ for(const r of rows){const p=el("div","notice");p.appendChild(el("strong","",r.player||r.name||"Unnamed player"));p.appendChild(el("p","",r.matchup||r.team||"Matchup not supplied"));holder.appendChild(p);}
 }
 function renderAll(){
  renderPicker();renderHeader();renderCards();
  renderPool();
 }
 async function loadEvidence(date){
- const seq=++state.requestId;state.gateLoadError=null;state.gateData=null;
- const entry=state.archive.find(x=>x.date===date);
- if(entry?.hasGateEvidence===false){
-    state.gateLoadError=entry.gateEvidenceError||
-      "This archived card has no verified selected-player gate export yet.";
-    renderAll();return;
- }
- try{
-   const data=await json("./data/slates/"+encodeURIComponent(date)+".json");
-   if(seq!==state.requestId)return;
-   const saved=selectedEntry();
-   if(!data||!data.readOnly||!data.doesNotSelectOrReplaceScorers||
-      (saved&&data.cardId!==saved.cardId)||
-      (saved&&data.fingerprint!==saved.fingerprint)){
-     throw Error("Gate evidence does not match the single authoritative card.");
-   }
-   state.gateData=data;
- }catch(e){
-   if(seq!==state.requestId)return;
-   state.gateLoadError=e.message;
- }
- if(seq===state.requestId)renderAll();
+ ++state.requestId;state.gateData=null;state.gateLoadError=null;
+ renderAll();
 }
 function chooseDate(date){
  state.selectedDate=date;
@@ -494,17 +553,21 @@ function initWorkspaceNavigation(){
  window.addEventListener?.("hashchange",updateFromScroll);
  updateFromScroll();
 }
+function unrestrictedFeed(u){
+ const date=u?.date;
+ if(!date||!Array.isArray(u.core)||!String(u.engine||"").startsWith("unrestricted"))return {latest:null,archive:[]};
+ const legs=u.core.map(p=>({...p,playerId:p.playerId??p.player_id??p.player,gameId:p.gameId??p.game_id??null,matchup:p.matchup??null,path:"UNRESTRICTED",directRoute:p.directRoute??"Scoring route not included",unrestricted:true}));
+ const entry={date,cardId:u.cardId||"unrestricted-"+date,stage:u.stage||"UNRESTRICTED",current_legs:legs,verified:u.verified===true,unrestricted:true,hasGateEvidence:false,grade:u.grade||null,revision:u.revision};
+ return {latest:{date,stage:entry.stage,verified:entry.verified,card:{cardId:entry.cardId,current_legs:legs},publishedAt:u.publishedAt,selectionFunnel:{surveyedEligibleSkaters:u.evaluated_players},unrestricted:true,survivors:u.survivors||[]},archive:[entry]};
+}
 async function boot(){
  $("refresh").addEventListener("click",()=>window.location.reload());
  $("slate-select").addEventListener("change",e=>chooseDate(e.target.value));
  initWorkspaceNavigation();
  for(const id of ["flip-selected-card","flip-from-tray"]){const control=$(id);if(control)control.addEventListener("click",flipSelectedFromNavigation);}
- const values=await Promise.allSettled([
-   json("./data/latest.json"),json("./data/cards-archive.json")
- ]);
- state.latest=values[0].status==="fulfilled"?values[0].value:null;
- state.archive=values[1].status==="fulfilled"?
-    (values[1].value.cards||[]).filter(x=>x.verified===true&&Array.isArray(x.current_legs)):[];
+ const u=await json("./data/unrestricted-core.json");
+ const feed=unrestrictedFeed(u);
+ state.latest=feed.latest;state.archive=feed.archive;
  const days=unique([state.latest?.date,...state.archive.map(x=>x.date)]).sort().reverse();
  const request=new URL(window.location.href).searchParams.get("slate");
  const today=etToday();
@@ -514,7 +577,7 @@ async function boot(){
   const currentIssued=state.latest?.date===today && state.latest?.verified===true &&
     Array.isArray(state.latest?.card?.current_legs) && state.latest.card.current_legs.length>0;
   state.selectedDate=request&&days.includes(request)?request:
-    currentIssued?today:newestVerified||days[0]||null;
+    state.archive.some(x=>x.date===today&&x.unrestricted)?today:currentIssued?today:newestVerified||days[0]||null;
  if(!state.selectedDate){
    renderAll();
    $("core-cards").replaceChildren(el("div","empty-state",
@@ -543,14 +606,9 @@ boot().catch(e=>{
 let latestPublishedSignature=null;
 async function pollPublishedResults(){
  if(document.hidden)return;
- const fresh=await Promise.allSettled([
-   json("./data/latest.json"),
-   json("./data/cards-archive.json")
- ]);
- if(fresh[0].status!=="fulfilled"||fresh[1].status!=="fulfilled")return;
- const next=fresh[0].value;
- const archived=(fresh[1].value.cards||[]).filter(x=>
-   x.verified===true&&Array.isArray(x.current_legs));
+ const feed=unrestrictedFeed(await json("./data/unrestricted-core.json"));
+ const next=feed.latest, archived=feed.archive;
+ if(!next)return;
  const fingerprint=publishedSignature(next,archived);
  if(fingerprint===latestPublishedSignature)return;
  latestPublishedSignature=fingerprint;
