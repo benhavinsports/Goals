@@ -104,8 +104,7 @@ def select_core(rows):
                         rivals.append(other["player"])
             route["aligned_rivals"]=sorted(set(rivals))
             route["competition_status"]="contested" if rivals else "no_documented_aligned_rival"
-            if not rivals:
-                supported.append(route)
+            supported.append(route)
         if supported:
             candidates.append(dict(row, supported_routes=supported))
     groups=c.defaultdict(list)
@@ -116,11 +115,24 @@ def select_core(rows):
             unidentified.append(row)
         else:
             groups[key].append(row)
-    survivors=[v[0] for v in groups.values() if len(v)==1]
+    survivors=candidates
     unresolved=[{"game":k,"players":[r["player"] for r in v]} for k,v in groups.items() if len(v)>1]
-    core=survivors if len(survivors)==3 and not unidentified else []
+    # Preserve the unrestricted pool; no exclusivity veto or exact-size veto.
+    core=[]
+    remaining=list(survivors)
+    while remaining and len(core)<3:
+        def evidence(row):
+            # Compare distinct route evidence, not goal frequency.
+            return max((len(set(w["supported"])) for r in row["supported_routes"] for w in r["goalie_witnesses"]),default=0)
+        best=max(evidence(r) for r in remaining)
+        tied=[r for r in remaining if evidence(r)==best]
+        if len(tied)>1:
+            break
+        winner=tied[0]
+        core.append(winner)
+        remaining=[r for r in remaining if r is not winner and (game_key(winner) is None or game_key(r)!=game_key(winner))]
     return {"survivors":survivors,"core":core,"qualified_count":len(candidates),
-            "boundary_tie":len(survivors)>3,"unresolved_games":unresolved,
+            "boundary_tie":bool(remaining and len(core)<3),"unresolved_games":unresolved,
             "missing_game_identity":[r["player"] for r in unidentified],"grade":None}
 
 def grade_core(core,actual_scorer_ids_or_names):
