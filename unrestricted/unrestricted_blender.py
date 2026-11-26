@@ -66,26 +66,67 @@ def evaluate(ledger,roster,slate_date):
             # Keep evidence dimensions separate: missing evidence is not negative evidence.
             r["goalie_patterns"]=[w["supported"] for w in r["goalie_witnesses"]]
             r["defense_patterns"]=[w["supported"] for w in r["defense_witnesses"]]
-            r["recipient_supported"]=bool(partners or r["recipient_supported"])
+            # Do not promote historical creator overlap without present deployment.
             r["joint_goalie"]=any("finishingAction" in w["supported"] and ("goalZone" in w["supported"] or "goalieTarget" in w["supported"]) for w in r["goalie_witnesses"])
             r["joint_defense"]=any({"opportunityOrigin","defensiveBreakdown"}<=set(w["supported"]) for w in r["defense_witnesses"])
             r["aligned"]=bool(r["recipient_supported"] and r["joint_goalie"] and r["joint_defense"])
             r["competition_status"]="contested" if competitors else "no_documented_competitor"
             r["evidence_status"]="supported_hypothesis" if r["aligned"] else "partial" if r["goalie_witnesses"] or r["defense_witnesses"] else "unknown"
-        rows.append({"team":p["team"],"player":p["player"],"player_id":pid,"goalie":g,"opponent_team_id":opponent,"routes":routes,"recipient_status":"projected_candidate" if any(r["aligned"] for r in routes) else "unresolved"})
+        rows.append({"game_id":p.get("game_id",p.get("gameId")), "team":p["team"],"player":p["player"],"player_id":pid,"goalie":g,"opponent_team_id":opponent,"routes":routes,"recipient_status":"projected_candidate" if any(r["aligned"] for r in routes) else "unresolved"})
     return rows
 
+def game_key(row):
+    if row.get("game_id") is not None:
+        return str(row["game_id"])
+    if str(row.get("team")).isdigit() and str(row.get("opponent_team_id")).isdigit():
+        return "|".join(sorted((str(row["team"]),str(row["opponent_team_id"]))))
+    return None
+
 def select_core(rows):
-    # Use the current evaluator's own route decisions, not the retired count field.
-    candidates=[dict(r,aligned_goal_count=sum(bool(route["aligned"]) for route in r["routes"])) for r in rows if any(route["aligned"] for route in r["routes"])]
-    candidates.sort(key=lambda r:-r["aligned_goal_count"])
-    boundary_tie=len(candidates)>3 and candidates[2]["aligned_goal_count"]==candidates[3]["aligned_goal_count"]
-    return {"survivors":candidates,"core":candidates[:3],"qualified_count":len(candidates),"boundary_tie":boundary_tie,"grade":None}
+    candidates=[]
+    for row in rows:
+        supported=[]
+        for route in row["routes"]:
+            if not route["aligned"]:
+                continue
+            rivals=[]
+            for other in rows:
+                if other["player_id"]==row["player_id"] or other["team"]!=row["team"] or other["goalie"]!=row["goalie"]:
+                    continue
+                for rival in other["routes"]:
+                    if not rival["aligned"]:
+                        continue
+                    shared=set(route["same_unit_creators"]) & set(rival["same_unit_creators"])
+                    a,b=route["goal"],rival["goal"]
+                    fields=("goalZone","delivery","finishingAction")
+                    same=all(a.get(k) is not None and a.get(k)==b.get(k) for k in fields)
+                    if shared or same:
+                        rivals.append(other["player"])
+            route["aligned_rivals"]=sorted(set(rivals))
+            route["competition_status"]="contested" if rivals else "no_documented_aligned_rival"
+            if not rivals:
+                supported.append(route)
+        if supported:
+            candidates.append(dict(row, supported_routes=supported))
+    groups=c.defaultdict(list)
+    unidentified=[]
+    for row in candidates:
+        key=game_key(row)
+        if key is None:
+            unidentified.append(row)
+        else:
+            groups[key].append(row)
+    survivors=[v[0] for v in groups.values() if len(v)==1]
+    unresolved=[{"game":k,"players":[r["player"] for r in v]} for k,v in groups.items() if len(v)>1]
+    core=survivors if len(survivors)==3 and not unidentified else []
+    return {"survivors":survivors,"core":core,"qualified_count":len(candidates),
+            "boundary_tie":len(survivors)>3,"unresolved_games":unresolved,
+            "missing_game_identity":[r["player"] for r in unidentified],"grade":None}
 
 def grade_core(core,actual_scorer_ids_or_names):
     if not core:return {"grade":"LOSS","hits":0}
     hits=sum(r["player"] in actual_scorer_ids_or_names or r.get("player_id") in actual_scorer_ids_or_names for r in core)
-    return {"grade":"WIN" if hits==len(core) else "LOSS","hits":hits}
+    return {"grade":"WIN" if len(core)==3 and hits==3 and len({game_key(r) for r in core})==3 and None not in {game_key(r) for r in core} else "LOSS","hits":hits}
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
