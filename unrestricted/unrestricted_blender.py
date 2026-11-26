@@ -124,9 +124,9 @@ def select_core(rows):
             "missing_game_identity":[r["player"] for r in unidentified],"grade":None}
 
 def grade_core(core,actual_scorer_ids_or_names):
-    if not core:return {"grade":"LOSS","hits":0}
+    if not core:return {"grade":None,"hits":0}
     hits=sum(r["player"] in actual_scorer_ids_or_names or r.get("player_id") in actual_scorer_ids_or_names for r in core)
-    return {"grade":"WIN" if len(core)==3 and hits==3 and len({game_key(r) for r in core})==3 and None not in {game_key(r) for r in core} else "LOSS","hits":hits}
+    return {"grade":"WIN" if hits==len(core) else "LOSS","hits":hits}
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
