@@ -1,60 +1,10 @@
-name: NHL True Blender live cycle
+name: Retired legacy NHL selection runner
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/nhl-live-validation.json"
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
 permissions:
-  contents: write
-  actions: write
-concurrency:
-  group: nhl-true-blender-live-cycle-single-pass-20261121
-  cancel-in-progress: false
+  contents: read
 jobs:
-  live-cycle:
+  retired:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - uses: actions/cache@v4
-        with:
-          path: state
-          key: nhl-blender-state-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            nhl-blender-state-
-      - run: python -m pip install -r requirements.txt
-      - run: python -m pip install -r nhl_true_blender_engine/requirements.txt
-      - name: Execute official NHL lifecycle
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          TRIGGER_EVENT: ${{ github.event_name }}
-        run: PYTHONPATH=. python scripts/automatic_blender_cycle.py
-      - name: Prepare read-only original selected-player gate receipts
-        run: python -m scripts.refresh_selected_gate_exports
-      - name: Publish verified canonical Core to existing public NHL Pages
-        env:
-          PUBLIC_SITE_PUSH_TOKEN: ${{ secrets.PUBLIC_SITE_PUSH_TOKEN }}
-        run: |
-          python -m scripts.sync_public_core --date "$BLENDER_EXECUTED_DATE"
-        # The selection engine and canonical card remain valid even if the
-        # cross-repo publishing credential is not installed yet. A failed
-        # mirror is explicitly recorded as a step error, never a fake success.
-        continue-on-error: true
-      - name: Preserve compact run outputs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: nhl-blender-run-${{ github.run_id }}
-          path: |
-            runs/
-            state/site_runs/
-            state/site_cards/
-            state/site_gates/
-          if-no-files-found: warn
-          retention-days: 30
+      - run: echo 'Legacy selection retired. This workflow cannot issue or alter cards.'
