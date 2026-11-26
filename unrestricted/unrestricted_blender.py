@@ -30,7 +30,7 @@ def compare(goal,register,fields):
     out=[]
     for e in register:
         def norm(v): return str(v).strip().lower().replace(" ","_")
-        supported=[k for k in fields if goal.get(k) is not None and e.get(k) is not None and norm(goal[k])==norm(e[k])]
+        supported=[k for k in fields if goal.get(k) is not None and e.get(k) is not None and norm(goal[k]) and norm(goal[k])==norm(e[k])]
         if supported: out.append({"event":e,"supported":supported})
     return out
 
@@ -51,7 +51,7 @@ def evaluate(ledger,roster,slate_date):
         for r in routes:
             e=r["goal"]
             partners=[q for q in peers(p) if str(q["player_id"]) in creators(e)]
-            same_unit=[q for q in partners if p.get("projected_unit") is not None and p.get("projected_unit")==q.get("projected_unit")]
+            same_unit=[q for q in partners if p.get("projected_unit") is not None and str(p["projected_unit"]).strip() and p["projected_unit"]==q.get("projected_unit")]
             competitors=[]
             for q in peers(p):
                 for v in own[str(q["player_id"])]:
@@ -62,7 +62,7 @@ def evaluate(ledger,roster,slate_date):
             r["same_unit_creators"]=[q["player"] for q in same_unit]
             r["competitors"]=competitors
             # Experimental hypothesis, not verified future ownership.
-            r["recipient_supported"]=bool(same_unit or norm(e.get("delivery")) in ("self_recovery","own_rebound","self_created"))
+            r["recipient_supported"]=bool(same_unit or e.get("selfCreated") is True or norm(e.get("delivery")) in ("self_recovery","own_rebound","self_created"))
             # Keep evidence dimensions separate: missing evidence is not negative evidence.
             r["goalie_patterns"]=[w["supported"] for w in r["goalie_witnesses"]]
             r["defense_patterns"]=[w["supported"] for w in r["defense_witnesses"]]
