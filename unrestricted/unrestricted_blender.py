@@ -34,14 +34,18 @@ def compare(goal,register,fields):
         if supported: out.append({"event":e,"supported":supported})
     return out
 
+def creators(e):
+    return {str(v) for v in (e.get("creatorIds") or [e.get("assist1PlayerId"),e.get("assist2PlayerId")]) if v is not None}
+
+def route_value(goal, field):
+    return "_".join(str(goal.get(field) or "").strip().lower().replace("_", " ").split())
+
 def evaluate(ledger,roster,slate_date):
     own,goalies,defenses=historical_evidence(ledger,slate_date)
     rows=[]
     def norm(v): return str(v).strip().lower().replace(" ","_")
     def peers(p):
         return [q for q in roster if q["team"]==p["team"] and str(q["goalie"])==str(p["goalie"]) and str(q["player_id"])!=str(p["player_id"])]
-    def creators(e):
-        return {str(v) for v in (e.get("creatorIds") or [e.get("assist1PlayerId"),e.get("assist2PlayerId")]) if v is not None}
     for p in roster:
         pid,g=str(p["player_id"]),str(p["goalie"])
         opponent=p.get("opponent_team_id",p.get("opponentTeamId"))
@@ -90,6 +94,7 @@ def select_core(rows):
             if not route["aligned"]:
                 continue
             rivals=[]
+            role_reversals=[]
             for other in rows:
                 if other["player_id"]==row["player_id"] or other["team"]!=row["team"] or other["goalie"]!=row["goalie"]:
                     continue
@@ -99,9 +104,14 @@ def select_core(rows):
                     shared=set(route["same_unit_creators"]) & set(rival["same_unit_creators"])
                     a,b=route["goal"],rival["goal"]
                     fields=("goalZone","delivery","finishingAction")
-                    same=all(a.get(k) is not None and a.get(k)==b.get(k) for k in fields)
-                    if shared or same:
+                    same=all(route_value(a,k) and route_value(a,k)==route_value(b,k) for k in fields)
+                    reversed_roles = (str(other["player_id"]) in creators(a)
+                                      and str(row["player_id"]) in creators(b))
+                    if reversed_roles:
+                        role_reversals.append(other["player"])
+                    if shared or same or reversed_roles:
                         rivals.append(other["player"])
+            route["reversed_role_rivals"]=sorted(set(role_reversals))
             route["aligned_rivals"]=sorted(set(rivals))
             route["competition_status"]="contested" if rivals else "no_documented_aligned_rival"
             supported.append(route)
