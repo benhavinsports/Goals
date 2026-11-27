@@ -143,36 +143,56 @@ def current_routes(ledger, roster, slate_date):
     return result
 
 
+def current_finishing_plays(row):
+    """G9 uses today's projected plays, not historical alignment counts."""
+    return [route for route in row.get("current_routes", [])
+            if route.get("status") in ("recipient_identified", "shared_finishing_role")]
+
+
 def recipient_status(row):
-    if any(route["status"] == "recipient_identified" for route in row.get("current_routes", [])):
+    plays = current_finishing_plays(row)
+    if any(p.get("status") == "recipient_identified" for p in plays):
         return "recipient_identified"
-    if any(route["aligned"] for route in row.get("routes", [])):
+    if plays:
         return "projected_candidate"
     return "unresolved"
 
 
 def decide_recipients(rows, places=4):
-    """G9 takes today's identified finishers first, then still-open projections."""
-    groups = {"recipient_identified": {}, "projected_candidate": {}}
+    """Select current play recipients individually; historical routes are context only.
+
+    A unique current finishing assignment takes precedence over a shared assignment.
+    Within an otherwise indistinguishable group, retain the unresolved alternatives
+    explicitly rather than introduce a statistical or arbitrary tie-break.
+    """
+    if places not in (3, 4):
+        raise ValueError("Unrestricted Core capacity must be 3 or 4")
+    candidates = {}
     for row in rows:
         status = recipient_status(row)
-        if status in groups:
-            groups[status][str(row["player_id"])] = row
-
-    identified = groups["recipient_identified"]
-    projected = {key: row for key, row in groups["projected_candidate"].items()
-                 if key not in identified}
-    selected = []
-    competing = []
-    for group in (identified, projected):
-        available = places - len(selected)
-        if not available:
-            break
-        if len(group) > available:
-            competing = list(group.values())
-            break
-        selected.extend(group.values())
-    return list(identified.values()) + list(projected.values()), selected, competing
+        if status == "unresolved":
+            continue
+        pid = str(row["player_id"])
+        previous = candidates.get(pid)
+        if previous is None or (recipient_status(previous) != "recipient_identified"
+                                and status == "recipient_identified"):
+            candidates[pid] = row
+    unique = [row for row in candidates.values()
+              if recipient_status(row) == "recipient_identified"]
+    shared = [row for row in candidates.values()
+              if recipient_status(row) == "projected_candidate"]
+    survivors = unique + shared
+    if len(unique) > places:
+        return survivors, [], unique
+    selected = list(unique)
+    # A valid three- or four-player Core need not absorb less specific projections.
+    if len(selected) >= 3:
+        return survivors, selected, []
+    available = places - len(selected)
+    if len(shared) <= available:
+        selected.extend(shared)
+        return survivors, selected, []
+    return survivors, selected, shared
 
 
 def select_core(rows):
