@@ -151,23 +151,46 @@ def recipient_status(row):
     return "unresolved"
 
 
+def decide_recipients(rows, places=3):
+    """G9 takes today's identified finishers first, then still-open projections."""
+    groups = {"recipient_identified": {}, "projected_candidate": {}}
+    for row in rows:
+        status = recipient_status(row)
+        if status in groups:
+            groups[status][str(row["player_id"])] = row
+
+    identified = groups["recipient_identified"]
+    projected = {key: row for key, row in groups["projected_candidate"].items()
+                 if key not in identified}
+    selected = []
+    competing = []
+    for group in (identified, projected):
+        available = places - len(selected)
+        if not available:
+            break
+        if len(group) > available:
+            competing = list(group.values())
+            break
+        selected.extend(group.values())
+    return list(identified.values()) + list(projected.values()), selected, competing
+
+
 def select_core(rows):
-    """G9 resolves individual plays. G10 assembles the resulting recipients."""
-    survivors = [p for p in rows if recipient_status(p) != "unresolved"]
-    distinct = {str(p["player_id"]): p for p in survivors}
-    # Membership is determined by resolved opportunities. Input order cannot
-    # break a tie among different scorers with independently supported plays.
-    complete = len(distinct) == 3
-    return {"survivors": list(distinct.values()), "qualified_count": len(distinct),
-            "core": list(distinct.values()) if complete else [],
-            "selection_status": "assembled" if complete else
-                "more_than_three_recipients" if len(distinct) > 3 else "awaiting_recipients",
-            "boundary_tie": len(distinct) > 3, "unresolved_games": [
+    """G10 assembles G9's selected recipients without re-ranking."""
+    survivors, selected, competing = decide_recipients(rows)
+    core = selected if len(selected) == 3 else []
+    return {"survivors": survivors, "qualified_count": len(survivors), "core": core,
+            "resolved_player_ids": [p["player_id"] for p in selected],
+            "competing_player_ids": [p["player_id"] for p in competing],
+            "selection_status": "assembled" if core else
+                "recipient_choice_open" if competing else "awaiting_recipients",
+            "boundary_tie": bool(competing), "unresolved_games": [
                 {"game": game_key(p), "player": p["player"], "route": r}
                 for p in rows for r in p.get("current_routes", [])
                 if r["status"] != "recipient_identified"],
             "missing_game_identity": [p["player"] for p in rows if game_key(p) is None],
             "grade": None}
+
 
 def grade_core(core,actual_scorer_ids_or_names):
     actual={str(v) for v in actual_scorer_ids_or_names}
