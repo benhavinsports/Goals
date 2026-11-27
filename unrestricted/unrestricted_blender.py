@@ -80,9 +80,7 @@ def evaluate(ledger,roster,slate_date):
     opportunities = current_routes(ledger, roster, slate_date)
     for row in rows:
         row["current_routes"] = opportunities[(str(row["game_id"]), str(row["team"]), str(row["player_id"]))]
-        row["recipient_status"] = ("recipient_identified" if any(
-            r["status"] == "recipient_identified" for r in row["current_routes"]
-        ) else "unresolved")
+        row["recipient_status"] = recipient_status(row)
     return rows
 
 def game_key(row):
@@ -145,10 +143,17 @@ def current_routes(ledger, roster, slate_date):
     return result
 
 
+def recipient_status(row):
+    if any(route["status"] == "recipient_identified" for route in row.get("current_routes", [])):
+        return "recipient_identified"
+    if any(route["aligned"] for route in row.get("routes", [])):
+        return "projected_candidate"
+    return "unresolved"
+
+
 def select_core(rows):
     """G9 resolves individual plays. G10 assembles the resulting recipients."""
-    survivors = [p for p in rows if any(r["status"] == "recipient_identified"
-                                         for r in p.get("current_routes", []))]
+    survivors = [p for p in rows if recipient_status(p) != "unresolved"]
     distinct = {str(p["player_id"]): p for p in survivors}
     # Membership is determined by resolved opportunities. Input order cannot
     # break a tie among different scorers with independently supported plays.
