@@ -56,6 +56,7 @@ def evaluate(ledger,roster,slate_date):
             e=r["goal"]
             partners=[q for q in peers(p) if str(q["player_id"]) in creators(e)]
             same_unit=[q for q in partners if p.get("projected_unit") is not None and str(p["projected_unit"]).strip() and p["projected_unit"]==q.get("projected_unit")]
+            r["same_unit_creator_ids"]=[str(q["player_id"]) for q in same_unit]
             competitors=[]
             for q in peers(p):
                 for v in own[str(q["player_id"])]:
@@ -87,63 +88,53 @@ def game_key(row):
     return None
 
 def select_core(rows):
-    candidates=[]
+    """Compare credited finishing routes using pregame evidence, preserving incomparable routes."""
+    candidates = []
     for row in rows:
-        supported=[]
+        profiles = []
         for route in row["routes"]:
-            if not route["aligned"]:
+            goal = route["goal"]
+            if str(goal.get("shooterId")) != str(row["player_id"]):
                 continue
-            rivals=[]
-            role_reversals=[]
-            for other in rows:
-                if other["player_id"]==row["player_id"] or other["team"]!=row["team"] or other["goalie"]!=row["goalie"]:
-                    continue
-                for rival in other["routes"]:
-                    if not rival["aligned"]:
-                        continue
-                    shared=set(route["same_unit_creators"]) & set(rival["same_unit_creators"])
-                    a,b=route["goal"],rival["goal"]
-                    fields=("goalZone","delivery","finishingAction")
-                    same=all(route_value(a,k) and route_value(a,k)==route_value(b,k) for k in fields)
-                    reversed_roles = (str(other["player_id"]) in creators(a)
-                                      and str(row["player_id"]) in creators(b))
-                    if reversed_roles:
-                        role_reversals.append(other["player"])
-                    if shared or same or reversed_roles:
-                        rivals.append(other["player"])
-            route["reversed_role_rivals"]=sorted(set(role_reversals))
-            route["aligned_rivals"]=sorted(set(rivals))
-            route["competition_status"]="contested" if rivals else "no_documented_aligned_rival"
-            supported.append(route)
-        if supported:
-            candidates.append(dict(row, supported_routes=supported))
-    groups=c.defaultdict(list)
-    unidentified=[]
-    for row in candidates:
-        key=game_key(row)
-        if key is None:
-            unidentified.append(row)
-        else:
-            groups[key].append(row)
-    survivors=candidates
-    unresolved=[{"game":k,"players":[r["player"] for r in v]} for k,v in groups.items() if len(v)>1]
-    # Preserve the unrestricted pool; no exclusivity veto or exact-size veto.
-    core=[]
-    remaining=list(survivors)
-    while remaining and len(core)<3:
-        def evidence(row):
-            # Compare distinct route evidence, not goal frequency.
-            return max((len(set(w["supported"])) for r in row["supported_routes"] for w in r["goalie_witnesses"]),default=0)
-        best=max(evidence(r) for r in remaining)
-        tied=[r for r in remaining if evidence(r)==best]
-        if len(tied)>1:
+            if not route["recipient_supported"] or not route["joint_goalie"]:
+                continue
+            evidence = {"current_access", "finisher_goalie_alignment"}
+            if route["joint_defense"]:
+                evidence.add("defensive_alignment")
+            direct = goal.get("assist1PlayerId")
+            if direct is not None and str(direct) in route.get("same_unit_creator_ids", []):
+                evidence.add("direct_delivery")
+            if goal.get("selfCreated") is True or route_value(goal, "delivery") in {
+                "self_created", "own_rebound", "self_recovery"
+            }:
+                evidence.add("direct_delivery")
+            profiles.append(dict(route, g9_evidence=sorted(evidence)))
+        if profiles:
+            candidates.append(dict(row, supported_routes=profiles))
+    # Compare complete routes individually. Combining dimensions from two separate
+    # goals would give a player credit for a finish they never demonstrated.
+    remaining = list(candidates)
+    chosen = []
+    boundary = []
+    while remaining and len(chosen) < 3:
+        routes = [(row, set(route["g9_evidence"])) for row in remaining
+                  for route in row["supported_routes"]]
+        front_ids = {row["player_id"] for row, profile in routes
+                     if not any(profile < other for _, other in routes)}
+        front = [row for row in remaining if row["player_id"] in front_ids]
+        if len(front) > 3 - len(chosen):
+            boundary = front
             break
-        winner=tied[0]
-        core.append(winner)
-        remaining=[r for r in remaining if r["player_id"] != winner["player_id"]]
-    return {"survivors":survivors,"core":core,"qualified_count":len(candidates),
-            "boundary_tie":bool(remaining and len(core)<3),"unresolved_games":unresolved,
-            "missing_game_identity":[r["player"] for r in unidentified],"grade":None}
+        chosen.extend(front)
+        remaining = [row for row in remaining if row["player_id"] not in front_ids]
+    return {"survivors": candidates, "qualified_count": len(candidates),
+            "core": chosen if len(chosen) == 3 else [],
+            "resolved_player_ids": [row["player_id"] for row in chosen],
+            "boundary_tie": bool(boundary),
+            "unresolved_player_ids": [row["player_id"] for row in boundary],
+            "unresolved_games": [], "missing_game_identity": [
+                row["player"] for row in candidates if game_key(row) is None],
+            "grade": None}
 
 def grade_core(core,actual_scorer_ids_or_names):
     actual={str(v) for v in actual_scorer_ids_or_names}
@@ -160,3 +151,4 @@ if __name__=="__main__":
     with open(args.roster) as f: roster=json.load(f)
     rows=evaluate(ledger,roster,args.date)
     print(json.dumps({"date":args.date,"evaluated":rows,**select_core(rows)},indent=2))
+
