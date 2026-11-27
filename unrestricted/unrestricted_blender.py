@@ -151,7 +151,7 @@ def recipient_status(row):
     return "unresolved"
 
 
-def decide_recipients(rows, places=3):
+def decide_recipients(rows, places=4):
     """G9 takes today's identified finishers first, then still-open projections."""
     groups = {"recipient_identified": {}, "projected_candidate": {}}
     for row in rows:
@@ -178,7 +178,7 @@ def decide_recipients(rows, places=3):
 def select_core(rows):
     """G10 assembles G9's selected recipients without re-ranking."""
     survivors, selected, competing = decide_recipients(rows)
-    core = selected if len(selected) == 3 else []
+    core = selected if 3 <= len(selected) <= 4 else []
     return {"survivors": survivors, "qualified_count": len(survivors), "core": core,
             "resolved_player_ids": [p["player_id"] for p in selected],
             "competing_player_ids": [p["player_id"] for p in competing],
@@ -196,8 +196,8 @@ def grade_core(core,actual_scorer_ids_or_names):
     actual={str(v) for v in actual_scorer_ids_or_names}
     unique={str(r.get("player_id") or r["player"]):r for r in core}
     hits=sum(str(r["player"]) in actual or str(r.get("player_id")) in actual for r in unique.values())
-    complete=len(core)==3 and len(unique)==3
-    return {"grade":"WIN" if complete and hits==3 else "LOSS","hits":hits,"required_hits":3,"execution_complete":complete}
+    complete=3 <= len(core) <= 4 and len(unique)==len(core)
+    return {"grade":"WIN" if complete and hits==len(core) else "LOSS","hits":hits,"required_hits":len(core),"execution_complete":complete}
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
