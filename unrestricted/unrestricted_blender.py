@@ -14,7 +14,7 @@ def goal_zone(e):
 
 def historical_evidence(ledger, slate_date):
     own,goalies,defenses=(c.defaultdict(list) for _ in range(3))
-    for e in ledger["historicalOfficialPbpEvents"]:
+    for e in ledger.get("historicalOfficialPbpEvents", []):
         if e.get("type")!="goal" or not e.get("date") or e["date"]>=slate_date or e.get("credited") is False or not e.get("shooterId"): continue
         if e.get("published_at") and e["published_at"][:10]>=slate_date: continue
         m=ledger["historicalGameMeta"].get(str(e["gameId"]),ledger["historicalGameMeta"].get(e["gameId"],{}))
@@ -77,6 +77,12 @@ def evaluate(ledger,roster,slate_date):
             r["competition_status"]="contested" if competitors else "no_documented_competitor"
             r["evidence_status"]="supported_hypothesis" if r["aligned"] else "partial" if r["goalie_witnesses"] or r["defense_witnesses"] else "unknown"
         rows.append({"game_id":p.get("game_id",p.get("gameId")), "team":p["team"],"player":p["player"],"player_id":pid,"goalie":g,"opponent_team_id":opponent,"routes":routes,"recipient_status":"projected_candidate" if any(r["aligned"] for r in routes) else "unresolved"})
+    opportunities = current_routes(ledger, roster, slate_date)
+    for row in rows:
+        row["current_routes"] = opportunities[(str(row["game_id"]), str(row["team"]), str(row["player_id"]))]
+        row["recipient_status"] = ("recipient_identified" if any(
+            r["status"] == "recipient_identified" for r in row["current_routes"]
+        ) else "unresolved")
     return rows
 
 def game_key(row):
@@ -86,64 +92,77 @@ def game_key(row):
         return "|".join(sorted((str(row["team"]),str(row["opponent_team_id"]))))
     return None
 
-def select_core(rows):
-    candidates=[]
-    for row in rows:
-        supported=[]
-        for route in row["routes"]:
-            if not route["aligned"]:
+def utc_instant(value):
+    from datetime import datetime
+    try:
+        timestamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except (AttributeError, ValueError):
+        return None
+    return timestamp if timestamp.utcoffset() is not None else None
+
+
+def current_routes(ledger, roster, slate_date):
+    """Join today's expected plays to current unit assignments by hockey role."""
+    roles = ledger.get("deployments", [])
+    plays = ledger.get("opportunities", [])
+    result = c.defaultdict(list)
+    as_of = utc_instant(ledger.get("as_of"))
+    for play in plays:
+        cutoff = utc_instant(play.get("start_utc"))
+        published = utc_instant(play.get("published_at"))
+        if not (cutoff and published and published < cutoff and play.get("source")):
+            continue
+        if not as_of or published > as_of or as_of >= cutoff or play.get("date") != slate_date:
+            continue
+        keys = ("game_id", "team", "unit")
+        if any(not str(play.get(k) or "").strip() for k in keys):
+            continue
+        if not (play.get("finishing_role") and play.get("action")):
+            continue
+        eligible = {str(p["player_id"]) for p in roster
+                    if str(p.get("game_id", p.get("gameId"))) == str(play["game_id"])
+                    and str(p["team"]) == str(play["team"])}
+        occupants = c.defaultdict(set)
+        for role in roles:
+            pid = str(role.get("player_id"))
+            if pid not in eligible or any(str(role.get(k)) != str(play[k]) for k in keys):
                 continue
-            rivals=[]
-            role_reversals=[]
-            for other in rows:
-                if other["player_id"]==row["player_id"] or other["team"]!=row["team"] or other["goalie"]!=row["goalie"]:
-                    continue
-                for rival in other["routes"]:
-                    if not rival["aligned"]:
-                        continue
-                    shared=set(route["same_unit_creators"]) & set(rival["same_unit_creators"])
-                    a,b=route["goal"],rival["goal"]
-                    fields=("goalZone","delivery","finishingAction")
-                    same=all(route_value(a,k) and route_value(a,k)==route_value(b,k) for k in fields)
-                    reversed_roles = (str(other["player_id"]) in creators(a)
-                                      and str(row["player_id"]) in creators(b))
-                    if reversed_roles:
-                        role_reversals.append(other["player"])
-                    if shared or same or reversed_roles:
-                        rivals.append(other["player"])
-            route["reversed_role_rivals"]=sorted(set(role_reversals))
-            route["aligned_rivals"]=sorted(set(rivals))
-            route["competition_status"]="contested" if rivals else "no_documented_aligned_rival"
-            supported.append(route)
-        if supported:
-            candidates.append(dict(row, supported_routes=supported))
-    groups=c.defaultdict(list)
-    unidentified=[]
-    for row in candidates:
-        key=game_key(row)
-        if key is None:
-            unidentified.append(row)
-        else:
-            groups[key].append(row)
-    survivors=candidates
-    unresolved=[{"game":k,"players":[r["player"] for r in v]} for k,v in groups.items() if len(v)>1]
-    # Preserve the unrestricted pool; no exclusivity veto or exact-size veto.
-    core=[]
-    remaining=list(survivors)
-    while remaining and len(core)<3:
-        def evidence(row):
-            # Compare distinct route evidence, not goal frequency.
-            return max((len(set(w["supported"])) for r in row["supported_routes"] for w in r["goalie_witnesses"]),default=0)
-        best=max(evidence(r) for r in remaining)
-        tied=[r for r in remaining if evidence(r)==best]
-        if len(tied)>1:
-            break
-        winner=tied[0]
-        core.append(winner)
-        remaining=[r for r in remaining if r["player_id"] != winner["player_id"]]
-    return {"survivors":survivors,"core":core,"qualified_count":len(candidates),
-            "boundary_tie":bool(remaining and len(core)<3),"unresolved_games":unresolved,
-            "missing_game_identity":[r["player"] for r in unidentified],"grade":None}
+            observed = utc_instant(role.get("published_at"))
+            if role.get("date") == slate_date and role.get("source") and observed and observed <= as_of:
+                occupants[role.get("role")].add(pid)
+        finishers = occupants[play["finishing_role"]]
+        setup = occupants.get(play.get("setup_role"), set())
+        for pid in finishers:
+            if play.get("setup_role") and not (setup - {pid}):
+                status = "setup_unresolved"
+            elif len(finishers) > 1:
+                status = "shared_finishing_role"
+            else:
+                status = "recipient_identified"
+            result[(str(play["game_id"]), str(play["team"]), pid)].append({"play": play, "status": status,
+                                "setup_player_ids": sorted(setup - {pid}),
+                                "finishing_player_ids": sorted(finishers)})
+    return result
+
+
+def select_core(rows):
+    """G9 resolves individual plays. G10 assembles the resulting recipients."""
+    survivors = [p for p in rows if any(r["status"] == "recipient_identified"
+                                         for r in p.get("current_routes", []))]
+    distinct = {str(p["player_id"]): p for p in survivors}
+    # Membership is determined by resolved opportunities. Input order cannot
+    # break a tie among different scorers with independently supported plays.
+    complete = len(distinct) == 3
+    return {"survivors": list(distinct.values()), "qualified_count": len(distinct),
+            "core": list(distinct.values()) if complete else [],
+            "selection_status": "assembled" if complete else
+                "more_than_three_recipients" if len(distinct) > 3 else "awaiting_recipients",
+            "boundary_tie": len(distinct) > 3, "unresolved_games": [
+                {"game": game_key(p), "player": p["player"], "route": r}
+                for p in rows for r in p.get("current_routes", [])
+                if r["status"] != "recipient_identified"],
+            "missing_game_identity": [p["player"] for p in rows if game_key(p) is None],
+            "grade": None}
 
 def grade_core(core,actual_scorer_ids_or_names):
     actual={str(v) for v in actual_scorer_ids_or_names}
