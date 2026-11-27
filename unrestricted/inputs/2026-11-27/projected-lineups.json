@@ -1,0 +1,1083 @@
+{
+  "date": "2026-11-27",
+  "stage": "projected",
+  "games": [
+    {
+      "game_id": 2026020400,
+      "start_utc": "2026-11-27T18:00:00Z",
+      "away": "TOR",
+      "home": "BOS",
+      "status": "projected",
+      "source": "https://www.nhl.com/news/toronto-maple-leafs-boston-bruins-game-preview-november-27-2026",
+      "teams": {
+        "TOR": {
+          "forward_lines": [
+            [
+              "Nick Paul",
+              "Auston Matthews",
+              "Kirill Marchenko"
+            ],
+            [
+              "Gavin McKenna",
+              "John Tavares",
+              "Colton Sissons"
+            ],
+            [
+              "Easton Cowan",
+              "Aatu Rätyn",
+              "William Nylander"
+            ],
+            [
+              "Brandon Duhaime",
+              "Teddy Blueger",
+              "Dakota Joshua"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Jake McCabe",
+              "Darren Raddysh"
+            ],
+            [
+              "Oliver Ekman-Larsson",
+              "Chris Tanev"
+            ],
+            [
+              "Morgan Rielly",
+              "Troy Stecher"
+            ]
+          ],
+          "first_listed_goalie": "Anthony Stolarz"
+        },
+        "BOS": {
+          "forward_lines": [
+            [
+              "Morgan Geekie",
+              "Elias Lindholm",
+              "David Pastrnak"
+            ],
+            [
+              "Casey Mittelstadt",
+              "Pavel Zacha",
+              "JJ Peterka"
+            ],
+            [
+              "Marat Khusnutdinov",
+              "Fraser Minten",
+              "Matthew Poitras"
+            ],
+            [
+              "Tanner Jeannot",
+              "Sean Kuraly",
+              "Mark Kastelic"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Hampus Lindholm",
+              "Charlie McAvoy"
+            ],
+            [
+              "Nikita Zadorov",
+              "Will Borgen"
+            ],
+            [
+              "Mason Lohrei",
+              "Connor Clifton"
+            ]
+          ],
+          "first_listed_goalie": "Jeremy Swayman"
+        }
+      }
+    },
+    {
+      "game_id": 2026020401,
+      "start_utc": "2026-11-27T18:00:00Z",
+      "away": "CGY",
+      "home": "NJD",
+      "status": "projected",
+      "source": "https://www.nhl.com/news/calgary-flames-new-jersey-devils-game-preview-november-27-2026",
+      "teams": {
+        "CGY": {
+          "forward_lines": [
+            [
+              "Yegor Sharangovich",
+              "Mikael Backlund",
+              "Matt Coronato"
+            ],
+            [
+              "Joel Farabee",
+              "Ryan Strome",
+              "Adam Klapka"
+            ],
+            [
+              "Matvei Gridin",
+              "Jonathan Castagna",
+              "Aydar Suniev"
+            ],
+            [
+              "Brennan Othmann",
+              "Sam Morton",
+              "Maxim Tsyplakov"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Jacob Middleton",
+              "Zach Whitecloud"
+            ],
+            [
+              "Joel Hanley",
+              "Simon Nemec"
+            ],
+            [
+              "Yan Kuznetsov",
+              "Zayne Parekh"
+            ]
+          ],
+          "first_listed_goalie": "Dustin Wolf"
+        },
+        "NJD": {
+          "forward_lines": [
+            [
+              "Timo Meier",
+              "Jack Hughes",
+              "Connor Brown"
+            ],
+            [
+              "Arseny Gritsyuk",
+              "Nico Hischier",
+              "Jesper Bratt"
+            ],
+            [
+              "Evan Rodrigues",
+              "Amadeus Lombardi",
+              "Luke Evangelista"
+            ],
+            [
+              "Jesper Boqvist",
+              "Cody Glass",
+              "Stefan Noesen"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Luke Hughes",
+              "Brett Pesce"
+            ],
+            [
+              "Jonas Siegenthaler",
+              "Dougie Hamilton"
+            ],
+            [
+              "Declan Chisholm",
+              "Vladislav Kolyachonok"
+            ]
+          ],
+          "first_listed_goalie": "Connor Hellebuyck"
+        }
+      }
+    },
+    {
+      "game_id": 2026020402,
+      "start_utc": "2026-11-27T18:00:00Z",
+      "away": "UTA",
+      "home": "NSH",
+      "status": "projected",
+      "source": "https://www.nhl.com/news/utah-mammoth-nashville-predators-game-preview-november-27-2026",
+      "teams": {
+        "UTA": {
+          "forward_lines": [
+            [
+              "Clayton Keller",
+              "Vincent Trocheck",
+              "Lawson Crouse"
+            ],
+            [
+              "Anders Lee",
+              "Logan Cooley",
+              "Dylan Guenther"
+            ],
+            [
+              "Jack McBain",
+              "Barrett Hayton",
+              "Kailer Yamamoto"
+            ],
+            [
+              "Liam O’Brien",
+              "Kevin Stenlund",
+              "Daniil But"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Mikhail Sergachev",
+              "Andrew Peeke"
+            ],
+            [
+              "Dmitri Simashev",
+              "Mackenzie Weegar"
+            ],
+            [
+              "Zac Jones",
+              "Nick DeSimone"
+            ]
+          ],
+          "first_listed_goalie": "Sebastian Cossa"
+        },
+        "NSH": {
+          "forward_lines": [
+            [
+              "Steven Stamkos",
+              "Ryan O’Reilly",
+              "Mavrik Bourque"
+            ],
+            [
+              "Filip Forsberg",
+              "Shane Wright",
+              "Nils Hoglander"
+            ],
+            [
+              "Reid Schaefer",
+              "Alexander Kerfoot",
+              "Jonathan Marchessault"
+            ],
+            [
+              "Ross Colton",
+              "Jack Drury",
+              "Adam Edstrom"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Roman Josi",
+              "Adam Wilsby"
+            ],
+            [
+              "Brady Skjei",
+              "Nick Perbix"
+            ],
+            [
+              "Nicolas Hague",
+              "Jayden Struble"
+            ]
+          ],
+          "first_listed_goalie": "Justus Annunen"
+        }
+      }
+    },
+    {
+      "game_id": 2026020403,
+      "start_utc": "2026-11-27T19:00:00Z",
+      "away": "DAL",
+      "home": "STL",
+      "status": "projected",
+      "source": "https://www.nhl.com/news/dallas-stars-st-louis-blues-game-preview-november-27-2026",
+      "teams": {
+        "DAL": {
+          "forward_lines": [
+            [
+              "Sam Steel",
+              "Roope Hintz",
+              "Mikko Rantanen"
+            ],
+            [
+              "Jason Robertson",
+              "Wyatt Johnston",
+              "Arttu Hyry"
+            ],
+            [
+              "Tyler Seguin",
+              "Justin Hryckowian",
+              "Jamie Benn"
+            ],
+            [
+              "Joel Kiviranta",
+              "Radek Faksa",
+              "David Perron"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Esa Lindell",
+              "Miro Heiskanen"
+            ],
+            [
+              "Thomas Harley",
+              "Nils Lundkvist"
+            ],
+            [
+              "Kyle Burroughs",
+              "Tyler Myers"
+            ]
+          ],
+          "first_listed_goalie": "Jake Oettinger"
+        },
+        "STL": {
+          "forward_lines": [
+            [
+              "Jake Neighbours",
+              "Robert Thomas",
+              "Dylan Holloway"
+            ],
+            [
+              "Otto Stenberg",
+              "Mason McTavish",
+              "Dalibor Dvorsky"
+            ],
+            [
+              "Aleksanteri Kaskimaki",
+              "Pius Suter",
+              "Jonatan Berggren"
+            ],
+            [
+              "Alexey Toropchenko",
+              "Nathan Walker",
+              "Ross Johnston"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Philip Broberg",
+              "Logan Mailloux"
+            ],
+            [
+              "Cam Fowler",
+              "Colton Parayko"
+            ],
+            [
+              "Justin Barron",
+              "Adam Jiricek"
+            ]
+          ],
+          "first_listed_goalie": "Joel Hofer"
+        }
+      }
+    },
+    {
+      "game_id": 2026020404,
+      "start_utc": "2026-11-27T20:00:00Z",
+      "away": "OTT",
+      "home": "TBL",
+      "status": "projected",
+      "source": "https://www.nhl.com/news/ottawa-senators-tampa-bay-lightning-game-preview-november-27-2026",
+      "teams": {
+        "OTT": {
+          "forward_lines": [
+            [
+              "Fabian Zetterlund",
+              "Tim Stutzle",
+              "Dylan Cozens"
+            ],
+            [
+              "Philip Tomasino",
+              "Shane Pinto",
+              "Drake Batherson"
+            ],
+            [
+              "Michael Amadio",
+              "Ridly Greig",
+              "Claude Giroux"
+            ],
+            [
+              "Sammy Blais",
+              "Stephen Halliday",
+              "Nick Cousins"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Jake Sanderson",
+              "Artem Zub"
+            ],
+            [
+              "Thomas Chabot",
+              "Jordan Spence"
+            ],
+            [
+              "Tyler Kleven",
+              "Nikolas Matinpalo"
+            ]
+          ],
+          "first_listed_goalie": "Samuel Ersson"
+        },
+        "TBL": {
+          "forward_lines": [
+            [
+              "Brandon Hagel",
+              "Anthony Cirelli",
+              "Nikita Kucherov"
+            ],
+            [
+              "Jake Guentzel",
+              "Brayden Point",
+              "Yanni Gourde"
+            ],
+            [
+              "Ilya Mikheyev",
+              "Zemgus Girgensons",
+              "Gage Goncalves"
+            ],
+            [
+              "Jeffrey Viel",
+              "Sam O'Reilly",
+              "Scott Sabourin"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Charle-Edouard D'Astous",
+              "John Carlson"
+            ],
+            [
+              "Ryan McDonagh",
+              "Erik Cernak"
+            ],
+            [
+              "Victor Hedman",
+              "J.J. Moser"
+            ]
+          ],
+          "first_listed_goalie": "Dennis Hildeby"
+        }
+      }
+    },
+    {
+      "game_id": 2026020405,
+      "start_utc": "2026-11-27T20:00:00Z",
+      "away": "VAN",
+      "home": "PHI",
+      "status": "projected",
+      "source": "https://www.nhl.com/news/vancouver-canucks-philadelphia-flyers-game-preview-november-27-2026",
+      "teams": {
+        "VAN": {
+          "forward_lines": [
+            [
+              "Jake DeBrusk",
+              "Filip Chytil",
+              "Brock Boeser"
+            ],
+            [
+              "Liam Ohgren",
+              "Marco Rossi",
+              "Jonathan Lekkerimaki"
+            ],
+            [
+              "Drew O'Connor",
+              "Ty Mueller",
+              "Linus Karlsson"
+            ],
+            [
+              "Cole Reinhardt",
+              "Jacob Quillan",
+              "Paul Cotter"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Zeev Buium",
+              "Filip Hronek"
+            ],
+            [
+              "Elias Pettersson",
+              "Tom Willander"
+            ],
+            [
+              "Jamie Oleksiak",
+              "Luke Schenn"
+            ]
+          ],
+          "first_listed_goalie": "Leevi Merilainen"
+        },
+        "PHI": {
+          "forward_lines": [
+            [
+              "Tyson Foerster",
+              "Christian Dvorak",
+              "Travis Konecny"
+            ],
+            [
+              "Owen Tippett",
+              "Denver Barkey",
+              "Porter Martone"
+            ],
+            [
+              "Cole Knuble",
+              "Noah Cates",
+              "Matvei Michkov"
+            ],
+            [
+              "Trevor Zegras",
+              "Sean Couturier",
+              "Noel Acciari"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Travis Sanheim",
+              "Rasmus Ristolainen"
+            ],
+            [
+              "Cam York",
+              "Jamie Drysdale"
+            ],
+            [
+              "Nick Seeler",
+              "Oliver Bonk"
+            ]
+          ],
+          "first_listed_goalie": "Dan Vladar"
+        }
+      }
+    },
+    {
+      "game_id": 2026020406,
+      "start_utc": "2026-11-27T20:00:00Z",
+      "away": "FLA",
+      "home": "WSH",
+      "status": "projected",
+      "source": "https://www.nhl.com/news/florida-panthers-washington-capitals-game-preview-november-27-2026",
+      "teams": {
+        "FLA": {
+          "forward_lines": [
+            [
+              "Carter Verhaeghe",
+              "Aleksander Barkov",
+              "Sam Reinhart"
+            ],
+            [
+              "Brady Tkachuk",
+              "Anton Lundell",
+              "Matthew Tkachuk"
+            ],
+            [
+              "Eetu Luostarinen",
+              "Sam Bennett",
+              "Brad Marchand"
+            ],
+            [
+              "Garnet Hathaway",
+              "Lars Eller",
+              "Sandis Vilmanis"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Gustav Forsling",
+              "Aaron Ekblad"
+            ],
+            [
+              "Niko Mikkola",
+              "Seth Jones"
+            ],
+            [
+              "Dmitry Kulikov",
+              "Radko Gudas"
+            ]
+          ],
+          "first_listed_goalie": "Jacob Markstrom"
+        },
+        "WSH": {
+          "forward_lines": [
+            [
+              "Aliaksei Protas",
+              "Pierre-Luc Dubois",
+              "Tom Wilson"
+            ],
+            [
+              "Ryan Leonard",
+              "Ilya Protas",
+              "Alex Tuch"
+            ],
+            [
+              "Alex Ovechkin",
+              "Dylan Strome",
+              "Anthony Beauvillier"
+            ],
+            [
+              "Boone Jenner",
+              "Justin Sourdif",
+              "Ivan Miroshnichenko"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Jakob Chychrun",
+              "Matt Roy"
+            ],
+            [
+              "Martin Fehervary",
+              "Timothy Liljegren"
+            ],
+            [
+              "Cole Hutson",
+              "Jack St. Ivany"
+            ]
+          ],
+          "first_listed_goalie": "Logan Thompson"
+        }
+      }
+    },
+    {
+      "game_id": 2026020407,
+      "start_utc": "2026-11-27T20:00:00Z",
+      "away": "DET",
+      "home": "CBJ",
+      "status": "projected",
+      "source": "https://www.nhl.com/news/detroit-red-wings-columbus-blue-jackets-game-preview-november-27-2026",
+      "teams": {
+        "DET": {
+          "forward_lines": [
+            [
+              "Alex DeBrincat",
+              "Andrew Copp",
+              "Lucas Raymond"
+            ],
+            [
+              "Marco Kasper",
+              "Emmitt Finnie",
+              "Viktor Arvidsson"
+            ],
+            [
+              "Michael Brandsegg-Nygard",
+              "Kirby Dach",
+              "J.T. Compher"
+            ],
+            [
+              "Carter Mazur",
+              "Michael Rasmussen",
+              "Keegan Kolesar"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Ben Chiarot",
+              "Moritz Seider"
+            ],
+            [
+              "Albert Johannson",
+              "Justin Faulk"
+            ],
+            [
+              "Andreas Englund",
+              "Anton Johansson"
+            ]
+          ],
+          "first_listed_goalie": "John Gibson"
+        },
+        "CBJ": {
+          "forward_lines": [
+            [
+              "Valeri Nichushkin",
+              "Adam Fantilli",
+              "Charlie Coyle"
+            ],
+            [
+              "Matthew Knies",
+              "Luca Del Bel Belluz",
+              "Kent Johnson"
+            ],
+            [
+              "Sean Monahan",
+              "Cole Sillinger",
+              "Jack Williams"
+            ],
+            [
+              "Ryan Lomberg",
+              "Isac Lundestrom",
+              "Mikael Pyyhtia"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Zach Werenski",
+              "Damon Severson"
+            ],
+            [
+              "Ivan Provorov",
+              "Dante Fabbro"
+            ],
+            [
+              "Jake Christiansen",
+              "Erik Gudbranson"
+            ]
+          ],
+          "first_listed_goalie": "Jet Greaves"
+        }
+      }
+    },
+    {
+      "game_id": 2026020408,
+      "start_utc": "2026-11-27T21:00:00Z",
+      "away": "COL",
+      "home": "MIN",
+      "status": "projected",
+      "source": "https://www.nhl.com/news/colorado-avalanche-minnesota-wild-game-preview-november-27-2026",
+      "teams": {
+        "COL": {
+          "forward_lines": [
+            [
+              "Artturi Lehkonen",
+              "Brock Nelson",
+              "Martin Necas"
+            ],
+            [
+              "Gabriel Landeskog",
+              "Nazem Kadri",
+              "Nicolas Roy"
+            ],
+            [
+              "Jaden Schwartz",
+              "Fedor Svechkov",
+              "T.J. Hughes"
+            ],
+            [
+              "Adam Beckman",
+              "Parker Kelly",
+              "Logan O’Connor"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Devon Toews",
+              "Sam Malinski"
+            ],
+            [
+              "Brett Kulak",
+              "Cale Makar"
+            ],
+            [
+              "Mike Reilly",
+              "Brent Burns"
+            ]
+          ],
+          "first_listed_goalie": "Mackenzie Blackwood"
+        },
+        "MIN": {
+          "forward_lines": [
+            [
+              "Kirill Kaprizov",
+              "Joel Eriksson Ek",
+              "Matt Boldy"
+            ],
+            [
+              "Maxim Shabanov",
+              "Danila Yurov",
+              "Yakov Trenin"
+            ],
+            [
+              "Blake Coleman",
+              "Michael McCarron",
+              "Bobby Brink"
+            ],
+            [
+              "Marcus Foligno",
+              "Ryan Hartman",
+              "Nick Foligno"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Jonas Brodin",
+              "Brock Faber"
+            ],
+            [
+              "Matt Kiersted",
+              "Jared Spurgeon"
+            ],
+            [
+              "Zach Bogosian",
+              "David Spacek"
+            ]
+          ],
+          "first_listed_goalie": "Filip Gustavsson"
+        }
+      }
+    },
+    {
+      "game_id": 2026020409,
+      "start_utc": "2026-11-27T21:00:00Z",
+      "away": "LAK",
+      "home": "ANA",
+      "status": "projected",
+      "source": "https://www.nhl.com/news/los-angeles-kings-anaheim-ducks-game-preview-november-27-2026",
+      "teams": {
+        "LAK": {
+          "forward_lines": [
+            [
+              "Artemi Panarin",
+              "Alex Laferriere",
+              "Adrian Kempe"
+            ],
+            [
+              "Kevin Fiala",
+              "Quinton Byfield",
+              "Mats Zuccarello"
+            ],
+            [
+              "Trevor Moore",
+              "Erik Haula",
+              "Joel Armia"
+            ],
+            [
+              "Andre Lee",
+              "Alex Turcotte",
+              "Corey Perry"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Mikey Anderson",
+              "Drew Doughty"
+            ],
+            [
+              "Brian Dumoulin",
+              "Brandt Clarke"
+            ],
+            [
+              "Joel Edmundson",
+              "Cody Ceci"
+            ]
+          ],
+          "first_listed_goalie": "Darcy Kuemper"
+        },
+        "ANA": {
+          "forward_lines": [
+            [
+              "Alex Killorn",
+              "Mikael Granlund",
+              "Troy Terry"
+            ],
+            [
+              "Cutter Gauthier",
+              "Roger McQueen",
+              "Beckett Sennecke"
+            ],
+            [
+              "Jeff Malott",
+              "Tim Washe",
+              "Judd Caulfield"
+            ],
+            [
+              "Frank Vatrano",
+              "Nikita Nesterenko",
+              "Nico Myatovic"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Jackson LaCombe",
+              "Drew Helleson"
+            ],
+            [
+              "Stian Solberg",
+              "Tristan Luneau"
+            ],
+            [
+              "Pavel Mintyukov",
+              "Ian Moore"
+            ]
+          ],
+          "first_listed_goalie": "Laurent Brossoit"
+        }
+      }
+    },
+    {
+      "game_id": 2026020410,
+      "start_utc": "2026-11-27T21:00:00Z",
+      "away": "VGK",
+      "home": "SJS",
+      "status": "projected",
+      "source": "https://www.nhl.com/news/vegas-golden-knights-san-jose-sharks-game-preview-november-27-2026",
+      "teams": {
+        "VGK": {
+          "forward_lines": [
+            [
+              "Brett Howden",
+              "Jack Eichel",
+              "Mark Stone"
+            ],
+            [
+              "Trevor Connelly",
+              "William Karlsson",
+              "Mitch Marner"
+            ],
+            [
+              "Ivan Barbashev",
+              "Tomas Hertl",
+              "Victor Olofsson"
+            ],
+            [
+              "Braeden Bowman",
+              "Nic Dowd",
+              "Marc Gatcomb"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Brayden McNabb",
+              "Shea Theodore"
+            ],
+            [
+              "Jeremy Lauzon",
+              "Rasmus Andersson"
+            ],
+            [
+              "Parker Wotherspoon",
+              "Dylan Coghlan"
+            ]
+          ],
+          "first_listed_goalie": "Carter Hart"
+        },
+        "SJS": {
+          "forward_lines": [
+            [
+              "Ivar Stenberg",
+              "Macklin Celebrini",
+              "Will Smith"
+            ],
+            [
+              "Michael Misa",
+              "Alexander Wennberg",
+              "Tyler Toffoli"
+            ],
+            [
+              "Mason Marchment",
+              "Ty Dellandrea",
+              "Collin Graf"
+            ],
+            [
+              "Barclay Goodrow",
+              "Zack Ostapchuk",
+              "Adam Gaudette"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Darnell Nurse",
+              "Eric Pohlkamp"
+            ],
+            [
+              "Nolan Allan",
+              "Sam Dickinson"
+            ],
+            [
+              "Dmitry Orlov",
+              "Michael Kesselring"
+            ]
+          ],
+          "first_listed_goalie": "Yaroslav Askarov"
+        }
+      }
+    },
+    {
+      "game_id": 2026020411,
+      "start_utc": "2026-11-27T22:30:00Z",
+      "away": "NYR",
+      "home": "CHI",
+      "status": "projected",
+      "source": "https://www.nhl.com/news/new-york-rangers-chicago-blackhawks-game-preview-november-27-2026",
+      "teams": {
+        "NYR": {
+          "forward_lines": [
+            [
+              "Will Cuylle",
+              "Mika Zibanejad",
+              "Alexis Lafreniere"
+            ],
+            [
+              "Tye Kartye",
+              "J.T. Miller",
+              "Matt Rempe"
+            ],
+            [
+              "Eeli Tolvanen",
+              "Noah Laba",
+              "Jaroslav Chmelar"
+            ],
+            [
+              "Glenn Gawdin",
+              "Max Sasson",
+              "Taylor Raddysh"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Vladislav Gavrikov",
+              "Adam Fox"
+            ],
+            [
+              "Marcus Pettersson",
+              "Sean Durzi"
+            ],
+            [
+              "Braden Schneider",
+              "Scott Morrow"
+            ]
+          ],
+          "first_listed_goalie": "Dylan Garand"
+        },
+        "CHI": {
+          "forward_lines": [
+            [
+              "Oliver Moore",
+              "Frank Nazar",
+              "Patrick Kane"
+            ],
+            [
+              "Ryan Donato",
+              "Roman Kantserov",
+              "Tyler Bertuzzi"
+            ],
+            [
+              "Ryan Greene",
+              "Anton Frondell",
+              "Teuvo Teravainen"
+            ],
+            [
+              "Cole Smith",
+              "Lucas Glendening",
+              "Jordan Greenway"
+            ]
+          ],
+          "defense_pairs": [
+            [
+              "Alex Vlasic",
+              "Sam Rinzel"
+            ],
+            [
+              "Ian Cole",
+              "Artyom Levshunov"
+            ],
+            [
+              "Kevin Korchinski",
+              "Ethan Del Mastro"
+            ]
+          ],
+          "first_listed_goalie": "Drew Commesso"
+        }
+      }
+    },
+    {
+      "game_id": 2026020412,
+      "start_utc": "2026-11-28T00:30:00Z",
+      "away": "WPG",
+      "home": "NYI",
+      "status": "lineups_pending"
+    },
+    {
+      "game_id": 2026020413,
+      "start_utc": "2026-11-28T01:00:00Z",
+      "away": "PIT",
+      "home": "BUF",
+      "status": "lineups_pending"
+    },
+    {
+      "game_id": 2026020414,
+      "start_utc": "2026-11-28T01:00:00Z",
+      "away": "SEA",
+      "home": "EDM",
+      "status": "lineups_pending"
+    }
+  ]
+}
