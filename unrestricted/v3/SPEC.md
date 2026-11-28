@@ -1,5 +1,5 @@
 # Unrestricted Blender V3 — frozen three-gate architecture
-Status: paper-testing implementation; not live-certified.
+Status: frozen working methodology; historical diagnostics preserved; no standalone automated implementation claimed.
 
 G0 — Scoring environment: evaluate complete matchup interaction on both sides, including offense, defense, goalie, current personnel and deployment. No premature goalie-side exclusion.
 G1 — Individual identification: compare every eligible player within each matchup, including competing creation and finishing roles and self-created opportunities. Return the individual matchup survivor with comparative reasoning.
@@ -19,4 +19,4 @@ Historical record (reported manual diagnostics, not independently reproduced):
 
 Original 7/18, 0/6; first reconstruction 14/18, 4/6; after Nov 22 retest composite 16/18, 5/6; after Nov 25 retest composite 18/18, 6/6. Composite uses repeated hindsight-exposed manual selections, not a fresh independent test. Individual comparisons were not exhaustive and G2 was subjective. Nov 25 NJD-CBJ evidence was missing; other 13 matchups proceeded. No verified predictive superiority. Do not hardcode historical selections into runtime.
 
-Implementation: ChatGPT is the qualitative reasoner. No local model, external AI API, or paid service. ChatGPT researches with its available web and GitHub tools and records its actual G0, G1, G2 decisions and source receipts in a dated immutable paper-test record under unrestricted/v3/runs/. Python is optional record validation and grading only; it does not choose players. Do not run legacy selection logic. Read CHATGPT_RUNBOOK.md for execution and publication conventions. Small-slate policy is not newly established; requested Core size must be explicit. Historical diagnostics remain separate from prospective records. Do not activate the existing public dashboard with paper tests.
+Implementation: ChatGPT is the qualitative reasoner. No local model, external AI API, or paid service. ChatGPT researches with its available web and GitHub tools and records its actual G0, G1, G2 decisions and source receipts in a dated immutable paper-test record under unrestricted/v3/runs/. Do not run legacy selection logic. The three gates above are the selection methodology; no additional implementation dependency is required for ChatGPT-led execution. Small-slate policy is not newly established; requested Core size must be explicit. Historical diagnostics remain separate from prospective records. Do not activate the existing public dashboard with paper tests.
