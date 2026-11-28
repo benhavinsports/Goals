@@ -6,7 +6,7 @@
   "status": "manual_projected_partial_individual_comparison",
   "verified": false,
   "prospective_validation": false,
-  "publishedAt": null,
+  "publishedAt": "2026-11-28T18:40:42-05:00",
   "core": [
     {
       "matchup": "MTL@VGK",
@@ -31,9 +31,9 @@
       "selected": true
     },
     {
-      "matchup": "TOR@PIT",
-      "team": "PIT",
-      "player": "Rickard Rakell",
+      "matchup": "NSH@DET",
+      "team": "DET",
+      "player": "Alex DeBrincat",
       "gameId": null,
       "playerId": null,
       "sourceIds": [
@@ -41,15 +41,13 @@
         "https://daily.hockey/starting-goalies/2026-11-28",
         "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
         "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28",
-        "https://www.nhl.com/news/pittsburgh-penguins-buffalo-sabres-game-preview-november-27-2026",
-        "https://www.fsroundup.com/nhl/line-combinations/pittsburgh-penguins",
-        "https://www.breakawaystats.com/nhl/lineups/penguins"
+        "https://www.nhl.com/news/nashville-predators-detroit-red-wings-game-preview-november-28-2026"
       ],
-      "directRoute": "Rakell with Crosby and Malkin and PP1, central receiving hypothesis compared with both linemates and Novak; Toronto Matthews/Nylander alternate attack.",
+      "directRoute": "DeBrincat receiving from Raymond/Copp, compared with Arvidsson and Finnie on second unit.",
       "gates": {
-        "G0": "Bobrovsky reported confirmed; Pittsburgh Murashov/Silovs conflict. Both Toronto and Pittsburgh have credible attacking routes.",
-        "G1": "Rakell with Crosby and Malkin and PP1, central receiving hypothesis compared with both linemates and Novak; Toronto Matthews/Nylander alternate attack.",
-        "G2": "Confirmed opposing starter and shared EV/PP creators support a distinct receiving route."
+        "G0": "Both teams back-to-back; Annunen listed; Nashville O'Reilly/Stamkos and Forsberg/Wright units compete against Detroit Copp line.",
+        "G1": "DeBrincat receiving from Raymond/Copp remains plausible; Forsberg self-created release and Stamkos receiving are alternatives; goalie-specific concession unverified.",
+        "G2": "Hertl frozen; Rakell prior route contradicted by NHL lineup. DeBrincat is preferred replacement on intact receiving line against Annunen, over Blake, Cuylle, Neighbours and prior Horvat/Johnston/Meier hypotheses; Kempe retained on unchanged deployment, Draisaitl credible challenger. Partial comparison only; no goalie concession proof or exhaustive individual coverage."
       },
       "selected": true
     },
@@ -129,15 +127,16 @@
         "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
         "https://daily.hockey/starting-goalies/2026-11-28",
         "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
-        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28"
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28",
+        "https://www.nhl.com/news/nashville-predators-detroit-red-wings-game-preview-november-28-2026"
       ],
       "directRoute": "DeBrincat receiving from Raymond/Copp, compared with Arvidsson and Finnie on second unit.",
       "gates": {
-        "G0": "Saros/Annunen conflict; Tarasov projected. Detroit top unit faces Nashville top unit.",
-        "G1": "DeBrincat receiving from Raymond/Copp, compared with Arvidsson and Finnie on second unit.",
-        "G2": "Nashville starter conflict materially changes environment."
+        "G0": "Both teams back-to-back; Annunen listed; Nashville O'Reilly/Stamkos and Forsberg/Wright units compete against Detroit Copp line.",
+        "G1": "DeBrincat receiving from Raymond/Copp remains plausible; Forsberg self-created release and Stamkos receiving are alternatives; goalie-specific concession unverified.",
+        "G2": "Hertl frozen; Rakell prior route contradicted by NHL lineup. DeBrincat is preferred replacement on intact receiving line against Annunen, over Blake, Cuylle, Neighbours and prior Horvat/Johnston/Meier hypotheses; Kempe retained on unchanged deployment, Draisaitl credible challenger. Partial comparison only; no goalie concession proof or exhaustive individual coverage."
       },
-      "selected": false
+      "selected": true
     },
     {
       "matchup": "CGY@NYR",
@@ -240,7 +239,7 @@
         "G1": "Rakell with Crosby and Malkin and PP1, central receiving hypothesis compared with both linemates and Novak; Toronto Matthews/Nylander alternate attack.",
         "G2": "Confirmed opposing starter and shared EV/PP creators support a distinct receiving route."
       },
-      "selected": true
+      "selected": false
     },
     {
       "matchup": "NYI@PHI",
@@ -350,7 +349,14 @@
     "All 13 matchups screened; individual comparisons are non-exhaustive; specific goalie concession lanes and actual finishing actions not independently established. Roles inferred from projected lines, not observed goal mechanisms.",
     "Opposing starter confirmations reported by Daily Faceoff; other lineups and starters remain projected. No exact observation time or player/game IDs independently established.",
     "G2 qualitative judgment prioritizes stable creation/finishing opportunities against reported confirmed opposing starters in this slate; not a new mandatory rule or numerical weight.",
-    "Manual run in chat; not independently completed by scheduled automation."
+    "Manual run in chat; not independently completed by scheduled automation.",
+    "18:40 ET revision based on projected lineup contradiction, not confirmed scratch. Partial comparison; no post-start evidence used for selection."
   ],
-  "G2": "Compare all thirteen preliminary candidates: Hertl, Rakell and Kempe have distinct hypothesized receiving roles with both EV and PP deployment supported and opposing goalie reported confirmed. Other candidates have unresolved opposing starter or deployment uncertainty; no new exclusion rule applied."
+  "G2": "Hertl frozen; Rakell prior route contradicted by NHL lineup. DeBrincat is preferred replacement on intact receiving line against Annunen, over Blake, Cuylle, Neighbours and prior Horvat/Johnston/Meier hypotheses; Kempe retained on unchanged deployment, Draisaitl credible challenger. Partial comparison only; no goalie concession proof or exhaustive individual coverage.",
+  "revision": {
+    "prior": "Rickard Rakell",
+    "replacement": "Alex DeBrincat",
+    "reason": "Rakell absent from projected lineup excerpt; Brazeau now alongside Crosby/Malkin. Prior Rakell route unsupported. Brazeau interior alternative, Matthews and Marchenko opposing alternatives.",
+    "source": "https://www.nhl.com/news/toronto-maple-leafs-pittsburgh-penguins-game-preview-november-28-2026"
+  }
 }
