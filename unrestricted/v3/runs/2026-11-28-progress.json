@@ -1,0 +1,424 @@
+{
+  "date": "2026-11-28",
+  "engine": "unrestricted-v3",
+  "stage": "PROJECTED",
+  "observedAt": "2026-11-28T07:56:00-05:00",
+  "priorSurvivors": [
+    {
+      "matchup": "MTL@VGK",
+      "team": "VGK",
+      "player": "Tomas Hertl",
+      "gameId": null,
+      "playerId": null,
+      "sourceIds": [
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
+        "https://daily.hockey/starting-goalies/2026-11-28",
+        "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28",
+        "https://www.nhl.com/news/montreal-canadiens-vegas-golden-knights-game-preview-november-28-2026",
+        "https://www.fsroundup.com/nhl/line-combinations/vegas-golden-knights"
+      ],
+      "directRoute": "Hertl with Barbashev and Olofsson, PP1; interior receiving/rebound hypothesis rather than Eichel/Stone creation or Olofsson outside release.",
+      "gates": {
+        "G0": "Dobes confirmed; Hill unconfirmed. Vegas has multiple scoring units; Montreal top unit faces Vegas top pair.",
+        "G1": "Hertl with Barbashev and Olofsson, PP1; interior receiving/rebound hypothesis rather than Eichel/Stone creation or Olofsson outside release.",
+        "G2": "Prefer separate even-strength unit plus PP access; opposing starter confirmed."
+      },
+      "selected": true
+    },
+    {
+      "matchup": "TBL@FLA",
+      "team": "TBL",
+      "player": "Brayden Point",
+      "gameId": null,
+      "playerId": null,
+      "sourceIds": [
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
+        "https://daily.hockey/starting-goalies/2026-11-28",
+        "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28"
+      ],
+      "directRoute": "Point with Kucherov; central receiving opportunity compared with Guentzel/Hagel on separate unit.",
+      "gates": {
+        "G0": "Vasilevskiy projected; Florida Schmid/Markstrom conflict; Florida has last change.",
+        "G1": "Point with Kucherov; central receiving opportunity compared with Guentzel/Hagel on separate unit.",
+        "G2": "Florida goalie uncertainty and competition from both top units."
+      },
+      "selected": false
+    },
+    {
+      "matchup": "NSH@DET",
+      "team": "DET",
+      "player": "Alex DeBrincat",
+      "gameId": null,
+      "playerId": null,
+      "sourceIds": [
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
+        "https://daily.hockey/starting-goalies/2026-11-28",
+        "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28"
+      ],
+      "directRoute": "DeBrincat receiving from Raymond/Copp, compared with Arvidsson and Finnie on second unit.",
+      "gates": {
+        "G0": "Saros/Annunen conflict; Tarasov projected. Detroit top unit faces Nashville top unit.",
+        "G1": "DeBrincat receiving from Raymond/Copp, compared with Arvidsson and Finnie on second unit.",
+        "G2": "Nashville starter conflict materially changes environment."
+      },
+      "selected": false
+    },
+    {
+      "matchup": "CGY@NYR",
+      "team": "NYR",
+      "player": "Will Cuylle",
+      "gameId": null,
+      "playerId": null,
+      "sourceIds": [
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
+        "https://daily.hockey/starting-goalies/2026-11-28",
+        "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28"
+      ],
+      "directRoute": "Cuylle interior receiving alongside Zibanejad/Lafreniere compared with Miller/Kartye and Calgary Coronato/Farabee.",
+      "gates": {
+        "G0": "Wolf/Cooley and Garand/Korpisalo conflicts; Rangers personnel shortages.",
+        "G1": "Cuylle interior receiving alongside Zibanejad/Lafreniere compared with Miller/Kartye and Calgary Coronato/Farabee.",
+        "G2": "Both starters uncertain."
+      },
+      "selected": false
+    },
+    {
+      "matchup": "WSH@STL",
+      "team": "STL",
+      "player": "Jake Neighbours",
+      "gameId": null,
+      "playerId": null,
+      "sourceIds": [
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
+        "https://daily.hockey/starting-goalies/2026-11-28",
+        "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28"
+      ],
+      "directRoute": "Neighbours alongside Thomas/Holloway; interior receiving hypothesis versus Holloway carry and Washington Wilson/Ovechkin routes.",
+      "gates": {
+        "G0": "Washington Thompson/Lindgren conflict, St Louis Hofer/Binnington conflict.",
+        "G1": "Neighbours alongside Thomas/Holloway; interior receiving hypothesis versus Holloway carry and Washington Wilson/Ovechkin routes.",
+        "G2": "Both starter scenarios materially different."
+      },
+      "selected": false
+    },
+    {
+      "matchup": "OTT@CAR",
+      "team": "CAR",
+      "player": "Jackson Blake",
+      "gameId": null,
+      "playerId": null,
+      "sourceIds": [
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
+        "https://daily.hockey/starting-goalies/2026-11-28",
+        "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28"
+      ],
+      "directRoute": "Blake alongside Stankoven/Hall, compared with Svechnikov/Aho and Jarvis on other units.",
+      "gates": {
+        "G0": "Ottawa Ullmark/Ersson conflict; Carolina Bussi/Kochetkov conflict.",
+        "G1": "Blake alongside Stankoven/Hall, compared with Svechnikov/Aho and Jarvis on other units.",
+        "G2": "Opposing starter uncertainty particularly consequential."
+      },
+      "selected": false
+    },
+    {
+      "matchup": "WPG@NJD",
+      "team": "NJD",
+      "player": "Timo Meier",
+      "gameId": null,
+      "playerId": null,
+      "sourceIds": [
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
+        "https://daily.hockey/starting-goalies/2026-11-28",
+        "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28"
+      ],
+      "directRoute": "Meier receiving with Hughes/Brown, compared with Bratt/Hischier and Winnipeg Connor/Vilardi.",
+      "gates": {
+        "G0": "Winnipeg Skinner/Daws conflict, New Jersey Hellebuyck reported confirmed by DFO.",
+        "G1": "Meier receiving with Hughes/Brown, compared with Bratt/Hischier and Winnipeg Connor/Vilardi.",
+        "G2": "Winnipeg starter uncertain and multiple viable finishers."
+      },
+      "selected": false
+    },
+    {
+      "matchup": "TOR@PIT",
+      "team": "PIT",
+      "player": "Rickard Rakell",
+      "gameId": null,
+      "playerId": null,
+      "sourceIds": [
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
+        "https://daily.hockey/starting-goalies/2026-11-28",
+        "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28",
+        "https://www.nhl.com/news/pittsburgh-penguins-buffalo-sabres-game-preview-november-27-2026",
+        "https://www.fsroundup.com/nhl/line-combinations/pittsburgh-penguins",
+        "https://www.breakawaystats.com/nhl/lineups/penguins"
+      ],
+      "directRoute": "Rakell with Crosby and Malkin and PP1, central receiving hypothesis compared with both linemates and Novak; Toronto Matthews/Nylander alternate attack.",
+      "gates": {
+        "G0": "Bobrovsky reported confirmed; Pittsburgh Murashov/Silovs conflict. Both Toronto and Pittsburgh have credible attacking routes.",
+        "G1": "Rakell with Crosby and Malkin and PP1, central receiving hypothesis compared with both linemates and Novak; Toronto Matthews/Nylander alternate attack.",
+        "G2": "Confirmed opposing starter and shared EV/PP creators support a distinct receiving route."
+      },
+      "selected": true
+    },
+    {
+      "matchup": "NYI@PHI",
+      "team": "NYI",
+      "player": "Bo Horvat",
+      "gameId": null,
+      "playerId": null,
+      "sourceIds": [
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
+        "https://daily.hockey/starting-goalies/2026-11-28",
+        "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28"
+      ],
+      "directRoute": "Horvat with Barzal/Holmstrom; interior finish hypothesis versus Holmstrom and second-unit Heineman; Philadelphia Konecny/Foerster alternatives.",
+      "gates": {
+        "G0": "Sorokin projected; Philadelphia Woll/Vladar possibilities. Top Islanders unit expected to see Sanheim pair.",
+        "G1": "Horvat with Barzal/Holmstrom; interior finish hypothesis versus Holmstrom and second-unit Heineman; Philadelphia Konecny/Foerster alternatives.",
+        "G2": "Philadelphia starter and top-pair pressure uncertainty."
+      },
+      "selected": false
+    },
+    {
+      "matchup": "UTA@DAL",
+      "team": "DAL",
+      "player": "Wyatt Johnston",
+      "gameId": null,
+      "playerId": null,
+      "sourceIds": [
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
+        "https://daily.hockey/starting-goalies/2026-11-28",
+        "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28"
+      ],
+      "directRoute": "Johnston alongside Rantanen/Steel; central receiving versus Robertson/Hintz and Utah Guenther/Keller.",
+      "gates": {
+        "G0": "Utah Cossa/Vejmelka conflict; Oettinger projected. Dallas home last change.",
+        "G1": "Johnston alongside Rantanen/Steel; central receiving versus Robertson/Hintz and Utah Guenther/Keller.",
+        "G2": "Utah starter uncertain and competing Dallas units."
+      },
+      "selected": false
+    },
+    {
+      "matchup": "SJS@COL",
+      "team": "COL",
+      "player": "Artturi Lehkonen",
+      "gameId": null,
+      "playerId": null,
+      "sourceIds": [
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
+        "https://daily.hockey/starting-goalies/2026-11-28",
+        "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28"
+      ],
+      "directRoute": "Lehkonen with Nelson, compared with Landeskog/Kadri and San Jose Celebrini/Smith; personnel redistribution creates hypothesis.",
+      "gates": {
+        "G0": "San Jose Nedeljkovic/Askarov conflict; Colorado Wedgewood/Blackwood conflict.",
+        "G1": "Lehkonen with Nelson, compared with Landeskog/Kadri and San Jose Celebrini/Smith; personnel redistribution creates hypothesis.",
+        "G2": "Incomplete line and uncertain goalie."
+      },
+      "selected": false
+    },
+    {
+      "matchup": "ANA@LAK",
+      "team": "LAK",
+      "player": "Adrian Kempe",
+      "gameId": null,
+      "playerId": null,
+      "sourceIds": [
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
+        "https://daily.hockey/starting-goalies/2026-11-28",
+        "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28",
+        "https://www.nhl.com/kings/news/los-angeles-kings-anaheim-ducks-game-preview-november-27-2026",
+        "https://www.fsroundup.com/nhl/line-combinations/los-angeles-kings"
+      ],
+      "directRoute": "Kempe with Panarin and Laferriere, PP1; receiving release compared with Panarin carrying/creating and Laferriere interior finish, plus Byfield/Fiala alternatives.",
+      "gates": {
+        "G0": "Dostal confirmed; Kings Kuemper/Forsberg conflict. Kings top unit expected to face Anaheim Granlund unit.",
+        "G1": "Kempe with Panarin and Laferriere, PP1; receiving release compared with Panarin carrying/creating and Laferriere interior finish, plus Byfield/Fiala alternatives.",
+        "G2": "Confirmed opposing starter and stable EV/PP combination."
+      },
+      "selected": true
+    },
+    {
+      "matchup": "EDM@SEA",
+      "team": "EDM",
+      "player": "Leon Draisaitl",
+      "gameId": null,
+      "playerId": null,
+      "sourceIds": [
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-28",
+        "https://daily.hockey/starting-goalies/2026-11-28",
+        "https://www.edgehalla.com/fantasy-hockey/matchups-tonight/2026-11-28",
+        "https://bettorscoutingreport.com/nhl/lines-stats/date/2026-11-28"
+      ],
+      "directRoute": "Draisaitl receiving release versus McDavid self-creation, Podkolzin and Seattle Beniers/Kakko; deployment may change.",
+      "gates": {
+        "G0": "Edmonton Jarry/Levi conflict, Daccord projected. Previous lines split McDavid and Draisaitl; possible reunion.",
+        "G1": "Draisaitl receiving release versus McDavid self-creation, Podkolzin and Seattle Beniers/Kakko; deployment may change.",
+        "G2": "Reconfigured lineup and goalie confirmation pending."
+      },
+      "selected": false
+    }
+  ],
+  "priorG2": "Compare all thirteen preliminary candidates: Hertl, Rakell and Kempe have distinct hypothesized receiving roles with both EV and PP deployment supported and opposing goalie reported confirmed. Other candidates have unresolved opposing starter or deployment uncertainty; no new exclusion rule applied.",
+  "goalieRefresh": [
+    [
+      "MTL@VGK",
+      "Dobes/Fowler disputed",
+      "Hill"
+    ],
+    [
+      "TBL@FLA",
+      "Vasilevskiy",
+      "Schmid"
+    ],
+    [
+      "NSH@DET",
+      "Annunen",
+      "Gibson/Tarasov disputed"
+    ],
+    [
+      "WPG@NJD",
+      "Daws",
+      "Hellebuyck"
+    ],
+    [
+      "CGY@NYR",
+      "Wolf",
+      "Korpisalo"
+    ],
+    [
+      "TOR@PIT",
+      "Bobrovsky",
+      "Silovs"
+    ],
+    [
+      "OTT@CAR",
+      "Ersson",
+      "Kochetkov"
+    ],
+    [
+      "WSH@STL",
+      "Lindgren",
+      "Binnington"
+    ],
+    [
+      "NYI@PHI",
+      "Sorokin",
+      "Woll"
+    ],
+    [
+      "UTA@DAL",
+      "Cossa",
+      "Oettinger"
+    ],
+    [
+      "SJS@COL",
+      "Nedeljkovic",
+      "Wedgewood"
+    ],
+    [
+      "ANA@LAK",
+      "Dostal",
+      "Forsberg"
+    ],
+    [
+      "EDM@SEA",
+      "Levi",
+      "Daccord"
+    ]
+  ],
+  "sourceReceipts": [
+    {
+      "url": "https://www.edgehalla.com/nhl/starting-goalies/today",
+      "reportedUpdate": "05:00 ET"
+    },
+    {
+      "url": "https://www.koogasports.com/starting-goalies/",
+      "reportedUpdate": "05:13 ET"
+    },
+    {
+      "url": "https://daily.hockey/starting-goalies/2026-11-28"
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season"
+    },
+    {
+      "url": "https://breakawaystats.com/nhl/lineups",
+      "reportedUpdate": "05:02 ET"
+    }
+  ],
+  "unfinished": [
+    {
+      "matchup": "MTL@VGK",
+      "gaps": "Exhaustive eligible player comparison and matchup-specific defensive/finishing evidence; independent starter confirmation."
+    },
+    {
+      "matchup": "TBL@FLA",
+      "gaps": "Exhaustive eligible player comparison and matchup-specific defensive/finishing evidence; independent starter confirmation."
+    },
+    {
+      "matchup": "NSH@DET",
+      "gaps": "Exhaustive eligible player comparison and matchup-specific defensive/finishing evidence; independent starter confirmation."
+    },
+    {
+      "matchup": "CGY@NYR",
+      "gaps": "Exhaustive eligible player comparison and matchup-specific defensive/finishing evidence; independent starter confirmation."
+    },
+    {
+      "matchup": "WSH@STL",
+      "gaps": "Exhaustive eligible player comparison and matchup-specific defensive/finishing evidence; independent starter confirmation."
+    },
+    {
+      "matchup": "OTT@CAR",
+      "gaps": "Exhaustive eligible player comparison and matchup-specific defensive/finishing evidence; independent starter confirmation."
+    },
+    {
+      "matchup": "WPG@NJD",
+      "gaps": "Exhaustive eligible player comparison and matchup-specific defensive/finishing evidence; independent starter confirmation."
+    },
+    {
+      "matchup": "TOR@PIT",
+      "gaps": "Exhaustive eligible player comparison and matchup-specific defensive/finishing evidence; independent starter confirmation."
+    },
+    {
+      "matchup": "NYI@PHI",
+      "gaps": "Exhaustive eligible player comparison and matchup-specific defensive/finishing evidence; independent starter confirmation."
+    },
+    {
+      "matchup": "UTA@DAL",
+      "gaps": "Exhaustive eligible player comparison and matchup-specific defensive/finishing evidence; independent starter confirmation."
+    },
+    {
+      "matchup": "SJS@COL",
+      "gaps": "Exhaustive eligible player comparison and matchup-specific defensive/finishing evidence; independent starter confirmation."
+    },
+    {
+      "matchup": "ANA@LAK",
+      "gaps": "Exhaustive eligible player comparison and matchup-specific defensive/finishing evidence; independent starter confirmation."
+    },
+    {
+      "matchup": "EDM@SEA",
+      "gaps": "Exhaustive eligible player comparison and matchup-specific defensive/finishing evidence; independent starter confirmation."
+    }
+  ],
+  "freshG0": "Montreal missing Matheson and Guhle; Vegas has three scoring units, Stone questionable; Montreal Suzuki/Demidov and Larkin/Caufield units offer counterattack against Hill.",
+  "freshG1": "Hertl third-line interior route with Barbashev/Olofsson remains plausible, but PP1 not corroborated by refreshed source; Eichel and Karlsson units compete, Caufield/Larkin alternative. No replacement justified yet.",
+  "freshG2": null,
+  "limitations": [
+    "Official schedule API inaccessible; secondary sources list 13 games.",
+    "Existing card reasoning preserved as prior partial research, not newly executed."
+  ]
+}
