@@ -420,5 +420,100 @@
   "limitations": [
     "Official schedule API inaccessible; secondary sources list 13 games.",
     "Existing card reasoning preserved as prior partial research, not newly executed."
-  ]
+  ],
+  "refresh1840": {
+    "observedAt": "2026-11-28T18:40:42-05:00",
+    "scheduleET": {
+      "16:00": [
+        "MTL@VGK"
+      ],
+      "18:00": [
+        "TBL@FLA"
+      ],
+      "19:00": [
+        "NSH@DET",
+        "WPG@NJD",
+        "CGY@NYR",
+        "TOR@PIT",
+        "OTT@CAR",
+        "WSH@STL"
+      ],
+      "19:30": [
+        "NYI@PHI"
+      ],
+      "20:00": [
+        "UTA@DAL"
+      ],
+      "21:00": [
+        "SJS@COL",
+        "ANA@LAK"
+      ],
+      "22:00": [
+        "EDM@SEA"
+      ]
+    },
+    "scheduleLimitation": "Official API inaccessible; NHL lineup reports and secondary schedule used.",
+    "findings": [
+      {
+        "matchup": "TOR@PIT",
+        "G0": "Toronto missing Tanev; Bobrovsky listed. Pittsburgh top line changed.",
+        "G1": "Rakell absent from projected lineup excerpt; Brazeau now alongside Crosby/Malkin. Prior Rakell route unsupported. Brazeau interior alternative, Matthews and Marchenko opposing alternatives.",
+        "source": "https://www.nhl.com/news/toronto-maple-leafs-pittsburgh-penguins-game-preview-november-28-2026"
+      },
+      {
+        "matchup": "NSH@DET",
+        "G0": "Both teams back-to-back; Annunen listed; Nashville O'Reilly/Stamkos and Forsberg/Wright units compete against Detroit Copp line.",
+        "G1": "DeBrincat receiving from Raymond/Copp remains plausible; Forsberg self-created release and Stamkos receiving are alternatives; goalie-specific concession unverified.",
+        "source": "https://www.nhl.com/news/nashville-predators-detroit-red-wings-game-preview-november-28-2026"
+      },
+      {
+        "matchup": "CGY@NYR",
+        "G0": "Wolf listed, Bahl out; Rangers Fox/Gavrikov against Calgary Backlund unit.",
+        "G1": "Cuylle now with Miller/Kartye, not Zibanejad. Lafreniere and Coronato competing release routes.",
+        "source": "https://www.nhl.com/news/calgary-flames-new-york-rangers-game-preview-november-28-2026"
+      },
+      {
+        "matchup": "OTT@CAR",
+        "G0": "Ersson listed, Kochetkov expected; Ottawa Stutzle/Cozens and Pinto/Batherson versus Carolina Aho and Stankoven units.",
+        "G1": "Blake with Hall/Stankoven remains plausible, Svechnikov and Jarvis competing finishers.",
+        "source": "https://www.nhl.com/news/ottawa-senators-carolina-hurricanes-game-preview-november-28-2026"
+      },
+      {
+        "matchup": "WSH@STL",
+        "G0": "Lindgren listed, Washington missing Kyrou and Sandin; STL Thomas unit versus Washington Dubois unit.",
+        "G1": "Neighbours receiving versus Holloway and Wilson/Ovechkin alternatives.",
+        "source": "https://www.nhl.com/news/washington-capitals-st-louis-blues-game-preview-november-28-2026"
+      },
+      {
+        "matchup": "SJS@COL",
+        "G0": "Nedeljkovic listed; San Jose missing Trouba; Colorado redistributed lines versus Celebrini and Wennberg units.",
+        "G1": "Lehkonen with Nelson/Hughes versus Kadri/Landeskog and Celebrini/Toffoli.",
+        "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-preview-november-28-2026"
+      },
+      {
+        "matchup": "ANA@LAK",
+        "G0": "Dostal listed; Carlsson out, Sennecke conflicting injury listing; Kings top two units versus Granlund and Poehling units.",
+        "G1": "Kempe with Panarin/Laferriere unchanged; Fiala and Gauthier competing finishers.",
+        "source": "https://www.nhl.com/news/anaheim-ducks-los-angeles-kings-game-preview-november-28-2026"
+      },
+      {
+        "matchup": "EDM@SEA",
+        "G0": "Levi listed; Hyman out; McDavid/Draisaitl reunited against Seattle Catton and Beniers units.",
+        "G1": "Draisaitl receiving route strengthened versus McDavid self-creation, Podkolzin and Eberle/Kakko.",
+        "source": "https://www.nhl.com/news/edmonton-oilers-seattle-kraken-game-preview-november-28-2026"
+      }
+    ],
+    "G2": "Hertl frozen; Rakell prior route contradicted by NHL lineup. DeBrincat is preferred replacement on intact receiving line against Annunen, over Blake, Cuylle, Neighbours and prior Horvat/Johnston/Meier hypotheses; Kempe retained on unchanged deployment, Draisaitl credible challenger. Partial comparison only; no goalie concession proof or exhaustive individual coverage.",
+    "unfinished": [
+      "WPG@NJD",
+      "NYI@PHI",
+      "UTA@DAL",
+      "all individual exhaustive comparisons",
+      "confirmed starters"
+    ],
+    "frozen": [
+      "MTL@VGK",
+      "TBL@FLA"
+    ]
+  }
 }
