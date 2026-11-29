@@ -86,5 +86,34 @@
     "Official full schedule endpoint inaccessible; two games corroborated by secondary slate and official team documents.",
     "Minnesota official preview inaccessible; complete eligible-player comparison and defensive/goalie concession evidence unfinished for both games.",
     "Projected only; no independent starter confirmation."
-  ]
+  ],
+  "postFreezeAudit": {
+    "observedAt": "2026-11-29T17:44:04-05:00",
+    "scheduleSource": "https://www.nhl.com/ru/schedule/2026-11-29",
+    "scheduleET": [
+      [
+        "14:00",
+        "MIN@CHI"
+      ],
+      [
+        "17:00",
+        "VAN@BOS"
+      ]
+    ],
+    "selectionFrozen": true,
+    "results": [
+      {
+        "player": "Joel Eriksson Ek",
+        "goals": 0,
+        "status": "MISS",
+        "source": "https://www.nhl.com/news/minnesota-wild-chicago-blackhawks-game-recap-november-29-2026",
+        "finalScore": "MIN 2 CHI 3"
+      },
+      {
+        "player": "Morgan Geekie",
+        "status": "pending final"
+      }
+    ],
+    "executionGaps": "Both games froze before exhaustive G1 comparison; no retroactive selection. Official schedule webpage recovered; score API inaccessible. Final card grade pending Boston final."
+  }
 }
