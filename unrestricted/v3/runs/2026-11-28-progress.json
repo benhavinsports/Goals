@@ -515,5 +515,88 @@
       "MTL@VGK",
       "TBL@FLA"
     ]
+  },
+  "lateRefresh2048": {
+    "observedAt": "2026-11-28T20:48:58-05:00",
+    "scheduleSource": "https://api-web.nhle.com/v1/score/2026-11-28 (inaccessible); prior 13-game schedule retained",
+    "scheduleET": [
+      [
+        "16:00",
+        "MTL@VGK"
+      ],
+      [
+        "18:00",
+        "TBL@FLA"
+      ],
+      [
+        "19:00",
+        "NSH@DET"
+      ],
+      [
+        "19:00",
+        "WPG@NJD"
+      ],
+      [
+        "19:00",
+        "CGY@NYR"
+      ],
+      [
+        "19:00",
+        "TOR@PIT"
+      ],
+      [
+        "19:00",
+        "OTT@CAR"
+      ],
+      [
+        "19:00",
+        "WSH@STL"
+      ],
+      [
+        "19:30",
+        "NYI@PHI"
+      ],
+      [
+        "20:00",
+        "UTA@DAL"
+      ],
+      [
+        "21:00",
+        "SJS@COL"
+      ],
+      [
+        "21:00",
+        "ANA@LAK"
+      ],
+      [
+        "22:00",
+        "EDM@SEA"
+      ]
+    ],
+    "findings": [
+      {
+        "matchup": "ANA@LAK",
+        "source": "https://www.nhl.com/news/anaheim-ducks-los-angeles-kings-game-preview-november-28-2026",
+        "G0": "Dostal and Forsberg named starters; Anaheim Carlsson absent, Poehling possible return, Sennecke listing internally inconsistent. Both teams played Friday.",
+        "G1": "Kempe receiving from Panarin/Laferriere versus Panarin self-creation, Fiala/Byfield/Zuccarello second unit; Anaheim Gauthier, Terry and Granlund offer competing routes. No confirmed warmup lines or goalie concession evidence.",
+        "survivor": "Adrian Kempe"
+      },
+      {
+        "matchup": "SJS@COL",
+        "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-preview-november-28-2026",
+        "G0": "Colorado missing MacKinnon and possibly Necas; both teams back-to-back, Nedeljkovic and Wedgewood possible starters; San Jose missing Trouba.",
+        "G1": "Lehkonen with Nelson and Hughes has redistributed top-unit receiving opportunity; Landeskog/Kadri alternate interior routes; Celebrini/Smith and Toffoli competing San Jose finishers. No warmup confirmation.",
+        "survivor": "Artturi Lehkonen"
+      },
+      {
+        "matchup": "EDM@SEA",
+        "source": "https://www.nhl.com/news/edmonton-oilers-seattle-kraken-game-preview-november-28-2026",
+        "G0": "Daccord and Levi projected; Grubauer injured, Hyman and McCann absent; no morning skate.",
+        "G1": "Draisaitl reunited with McDavid and Podkolzin; receiving release versus McDavid self-created route and Podkolzin interior route. Seattle Eberle, Kakko, Beniers and McMann competing against Levi.",
+        "survivor": "Leon Draisaitl"
+      }
+    ],
+    "G2": "Retain Kempe: named opposing starter and intact projected creation/finishing line; Lehkonen and Draisaitl have credible routes but projected starters and no decisive new comparative evidence. Hertl and DeBrincat frozen by scheduled starts; no outcome evidence used. No change to picks.",
+    "limitations": "All three late games refreshed, not exhaustive individual comparison. Official API unavailable. Earlier ten games past scheduled start; no retrospective selection. No new confirmed card."
   }
 }
