@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-29",
+  "engine": "unrestricted-v3",
+  "stage": "PROJECTED",
+  "status": "manual_projected_partial_individual_comparison",
+  "verified": false,
+  "publishedAt": "2026-11-29T04:43:45-05:00",
+  "core": [
+    {
+      "player": "Joel Eriksson Ek",
+      "team": "MIN",
+      "matchup": "MIN@CHI",
+      "playerId": null,
+      "gameId": null,
+      "sourceIds": [
+        "https://daily.hockey/starting-goalies/2026-11-29",
+        "https://aws-prod-web9.rotowire.com/hockey/nhl-lineups.php?date=tomorrow",
+        "https://nhlfantasydata.com/"
+      ],
+      "directRoute": "Interior finish off Boldy/Kaprizov creation and rebound or screen recovery.",
+      "gates": {
+        "G0": "Minnesota top unit combines two flank creators and central presence; Chicago Frondell/Kantserov/Donato counterattack and Nazar/Greene power play face either Minnesota starter. Missing defensive coverage evidence.",
+        "G1": "Eriksson Ek central receiving and second-puck role contrasts with Boldy and Kaprizov self-created releases; Hartman, Coleman and Brink alternate unit; Chicago Donato and Frondell plausible receiving challengers. Interior route is a hypothesis, not verified goalie concession.",
+        "G2": "Distinct interior route with two creators, compared with Boston flank receiving route; both retained on two-game slate."
+      }
+    },
+    {
+      "player": "Morgan Geekie",
+      "team": "BOS",
+      "matchup": "VAN@BOS",
+      "playerId": null,
+      "gameId": null,
+      "sourceIds": [
+        "https://daily.hockey/starting-goalies/2026-11-29",
+        "https://www.nhl.com/news/vancouver-canucks-boston-bruins-game-preview-november-29-2026"
+      ],
+      "directRoute": "Receiving release from Zacha and Peterka on redistributed top line.",
+      "gates": {
+        "G0": "Pastrnak absent; Boston top line redistributed, Vancouver Rossi/Boeser and Chytil/DeBrusk units offer counterattack; Chytil questionable. Merilainen/Lankinen uncertain; DiPietro projected.",
+        "G1": "Geekie receiving release versus Peterka self-created rush and Zacha central play; Lindholm/Hagens/Mittelstadt alternate unit; Boeser release from Rossi and DeBrusk interior route credible opposing challengers. No verified goalie-specific concession.",
+        "G2": "Receiving route supported by redistributed top unit; compare Eriksson Ek interior route, retain both matchup survivors for Core 2."
+      }
+    }
+  ],
+  "survivors": [
+    {
+      "player": "Joel Eriksson Ek",
+      "team": "MIN",
+      "matchup": "MIN@CHI",
+      "playerId": null,
+      "gameId": null,
+      "sourceIds": [
+        "https://daily.hockey/starting-goalies/2026-11-29",
+        "https://aws-prod-web9.rotowire.com/hockey/nhl-lineups.php?date=tomorrow",
+        "https://nhlfantasydata.com/"
+      ],
+      "directRoute": "Interior finish off Boldy/Kaprizov creation and rebound or screen recovery.",
+      "gates": {
+        "G0": "Minnesota top unit combines two flank creators and central presence; Chicago Frondell/Kantserov/Donato counterattack and Nazar/Greene power play face either Minnesota starter. Missing defensive coverage evidence.",
+        "G1": "Eriksson Ek central receiving and second-puck role contrasts with Boldy and Kaprizov self-created releases; Hartman, Coleman and Brink alternate unit; Chicago Donato and Frondell plausible receiving challengers. Interior route is a hypothesis, not verified goalie concession.",
+        "G2": "Distinct interior route with two creators, compared with Boston flank receiving route; both retained on two-game slate."
+      }
+    },
+    {
+      "player": "Morgan Geekie",
+      "team": "BOS",
+      "matchup": "VAN@BOS",
+      "playerId": null,
+      "gameId": null,
+      "sourceIds": [
+        "https://daily.hockey/starting-goalies/2026-11-29",
+        "https://www.nhl.com/news/vancouver-canucks-boston-bruins-game-preview-november-29-2026"
+      ],
+      "directRoute": "Receiving release from Zacha and Peterka on redistributed top line.",
+      "gates": {
+        "G0": "Pastrnak absent; Boston top line redistributed, Vancouver Rossi/Boeser and Chytil/DeBrusk units offer counterattack; Chytil questionable. Merilainen/Lankinen uncertain; DiPietro projected.",
+        "G1": "Geekie receiving release versus Peterka self-created rush and Zacha central play; Lindholm/Hagens/Mittelstadt alternate unit; Boeser release from Rossi and DeBrusk interior route credible opposing challengers. No verified goalie-specific concession.",
+        "G2": "Receiving route supported by redistributed top unit; compare Eriksson Ek interior route, retain both matchup survivors for Core 2."
+      }
+    }
+  ],
+  "grade": null,
+  "limitations": [
+    "Official full schedule endpoint inaccessible; two games corroborated by secondary slate and official team documents.",
+    "Minnesota official preview inaccessible; complete eligible-player comparison and defensive/goalie concession evidence unfinished for both games.",
+    "Projected only; no independent starter confirmation."
+  ]
+}
