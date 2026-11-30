@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "engine": "unrestricted-v3",
-  "updatedAt": "2026-11-30T18:43:34-05:00",
+  "updatedAt": "2026-11-30T18:52:30-05:00",
   "stage": "PREGAME_REFRESHED_PROJECTED_CORE",
   "schedule": [
     {
@@ -49,7 +49,7 @@
     {
       "matchup": "CBJ@PIT",
       "status": "CBJ_ATTACK_SIDE",
-      "finding": "Cam Talbot and Sergei Murashov confirmed. Talbot .907 season / .919 L10 / +5.7 GSAx; Murashov .889 season / .889 L10 / -2.7 GSAx. Columbus' LW target from the supplied chart is #1 LW GA (1.31) and #4 LW SA (7.3). Columbus has scored only four goals in its last three games, but the weak Murashov branch and strong positional target give CBJ the clearer route. Pittsburgh's Rust/Rakell warmup status remains a counter-check."
+      "finding": "Cam Talbot and Sergei Murashov confirmed. Talbot .907 season / .919 L10 / +5.7 GSAx; Murashov .889 season / .889 L10 / -2.7 GSAx. Columbus' LW target from the supplied chart is #1 LW GA (1.31) and #4 LW SA (7.3). Columbus has scored only four goals in its last three games, but the weak Murashov branch and strong positional target give CBJ the clearer route. Pittsburgh's Rust/Rakell warmup status remains a counter-check. Warmup countercheck: Rust and Rakell skated on Pittsburgh's top line and PP1 at the morning skate and are considered likely to return, but coaches had not made a final availability announcement as of the latest report. Treat this as a Pittsburgh scoring-environment counterfactor, not confirmed participation."
     },
     {
       "matchup": "PHI@TOR",
@@ -448,6 +448,11 @@
     {
       "url": "https://www.nhl.com/news/toronto-maple-leafs-pittsburgh-penguins-game-recap-november-28-2026",
       "retrievedAt": "2026-11-30T18:43:34-05:00"
+    },
+    {
+      "url": "https://sports.yahoo.com/nhl/articles/penguins-injury-updates-rust-takes-170146885.html",
+      "retrievedAt": "2026-11-30T18:52:30-05:00",
+      "kind": "Pittsburgh morning skate return report; likely, not final"
     }
   ],
   "limitations": [
@@ -463,7 +468,7 @@
     "Player IDs and game IDs remain unverified and are null; no identifiers invented.",
     "No odds or sportsbook prices used. This is a projected scorer selection, not a guarantee."
   ],
-  "stageNote": "18:43 ET pregame refresh: rechecked official projected lines and current goalie confirmations/expectations. Material G1 correction: CBJ@PIT now has Matthew Knies as survivor after comparing all 36 skaters; the prior run incorrectly focused on Nichushkin and missed Knies' two goals in his last five. MTL@UTA survivor revised from Trocheck to Demidov after checking Trocheck's last four games (zero goals) against Demidov's return, first-line RW role, early-season goal/assist, the chart's top-leverage RW target and Vejmelka's -9.3 L10 GSAx. G2 compares four survivors and selects Raddysh/Vilardi/Knies; Demidov is excluded due 25-game absence and Montreal's scoring slump. Projected only; final warmups remain.",
+  "stageNote": "18:43 ET pregame refresh: rechecked official projected lines and current goalie confirmations/expectations. Material G1 correction: CBJ@PIT now has Matthew Knies as survivor after comparing all 36 skaters; the prior run incorrectly focused on Nichushkin and missed Knies' two goals in his last five. MTL@UTA survivor revised from Trocheck to Demidov after checking Trocheck's last four games (zero goals) against Demidov's return, first-line RW role, early-season goal/assist, the chart's top-leverage RW target and Vejmelka's -9.3 L10 GSAx. G2 compares four survivors and selects Raddysh/Vilardi/Knies; Demidov is excluded due 25-game absence and Montreal's scoring slump. Projected only; final warmups remain. 18:52 ET countercheck: Rust and Rakell are likely to return after skating on Pittsburgh's top line and PP1 at morning skate; final availability remains unannounced. This is recorded as counterevidence for CBJ@PIT, not a confirmed lineup fact. Knies remains the projected G1 survivor.",
   "officialScheduleVerified": true,
   "unfinished_matchups": [
     {
@@ -472,7 +477,7 @@
     },
     {
       "matchup": "CBJ@PIT",
-      "remaining": "Before 19:00 ET freeze, verify Rust/Rakell final participation and Knies remains on line 2."
+      "remaining": "Rust and Rakell skated on the top line and PP1 at morning skate and appear likely to return, but final participation was not announced. Check warmups before 19:00 ET freeze; no automatic change to Knies."
     },
     {
       "matchup": "PHI@TOR",
