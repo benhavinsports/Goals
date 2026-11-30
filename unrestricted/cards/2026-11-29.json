@@ -79,7 +79,28 @@
       }
     }
   ],
-  "grade": null,
+  "grade": {
+    "status": "LOSS",
+    "hits": 1,
+    "total": 2,
+    "gradedAt": "2026-11-29T21:48:17-05:00",
+    "results": [
+      {
+        "player": "Joel Eriksson Ek",
+        "goals": 0,
+        "status": "MISS",
+        "finalScore": "MIN 2 CHI 3",
+        "source": "https://www.nhl.com/blackhawks/news/minnesota-wild-chicago-blackhawks-game-recap-november-29-2026-x8759"
+      },
+      {
+        "player": "Morgan Geekie",
+        "goals": 1,
+        "status": "HIT",
+        "finalScore": "VAN 3 BOS 4 OT",
+        "source": "https://www.nhl.com/news/vancouver-canucks-boston-bruins-game-recap-november-29-2026"
+      }
+    ]
+  },
   "limitations": [
     "Official full schedule endpoint inaccessible; two games corroborated by secondary slate and official team documents.",
     "Minnesota official preview inaccessible; complete eligible-player comparison and defensive/goalie concession evidence unfinished for both games.",
