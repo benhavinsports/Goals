@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "engine": "unrestricted-v3",
-  "updatedAt": "2026-11-30T03:45:40-05:00",
+  "updatedAt": "2026-11-30T10:40:55-05:00",
   "stage": "PROJECTED",
   "schedule": [
     {
@@ -187,12 +187,34 @@
     {
       "url": "https://livinghockey.com/todays-games",
       "retrievedAt": "2026-11-30T03:45:40-05:00"
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-november-30-2026",
+      "retrievedAt": "2026-11-30T10:40:55-05:00"
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-nationally-televised-games-for-week-of-november-30-2026",
+      "retrievedAt": "2026-11-30T10:40:55-05:00"
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "retrievedAt": "2026-11-30T10:40:55-05:00"
+    },
+    {
+      "url": "https://www.koogasports.com/starting-goalies/2026-11-30",
+      "retrievedAt": "2026-11-30T10:40:55-05:00"
     }
   ],
   "limitations": [
-    "Official NHL schedule endpoint inaccessible; six games corroborated by secondary sources.",
     "All six matchups screened, not exhaustive individual comparison; depth skaters and specific defensive coverage and goalie concession mechanisms not individually verified.",
-    "Lineup aggregator updated 03:00 ET; goalie projections conflict; Fowler confirmation is secondary only. No odds used. Routes are qualitative hypotheses."
+    "Lineup aggregator updated 03:00 ET; goalie projections conflict; Fowler confirmation is secondary only. No odds used. Routes are qualitative hypotheses.",
+    "Official schedule verified via NHL On Tap; API still inaccessible. Current review is partial."
   ],
-  "G2": "Compared six provisional survivors: Vilardi, Caufield and Matthews retain complementary receiving/release paths across even strength and PP; Pinto, Blake and Knies have less resolved competing roles or goalie environment."
+  "G2": "Compared six provisional survivors: Vilardi, Caufield and Matthews retain complementary receiving/release paths across even strength and PP; Pinto, Blake and Knies have less resolved competing roles or goalie environment.",
+  "officialScheduleVerified": true,
+  "latestReview": {
+    "G0": "Official NHL confirms six games. Nashville penalty kill and Ottawa weak power play undermine Pinto PP route; Ullmark strong season complicates Nashville counterattack. Carolina winning run faces strong Rangers home record; Chicago five-game winning run counters assumption of easy Winnipeg matchup; Montreal has struggled since Larkin trade, while Utah conceded seven Saturday. Columbus/Pittsburgh goalie projections remain Talbot/Murashov; Philadelphia starter unresolved.",
+    "G1": "Ottawa official lines confirm Pinto with Batherson/Burakovsky; Stutzle with Cozens/Zetterlund offers alternative self-created route; Nashville Forsberg with Wright/Hoglander and Stamkos with O'Reilly/Bourque offer competing release and interior routes. No new individual finishing evidence for remaining five games sufficient to resolve existing comparisons.",
+    "G2": "Retain existing projected card, not a new certified selection: new context weakens Pinto power-play case, also raises uncertainty around Vilardi and Caufield, but does not establish a superior individual replacement. All six prior survivors considered; individual comparisons remain incomplete."
+  }
 }
