@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "engine": "unrestricted-v3",
-  "updatedAt": "2026-11-30T10:40:55-05:00",
+  "updatedAt": "2026-11-30T11:42:40-05:00",
   "stage": "PROJECTED",
   "schedule": [
     {
@@ -203,6 +203,26 @@
     {
       "url": "https://www.koogasports.com/starting-goalies/2026-11-30",
       "retrievedAt": "2026-11-30T10:40:55-05:00"
+    },
+    {
+      "url": "https://www.nhl.com/predators/news/game-day-senators-vs-preds-november-30-2026-11-30",
+      "retrievedAt": "2026-11-30T11:42:40-05:00"
+    },
+    {
+      "url": "https://breakawaystats.com/nhl/lineups/senators",
+      "retrievedAt": "2026-11-30T11:42:40-05:00"
+    },
+    {
+      "url": "https://fantasyteamadvice.com/nhl/starting-lineups",
+      "retrievedAt": "2026-11-30T11:42:40-05:00"
+    },
+    {
+      "url": "https://www.koogasports.com/starting-goalies/2026-11-30",
+      "retrievedAt": "2026-11-30T11:42:40-05:00"
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "retrievedAt": "2026-11-30T11:42:40-05:00"
     }
   ],
   "limitations": [
@@ -216,5 +236,11 @@
     "G0": "Official NHL confirms six games. Nashville penalty kill and Ottawa weak power play undermine Pinto PP route; Ullmark strong season complicates Nashville counterattack. Carolina winning run faces strong Rangers home record; Chicago five-game winning run counters assumption of easy Winnipeg matchup; Montreal has struggled since Larkin trade, while Utah conceded seven Saturday. Columbus/Pittsburgh goalie projections remain Talbot/Murashov; Philadelphia starter unresolved.",
     "G1": "Ottawa official lines confirm Pinto with Batherson/Burakovsky; Stutzle with Cozens/Zetterlund offers alternative self-created route; Nashville Forsberg with Wright/Hoglander and Stamkos with O'Reilly/Bourque offer competing release and interior routes. No new individual finishing evidence for remaining five games sufficient to resolve existing comparisons.",
     "G2": "Retain existing projected card, not a new certified selection: new context weakens Pinto power-play case, also raises uncertainty around Vilardi and Caufield, but does not establish a superior individual replacement. All six prior survivors considered; individual comparisons remain incomplete."
+  },
+  "review1142": {
+    "G0": "All six goalie pairs refreshed: Ullmark/Saros, Bussi/Garand, Talbot/Murashov, Woll/Stolarz, Commesso/Skinner, Fowler/Vejmelka are projections, not confirmations. Nashville team reports no morning skate; recent scoring by Hoglander, Stamkos and Forsberg supports multiple Nashville routes.",
+    "G1": "Ottawa PP1 Pinto, Halliday, Stutzle, Batherson, Sanderson corroborated by 9:43 ET lineup update. Pinto has central receiving role but Halliday and Stutzle compete; Nashville Stamkos and Forsberg recently finished, Hoglander also scored. No verified new deployment changes in other five games; prior comparisons retained as provisional.",
+    "G2": "No new evidence sufficient to replace Vilardi, Caufield or Matthews. Pinto faces strong Nashville PK, Blake uncertain opposing starter and PP role, Knies competing interior roles. Existing projected card retained; not a new full execution.",
+    "limitations": "Official API inaccessible; NHL English lineup page dated today covers Ottawa only. Full individual comparison and confirmed-stage execution remain incomplete."
   }
 }
