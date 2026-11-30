@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "engine": "unrestricted-v3",
-  "updatedAt": "2026-11-30T11:42:40-05:00",
+  "updatedAt": "2026-11-30T12:27:00-05:00",
   "stage": "PROJECTED",
   "schedule": [
     {
@@ -29,218 +29,205 @@
       "startET": "21:30"
     }
   ],
+  "G0": [
+    {
+      "matchup": "OTT@NSH",
+      "finding": "Projected Ullmark/Saros, both strong; OTT Pinto-Batherson-Burakovsky and Stutzle-Cozens-Zetterlund compete against NSH Stamkos-O'Reilly-Bourque and Forsberg-Wright-Hoglander; Josi/Wilsby leads NSH defense. No clear goalie weakness.",
+      "sources": [
+        "turn731995search0",
+        "turn731995search3",
+        "turn962047news2"
+      ]
+    },
+    {
+      "matchup": "CAR@NYR",
+      "finding": "CAR 20-3-3; NYR allow 2.69 goals/game (4th fewest); Korpisalo shut out Calgary Saturday, Bussi has recent success vs NYR. Not an automatic weak-goalie attack.",
+      "sources": [
+        "turn731995search1",
+        "turn731995search4",
+        "turn180067search4"
+      ]
+    },
+    {
+      "matchup": "CBJ@PIT",
+      "finding": "Talbot likely CBJ; PIT goalie unresolved Murashov/Silovs. Both defenses vulnerable but CBJ offense bottom-ranked. Rakell DTD, Rust IR. Werenski-Severson and Karlsson-Korczak pairs.",
+      "sources": [
+        "turn180067search4",
+        "turn180067search5",
+        "turn180067search8"
+      ]
+    },
+    {
+      "matchup": "PHI@TOR",
+      "finding": "Goalie projections conflict Vladar/Woll/Stolarz. Both defenses allow about 3.4/game. TOR scored league-low 2.25 goals/game in November; Matthews no point in two games. Michkov/Tippett game-time decisions.",
+      "sources": [
+        "turn731995search8",
+        "turn731995search11",
+        "turn294116news52",
+        "turn850923search7"
+      ]
+    },
+    {
+      "matchup": "CHI@WPG",
+      "finding": "Commesso/Skinner projected not confirmed; CHI PP 42.4% in November; WPG allows 3.2/game, CHI 3.7. CHI back-to-back; WPG top line Connor-Scheifele-Vilardi; Morrissey returned to skate.",
+      "sources": [
+        "turn731995search9",
+        "turn731995search10",
+        "turn850923search13",
+        "turn850923search17",
+        "turn294116news50"
+      ]
+    },
+    {
+      "matchup": "MTL@UTA",
+      "finding": "Fowler reported confirmed only by secondary sources; Vejmelka projected .865-.867 SV%; UTA allows 3.6/game. MTL line Caufield-Larkin-Slafkovsky, Caufield PP1; UTA Keller/Trocheck/Crouse and Cooley/Guenther/Lee compete.",
+      "sources": [
+        "turn850923search3",
+        "turn850923search4",
+        "turn850923search0",
+        "turn731995search2",
+        "turn731995search5"
+      ]
+    }
+  ],
+  "G1": [
+    {
+      "matchup": "OTT@NSH",
+      "survivor": "Shane Pinto",
+      "comparison": "Central receiving with Batherson/Burakovsky and PP1; Stutzle self-creates, Cozens/Zetterlund top-line, Nashville Forsberg/Stamkos/O'Reilly competing. Strong goalies reduce separation."
+    },
+    {
+      "matchup": "CAR@NYR",
+      "survivor": "Jackson Blake",
+      "comparison": "Scored vs NYR Nov22; secondary-line and PP rotation route. Aho/Svechnikov/Stankoven/Jarvis plus Lafreniere/Zibanejad/Cuylle compete. Current line/PP assignment less certain."
+    },
+    {
+      "matchup": "CBJ@PIT",
+      "survivor": "Matthew Knies",
+      "comparison": "Projected with Del Bel Belluz/Johnson and PP1 with Fantilli/Coyle/Werenski/Johnson. Fantilli self-creation, Voronkov/Nichushkin, Coyle/Monahan, and PIT Novak/Crosby/Malkin/Kindel compete. Knies has clearest CBJ interior/PP receiving role."
+    },
+    {
+      "matchup": "PHI@TOR",
+      "survivor": "Auston Matthews",
+      "comparison": "Top-line center with Cowan/Roslovic and PP1; Tavares/Nylander/Marchenko/Cowan compete; PHI Konecny/Foerster/Zegras/Michkov. TOR scoring slump and Matthews two-game point drought weaken G2 case."
+    },
+    {
+      "matchup": "CHI@WPG",
+      "survivor": "Gabriel Vilardi",
+      "comparison": "Interior receiving with Connor/Scheifele on top line and PP1; scored and assisted Nov28. Perfetti/Barron/Mercer secondary; Connor/Scheifele own finishing threats. Vilardi role is clearest repeatable finishing ownership."
+    },
+    {
+      "matchup": "MTL@UTA",
+      "survivor": "Cole Caufield",
+      "comparison": "Release role with Larkin/Slafkovsky and PP1 with Suzuki/Hutson. Suzuki/Newhook/Larkin/Slafkovsky compete; Utah Keller/Cooley/Guenther counter. Vejmelka weak projection and Utah 3.6 GA/game support MTL scoring."
+    }
+  ],
+  "G2": {
+    "selected": [
+      "Gabriel Vilardi",
+      "Cole Caufield",
+      "Matthew Knies"
+    ],
+    "exclusions": [
+      {
+        "player": "Auston Matthews",
+        "reason": "Toronto November scoring slump and recent Matthews drought weaken collective case."
+      },
+      {
+        "player": "Shane Pinto",
+        "reason": "Ullmark/Saros both strong projections and several competing Ottawa/Nashville finishing routes."
+      },
+      {
+        "player": "Jackson Blake",
+        "reason": "Recent goal vs NYR is real, but current deployment/PP role less corroborated than selected routes."
+      }
+    ],
+    "rationale": "Vilardi top-line/PP1 interior receiver with recent goal and assist; Caufield defined release role on MTL line and PP1 against Utah's vulnerable projected goalie/defense; Knies clearest CBJ interior receiver and PP1 role among Columbus alternatives. Qualitative only; no odds or weights."
+  },
   "survivors": [
     {
       "player": "Shane Pinto",
       "team": "OTT",
       "matchup": "OTT@NSH",
-      "playerId": null,
-      "gameId": null,
-      "directRoute": "Receiving from Batherson and Burakovsky, plus PP1 interior access.",
-      "sourceIds": [
-        "https://fantasyteamadvice.com/nhl/starting-lineups",
-        "https://daily.hockey/starting-goalies/2026-11-30",
-        "https://www.edgehalla.com/nhl/starting-goalies/2026-11-30",
-        "https://livinghockey.com/todays-games"
-      ],
-      "gates": {
-        "G0": "Ullmark/Saros projected; Ottawa has two creation lines and Nashville Josi-led unit with Forsberg and Stamkos; Ottawa Zub/Sanderson and Nashville Josi/Wilsby are projected top pairs. Alternative goalies materially change environment.",
-        "G1": "Pinto offers central receiving from Batherson/Burakovsky and PP1 access; Cozens and Zetterlund have top-line access, Stutzle self-creates, Giroux facilitates, Halliday has PP access but lower even-strength deployment. Nashville Forsberg and Stamkos release routes compete with O'Reilly interior role.",
-        "G2": "Excluded: Saros projection and competing Ottawa finishing roles make route less distinct."
-      }
+      "directRoute": "Central receiving from Batherson/Burakovsky; PP1"
     },
     {
       "player": "Jackson Blake",
       "team": "CAR",
       "matchup": "CAR@NYR",
-      "playerId": null,
-      "gameId": null,
-      "directRoute": "Second-line receiving release and PP1 rotation.",
-      "sourceIds": [
-        "https://fantasyteamadvice.com/nhl/starting-lineups",
-        "https://daily.hockey/starting-goalies/2026-11-30",
-        "https://www.edgehalla.com/nhl/starting-goalies/2026-11-30",
-        "https://livinghockey.com/todays-games"
-      ],
-      "gates": {
-        "G0": "Kochetkov/Garand projected, alternatives Bussi/Korpisalo; Carolina has distributed attack and Slavin/Chatfield pair; Rangers Fox/Gavrikov pair and Zibanejad/Miller unit, several injured forwards.",
-        "G1": "Blake has Hall/Stankoven support and PP1; Jarvis has PP1 but third-line projection, Svechnikov and Aho share first-line creation and release, Carrier and Staal offer interior routes. Rangers Zibanejad, Miller, Lafreniere and Cuylle compete.",
-        "G2": "Excluded: role within PP1 and goalie matchup uncertain."
-      }
+      "directRoute": "Secondary-line receiving and PP rotation"
     },
     {
       "player": "Matthew Knies",
       "team": "CBJ",
       "matchup": "CBJ@PIT",
-      "playerId": null,
-      "gameId": null,
-      "directRoute": "Interior receiving and recovery with Johnson and Werenski creation.",
-      "sourceIds": [
-        "https://fantasyteamadvice.com/nhl/starting-lineups",
-        "https://daily.hockey/starting-goalies/2026-11-30",
-        "https://www.edgehalla.com/nhl/starting-goalies/2026-11-30",
-        "https://livinghockey.com/todays-games"
-      ],
-      "gates": {
-        "G0": "Talbot versus Silovs or Murashov; Pittsburgh injuries redistribute Crosby/Malkin units; Columbus Werenski/Severson and Pittsburgh Karlsson/Korczak projected pairs.",
-        "G1": "Knies has Johnson and Del Bel Belluz support and PP1 with Werenski; Fantilli self-creates, Nichushkin/Voronkov compete for interior chances, Coyle and Monahan central alternatives. Pittsburgh Novak, Hayes, Crosby, Kindel, Brazeau and Malkin compete.",
-        "G2": "Excluded: Pittsburgh goalie and precise finishing deployment unresolved."
-      }
+      "directRoute": "Interior receiving with Johnson/Del Bel Belluz; PP1"
     },
     {
       "player": "Auston Matthews",
       "team": "TOR",
       "matchup": "PHI@TOR",
-      "playerId": null,
-      "gameId": null,
-      "directRoute": "Receiving release at even strength and PP1.",
-      "sourceIds": [
-        "https://fantasyteamadvice.com/nhl/starting-lineups",
-        "https://daily.hockey/starting-goalies/2026-11-30",
-        "https://www.edgehalla.com/nhl/starting-goalies/2026-11-30",
-        "https://livinghockey.com/todays-games"
-      ],
-      "gates": {
-        "G0": "Vladar/Stolarz projected with alternatives Woll/Bobrovsky; Philadelphia Tippett/Michkov questionable, Sanheim/Ristolainen pair; Toronto McCabe/Raddysh pair and multiple offensive units.",
-        "G1": "Matthews has Cowan/Roslovic support and PP1 with Tavares/McKenna/Marchenko; Tavares interior, Marchenko and Nylander release alternatives, Paul net-front. Philadelphia Konecny/Foerster and Zegras/Martone routes compete.",
-        "G2": "Included: direct release available across two deployments, less dependent on uncertain Philadelphia personnel."
-      }
+      "directRoute": "Top-line center and PP1 release"
     },
     {
       "player": "Gabriel Vilardi",
       "team": "WPG",
       "matchup": "CHI@WPG",
-      "playerId": null,
-      "gameId": null,
-      "directRoute": "Close-range receiving from Connor and Scheifele, including PP1.",
-      "sourceIds": [
-        "https://fantasyteamadvice.com/nhl/starting-lineups",
-        "https://daily.hockey/starting-goalies/2026-11-30",
-        "https://www.edgehalla.com/nhl/starting-goalies/2026-11-30",
-        "https://livinghockey.com/todays-games"
-      ],
-      "gates": {
-        "G0": "Commesso/Skinner projected; Chicago played previous day and lacks Bedard; Vlasic/Rinzel pair versus Connor/Scheifele/Vilardi; Chicago Kantserov/Frondell and Nazar/Donato offer counterattack against Pionk/Samberg.",
-        "G1": "Vilardi interior receiving complements Connor flank release and Scheifele central creation/finish; Perfetti PP1 alternative, Mercer/Yager second-line, Lowry and Niederreiter interior alternatives. Chicago Frondell, Donato and Teravainen compete.",
-        "G2": "Included: complementary receiving role with same creators in both deployments."
-      }
+      "directRoute": "Interior receiving with Connor/Scheifele; PP1"
     },
     {
       "player": "Cole Caufield",
       "team": "MTL",
       "matchup": "MTL@UTA",
-      "playerId": null,
-      "gameId": null,
-      "directRoute": "Receiving release with Larkin and Slafkovsky and PP1 puck movement.",
-      "sourceIds": [
-        "https://fantasyteamadvice.com/nhl/starting-lineups",
-        "https://daily.hockey/starting-goalies/2026-11-30",
-        "https://www.edgehalla.com/nhl/starting-goalies/2026-11-30",
-        "https://livinghockey.com/todays-games"
-      ],
-      "gates": {
-        "G0": "Fowler reported confirmed by lineup aggregator, Vejmelka projected; Utah missing several defenders and Sergachev questionable; Montreal Hutson/Reinbacher pair faces Keller/Trocheck and Guenther/Cooley units.",
-        "G1": "Caufield receives from Larkin/Slafkovsky and PP1 Hutson/Suzuki; Larkin self-creates, Slafkovsky interior, Suzuki/Newhook alternate line, Bolduc PP2. Utah Guenther release, Crouse/Lee interior and Keller self-creation compete.",
-        "G2": "Included: two distinct creation groups support same release against uncertain Utah defensive personnel."
-      }
-    }
-  ],
-  "unfinished_matchups": [
-    {
-      "matchup": "OTT@NSH",
-      "remaining": "Exhaustive individual comparison, team confirmation, goalie concession and defensive coverage evidence"
-    },
-    {
-      "matchup": "CAR@NYR",
-      "remaining": "Exhaustive individual comparison, team confirmation, goalie concession and defensive coverage evidence"
-    },
-    {
-      "matchup": "CBJ@PIT",
-      "remaining": "Exhaustive individual comparison, team confirmation, goalie concession and defensive coverage evidence"
-    },
-    {
-      "matchup": "PHI@TOR",
-      "remaining": "Exhaustive individual comparison, team confirmation, goalie concession and defensive coverage evidence"
-    },
-    {
-      "matchup": "CHI@WPG",
-      "remaining": "Exhaustive individual comparison, team confirmation, goalie concession and defensive coverage evidence"
-    },
-    {
-      "matchup": "MTL@UTA",
-      "remaining": "Exhaustive individual comparison, team confirmation, goalie concession and defensive coverage evidence"
+      "directRoute": "Release with Larkin/Slafkovsky; PP1"
     }
   ],
   "sourceReceipts": [
     {
-      "url": "https://fantasyteamadvice.com/nhl/starting-lineups",
-      "retrievedAt": "2026-11-30T03:45:40-05:00"
+      "url": "https://www.nhl.com/news/ottawa-senators-nashville-predators-game-preview-november-30-2026",
+      "retrievedAt": "2026-11-30T12:27:00-05:00"
     },
     {
-      "url": "https://daily.hockey/starting-goalies/2026-11-30",
-      "retrievedAt": "2026-11-30T03:45:40-05:00"
-    },
-    {
-      "url": "https://www.edgehalla.com/nhl/starting-goalies/2026-11-30",
-      "retrievedAt": "2026-11-30T03:45:40-05:00"
-    },
-    {
-      "url": "https://livinghockey.com/todays-games",
-      "retrievedAt": "2026-11-30T03:45:40-05:00"
-    },
-    {
-      "url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-november-30-2026",
-      "retrievedAt": "2026-11-30T10:40:55-05:00"
-    },
-    {
-      "url": "https://www.nhl.com/news/nhl-nationally-televised-games-for-week-of-november-30-2026",
-      "retrievedAt": "2026-11-30T10:40:55-05:00"
-    },
-    {
-      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "retrievedAt": "2026-11-30T10:40:55-05:00"
+      "url": "https://frontend.d3.nhle.com/hurricanes/news/preview-november-30-at-ny-rangers",
+      "retrievedAt": "2026-11-30T12:27:00-05:00"
     },
     {
       "url": "https://www.koogasports.com/starting-goalies/2026-11-30",
-      "retrievedAt": "2026-11-30T10:40:55-05:00"
+      "retrievedAt": "2026-11-30T12:27:00-05:00"
     },
     {
-      "url": "https://www.nhl.com/predators/news/game-day-senators-vs-preds-november-30-2026-11-30",
-      "retrievedAt": "2026-11-30T11:42:40-05:00"
+      "url": "https://insidetherink.com/nhl-game-preview-columbus-blue-jackets-at-pittsburgh-penguins-with-line-combinations-11-30-2026/",
+      "retrievedAt": "2026-11-30T12:27:00-05:00"
     },
     {
-      "url": "https://breakawaystats.com/nhl/lineups/senators",
-      "retrievedAt": "2026-11-30T11:42:40-05:00"
+      "url": "https://www.reuters.com/sports/nhl/maple-leafs-look-find-offensive-spark-against-flyers--flm-2026-11-30/",
+      "retrievedAt": "2026-11-30T12:27:00-05:00"
     },
     {
-      "url": "https://fantasyteamadvice.com/nhl/starting-lineups",
-      "retrievedAt": "2026-11-30T11:42:40-05:00"
+      "url": "https://insidetherink.com/nhl-game-preview-chicago-blackhawks-at-winnipeg-jets-with-line-combinations-11-30-2026/",
+      "retrievedAt": "2026-11-30T12:27:00-05:00"
     },
     {
-      "url": "https://www.koogasports.com/starting-goalies/2026-11-30",
-      "retrievedAt": "2026-11-30T11:42:40-05:00"
+      "url": "https://www.reuters.com/sports/nhl/kyle-connor-scores-twice-power-jets-past-islanders--flm-2026-11-28/",
+      "retrievedAt": "2026-11-30T12:27:00-05:00"
     },
     {
-      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "retrievedAt": "2026-11-30T11:42:40-05:00"
+      "url": "https://insidetherink.com/nhl-game-preview-montreal-canadiens-at-utah-mammoth-with-line-combinations-11-30-2026/",
+      "retrievedAt": "2026-11-30T12:27:00-05:00"
+    },
+    {
+      "url": "https://linecombos.com/lines/montreal-canadiens",
+      "retrievedAt": "2026-11-30T12:27:00-05:00"
     }
   ],
   "limitations": [
-    "All six matchups screened, not exhaustive individual comparison; depth skaters and specific defensive coverage and goalie concession mechanisms not individually verified.",
-    "Lineup aggregator updated 03:00 ET; goalie projections conflict; Fowler confirmation is secondary only. No odds used. Routes are qualitative hypotheses.",
-    "Official schedule verified via NHL On Tap; API still inaccessible. Current review is partial."
+    "Projected only; 1 PM OTT@NSH not yet frozen at 12:27 ET.",
+    "Most goalie identities remain projections; Fowler secondary-reported only.",
+    "Official NHL detailed lineup source only available for OTT@NSH; remaining team lineups sourced from team/independent previews and prior-game combos.",
+    "Skater pool compared at line/role level; not every depth player has verified current goal-zone vs goalie-zone interaction.",
+    "No playerId/gameId because not verified."
   ],
-  "G2": "Compared six provisional survivors: Vilardi, Caufield and Matthews retain complementary receiving/release paths across even strength and PP; Pinto, Blake and Knies have less resolved competing roles or goalie environment.",
   "officialScheduleVerified": true,
-  "latestReview": {
-    "G0": "Official NHL confirms six games. Nashville penalty kill and Ottawa weak power play undermine Pinto PP route; Ullmark strong season complicates Nashville counterattack. Carolina winning run faces strong Rangers home record; Chicago five-game winning run counters assumption of easy Winnipeg matchup; Montreal has struggled since Larkin trade, while Utah conceded seven Saturday. Columbus/Pittsburgh goalie projections remain Talbot/Murashov; Philadelphia starter unresolved.",
-    "G1": "Ottawa official lines confirm Pinto with Batherson/Burakovsky; Stutzle with Cozens/Zetterlund offers alternative self-created route; Nashville Forsberg with Wright/Hoglander and Stamkos with O'Reilly/Bourque offer competing release and interior routes. No new individual finishing evidence for remaining five games sufficient to resolve existing comparisons.",
-    "G2": "Retain existing projected card, not a new certified selection: new context weakens Pinto power-play case, also raises uncertainty around Vilardi and Caufield, but does not establish a superior individual replacement. All six prior survivors considered; individual comparisons remain incomplete."
-  },
-  "review1142": {
-    "G0": "All six goalie pairs refreshed: Ullmark/Saros, Bussi/Garand, Talbot/Murashov, Woll/Stolarz, Commesso/Skinner, Fowler/Vejmelka are projections, not confirmations. Nashville team reports no morning skate; recent scoring by Hoglander, Stamkos and Forsberg supports multiple Nashville routes.",
-    "G1": "Ottawa PP1 Pinto, Halliday, Stutzle, Batherson, Sanderson corroborated by 9:43 ET lineup update. Pinto has central receiving role but Halliday and Stutzle compete; Nashville Stamkos and Forsberg recently finished, Hoglander also scored. No verified new deployment changes in other five games; prior comparisons retained as provisional.",
-    "G2": "No new evidence sufficient to replace Vilardi, Caufield or Matthews. Pinto faces strong Nashville PK, Blake uncertain opposing starter and PP role, Knies competing interior roles. Existing projected card retained; not a new full execution.",
-    "limitations": "Official API inaccessible; NHL English lineup page dated today covers Ottawa only. Full individual comparison and confirmed-stage execution remain incomplete."
-  }
+  "unfinished_matchups": [],
+  "stageNote": "G0 and G1 compared across all six matchups at line/role level; G2 selected projected Core 3. Confirmed research remains before each game's puck drop."
 }
