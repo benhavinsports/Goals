@@ -1,0 +1,452 @@
+{
+  "date": "2026-11-30",
+  "engine": "unrestricted-v3",
+  "updatedAt": "2026-11-30T18:12:00-05:00",
+  "stage": "PROJECTED_ALL_SKATER_REVISION",
+  "schedule": [
+    {
+      "matchup": "OTT@NSH",
+      "startET": "13:00",
+      "freezeStatus": "PUCK_DROP_PASSED_NO_CORE_LEG_FROZEN"
+    },
+    {
+      "matchup": "CAR@NYR",
+      "startET": "19:00",
+      "freezeStatus": "PREGAME"
+    },
+    {
+      "matchup": "CBJ@PIT",
+      "startET": "19:00",
+      "freezeStatus": "PREGAME"
+    },
+    {
+      "matchup": "PHI@TOR",
+      "startET": "19:30",
+      "freezeStatus": "PREGAME"
+    },
+    {
+      "matchup": "CHI@WPG",
+      "startET": "19:30",
+      "freezeStatus": "PREGAME"
+    },
+    {
+      "matchup": "MTL@UTA",
+      "startET": "21:30",
+      "freezeStatus": "PREGAME"
+    }
+  ],
+  "G0": [
+    {
+      "matchup": "OTT@NSH",
+      "status": "FROZEN_NO_SELECTION",
+      "finding": "Frozen at 13:00 ET without a saved Core leg. No post-start candidate or evidence used."
+    },
+    {
+      "matchup": "CAR@NYR",
+      "status": "NO_CLEAR_SCORING_ENVIRONMENT",
+      "finding": "Both goalie directions assessed. Korpisalo confirmed; Bussi remains likely in the Daily Faceoff snapshot, with another live tracker reporting confirmed. Bussi has four straight wins and a .930 SV% across that run; Korpisalo is 4-1-0 with a .930 season SV% and a recent 30-save shutout. Carolina and New York both have projected PP1 defensemen (Gostisbehere/Fox), but neither goalie-side interaction creates a distinct vulnerability. Dorofeyev and Stankoven remain game-time decisions."
+    },
+    {
+      "matchup": "CBJ@PIT",
+      "status": "NO_CLEAR_SCORING_ENVIRONMENT",
+      "finding": "Talbot and Murashov are confirmed. Their November save percentages (.915 and .907) are close enough that neither attack direction separates. Pittsburgh's Rust/Rakell return remains game-time uncertain after full-contact morning skate; Werenski/Karlsson are projected PP1, Letang PP2. Letang's back-to-back recent goals were considered, but the full matchup still lacks a distinct goalie/finisher interaction."
+    },
+    {
+      "matchup": "PHI@TOR",
+      "status": "TOR_ATTACK_SIDE",
+      "finding": "Toronto attacks confirmed Dan Vladar (.875 season SV%, .865 November); Stolarz remains likely for Toronto. Toronto has the more attackable goalie branch. Current projected Toronto top pair is McCabe-Raddysh; Raddysh's projected PP1 one-timer route is preserved as a live scoring mechanism."
+    },
+    {
+      "matchup": "CHI@WPG",
+      "status": "WPG_ATTACK_SIDE",
+      "finding": "Winnipeg attacks likely Drew Commesso, who has only one NHL appearance this season (.880 SV%); Skinner is likely for Winnipeg and has been stronger recently. Winnipeg's Connor-Scheifele-Vilardi line is intact and Morrissey returns. Chicago's five-game win streak and personnel absences were both considered."
+    },
+    {
+      "matchup": "MTL@UTA",
+      "status": "MTL_ATTACK_SIDE",
+      "finding": "Both goalie branches compared. Vejmelka is the more vulnerable current target (.865 season, .843 November) versus Fowler (.911 season, .890 over his last nine). Montreal's four-game skid and low recent scoring were considered, not ignored; however Demidov returns after 25 games, the Montreal top six is restored, and Utah is missing Sergachev, Marino, Schmaltz and Cooley. Utah's recent 4+ goal run is materially weakened by Cooley's official absence; his setup role was involved in Guenther's most recent goal."
+    }
+  ],
+  "G1": [
+    {
+      "matchup": "OTT@NSH",
+      "status": "FROZEN_NO_SELECTION",
+      "survivor": null,
+      "comparison": "No selection was saved before 13:00 ET puck drop. No retroactive candidate."
+    },
+    {
+      "matchup": "CAR@NYR",
+      "status": "NO_SURVIVOR",
+      "survivor": null,
+      "comparison": "Full projected forward pool and all 12 projected defensemen considered. Gostisbehere and Fox are the principal PP1 defensemen; Walker, Nikishin, Durzi and Morrow have secondary-unit roles. Their routes do not separate against the two currently strong goalie branches. No forward route independently defeats the alternatives."
+    },
+    {
+      "matchup": "CBJ@PIT",
+      "status": "NO_SURVIVOR",
+      "survivor": null,
+      "comparison": "Full projected forward pool and all 12 projected defensemen considered. Werenski and Karlsson are the primary PP1 defensemen; Letang is a meaningful challenger after goals on Nov 27 and Nov 28, including a high-slot finish. However Talbot/Murashov provide no clear weak-goalie branch, and Rust/Rakell availability remains unsettled. No individual route separates enough to issue a matchup survivor."
+    },
+    {
+      "matchup": "PHI@TOR",
+      "status": "SURVIVOR",
+      "survivor": "Darren Raddysh",
+      "comparison": "Full projected forward and defense pools compared on both sides. Raddysh beats Matthews/Tavares/Marchenko as the clearest scorer-owned Toronto route: he scored a power-play one-timer from above the left faceoff circle on Nov 28, fed by McKenna and Tavares; those setup players remain in Toronto's projected first-unit group with Raddysh. He is projected on the top defensive pair. Matthews remains a strong challenger, but his generic top-line center role is less specific than Raddysh's demonstrated repeatable finishing action. PP unit is projected from secondary lineup reporting, not an NHL-confirmed assignment."
+    },
+    {
+      "matchup": "CHI@WPG",
+      "status": "SURVIVOR",
+      "survivor": "Kyle Connor",
+      "comparison": "Full projected forward and defense pools compared. Morrissey is the strongest defensive challenger: he returns to the lineup and his Nov 25 goal was a screened slap shot from just inside the blue line, high glove. Connor retains the individual route because his Nov 25 goal was a direct wrist shot from the left circle, and he remains on the Connor-Scheifele-Vilardi top line with PP1 access. The Connor route requires less dependence on a point-shot screen than Morrissey's. Vilardi's interior finish remains the principal forward challenger."
+    },
+    {
+      "matchup": "MTL@UTA",
+      "status": "SURVIVOR",
+      "survivor": "Lane Hutson",
+      "comparison": "Full projected forward and defense pools compared. Montreal's restored top-six personnel and the weaker Vejmelka branch favor the Montreal attack. Hutson is the strongest individual finisher: his Nov 19 two-goal performance included a direct shot and a give-and-go finished at the left post; he remains on Montreal's first defensive pair and projected PP1. Guenther is the principal Utah challenger, but his most recent goal was assisted by Cooley, who is officially out, and Guenther has not scored in his last two games. Caufield remains a shooter challenger but has no goal in his last five appearances. Hutson's route is more directly supported by a demonstrated finishing sequence against the more vulnerable goalie branch."
+    }
+  ],
+  "G2": {
+    "selected": [
+      "Darren Raddysh",
+      "Kyle Connor",
+      "Lane Hutson"
+    ],
+    "exclusions": [
+      {
+        "player": "Auston Matthews",
+        "reason": "Strong top-line candidate, but Raddysh's recent PP one-timer with the same projected setup group is a more specific scorer-owned route against Vladar."
+      },
+      {
+        "player": "Dylan Guenther",
+        "reason": "His latest goal was assisted by Cooley, who is officially out; the Utah attack is weakened by several unavailable players, while Montreal has the more vulnerable goalie branch and Hutson's direct finishing route."
+      },
+      {
+        "player": "Gabriel Vilardi",
+        "reason": "Strong interior finisher, but Connor's direct left-circle finish is less dependent on a secondary setup or net-front route."
+      },
+      {
+        "player": "Josh Morrissey",
+        "reason": "Meaningful PP1 challenger with a recent screened point-shot goal, but returning from injury and his route depends more on a screen; Connor's direct finish separates."
+      },
+      {
+        "player": "Kris Letang",
+        "reason": "Two consecutive recent goals were considered, but the CBJ-PIT goalie branches do not produce a clear scoring environment; no G1 survivor from that matchup."
+      },
+      {
+        "player": "CAR@NYR and CBJ@PIT candidates",
+        "reason": "All projected defensemen and forwards considered; no individual route separated from the matchup's competing goalie and personnel context."
+      }
+    ],
+    "rationale": "Collective comparison of the three available G1 survivors. Raddysh has the most specific repeatable PP finishing action against the clearest weak goalie in Toronto's matchup. Connor retains a direct left-circle finish against an inexperienced likely starter. Hutson has the stronger Montreal-side goalie target and a demonstrated independent finishing route, while Guenther's recent setup chain lost Cooley. Three different games; projected selections only."
+  },
+  "survivors": [
+    {
+      "player": "Darren Raddysh",
+      "team": "TOR",
+      "matchup": "PHI@TOR",
+      "directRoute": "Projected PP1 right-side one-timer from above the left faceoff circle; scored this exact finishing action against Pittsburgh on Nov 28 from a McKenna-Tavares setup. Top defensive pair with Jake McCabe."
+    },
+    {
+      "player": "Kyle Connor",
+      "team": "WPG",
+      "matchup": "CHI@WPG",
+      "directRoute": "Direct left-circle wrist-shot finish on Winnipeg's intact Connor-Scheifele-Vilardi top line; projected PP1 access. Morrissey's screened blue-line shot is the strongest defensive alternative."
+    },
+    {
+      "player": "Lane Hutson",
+      "team": "MTL",
+      "matchup": "MTL@UTA",
+      "directRoute": "First-pair, projected PP1 defenseman with a demonstrated direct-shot and give-and-go finishing route; scored twice against Carolina on Nov 19, including a left-post finish."
+    }
+  ],
+  "evaluated_players": [
+    {
+      "matchup": "CAR@NYR",
+      "g1": "No survivor",
+      "players": [
+        "William Carrier",
+        "Sebastian Aho",
+        "Andrei Svechnikov",
+        "Taylor Hall",
+        "Mark Jankowski",
+        "Jackson Blake",
+        "Jordan Martinook",
+        "Jordan Staal",
+        "Seth Jarvis",
+        "Eric Robinson",
+        "Jesperi Kotkaniemi",
+        "Nicolas Deslauriers",
+        "Will Cuylle",
+        "Mika Zibanejad",
+        "Pavel Dorofeyev",
+        "Tye Kartye",
+        "J.T. Miller",
+        "Alexis Lafreniere",
+        "Eeli Tolvanen",
+        "Noah Laba",
+        "Jaroslav Chmelar",
+        "Taylor Raddysh",
+        "Max Sasson",
+        "Matt Rempe",
+        "Jaccob Slavin",
+        "Jalen Chatfield",
+        "K'Andre Miller",
+        "Sean Walker",
+        "Shayne Gostisbehere",
+        "Alexander Nikishin",
+        "Vladislav Gavrikov",
+        "Adam Fox",
+        "Marcus Pettersson",
+        "Sean Durzi",
+        "Scott Morrow",
+        "Braden Schneider"
+      ]
+    },
+    {
+      "matchup": "CBJ@PIT",
+      "g1": "No survivor",
+      "players": [
+        "Valeri Nichushkin",
+        "Adam Fantilli",
+        "Dmitri Voronkov",
+        "Matthew Knies",
+        "Luca Del Bel Belluz",
+        "Kent Johnson",
+        "Sean Monahan",
+        "Charlie Coyle",
+        "Cole Sillinger",
+        "Mikael Pyyhtia",
+        "Isac Lundestrom",
+        "Jack Williams",
+        "Rickard Rakell",
+        "Sidney Crosby",
+        "Bryan Rust",
+        "Tommy Novak",
+        "Ben Kindel",
+        "Evgeni Malkin",
+        "Rutger McGroarty",
+        "Hendrix Lapierre",
+        "Ville Koivunen",
+        "Connor Dewar",
+        "Blake Lizotte",
+        "Atley Calvert",
+        "Zach Werenski",
+        "Damon Severson",
+        "Ivan Provorov",
+        "Dante Fabbro",
+        "Jake Christiansen",
+        "Erik Gudbranson",
+        "Erik Karlsson",
+        "Kaedan Korczak",
+        "Samuel Girard",
+        "Trevor van Riemsdyk",
+        "Declan Carlile",
+        "Kris Letang"
+      ]
+    },
+    {
+      "matchup": "PHI@TOR",
+      "g1": "Darren Raddysh",
+      "players": [
+        "Tyson Foerster",
+        "Christian Dvorak",
+        "Travis Konecny",
+        "Owen Tippett",
+        "Denver Barkey",
+        "Porter Martone",
+        "Michael Bunting",
+        "Noah Cates",
+        "Matvei Michkov",
+        "Trevor Zegras",
+        "Sean Couturier",
+        "Noel Acciari",
+        "Nick Paul",
+        "Auston Matthews",
+        "Jack Roslovic",
+        "Easton Cowan",
+        "John Tavares",
+        "William Nylander",
+        "Gavin McKenna",
+        "Colton Sissons",
+        "Kirill Marchenko",
+        "Dakota Joshua",
+        "Teddy Blueger",
+        "Brandon Duhaime",
+        "Travis Sanheim",
+        "Rasmus Ristolainen",
+        "Cam York",
+        "Jamie Drysdale",
+        "Nick Seeler",
+        "Oliver Bonk",
+        "Jake McCabe",
+        "Darren Raddysh",
+        "Morgan Rielly",
+        "Troy Stecher",
+        "Dakota Mermis",
+        "Oliver Ekman-Larsson"
+      ]
+    },
+    {
+      "matchup": "CHI@WPG",
+      "g1": "Kyle Connor",
+      "players": [
+        "Teuvo Teravainen",
+        "Roman Kantserov",
+        "Anton Frondell",
+        "Oliver Moore",
+        "Frank Nazar",
+        "Ryan Donato",
+        "Dillon Boucher",
+        "Ryan Greene",
+        "Landon Slaggert",
+        "Cole Smith",
+        "Lucas Glendening",
+        "Andrew Mangiapane",
+        "Kyle Connor",
+        "Mark Scheifele",
+        "Gabriel Vilardi",
+        "Cole Perfetti",
+        "Morgan Barron",
+        "Dawson Mercer",
+        "Alex Iafallo",
+        "Adam Lowry",
+        "Viggo Bjorck",
+        "Cole Koepke",
+        "Brayden Yager",
+        "Tyrel Bauer",
+        "Alex Vlasic",
+        "Sam Rinzel",
+        "Ian Cole",
+        "Artyom Levshunov",
+        "Wyatt Kaiser",
+        "Ethan Del Mastro",
+        "Josh Morrissey",
+        "Elias Salomonsson",
+        "Dylan Samberg",
+        "Neal Pionk",
+        "Mario Ferraro",
+        "Henry Thrun"
+      ]
+    },
+    {
+      "matchup": "MTL@UTA",
+      "g1": "Lane Hutson",
+      "players": [
+        "Alex Newhook",
+        "Nick Suzuki",
+        "Ivan Demidov",
+        "Cole Caufield",
+        "Dylan Larkin",
+        "Juraj Slafkovsky",
+        "Alexandre Texier",
+        "Phillip Danault",
+        "Jake Evans",
+        "Florian Xhekaj",
+        "Oliver Kapanen",
+        "Owen Beck",
+        "Clayton Keller",
+        "Vincent Trocheck",
+        "Lawson Crouse",
+        "Anders Lee",
+        "Barrett Hayton",
+        "Dylan Guenther",
+        "Kailer Yamamoto",
+        "Jack McBain",
+        "Yegor Borikov",
+        "Liam O'Brien",
+        "Kevin Stenlund",
+        "Lane Hutson",
+        "Noah Dobson",
+        "Adam Engstrom",
+        "Alexandre Carrier",
+        "Arber Xhekaj",
+        "David Reinbacher",
+        "Dmitri Simashev",
+        "Mackenzie Weegar",
+        "Nick DeSimone",
+        "Andrew Peeke",
+        "Zac Jones",
+        "Gregor Biber"
+      ]
+    }
+  ],
+  "sourceReceipts": [
+    {
+      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "retrievedAt": "2026-11-30T18:12:00-05:00"
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-november-30-2026",
+      "retrievedAt": "2026-11-30T18:12:00-05:00"
+    },
+    {
+      "url": "https://www.dailyfaceoff.com/starting-goalies/2026-11-30",
+      "retrievedAt": "2026-11-30T18:12:00-05:00"
+    },
+    {
+      "url": "https://www.nhl.com/news/toronto-maple-leafs-pittsburgh-penguins-game-recap-november-28-2026",
+      "retrievedAt": "2026-11-30T18:12:00-05:00"
+    },
+    {
+      "url": "https://breakawaystats.com/nhl/lineups/maple-leafs",
+      "retrievedAt": "2026-11-30T18:12:00-05:00"
+    },
+    {
+      "url": "https://www.nhl.com/news/winnipeg-jets-boston-bruins-game-recap-november-25-2026-x3734",
+      "retrievedAt": "2026-11-30T18:12:00-05:00"
+    },
+    {
+      "url": "https://www.breakawaystats.com/nhl/lineups/jets",
+      "retrievedAt": "2026-11-30T18:12:00-05:00"
+    },
+    {
+      "url": "https://www.nhl.com/news/montreal-canadiens-carolina-hurricanes-game-recap-november-19-2026",
+      "retrievedAt": "2026-11-30T18:12:00-05:00"
+    },
+    {
+      "url": "https://breakawaystats.com/nhl/lineups/canadiens",
+      "retrievedAt": "2026-11-30T18:12:00-05:00"
+    },
+    {
+      "url": "https://www.gamedaytweets.com/lines",
+      "retrievedAt": "2026-11-30T18:12:00-05:00"
+    },
+    {
+      "url": "https://www.nhl.com/news/toronto-maple-leafs-pittsburgh-penguins-game-recap-november-28-2026",
+      "retrievedAt": "2026-11-30T18:12:00-05:00"
+    }
+  ],
+  "limitations": [
+    "Projected Core only; not a confirmed card. Final warmup and participation checks remain outstanding.",
+    "OTT@NSH is frozen without a Core leg because no selection was saved before its 13:00 ET puck drop; no post-start selection used.",
+    "CAR@NYR and CBJ@PIT produced no G1 survivor after the projected forward and defense pools were compared.",
+    "Bussi, Stolarz, Commesso and Skinner remain likely in the Daily Faceoff snapshot; Korpisalo, Talbot, Murashov, Vladar, Fowler and Vejmelka are listed confirmed. Recheck before each relevant puck drop.",
+    "Power-play assignments used for Raddysh and Hutson are projected from secondary lineup reporting, not confirmed by NHL.com.",
+    "Player IDs and game IDs remain unverified; names are used as display labels.",
+    "No odds or sportsbook prices were used to select the Core."
+  ],
+  "stageNote": "18:12 ET all-skater revision: completed the missing defenseman comparison using the official NHL projected pairings, then challenged the prior Matthews/Guenther selections against Raddysh and Hutson. G0 now favors Montreal's attack against the weaker Vejmelka branch after considering Demidov's return and Utah's unavailable personnel. G1 survivors are Raddysh, Connor and Hutson. G2 selects those three. Projected only; final warmups and goalie checks remain before freeze.",
+  "officialScheduleVerified": true,
+  "unfinished_matchups": [
+    {
+      "matchup": "CAR@NYR",
+      "remaining": "Before 19:00 ET freeze, recheck Bussi/Dorofeyev/Stankoven and final warmup lineups."
+    },
+    {
+      "matchup": "CBJ@PIT",
+      "remaining": "Before 19:00 ET freeze, verify Rust and Rakell participation and final warmup lineups."
+    },
+    {
+      "matchup": "PHI@TOR",
+      "remaining": "Before 19:30 ET freeze, recheck Stolarz and Raddysh's actual PP deployment."
+    },
+    {
+      "matchup": "CHI@WPG",
+      "remaining": "Before 19:30 ET freeze, confirm Commesso/Skinner and Morrissey's return."
+    },
+    {
+      "matchup": "MTL@UTA",
+      "remaining": "Before 21:30 ET freeze, verify Hutson's PP1 role and final goalie/line confirmation."
+    }
+  ]
+}
