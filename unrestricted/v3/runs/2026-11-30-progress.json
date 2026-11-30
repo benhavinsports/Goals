@@ -1,8 +1,8 @@
 {
   "date": "2026-11-30",
   "engine": "unrestricted-v3",
-  "updatedAt": "2026-11-30T15:41:33-05:00",
-  "stage": "PROJECTED",
+  "updatedAt": "2026-11-30T16:58:00-05:00",
+  "stage": "PROJECTED_REFRESHED",
   "schedule": [
     {
       "matchup": "OTT@NSH",
@@ -11,79 +11,60 @@
     },
     {
       "matchup": "CAR@NYR",
-      "startET": "19:00"
+      "startET": "19:00",
+      "freezeStatus": "PREGAME"
     },
     {
       "matchup": "CBJ@PIT",
-      "startET": "19:00"
+      "startET": "19:00",
+      "freezeStatus": "PREGAME"
     },
     {
       "matchup": "PHI@TOR",
-      "startET": "19:30"
+      "startET": "19:30",
+      "freezeStatus": "PREGAME"
     },
     {
       "matchup": "CHI@WPG",
-      "startET": "19:30"
+      "startET": "19:30",
+      "freezeStatus": "PREGAME"
     },
     {
       "matchup": "MTL@UTA",
-      "startET": "21:30"
+      "startET": "21:30",
+      "freezeStatus": "PREGAME"
     }
   ],
   "G0": [
     {
       "matchup": "OTT@NSH",
-      "finding": "Pregame review preserved from 12:27 ET. Ullmark and Saros were confirmed by Daily Faceoff at about 12:30 ET, before the 13:00 puck drop. No leg from this game was in the saved card before puck drop; freeze this matchup as no selection. Do not use post-start information.",
-      "sources": [
-        "turn159926view0",
-        "turn159926view4"
-      ]
+      "finding": "Frozen at 13:00 ET with no saved Core leg; no post-start evidence used.",
+      "status": "FROZEN_NO_SELECTION"
     },
     {
       "matchup": "CAR@NYR",
-      "finding": "Both directions evaluated. NHL.com projects Bussi/Kochetkov and Korpisalo/Garand; Daily Faceoff has Bussi likely and Korpisalo confirmed. Bussi has won four straight (.930 over that run); Korpisalo is .930 for the season and coming off a shutout. Carolina is 8-0-1 in nine; Rangers are 10-3-0 at home. No distinct scoring environment after considering both goalie branches and current personnel.",
-      "sources": [
-        "turn263553view2",
-        "turn299333view0",
-        "turn159926view0"
-      ]
+      "finding": "Both directions reviewed. Korpisalo confirmed (4-1-0, 2.01 GAA, .930 SV%); Bussi likely (4-game win streak, .930 SV% during streak). Carolina recent team form strong, but opponent goalie also strong; Rangers attack faces Bussi in good recent form. No clear side/finishing environment.",
+      "status": "NO_CLEAR_ATTACK_SIDE"
     },
     {
       "matchup": "CBJ@PIT",
-      "finding": "Both directions evaluated. Talbot confirmed for Columbus (.907 season SV%, .915 in November); Murashov confirmed for Pittsburgh (.889 season SV%, .907 in November). Pittsburgh is the weaker goalie branch, but Columbus has scored only four goals across its past three games. Pittsburgh's top line is projected with Rakell/Crosby/Rust, with Rust and Rakell possible returns, against Talbot's stronger recent form. No sufficiently clear offensive route on either side.",
-      "sources": [
-        "turn263553view1",
-        "turn159926view0"
-      ]
+      "finding": "Both directions reviewed. Talbot confirmed (.907 season SV%, .915 November); Murashov confirmed (.889 season SV%, .907 November). Columbus has four goals in its last three games. Pittsburgh has top line projected Crosby-Rust-Rakell, but both Rust and Rakell are still possible returns in official NHL status report. No defensible clear side with stable personnel.",
+      "status": "NO_CLEAR_ATTACK_SIDE"
     },
     {
       "matchup": "PHI@TOR",
-      "finding": "Toronto attack is the clearer environment. Vladar confirmed for Philadelphia (.875 season SV%, .865 in November); Stolarz likely for Toronto (.907 season SV%). Toronto has points in three straight (2-0-1) after its nine-game skid; Matthews leads Toronto with 14 goals and 34 points. Toronto's missing Chris Tanev is a defensive context, not a reason to reverse the attack side.",
-      "sources": [
-        "turn159926view2",
-        "turn159926view0",
-        "turn299333view0"
-      ]
+      "finding": "Toronto attack side against confirmed Vladar (.875 season SV%, .865 November); Stolarz likely (.907 season SV%). Toronto line Matthews-Paul-Roslovic intact, Tanev week-to-week on defense. Matthews leads Toronto with 14 goals/34 points in 28 games. Philadelphia offense includes expected Michkov return but Michkov has one goal in 11 games.",
+      "status": "TOR_ATTACK_SIDE"
     },
     {
       "matchup": "CHI@WPG",
-      "finding": "Winnipeg attack is favored, subject to Chicago goalie branch. NHL.com projects Commesso or Spencer Knight; Daily Faceoff lists Commesso unconfirmed. Skinner is likely for Winnipeg (.891 season SV%, .926 in his last four). Chicago has won five straight and has the NHL's best November power play at 42.4%, but Bedard, Bertuzzi, Kane and Greenway are unavailable. Winnipeg's Connor-Scheifele-Vilardi top line is intact; Winnipeg was 10-1-1 before Saturday's loss. Preserve both Chicago goalie branches until confirmed.",
-      "sources": [
-        "turn159926view3",
-        "turn299333view1",
-        "turn159926view0",
-        "turn299333view0"
-      ]
+      "finding": "Winnipeg attack side against likely Commesso (one NHL game this season, .880 SV%) with Skinner likely for Winnipeg. Chicago missing Bedard, Bertuzzi, Byram, Kane, Greenway; Winnipeg Connor-Scheifele-Vilardi intact and Morrissey returns. Winnipeg's 11-1-1 run over 12 games includes Connor's 11 goals/23 points; Chicago's 5-game win streak considered, not ignored.",
+      "status": "WPG_ATTACK_SIDE"
     },
     {
       "matchup": "MTL@UTA",
-      "finding": "Utah attack is the clearer current environment. Fowler confirmed for Montreal (.911 season SV%, .890 over his last nine); Vejmelka likely for Utah (.865 season SV%, .843 in November). Utah has scored four or more in three straight; Cooley scored twice in the latest game and leads Utah with 15 goals. Montreal has lost four straight and scored two or fewer in four of its last five. Montreal's attack against Vejmelka's weaker season profile was considered, but current offensive slump makes Utah's attack the stronger environment.",
-      "sources": [
-        "turn159926view1",
-        "turn159926view0",
-        "turn375717search1",
-        "turn375717news7"
-      ]
+      "finding": "Both directions re-evaluated. Montreal attack against likely Vejmelka (.865 season SV%, .843 November) is a plausible branch, but Montreal scored two or fewer in four of last five and had no morning skate. Utah attack against confirmed Fowler (.911 season, .890 last nine) has stronger recent team environment (4+ goals in three straight), but Cooley is officially OUT, Sergachev/Schmaltz/Marino week-to-week. Utah line is Keller-Trocheck-Crouse / Lee-Hayton-Guenther / Yamamoto-McBain-Borikov; Guenther has a direct scoring route.",
+      "status": "UTA_ATTACK_SIDE"
     }
   ],
   "G1": [
@@ -91,77 +72,68 @@
       "matchup": "OTT@NSH",
       "status": "FROZEN_NO_SELECTION",
       "survivor": null,
-      "comparison": "No Core leg saved before 13:00 puck drop; no post-start replacement."
+      "comparison": "No selection saved before 13:00 ET puck drop; no retroactive candidate."
     },
     {
       "matchup": "CAR@NYR",
       "status": "NO_SURVIVOR",
       "survivor": null,
-      "comparison": "Compared Carolina Aho/Svechnikov, Hall/Jankowski/Blake, Martinook/Staal/Jarvis and Robinson/Kotkaniemi/Deslauriers against New York Cuylle/Zibanejad/Dorofeyev, Kartye/Miller/Lafreniere, Tolvanen/Laba/Chmelar and Raddysh/Sasson/Rempe. Bussi and Korpisalo both have strong recent form; Blake's second-line receiving route is not separated from the other finishers."
+      "comparison": "Compared all listed forward lines: CAR Aho/Svechnikov, Jankowski/Blake, Staal/Jarvis versus NYR Zibanejad/Cuylle/Dorofeyev, Miller/Lafreniere and other lines. Korpisalo confirmed and Bussi likely with strong recent form; no single finisher's route separates from alternatives."
     },
     {
       "matchup": "CBJ@PIT",
       "status": "NO_SURVIVOR",
       "survivor": null,
-      "comparison": "Compared Columbus Nichushkin/Fantilli/Voronkov, Knies/Del Bel Belluz/Johnson, Monahan/Coyle/Sillinger and Pyyhtia/Lundestrom/Williams against Pittsburgh Rakell/Crosby/Rust, Novak/Kindel/Malkin, McGroarty/Lapierre/Koivu and Dewar/Lizotte/Calvert. Knies is on line two, and PP1 status is not verified by the current NHL lineup source. Fantilli has a top-line self-created route; Pittsburgh's returning top-line personnel remain uncertain. No single recipient separates."
+      "comparison": "Compared all listed forward lines. PIT Crosby/Rust/Rakell top unit is projected but Rust/Rakell remain possible returns, not final confirmed; CBJ Fantilli/Nichushkin/Voronkov top unit against Murashov is a competing route, but CBJ scored only four goals in last three. No stable individual finisher separates."
     },
     {
       "matchup": "PHI@TOR",
       "status": "SURVIVOR",
       "survivor": "Auston Matthews",
-      "comparison": "Compared all four Toronto lines against all four Philadelphia lines. Matthews owns the top-line center finishing role with Paul/Roslovic and leads Toronto with 14 goals; Tavares/Nylander and Marchenko remain competing routes but do not displace his direct release role.",
-      "sources": [
-        "turn159926view2",
-        "turn299333view0"
-      ]
+      "comparison": "Matthews is center on Toronto's top line with Paul/Roslovic; 14 goals in 28 games, leads Toronto in goals and points. Tavares/Nylander and the expected return of Michkov are competing routes, but Matthews retains direct center release/finisher role against confirmed Vladar."
     },
     {
       "matchup": "CHI@WPG",
       "status": "SURVIVOR",
-      "survivor": "Gabriel Vilardi",
-      "comparison": "Compared all four Chicago lines against all four Winnipeg lines. Chicago is missing Bedard, Bertuzzi and Kane. Winnipeg's Connor-Scheifele-Vilardi line is intact; Vilardi has the distinct interior completion role and four goals plus one assist over his last five appearances. Connor's recent scoring run and Scheifele's central role were considered. Chicago goalie branch remains unresolved.",
-      "sources": [
-        "turn159926view3",
-        "turn299333view1"
-      ]
+      "survivor": "Kyle Connor",
+      "comparison": "Compared full listed forward lines. Connor has 11 goals and 23 points in the Jets' recent 12-game run per NHL On Tap; NHL recap records two Connor goals plus an assist on Nov 27. Connor remains top-line winger with Scheifele/Vilardi and PP scoring role. Vilardi is the main competing interior finisher (7 goals in 21 games per NHL stat page); his recent goal/assist form was considered, but Connor's sustained goal ownership and recent multi-goal game win the individual comparison."
     },
     {
       "matchup": "MTL@UTA",
       "status": "SURVIVOR",
-      "survivor": "Logan Cooley",
-      "comparison": "Compared all four Montreal lines against all four Utah lines. Cooley's two-goal latest game and team-leading 15 goals establish the clearest current finishing ownership; Keller, Guenther and Crouse remain competing routes. Cooley is on line two with Lee/Guenther and the first power-play unit. This is Utah's attack side, not a carry-both decision.",
-      "sources": [
-        "turn159926view1",
-        "turn375717search1",
-        "turn375717news7"
-      ]
+      "survivor": "Dylan Guenther",
+      "comparison": "Cooley officially OUT and removed. Compared active Utah finishing roles: Keller (6 goals, 25 assists; primary creator), Guenther (7 goals, 9 assists, 5 power-play goals), Lee, Hayton, Crouse, Trocheck and other forwards against Montreal's listed forward lines. Guenther has the clearest active direct goal-finishing role on the Lee-Hayton-Guenther line and remains on the projected first power-play unit in secondary lineup data; PP status is not confirmed by NHL.com. The Utah environment is selected over Montreal's Vejmelka attack because Utah's recent team scoring is stronger and Montreal has scored two or fewer in four of five."
     }
   ],
   "G2": {
     "selected": [
       "Auston Matthews",
-      "Gabriel Vilardi",
-      "Logan Cooley"
+      "Kyle Connor",
+      "Dylan Guenther"
     ],
     "exclusions": [
       {
-        "player": "Matthew Knies",
-        "reason": "Current official Columbus lineup places him on line two; PP1 status is not verified. Columbus has only four goals in its last three games, so the weaker Pittsburgh goalie does not create a clean environment."
+        "player": "Gabriel Vilardi",
+        "reason": "Compared directly against Connor in the same Winnipeg environment. Vilardi's interior completion route is credible, but Connor's 11 goals in the recent 12-game run and two-goal NHL recap performance establish stronger current finishing ownership."
       },
       {
-        "player": "Cole Caufield",
-        "reason": "The stronger current environment in MTL@UTA is Utah attacking Montreal, given Utah's recent scoring and Montreal's four-game skid; no carry-both."
+        "player": "Logan Cooley",
+        "reason": "Official NHL Status Report lists him out (undisclosed/day-to-day); he is ineligible for tonight and removed, not merely downgraded."
       },
       {
-        "player": "Jackson Blake",
-        "reason": "CAR@NYR has strong recent goalie form on both sides; Blake's second-line route did not separate from the other finishers."
+        "player": "Clayton Keller",
+        "reason": "Six goals and 25 assists; strong creator but Guenther has seven goals and five power-play goals with the more direct scoring profile."
       },
       {
-        "player": "Shane Pinto",
-        "reason": "OTT@NSH is frozen without a Core leg because no selection was saved before its 13:00 ET puck drop."
+        "player": "Barrett Hayton",
+        "reason": "Promoted to the Lee/Guenther line after Cooley absence, but Guenther owns the clearer goal-finishing output and power-play scoring role."
+      },
+      {
+        "player": "CAR/NYR and CBJ/PIT candidates",
+        "reason": "No survivor because G0 did not establish a clear scoring-side plus stable individual route from the competing lines."
       }
     ],
-    "rationale": "Three survivors from three different games: Matthews' top-line direct release against confirmed Vladar; Vilardi's interior completion on Winnipeg's intact top line against an unresolved Chicago goalie branch; Cooley's current finishing ownership on Utah's attack against Montreal's confirmed Fowler, whose recent form is weaker than his season baseline. No odds or invented numerical weights."
+    "rationale": "Collective comparison across the three available matchup survivors: Matthews has the clearest Toronto finishing ownership against confirmed Vladar; Connor has stronger goal-specific current ownership than Vilardi on Winnipeg's intact top line against likely Commesso; Guenther replaces Cooley as Utah's active direct finisher, with Utah's recent scoring environment against Montreal's recent scoring slump. Three different games. Predictions only, not certainty."
   },
   "survivors": [
     {
@@ -171,16 +143,16 @@
       "directRoute": "Top-line center/direct release with Nick Paul and Jack Roslovic; Toronto attack against confirmed Dan Vladar."
     },
     {
-      "player": "Gabriel Vilardi",
+      "player": "Kyle Connor",
       "team": "WPG",
       "matchup": "CHI@WPG",
-      "directRoute": "Interior finisher on the Connor-Scheifele top line; four goals and one assist in his last five."
+      "directRoute": "Top-line winger with Scheifele/Vilardi; 11 goals in Jets' recent 12-game run and two-goal game on Nov 27."
     },
     {
-      "player": "Logan Cooley",
+      "player": "Dylan Guenther",
       "team": "UTA",
       "matchup": "MTL@UTA",
-      "directRoute": "Second-line center with Lee/Guenther and PP1; two goals in the latest game, 15 goals leading Utah."
+      "directRoute": "Active Lee-Hayton-Guenther line; seven goals including five power-play goals; Cooley officially out."
     }
   ],
   "evaluated_players": [
@@ -333,39 +305,31 @@
   "sourceReceipts": [
     {
       "url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-november-30-2026",
-      "retrievedAt": "2026-11-30T13:31:00-05:00"
+      "retrievedAt": "2026-11-30T16:58:00-05:00",
+      "publishedAt": "2026-11-30"
     },
     {
       "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-      "retrievedAt": "2026-11-30T13:31:00-05:00"
+      "retrievedAt": "2026-11-30T16:58:00-05:00",
+      "publishedAt": "2026-11-30"
     },
     {
-      "url": "https://www.nhl.com/news/carolina-hurricanes-new-york-rangers-game-preview-november-30-2026",
-      "retrievedAt": "2026-11-30T13:31:00-05:00"
+      "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-november-30-2026",
+      "retrievedAt": "2026-11-30T16:58:00-05:00",
+      "publishedAt": "2026-11-30"
     },
     {
-      "url": "https://www.nhl.com/news/columbus-blue-jackets-pittsburgh-penguins-game-preview-november-30-2026",
-      "retrievedAt": "2026-11-30T13:31:00-05:00"
+      "url": "https://www.dailyfaceoff.com/starting-goalies/2026-11-30",
+      "retrievedAt": "2026-11-30T16:58:00-05:00"
     },
     {
-      "url": "https://www.nhl.com/news/philadelphia-flyers-toronto-maple-leafs-game-preview-november-30-2026",
-      "retrievedAt": "2026-11-30T13:31:00-05:00"
+      "url": "https://www.nhl.com/news/takeaways-jets-3-isles-1-so-nov-27-2026",
+      "retrievedAt": "2026-11-30T16:58:00-05:00",
+      "publishedAt": "2026-11-28"
     },
     {
-      "url": "https://www.nhl.com/news/chicago-blackhawks-winnipeg-jets-game-preview-november-30-2026",
-      "retrievedAt": "2026-11-30T13:31:00-05:00"
-    },
-    {
-      "url": "https://www.nhl.com/utah/news/utah-returns-home-to-host-montreal-game-preview-11-30-26",
-      "retrievedAt": "2026-11-30T13:31:00-05:00"
-    },
-    {
-      "url": "https://www.dailyfaceoff.com/starting-goalies",
-      "retrievedAt": "2026-11-30T13:31:00-05:00"
-    },
-    {
-      "url": "https://insidetherink.com/nhl-game-preview-montreal-canadiens-at-utah-mammoth-with-line-combinations-11-30-2026/",
-      "retrievedAt": "2026-11-30T13:31:00-05:00"
+      "url": "https://www.cbssports.com/nhl/players/26798991/dylan-guenther/game-log/",
+      "retrievedAt": "2026-11-30T16:58:00-05:00"
     }
   ],
   "limitations": [
@@ -381,35 +345,39 @@
   "unfinished_matchups": [
     {
       "matchup": "CAR@NYR",
-      "remaining": "Monitor Bussi confirmation and final line rushes until 19:00 ET; no Core leg currently selected. Individual defenseman comparison remains incomplete."
+      "remaining": "Final warmup/line confirmation before 7 PM ET; Bussi remains likely, Korpisalo confirmed. Defensemen not exhaustively compared."
     },
     {
       "matchup": "CBJ@PIT",
-      "remaining": "Monitor final lineups and Rust/Rakell participation until 19:00 ET; no Core leg currently selected. Individual defenseman comparison remains incomplete."
+      "remaining": "Final Rust/Rakell participation and warmup confirmation before 7 PM ET. Defensemen not exhaustively compared."
     },
     {
       "matchup": "PHI@TOR",
-      "remaining": "Monitor Stolarz confirmation and final lineups until 19:30 ET. Individual defenseman comparison remains incomplete."
+      "remaining": "Stolarz likely; confirm at warmups before 7:30 PM ET. Defensemen not exhaustively compared."
     },
     {
       "matchup": "CHI@WPG",
-      "remaining": "Resolve Commesso vs Knight and confirm Skinner/lineups before 19:30 ET. Individual defenseman comparison remains incomplete."
+      "remaining": "Commesso and Skinner likely; confirm at warmups before 7:30 PM ET. Defensemen not exhaustively compared."
     },
     {
       "matchup": "MTL@UTA",
-      "remaining": "Monitor Vejmelka confirmation and Utah lineups until 21:30 ET. Individual defenseman comparison remains incomplete. Verify Cooley availability directly."
+      "remaining": "Vejmelka likely; confirm at warmups before 9:30 PM ET. Guenther PP1 not confirmed by NHL.com; verify final unit and line."
     }
   ],
-  "stageNote": "Refreshed projected execution at 13:31 ET from November 30 NHL.com lineup previews, team preview, and live goalie confirmations. G0 reviewed both directions for every scheduled game; OTT@NSH is frozen without a leg after puck drop. G1 compared all listed forward lines in the five remaining games. G2 selected Matthews/Vilardi/Cooley from three distinct games. No production dashboard publication or live certification claimed.",
+  "stageNote": "Projected refresh at 16:58 ET: G0 both sides on all five remaining matchups; G1 compared forward finishing roles using official NHL projected lineups and status, with goalie snapshots. G2 reselected Matthews/Kyle Connor/Dylan Guenther. Logan Cooley removed because NHL Status Report explicitly lists him out. Defensemen not exhaustively compared, so do not label G1 full all-skater certification. No live/pregame confirmed card yet.",
   "latestReview": {
-    "stage": "PROJECTED",
-    "finding": "Official NHL lineup refresh corroborates Matthews with Paul/Roslovic, Vilardi with Connor/Scheifele; Morrissey will play. Carolina Stankoven and Rangers Dorofeyev game-time decisions; Pittsburgh Rust activated and Rakell possible return; Philadelphia Tippett and Michkov expected back. No confirmed replacement trigger. Cooley reportedly absent from morning rushes in a secondary AI-assisted article citing a reporter; not verified independently, do not use as selection evidence or assume scratch. Utah official preview still lacks morning skate update. G1 defensemen not individually compared in saved record; full G1 incomplete. No new G2 selection.",
+    "stage": "PROJECTED_REFRESHED",
+    "reviewedAt": "2026-11-30T16:58:00-05:00",
+    "finding": "Official NHL.com lineup and status refresh confirms Logan Cooley is OUT (undisclosed/day-to-day); therefore he is ineligible and cannot remain a survivor. Utah projected forward lines now show Keller-Trocheck-Crouse; Anders Lee-Hayton-Guenther; McBain-Hayton? NHL.com lists Lee-Hayton-Guenther and Yamamoto-McBain-Borikov. Utah's official report states Cooley/But out, Sergachev/Schmaltz/Marino week-to-week. NHL.com confirms Demidov returns, Bolduc out. G0 refreshed both directions for the five remaining games: CAR-NYR has Korpisalo confirmed and Bussi likely; CBJ-PIT has Talbot and Murashov confirmed; PHI-TOR has Vladar confirmed and Stolarz likely; CHI-WPG has Commesso and Skinner likely; MTL-UTA has Fowler confirmed and Vejmelka likely. G1 re-compared forward finishing roles. Updated matchup survivors: Matthews (TOR), Kyle Connor (WPG), Dylan Guenther (UTA). Connor retained over Vilardi because the NHL On Tap article documents 11 goals in 12 games and the Nov 27 NHL recap records two Connor goals plus an assist; Vilardi remains a legitimate competing interior finisher but has fewer season goals. Guenther retained over Keller/Hayton/Lee/Crouse because Guenther has 7 goals (5 PPG) and a direct wing finishing role; Keller has 6 goals but is primarily high-assist creator. Cooley removed due official OUT status. CAR-NYR and CBJ-PIT remain no survivor: goalie environments/role uncertainty do not separate a scorer. G2 provisional Core 3: Matthews, Connor, Guenther. Forward pool comparison only; defensemen were not exhaustively compared, so this is not a full all-skater certification. All selections remain predictions.",
     "sources": [
       "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "https://www.nhl.com/news/nhl-status-report-news-and-notes-november-30-2026",
+      "https://www.nhl.com/news/nhl-on-tap-news-and-notes-november-30-2026",
+      "https://www.nhl.com/news/winnipeg-jets-new-york-islanders-game-recap-november-27-2026",
       "https://www.dailyfaceoff.com/starting-goalies/2026-11-30",
-      "https://frontend.d3.nhle.com/utah/news/utah-returns-home-to-host-montreal-game-preview-11-30-26",
-      "https://www.utahhockeyinsider.com/nhl-team/utah-mammoth/utah-mammoth-face-a-sudden-scare-with-logan-cooley"
+      "https://www.cbssports.com/nhl/players/26798991/dylan-guenther/game-log/",
+      "https://www.nhl.com/jets/player/gabriel-vilardi-8480014/stats"
     ],
-    "scheduleLimitation": "Official full schedule article inaccessible on this refresh; five games corroborated by NHL lineup page, Utah game by official team preview."
+    "goalieSnapshot": "Daily Faceoff page captured 2026-11-30. Confirmed: Korpisalo (16:46:19Z), Talbot (16:08:02Z), Murashov (16:27:11Z), Vladar (17:27:00Z), Fowler (Nov 29 20:22:38Z); likely: Bussi (16:09:29Z), Stolarz (15:34:44Z), Commesso (19:47:13Z), Skinner (15:26:49Z), Vejmelka (17:54:39Z). Times are source update timestamps in UTC."
   }
 }
