@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "engine": "unrestricted-v3",
-  "updatedAt": "2026-11-30T13:31:00-05:00",
+  "updatedAt": "2026-11-30T15:41:33-05:00",
   "stage": "PROJECTED",
   "schedule": [
     {
@@ -381,24 +381,35 @@
   "unfinished_matchups": [
     {
       "matchup": "CAR@NYR",
-      "remaining": "Monitor Bussi confirmation and final line rushes until 19:00 ET; no Core leg currently selected."
+      "remaining": "Monitor Bussi confirmation and final line rushes until 19:00 ET; no Core leg currently selected. Individual defenseman comparison remains incomplete."
     },
     {
       "matchup": "CBJ@PIT",
-      "remaining": "Monitor final lineups and Rust/Rakell participation until 19:00 ET; no Core leg currently selected."
+      "remaining": "Monitor final lineups and Rust/Rakell participation until 19:00 ET; no Core leg currently selected. Individual defenseman comparison remains incomplete."
     },
     {
       "matchup": "PHI@TOR",
-      "remaining": "Monitor Stolarz confirmation and final lineups until 19:30 ET."
+      "remaining": "Monitor Stolarz confirmation and final lineups until 19:30 ET. Individual defenseman comparison remains incomplete."
     },
     {
       "matchup": "CHI@WPG",
-      "remaining": "Resolve Commesso vs Knight and confirm Skinner/lineups before 19:30 ET."
+      "remaining": "Resolve Commesso vs Knight and confirm Skinner/lineups before 19:30 ET. Individual defenseman comparison remains incomplete."
     },
     {
       "matchup": "MTL@UTA",
-      "remaining": "Monitor Vejmelka confirmation and Utah lineups until 21:30 ET."
+      "remaining": "Monitor Vejmelka confirmation and Utah lineups until 21:30 ET. Individual defenseman comparison remains incomplete. Verify Cooley availability directly."
     }
   ],
-  "stageNote": "Refreshed projected execution at 13:31 ET from November 30 NHL.com lineup previews, team preview, and live goalie confirmations. G0 reviewed both directions for every scheduled game; OTT@NSH is frozen without a leg after puck drop. G1 compared all listed forward lines in the five remaining games. G2 selected Matthews/Vilardi/Cooley from three distinct games. No production dashboard publication or live certification claimed."
+  "stageNote": "Refreshed projected execution at 13:31 ET from November 30 NHL.com lineup previews, team preview, and live goalie confirmations. G0 reviewed both directions for every scheduled game; OTT@NSH is frozen without a leg after puck drop. G1 compared all listed forward lines in the five remaining games. G2 selected Matthews/Vilardi/Cooley from three distinct games. No production dashboard publication or live certification claimed.",
+  "latestReview": {
+    "stage": "PROJECTED",
+    "finding": "Official NHL lineup refresh corroborates Matthews with Paul/Roslovic, Vilardi with Connor/Scheifele; Morrissey will play. Carolina Stankoven and Rangers Dorofeyev game-time decisions; Pittsburgh Rust activated and Rakell possible return; Philadelphia Tippett and Michkov expected back. No confirmed replacement trigger. Cooley reportedly absent from morning rushes in a secondary AI-assisted article citing a reporter; not verified independently, do not use as selection evidence or assume scratch. Utah official preview still lacks morning skate update. G1 defensemen not individually compared in saved record; full G1 incomplete. No new G2 selection.",
+    "sources": [
+      "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "https://www.dailyfaceoff.com/starting-goalies/2026-11-30",
+      "https://frontend.d3.nhle.com/utah/news/utah-returns-home-to-host-montreal-game-preview-11-30-26",
+      "https://www.utahhockeyinsider.com/nhl-team/utah-mammoth/utah-mammoth-face-a-sudden-scare-with-logan-cooley"
+    ],
+    "scheduleLimitation": "Official full schedule article inaccessible on this refresh; five games corroborated by NHL lineup page, Utah game by official team preview."
+  }
 }
