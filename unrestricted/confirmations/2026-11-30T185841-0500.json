@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-30",
+  "checkedAt": "2026-11-30T18:58:41-05:00",
+  "card": "unrestricted/cards/2026-11-30.json",
+  "cardBlob": "2c398740f384d47e5bcb4bfcf6d78854e8485f05",
+  "core": [
+    "Darren Raddysh",
+    "Gabriel Vilardi",
+    "Matthew Knies"
+  ],
+  "replacement": null,
+  "fullyConfirmed": false,
+  "changes": [
+    {
+      "player": "Bryan Rust",
+      "prior": "likely return",
+      "new": "activated from IR; game participation not independently confirmed",
+      "gateImpact": "No demonstrated change to Columbus attack route",
+      "source": "https://www.pensburgh.com/general/83830/penguins-waive-andrei-kuzmenko-activate-bryan-rust-from-ir"
+    }
+  ],
+  "players": {
+    "Knies": "Projected top-six LW with Del Bel Belluz and Kent Johnson; final warmup not verified",
+    "Raddysh": "Projected top pair with McCabe; final warmup not verified",
+    "Vilardi": "Projected first-line RW with Connor and Scheifele; final warmup not verified",
+    "Rakell": "Full contact morning skate, projected with Crosby and Rust; final participation not verified"
+  },
+  "goalies": {
+    "OTT@NSH": "Already frozen; no new evidence admitted",
+    "CAR@NYR": "Bussi confirmed warmup 18:32 ET; Korpisalo confirmed",
+    "CBJ@PIT": "Talbot and Murashov confirmed in saved baseline; no identity change found",
+    "PHI@TOR": "Vladar confirmed; Stolarz likely",
+    "CHI@WPG": "Commesso and Skinner likely",
+    "MTL@UTA": "Fowler confirmed; Vejmelka likely on Daily Faceoff, conflicting with saved confirmation label"
+  },
+  "freezeCutoffsET": {
+    "OTT@NSH": "13:00",
+    "CAR@NYR": "19:00",
+    "CBJ@PIT": "19:00",
+    "PHI@TOR": "19:30",
+    "CHI@WPG": "19:30",
+    "MTL@UTA": "21:30"
+  },
+  "freezePolicy": "No changes at or after scheduled puck drop; future cutoffs recorded, not claimed observed. No post-start performance used.",
+  "sources": [
+    "https://www.dailyfaceoff.com/starting-goalies/2026-11-30",
+    "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+    "https://www.nhl.com/penguins/news/columbus-blue-jackets-pittsburgh-penguins-game-preview-november-30-2026",
+    "https://thehockeynews.com/nhl/columbus-blue-jackets/game-day/columbus-blue-jackets-lines-defensive-pairings-scratches-for-tonights-game-vs-pittsburgh-penguins-3"
+  ],
+  "decision": "No source-supported material G0/G1/G2 change established; preserve projected card. Later warmups not yet verified."
+}
