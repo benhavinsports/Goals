@@ -66,3 +66,8 @@ The projected Core is updated to Raddysh / Vilardi / Knies. The prior Raddysh / 
 - Before 19:00 ET: Rust/Rakell final participation and warmups.
 - Before 19:30 ET: Stolarz, Commesso, Skinner, Raddysh and Vilardi final confirmation.
 - Before 21:30 ET: Demidov's return/line and both goalie confirmations remain monitored, but he is not in the Core.
+
+
+## 18:52 ET — Pittsburgh return counterevidence
+
+Bryan Rust and Rickard Rakell skated on Pittsburgh's top line with Crosby and on the first power-play unit at the morning skate. Local reporting describes both as likely to return, but coach confirmation was not available at this checkpoint. This is a material Pittsburgh offensive counterfactor in CBJ@PIT, not a confirmed dressed-lineup fact. It does not change the confirmed goalie split (Talbot vs Murashov) or Knies' recent two-goal/top-six route. The 6:56 ET warmup check is scheduled to resolve final participation before puck drop. No replacement is authorized after the 19:00 ET start.
