@@ -228,6 +228,31 @@
     "No playerId/gameId because not verified."
   ],
   "officialScheduleVerified": true,
-  "unfinished_matchups": [],
-  "stageNote": "G0 and G1 compared across all six matchups at line/role level; G2 selected projected Core 3. Confirmed research remains before each game's puck drop."
+  "unfinished_matchups": [
+    {
+      "matchup": "OTT@NSH",
+      "remaining": "Full eligible-skater-by-skater comparison and goal-zone vs goalie-zone evidence; pregame confirmation before 1 PM puck drop."
+    },
+    {
+      "matchup": "CAR@NYR",
+      "remaining": "Full eligible-skater-by-skater comparison and updated official line/goalie confirmation."
+    },
+    {
+      "matchup": "CBJ@PIT",
+      "remaining": "Full eligible-skater-by-skater comparison and PIT goalie confirmation."
+    },
+    {
+      "matchup": "PHI@TOR",
+      "remaining": "Full eligible-skater-by-skater comparison and PHI/TOR goalie and injury confirmations."
+    },
+    {
+      "matchup": "CHI@WPG",
+      "remaining": "Full eligible-skater-by-skater comparison and goalie confirmations."
+    },
+    {
+      "matchup": "MTL@UTA",
+      "remaining": "Full eligible-skater-by-skater comparison and Utah goalie confirmation; Fowler confirmation remains secondary."
+    }
+  ],
+  "stageNote": "Partial projected execution: G0 reviewed on both sides for all six games; six matchup survivors compared at line/role level and provisional G2 Core 3 saved. G1 is not exhaustive at the full eligible-player/goal-zone level. Confirmed-stage research remains before each puck drop."
 }
