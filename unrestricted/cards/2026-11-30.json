@@ -4,62 +4,60 @@
   "stage": "PROJECTED",
   "status": "projected_core",
   "verified": false,
-  "publishedAt": "2026-11-30T18:28:29-05:00",
+  "publishedAt": "2026-11-30T18:14:00-05:00",
   "core": [
     {
       "player": "Darren Raddysh",
       "team": "TOR",
       "matchup": "PHI@TOR",
-      "directRoute": "Projected PP1 right-side one-timer from above the left faceoff circle; scored this exact finishing action against Pittsburgh on Nov 28 from a McKenna-Tavares setup. Top defensive pair with Jake McCabe.",
+      "directRoute": "Top-pair defenseman; recent power-play one-timer from above the left faceoff circle on Nov 28, assisted by Gavin McKenna. Matches the chart's Toronto-D target.",
       "sourceIds": [
-        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-        "https://www.dailyfaceoff.com/starting-goalies/2026-11-30",
+        "user-upload:file_00000000e83081f5aade4520c4ed9329",
+        "https://www.nhl.com/news/philadelphia-flyers-toronto-maple-leafs-game-preview-november-30-2026",
         "https://www.nhl.com/news/toronto-maple-leafs-pittsburgh-penguins-game-recap-november-28-2026",
-        "https://breakawaystats.com/nhl/lineups/maple-leafs"
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-30"
       ],
       "gates": {
-        "G0": "Toronto attack against confirmed Dan Vladar (.875 season SV%, .865 November); Stolarz remains likely. Toronto's attack is the clearer goalie-target branch.",
-        "G1": "Compared all projected forwards and defensemen on both teams. Raddysh's recent one-timer finish, top-pair role and projected first-unit route separate from Matthews, Tavares, Marchenko and other Toronto finishers. The exact PP group is secondary-source projected, not officially confirmed.",
-        "G2": "Selected over Matthews because the demonstrated scorer-owned one-timer route and current setup chain are more specific than a generic top-line center role. This is not a star or season-goal ranking."
+        "G0": "Toronto attacks confirmed Dan Vladar (.875 season SV%, .865 November); Stolarz remains likely. The chart's Toronto-D target supports this position-specific lane.",
+        "G1": "Compared Toronto and Philadelphia forwards and defensemen. Raddysh's Nov 28 power-play one-timer, top-pair deployment and targeted D matchup beat Rielly's Nov 27 two-goal game and the Philadelphia LW/D challengers.",
+        "G2": "Selected as the strongest Toronto matchup survivor because the recent scorer-owned one-timer is specific, current and aligned with the chart's D target."
       }
     },
     {
-      "player": "Kyle Connor",
+      "player": "Gabriel Vilardi",
       "team": "WPG",
       "matchup": "CHI@WPG",
-      "directRoute": "Direct left-circle wrist-shot finish on Winnipeg's intact Connor-Scheifele-Vilardi top line; projected PP1 access. Morrissey's screened blue-line shot is the strongest defensive alternative.",
+      "directRoute": "Top-line right wing in the chart-targeted RW lane; four goals in five games, including a Nov 23 hat trick with a slot backhand and rush shot from the top of the right circle.",
       "sourceIds": [
-        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-        "https://www.dailyfaceoff.com/starting-goalies/2026-11-30",
-        "https://www.nhl.com/news/winnipeg-jets-boston-bruins-game-recap-november-25-2026-x3734",
-        "https://www.breakawaystats.com/nhl/lineups/jets"
+        "user-upload:file_00000000e83081f5aade4520c4ed9329",
+        "https://www.nhl.com/news/chicago-blackhawks-winnipeg-jets-game-preview-november-30-2026",
+        "https://www.nhl.com/news/utah-mammoth-winnipeg-jets-game-recap-november-23-2026",
+        "https://www.cbssports.com/nhl/players/2845693/gabriel-vilardi/game-log/",
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-30"
       ],
       "gates": {
-        "G0": "Winnipeg attacks likely Drew Commesso, with one NHL appearance this season; Skinner is likely for Winnipeg. Winnipeg's top line remains intact and Morrissey returns.",
-        "G1": "Compared all projected forwards and defensemen. Morrissey is the strongest defensive challenger after his screened high-glove point goal on Nov 25, but Connor's left-circle wrist-shot finish is a more direct scorer-owned route and he remains on the top line with Scheifele/Vilardi. Vilardi is the main interior-finisher challenger.",
-        "G2": "Retained over Morrissey and Vilardi because the direct left-circle finish is less dependent on a screen or secondary setup event."
+        "G0": "Winnipeg attacks likely Drew Commesso, who has one NHL appearance this season (.880 SV%); Skinner is likely and has been stronger recently. The chart identifies Winnipeg's RW and C lanes.",
+        "G1": "Compared the full Winnipeg forward and defense pool. Vilardi is the top-line RW in the targeted position, with four goals in five games and a recent hat trick plus a Nov 27 goal. Connor's four goals in five games remain a strong challenge, but he is the LW rather than the targeted RW; Scheifele is the C target but has fewer recent goals.",
+        "G2": "Selected over Connor and Scheifele because the positional matchup, top-line deployment and recent individual finishing sequence align in the same player."
       }
     },
     {
-      "player": "Lane Hutson",
-      "team": "MTL",
+      "player": "Vincent Trocheck",
+      "team": "UTA",
       "matchup": "MTL@UTA",
-      "directRoute": "First-pair, projected PP1 defenseman with a demonstrated direct-shot and give-and-go finishing route; scored twice against Carolina on Nov 19, including a left-post finish.",
+      "directRoute": "Top-line center in the chart-targeted Utah-C lane; six season goals and a three-game goal streak from Nov 19-22.",
       "sourceIds": [
-        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-        "https://www.nhl.com/news/nhl-status-report-news-and-notes-november-30-2026",
-        "https://www.dailyfaceoff.com/starting-goalies/2026-11-30",
-        "https://www.nhl.com/news/montreal-canadiens-carolina-hurricanes-game-recap-november-19-2026",
-        "https://breakawaystats.com/nhl/lineups/canadiens",
-        "https://www.gamedaytweets.com/lines",
+        "user-upload:file_00000000e83081f5aade4520c4ed9329",
+        "https://www.nhl.com/news/montreal-canadiens-utah-mammoth-game-preview-november-30-2026",
         "https://www.nhl.com/utah/news/utah-returns-home-to-host-montreal-game-preview-11-30-26",
-        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-        "https://www.edgehalla.com/nhl/goals/replay/2026020396-672-dmitri-simashev"
+        "https://www.nhl.com/news/nhl-on-tap-news-and-notes-november-30-2026",
+        "https://www.cbssports.com/nhl/players/1897806/vincent-trocheck/fantasy/",
+        "https://www.dailyfaceoff.com/starting-goalies/2026-11-30"
       ],
       "gates": {
-        "G0": "Both directions compared: Montreal attacks likely Vejmelka (.865 season, .843 November), while Utah attacks confirmed Fowler (.911 season, .890 last nine). Montreal's four-game skid is counterevidence, but Demidov returns and Utah is missing Cooley, Schmaltz, Sergachev and Marino. Utah's recent scoring run and Simashev's independent rush scoring remain live counterevidence; the goalie/roster combination still favors Montreal's attack.",
-        "G1": "Compared all projected forwards and defensemen on both sides. Hutson has a direct-shot and give-and-go/left-post finish in his Nov 19 two-goal game, first-pair role with Dobson, and projected PP1 route. The strongest Utah-side defensive challenger is Dmitri Simashev: six goals in 17 games since Oct 24, including a short-handed rush, a forecheck-turnover shot and an odd-man-rush finish. Simashev is first pair with Weegar, but his route requires a transition/turnover event against confirmed Fowler; Hutson's route is tied to the more vulnerable likely Vejmelka branch and the Montreal PP unit. Guenther remains a challenger; Cooley is day-to-day and omitted from the projected lineup, not officially ruled out, so his setup chain is uncertain rather than impossible.",
-        "G2": "Retained Hutson over Guenther and Simashev. Guenther's recent setup chain loses certainty because Cooley is day-to-day and not in the projected lineup. Simashev is a serious independent finisher but attacks the stronger goalie branch and relies more on transition/turnover opportunities. Hutson has the more direct route against the weaker goalie branch, with Montreal's top-six return and projected PP1 deployment."
+        "G0": "Utah attacks confirmed Jacob Fowler (.911 season SV%, .890 over his last nine). Montreal's Vejmelka branch is weaker, but Montreal has lost four straight and been outscored 14-3 in its last three; Utah has scored four or more in three straight and won four of its last six. The complete team-scoring environment favors Utah, with the chart's Utah-C matchup as additional evidence.",
+        "G1": "Compared both sides and all projected players. Trocheck is Utah's top-line center with six goals and a three-game goal streak Nov 19-22, matching the chart's #5 C GA/#2 C PP lane. Guenther and McBain were considered; Demidov is Montreal's targeted RW but returns after missing 25 games.",
+        "G2": "Selected as the strongest individual from Utah's attack side because the top-line center role and chart-targeted position align with a demonstrated recent scoring run."
       }
     }
   ],
@@ -68,19 +66,19 @@
       "player": "Darren Raddysh",
       "team": "TOR",
       "matchup": "PHI@TOR",
-      "directRoute": "Projected PP1 right-side one-timer from above the left faceoff circle; scored this exact finishing action against Pittsburgh on Nov 28 from a McKenna-Tavares setup. Top defensive pair with Jake McCabe."
+      "directRoute": "Top-pair defenseman; recent power-play one-timer from above the left faceoff circle on Nov 28, assisted by Gavin McKenna."
     },
     {
-      "player": "Kyle Connor",
+      "player": "Gabriel Vilardi",
       "team": "WPG",
       "matchup": "CHI@WPG",
-      "directRoute": "Direct left-circle wrist-shot finish on Winnipeg's intact Connor-Scheifele-Vilardi top line; projected PP1 access. Morrissey's screened blue-line shot is the strongest defensive alternative."
+      "directRoute": "Top-line right wing in the chart-targeted RW lane; four goals in five games, including a Nov 23 hat trick with a slot backhand and rush shot from the top of the right circle."
     },
     {
-      "player": "Lane Hutson",
-      "team": "MTL",
+      "player": "Vincent Trocheck",
+      "team": "UTA",
       "matchup": "MTL@UTA",
-      "directRoute": "First-pair, projected PP1 defenseman with a demonstrated direct-shot and give-and-go finishing route; scored twice against Carolina on Nov 19, including a left-post finish."
+      "directRoute": "Top-line center in the chart-targeted Utah-C lane; six season goals and a three-game goal streak from Nov 19-22."
     }
   ],
   "evaluated_players": [
@@ -305,5 +303,9 @@
     "No odds or sportsbook prices were used to select the Core.",
     "Cooley is day-to-day and omitted from the NHL.com projected lineup; he is not described as officially ruled out. Guenther's setup-chain uncertainty is therefore unresolved, not a confirmed scratch.",
     "Simashev's independent rush/turnover finishing route was compared against Hutson; Hutson remains the projected G1 survivor because Montreal has the more vulnerable goalie branch and the more direct PP/left-post route."
-  ]
+  ],
+  "chartEvidence": {
+    "source": "user-upload:file_00000000e83081f5aade4520c4ed9329",
+    "note": "Used as directional positional matchup evidence only; the underlying data source/methodology was not visible. Shot-attempt values were not treated as proof of scoring."
+  }
 }
