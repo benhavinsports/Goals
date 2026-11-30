@@ -2,112 +2,246 @@
   "date": "2026-11-30",
   "engine": "unrestricted-v3",
   "stage": "PROJECTED",
-  "status": "projected_core_partial",
+  "status": "projected_core",
   "verified": false,
-  "publishedAt": "2026-11-30T12:27:00-05:00",
+  "publishedAt": "2026-11-30T13:31:00-05:00",
   "core": [
+    {
+      "player": "Auston Matthews",
+      "team": "TOR",
+      "matchup": "PHI@TOR",
+      "playerId": null,
+      "gameId": null,
+      "directRoute": "Top-line center/direct release with Nick Paul and Jack Roslovic; Toronto attack against confirmed Dan Vladar. Matthews leads Toronto with 14 goals and 34 points.",
+      "sourceIds": [
+        "turn159926view2",
+        "turn159926view0",
+        "turn299333view0"
+      ],
+      "gates": {
+        "G0": "Toronto is the clearer attack side against confirmed Vladar (.875 season SV%, .865 in November); Stolarz is likely for Toronto (.907 season SV%). Toronto has points in three straight after its nine-game skid.",
+        "G1": "Compared all four Toronto lines and all four Philadelphia lines. Matthews owns the top-line center finishing role; Tavares/Nylander and Marchenko remain competing routes but do not displace his direct release ownership.",
+        "G2": "Selected as the clearest scorer-owned route in this environment, not because of name recognition. Top-line role and current Toronto scoring recovery align with the goalie-side environment."
+      }
+    },
     {
       "player": "Gabriel Vilardi",
       "team": "WPG",
       "matchup": "CHI@WPG",
       "playerId": null,
       "gameId": null,
-      "directRoute": "Interior receiving with Connor and Scheifele on top line and PP1.",
+      "directRoute": "Interior finisher on the Kyle Connor-Mark Scheifele top line; four goals and one assist over his last five appearances.",
       "sourceIds": [
-        "turn850923search12",
-        "turn850923search13",
-        "turn294116news50"
+        "turn159926view3",
+        "turn299333view1",
+        "turn159926view0",
+        "turn299333view0"
       ],
       "gates": {
-        "G0": "Chicago allows 3.7 goals/game; Commesso/Skinner projected, not confirmed. Winnipeg defense allows 3.2/game; Chicago PP productive.",
-        "G1": "Vilardi is interior finisher alongside Connor/Scheifele and on PP1; Perfetti/Barron/Mercer secondary. Scored and assisted Nov28.",
-        "G2": "Selected over Matthews, Pinto and Blake for repeated top-line/PP1 finishing ownership and recent finishing evidence."
+        "G0": "Winnipeg's attack is favored against Chicago's unresolved Commesso/Knight goalie branch. Skinner is likely for Winnipeg and has been strong recently, while Chicago is missing Bedard, Bertuzzi and Kane despite its strong November power play.",
+        "G1": "Compared all four Chicago and Winnipeg forward lines. Vilardi retains the distinct interior completion role between Connor and Scheifele; Connor's recent scoring and Scheifele's central creation were considered as competing routes.",
+        "G2": "Selected for direct top-line finishing ownership and current goal production within the stronger Winnipeg attack environment. Chicago goalie identity remains a monitored pregame branch."
       }
     },
     {
-      "player": "Cole Caufield",
-      "team": "MTL",
+      "player": "Logan Cooley",
+      "team": "UTA",
       "matchup": "MTL@UTA",
       "playerId": null,
       "gameId": null,
-      "directRoute": "Release finisher with Larkin/Slafkovsky; PP1 with Suzuki/Hutson.",
+      "directRoute": "Second-line center with Anders Lee and Dylan Guenther; first power-play unit. Scored twice in the latest game and leads Utah with 15 goals.",
       "sourceIds": [
-        "turn850923search3",
-        "turn850923search0",
-        "turn731995search2",
-        "turn731995search5"
+        "turn159926view1",
+        "turn159926view0",
+        "turn375717search1",
+        "turn375717news7"
       ],
       "gates": {
-        "G0": "Utah allows 3.6 goals/game; Vejmelka projected .865-.867 SV%. Fowler reported confirmed only by secondary sources.",
-        "G1": "Caufield's release role is clear on MTL line and PP1; Suzuki/Newhook/Larkin/Slafkovsky compete. Utah Keller/Cooley/Guenther counter.",
-        "G2": "Selected for explicit even-strength and PP1 finishing role against vulnerable projected Utah goalie/defense."
-      }
-    },
-    {
-      "player": "Matthew Knies",
-      "team": "CBJ",
-      "matchup": "CBJ@PIT",
-      "playerId": null,
-      "gameId": null,
-      "directRoute": "Interior receiving with Johnson/Del Bel Belluz; PP1 with Fantilli/Coyle/Werenski/Johnson.",
-      "sourceIds": [
-        "turn180067search5",
-        "turn180067search4",
-        "turn294116search3"
-      ],
-      "gates": {
-        "G0": "Pittsburgh goalie uncertain Murashov/Silovs; both defenses vulnerable but Columbus offense is weak. Talbot likely for CBJ.",
-        "G1": "Knies has interior receiving and PP1 role; Fantilli has self-created/top-line chance; Voronkov/Nichushkin and Coyle/Monahan compete.",
-        "G2": "Selected as Columbus's clearest designated interior finisher among its candidates; goalie uncertainty disclosed."
+        "G0": "Utah's attack is favored against Fowler's recent weaker form (.890 over his last nine) while Montreal is on a four-game losing streak and has scored two or fewer in four of its last five. Vejmelka is likely for Utah; Montreal's own attack is not carried forward despite his weaker season numbers.",
+        "G1": "Compared all four Montreal and Utah forward lines. Cooley's two-goal latest game and team-leading 15 goals give him the clearest current finishing ownership; Keller, Guenther and Crouse remain competing routes.",
+        "G2": "Selected as the distinct Utah finisher from this matchup, with the current attack direction and recent finishing ownership aligned."
       }
     }
   ],
   "survivors": [
     {
-      "player": "Shane Pinto",
-      "team": "OTT",
-      "matchup": "OTT@NSH",
-      "directRoute": "Central receiving from Batherson/Burakovsky; PP1"
-    },
-    {
-      "player": "Jackson Blake",
-      "team": "CAR",
-      "matchup": "CAR@NYR",
-      "directRoute": "Secondary-line receiving and PP rotation"
-    },
-    {
-      "player": "Matthew Knies",
-      "team": "CBJ",
-      "matchup": "CBJ@PIT",
-      "directRoute": "Interior receiving with Johnson/Del Bel Belluz; PP1"
-    },
-    {
       "player": "Auston Matthews",
       "team": "TOR",
       "matchup": "PHI@TOR",
-      "directRoute": "Top-line center and PP1 release"
+      "directRoute": "Top-line center/direct release with Nick Paul and Jack Roslovic."
     },
     {
       "player": "Gabriel Vilardi",
       "team": "WPG",
       "matchup": "CHI@WPG",
-      "directRoute": "Interior receiving with Connor/Scheifele; PP1"
+      "directRoute": "Interior finisher on the Connor-Scheifele top line; four goals and one assist in his last five."
     },
     {
-      "player": "Cole Caufield",
-      "team": "MTL",
+      "player": "Logan Cooley",
+      "team": "UTA",
       "matchup": "MTL@UTA",
-      "directRoute": "Release with Larkin/Slafkovsky; PP1"
+      "directRoute": "Second-line center with Lee/Guenther and PP1; two goals in the latest game, 15 goals leading Utah."
     }
   ],
-  "evaluated_players": null,
+  "evaluated_players": [
+    {
+      "matchup": "CAR@NYR",
+      "g1": "No survivor",
+      "players": [
+        "William Carrier",
+        "Sebastian Aho",
+        "Andrei Svechnikov",
+        "Taylor Hall",
+        "Mark Jankowski",
+        "Jackson Blake",
+        "Jordan Martinook",
+        "Jordan Staal",
+        "Seth Jarvis",
+        "Eric Robinson",
+        "Jesperi Kotkaniemi",
+        "Nicolas Deslauriers",
+        "Will Cuylle",
+        "Mika Zibanejad",
+        "Pavel Dorofeyev",
+        "Tye Kartye",
+        "J.T. Miller",
+        "Alexis Lafreniere",
+        "Eeli Tolvanen",
+        "Noah Laba",
+        "Jaroslav Chmelar",
+        "Taylor Raddysh",
+        "Max Sasson",
+        "Matt Rempe"
+      ]
+    },
+    {
+      "matchup": "CBJ@PIT",
+      "g1": "No survivor",
+      "players": [
+        "Valeri Nichushkin",
+        "Adam Fantilli",
+        "Dmitri Voronkov",
+        "Matthew Knies",
+        "Luca Del Bel Belluz",
+        "Kent Johnson",
+        "Sean Monahan",
+        "Charlie Coyle",
+        "Cole Sillinger",
+        "Mikael Pyyhtia",
+        "Isac Lundestrom",
+        "Jack Williams",
+        "Rickard Rakell",
+        "Sidney Crosby",
+        "Bryan Rust",
+        "Tommy Novak",
+        "Ben Kindel",
+        "Evgeni Malkin",
+        "Rutger McGroarty",
+        "Hendrix Lapierre",
+        "Ville Koivunen",
+        "Connor Dewar",
+        "Blake Lizotte",
+        "Atley Calvert"
+      ]
+    },
+    {
+      "matchup": "PHI@TOR",
+      "g1": "Auston Matthews",
+      "players": [
+        "Tyson Foerster",
+        "Christian Dvorak",
+        "Travis Konecny",
+        "Owen Tippett",
+        "Denver Barkey",
+        "Porter Martone",
+        "Michael Bunting",
+        "Noah Cates",
+        "Matvei Michkov",
+        "Trevor Zegras",
+        "Sean Couturier",
+        "Noel Acciari",
+        "Nick Paul",
+        "Auston Matthews",
+        "Jack Roslovic",
+        "Easton Cowan",
+        "John Tavares",
+        "William Nylander",
+        "Gavin McKenna",
+        "Colton Sissons",
+        "Kirill Marchenko",
+        "Dakota Joshua",
+        "Teddy Blueger",
+        "Brandon Duhaime"
+      ]
+    },
+    {
+      "matchup": "CHI@WPG",
+      "g1": "Gabriel Vilardi",
+      "players": [
+        "Teuvo Teravainen",
+        "Roman Kantserov",
+        "Anton Frondell",
+        "Oliver Moore",
+        "Frank Nazar",
+        "Ryan Donato",
+        "Dillon Boucher",
+        "Ryan Greene",
+        "Landon Slaggert",
+        "Cole Smith",
+        "Lucas Glendening",
+        "Andrew Mangiapane",
+        "Kyle Connor",
+        "Mark Scheifele",
+        "Gabriel Vilardi",
+        "Cole Perfetti",
+        "Morgan Barron",
+        "Dawson Mercer",
+        "Alex Iafallo",
+        "Adam Lowry",
+        "Viggo Bjorck",
+        "Cole Koepke",
+        "Brayden Yager",
+        "Tyrel Bauer"
+      ]
+    },
+    {
+      "matchup": "MTL@UTA",
+      "g1": "Logan Cooley",
+      "players": [
+        "Alex Newhook",
+        "Nick Suzuki",
+        "Jake Evans",
+        "Cole Caufield",
+        "Dylan Larkin",
+        "Juraj Slafkovsky",
+        "Zack Bolduc",
+        "Phillip Danault",
+        "Alexandre Texier",
+        "Florian Xhekaj",
+        "Oliver Kapanen",
+        "Owen Beck",
+        "Clayton Keller",
+        "Vincent Trocheck",
+        "Lawson Crouse",
+        "Anders Lee",
+        "Logan Cooley",
+        "Dylan Guenther",
+        "Jack McBain",
+        "Barrett Hayton",
+        "Kailer Yamamoto",
+        "Yegor Borikov",
+        "Kevin Stenlund",
+        "Daniil But"
+      ]
+    }
+  ],
   "grade": null,
   "limitations": [
-    "Projected only; 1 PM OTT@NSH not yet frozen at 12:27 ET.",
-    "Most goalie identities remain projections; Fowler secondary-reported only.",
-    "Official NHL detailed lineup source only available for OTT@NSH; remaining team lineups sourced from team/independent previews and prior-game combos.",
-    "Skater pool compared at line/role level; not every depth player has verified current goal-zone vs goalie-zone interaction.",
-    "No playerId/gameId because not verified.",
-    "G1 is not exhaustive at the full eligible-player and goal-zone comparison level; this is a provisional projected Core, not a completed full-slate certification."
+    "Projected only; not a confirmed card.",
+    "Ottawa-Nashville is excluded because its 13:00 ET puck drop passed without a saved Core leg; no post-start selection.",
+    "Carolina-New York and Columbus-Pittsburgh were evaluated but produced no individual survivor.",
+    "Chicago goalie branch remains unresolved between Commesso and Knight; Skinner is likely.",
+    "Stolarz and Vejmelka remain likely rather than confirmed; Vladar and Fowler are confirmed.",
+    "Player IDs and game IDs were not independently verified and remain null."
   ]
 }
