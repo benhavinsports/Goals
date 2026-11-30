@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "engine": "unrestricted-v3",
-  "updatedAt": "2026-11-30T18:12:00-05:00",
+  "updatedAt": "2026-11-30T18:28:29-05:00",
   "stage": "PROJECTED_ALL_SKATER_REVISION",
   "schedule": [
     {
@@ -64,7 +64,7 @@
     {
       "matchup": "MTL@UTA",
       "status": "MTL_ATTACK_SIDE",
-      "finding": "Both goalie branches compared. Vejmelka is the more vulnerable current target (.865 season, .843 November) versus Fowler (.911 season, .890 over his last nine). Montreal's four-game skid and low recent scoring were considered, not ignored; however Demidov returns after 25 games, the Montreal top six is restored, and Utah is missing Sergachev, Marino, Schmaltz and Cooley. Utah's recent 4+ goal run is materially weakened by Cooley's official absence; his setup role was involved in Guenther's most recent goal."
+      "finding": "Both goalie directions compared. Vejmelka is likely (.865 season, .843 November) and Fowler is confirmed (.911 season, .890 last nine). Montreal's four-game skid and low recent scoring remain counterevidence, but Demidov returns after 25 games and Utah is missing Cooley, Schmaltz, Sergachev and Marino. Utah's 4+ goal run and Simashev's independent rush scoring are live counterevidence; the weaker Vejmelka branch and Montreal's restored top six still favor Montreal's attack."
     }
   ],
   "G1": [
@@ -102,7 +102,7 @@
       "matchup": "MTL@UTA",
       "status": "SURVIVOR",
       "survivor": "Lane Hutson",
-      "comparison": "Full projected forward and defense pools compared. Montreal's restored top-six personnel and the weaker Vejmelka branch favor the Montreal attack. Hutson is the strongest individual finisher: his Nov 19 two-goal performance included a direct shot and a give-and-go finished at the left post; he remains on Montreal's first defensive pair and projected PP1. Guenther is the principal Utah challenger, but his most recent goal was assisted by Cooley, who is officially out, and Guenther has not scored in his last two games. Caufield remains a shooter challenger but has no goal in his last five appearances. Hutson's route is more directly supported by a demonstrated finishing sequence against the more vulnerable goalie branch."
+      "comparison": "Full projected forward and defense pools compared. Hutson is the G1 survivor after direct shot and give-and-go/left-post finishes in his Nov 19 two-goal game, first-pair deployment with Dobson, and projected PP1 access against likely Vejmelka. The strongest challenger is Utah defenseman Dmitri Simashev: six goals in 17 games since Oct 24, including short-handed rush, forecheck-turnover and odd-man-rush finishes; he is projected first pair with Weegar. Simashev's route is independent but requires transition/turnover opportunities against confirmed Fowler, the stronger goalie branch. Guenther remains a challenger; Cooley is day-to-day and absent from the projected lineup, not officially ruled out, so his recent Cooley-assisted goal route is uncertain rather than impossible. Hutson's route has the clearer goalie-specific and special-teams alignment."
     }
   ],
   "G2": {
@@ -135,6 +135,14 @@
       {
         "player": "CAR@NYR and CBJ@PIT candidates",
         "reason": "All projected defensemen and forwards considered; no individual route separated from the matchup's competing goalie and personnel context."
+      },
+      {
+        "player": "Dmitri Simashev",
+        "reason": "Serious Utah-side challenger with six goals in 17 games since Oct 24, including short-handed rush, forecheck-turnover and odd-man-rush finishes. Hutson retains the matchup survivor because Montreal attacks the more vulnerable likely Vejmelka branch, while Simashev attacks confirmed Fowler and needs a transition/turnover opportunity."
+      },
+      {
+        "player": "Logan Cooley",
+        "reason": "Day-to-day and omitted from the NHL.com projected lineup; not described as officially ruled out. Guenther's Cooley-assisted setup chain is uncertain, not conclusively unavailable."
       }
     ],
     "rationale": "Collective comparison of the three available G1 survivors. Raddysh has the most specific repeatable PP finishing action against the clearest weak goalie in Toronto's matchup. Connor retains a direct left-circle finish against an inexperienced likely starter. Hutson has the stronger Montreal-side goalie target and a demonstrated independent finishing route, while Guenther's recent setup chain lost Cooley. Three different games; projected selections only."
@@ -414,6 +422,31 @@
     {
       "url": "https://www.nhl.com/news/toronto-maple-leafs-pittsburgh-penguins-game-recap-november-28-2026",
       "retrievedAt": "2026-11-30T18:12:00-05:00"
+    },
+    {
+      "url": "https://www.nhl.com/utah/news/utah-returns-home-to-host-montreal-game-preview-11-30-26",
+      "retrievedAt": "2026-11-30T18:28:29-05:00",
+      "publishedAt": "2026-11-30"
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "retrievedAt": "2026-11-30T18:28:29-05:00",
+      "publishedAt": "2026-11-30"
+    },
+    {
+      "url": "https://www.edgehalla.com/nhl/goals/replay/2026020396-672-dmitri-simashev",
+      "retrievedAt": "2026-11-30T18:28:29-05:00",
+      "publishedAt": "2026-11-25"
+    },
+    {
+      "url": "https://www.edgehalla.com/nhl/goals/replay/2026020346-842-dmitri-simashev",
+      "retrievedAt": "2026-11-30T18:28:29-05:00",
+      "publishedAt": "2026-11-18"
+    },
+    {
+      "url": "https://www.edgehalla.com/nhl/goals/replay/2026020296-936-dmitri-simashev",
+      "retrievedAt": "2026-11-30T18:28:29-05:00",
+      "publishedAt": "2026-11-11"
     }
   ],
   "limitations": [
@@ -423,9 +456,11 @@
     "Bussi, Stolarz, Commesso and Skinner remain likely in the Daily Faceoff snapshot; Korpisalo, Talbot, Murashov, Vladar, Fowler and Vejmelka are listed confirmed. Recheck before each relevant puck drop.",
     "Power-play assignments used for Raddysh and Hutson are projected from secondary lineup reporting, not confirmed by NHL.com.",
     "Player IDs and game IDs remain unverified; names are used as display labels.",
-    "No odds or sportsbook prices were used to select the Core."
+    "No odds or sportsbook prices were used to select the Core.",
+    "Cooley is day-to-day and absent from the projected lineup, not officially ruled out.",
+    "Dmitri Simashev was explicitly compared against Hutson: his six-goal/17-game run and independent rush/turnover routes make him a serious G1 challenger, but Hutson retains the projected survivor based on the weaker Vejmelka branch and PP/left-post route."
   ],
-  "stageNote": "18:12 ET all-skater revision: completed the missing defenseman comparison using the official NHL projected pairings, then challenged the prior Matthews/Guenther selections against Raddysh and Hutson. G0 now favors Montreal's attack against the weaker Vejmelka branch after considering Demidov's return and Utah's unavailable personnel. G1 survivors are Raddysh, Connor and Hutson. G2 selects those three. Projected only; final warmups and goalie checks remain before freeze.",
+  "stageNote": "18:28 ET challenger audit: added Dmitri Simashev as a serious Utah-side G1 challenger after Utah's official preview highlighted six goals in 17 games and NHL EDGE goal replays showed rush/turnover finishes. Corrected Cooley status to day-to-day and omitted from projected lineup, not officially ruled out. Hutson remains projected G1 survivor because Montreal attacks the more vulnerable likely Vejmelka branch and Hutson has a direct shot/left-post route with projected PP1 access. Core remains Raddysh/Connor/Hutson pending warmup confirmations.",
   "officialScheduleVerified": true,
   "unfinished_matchups": [
     {
