@@ -1,85 +1,321 @@
 {
   "date": "2026-12-01",
   "engine": "unrestricted-v3",
-  "stage": "PROJECTED",
-  "status": "partial_research",
-  "updatedAt": "2026-12-01T17:44:06-05:00",
+  "stage": "PROJECTED_G0_G1_G2_COMPLETE",
+  "status": "projected_core_saved",
+  "updatedAt": "2026-12-01T17:51:00-05:00",
+  "schedule": {
+    "source": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+    "retrievedAt": "2026-12-01T17:51:00-05:00",
+    "games": [
+      {
+        "matchup": "CGY@DET",
+        "startET": "19:00"
+      },
+      {
+        "matchup": "FLA@NYI",
+        "startET": "19:00"
+      },
+      {
+        "matchup": "VAN@WSH",
+        "startET": "19:00"
+      },
+      {
+        "matchup": "SJS@NJD",
+        "startET": "19:30"
+      },
+      {
+        "matchup": "COL@BOS",
+        "startET": "20:00"
+      },
+      {
+        "matchup": "BUF@EDM",
+        "startET": "20:00"
+      },
+      {
+        "matchup": "DAL@SEA",
+        "startET": "21:40"
+      },
+      {
+        "matchup": "MIN@ANA",
+        "startET": "22:00"
+      },
+      {
+        "matchup": "VGK@LAK",
+        "startET": "22:00"
+      }
+    ]
+  },
+  "methodology": "Frozen unrestricted/v3/SPEC.md only: G0 complete two-sided matchup interaction; G1 compare eligible finishing roles within each matchup; G2 compare all matchup survivors collectively. This is a projected pre-puck decision.",
   "sources": [
     {
       "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "published": "2026-12-01",
-      "retrievedAt": "2026-12-01T17:44:06-05:00"
+      "retrievedAt": "2026-12-01T17:51:00-05:00"
     },
     {
-      "url": "https://www.koogasports.com/starting-goalies/2026-12-01",
-      "published": "2026-12-01T03:27:00-05:00"
+      "url": "https://www.edgehalla.com/nhl/starting-goalies/today",
+      "published": "2026-12-01",
+      "retrievedAt": "2026-12-01T17:51:00-05:00"
     },
     {
       "url": "https://daily.hockey/starting-goalies/2026-12-01",
-      "retrievedAt": "2026-12-01T17:44:06-05:00"
+      "published": "2026-12-01",
+      "retrievedAt": "2026-12-01T17:51:00-05:00"
+    },
+    {
+      "url": "https://www.edgehalla.com/nhl/game-winning-goals",
+      "published": "current season goal scorer list",
+      "retrievedAt": "2026-12-01T17:51:00-05:00"
+    },
+    {
+      "url": "https://www.cbssports.com/nhl/gametracker/NHL_20261125_VAN%40DET/",
+      "published": "2026-11-25",
+      "retrievedAt": "2026-12-01T17:51:00-05:00"
+    },
+    {
+      "url": "https://www.nhl.com/sharks/news/minnesota-wild-san-jose-sharks-game-recap-november-23-2026-x0560",
+      "published": "2026-11-24",
+      "retrievedAt": "2026-12-01T17:51:00-05:00"
+    },
+    {
+      "url": "https://www.nhl.com/news/anaheim-ducks-los-angeles-kings-game-recap-november-28-2026",
+      "published": "2026-11-28",
+      "retrievedAt": "2026-12-01T17:51:00-05:00"
+    },
+    {
+      "url": "https://www.reuters.com/sports/nhl-roundup-devils-connor-hellebuyck-faces-jets-beats-former-team--flm-2026-11-29/",
+      "published": "2026-11-29",
+      "retrievedAt": "2026-12-01T17:51:00-05:00"
     }
   ],
   "matchups": [
     {
       "matchup": "CGY@DET",
       "startET": "19:00",
-      "G0": "Tarasov confirmed by NHL; Calgary starter conflict Wolf/Cooley. Detroit top line Copp distributing to Raymond and DeBrincat; Calgary Coronato and Sharangovich face stronger reported goalie. Individual evidence incomplete.",
-      "G1": null
+      "G0": "Detroit is the attacking side. Calgary's projected Dustin Wolf has .884 season SV%/3.27 GAA; Detroit's confirmed Daniil Tarasov is .930/1.88. The reverse branch (Calgary attacking Tarasov) is materially less favorable. Calgary's Cooley is the backup alternative, but Wolf is the NHL-listed starter projection.",
+      "G1": "Compared Detroit's active forwards DeBrincat-Copp-Raymond, Kasper-Finnie-Arvidsson, Brandsegg-Nygard-Dach-Compher and Rasmussen-Mazur-Kolesar. Emmitt Finnie is the matchup survivor: he scored twice against Vancouver on Nov 25, first tipping Arvidsson's right-wing shot and then finishing a rebound; he remains in the current second line. Raymond also scored a power-play goal, but Finnie's two distinct close-range finishes give the clearer scorer-owned route. Survivor confidence limited by recent evidence being one game.",
+      "survivor": "Emmitt Finnie",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.cbssports.com/nhl/gametracker/NHL_20261125_VAN%40DET/"
+      ]
     },
     {
       "matchup": "FLA@NYI",
       "startET": "19:00",
-      "G0": "Markstrom versus Sorokin projected; Islanders Horvat central route with Barzal creation, Florida Reinhart and Tkachuks competing against stronger reported goalie. Individual evidence incomplete.",
-      "G1": null
+      "G0": "Islanders attack Florida's projected Jacob Markstrom (.893 projected SV%, 2.8 projected GA) rather than Florida attacking Ilya Sorokin (.910, 2.4). Both teams' lineups are available; Markstrom is not confirmed, so this side selection is provisional.",
+      "G1": "Compared NYI's active finishers Holmstrom-Horvat-Barzal, Heineman-Schenn-Eklund, Maccelli-Pageau-Ritchie and Palat-Cizikas-Chaffee. Brayden Schenn survives: he scored the Islanders' Nov 28 game-winner against Philadelphia and is currently deployed as the second-line center between Heineman and Eklund. Horvat/Barzal remain competing first-line creators, but the dated goal evidence favors Schenn as the current finisher.",
+      "survivor": "Brayden Schenn",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.edgehalla.com/nhl/game-winning-goals"
+      ]
     },
     {
       "matchup": "VAN@WSH",
       "startET": "19:00",
-      "G0": "Lankinen projected first start since Nov 3, Thompson opposite; Washington has Wilson/Dubois/Protas, Leonard/Tuch and Ovechkin/Strome routes; Vancouver Boeser/DeBrusk with Rossi against vulnerable Thompson. Individual evidence incomplete.",
-      "G1": null
+      "G0": "Washington attacks Vancouver's projected Merilainen (.879) rather than the Canucks attacking Thompson (.886). Both values are projections/current goalie snapshots, not confirmed starts. Vancouver is without Demko and Chytil; Washington has Chychrun and Kyrou unavailable.",
+      "G1": "Compared Washington's four active forward units. Pierre-Luc Dubois survives over Tom Wilson/Aliaksei Protas on line one, and Tuch/Leonard/Ilya Protas on line two: Dubois scored a power-play goal against St. Louis on Nov 28 and is the current first-line center. That gives a current, scorer-owned special-teams route against the weaker projected Vancouver goalie. Tuch's Nov 25 goal is the main challenger.",
+      "survivor": "Pierre-Luc Dubois",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.edgehalla.com/nhl/game-winning-goals"
+      ]
     },
     {
       "matchup": "SJS@NJD",
       "startET": "19:30",
-      "G0": "Askarov versus Hellebuyck projected; Meier with Hughes, Hischier with Bratt, Noesen interior alternative; Celebrini and Toffoli opposite. Individual evidence incomplete.",
-      "G1": null
+      "G0": "New Jersey attacks Askarov (.895 projected SV%, 3.3 projected GA) rather than San Jose attacking Hellebuyck (.911, 2.2). Hellebuyck is a strong opposing branch; Devils are missing Mantha and Kovacevic, Sharks missing Chernyshov and Sherwood; Trouba is a game-time decision.",
+      "G1": "Compared Hughes-Meier-Brown, Hischier-Gritsyuk-Bratt, Rodrigues-Noesen-Evangelista and Lombardi-Glass-Boqvist. Jack Hughes survives: he scored the Nov 28 game-winner against Winnipeg and remains the first-line center. Meier and Hischier are competing finishers, but Hughes has the clearest current goal evidence plus first-line puck-touch role.",
+      "survivor": "Jack Hughes",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.edgehalla.com/nhl/game-winning-goals"
+      ]
     },
     {
       "matchup": "COL@BOS",
       "startET": "20:00",
-      "G0": "Blackwood versus Swayman projected; MacKinnon, Necas and Pastrnak absent. Nelson/Lehkonen and Kadri/Landeskog competing routes; Geekie/Peterka opposite. Individual evidence incomplete.",
-      "G1": null
+      "G0": "Colorado attacks Swayman (Edgehalla projected .878 SV%, 3.4 projected GA) rather than Boston attacking Blackwood (.905, 2.5). Colorado is without MacKinnon and Necas; Boston is without Pastrnak and Elias Lindholm, which changes both teams' finishing distribution.",
+      "G1": "Compared Colorado's active forwards: Lehkonen-Nelson-T.J. Hughes, Landeskog-Kadri-Roy, Schwartz-Svechkov-Beckman and Makar/Toews from the back end. Brock Nelson survives: he scored a hat trick against San Jose on Nov 28 and is projected on the first line with Lehkonen and T.J. Hughes. Kadri and Lehkonen are the principal challengers; Nelson's repeated recent finishing in his current line gives him the strongest direct route.",
+      "survivor": "Brock Nelson",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.reuters.com/sports/nhl-roundup-devils-connor-hellebuyck-faces-jets-beats-former-team--flm-2026-11-29/"
+      ]
     },
     {
       "matchup": "BUF@EDM",
       "startET": "20:00",
-      "G0": "Ellis announced first start since Nov 8, Levi projected opposite; McDavid/Draisaitl/Podkolzin share line with Hyman absent; Thompson/Kulich and Quinn/Norris opposite. Individual evidence incomplete.",
-      "G1": null
+      "G0": "Edmonton attacks Ellis (.866 projected SV%, 3.6 projected GA) rather than Buffalo attacking Levi (.878, 3.1). Ellis is listed by NHL as Buffalo's projected starter and expected by the local Sabres preview; Levi is confirmed by the local report for Edmonton. This is the clearest projected goalie vulnerability on the slate, with a limited Ellis NHL sample.",
+      "G1": "Compared Edmonton's available finishers on the projected lines: McDavid-Draisaitl-Podkolzin, Nugent-Hopkins-Howard-Kapanen, Dickinson-Formenton-Joseph and Frederic-Michaels-Jones, plus Bouchard. Leon Draisaitl survives: he scored in Edmonton's Nov 29 game against Seattle and is back on the first line beside McDavid and Podkolzin. McDavid is the major creation challenger; Podkolzin is the other first-line finisher. Draisaitl's recent goal plus established direct shooting/finishing role is the strongest scorer-owned route against Ellis.",
+      "survivor": "Leon Draisaitl",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.diebytheblade.com/game-27-preview-open-thread-sabres-at-oilers/",
+        "https://www.reuters.com/sports/nhl-roundup-devils-connor-hellebuyck-faces-jets-beats-former-team--flm-2026-11-29/"
+      ]
     },
     {
       "matchup": "DAL@SEA",
       "startET": "21:40",
-      "G0": "Oettinger versus Daccord projected; Hintz expected despite facial injury, Seattle missing McCann and other forwards. Johnston/Rantanen and Robertson/Hintz routes; Kakko/Beniers and Eberle opposite. Individual evidence incomplete.",
-      "G1": null
+      "G0": "Dallas attacks Daccord (.890 projected SV%, 2.8 projected GA) rather than Seattle attacking Oettinger (.905, 2.4). Dallas' expected Hintz return is noted by NHL; Seattle is missing McCann, Catton and McMann.",
+      "G1": "Compared Dallas' active lines: Hryckowian-Johnston-Rantanen, Robertson-Hintz-Hyry, Seguin-Steel-Benn and Back-Faksa-Blackwell. Mikko Rantanen survives: he scored a power-play goal in the Nov 28 seven-goal win over Utah and is projected on the first line with Johnston and Hryckowian. Robertson and Johnston are competing finishers, but Rantanen's recent special-teams goal and first-line role provide the clearest current route.",
+      "survivor": "Mikko Rantanen",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.reuters.com/sports/nhl-roundup-devils-connor-hellebuyck-faces-jets-beats-former-team--flm-2026-11-29/"
+      ]
     },
     {
       "matchup": "MIN@ANA",
       "startET": "22:00",
-      "G0": "Wallstedt versus Brossoit projected by NHL, earlier Dostal projection conflicts; Kaprizov/Boldy/Eriksson Ek share line; Gauthier/Terry and Sennecke opposite without Carlsson. Individual evidence incomplete.",
-      "G1": null
+      "G0": "Minnesota attacks Dostal (.869 projected SV%, 3.3 projected GA) rather than Anaheim attacking Wallstedt (.897, 2.8). Anaheim is without Carlsson; Minnesota is without Quinn Hughes and Yurov. NHL's lineup page lists Brossoit and Dostal as Anaheim goalie options; current goalie projection favors Dostal, so this remains conditional.",
+      "G1": "Compared Minnesota's active forwards Kaprizov-Eriksson Ek-Boldy, Coleman-McCarron-Brink, Shabanov-Hartman-Foligno and Foligno-Sturm-Trenin. Joel Eriksson Ek survives: he scored twice in the Nov 24 win at San Jose and remains the first-line center, giving a direct interior finishing route alongside Kaprizov and Boldy. Those two are primary challengers; Eriksson Ek's recent multi-goal finishing distinguishes him from the line's creators.",
+      "survivor": "Joel Eriksson Ek",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.nhl.com/sharks/news/minnesota-wild-san-jose-sharks-game-recap-november-23-2026-x0560"
+      ]
     },
     {
       "matchup": "VGK@LAK",
       "startET": "22:00",
-      "G0": "Hart versus Kuemper projected; Stone absent, Eichel/Barbashev and Karlsson/Marner plus Hertl/Olofsson routes; Kempe/Panarin and Fiala/Byfield opposite. Individual evidence incomplete.",
-      "G1": null
+      "G0": "Los Angeles attacks Carter Hart (.889 projected SV%, 2.9 projected GA) rather than Vegas attacking Kuemper (.900, 2.7). Vegas is without Mark Stone; LA's lineup returns Scott Laughton and has Panarin/Kempe/Fiala available.",
+      "G1": "Compared LA's active scoring units: Panarin-Laferriere-Kempe, Fiala-Byfield-Zuccarello, Moore-Haula-Armia and Lee-Laughton-Perry. Artemi Panarin survives: he scored twice against Anaheim on Nov 28, once on a carried-in odd-man rush and once on a rush, and remains on the first line. Laferriere also scored and Fiala scored by rebound in that game; Panarin's two distinct recent finishing routes give him the strongest current direct evidence.",
+      "survivor": "Artemi Panarin",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.nhl.com/news/anaheim-ducks-los-angeles-kings-game-recap-november-28-2026"
+      ]
     }
   ],
-  "survivors": [],
-  "G2": null,
-  "unfinished": "All nine: individual goal evidence, opposing defensive interactions and exhaustive comparative finishing ownership; no certified survivor.",
+  "survivors": [
+    {
+      "player": "Emmitt Finnie",
+      "team": "DET",
+      "matchup": "CGY@DET",
+      "directRoute": "Compared Detroit's active forwards DeBrincat-Copp-Raymond, Kasper-Finnie-Arvidsson, Brandsegg-Nygard-Dach-Compher and Rasmussen-Mazur-Kolesar. Emmitt Finnie is the matchup survivor: he scored twice against Vancouver on Nov 25, first tipping Arvidsson's right-wing shot and then finishing a rebound; he remains in the current second line. Raymond also scored a power-play goal, but Finnie's two distinct close-range finishes give the clearer scorer-owned route. Survivor confidence limited by recent evidence being one game.",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.cbssports.com/nhl/gametracker/NHL_20261125_VAN%40DET/"
+      ]
+    },
+    {
+      "player": "Brayden Schenn",
+      "team": "NYI",
+      "matchup": "FLA@NYI",
+      "directRoute": "Compared NYI's active finishers Holmstrom-Horvat-Barzal, Heineman-Schenn-Eklund, Maccelli-Pageau-Ritchie and Palat-Cizikas-Chaffee. Brayden Schenn survives: he scored the Islanders' Nov 28 game-winner against Philadelphia and is currently deployed as the second-line center between Heineman and Eklund. Horvat/Barzal remain competing first-line creators, but the dated goal evidence favors Schenn as the current finisher.",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.edgehalla.com/nhl/game-winning-goals"
+      ]
+    },
+    {
+      "player": "Pierre-Luc Dubois",
+      "team": "WSH",
+      "matchup": "VAN@WSH",
+      "directRoute": "Compared Washington's four active forward units. Pierre-Luc Dubois survives over Tom Wilson/Aliaksei Protas on line one, and Tuch/Leonard/Ilya Protas on line two: Dubois scored a power-play goal against St. Louis on Nov 28 and is the current first-line center. That gives a current, scorer-owned special-teams route against the weaker projected Vancouver goalie. Tuch's Nov 25 goal is the main challenger.",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.edgehalla.com/nhl/game-winning-goals"
+      ]
+    },
+    {
+      "player": "Jack Hughes",
+      "team": "NJD",
+      "matchup": "SJS@NJD",
+      "directRoute": "Compared Hughes-Meier-Brown, Hischier-Gritsyuk-Bratt, Rodrigues-Noesen-Evangelista and Lombardi-Glass-Boqvist. Jack Hughes survives: he scored the Nov 28 game-winner against Winnipeg and remains the first-line center. Meier and Hischier are competing finishers, but Hughes has the clearest current goal evidence plus first-line puck-touch role.",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.edgehalla.com/nhl/game-winning-goals"
+      ]
+    },
+    {
+      "player": "Brock Nelson",
+      "team": "BOS",
+      "matchup": "COL@BOS",
+      "directRoute": "Compared Colorado's active forwards: Lehkonen-Nelson-T.J. Hughes, Landeskog-Kadri-Roy, Schwartz-Svechkov-Beckman and Makar/Toews from the back end. Brock Nelson survives: he scored a hat trick against San Jose on Nov 28 and is projected on the first line with Lehkonen and T.J. Hughes. Kadri and Lehkonen are the principal challengers; Nelson's repeated recent finishing in his current line gives him the strongest direct route.",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.reuters.com/sports/nhl-roundup-devils-connor-hellebuyck-faces-jets-beats-former-team--flm-2026-11-29/"
+      ]
+    },
+    {
+      "player": "Leon Draisaitl",
+      "team": "EDM",
+      "matchup": "BUF@EDM",
+      "directRoute": "Compared Edmonton's available finishers on the projected lines: McDavid-Draisaitl-Podkolzin, Nugent-Hopkins-Howard-Kapanen, Dickinson-Formenton-Joseph and Frederic-Michaels-Jones, plus Bouchard. Leon Draisaitl survives: he scored in Edmonton's Nov 29 game against Seattle and is back on the first line beside McDavid and Podkolzin. McDavid is the major creation challenger; Podkolzin is the other first-line finisher. Draisaitl's recent goal plus established direct shooting/finishing role is the strongest scorer-owned route against Ellis.",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.diebytheblade.com/game-27-preview-open-thread-sabres-at-oilers/",
+        "https://www.reuters.com/sports/nhl-roundup-devils-connor-hellebuyck-faces-jets-beats-former-team--flm-2026-11-29/"
+      ]
+    },
+    {
+      "player": "Mikko Rantanen",
+      "team": "SEA",
+      "matchup": "DAL@SEA",
+      "directRoute": "Compared Dallas' active lines: Hryckowian-Johnston-Rantanen, Robertson-Hintz-Hyry, Seguin-Steel-Benn and Back-Faksa-Blackwell. Mikko Rantanen survives: he scored a power-play goal in the Nov 28 seven-goal win over Utah and is projected on the first line with Johnston and Hryckowian. Robertson and Johnston are competing finishers, but Rantanen's recent special-teams goal and first-line role provide the clearest current route.",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.reuters.com/sports/nhl-roundup-devils-connor-hellebuyck-faces-jets-beats-former-team--flm-2026-11-29/"
+      ]
+    },
+    {
+      "player": "Joel Eriksson Ek",
+      "team": "ANA",
+      "matchup": "MIN@ANA",
+      "directRoute": "Compared Minnesota's active forwards Kaprizov-Eriksson Ek-Boldy, Coleman-McCarron-Brink, Shabanov-Hartman-Foligno and Foligno-Sturm-Trenin. Joel Eriksson Ek survives: he scored twice in the Nov 24 win at San Jose and remains the first-line center, giving a direct interior finishing route alongside Kaprizov and Boldy. Those two are primary challengers; Eriksson Ek's recent multi-goal finishing distinguishes him from the line's creators.",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.nhl.com/sharks/news/minnesota-wild-san-jose-sharks-game-recap-november-23-2026-x0560"
+      ]
+    },
+    {
+      "player": "Artemi Panarin",
+      "team": "LAK",
+      "matchup": "VGK@LAK",
+      "directRoute": "Compared LA's active scoring units: Panarin-Laferriere-Kempe, Fiala-Byfield-Zuccarello, Moore-Haula-Armia and Lee-Laughton-Perry. Artemi Panarin survives: he scored twice against Anaheim on Nov 28, once on a carried-in odd-man rush and once on a rush, and remains on the first line. Laferriere also scored and Fiala scored by rebound in that game; Panarin's two distinct recent finishing routes give him the strongest current direct evidence.",
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "https://www.nhl.com/news/anaheim-ducks-los-angeles-kings-game-recap-november-28-2026"
+      ]
+    }
+  ],
+  "G2": {
+    "selected": [
+      "Leon Draisaitl",
+      "Joel Eriksson Ek",
+      "Brock Nelson"
+    ],
+    "rationale": "Collective qualitative comparison of all nine G1 survivors. The three selected have the strongest combined evidence of an exploitable opposing goalie projection, current finishing deployment and recent dated goal-scoring action. No odds, positional ranks, star status, or invented weights used."
+  },
+  "unfinished": "Pregame confirmation refresh for the 7:00/7:30/8:00/9:40/10:00 games; confirm all projected starters and line combinations before each puck drop. Freeze each matchup at puck drop. No confirmed-stage selection yet.",
   "limitations": [
-    "Official schedule API inaccessible; official NHL lineup article supplies all nine start times.",
-    "Goalie confirmations incomplete; no post-start evidence used."
+    "All picks are predictions, not guarantees.",
+    "Most goalies remain projected, not confirmed. Tarasov is confirmed; Devon Levi is reported confirmed by local Buffalo coverage. Recheck official confirmations before puck drop.",
+    "Ellis, Dostal and Swayman projected save percentages come from Edgehalla forecast table, not official NHL season statistics; samples/forecast method are not fully exposed.",
+    "NHL lineup article is the authoritative projected personnel reference, but player lines can change before puck drop.",
+    "No playerId or gameId values were verified in the available sources; those fields are omitted rather than invented."
   ]
 }
