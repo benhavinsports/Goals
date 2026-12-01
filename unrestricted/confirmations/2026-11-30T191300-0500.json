@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-30",
+  "checkedAt": "2026-11-30T19:13:00-05:00",
+  "recordType": "pregame-warmup-continuation",
+  "priorRecord": "unrestricted/confirmations/2026-11-30T185841-0500.json",
+  "authoritativeCard": "unrestricted/cards/2026-11-30.json",
+  "corePreserved": [
+    "Darren Raddysh",
+    "Gabriel Vilardi",
+    "Matthew Knies"
+  ],
+  "replacements": [],
+  "fullyConfirmed": false,
+  "gameStatus": {
+    "CBJ@PIT": {
+      "freezeET": "19:00",
+      "status": "FROZEN",
+      "note": "No post-start evidence admitted. No retroactive replacement."
+    },
+    "PHI@TOR": {
+      "freezeET": "19:30",
+      "status": "OPEN_AT_CHECK",
+      "goalie": "Flyers Dan Vladar reported in starter's net; Toronto Bobrovsky reported as starter in warmup, correcting prior Stolarz expectation. Toronto goalie is not the opposing goalie for Raddysh's G0 route.",
+      "raddysh": "Warmup line report retains Raddysh with McCabe. Active appearance is supported by warmup deployment; no material G0/G1/G2 change identified."
+    },
+    "CHI@WPG": {
+      "freezeET": "19:30",
+      "status": "OPEN_AT_CHECK",
+      "goalie": "Stuart Skinner taking warmup shots in starter's net; Chicago Drew Commesso remains projected, not independently warmup-confirmed in sources checked.",
+      "vilardi": "Connor-Scheifele-Vilardi confirmed at morning skate and in NHL projected lineup; no independent final warmup participation report found by 19:13 ET."
+    },
+    "MTL@UTA": {
+      "freezeET": "21:30",
+      "status": "OPEN",
+      "goalie": "Jacob Fowler reported as Montreal starter; Karel Vejmelka first goalie off for Utah, expected starter."
+    }
+  },
+  "playerChecks": {
+    "Matthew Knies (CBJ)": "Projected second line with Del Bel Belluz and Kent Johnson, PP1 per lineup report. CBJ@PIT frozen at 19:00 ET; no post-start verification or replacement.",
+    "Darren Raddysh (TOR)": "Warmup line report retains Raddysh with McCabe. Opposing goalie Dan Vladar in starter's net. No demonstrated G0/G1/G2 change.",
+    "Gabriel Vilardi (WPG)": "Morning skate and NHL lineup report retain first line with Connor and Scheifele. Final individual warmup participation not independently verified by 19:13 ET.",
+    "Bryan Rust (PIT)": "Activated from IR and projected on Crosby-Rakell line after full-contact morning skate; final participation not independently confirmed before the 19:00 freeze in sources checked.",
+    "Rickard Rakell (PIT)": "Projected with Crosby-Rust after full-contact morning skate; final participation not independently confirmed before the 19:00 freeze in sources checked."
+  },
+  "decision": "No source-supported material pregame change to G0, G1 or G2 was established for the saved Core. Preserve the projected Core. Do not retroactively revise CBJ@PIT. Continue only pre-puck checks for the 19:30 and 21:30 games.",
+  "sources": [
+    "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+    "https://www.gamedaytweets.com/lines",
+    "https://www.gamedaytweets.com/goalies",
+    "https://www.dailyfaceoff.com/starting-goalies/2026-11-30",
+    "https://www.breakawaystats.com/nhl/lineups/maple-leafs"
+  ]
+}
