@@ -1,0 +1,179 @@
+{
+  "date": "2026-11-30",
+  "engine": "unrestricted-v3",
+  "auditType": "cross_chat_core_reconciliation_interim",
+  "asOf": "2026-11-30T22:46:00-05:00",
+  "policy": "Preserve every issued version; grade a card only after every selected player's game is final. This interim audit does not rewrite any selection.",
+  "sourceRecords": [
+    "unrestricted/cards/2026-11-30.json",
+    "unrestricted/v3/runs/2026-11-30-progress.json",
+    "unrestricted/v3/runs/2026-11-30-1812-all-skater-revision.json",
+    "unrestricted/v3/runs/2026-11-30-1828-simashev-challenger-review.json",
+    "unrestricted/v3/runs/2026-11-30-1843-pregame-refresh.json",
+    "unrestricted/v3/runs/2026-11-30-chart-integrated-1814.json",
+    "unrestricted/v3/runs/2026-11-30-pregame-corrected-1914.json"
+  ],
+  "cards": [
+    {
+      "asOfET": "08:46",
+      "core": [
+        "Gabriel Vilardi (WPG)",
+        "Cole Caufield (MTL)",
+        "Auston Matthews (TOR)"
+      ],
+      "status": "PENDING_MTL_GAME",
+      "partial": {
+        "Vilardi": "MISS",
+        "Matthews": "MISS",
+        "Caufield": "PENDING"
+      },
+      "source": "cross-chat history; exact card not located in main/cards"
+    },
+    {
+      "asOfET": "18:12",
+      "core": [
+        "Darren Raddysh (TOR)",
+        "Kyle Connor (WPG)",
+        "Lane Hutson (MTL)"
+      ],
+      "status": "PENDING_MTL_GAME",
+      "partial": {
+        "Raddysh": "MISS",
+        "Connor": "MISS",
+        "Hutson": "PENDING"
+      },
+      "source": "unrestricted/v3/runs/2026-11-30-1812-all-skater-revision.json"
+    },
+    {
+      "asOfET": "18:28",
+      "core": [
+        "Darren Raddysh (TOR)",
+        "Kyle Connor (WPG)",
+        "Lane Hutson (MTL)"
+      ],
+      "status": "PENDING_MTL_GAME",
+      "partial": {
+        "Raddysh": "MISS",
+        "Connor": "MISS",
+        "Hutson": "PENDING"
+      },
+      "source": "unrestricted/v3/runs/2026-11-30-1828-simashev-challenger-review.json"
+    },
+    {
+      "asOfET": "18:14",
+      "core": [
+        "Darren Raddysh (TOR)",
+        "Gabriel Vilardi (WPG)",
+        "Vincent Trocheck (UTA)"
+      ],
+      "status": "PENDING_UTA_GAME",
+      "partial": {
+        "Raddysh": "MISS",
+        "Vilardi": "MISS",
+        "Trocheck": "PENDING"
+      },
+      "source": "unrestricted/v3/runs/2026-11-30-chart-integrated-1814.json"
+    },
+    {
+      "asOfET": "18:43",
+      "core": [
+        "Darren Raddysh (TOR)",
+        "Gabriel Vilardi (WPG)",
+        "Matthew Knies (CBJ)"
+      ],
+      "status": "LOSS",
+      "grade": "1/3",
+      "partial": {
+        "Raddysh": "MISS",
+        "Vilardi": "MISS",
+        "Knies": "HIT"
+      },
+      "source": "unrestricted/v3/runs/2026-11-30-progress.json; NHL/reddit game scoring records"
+    },
+    {
+      "asOfET": "19:14",
+      "core": [
+        "Auston Matthews (TOR)",
+        "Kyle Connor (WPG)",
+        "Juraj Slafkovsky (MTL)"
+      ],
+      "status": "PENDING_MTL_GAME",
+      "partial": {
+        "Matthews": "MISS",
+        "Connor": "MISS",
+        "Slafkovsky": "PENDING"
+      },
+      "source": "unrestricted/cards/2026-11-30.json; unrestricted/v3/runs/2026-11-30-pregame-corrected-1914.json"
+    },
+    {
+      "asOfET": "18:52 provisional",
+      "core": [
+        "Valeri Nichushkin (CBJ)",
+        "Gabriel Vilardi (WPG)",
+        "Juraj Slafkovsky (MTL)"
+      ],
+      "status": "PENDING_MTL_GAME",
+      "partial": {
+        "Nichushkin": "MISS",
+        "Vilardi": "MISS",
+        "Slafkovsky": "PENDING"
+      },
+      "source": "cross-chat history; not certified or saved as authoritative card"
+    },
+    {
+      "asOfET": "18:59 provisional",
+      "core": [
+        "Matthew Knies (CBJ)",
+        "Gabriel Vilardi (WPG)",
+        "Juraj Slafkovsky (MTL)"
+      ],
+      "status": "PENDING_MTL_GAME",
+      "partial": {
+        "Knies": "HIT",
+        "Vilardi": "MISS",
+        "Slafkovsky": "PENDING"
+      },
+      "source": "cross-chat history; later rejected/reopened"
+    }
+  ],
+  "playerResultsAsOf": {
+    "Darren Raddysh (TOR)": "MISS",
+    "Auston Matthews (TOR)": "MISS",
+    "Jack Roslovic (TOR)": "GOAL",
+    "Nick Paul (TOR)": "GOAL",
+    "Gavin McKenna (TOR)": "GOAL",
+    "Kyle Connor (WPG)": "MISS",
+    "Gabriel Vilardi (WPG)": "MISS (assist only)",
+    "Neal Pionk (WPG)": "GOAL",
+    "Dawson Mercer (WPG)": "GOAL",
+    "Matthew Knies (CBJ)": "GOAL",
+    "Valeri Nichushkin (CBJ)": "MISS (assist only)",
+    "Vincent Trocheck (UTA)": "PENDING",
+    "Juraj Slafkovsky (MTL)": "PENDING",
+    "Lane Hutson (MTL)": "PENDING",
+    "Cole Caufield (MTL)": "PENDING",
+    "Logan Cooley (UTA)": "OUT; MISS if frozen as a pick",
+    "Dylan Guenther (UTA)": "PENDING"
+  },
+  "gameStatus": {
+    "OTT@NSH": "FINAL; not part of any retrieved Core",
+    "CAR@NYR": "FINAL",
+    "CBJ@PIT": "FINAL",
+    "PHI@TOR": "FINAL",
+    "CHI@WPG": "FINAL",
+    "MTL@UTA": "IN PROGRESS at 22:46 ET; do not finalize cards containing MTL/UTA picks"
+  },
+  "limitations": [
+    "The cross-chat retrieval found additional provisional versions not stored as authoritative dated cards. They are listed separately and are not silently merged.",
+    "The latest saved authoritative card is Matthews/Connor/Slafkovsky, but it conflicts with the 18:43 progress record's Raddysh/Vilardi/Knies collective G2 result. Both records are preserved; no pick was rewritten.",
+    "Final official grade for cards containing Montreal/Utah selections is deferred until MTL@UTA is final."
+  ],
+  "sources": [
+    "https://www.nhl.com/scores/2026-11-30",
+    "https://www.nhl.com/news/philadelphia-flyers-toronto-maple-leafs-game-recap-november-30-2026",
+    "https://www.nhl.com/scores/htmlreports/20262027/GS020430.HTM",
+    "https://www.reddit.com/r/hockey/comments/1y9ndau/game_thread_chicago_blackhawks_11142_winnipeg/",
+    "https://www.reddit.com/r/nhlscores/comments/1y9l921/game_thread_jackets_9141_at_pens_9152_30_nov_2026/",
+    "https://www.reddit.com/r/canes/comments/1y9l90o/game_thread_carolina_hurricanes_at_new_york/"
+  ]
+}
