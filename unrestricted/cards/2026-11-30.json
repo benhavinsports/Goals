@@ -4,91 +4,81 @@
   "stage": "PROJECTED",
   "status": "projected_core",
   "verified": false,
-  "publishedAt": "2026-11-30T18:52:30-05:00",
+  "publishedAt": "2026-11-30T19:14:00-05:00",
   "core": [
     {
-      "player": "Darren Raddysh",
-      "playerId": null,
+      "player": "Auston Matthews",
       "team": "TOR",
-      "gameId": null,
       "matchup": "PHI@TOR",
-      "directRoute": "Toronto top-pair defenseman with a demonstrated power-play one-timer finish from above the left faceoff circle on Nov 28; 2:02 PP time and a PP goal in that game. Matches the chart's Toronto defenseman target.",
-      "sourceIds": [
-        "user-upload:file_00000000e83081f5aade4520c4ed9329",
-        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-        "https://www.edgehalla.com/nhl/starting-goalies/today",
-        "https://www.cbssports.com/nhl/players/2147492/darren-raddysh/game-log/"
-      ],
+      "directRoute": "Toronto's first-line center and PP1 finisher. His tracked goals include a 10-ft odd-man-rush wrist finish on Nov 12 and a 16-ft cycle wrist finish on Nov 21. Dan Vladar's 2026-27 save rate is .791 in the slot and .784 in the crease, the weak zones directly intersecting Matthews' demonstrated release areas.",
       "gates": {
-        "G0": "Toronto attack branch is stronger: Dan Vladar confirmed with .875 L10 SV% and -3.6 GSAx; Anthony Stolarz remains expected with .916 L10 and +0.6 GSAx. Chart supports Toronto D (#2 D GA, .66; #7 D SA, 8.0). Philadelphia's LW/D counter-targets face the stronger Stolarz branch.",
-        "G1": "Compared all 36 projected skaters in PHI@TOR. Raddysh is the Toronto D survivor: top pair with McCabe, scored the most recent goal among the Toronto D candidates on Nov 28, and that goal was a PP one-timer. Morgan Rielly's two-goal Nov 27 game and Cam York's recent goal were considered; Raddysh's fresher goal and top-pair role separate. The chart's SA value is contextual only, not goal proof.",
-        "G2": "Selected over the other matchup survivors because his finishing action is directly demonstrated, his deployment is current, and the opposing goalie branch is the weaker confirmed one."
-      }
+        "G0": "Attack Toronto against confirmed Dan Vladar, not the Toronto goalie. Vladar's current season slot save percentage is .791 and crease save percentage .784; his point save percentage is .980. Toronto's attack side therefore has a specific interior vulnerability to exploit. Stolarz is expected in Toronto's net and is not the target goalie.",
+        "G1": "Compared the Toronto finishing pool: Matthews, Tavares, Nylander, Marchenko, McKenna, Roslovic, Raddysh and Rielly. Matthews' demonstrated goal finishes from 10 ft (rush) and 16 ft (cycle) map to Vladar's weak slot/crease zones. Raddysh's Nov 28 goal was a 52-ft point-shot one-timer, a poor match to Vladar's strong point-zone save rate (.980); his chart D alignment does not override that mismatch. Matthews is the strongest scorer-owned route.",
+        "G2": "Selected over Connor and Slafkovsky because the attack-side goalie-zone fit is clearest and the scorer's own goal anatomy matches the vulnerable interior. This selection is not based on positional chart rank or total goal count."
+      },
+      "sourceIds": [
+        "https://www.nhl.com/news/philadelphia-flyers-toronto-maple-leafs-game-preview-november-30-2026",
+        "https://www.pucksandstats.com/players/dan-vladar/",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020300-533-auston-matthews",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020364-504-auston-matthews"
+      ]
     },
     {
-      "player": "Gabriel Vilardi",
-      "playerId": null,
+      "player": "Kyle Connor",
       "team": "WPG",
-      "gameId": null,
       "matchup": "CHI@WPG",
-      "directRoute": "Winnipeg first-line right wing in the chart-targeted RW lane; four goals in five games, including a Nov 23 hat trick and a Nov 27 goal. Hat-trick sequence included a slot backhand and a rush finish from the top of the right circle.",
-      "sourceIds": [
-        "user-upload:file_00000000e83081f5aade4520c4ed9329",
-        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-        "https://www.edgehalla.com/nhl/starting-goalies/today",
-        "https://www.cbssports.com/nhl/players/2845693/gabriel-vilardi/game-log/"
-      ],
+      "directRoute": "Winnipeg first-line left wing. His Nov 27 goals include a 1-ft wraparound off a forecheck turnover and a 12-ft wrist finish after a cycle/royal-road pass. Skinner's current shot map is weakest in the crease (.679) and high slot (.667), matching Connor's demonstrated near-net finish routes.",
       "gates": {
-        "G0": "Both goalie directions retained: Drew Commesso is expected for Chicago after one NHL appearance (.880 SV%, small sample), while Stuart Skinner is expected for Winnipeg with .884 L10 SV% and -3.8 GSAx. Chicago's five-game win streak is counterevidence, but its injury absences remain material; Winnipeg has a strong recent scoring run and its top line is intact. The chart gives Winnipeg C and RW positional targets, including #3 RW GA and 33% RW GA share.",
-        "G1": "Compared all 36 projected skaters in CHI@WPG. Vilardi is the RW-targeted first-line finisher with four goals in five games, including a three-goal game Nov 23 and another goal Nov 27. Kyle Connor is the strongest challenger with four goals in five, but he occupies LW rather than the chart's RW lane; Scheifele matches the C lane but has fewer recent goals. Morrissey's return and defensive scoring route were also considered.",
-        "G2": "Selected over Connor and Scheifele because the RW positional target, top-line deployment and dated multi-goal finishing sequence align in Vilardi. This is not a season-goal or star ranking."
-      }
+        "G0": "Both directions considered. Winnipeg attacks Drew Commesso, who has only one NHL appearance (.880 SV%, tiny sample); Chicago attacks Stuart Skinner. Skinner's current shot-location data shows .679 in the crease and .667 in the high slot, while his point and circle numbers are materially stronger. The direct Winnipeg attack has more usable goalie-zone evidence, so WPG is the selected side.",
+        "G1": "Compared Winnipeg's current top line Connor-Scheifele-Vilardi plus the other eligible forwards and offensive defensemen. Connor's recent goal anatomy provides two distinct interior routes: 1-ft wraparound from a forecheck turnover and 12-ft wrist finish off a cycle/royal-road pass. Vilardi's 10-ft backhand rush finish is also relevant, but Connor's two routes more directly attack Skinner's documented crease/high-slot weaknesses. Scheifele remains a challenger as the central finisher, but the current retrieved goal-anatomy evidence is less specific to the weak crease/high-slot zones.",
+        "G2": "Selected over Matthews and Slafkovsky because Connor has two distinct current goal routes into the opposing goalie's weakest zones. The supplied WPG RW chart ranking was not used to promote Vilardi; Connor's actual finishing route wins despite being a left wing."
+      },
+      "sourceIds": [
+        "https://www.nhl.com/news/chicago-blackhawks-winnipeg-jets-game-preview-november-30-2026",
+        "https://www.hockeyledger.com/en/player/8479973-stuart-skinner/",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020412-654-kyle-connor",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020412-316-kyle-connor",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020412-474-gabriel-vilardi"
+      ]
     },
     {
-      "player": "Matthew Knies",
-      "playerId": null,
-      "team": "CBJ",
-      "gameId": null,
-      "matchup": "CBJ@PIT",
-      "directRoute": "Columbus top-six left wing on the second line with Del Bel Belluz and Kent Johnson; scored twice in his last five appearances (Nov 19 and Nov 21). Matches the chart's strongest left-wing GA target.",
-      "sourceIds": [
-        "user-upload:file_00000000e83081f5aade4520c4ed9329",
-        "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
-        "https://www.edgehalla.com/nhl/starting-goalies/today",
-        "https://pucksandstats.com/players/matthew-knies/game-log/",
-        "https://www.nhl.com/news/blue-jackets-matthew-knies-expects-emotional-return-to-toronto-after-trade-from-maple-leafs"
-      ],
+      "player": "Juraj Slafkovsky",
+      "team": "MTL",
+      "matchup": "MTL@UTA",
+      "directRoute": "Montreal second-line right wing and PP1. His Nov 28 goal was a carried-in rush wrist shot released at 20 ft. Vejmelka's 2026-27 shot-location profile is .835 in mid-range and .783 in high-danger, both below league average; the 20-ft rush finish fits the mid-range weakness better than a point-shot profile.",
       "gates": {
-        "G0": "Columbus attack branch is stronger: Pittsburgh's Sergei Murashov is confirmed, with .889 L10 SV% and -2.7 GSAx; Columbus' Cam Talbot is confirmed, with .919 L10 SV% and +5.7 GSAx. The chart identifies Columbus LW vs PIT as #1 LW GA (1.31) and #4 LW SA (7.3). Columbus' four goals across its last three games is counterevidence; Pittsburgh's Rust/Rakell participation is rechecked at warmups.",
-        "G1": "Compared all 36 projected skaters in CBJ@PIT. Knies is the strongest current Columbus LW finisher: two goals in five games (Nov 19 and Nov 21), six goals and eight assists in 24 games, and top-six deployment. Nichushkin has no goal in his last five and two season goals; Monahan has one season goal and no recent goal; Pyyhtia does not have a stronger dated finishing route. The chart's SA figure is context only, not proof of scoring.",
-        "G2": "Selected over the MTL@UTA challenger Demidov because Knies has two recent dated goals and a current top-six role, while Demidov returns after missing 25 games and has no current-game sample. Knies also attacks a confirmed weak goalie branch."
-      }
+        "G0": "Montreal attacks Karel Vejmelka, who is the expected Utah starter; Jacob Fowler is confirmed for Montreal. Vejmelka's 2026-27 save rate is .835 in mid-range and .783 on high-danger shots, with overall .873 and -9.5 goals saved below expected through Nov 25. Utah's C target against Fowler was considered but Fowler's .911 season SV% and +7.5 GSAx make that opposing branch less attractive.",
+        "G1": "Compared Montreal's active forwards and defenders: Caufield, Suzuki, Slafkovsky, Larkin, Demidov, Newhook, Texier, Danault, and the active defense. Demidov returns after 25 games out and is on line one but PP2, so his current finishing sample is absent. Caufield is PP1 but has no goal in his last five and only one shot in his last game; his recent Utah goal came against Sebastian Cossa, not Vejmelka. Slafkovsky scored Nov 28 on a 20-ft carried-in rush wrist shot, is in the second-line right-wing role and on PP1. His release profile directly fits Vejmelka's weak mid-range/high-danger areas. Trocheck and Guenther are on Utah's attack side against the stronger Fowler branch.",
+        "G2": "Selected over Demidov and Caufield because Slafkovsky has a current, verified goal action and active PP1 role that matches the actual opposing goalie weakness. The Montreal RW chart is not used as a ranking veto or promotion; Slaf's finishing route is the deciding evidence."
+      },
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-status-report-news-and-notes-november-30-2026",
+        "https://www.breakawaystats.com/nhl/lineups/canadiens",
+        "https://www.hockeyinsights.ca/players/8478872/",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020415-102-juraj-slafkovsky",
+        "https://www.pucksandstats.com/players/cole-caufield/game-log/",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020251-1039-cole-caufield"
+      ]
     }
   ],
   "survivors": [
     {
-      "player": "Darren Raddysh",
+      "player": "Auston Matthews",
       "team": "TOR",
       "matchup": "PHI@TOR",
-      "directRoute": "Toronto top-pair defenseman with a demonstrated power-play one-timer finish from above the left faceoff circle on Nov 28; 2:02 PP time and a PP goal in that game. Matches the chart's Toronto defenseman target."
+      "directRoute": "Toronto's first-line center and PP1 finisher. His tracked goals include a 10-ft odd-man-rush wrist finish on Nov 12 and a 16-ft cycle wrist finish on Nov 21. Dan Vladar's 2026-27 save rate is .791 in the slot and .784 in the crease, the weak zones directly intersecting Matthews' demonstrated release areas."
     },
     {
-      "player": "Gabriel Vilardi",
+      "player": "Kyle Connor",
       "team": "WPG",
       "matchup": "CHI@WPG",
-      "directRoute": "Winnipeg first-line right wing in the chart-targeted RW lane; four goals in five games, including a Nov 23 hat trick and a Nov 27 goal. Hat-trick sequence included a slot backhand and a rush finish from the top of the right circle."
+      "directRoute": "Winnipeg first-line left wing. His Nov 27 goals include a 1-ft wraparound off a forecheck turnover and a 12-ft wrist finish after a cycle/royal-road pass. Skinner's current shot map is weakest in the crease (.679) and high slot (.667), matching Connor's demonstrated near-net finish routes."
     },
     {
-      "player": "Matthew Knies",
-      "team": "CBJ",
-      "matchup": "CBJ@PIT",
-      "directRoute": "Columbus top-six left wing on the second line with Del Bel Belluz and Kent Johnson; scored twice in his last five appearances (Nov 19 and Nov 21). Matches the chart's strongest left-wing GA target."
-    },
-    {
-      "player": "Ivan Demidov",
+      "player": "Juraj Slafkovsky",
       "team": "MTL",
       "matchup": "MTL@UTA",
-      "directRoute": "Projected first-line right wing with Suzuki and Newhook; Montreal's chart-marked top-leverage RW target (#2 RW GA, 1.25; #3 RW PP, .82) against confirmed Vejmelka."
+      "directRoute": "Montreal second-line right wing and PP1. His Nov 28 goal was a carried-in rush wrist shot released at 20 ft. Vejmelka's 2026-27 shot-location profile is .835 in mid-range and .783 in high-danger, both below league average; the 20-ft rush finish fits the mid-range weakness better than a point-shot profile."
     }
   ],
   "evaluated_players": [
@@ -304,17 +294,11 @@
   ],
   "grade": null,
   "limitations": [
-    "Projected Core only; final warmup lineups and player participation remain subject to change. The 7:00 PM ET games have confirmed starting goalies but puck drop has not occurred.",
-    "OTT@NSH is frozen without a Core leg because no selection was saved before its 13:00 ET puck drop; no post-start evidence used.",
-    "CAR@NYR produced no G1 survivor after all 36 projected skaters and the Carolina D chart target were compared.",
-    "Rust and Rakell are likely to return after skating on Pittsburgh's top line and PP1 at morning skate, but final participation is not yet confirmed; recheck warmups.",
-    "PHI@TOR G1 survivor is Darren Raddysh; Vladar confirmed, Stolarz expected.",
-    "CHI@WPG G1 survivor is Gabriel Vilardi; Commesso and Skinner remain expected, not confirmed in the latest goalie board.",
-    "MTL@UTA G1 survivor is Ivan Demidov; he returns after 25 games missed. Both goalie branches were evaluated and confirmed.",
-    "The user-supplied positional chart has no underlying data source or methodology visible; GA/PP ranks are supplemental directional evidence, and SA values are context only, never proof of scoring.",
-    "Power-play units remain projected where not confirmed by official team lineup reporting.",
-    "Player IDs and game IDs remain unverified and are null; no identifiers invented.",
-    "No odds or sportsbook prices used. This is a projected scorer selection, not a guarantee."
+    "This is a projected Core for the three games that had not started at 19:14 ET. It is not a retrospective pick for CAR@NYR or CBJ@PIT.",
+    "Goalie zone rates are season-to-date and have sample-size limitations; they are matchup evidence, not guarantees.",
+    "Utah goalie Vejmelka was expected rather than confirmed in the latest lineup source; recheck before 21:30 ET puck drop.",
+    "Player finishing routes are verified from NHL EDGE goal-anatomy replays; goalie-zone splits come from current-season public tracking summaries.",
+    "No claim of certainty or guaranteed goals."
   ],
   "chartEvidence": {
     "source": "user-upload:file_00000000e83081f5aade4520c4ed9329",
@@ -332,5 +316,33 @@
       "TOR D vs PHI: #2 D GA (0.66), #7 D SA (8.0)",
       "PHI D @ TOR: #5 D GA (0.61), #3 D SA (7.6)"
     ]
-  }
+  },
+  "G0": "Evaluate both sides and identify which goalie-specific goal-zone vulnerability creates the clearest attack route. Do not select a side from a position chart.",
+  "G1": [
+    {
+      "matchup": "PHI@TOR",
+      "survivor": "Auston Matthews",
+      "comparison": "Compared the Toronto finishing pool: Matthews, Tavares, Nylander, Marchenko, McKenna, Roslovic, Raddysh and Rielly. Matthews' demonstrated goal finishes from 10 ft (rush) and 16 ft (cycle) map to Vladar's weak slot/crease zones. Raddysh's Nov 28 goal was a 52-ft point-shot one-timer, a poor match to Vladar's strong point-zone save rate (.980); his chart D alignment does not override that mismatch. Matthews is the strongest scorer-owned route."
+    },
+    {
+      "matchup": "CHI@WPG",
+      "survivor": "Kyle Connor",
+      "comparison": "Compared Winnipeg's current top line Connor-Scheifele-Vilardi plus the other eligible forwards and offensive defensemen. Connor's recent goal anatomy provides two distinct interior routes: 1-ft wraparound from a forecheck turnover and 12-ft wrist finish off a cycle/royal-road pass. Vilardi's 10-ft backhand rush finish is also relevant, but Connor's two routes more directly attack Skinner's documented crease/high-slot weaknesses. Scheifele remains a challenger as the central finisher, but the current retrieved goal-anatomy evidence is less specific to the weak crease/high-slot zones."
+    },
+    {
+      "matchup": "MTL@UTA",
+      "survivor": "Juraj Slafkovsky",
+      "comparison": "Compared Montreal's active forwards and defenders: Caufield, Suzuki, Slafkovsky, Larkin, Demidov, Newhook, Texier, Danault, and the active defense. Demidov returns after 25 games out and is on line one but PP2, so his current finishing sample is absent. Caufield is PP1 but has no goal in his last five and only one shot in his last game; his recent Utah goal came against Sebastian Cossa, not Vejmelka. Slafkovsky scored Nov 28 on a 20-ft carried-in rush wrist shot, is in the second-line right-wing role and on PP1. His release profile directly fits Vejmelka's weak mid-range/high-danger areas. Trocheck and Guenther are on Utah's attack side against the stronger Fowler branch."
+    }
+  ],
+  "G2": {
+    "selected": [
+      "Auston Matthews",
+      "Kyle Connor",
+      "Juraj Slafkovsky"
+    ],
+    "rationale": "Collective comparison of the three remaining game survivors based on scorer-specific finishing route versus the opposing goalie's actual vulnerable shot zones. No positional rank or historical goal total used as a selection trigger."
+  },
+  "runRecord": "unrestricted/v3/runs/2026-11-30-pregame-corrected-1914.json",
+  "selectionPolicy": "The uploaded positional chart is supplemental context only. It does not determine player eligibility, attack side, survivor status or Core inclusion. No chart ranks, shot-attempt values, historical goal totals, odds or star status used as selection triggers."
 }
