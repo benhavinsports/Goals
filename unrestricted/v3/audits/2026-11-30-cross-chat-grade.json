@@ -1,8 +1,8 @@
 {
   "date": "2026-11-30",
   "engine": "unrestricted-v3",
-  "auditType": "cross_chat_core_reconciliation_interim",
-  "asOf": "2026-11-30T22:46:00-05:00",
+  "auditType": "cross_chat_core_reconciliation_live_partial_grade",
+  "asOf": "2026-11-30T22:48:00-05:00",
   "policy": "Preserve every issued version; grade a card only after every selected player's game is final. This interim audit does not rewrite any selection.",
   "sourceRecords": [
     "unrestricted/cards/2026-11-30.json",
@@ -197,8 +197,8 @@
     }
   ],
   "playerResultsAsOf": {
-    "Darren Raddysh (TOR)": "MISS",
-    "Auston Matthews (TOR)": "MISS",
+    "Darren Raddysh (TOR)": "MISS (assist only)",
+    "Auston Matthews (TOR)": "MISS (2 assists)",
     "Jack Roslovic (TOR)": "GOAL",
     "Nick Paul (TOR)": "GOAL",
     "Gavin McKenna (TOR)": "GOAL",
@@ -212,22 +212,38 @@
     "Juraj Slafkovsky (MTL)": "PENDING",
     "Lane Hutson (MTL)": "PENDING",
     "Cole Caufield (MTL)": "PENDING",
-    "Logan Cooley (UTA)": "OUT; MISS if frozen as a pick",
-    "Dylan Guenther (UTA)": "PENDING"
+    "Logan Cooley (UTA)": "OUT; no scorer hit if frozen as selection",
+    "Dylan Guenther (UTA)": "PENDING",
+    "Jackson Blake (CAR)": "GOAL",
+    "Mark Jankowski (CAR)": "GOAL",
+    "Sebastian Aho (CAR)": "GOAL",
+    "Sean Walker (CAR)": "GOAL",
+    "Jordan Staal (CAR)": "GOAL",
+    "Luca Del Bel Belluz (CBJ)": "GOAL (2)",
+    "Zach Werenski (CBJ)": "GOAL",
+    "Connor Dewar (PIT)": "GOAL",
+    "Evgeni Malkin (PIT)": "GOAL",
+    "Samuel Girard (PIT)": "GOAL",
+    "Travis Konecny (PHI)": "GOAL",
+    "Matvei Michkov (PHI)": "GOAL",
+    "Wyatt Kaiser (CHI)": "GOAL",
+    "Andrew Mangiapane (CHI)": "GOAL",
+    "Anton Frondell (CHI)": "GOAL"
   },
   "gameStatus": {
     "OTT@NSH": "FINAL; not part of any retrieved Core",
-    "CAR@NYR": "FINAL",
-    "CBJ@PIT": "FINAL",
-    "PHI@TOR": "FINAL",
-    "CHI@WPG": "FINAL",
-    "MTL@UTA": "IN PROGRESS at 22:46 ET; do not finalize cards containing MTL/UTA picks"
+    "CAR@NYR": "FINAL: CAR 5-0 NYR",
+    "CBJ@PIT": "FINAL: CBJ 5-3 PIT",
+    "PHI@TOR": "FINAL: TOR 3-2 PHI",
+    "CHI@WPG": "FINAL: CHI 3-2 WPG",
+    "MTL@UTA": "IN PROGRESS at latest retrieved NHL play-by-play: 0-0, 2nd period 12:13; do not finalize cards containing MTL/UTA picks."
   },
   "limitations": [
-    "The cross-chat retrieval found additional provisional versions not stored as authoritative dated cards. They are listed separately and are not silently merged.",
-    "The latest saved authoritative card is Matthews/Connor/Slafkovsky, but it conflicts with the 18:43 progress record's Raddysh/Vilardi/Knies collective G2 result. Both records are preserved; no pick was rewritten.",
-    "Final official grade for cards containing Montreal/Utah selections is deferred until MTL@UTA is final.",
-    "Some chat-only versions are recorded with exact UTC message timestamps because the archive did not expose a separately saved card or reliable ET publication time."
+    "This is a live partial grade at 22:48 ET. Four games are final; MTL@UTA remains in progress, so every card containing a Montreal or Utah selection remains pending final grade.",
+    "All cross-chat versions are preserved as separate cards. Chat-only provisional versions are not promoted to authoritative GitHub cards.",
+    "The 18:43 ET saved G2 result Raddysh/Vilardi/Knies conflicts with the 19:14 ET authoritative card Matthews/Connor/Slafkovsky. The latter was a changed card with no corresponding replacement audit; neither record is overwritten.",
+    "Assists do not count as scorer hits. A player who scored zero goals is a miss even if they recorded an assist.",
+    "No shortened-core grade is used. A card's final WIN/LOSS is assigned only when all selected players' games are final."
   ],
   "sources": [
     "https://www.nhl.com/scores/2026-11-30",
@@ -235,6 +251,10 @@
     "https://www.nhl.com/scores/htmlreports/20262027/GS020430.HTM",
     "https://www.reddit.com/r/hockey/comments/1y9ndau/game_thread_chicago_blackhawks_11142_winnipeg/",
     "https://www.reddit.com/r/nhlscores/comments/1y9l921/game_thread_jackets_9141_at_pens_9152_30_nov_2026/",
-    "https://www.reddit.com/r/canes/comments/1y9l90o/game_thread_carolina_hurricanes_at_new_york/"
+    "https://www.reddit.com/r/canes/comments/1y9l90o/game_thread_carolina_hurricanes_at_new_york/",
+    "https://www.reddit.com/r/rangers/comments/1y9rtvk/postgame_thread_the_carolina_hurricanes_pulled/",
+    "https://www.reddit.com/r/nhlscores/comments/1y9m0dn/game_thread_flyers_10136_at_leafs_10144_30_nov/",
+    "https://www.reddit.com/r/nhlscores/comments/1y9m0er/game_thread_hawks_11142_at_jets_14104_30_nov_2026/",
+    "https://www.reddit.com/r/hockey/comments/1y9q21r/game_thread_montréal_canadiens_1494_utah_mammoth/"
   ]
 }
