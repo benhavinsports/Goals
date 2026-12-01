@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-01",
+  "engine": "unrestricted-v3",
+  "stage": "PROJECTED",
+  "status": "partial_research",
+  "updatedAt": "2026-12-01T17:44:06-05:00",
+  "sources": [
+    {
+      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "published": "2026-12-01",
+      "retrievedAt": "2026-12-01T17:44:06-05:00"
+    },
+    {
+      "url": "https://www.koogasports.com/starting-goalies/2026-12-01",
+      "published": "2026-12-01T03:27:00-05:00"
+    },
+    {
+      "url": "https://daily.hockey/starting-goalies/2026-12-01",
+      "retrievedAt": "2026-12-01T17:44:06-05:00"
+    }
+  ],
+  "matchups": [
+    {
+      "matchup": "CGY@DET",
+      "startET": "19:00",
+      "G0": "Tarasov confirmed by NHL; Calgary starter conflict Wolf/Cooley. Detroit top line Copp distributing to Raymond and DeBrincat; Calgary Coronato and Sharangovich face stronger reported goalie. Individual evidence incomplete.",
+      "G1": null
+    },
+    {
+      "matchup": "FLA@NYI",
+      "startET": "19:00",
+      "G0": "Markstrom versus Sorokin projected; Islanders Horvat central route with Barzal creation, Florida Reinhart and Tkachuks competing against stronger reported goalie. Individual evidence incomplete.",
+      "G1": null
+    },
+    {
+      "matchup": "VAN@WSH",
+      "startET": "19:00",
+      "G0": "Lankinen projected first start since Nov 3, Thompson opposite; Washington has Wilson/Dubois/Protas, Leonard/Tuch and Ovechkin/Strome routes; Vancouver Boeser/DeBrusk with Rossi against vulnerable Thompson. Individual evidence incomplete.",
+      "G1": null
+    },
+    {
+      "matchup": "SJS@NJD",
+      "startET": "19:30",
+      "G0": "Askarov versus Hellebuyck projected; Meier with Hughes, Hischier with Bratt, Noesen interior alternative; Celebrini and Toffoli opposite. Individual evidence incomplete.",
+      "G1": null
+    },
+    {
+      "matchup": "COL@BOS",
+      "startET": "20:00",
+      "G0": "Blackwood versus Swayman projected; MacKinnon, Necas and Pastrnak absent. Nelson/Lehkonen and Kadri/Landeskog competing routes; Geekie/Peterka opposite. Individual evidence incomplete.",
+      "G1": null
+    },
+    {
+      "matchup": "BUF@EDM",
+      "startET": "20:00",
+      "G0": "Ellis announced first start since Nov 8, Levi projected opposite; McDavid/Draisaitl/Podkolzin share line with Hyman absent; Thompson/Kulich and Quinn/Norris opposite. Individual evidence incomplete.",
+      "G1": null
+    },
+    {
+      "matchup": "DAL@SEA",
+      "startET": "21:40",
+      "G0": "Oettinger versus Daccord projected; Hintz expected despite facial injury, Seattle missing McCann and other forwards. Johnston/Rantanen and Robertson/Hintz routes; Kakko/Beniers and Eberle opposite. Individual evidence incomplete.",
+      "G1": null
+    },
+    {
+      "matchup": "MIN@ANA",
+      "startET": "22:00",
+      "G0": "Wallstedt versus Brossoit projected by NHL, earlier Dostal projection conflicts; Kaprizov/Boldy/Eriksson Ek share line; Gauthier/Terry and Sennecke opposite without Carlsson. Individual evidence incomplete.",
+      "G1": null
+    },
+    {
+      "matchup": "VGK@LAK",
+      "startET": "22:00",
+      "G0": "Hart versus Kuemper projected; Stone absent, Eichel/Barbashev and Karlsson/Marner plus Hertl/Olofsson routes; Kempe/Panarin and Fiala/Byfield opposite. Individual evidence incomplete.",
+      "G1": null
+    }
+  ],
+  "survivors": [],
+  "G2": null,
+  "unfinished": "All nine: individual goal evidence, opposing defensive interactions and exhaustive comparative finishing ownership; no certified survivor.",
+  "limitations": [
+    "Official schedule API inaccessible; official NHL lineup article supplies all nine start times.",
+    "Goalie confirmations incomplete; no post-start evidence used."
+  ]
+}
