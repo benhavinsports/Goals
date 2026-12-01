@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-30",
+  "engine": "unrestricted-v3",
+  "runId": "pregame-corrected-1914",
+  "stage": "PROJECTED_FINAL_FOR_REMAINING_GAMES",
+  "asOf": "2026-11-30T19:14:00-05:00",
+  "freezePolicy": "CAR@NYR and CBJ@PIT started at 19:00 ET and are frozen; no post-puck selections. Three remaining games PHI@TOR, CHI@WPG, MTL@UTA each supply one Core leg.",
+  "gates": {
+    "G0": "Evaluate both sides and identify which goalie-specific goal-zone vulnerability creates the clearest attack route. Do not select a side from a position chart.",
+    "G1": "Compare individual finishers against the actual weak goalie zones using current deployment and tracked goal anatomy. Recent history is supporting context, not a ranking or mandatory filter.",
+    "G2": "Compare the three remaining matchup survivors collectively and select one from each distinct game."
+  },
+  "core": [
+    {
+      "player": "Auston Matthews",
+      "team": "TOR",
+      "matchup": "PHI@TOR",
+      "directRoute": "Toronto's first-line center and PP1 finisher. His tracked goals include a 10-ft odd-man-rush wrist finish on Nov 12 and a 16-ft cycle wrist finish on Nov 21. Dan Vladar's 2026-27 save rate is .791 in the slot and .784 in the crease, the weak zones directly intersecting Matthews' demonstrated release areas.",
+      "gates": {
+        "G0": "Attack Toronto against confirmed Dan Vladar, not the Toronto goalie. Vladar's current season slot save percentage is .791 and crease save percentage .784; his point save percentage is .980. Toronto's attack side therefore has a specific interior vulnerability to exploit. Stolarz is expected in Toronto's net and is not the target goalie.",
+        "G1": "Compared the Toronto finishing pool: Matthews, Tavares, Nylander, Marchenko, McKenna, Roslovic, Raddysh and Rielly. Matthews' demonstrated goal finishes from 10 ft (rush) and 16 ft (cycle) map to Vladar's weak slot/crease zones. Raddysh's Nov 28 goal was a 52-ft point-shot one-timer, a poor match to Vladar's strong point-zone save rate (.980); his chart D alignment does not override that mismatch. Matthews is the strongest scorer-owned route.",
+        "G2": "Selected over Connor and Slafkovsky because the attack-side goalie-zone fit is clearest and the scorer's own goal anatomy matches the vulnerable interior. This selection is not based on positional chart rank or total goal count."
+      },
+      "sourceIds": [
+        "https://www.nhl.com/news/philadelphia-flyers-toronto-maple-leafs-game-preview-november-30-2026",
+        "https://www.pucksandstats.com/players/dan-vladar/",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020300-533-auston-matthews",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020364-504-auston-matthews"
+      ]
+    },
+    {
+      "player": "Kyle Connor",
+      "team": "WPG",
+      "matchup": "CHI@WPG",
+      "directRoute": "Winnipeg first-line left wing. His Nov 27 goals include a 1-ft wraparound off a forecheck turnover and a 12-ft wrist finish after a cycle/royal-road pass. Skinner's current shot map is weakest in the crease (.679) and high slot (.667), matching Connor's demonstrated near-net finish routes.",
+      "gates": {
+        "G0": "Both directions considered. Winnipeg attacks Drew Commesso, who has only one NHL appearance (.880 SV%, tiny sample); Chicago attacks Stuart Skinner. Skinner's current shot-location data shows .679 in the crease and .667 in the high slot, while his point and circle numbers are materially stronger. The direct Winnipeg attack has more usable goalie-zone evidence, so WPG is the selected side.",
+        "G1": "Compared Winnipeg's current top line Connor-Scheifele-Vilardi plus the other eligible forwards and offensive defensemen. Connor's recent goal anatomy provides two distinct interior routes: 1-ft wraparound from a forecheck turnover and 12-ft wrist finish off a cycle/royal-road pass. Vilardi's 10-ft backhand rush finish is also relevant, but Connor's two routes more directly attack Skinner's documented crease/high-slot weaknesses. Scheifele remains a challenger as the central finisher, but the current retrieved goal-anatomy evidence is less specific to the weak crease/high-slot zones.",
+        "G2": "Selected over Matthews and Slafkovsky because Connor has two distinct current goal routes into the opposing goalie's weakest zones. The supplied WPG RW chart ranking was not used to promote Vilardi; Connor's actual finishing route wins despite being a left wing."
+      },
+      "sourceIds": [
+        "https://www.nhl.com/news/chicago-blackhawks-winnipeg-jets-game-preview-november-30-2026",
+        "https://www.hockeyledger.com/en/player/8479973-stuart-skinner/",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020412-654-kyle-connor",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020412-316-kyle-connor",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020412-474-gabriel-vilardi"
+      ]
+    },
+    {
+      "player": "Juraj Slafkovsky",
+      "team": "MTL",
+      "matchup": "MTL@UTA",
+      "directRoute": "Montreal second-line right wing and PP1. His Nov 28 goal was a carried-in rush wrist shot released at 20 ft. Vejmelka's 2026-27 shot-location profile is .835 in mid-range and .783 in high-danger, both below league average; the 20-ft rush finish fits the mid-range weakness better than a point-shot profile.",
+      "gates": {
+        "G0": "Montreal attacks Karel Vejmelka, who is the expected Utah starter; Jacob Fowler is confirmed for Montreal. Vejmelka's 2026-27 save rate is .835 in mid-range and .783 on high-danger shots, with overall .873 and -9.5 goals saved below expected through Nov 25. Utah's C target against Fowler was considered but Fowler's .911 season SV% and +7.5 GSAx make that opposing branch less attractive.",
+        "G1": "Compared Montreal's active forwards and defenders: Caufield, Suzuki, Slafkovsky, Larkin, Demidov, Newhook, Texier, Danault, and the active defense. Demidov returns after 25 games out and is on line one but PP2, so his current finishing sample is absent. Caufield is PP1 but has no goal in his last five and only one shot in his last game; his recent Utah goal came against Sebastian Cossa, not Vejmelka. Slafkovsky scored Nov 28 on a 20-ft carried-in rush wrist shot, is in the second-line right-wing role and on PP1. His release profile directly fits Vejmelka's weak mid-range/high-danger areas. Trocheck and Guenther are on Utah's attack side against the stronger Fowler branch.",
+        "G2": "Selected over Demidov and Caufield because Slafkovsky has a current, verified goal action and active PP1 role that matches the actual opposing goalie weakness. The Montreal RW chart is not used as a ranking veto or promotion; Slaf's finishing route is the deciding evidence."
+      },
+      "sourceIds": [
+        "https://www.nhl.com/news/nhl-status-report-news-and-notes-november-30-2026",
+        "https://www.breakawaystats.com/nhl/lineups/canadiens",
+        "https://www.hockeyinsights.ca/players/8478872/",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020415-102-juraj-slafkovsky",
+        "https://www.pucksandstats.com/players/cole-caufield/game-log/",
+        "https://www.edgehalla.com/nhl/goals/replay/2026020251-1039-cole-caufield"
+      ]
+    }
+  ],
+  "chartPolicy": "The uploaded positional chart is supplemental context only. It does not determine player eligibility, attack side, survivor status or Core inclusion. No chart ranks, shot-attempt values, historical goal totals, odds or star status used as selection triggers.",
+  "limitations": [
+    "This is a projected Core for the three games that had not started at 19:14 ET. It is not a retrospective pick for CAR@NYR or CBJ@PIT.",
+    "Goalie zone rates are season-to-date and have sample-size limitations; they are matchup evidence, not guarantees.",
+    "Utah goalie Vejmelka was expected rather than confirmed in the latest lineup source; recheck before 21:30 ET puck drop.",
+    "Player finishing routes are verified from NHL EDGE goal-anatomy replays; goalie-zone splits come from current-season public tracking summaries.",
+    "No claim of certainty or guaranteed goals."
+  ]
+}
