@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-02",
+  "engine": "unrestricted-v3",
+  "stage": "PROJECTED",
+  "status": "partial_research",
+  "observedAt": "2026-12-02T09:41:55-05:00",
+  "schedule": [
+    {
+      "matchup": "TBL@MTL",
+      "startET": "19:30"
+    },
+    {
+      "matchup": "PIT@STL",
+      "startET": "20:00"
+    },
+    {
+      "matchup": "WPG@UTA",
+      "startET": "21:30"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.nhl.com/schedule/2026-12-02",
+      "limitation": "page shell only; official API inaccessible"
+    },
+    {
+      "url": "https://nhlfantasydata.com/",
+      "updated": "2026-12-02T09:08:00-05:00"
+    },
+    {
+      "url": "https://www.koogasports.com/starting-goalies/2026-12-02",
+      "updated": "2026-12-02T03:24:00-05:00"
+    },
+    {
+      "url": "https://daily.hockey/starting-goalies/2026-12-02"
+    }
+  ],
+  "matchups": [
+    {
+      "matchup": "TBL@MTL",
+      "G0": "Vasilevskiy recent .940 over five starts; Montreal Fowler versus Dobes uncertainty materially changes Tampa route. Montreal faces a goalie in better recent form; Tampa personnel and defensive interaction not fully verified.",
+      "G1": "Guentzel recent four goals in six-game point streak; Matheson recent assists indicate creation but do not exclude his finishing. Point and other Tampa finishers require current deployment and goal mechanism comparison; Montreal pool incomplete."
+    },
+    {
+      "matchup": "PIT@STL",
+      "G0": "Silovs .868 season versus Hofer .919; Pittsburgh faces stronger season goalie but Hofer recent .899 and St Louis allows more shots. Both sides remain eligible; defensive mechanisms unverified.",
+      "G1": "Buchnevich and Snuggerud each four recent goals, latter across four-game streak; Thomas/Holloway/Neighbours projected together, Pittsburgh Rakell/Crosby/Rust projected together. Need actual goal mechanisms and depth/defense comparisons."
+    },
+    {
+      "matchup": "WPG@UTA",
+      "G0": "Skinner .889 season and .914 last five; Utah starter Vejmelka or Cossa, latter .873 season. Winnipeg and Utah both have plausible scoring routes; no confirmed starters or defensive mechanism evidence.",
+      "G1": "Cooley four goals and six assists in seven-game streak; Guenther one goal and four assists in four-game streak; Sergachev one goal and three assists in three-game streak. Winnipeg Connor/Scheifele/Vilardi projected together; compare actual finishing and remaining skaters."
+    }
+  ],
+  "survivors": [],
+  "evaluated_players": [
+    "Jake Guentzel",
+    "Mike Matheson",
+    "Pavel Buchnevich",
+    "Jimmy Snuggerud",
+    "Robert Thomas",
+    "Dylan Holloway",
+    "Jake Neighbours",
+    "Rickard Rakell",
+    "Sidney Crosby",
+    "Bryan Rust",
+    "Logan Cooley",
+    "Dylan Guenther",
+    "Mikhail Sergachev",
+    "Kyle Connor",
+    "Mark Scheifele",
+    "Gabriel Vilardi"
+  ],
+  "unfinished_matchups": [
+    "TBL@MTL",
+    "PIT@STL",
+    "WPG@UTA"
+  ],
+  "G2": "No defensible completed matchup survivors yet; no card issued.",
+  "grade": null
+}
