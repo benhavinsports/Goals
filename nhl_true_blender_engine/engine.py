@@ -3155,6 +3155,10 @@ def compare_g0_shared_official_pbp(a,b):
             db.get('sourceClass')=='INDEPENDENT_OFFICIAL_RINK_ORIGIN_PROXY' and
             da.get('peerSampleNeverLeagueEDGEPercentile') is True and
             db.get('peerSampleNeverLeagueEDGEPercentile') is True and
+            da.get('samplePeerPopulationStable') is True and
+            db.get('samplePeerPopulationStable') is True and
+            da.get('peerPopulationIndependentOfProjectedStarters') is True and
+            db.get('peerPopulationIndependentOfProjectedStarters') is True and
             str(da.get('goalieId'))==goalie_a and
             str(db.get('goalieId'))==goalie_b and goalie_a and goalie_b):
         return None
