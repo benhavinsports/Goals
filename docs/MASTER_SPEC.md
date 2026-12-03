@@ -80,3 +80,13 @@ The user's requirement is to preserve the original 17 situations and original pa
 
 ## Authority
 This is the governing restored specification for the clean Goals repository. Where exact original definitions are available in the user's original materials, preserve them exactly. User-authored original rules outrank reconstructed implementation choices.
+
+## Explicit execution correction from the user — 2026-12-03
+
+This clarification governs selection evidence without renaming or replacing any original gate:
+
+- Credited goals are the evidence for scorer recurrence and route continuation. Shot attempts, shots on goal, blocks, or shot-pressure counts do not establish that a player will score.
+- G7 and overlay Step4 must use distinct dated credited-goal events for recurrence; shot recurrence is not an alternative PASS.
+- G11 and overlay Step9 must use dated credited goals in the selected scoring route; shot pressure cannot pass or eliminate a candidate.
+- G10.5 and G16 must distinguish actual credited finishers and actual goalie/defensive goal concessions. Shot volume cannot break a recipient tie or defeat a competing scorer.
+- Shot data may remain only as separately labelled context or for source-integrity reconciliation. It is never a scorer-selection verdict.
