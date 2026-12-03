@@ -96,14 +96,33 @@ def independent_overlay(game,attacker,player,teammates,goalie,release,
           'travelDistanceNotInvented':ctx.get('travelMiles') is None,
           'restSourceReviewed':has_rest,
           'contextSourcePresent':receipt(context)},src(context))
-    red=cov.get('redStrongZones') or []
-    zone_match=bool(zone and zone in weak)
-    emit('Step3',bool(zone_match and zone not in red),
-         {'playerOwnShotArea':zone,'goalieWeakOriginMatch':zone_match,
-          'opponentDefenderAvoidZone':zone in red if zone else None,
-          'goalMouthAnatomyNotInferred':True},
-         src(raw_release,goalie,coverage),
-         contradiction=bool(zone and zone in red and receipt(coverage)))
+    # Step3 compares the player's own credited goals with actual credited
+    # goals conceded by this exact target goalie in the same observed origin.
+    # NHL EDGE shot overlap and defensive shot volume cannot pass or veto it.
+    own_goal_route=independently_dated_origin_route(player,zone)
+    goalie_peer=game.get('goaliePeerContexts',{}).get(str(g.get('goalieId')))
+    goalie_peer_data=evidence_data(goalie_peer) or {}
+    goalie_goal_events=[]
+    for area,detail in (goalie_peer_data.get('observedAreas') or {}).items():
+        if str(area).casefold().replace('_',' ').strip()==str(zone or '').casefold().replace('_',' ').strip():
+            goalie_goal_events.extend([
+                event for event in (detail.get('officialConcededGoalEvents') or [])
+                if isinstance(event,dict) and
+                   event.get('actualCreditedGoalConceded') is True
+            ])
+    step3_goal_match=bool(
+        own_goal_route and own_goal_route.get('goalDates') and goalie_goal_events)
+    emit('Step3',step3_goal_match,
+         {'playerCreditedGoalDatesInRoute':(own_goal_route or {}).get('goalDates') or [],
+          'playerCreditedGoalsInRoute':(own_goal_route or {}).get('ownedGoals'),
+          'targetGoalieId':g.get('goalieId'),
+          'targetGoalieCreditedConcessionEventsInRoute':goalie_goal_events,
+          'creditedGoalToCreditedGoalRouteMatch':step3_goal_match,
+          'shotOriginOverlapIsDiagnosticOnly':True,
+          'shotMetricsCannotPassOrEliminateStep3':True,
+          'goalOriginIsApproximateRinkOriginNotGoalMouth':True},
+         src(player.get('recentOrigin'),goalie_peer),
+         contradiction=False)
     # Step4 separately reviews the SAME dated pregame observations but
     # does not copy master G7's disposition or mark a single attempt recurring.
     emit('Step4',dated_recurrence['datedGoalRecurrence'],
