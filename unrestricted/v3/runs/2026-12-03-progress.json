@@ -1,0 +1,388 @@
+{
+  "date": "2026-12-03",
+  "engine": "unrestricted-v3",
+  "stage": "PROJECTED",
+  "status": "incomplete_projection",
+  "publishedAt": "2026-12-03T10:15:45-05:00",
+  "observedAt": "2026-12-03T15:15:45.587Z",
+  "specification": "https://github.com/benhavinsports/Goals/blob/main/unrestricted/v3/SPEC.md",
+  "methodology": "Frozen G0/G1/G2 only. Exclude historical head-to-head and old goal-sequence data. No odds, shots, attempts, blocks, volume metrics, or star/reputation shortcuts. Current-season goal totals are used only as current scoring context; they do not decide the Core by themselves.",
+  "scheduleSource": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026",
+  "schedule": [
+    {
+      "matchup": "FLA@TOR",
+      "startET": "7:00 PM",
+      "status": "scheduled"
+    },
+    {
+      "matchup": "NJD@OTT",
+      "startET": "7:00 PM",
+      "status": "scheduled"
+    },
+    {
+      "matchup": "COL@DET",
+      "startET": "7:00 PM",
+      "status": "scheduled"
+    },
+    {
+      "matchup": "SJS@NYR",
+      "startET": "7:00 PM",
+      "status": "scheduled"
+    },
+    {
+      "matchup": "CBJ@CAR",
+      "startET": "7:00 PM",
+      "status": "scheduled"
+    },
+    {
+      "matchup": "NYI@PHI",
+      "startET": "7:30 PM",
+      "status": "scheduled"
+    },
+    {
+      "matchup": "CHI@NSH",
+      "startET": "8:00 PM",
+      "status": "scheduled"
+    },
+    {
+      "matchup": "BUF@CGY",
+      "startET": "8:00 PM",
+      "status": "scheduled"
+    },
+    {
+      "matchup": "WSH@EDM",
+      "startET": "8:00 PM",
+      "status": "scheduled"
+    },
+    {
+      "matchup": "DAL@SEA",
+      "startET": "10:00 PM",
+      "status": "scheduled"
+    },
+    {
+      "matchup": "UTA@VGK",
+      "startET": "10:00 PM",
+      "status": "scheduled"
+    },
+    {
+      "matchup": "MIN@LAK",
+      "startET": "10:00 PM",
+      "status": "scheduled"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026",
+      "publishedAt": "2026-12-03",
+      "retrievedAt": "2026-12-03T15:15:45.587Z",
+      "purpose": "Official full schedule and current-day notes."
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-2-2026",
+      "publishedAt": "2026-12-03",
+      "retrievedAt": "2026-12-03T15:15:45.587Z",
+      "purpose": "Current injuries and availability: Bratt unlikely; Kane out; Bertuzzi questionable; Quinn Hughes return imminent; Benson may return; Foegele nearing return; Vegas Connelly injured; Utah But day-to-day."
+    },
+    {
+      "url": "https://media.d3.nhle.com/image/private/t_document/prd/b64s33cn2bn6lfaehjnk.pdf#page=14",
+      "publishedAt": "2026-12-02",
+      "retrievedAt": "2026-12-03T15:15:45.587Z",
+      "purpose": "Official 2026-27 goal totals through Dec 1; no shots or attempt columns used in reasoning."
+    },
+    {
+      "url": "https://www.dailyfaceoff.com/starting-goalies/2026-12-03",
+      "publishedAt": "2026-12-03",
+      "retrievedAt": "2026-12-03T15:15:45.587Z",
+      "purpose": "Pregame goalie status; Bobrovsky confirmed, other listed starters unconfirmed at retrieval."
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-02",
+      "retrievedAt": "2026-12-03T15:15:45.587Z",
+      "purpose": "Latest NHL projected lines are dated Dec 2 and cover prior slate, not all Dec 3 matchups; not treated as today's confirmed lineups."
+    },
+    {
+      "url": "https://www.dailyfaceoff.com/teams",
+      "publishedAt": "2026-12-03",
+      "retrievedAt": "2026-12-03T15:15:45.587Z",
+      "purpose": "Team line combinations; individual team pages last updated Dec 1 or Dec 2, therefore baseline only, not confirmed Dec 3 lineup."
+    }
+  ],
+  "currentSeasonGoalCandidates": {
+    "FLA@TOR": [
+      "Auston Matthews",
+      "Matthew Tkachuk"
+    ],
+    "NJD@OTT": [
+      "Jack Hughes",
+      "Tim Stützle"
+    ],
+    "COL@DET": [
+      "Artturi Lehkonen"
+    ],
+    "SJS@NYR": [
+      "Macklin Celebrini",
+      "Ivar Stenberg",
+      "Tyler Toffoli"
+    ],
+    "CBJ@CAR": [
+      "Sebastian Aho"
+    ],
+    "NYI@PHI": [
+      "Simon Holmstrom",
+      "Matthew Schaefer",
+      "Bo Horvat"
+    ],
+    "CHI@NSH": [
+      "Roman Kantserov",
+      "Filip Forsberg",
+      "Steven Stamkos"
+    ],
+    "BUF@CGY": [
+      "Tage Thompson",
+      "Alex Tuch",
+      "Jack Quinn"
+    ],
+    "WSH@EDM": [
+      "Alex Tuch",
+      "Leon Draisaitl",
+      "Connor McDavid",
+      "Vasily Podkolzin"
+    ],
+    "DAL@SEA": [
+      "Jason Robertson",
+      "Mikko Rantanen"
+    ],
+    "UTA@VGK": [
+      "Logan Cooley",
+      "Jack Eichel"
+    ],
+    "MIN@LAK": [
+      "Kirill Kaprizov",
+      "Matt Boldy"
+    ]
+  },
+  "evaluated_players": [
+    "Auston Matthews",
+    "Matthew Tkachuk",
+    "Jack Hughes",
+    "Tim Stützle",
+    "Artturi Lehkonen",
+    "Macklin Celebrini",
+    "Ivar Stenberg",
+    "Tyler Toffoli",
+    "Sebastian Aho",
+    "Simon Holmstrom",
+    "Matthew Schaefer",
+    "Bo Horvat",
+    "Roman Kantserov",
+    "Filip Forsberg",
+    "Steven Stamkos",
+    "Tage Thompson",
+    "Alex Tuch",
+    "Jack Quinn",
+    "Alex Tuch",
+    "Leon Draisaitl",
+    "Connor McDavid",
+    "Vasily Podkolzin",
+    "Jason Robertson",
+    "Mikko Rantanen",
+    "Logan Cooley",
+    "Jack Eichel",
+    "Kirill Kaprizov",
+    "Matt Boldy"
+  ],
+  "matchups": [
+    {
+      "matchup": "FLA@TOR",
+      "startET": "7:00 PM",
+      "G0": {
+        "status": "partial",
+        "finding": "Both attacking sides identified from the schedule. Current-day lineup and opposing starter confirmation are incomplete; no historical goalie matchup evidence used."
+      },
+      "G1": {
+        "status": "partial",
+        "finding": "Current-season goal candidates identified where present in the NHL scoring leaders list. Full active player pool and Dec 3 line deployment not yet verified."
+      },
+      "survivor": null
+    },
+    {
+      "matchup": "NJD@OTT",
+      "startET": "7:00 PM",
+      "G0": {
+        "status": "partial",
+        "finding": "Both attacking sides identified from the schedule. Current-day lineup and opposing starter confirmation are incomplete; no historical goalie matchup evidence used."
+      },
+      "G1": {
+        "status": "partial",
+        "finding": "Current-season goal candidates identified where present in the NHL scoring leaders list. Full active player pool and Dec 3 line deployment not yet verified."
+      },
+      "survivor": null
+    },
+    {
+      "matchup": "COL@DET",
+      "startET": "7:00 PM",
+      "G0": {
+        "status": "partial",
+        "finding": "Both attacking sides identified from the schedule. Current-day lineup and opposing starter confirmation are incomplete; no historical goalie matchup evidence used."
+      },
+      "G1": {
+        "status": "partial",
+        "finding": "Current-season goal candidates identified where present in the NHL scoring leaders list. Full active player pool and Dec 3 line deployment not yet verified."
+      },
+      "survivor": null
+    },
+    {
+      "matchup": "SJS@NYR",
+      "startET": "7:00 PM",
+      "G0": {
+        "status": "partial",
+        "finding": "Both attacking sides identified from the schedule. Current-day lineup and opposing starter confirmation are incomplete; no historical goalie matchup evidence used."
+      },
+      "G1": {
+        "status": "partial",
+        "finding": "Current-season goal candidates identified where present in the NHL scoring leaders list. Full active player pool and Dec 3 line deployment not yet verified."
+      },
+      "survivor": null
+    },
+    {
+      "matchup": "CBJ@CAR",
+      "startET": "7:00 PM",
+      "G0": {
+        "status": "partial",
+        "finding": "Both attacking sides identified from the schedule. Current-day lineup and opposing starter confirmation are incomplete; no historical goalie matchup evidence used."
+      },
+      "G1": {
+        "status": "partial",
+        "finding": "Current-season goal candidates identified where present in the NHL scoring leaders list. Full active player pool and Dec 3 line deployment not yet verified."
+      },
+      "survivor": null
+    },
+    {
+      "matchup": "NYI@PHI",
+      "startET": "7:30 PM",
+      "G0": {
+        "status": "partial",
+        "finding": "Both attacking sides identified from the schedule. Current-day lineup and opposing starter confirmation are incomplete; no historical goalie matchup evidence used."
+      },
+      "G1": {
+        "status": "partial",
+        "finding": "Current-season goal candidates identified where present in the NHL scoring leaders list. Full active player pool and Dec 3 line deployment not yet verified."
+      },
+      "survivor": null
+    },
+    {
+      "matchup": "CHI@NSH",
+      "startET": "8:00 PM",
+      "G0": {
+        "status": "partial",
+        "finding": "Both attacking sides identified from the schedule. Current-day lineup and opposing starter confirmation are incomplete; no historical goalie matchup evidence used."
+      },
+      "G1": {
+        "status": "partial",
+        "finding": "Current-season goal candidates identified where present in the NHL scoring leaders list. Full active player pool and Dec 3 line deployment not yet verified."
+      },
+      "survivor": null
+    },
+    {
+      "matchup": "BUF@CGY",
+      "startET": "8:00 PM",
+      "G0": {
+        "status": "partial",
+        "finding": "Both attacking sides identified from the schedule. Current-day lineup and opposing starter confirmation are incomplete; no historical goalie matchup evidence used."
+      },
+      "G1": {
+        "status": "partial",
+        "finding": "Current-season goal candidates identified where present in the NHL scoring leaders list. Full active player pool and Dec 3 line deployment not yet verified."
+      },
+      "survivor": null
+    },
+    {
+      "matchup": "WSH@EDM",
+      "startET": "8:00 PM",
+      "G0": {
+        "status": "partial",
+        "finding": "Both attacking sides identified from the schedule. Current-day lineup and opposing starter confirmation are incomplete; no historical goalie matchup evidence used."
+      },
+      "G1": {
+        "status": "partial",
+        "finding": "Current-season goal candidates identified where present in the NHL scoring leaders list. Full active player pool and Dec 3 line deployment not yet verified."
+      },
+      "survivor": null
+    },
+    {
+      "matchup": "DAL@SEA",
+      "startET": "10:00 PM",
+      "G0": {
+        "status": "partial",
+        "finding": "Both attacking sides identified from the schedule. Current-day lineup and opposing starter confirmation are incomplete; no historical goalie matchup evidence used."
+      },
+      "G1": {
+        "status": "partial",
+        "finding": "Current-season goal candidates identified where present in the NHL scoring leaders list. Full active player pool and Dec 3 line deployment not yet verified."
+      },
+      "survivor": null
+    },
+    {
+      "matchup": "UTA@VGK",
+      "startET": "10:00 PM",
+      "G0": {
+        "status": "partial",
+        "finding": "Both attacking sides identified from the schedule. Current-day lineup and opposing starter confirmation are incomplete; no historical goalie matchup evidence used."
+      },
+      "G1": {
+        "status": "partial",
+        "finding": "Current-season goal candidates identified where present in the NHL scoring leaders list. Full active player pool and Dec 3 line deployment not yet verified."
+      },
+      "survivor": null
+    },
+    {
+      "matchup": "MIN@LAK",
+      "startET": "10:00 PM",
+      "G0": {
+        "status": "partial",
+        "finding": "Both attacking sides identified from the schedule. Current-day lineup and opposing starter confirmation are incomplete; no historical goalie matchup evidence used."
+      },
+      "G1": {
+        "status": "partial",
+        "finding": "Current-season goal candidates identified where present in the NHL scoring leaders list. Full active player pool and Dec 3 line deployment not yet verified."
+      },
+      "survivor": null
+    }
+  ],
+  "G2": {
+    "status": "not_started",
+    "finding": "No complete slate-wide survivor set exists yet; no Core selection made."
+  },
+  "unfinished_matchups": [
+    "FLA@TOR",
+    "NJD@OTT",
+    "COL@DET",
+    "SJS@NYR",
+    "CBJ@CAR",
+    "NYI@PHI",
+    "CHI@NSH",
+    "BUF@CGY",
+    "WSH@EDM",
+    "DAL@SEA",
+    "UTA@VGK",
+    "MIN@LAK"
+  ],
+  "core": null,
+  "grade": null,
+  "limitations": [
+    "As of this retrieval, NHL.com projected-lineup article available is dated Dec 2 and covers Dec 2 games, not the Dec 3 slate.",
+    "Daily Faceoff Dec 3 goalie page showed Bobrovsky as the only confirmed starter; remaining starters were unconfirmed.",
+    "Latest team line-combination pages are dated Dec 1 or Dec 2 and are not treated as confirmed Dec 3 lines.",
+    "Current-season goals are the only historical-derived player scoring context retained; no head-to-head or prior goalie-concession history is used.",
+    "No Core is issued until current slate player eligibility and deployment can be checked across all 12 games."
+  ],
+  "audit": {
+    "coreIssued": false,
+    "cardSaved": false,
+    "readback": false,
+    "projectedResearch": "Started; full 12-game schedule retrieved, G0/G1 partial across slate.",
+    "confirmedResearch": "Not available at retrieval.",
+    "selectionMethodChanged": false
+  }
+}
