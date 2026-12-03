@@ -85,9 +85,13 @@ class GateRunnerTests(unittest.TestCase):
         self.assertEqual(len(out["core"]), 4)
         self.assertEqual(sum(r["game_id"] == "0" for r in out["core"]), 2)
 
-    def test_missing_one_eligible_skater_blocks_full_core(self):
+    def test_incomplete_matchup_is_disclosed_but_does_not_veto_three_complete_games(self):
         ledger, roster = fixture(4)
-        self.assertFalse(invoke(ledger, roster[:-1])["certified"])
+        out = invoke(ledger, roster[:-1])
+        self.assertTrue(out["certified"], out["missing_evidence"])
+        self.assertEqual(len(out["core"]), 3)
+        self.assertTrue(any(x["gate"] == "G1" for x in out["missing_evidence"]))
+        self.assertEqual(len(out["gate_trace"]["G9"]["records"][0]["complete_pool_games"]), 3)
 
     def test_shot_or_zone_or_hindsight_does_not_substitute(self):
         for update in (dict(type="shot-on-goal"), dict(goalieTarget=None, goalZone="inner_slot"),
@@ -108,14 +112,18 @@ class GateRunnerTests(unittest.TestCase):
         self.assertFalse(out["certified"])
         self.assertIsNone(out["gate_trace"]["G0"]["records"][0]["attacking_side"])
 
-    def test_missing_shared_challenger_evidence_cannot_prove_sole_ownership(self):
+    def test_shared_finishing_assignment_keeps_both_independent_candidates(self):
         ledger, roster = fixture()
         roster.append(dict(roster[0], player_id="challenger", player="Challenger"))
         ledger["games"][0]["home_skater_ids"].append("challenger")
         ledger["deployments"].append(dict(ledger["deployments"][0], player_id="challenger"))
         out = invoke(ledger, roster)
-        self.assertFalse(out["certified"])
-        self.assertTrue(any("shared finishing" in e["reason"] for e in out["missing_evidence"]))
+        self.assertTrue(out["certified"], out["missing_evidence"])
+        self.assertEqual(len(out["core"]), 4)
+        self.assertEqual({x["player_id"] for x in out["core"]}, {"p0", "challenger", "p1", "p2"})
+        profiles = out["gate_trace"]["G9"]["records"][0]["candidate_profiles"]
+        shared = [x for x in profiles if x["player_id"] in {"p0", "challenger"}]
+        self.assertTrue(all(x["cumulative_conclusion"] == "HAS_SOURCE_SUPPORTED_CURRENT_FINISHING_ROUTE" for x in shared))
 
     def test_complete_3_remaining_not_valid_when_schedule_missing_expected_game(self):
         ledger, roster = fixture()
