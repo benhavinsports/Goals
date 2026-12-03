@@ -151,13 +151,12 @@ def shooter_mechanism(player, release, slate_date=None):
         'shotActionAloneNeverProvesGoal':True,
         'supported':supported,
         'archetype':('observed '+', '.join(types)+' release') if types else
-                    archetype if explicit else None,
+                    archetype,
         'observedShotTypes':observed_shot_types,'observedCreditedGoalTypes':own_goal_types,
         'releaseOriginReference':release.get('zone'),
         'ownMechanismEvents':rows,
-        'sourceIds':sorted({e['sourceUrl'] for e in rows} |
-                           ({raw['sourceUrl']} if explicit else set())),
-        'sourceObservedAt':wrapper.get('observedAt') if rows else raw.get('observedAt'),
+        'sourceIds':sorted({e['sourceUrl'] for e in rows}),
+        'sourceObservedAt':wrapper.get('observedAt') if rows else None,
         'originOnlyIsNotArchetype':not supported,
         'setupDependenceNotInferred':True,
         'reboundOrShotQualityNotInferred':True,
