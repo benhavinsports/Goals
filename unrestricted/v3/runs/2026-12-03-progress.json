@@ -3,8 +3,8 @@
   "engine": "unrestricted-v3",
   "stage": "PROJECTED",
   "status": "projected_core_saved",
-  "publishedAt": "2026-12-03T10:15:45-05:00",
-  "observedAt": "2026-12-03T15:45:00Z",
+  "publishedAt": "2026-12-03T10:11:00-05:00",
+  "observedAt": "2026-12-03T15:11:00Z",
   "specification": "https://github.com/benhavinsports/Goals/blob/main/unrestricted/v3/SPEC.md",
   "methodology": "Frozen G0/G1/G2 only. Qualitative scorer identification using current 2026-27 goal scoring and today's projected active line/PP roles plus both teams' current matchup context. No historical head-to-head or prior goalie-concession history. No odds, shots, attempts, blocks, xG, volume metrics, or star/reputation shortcuts. Current-season goals are evidence, not a mechanical ranking.",
   "scheduleSource": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026",
@@ -513,11 +513,13 @@
   ],
   "audit": {
     "coreIssued": true,
-    "cardSaved": false,
-    "readback": false,
+    "cardSaved": true,
+    "readback": true,
     "projectedResearch": "G0 and G1 completed qualitatively across 12 matchups from same-day projected lines/PP units, current goal totals and available goalie reports; two opponent-lineup/availability gaps disclosed.",
     "confirmedResearch": "Not yet complete; all 12 games remain pregame at this projected stage.",
-    "selectionMethodChanged": false
+    "selectionMethodChanged": false,
+    "cardCommit": "4faafada1c6cee933e1c6bc029bf8bef195ae47e",
+    "cardReadback": "Verified from main after write; projected Core 3 is Leon Draisaitl, Kirill Kaprizov, Tage Thompson."
   },
   "survivors": [
     {
@@ -604,5 +606,13 @@
       "reason": "Compared Kaprizov (20 goals, L1/PP1), Boldy (15, L1/PP1), Eriksson Ek (12, L1/PP1) and Minnesota's other finishers against Kempe, Panarin, Byfield and Fiala. Kaprizov's current goal output leads this same-line comparison while maintaining PP1 finishing deployment.",
       "status": "projected"
     }
-  ]
+  ],
+  "card": {
+    "path": "unrestricted/cards/2026-12-03.json",
+    "status": "projected",
+    "stage": "PROJECTED",
+    "saved": true,
+    "readback": true,
+    "commit": "4faafada1c6cee933e1c6bc029bf8bef195ae47e"
+  }
 }
