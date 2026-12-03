@@ -31,6 +31,7 @@ def independent_overlay(game,attacker,player,teammates,goalie,release,
     roster_data=evidence_data(roster) or {}
     coverage=game.get('coverage',{}).get(attacker)
     cov=evidence_data(coverage) or {}
+    red=cov.get('redStrongZones') or []  # retained as non-selection diagnostic context
     raw_release=player.get('release')
     pressure=player.get('pressure')
     pres=evidence_data(pressure) or {}
