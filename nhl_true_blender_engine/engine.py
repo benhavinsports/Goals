@@ -932,61 +932,60 @@ def _same_lane_bounded_shot_opportunity(candidate, rival, candidate_route,
     }
 
 
-def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zones=None,
+def challenger_proof(candidate, challengers, goalie_goal_zones, defense_goal_zones=None,
                      opponent_coverage=None):
-    """Compare *every* skater's owned same-origin finishing route, not fame/PP1.
+    """Compare every active teammate using credited goals in the same route.
 
-    NHL EDGE independently measures each skater's shots on goal and own goals
-    in each area. Requiring every competitor's separate prior-game goal log
-    would discard a real same-lane threat merely because that player hasn't
-    scored in the sampled last-eight games; the rival's observed season zone
-    data remains valid challenger evidence.
-
-    Old goals and release shots establish the skater's historical shooting
-    mechanism but cannot defeat a competing current recipient. G10.5 compares meaningful SAME-LANE recipients in the candidate's exact
-    G5-matched scorer/goalie origin. A rival's goals in a different rink area
-    remain visible context but cannot defeat or block this direct-lane comparison.
+    Only own credited goals in the candidate's exact goalie-conceded origin
+    can establish a direct challenger. Shots, attempts, save rates, fame and
+    PP status never defeat or promote a recipient.
     """
     base=player_releases(candidate)
-    rows=[]; all_defeated=True
-    if not base:
+    rows=[];all_defeated=True
+    if not base or type(base.get('ownedGoals')) is not int or base['ownedGoals']<=0:
         return None,[]
+    def norm(value):
+        return str(value or '').casefold().replace('_',' ').strip()
+    candidate_zone=base.get('zone')
+    candidate_key=norm(candidate_zone)
+    goalie_zones={norm(z) for z in (goalie_goal_zones or []) if isinstance(z,str)}
+    if not candidate_key or candidate_key not in goalie_zones:
+        return None,[]
+    observed_defense=(opponent_coverage or {}).get('zoneConcessions') or {}
+    if defense_goal_zones is None:
+        defense_zones={
+            norm(area) for area,detail in observed_defense.items()
+            if isinstance(detail,dict) and
+               detail.get('independentGoalConcessionReview') is True and
+               'GOALS_AGAINST_PEER' in (detail.get('positiveConcessionBases') or [])
+        } if observed_defense else None
+    else:
+        defense_zones={norm(z) for z in defense_goal_zones}
     for rival in challengers:
-        if str(rival['id'])==str(candidate['id']):
+        if str(rival.get('id'))==str(candidate.get('id')):
             continue
         wrapper=rival.get('release')
         release=player_releases(rival)
         if not release and receipt(wrapper) and isinstance(wrapper['data'].get('allRoutes'),list):
-            # A tied season top area is still a valid measured SAME-LANE
-            # challenger. Use the observed route in candidate's exact zone
-            # instead of erasing the competing player.
             release=wrapper['data']
+        # A complete dated PBP sample can prove zero OWN credited goals in
+        # this exact route. It cannot prove the rival will never score.
+        direct_goal_review=independently_dated_origin_route(rival,candidate_zone)
+        if direct_goal_review is not None and direct_goal_review.get('ownedGoals')==0:
+            rows.append({
+                'challengerId':str(rival['id']),
+                'status':'SOURCE_VERIFIED_ZERO_CREDITED_GOALS_IN_DIRECT_LANE',
+                'candidateZone':candidate_zone,
+                'challengerCreditedGoalsInDirectLane':0,
+                'sourceUrls':direct_goal_review.get('sourceUrls') or [],
+                'noClaimOfFutureScoringImpossibility':True,
+                'shotMetricsNotUsedForRecipient':True,
+            })
+            continue
         if not release:
-            zero=rival.get('zeroShotOriginProof')
-            zdata=evidence_data(zero)
-            if (receipt(zero) and
-                zdata.get('sourceType') in (
-                    'NHL_EDGE_SKATER_SHOT_ORIGIN_CURRENT_SEASON',
-                    'NHL_OFFICIAL_PLAYER_DATED_REGULAR_SEASON_GAME_LOG') and
-                zdata.get('verifiedNoSameLaneOnNetRoute') is True and
-                zdata.get('observedOnNetShotsAcrossAllReportedOrigins')==0 and
-                zdata.get('ownedGoalsAcrossAllReportedOrigins')==0):
-                # All roster teammates were scanned. This official EDGE
-                # season-zero player has NO evidenced direct scoring
-                # shots in the candidate's specific rink lane, not a
-                # phantom comparison rival. Do not claim he cannot score
-                # for the first time tonight or fabricate a G4 route.
-                rows.append({'challengerId':str(rival['id']),
-                             'status':'SOURCE_VERIFIED_ZERO_SHOTS_NO_DIRECT_LANE',
-                             'sourceUrls':[zero['sourceUrl']],
-                             'evidenceId':zero.get('evidenceId'),
-                             'noClaimOfFutureScoringImpossibility':True,
-                             'sourceVerifiedZeroShotSeason':True,
-                             'sourceEvidenceType':zdata.get('sourceType')})
-                continue
             rows.append({'challengerId':str(rival['id']),
                          'status':'NO_RELEASE_SOURCE',
-                         'notExcludedForMissingSampledGameLog':True})
+                         'notExcludedForMissingGoalSample':True})
             all_defeated=False
             continue
         if not receipt(wrapper):
@@ -994,177 +993,68 @@ def challenger_proof(candidate, challengers, goalie_weak_zones, defense_weak_zon
                          'status':'RELEASE_PROVENANCE_MISSING'})
             all_defeated=False
             continue
-        # The master specification defines G10.5 as direct SAME-LANE
-        # recipient separation. Preserve every other rival origin in the
-        # audit, but do not let a different rink area veto the candidate's
-        # already G5-matched lane. G0 may expose several weak areas; those
-        # other areas are not same-lane challengers to this recipient.
         all_routes=release.get('allRoutes') or []
         if not all_routes and release.get('zone'):
-            all_routes=[{'zone':release['zone'],'sog':release.get('attempts'),
+            all_routes=[{'zone':release.get('zone'),
                          'ownedGoals':release.get('ownedGoals')}]
-        goalie_areas=set(goalie_weak_zones or {})
-        # Rival viability requires OWN credited goals in the exact goalie-
-        # vulnerable scoring zone; a thousand shots without a goal there
-        # are not direct-recipient evidence. Preserve every source-reviewed
-        # teammate, including those with goals in other zones, in the
-        # G10.5 audit, without claiming those shots were goals.
-        # Independently documented defensive goal-concession zones remain
-        # viable; a missing positive green classification does not prove
-        # an evidenced goal route is absent.
-        observed_defense=(opponent_coverage or {}).get('zoneConcessions') or {}
-        red_defense=set((opponent_coverage or {}).get('redStrongZones') or [])
-        defensive_areas=(set(observed_defense)-red_defense
-                         if observed_defense else None)
-        candidate_zone=base.get('zone')
-        viable=[x for x in all_routes if
-                x.get('zone')==candidate_zone and
-                x.get('zone') in goalie_areas and
-                (defensive_areas is None or x['zone'] in defensive_areas) and
-                type(x.get('sog',x.get('attempts'))) is int and
-                type(x.get('ownedGoals')) is int and
-                x.get('sog',x.get('attempts'))>=x.get('ownedGoals')>0]
+        viable=[
+            route for route in all_routes
+            if isinstance(route,dict) and norm(route.get('zone'))==candidate_key
+            and candidate_key in goalie_zones
+            and (defense_zones is None or candidate_key in defense_zones)
+            and type(route.get('ownedGoals')) is int
+            and route['ownedGoals']>0
+        ]
         if not viable:
-            rows.append({'challengerId':str(rival['id']),
-                         'status':'DIFFERENT_TARGET_LANE',
-                         'candidateZone':candidate_zone,
-                         'rivalKnownAreas':[x.get('zone') for x in all_routes],
-                         'G0GoalieWeakZones':sorted(goalie_areas),
-                         'G9DefensiveWeakZones':sorted(defensive_areas) if defensive_areas is not None else None,
-                         'noSourceVerifiedSameLaneOwnGoalRoute':True,
-                         'otherRivalZonesPreservedAsContext':True,
-                         'notEvidenceRivalCannotScoreTonight':True,
-                         'sourceUrls':[wrapper['sourceUrl']]})
-            continue
-        # Compare every separately verified OWN goal route in the exact
-        # candidate lane against the same goalie and defensive exposure.
-        # Other zones do not enter this recipient comparison. Historical goal
-        # credits can separate same-lane recipients; shot volume cannot.
-        # G10.5 separates *scoring recipients*. On-net volume is evidence
-        # of attempts, never proof that an uncredited rival owns the goal.
-        # Compare the actual sourced goal ownership of the specific goalie-
-        # weak scoring lane. Two demonstrated finishers remain unresolved
-        # in the same lane unless separate original evidence decides them.
-        def compare_owned_goal_route(route):
-            own_goals=base.get('ownedGoals')
-            rival_goals=route.get('ownedGoals')
-            if (type(own_goals) is not int or own_goals<0 or
-                    type(rival_goals) is not int or rival_goals<0 or
-                    not receipt(candidate.get('release')) or
-                    not receipt(rival.get('release'))):
-                return None
-            if (own_goals>0) != (rival_goals>0):
-                return {
-                    'result':'CANDIDATE' if own_goals>0 else 'RIVAL',
-                    'comparison':'EXACT_GOALIE_WEAK_AREA_CREDITED_GOAL_OWNERSHIP',
-                    'candidateHasCreditedLaneGoal':own_goals>0,
-                    'rivalHasCreditedLaneGoal':rival_goals>0,
-                    'candidateZone':base.get('zone'),
-                    'rivalZone':route.get('zone'),
-                    'shotVolumeNotGoalOwnership':True,
-                    'notProofOfFutureGoal':True,
-                    'sourceUrls':[candidate['release']['sourceUrl'],
-                                  rival['release']['sourceUrl']],
-                }
-            if route['zone']==base['zone']:
-                # Restore the original direct-recipient goal-count comparison
-                # from the earlier g10-5-live-challengers-only implementation:
-                # two credited finishers are NOT tied merely because both
-                # have at least one goal in the exact scorer/goalie-weak lane.
-                # Only observed OWN goals in the SAME rink origin separate.
-                # Never use shots-on-net as a tiebreak for credited goals.
-                if own_goals!=rival_goals:
-                    return {
-                        'result':'CANDIDATE' if own_goals>rival_goals else 'RIVAL',
-                        'comparison':'SAME_ORIGIN_CREDITED_GOAL_RECIPIENT_SEPARATION',
-                        'candidateCreditedGoalsInLane':own_goals,
-                        'rivalCreditedGoalsInLane':rival_goals,
-                        'candidateZone':base['zone'],
-                        'rivalZone':route['zone'],
-                        'sameGoalieWeakScoringOrigin':True,
-                        'shotCountsNotUsedForRecipient':True,
-                        'noGoalWeightsOrOdds':True,
-                        'notProofOfFutureGoal':True,
-                        'sourceUrls':[candidate['release']['sourceUrl'],
-                                      rival['release']['sourceUrl']],
-                    }
-                return None  # equal actual goals: never resolve on shots alone
-            return _tonight_route_comparison(
-                base['zone'],route['zone'],goalie_weak_zones,opponent_coverage)
-        route_comparisons=[(x,compare_owned_goal_route(x)) for x in viable]
-        rival_dominating=[
-            (x,proof) for x,proof in route_comparisons
-            if proof is not None and proof['result']=='RIVAL']
-        candidate_dominates=bool(route_comparisons) and all(
-            proof is not None and proof['result']=='CANDIDATE'
-            for _,proof in route_comparisons)
-        defeated_by=bool(rival_dominating)
-        dominates=candidate_dominates and not defeated_by
-        # Pick a witness for reporting, NEVER a history-ranked route.
-        target=(rival_dominating[0][0] if rival_dominating else
-                sorted(viable,key=lambda x:x['zone'])[0])
-        matchup=(
-            rival_dominating[0][1] if rival_dominating else
-            route_comparisons[0][1] if len(route_comparisons)==1 else None)
-        opponent_shots=target.get('sog',target.get('attempts'))
-        opponent_goals=target.get('ownedGoals')
-        tied_zones=sorted(x['zone'] for x in viable)
-        if (type(opponent_shots) is not int or type(opponent_goals) is not int
-                or opponent_goals<0 or opponent_shots<opponent_goals):
-            rows.append({'challengerId':str(rival['id']),
-                         'status':'INCOMPLETE_OWN_FINISH_DATA',
-                         'sourceUrl':wrapper['sourceUrl']})
+            rows.append({
+                'challengerId':str(rival['id']),
+                'status':'NO_DECISIVE_ROUTE_SEPARATION',
+                'candidateZone':candidate_zone,
+                'rivalCreditedGoalZones':sorted({
+                    str(route.get('zone')) for route in all_routes
+                    if isinstance(route,dict) and type(route.get('ownedGoals')) is int
+                    and route['ownedGoals']>0}),
+                'sourceUrls':[wrapper['sourceUrl']],
+                'missingDirectLaneGoalProofIsNotZero':True,
+            })
             all_defeated=False
             continue
-        same_lane_proofs=[proof for x,proof in route_comparisons
-                          if x['zone']==base['zone'] and proof is not None]
-        recent_tie_proof=(same_lane_proofs[0] if len(same_lane_proofs)==1 else
-                          same_lane_proofs if same_lane_proofs else None)
-        decision_basis=(
-            'EXACT_GOALIE_WEAK_AREA_CREDITED_GOAL_OWNERSHIP'
-            if (dominates or defeated_by) and same_lane_proofs else
-            'TONIGHT_OPPONENT_GOALIE_AND_DEFENSE_ALL_RIVAL_ROUTES'
-            if dominates or defeated_by else
-            'UNRESOLVED_TONIGHT_RECIPIENT_MATCHUP_NO_HISTORICAL_FALLBACK')
-        if not dominates:
+        comparisons=[]
+        for route in viable:
+            own_goals=base['ownedGoals']
+            rival_goals=route['ownedGoals']
+            result=('CANDIDATE' if own_goals>rival_goals else
+                    'RIVAL' if rival_goals>own_goals else None)
+            comparisons.append({
+                'zone':route.get('zone'),
+                'candidateCreditedGoalsInLane':own_goals,
+                'challengerCreditedGoalsInLane':rival_goals,
+                'result':result,
+                'shotCountsNotUsedForRecipient':True,
+            })
+        rival_dominates=any(x['result']=='RIVAL' for x in comparisons)
+        candidate_dominates=bool(comparisons) and all(
+            x['result']=='CANDIDATE' for x in comparisons)
+        status=('RIVAL_DOMINATES' if rival_dominates else
+                'DEFEATED' if candidate_dominates else
+                'NO_DECISIVE_ROUTE_SEPARATION')
+        if status!='DEFEATED':
             all_defeated=False
         rows.append({
             'challengerId':str(rival['id']),
-            'status':'DEFEATED' if dominates else
-                     'RIVAL_DOMINATES' if defeated_by else
-                     'NO_DECISIVE_ROUTE_SEPARATION',
-            'candidate':{'zone':base['zone'],'shotsOnGoal':base['attempts'],
-                         'ownedGoals':base['ownedGoals']},
-            'challenger':{'zone':target['zone'],'shotsOnGoal':opponent_shots,
-                          'ownedGoals':opponent_goals},
-            'sourceUrls':sorted(set(
-                [candidate['release']['sourceUrl'],wrapper['sourceUrl']] +
-                [url for _,proof in route_comparisons if proof
-                 for url in proof.get('sourceUrls',[])])),
-            'independentRecentTieReview':recent_tie_proof,
-            'tonightMatchupComparison':matchup,
-            'allViableRivalRouteComparisons':[
-                {'zone':x['zone'],'matchup':proof} for x,proof in route_comparisons],
-            'decisionBasis':decision_basis,
-            'historicalShotTotalsCannotSetRecipient':True,
-            'historicalGoalCountsNotUsedAsRankingWeights':True,
-            'sameLane':target['zone']==base['zone'],
-            'rivalAlternateGoalieWeakLane':target['zone']!=base['zone'],
-            'allRivalJointlyViableZones':sorted({x['zone'] for x in viable}),
-            'jointlyViableRouteTiedZones':tied_zones,
-            'goalieWeaknessAndDefenseBothRequired':defensive_areas is not None,
-            'rivalEVRole':evidence_data(rival.get('deployment')),
-            'roleReviewIncomplete':not receipt(rival.get('deployment')),
-            'noSeasonTotalInvented':True,
-            'comparisonPriority':[
-                'G0 goalie peer vulnerability in tonight opponent lane',
-                'G9 independently observed defensive goals conceded in scoring area',
-                'Every viable rival scoring lane compared, not just historical best'],
-            'noFameOddsOrPPShortcut':True,
-            'sameLaneShotsNeverDetermineGoalRecipient':True,
-            'rule':'sourced actual goal ownership and independent opponent goal-concession evidence decide; shot count cannot defeat a goal recipient',
+            'status':status,
+            'candidate':{'zone':candidate_zone,'creditedGoals':base['ownedGoals']},
+            'challenger':{'zone':candidate_zone,
+                          'creditedGoals':max(x['challengerCreditedGoalsInLane'] for x in comparisons)},
+            'sourceUrls':sorted(set([candidate['release']['sourceUrl'],wrapper['sourceUrl']])),
+            'allSameLaneGoalComparisons':comparisons,
+            'decisionBasis':'SAME_GOALIE_AND_DEFENSE_CREDITED_GOAL_ORIGIN',
+            'shotCountsAndAttemptsNotUsed':True,
+            'noGoalWeightsOrOdds':True,
+            'noClaimOfFutureScoringImpossibility':True,
         })
     return all_defeated,rows
+
 
 def adjudicate_scoring_path(player, teammates, release, goalie_profile, coverage,
                             dispositions, challenger_rows, who_supported):
