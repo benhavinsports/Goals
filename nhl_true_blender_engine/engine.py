@@ -1560,16 +1560,22 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
         and any(str(b.get('goalieId'))==goalie_id
                 for b in selected_direction.get('targetGoalies',[]))
         and selected_direction.get('goalieProfileEvidenced') is True)
+    g0_goal_review=goalie_credited_goal_review(game,goalie_id,game.get('date'))
     source_steps(['Step0'],[])
-    emit('G0',bool(direction_ok and weak and goalie_profile['data'].get('sample')
-                   and goalie_profile['data'].get('counterevidence') is not None),
+    emit('G0',bool(direction_ok and g0_goal_review.get('reviewed') is True),
          {'targetGoalie':goalie_id,'attacker':attack_team,
-          'branchStatus':goalie_profile['data'].get('status'),'weakZones':weak,
+          'branchStatus':goalie_profile['data'].get('status'),
+          'goalieCreditedGoalEvents':g0_goal_review.get('goalEvents') or [],
+          'goalieCreditedGoalZones':g0_goal_review.get('goalZones') or [],
+          'goalieCreditedGoalEventsReviewed':len(g0_goal_review.get('goalEvents') or []),
+          'goalieHistoricalAppearanceCount':g0_goal_review.get('appearanceCount'),
+          'goalOnlyPbpSource':g0_goal_review.get('sourceUrl'),
+          'shotMetricsNotUsedForG0':True,
           'separateGoalieBranch':True,'directionSelectedBeforeSkaters':direction_ok,
           'selectedAttacker':selected_direction.get('attacker'),
           'selectedDefender':selected_direction.get('defender')},
          source_ids=list(filter(None,[
-          goalie_profile['sourceUrl'],goalie_profile['data'].get('goalieProfileSourceUrl')])))
+          goalie_profile['sourceUrl'],g0_goal_review.get('sourceUrl')])))
     context=evidence_data(game.get('context')) or {}
     has_venue=bool(context.get('venueHome') or context.get('venue'))
     has_rest=(isinstance(context.get('homeRestDays'),int)
