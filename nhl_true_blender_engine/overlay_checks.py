@@ -106,7 +106,7 @@ def independent_overlay(game,attacker,player,teammates,goalie,release,
          contradiction=bool(zone and zone in red and receipt(coverage)))
     # Step4 separately reviews the SAME dated pregame observations but
     # does not copy master G7's disposition or mark a single attempt recurring.
-    emit('Step4',dated_recurrence['datedScoringOrShotRecurrence'],
+    emit('Step4',dated_recurrence['datedGoalRecurrence'],
          {'datedActualAppearances':recurrence.get('appearanceDates') if recurrence else None,
           'datedCreditedGoalDates':recurrence.get('distinctGoalDates') if recurrence else None,
           'noMissedGameZeroFilled':True,'multigoalDateCountedOnce':True,
@@ -115,7 +115,7 @@ def independent_overlay(game,attacker,player,teammates,goalie,release,
              player.get('officialGoalTotal'),pressure),
          contradiction=bool(recurrence and observed_shots['valid']
                             and observed_shots['datedAppearanceAlignmentVerified']
-                            and not dated_recurrence['datedScoringOrShotRecurrence']))
+                            and not dated_recurrence['datedGoalRecurrence']))
     mechanism=shooter_mechanism(player,release,game.get('date'))
     own_mechanism=bool(receipt(raw_release) and release and mechanism['supported']
                       and isinstance(release.get('ownedGoals'),int)
@@ -197,33 +197,26 @@ def independent_overlay(game,attacker,player,teammates,goalie,release,
          # uncertainty. It is a modifier, never a veto over a separately
          # evidenced shooter-to-goalie route.
          neutral=not sourced_team_shift_review)
-    recent=pres.get('recentAppearanceShots')
-    # Step9: check the actual per-appearance pressure observation, not the
-    # presence of a nonnegative list or any previously recorded G11 PASS.
-    route_pressure=independently_dated_origin_route(player,zone)
-    bounded_route=(independently_bounded_origin_route(
-        player,zone) if route_pressure is None else None)
-    observed_route=route_pressure or bounded_route
-    route_reviewed=bool(observed_route and
-        (evidence_data(player.get('recentOrigin')) or {}).get('sampleAsOfSlateDate')==game.get('date'))
-    route_current=bool(route_reviewed and
-        ((route_pressure and route_pressure['shotsOnGoal']>0) or
-         (bounded_route and bounded_route['shotsOnGoalLowerBound']>0)))
-    measured=bool(receipt(pressure) and observed_shots['valid'] and
-                  observed_shots['repeatedOwnShotPressure'] and route_current)
-    emit('Step9',measured,
-         {'dateSampleShotsOnNet':recent,
-          'recentRouteContinuationMeasured':measured,
-          'ownShotContinuationEvidence':observed_shots,
-          'selectedRouteRecentOrigin':observed_route,
-          'conservativeUnknownLocationBounds':bounded_route,
-          'currentShotPressureInSelectedRoute':route_current,
-          'notWeightedOrMarketSelected':True},src(pressure,player.get('recentOrigin')),
-         # An undated count list is unresolved, not a dated one-off loss.
-         contradiction=bool(receipt(pressure) and observed_shots['valid']
-                            and observed_shots['datedAppearanceAlignmentVerified']
-                            and (not observed_shots['repeatedOwnShotPressure'] or
-                                 (route_pressure is not None and route_reviewed and not route_current))))
+    # Step9 independently reviews recent credited goals in the selected
+    # scorer-origin lane. Attempts and on-net shot pressure are not selection
+    # evidence and cannot pass or eliminate this original overlay function.
+    recent_goal_route=independently_dated_origin_route(player,zone)
+    recent_origin_data=evidence_data(player.get('recentOrigin')) or {}
+    goal_route_reviewed=bool(
+        recent_goal_route and
+        recent_origin_data.get('sampleAsOfSlateDate')==game.get('date'))
+    goal_route_events=(recent_goal_route or {}).get('goalDates') or []
+    goal_route_active=bool(goal_route_reviewed and goal_route_events)
+    emit('Step9',goal_route_active,
+         {'goalContinuationInSelectedRoute':goal_route_active,
+          'datedGoalEventsInSelectedRoute':goal_route_events,
+          'goalGameIdsInSelectedRoute':(recent_goal_route or {}).get('goalGameIds') or [],
+          'selectedRouteRecentCreditedGoals':(recent_goal_route or {}).get('ownedGoals'),
+          'selectedRouteRecentOrigin':recent_goal_route,
+          'shotsAreContextOnlyNotSelectionEvidence':True,
+          'shotPressureCannotPassOrEliminateStep9':True},
+         src(player.get('mappedGoals'),player.get('recentOrigin')),
+         contradiction=False)
     emit('Step10',bool(receipt(goalie) and receipt(raw_release) and zone_match),
          {'targetGoalieId':g.get('goalieId'),'ownRouteArea':zone,
           'observedOwnMechanism':mechanism,
