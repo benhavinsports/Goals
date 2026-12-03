@@ -17,3 +17,24 @@ class ProjectedLineups(unittest.TestCase):
     def test_name_match_collision_is_not_last_write_wins(self):
         p={'firstName':{'default':'Jóe'},'lastName':{'default':'Test'},'id':1}
         self.assertIsNone(roster_index({'forwards':[p,dict(p,id=2)]})['joe test'])
+
+    def test_secondary_projection_must_match_exact_game_date_start_and_full_census(self):
+        from datetime import datetime, timezone
+        from unrestricted.nhl_projected_lineups import projected_markdown
+        g={"game_id":"1","away_team":"FLA","home_team":"TOR","start_utc":"2026-12-04T00:00:00Z"}
+        content=("# Tonight in the NHL (games dated 2026-12-03)\n"
+                 "- Lineups and injuries updated: 2026-12-03 13:00:00 UTC\n"
+                 "- Starting goalies updated: 2026-12-03 13:00:00 UTC\n"
+                 "## Florida Panthers at Toronto Maple Leafs\n"
+                 "Game date and time: 2026-12-03 19:00\n"
+                 "- First Goalie (FLA), Unconfirmed\n- Second Goalie (TOR), Confirmed\n")
+        for team,prefix in (("Florida Panthers","Fla"),("Toronto Maple Leafs","Tor")):
+            content+=f"### {team}\n"
+            for idx,chunk in enumerate((range(0,3),range(3,6),range(6,9),range(9,12),
+                                        range(12,14),range(14,16),range(16,18))):
+                content+=f"{1+idx%4}. "+' -- '.join(f"{prefix} Player{x}" for x in chunk)+"\n"
+        as_of=datetime(2026,12,3,15,tzinfo=timezone.utc)
+        self.assertIn("1",projected_markdown(content,[g],"2026-12-03",as_of))
+        self.assertFalse(projected_markdown(content.replace("19:00","20:00"),[g],"2026-12-03",as_of))
+        self.assertFalse(projected_markdown(content.replace("13:00:00","18:00:00"),[g],"2026-12-03",as_of))
+        self.assertFalse(projected_markdown(content.replace(" -- Tor Player17",""),[g],"2026-12-03",as_of))
