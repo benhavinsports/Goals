@@ -3219,7 +3219,8 @@ def compare_g0_shared_official_pbp(a,b):
     if not slate_date or slate_date!=str(db.get('historicalSampleAsOf') or ''):
         return None
 
-    def credited_goal_counts(data, goalie_id):
+    def credited_goal_counts(data, goalie_id, sample_game_ids):
+        allowed_games={str(x) for x in sample_game_ids}
         areas=data.get('observedAreas')
         if not isinstance(areas,dict):
             return None
@@ -3241,7 +3242,8 @@ def compare_g0_shared_official_pbp(a,b):
                 key=(str(event.get('gameId') or ''),str(event.get('eventId') or ''))
                 if (event.get('actualCreditedGoalConceded') is not True or
                     str(event.get('goalieId') or '')!=goalie_id or
-                    not key[0] or not key[1] or key in seen or
+                    not key[0] or key[0] not in allowed_games or not key[1] or key in seen or
+                    event.get('shotOrigin')!=zone or
                     not isinstance(event_date,str) or event_date>=slate_date or
                     not isinstance(source,str) or
                     not source.startswith('https://api-web.nhle.com/')):
@@ -3253,8 +3255,8 @@ def compare_g0_shared_official_pbp(a,b):
                 events_by_zone[zone]=accepted
         return (counts,events_by_zone) if counts else None
 
-    reviewed_a=credited_goal_counts(da,goalie_a)
-    reviewed_b=credited_goal_counts(db,goalie_b)
+    reviewed_a=credited_goal_counts(da,goalie_a,sample_a)
+    reviewed_b=credited_goal_counts(db,goalie_b,sample_b)
     if not reviewed_a or not reviewed_b:
         return None
     counts_a,events_a=reviewed_a
