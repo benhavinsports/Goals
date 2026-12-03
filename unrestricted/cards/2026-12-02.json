@@ -4,13 +4,13 @@
   "stage": "PROJECTED",
   "status": "projected_core",
   "verified": false,
-  "publishedAt": "2026-12-02T19:15:51-05:00",
+  "publishedAt": "2026-12-02T19:20:10-05:00",
   "core": [
     {
-      "player": "Juraj Slafkovsky",
+      "player": "Cole Caufield",
       "team": "MTL",
       "matchup": "TBL@MTL",
-      "directRoute": "Projected Montreal-side survivor against expected Andrei Vasilevskiy. Slafkovsky scored directly on Vasilevskiy on Apr 10, 2026, finishing a net-front chance after a turnover; he also scored against Vegas on Nov 28, 2026. Current projected deployment is on the second line with Cole Caufield and Dylan Larkin. The competing direct Vasilevskiy scorer is Caufield, whose Apr 10 goal came off a rush from the right faceoff circle; Slafkovsky is preferred because he has the newer current-season goal while retaining the direct scorer-goalie route. Tampa's competing route against confirmed Jacob Fowler is Jake Guentzel's recent two-goal game and four goals in six-game point streak, including a left-circle finish off a pass and another turnover-created goal; Gage Goncalves' deflection and Sam O'Reilly's left-circle drive are also evaluated. G0 favors Montreal's directly documented scorer-goalie routes; Vasilevskiy remains unconfirmed, so this is conditional.",
+      "directRoute": "Projected Montreal-side survivor against likely Andrei Vasilevskiy. Caufield scored directly on Vasilevskiy on Apr 10, 2026, finishing a rush from the right faceoff circle. He also has current-season finishing production and is on Montreal's first power-play unit with Larkin, Suzuki, Demidov and Hutson. His other documented scoring routes include a rebound finish from the bottom of the left circle and a sharp-angle finish over the goalie's shoulder against Stuart Skinner on Nov 3. Slafkovsky is the closest challenger: he also scored directly on Vasilevskiy with a net-front finish after a turnover and scored against Vegas on Nov 28, but his current finishing role is smaller (three goals in 28 games and PP2 versus Caufield's PP1 role). Tampa's Guentzel has two recent goals, one from the left circle off a pass and one on a turnover; Goncalves' point-shot deflection and O'Reilly's left-circle drive are also compared against Fowler. Caufield is chosen for his own goal-finishing routes and current PP1 role, not reputation. Vasilevskiy remains likely/unconfirmed, so this leg is conditional.",
       "sourceIds": [
         "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
         "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-2-2026",
@@ -19,12 +19,14 @@
         "https://www.nhl.com/canadiens/video/tbl-mtl-slafkovsky-scores-goal-against-andrei-vasilevskiy-6392842927112",
         "https://www.nhl.com/news/ottawa-senators-tampa-bay-lightning-game-recap-november-27-2026-x1638",
         "https://www.nhl.com/news/tampa-bay-lightning-florida-panthers-game-recap-november-28-2026",
+        "https://www.nhl.com/news/winnipeg-jets-montreal-canadiens-game-recap-november-3-2026",
+        "https://www.nhl.com/news/topic/fantasy/nhl-picks-props-daily-fantasy-hockey-projections-for-2026-27-season?=111226",
         "https://www.nhl.com/news/winnipeg-jets-montreal-canadiens-game-recap-november-3-2026"
       ],
       "gates": {
         "G0": "Both sides evaluated. Tampa attacks confirmed Jacob Fowler; Montreal attacks unconfirmed Andrei Vasilevskiy. Fowler's Nov 3 concession to Morgan Barron was a 2-on-1 finish from the right circle and his concession to Samberg came after a turnover/steal and feed to the right circle. Tampa's Guentzel has current left-circle and turnover-created finishes, plus Goncalves' point-shot deflection and O'Reilly's drive from the left circle. Vasilevskiy directly conceded a rush/right-circle goal to Caufield and a net-front turnover goal to Slafkovsky on Apr 10, 2026. The Montreal attack has two current-line finishers with exact scorer-goalie evidence; this is conditional on Vasilevskiy starting.",
-        "G1": "Compared all projected Tampa and Montreal skaters, including the four forward lines and defense pairs. Tampa's principal finishing challengers are Guentzel (two goals Nov 27, four goals in six-game streak), O'Reilly (left-circle wrist finish Nov 28), Goncalves (deflection Nov 28), Point (creator on O'Reilly goal), and Cirelli (game-time decision). Montreal's direct Vasilevskiy scorers are Slafkovsky (net-front turnover finish) and Caufield (rush/right-circle finish); Suzuki, Newhook, Demidov, Larkin, Evans and the remaining projected forwards were compared as competing roles. Slafkovsky is the matchup survivor due to direct goal against the expected opposing goalie plus a current-season goal and current second-line deployment. Caufield remains the closest challenger.",
-        "G2": "Selected into the cross-slate Core: Slafkovsky contributes the clearest current Montreal scorer with a documented direct goal against the expected opposing goalie. His route is distinct from the rebound/deflection and cross-slot routes represented by the other matchup survivors."
+        "G1": "Compared all projected Tampa and Montreal skaters, including four forward lines and defense pairs. Tampa contenders: Guentzel (two Nov27 goals: left-circle finish off Hagel feed and second turnover-created goal; four goals in six-game point streak), O'Reilly (left-circle wrist finish Nov28), Goncalves (point-shot deflection Nov28), Point (creator), and Cirelli (game-time decision). Montreal contenders: Caufield and Slafkovsky both scored directly on Vasilevskiy; Caufield's was a rush/right-circle finish, Slafkovsky's a net-front turnover finish. Caufield's current scoring role is stronger: NHL.com's Dec 2 fantasy report identifies him as Montreal's leading current-season goal scorer and first power-play finisher; Slafkovsky is PP2 and has three goals in 28 games, although he scored Nov28. Suzuki, Newhook, Demidov, Larkin, Evans and depth forwards were also compared. Caufield survives on direct Vasilevskiy goal history, multiple actual finishing routes, and current PP1 deployment. This is not a star/reputation selection. Conditional on Vasilevskiy starting.",
+        "G2": "Selected into the cross-slate Core: Caufield has a direct goal against likely Vasilevskiy, multiple distinct documented scoring routes, and current PP1 finishing deployment. His route differs from Snuggerud's rebound/below-goal-line finishes and Crouse's rebound-backhand route."
       }
     },
     {
@@ -67,10 +69,10 @@
   ],
   "survivors": [
     {
-      "player": "Juraj Slafkovsky",
+      "player": "Cole Caufield",
       "team": "MTL",
       "matchup": "TBL@MTL",
-      "directRoute": "Projected Montreal-side survivor against expected Andrei Vasilevskiy. Slafkovsky scored directly on Vasilevskiy on Apr 10, 2026, finishing a net-front chance after a turnover; he also scored against Vegas on Nov 28, 2026. Current projected deployment is on the second line with Cole Caufield and Dylan Larkin. The competing direct Vasilevskiy scorer is Caufield, whose Apr 10 goal came off a rush from the right faceoff circle; Slafkovsky is preferred because he has the newer current-season goal while retaining the direct scorer-goalie route. Tampa's competing route against confirmed Jacob Fowler is Jake Guentzel's recent two-goal game and four goals in six-game point streak, including a left-circle finish off a pass and another turnover-created goal; Gage Goncalves' deflection and Sam O'Reilly's left-circle drive are also evaluated. G0 favors Montreal's directly documented scorer-goalie routes; Vasilevskiy remains unconfirmed, so this is conditional.",
+      "directRoute": "Projected Montreal-side survivor against likely Andrei Vasilevskiy. Caufield scored directly on Vasilevskiy on Apr 10, 2026, finishing a rush from the right faceoff circle. He also has current-season finishing production and is on Montreal's first power-play unit with Larkin, Suzuki, Demidov and Hutson. His other documented scoring routes include a rebound finish from the bottom of the left circle and a sharp-angle finish over the goalie's shoulder against Stuart Skinner on Nov 3. Slafkovsky is the closest challenger: he also scored directly on Vasilevskiy with a net-front finish after a turnover and scored against Vegas on Nov 28, but his current finishing role is smaller (three goals in 28 games and PP2 versus Caufield's PP1 role). Tampa's Guentzel has two recent goals, one from the left circle off a pass and one on a turnover; Goncalves' point-shot deflection and O'Reilly's left-circle drive are also compared against Fowler. Caufield is chosen for his own goal-finishing routes and current PP1 role, not reputation. Vasilevskiy remains likely/unconfirmed, so this leg is conditional.",
       "sourceIds": [
         "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
         "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-2-2026",
@@ -79,12 +81,14 @@
         "https://www.nhl.com/canadiens/video/tbl-mtl-slafkovsky-scores-goal-against-andrei-vasilevskiy-6392842927112",
         "https://www.nhl.com/news/ottawa-senators-tampa-bay-lightning-game-recap-november-27-2026-x1638",
         "https://www.nhl.com/news/tampa-bay-lightning-florida-panthers-game-recap-november-28-2026",
+        "https://www.nhl.com/news/winnipeg-jets-montreal-canadiens-game-recap-november-3-2026",
+        "https://www.nhl.com/news/topic/fantasy/nhl-picks-props-daily-fantasy-hockey-projections-for-2026-27-season?=111226",
         "https://www.nhl.com/news/winnipeg-jets-montreal-canadiens-game-recap-november-3-2026"
       ],
       "gates": {
         "G0": "Both sides evaluated. Tampa attacks confirmed Jacob Fowler; Montreal attacks unconfirmed Andrei Vasilevskiy. Fowler's Nov 3 concession to Morgan Barron was a 2-on-1 finish from the right circle and his concession to Samberg came after a turnover/steal and feed to the right circle. Tampa's Guentzel has current left-circle and turnover-created finishes, plus Goncalves' point-shot deflection and O'Reilly's drive from the left circle. Vasilevskiy directly conceded a rush/right-circle goal to Caufield and a net-front turnover goal to Slafkovsky on Apr 10, 2026. The Montreal attack has two current-line finishers with exact scorer-goalie evidence; this is conditional on Vasilevskiy starting.",
-        "G1": "Compared all projected Tampa and Montreal skaters, including the four forward lines and defense pairs. Tampa's principal finishing challengers are Guentzel (two goals Nov 27, four goals in six-game streak), O'Reilly (left-circle wrist finish Nov 28), Goncalves (deflection Nov 28), Point (creator on O'Reilly goal), and Cirelli (game-time decision). Montreal's direct Vasilevskiy scorers are Slafkovsky (net-front turnover finish) and Caufield (rush/right-circle finish); Suzuki, Newhook, Demidov, Larkin, Evans and the remaining projected forwards were compared as competing roles. Slafkovsky is the matchup survivor due to direct goal against the expected opposing goalie plus a current-season goal and current second-line deployment. Caufield remains the closest challenger.",
-        "G2": "Selected into the cross-slate Core: Slafkovsky contributes the clearest current Montreal scorer with a documented direct goal against the expected opposing goalie. His route is distinct from the rebound/deflection and cross-slot routes represented by the other matchup survivors."
+        "G1": "Compared all projected Tampa and Montreal skaters, including four forward lines and defense pairs. Tampa contenders: Guentzel (two Nov27 goals: left-circle finish off Hagel feed and second turnover-created goal; four goals in six-game point streak), O'Reilly (left-circle wrist finish Nov28), Goncalves (point-shot deflection Nov28), Point (creator), and Cirelli (game-time decision). Montreal contenders: Caufield and Slafkovsky both scored directly on Vasilevskiy; Caufield's was a rush/right-circle finish, Slafkovsky's a net-front turnover finish. Caufield's current scoring role is stronger: NHL.com's Dec 2 fantasy report identifies him as Montreal's leading current-season goal scorer and first power-play finisher; Slafkovsky is PP2 and has three goals in 28 games, although he scored Nov28. Suzuki, Newhook, Demidov, Larkin, Evans and depth forwards were also compared. Caufield survives on direct Vasilevskiy goal history, multiple actual finishing routes, and current PP1 deployment. This is not a star/reputation selection. Conditional on Vasilevskiy starting.",
+        "G2": "Selected into the cross-slate Core: Caufield has a direct goal against likely Vasilevskiy, multiple distinct documented scoring routes, and current PP1 finishing deployment. His route differs from Snuggerud's rebound/below-goal-line finishes and Crouse's rebound-backhand route."
       }
     },
     {
@@ -325,6 +329,36 @@
       "publishedAt": "2026-12-02",
       "retrievedAt": "2026-12-02T19:15:51-05:00",
       "role": "NHL On Tap, full schedule"
+    },
+    {
+      "url": "https://www.nhl.com/news/topic/fantasy/nhl-picks-props-daily-fantasy-hockey-projections-for-2026-27-season?=111226",
+      "publishedAt": "2026-12-02",
+      "retrievedAt": "2026-12-02T19:20:10-05:00",
+      "role": "Caufield current finishing role and PP1; Slafkovsky PP2; Larkin has not scored since trade."
+    },
+    {
+      "url": "https://www.dailyfaceoff.com/starting-goalies",
+      "publishedAt": "2026-12-02",
+      "retrievedAt": "2026-12-02T19:20:10-05:00",
+      "role": "Silovs confirmed via Josh Getzoff; goalie confirmation updates."
+    },
+    {
+      "url": "https://www.dailyfaceoff.com/teams/st-louis-blues/news",
+      "publishedAt": "2026-12-02T17:24:49Z",
+      "retrievedAt": "2026-12-02T19:20:10-05:00",
+      "role": "Snuggerud activated and reported to return; status conflict with NHL status report's game-time-decision label."
+    },
+    {
+      "url": "https://www.dailyfaceoff.com/teams/winnipeg-jets/news/page1",
+      "publishedAt": "2026-12-02T18:00:04Z",
+      "retrievedAt": "2026-12-02T19:20:10-05:00",
+      "role": "Skinner in starter's crease at Winnipeg morning skate."
+    },
+    {
+      "url": "https://www.dailyfaceoff.com/players/news/karel-vejmelka/26614",
+      "publishedAt": "2026-12-02T17:51:39Z",
+      "retrievedAt": "2026-12-02T19:20:10-05:00",
+      "role": "Vejmelka first goalie off ice at Utah morning skate."
     }
   ],
   "grade": null,
@@ -332,6 +366,7 @@
     "Predictions only; no guarantee of goals.",
     "Vasilevskiy and Silovs are unconfirmed; Hofer, Skinner and Vejmelka are probable, while Fowler is marked confirmed by Hockey Insights. Recheck each starter before puck drop.",
     "Cirelli is a game-time decision. Cooley and But are game-time decisions. Snuggerud is listed by NHL.com as returning after missing three games; Buchnevich is a possibility after a morning-skate incident.",
-    "The public goal-tracking Film Room describes NHL-tracking-derived goal sequences but does not expose a complete searchable event table for every eligible skater in this run; comparisons use the cited official recaps and scoring events. No unsupported negative claim is made about unreviewed historical goal events."
+    "The public goal-tracking Film Room describes NHL-tracking-derived goal sequences but does not expose a complete searchable event table for every eligible skater in this run; comparisons use the cited official recaps and scoring events. No unsupported negative claim is made about unreviewed historical goal events.",
+    "Latest goalie reports conflict on TBL starter: Hockey Insights marks Vasilevskiy unconfirmed and Fowler confirmed; ValuePuck reports Vasilevskiy likely and Fowler confirmed; one other feed projects Hildeby. Treat Vasilevskiy as likely, not confirmed. PIT Silovs is reported confirmed by Josh Getzoff; Hofer was in starter's crease. WPG Skinner was in starter's crease and Vejmelka first off ice, both reported indications rather than NHL official confirmations."
   ]
 }
