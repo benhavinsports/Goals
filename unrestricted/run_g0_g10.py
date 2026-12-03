@@ -59,6 +59,95 @@ def target_side(game, goals):
     return None, profiles
 
 
+def goal_id(goal):
+    return (eid(goal.get("gameId")), eid(goal.get("eventId")))
+
+
+def evidence_axes(route):
+    """Positive corroboration on one route; no cross-route or volume scoring."""
+    axes = {}
+    own_goals = route["scorer_goals"]
+    goalie_goals = route["goalie_goals"]
+    defense_goals = route["defense_goals"]
+    setup_ids = set(route["setup_player_ids"])
+
+    def witness(axis, goals):
+        ids = sorted({goal_id(e) for e in goals})
+        if ids:
+            axes[axis] = ids
+
+    witness("same_net_entry_finish", [
+        e for e in own_goals if route_value(e, "goalieTarget") == route["target"]])
+    defense_ids = {goal_id(e) for e in defense_goals}
+    witness("opponent_goalie_and_defense_same_play", [
+        e for e in goalie_goals if goal_id(e) in defense_ids])
+    witness("goalie_beaten_on_same_creation_route", [
+        e for e in goalie_goals
+        if route_value(e, "delivery") == route["creation"]
+        and route_value(e, "opportunityOrigin") == route["origin"]])
+    if setup_ids:
+        def credited_creators(e):
+            source_roles = e.get("creatorIds", [])
+            ids = (source_roles if isinstance(source_roles, list) else [])
+            return {eid(x) for x in (*ids, e.get("assist1PlayerId"), e.get("assist2PlayerId"))}
+        witness("current_creator_credited_on_same_finish", [
+            e for e in route["creation_goals"] if credited_creators(e) & setup_ids])
+    return axes
+
+
+def resolve_collectively(choices, established, record):
+    """Choose a complete evidence frontier, never half of an unresolved boundary.
+
+    A stronger profile must preserve every corroboration in the weaker player's
+    independent routes and supply at least one additional direct corroboration
+    across the comparison. No axis is assumed to outweigh another. A weaker
+    profile's unknowns are not evidence the underlying mechanism is absent.
+    """
+    def key(p):
+        return (p["game_id"], p["player_id"])
+
+    profiles = defaultdict(list)
+    for p, route, conclusion in established:
+        axes = evidence_axes(route)
+        # Credited own mechanism and opposing concession are explicit evidence,
+        # not minimum requirements; partial and shared candidates stay in G9.
+        if conclusion['scorer_owned_goal_events']:
+            axes['credited_finisher_mechanism'] = conclusion['scorer_owned_goal_events']
+        if conclusion['goalie_concession_events']:
+            axes['opposing_goalie_mechanism'] = conclusion['goalie_concession_events']
+        profiles[key(p)].append(frozenset(axes))
+        record(9, player=list(key(p)), route={"unit": route["unit"],
+               "action": route["action"], "net_entry": route["target"]}, corroboration=axes)
+
+    def covers(a, b):
+        return bool(a and b) and all(any(right <= left for left in a) for right in b)
+
+    rivals = {key(p): set() for p in choices}
+    by_id = {key(p): p for p in choices}
+    for winner in rivals:
+        for challenger in rivals:
+            a, b = profiles[winner], profiles[challenger]
+            if winner != challenger and covers(a, b) and not covers(b, a):
+                rivals[challenger].add(winner)
+                record(9, better_supported=list(winner), challenger=list(challenger),
+                       reason="route corroboration covers the challenger and adds direct evidence",
+                       supporting_axes=sorted(set().union(*a)),
+                       challenger_axes=sorted(set().union(*b)))
+    remaining = set(rivals)
+    selected = []
+    while remaining:
+        frontier = sorted(pid for pid in remaining if not (rivals[pid] & remaining))
+        if not frontier or len(selected) + len(frontier) > 4:
+            record(9, unresolved_boundary=[list(pid) for pid in frontier])
+            return []
+        selected.extend(frontier)
+        record(9, selected_frontier=[list(pid) for pid in frontier])
+        if len(selected) >= 3:
+            return [by_id[pid] for pid in selected]
+        remaining.difference_update(frontier)
+    return []
+
+
 def run(ledger, roster, date):
     trace = {f"G{i}": {"responsibility": name, "records": []}
              for i, name in enumerate(GATES)}
@@ -295,20 +384,26 @@ def run(ledger, roster, date):
     duplicate_players = len({p["player_id"] for p in choices}) != len(choices)
     if duplicate_players:
         issue(9, "same stable player identity appears in multiple games")
-    resolved = 3 <= len(choices) <= 4 and not duplicate_players and not blocking_errors
+    comparison_records = []
+    def compare_record(_gate, **row):
+        comparison_records.append(row)
+    selected = resolve_collectively(choices, candidate_routes, compare_record) if len(choices) > 4 else choices
+    resolved = 3 <= len(selected) <= 4 and not duplicate_players and not blocking_errors
     if len(choices) < 3:
         issue(9, "collective evidence currently identifies fewer than three distinct recipients",
               candidate_count=len(choices))
-    elif len(choices) > 4:
-        issue(9, "collective evidence leaves more than four distinct recipients; no arbitrary cutoff applied",
+    elif not selected:
+        issue(9, "collective evidence remains incomparable at the Core cutoff; no arbitrary cutoff applied",
               candidate_count=len(choices))
     record(9, evaluated=[[p["game_id"], p["player_id"]] for p in contenders],
            complete_pool_games=sorted(complete_game_ids),
            candidate_profiles=collective_profiles,
            supported=[[p["game_id"], p["player_id"]] for p in choices],
+           selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
            resolved=resolved,
-           selection_policy="collective cumulative conclusions; unknown dimensions remain unknown; shared finishing roles retained; no weights, rank cutoff, or game quota")
-    core = choices if resolved else []
+           selection_policy="collective cumulative conclusions; unknown dimensions remain unknown; shared finishing roles retained; no weights, arbitrary rank cutoff, or game quota")
+    trace["G9"]["records"].extend(comparison_records)
+    core = selected if resolved else []
     record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),
            exact_G9_decisions_preserved=True)
     return {"date": date, "slate_date": date, "as_of": ledger.get("as_of"),
