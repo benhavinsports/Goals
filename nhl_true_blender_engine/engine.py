@@ -368,6 +368,58 @@ def all_goalie_branches(game, stage):
     return by_team
 
 
+def goalie_credited_goal_review(game, goalie_id, slate_date):
+    """Source-check one exact goalie's dated credited concessions, no shot metrics."""
+    wrapper=(game.get('goaliePeerContexts') or {}).get(str(goalie_id))
+    if not receipt(wrapper):
+        return {'reviewed':False,'goalieId':str(goalie_id),'goalEvents':[],
+                'goalZones':[],'appearanceCount':0,'sourceUrl':None}
+    data=evidence_data(wrapper) or {}
+    sample=(data.get('sample') or {})
+    game_ids=sample.get('historicalGameIds')
+    areas=data.get('observedAreas')
+    if (data.get('sourceClass')!='INDEPENDENT_OFFICIAL_RINK_ORIGIN_PROXY' or
+        data.get('samplePeerPopulationStable') is not True or
+        data.get('peerPopulationIndependentOfProjectedStarters') is not True or
+        not data.get('samplePeerPopulationId') or
+        not isinstance(game_ids,list) or not game_ids or
+        len({str(x) for x in game_ids})!=len(game_ids) or
+        not isinstance(areas,dict)):
+        return {'reviewed':False,'goalieId':str(goalie_id),'goalEvents':[],
+                'goalZones':[],'appearanceCount':len(game_ids) if isinstance(game_ids,list) else 0,
+                'sourceUrl':wrapper.get('sourceUrl')}
+    events=[];seen=set()
+    for zone,detail in areas.items():
+        if not isinstance(detail,dict):
+            return {'reviewed':False,'goalieId':str(goalie_id),'goalEvents':[],
+                    'goalZones':[],'appearanceCount':len(game_ids),
+                    'sourceUrl':wrapper.get('sourceUrl')}
+        for event in detail.get('officialConcededGoalEvents') or []:
+            if not isinstance(event,dict):
+                continue
+            event_date=event.get('date')
+            source=event.get('sourceUrl')
+            key=(str(event.get('gameId') or ''),str(event.get('eventId') or ''))
+            if (event.get('actualCreditedGoalConceded') is True and
+                str(event.get('goalieId') or '')==str(goalie_id) and
+                key[0] and key[1] and key not in seen and
+                isinstance(event_date,str) and event_date<str(slate_date) and
+                isinstance(source,str) and source.startswith('https://api-web.nhle.com/')):
+                seen.add(key)
+                events.append({**event,'observedOriginZone':zone})
+    zones=sorted({str(e.get('observedOriginZone')) for e in events})
+    return {
+        'reviewed':bool(events),
+        'goalieId':str(goalie_id),
+        'goalEvents':events,
+        'goalZones':zones,
+        'appearanceCount':len(game_ids),
+        'samplePeerPopulationId':data.get('samplePeerPopulationId'),
+        'sourceUrl':wrapper.get('sourceUrl'),
+        'goalOnlyEvidence':True,
+    }
+
+
 def g0_full_slate(games, stage, now=None):
     now=now or datetime.now(timezone.utc)
     scan=[]; error=[]
