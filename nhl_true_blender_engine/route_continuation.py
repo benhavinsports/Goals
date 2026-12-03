@@ -1,9 +1,7 @@
 """Source-measured dated recurrence and independent shot continuation.
 
-Two observed appearances are the minimal meaning of *recurrence*. No goal
-probability, odds, point score, name priority, or preselected final Core.
-The helper extracts observations; G7/Step4 and G11/Step9 still independently
-apply their own original source rules and retain separate gate receipts.
+A dated credited goal is the minimum evidence that the player has actually
+finished. Shot counts remain diagnostic only and cannot substitute for goals.
 """
 from __future__ import annotations
 
@@ -58,7 +56,7 @@ def observed_dated_recurrence(reconciled, shot_review=None):
     r = reconciled if isinstance(reconciled, dict) else {}
     shot_review = shot_review if isinstance(shot_review, dict) else {}
     goal_dates = r.get('distinctGoalDates')
-    score_repeats = type(goal_dates) is int and goal_dates >= 2
+    score_repeats = type(goal_dates) is int and goal_dates >= 1
     shot_repeats = (shot_review.get('datedAppearanceAlignmentVerified') is True
                     and shot_review.get('positiveDatedShotAppearances', 0) >= 2)
     return {
