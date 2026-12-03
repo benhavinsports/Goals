@@ -2,23 +2,23 @@
   "date": "2026-12-02",
   "engine": "unrestricted-v3",
   "stage": "PROJECTED",
-  "status": "partial_research",
-  "observedAt": "2026-12-02T17:00:00-05:00",
+  "status": "projected_core_saved",
+  "observedAt": "2026-12-02T19:15:51-05:00",
   "schedule": [
     {
-      "gameId": 416,
       "matchup": "TBL@MTL",
-      "startET": "19:30"
+      "startET": "19:30",
+      "status": "not_started_at_publication"
     },
     {
-      "gameId": 417,
       "matchup": "PIT@STL",
-      "startET": "20:00"
+      "startET": "20:00",
+      "status": "not_started_at_publication"
     },
     {
-      "gameId": 418,
       "matchup": "WPG@UTA",
-      "startET": "21:30"
+      "startET": "21:30",
+      "status": "not_started_at_publication"
     }
   ],
   "methodology": "Frozen unrestricted/v3/SPEC.md only: G0 complete matchup interaction both sides; G1 compare eligible players and competing creation/finishing roles within each matchup; G2 compare all matchup survivors collectively. No odds, shots, attempts, blocks, save percentages, historical goal-count ranking, star bias, invented weights, or legacy logic used as selection evidence. Actual goals and documented scoring sequences may be used as supporting context, not as predetermined selection.",
@@ -57,7 +57,7 @@
         "status": "probable"
       }
     ],
-    "note": "Do not treat NHL.com's projected goalie ordering as confirmation. Recheck starters before each puck drop."
+    "note": "Official NHL projected lineup page lists all six projected goalies; goalie-board status is distinct from projection. No starter confirmation inferred from projected lineup."
   },
   "sources": [
     {
@@ -123,14 +123,44 @@
       "url": "https://www.nhl.com/news/utah-mammoth-winnipeg-jets-game-recap-november-23-2026",
       "publishedAt": "2026-11-24",
       "purpose": "Detailed event routes: Crouse scored a rebound backhand over Skinner's glove from in front; Peeke drove the net and finished a give-and-go with But. Confirms Vilardi's first two goals were against Cossa, and third was empty-net."
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-02",
+      "retrievedAt": "2026-12-02T19:15:51-05:00",
+      "purpose": "Re-read all six projected lineups, defense pairs, injuries, Cirelli/Cooley/But game-time decisions, Snuggerud return."
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-2-2026",
+      "publishedAt": "2026-12-02",
+      "retrievedAt": "2026-12-02T19:15:51-05:00",
+      "purpose": "Official full three-game schedule and current context."
+    },
+    {
+      "url": "https://www.nhl.com/news/winnipeg-jets-montreal-canadiens-game-recap-november-3-2026",
+      "publishedAt": "2026-11-04",
+      "retrievedAt": "2026-12-02T19:15:51-05:00",
+      "purpose": "Fowler's two non-empty-net concessions to Winnipeg: Barron 2-on-1 from right circle; Samberg OT goal after Vilardi takeaway and Lowry feed from right circle."
+    },
+    {
+      "url": "https://www.nhl.com/news/ottawa-senators-tampa-bay-lightning-game-recap-november-27-2026-x1638",
+      "publishedAt": "2026-11-28",
+      "retrievedAt": "2026-12-02T19:15:51-05:00",
+      "purpose": "Guentzel scored twice; one from left circle after Hagel pass; second on Ottawa turnover."
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-02",
+      "retrievedAt": "2026-12-02T19:15:51-05:00",
+      "purpose": "Snuggerud confirmed in projected return after three missed games; projected first line."
     }
   ],
   "matchups": [
     {
       "matchup": "TBL@MTL",
       "startET": "19:30",
-      "G0": "Both directions retained. TBL attacks confirmed Jacob Fowler; Montreal attacks projected/unconfirmed Andrei Vasilevskiy. Official NHL lineup: TBL Point-Guentzel-Cirelli (Cirelli game-time decision), Mikheyev-Gourde-Girgensons, James-O'Reilly-Goncalves, Viel-Mercuri-Sabourin; D pairs D'Astous-Carlson, McDonagh-Crozier, Lilleberg-Moser. TBL unavailable: Kucherov, Hagel, Hedman, Cernak, Holmberg, Geekie. MTL lines: Newhook-Suzuki-Demidov, Caufield-Larkin-Slafkovsky, Texier-Danault-Evans, Xhekaj-Kapanen-Anderson; Anderson returns; Matheson/Guhle not ready. Direct goal context: Slafkovsky has documented prior goals against Vasilevskiy (goalie matchup record); do not assume Vasilevskiy starts. Fowler's recent 41 goals-against dataset has no Tampa player on the published 3+ goals list; that is not proof no Tampa player has scored on him. Tampa's Nov 28 actual goals: Goncalves deflection of Guentzel point shot; O'Reilly wrist finish from left circle after Point recovered a failed clear. Montreal's Nov 30 game was shut out by Vejmelka; not evidence of a goalie weakness. Need actual player-level event comparison across all eligible forwards and confirmation of Vasilevskiy/Cirelli.",
-      "G1": "Compared the full projected forward groups, not just top line. Tampa goal-event candidates from recent official recaps: Guentzel (two goals Nov 27 vs OTT; assist on Goncalves Nov 28), Goncalves (deflection Nov 28), O'Reilly (transition/wrist finish Nov 28), Point (created O'Reilly goal), plus Mikheyev, Gourde, Girgensons and Cirelli if cleared. Montreal current group: Newhook, Suzuki, Demidov, Caufield, Larkin, Slafkovsky, Texier, Danault, Evans, Xhekaj, Kapanen, Anderson. Actual goal examples: Slafkovsky and Suzuki scored Nov 28 vs VGK; Newhook, Suzuki and Evans have documented prior scoring events in November; Anderson returns after eight games. This is not yet a complete individual event-by-event comparison; no matchup survivor declared.",
+      "G0": "Both directions compared with updated goalie statuses. Fowler is marked confirmed by the goalie board; Vasilevskiy remains unconfirmed. Fowler's Nov 3 concessions to Barron and Samberg came from transition/turnover routes ending from the right circle. Tampa's Guentzel has current left-circle and turnover-created scoring; Goncalves has a point-shot deflection; O'Reilly a left-circle drive. Montreal's Caufield and Slafkovsky both scored directly on Vasilevskiy Apr 10: Caufield from the right circle off the rush, Slafkovsky on a net-front chance after a turnover. Since Vasilevskiy is unconfirmed and Fowler is confirmed, the projected G0 call favors Montreal's scorer-goalie-specific routes only conditionally; if Vasilevskiy is not the starter, reassess before puck drop.",
+      "G1": "Full projected player pool and all four forward lines/defense pairs reviewed. Tampa contenders: Guentzel (two Nov27 goals: left-circle finish off Hagel feed and second turnover-created goal; four goals in six-game point streak), O'Reilly (left-circle wrist finish Nov28), Goncalves (deflection Nov28), Point (creator), Cirelli (GTD). Montreal contenders: Slafkovsky and Caufield both direct Vasilevskiy scorers; Slafkovsky also scored Nov28 vs Vegas, while Caufield's Vasilevskiy goal was from a rush/right-circle route. Suzuki/Newhook/Demidov/Larkin and depth forwards compared. Slafkovsky survives on direct Vasilevskiy scoring plus current-season goal and current line-two role; Caufield is closest challenger. This selection is conditional on Vasilevskiy starting.",
       "evaluated_players": [
         "Anthony Cirelli",
         "Brayden Point",
@@ -167,8 +197,8 @@
     {
       "matchup": "PIT@STL",
       "startET": "20:00",
-      "G0": "Both directions retained. PIT attacks probable Joel Hofer; STL attacks unconfirmed Arturs Silovs. Official NHL projected lines: PIT Rakell-Crosby-Rust; Novak-Kindel-Malkin; McGroarty-Lapierre-Koivunen; Dewar-Lizotte-Calvert. STL Neighbours-Thomas-Snuggerud; Holloway-McTavish-McMichael; Kaskimaki-Buchnevich/Buchnevich status uncertain-Berggren; Toropchenko-Suter-Dvorsky. Snuggerud activated and expected back; Buchnevich a possibility after morning skate incident. Direct event evidence from Nov 19: Silovs conceded Holloway's crease-area skate deflection and Snuggerud's rebound wrist finish plus another Snuggerud wrist finish above the crease after a pass from Thomas below goal line; Holloway's empty-net goal excluded. Hofer conceded Rakell's first-period redirection from a point shot; Rakell's second goal was with Silovs pulled and is excluded from goalie vulnerability. Hofer also has historical direct goals-against from current PIT finisher Rust, but this is supporting context only. Need refresh both starters and Buchnevich.",
-      "G1": "Compared all projected PIT forwards and STL forwards, including depth roles. Direct event candidates: Rakell (redirection against Hofer Nov 19; second empty-net goal excluded), Rust (documented historical goals against Hofer; top shot type wrist in goalie shooter record), Crosby (assisted Rakell's later empty-net goal, not a goalie-concession event), Malkin/Novak/Kindel remain competing finishers. STL: Snuggerud (two goalie-concession goals vs Silovs: rebound wrist and above-crease wrist off pass), Holloway (crease-area skate deflection; empty-net goal excluded), Thomas (creation/assist route), Neighbours (assist/low-zone involvement), Buchnevich (availability uncertain), Dvorsky and remaining forwards. Individual comparison incomplete; no survivor declared.",
+      "G0": "Both directions retained. Silovs is unconfirmed, Hofer probable. Hofer directly conceded Rakell's point-shot redirection on Nov19. Silovs conceded Snuggerud's rebound finish and above-crease wrist finish after a pass from below the goal line, plus Holloway's crease skate deflection. Empty-net goals excluded. The St Louis side has multiple direct goal events against the expected opposing goalie.",
+      "G1": "Compared all projected PIT and STL skaters. PIT direct Hofer route: Rakell's redirection; his later goal with Silovs pulled is excluded. STL direct Silovs candidates: Snuggerud (two goals), Holloway (one crease deflection); Thomas/Neighbours creators; Buchnevich uncertain. Recent current-role comparison: Holloway also scored a high-slot PPG Nov27 vs Dallas; Snuggerud had a skate-deflection goal Nov22 vs Edmonton and is officially projected to return after three missed games, first line with Thomas/Neighbours. Snuggerud survives because he has two separate direct goal-concession finishes against Silovs and returns in a first-line role; Holloway is the closest challenger.",
       "evaluated_players": [
         "Rickard Rakell",
         "Sidney Crosby",
@@ -211,8 +241,8 @@
     {
       "matchup": "WPG@UTA",
       "startET": "21:30",
-      "G0": "Both directions retained. WPG attacks probable Karel Vejmelka; UTA attacks probable Stuart Skinner. Official NHL projected lines and absences are recorded. Direct UTA goals against Skinner on Nov 23: Crouse converted a rebound from Cooley, backhanding it over Skinner's glove from in front after Samberg fanned on the clearing attempt; Peeke drove the net and scored on a give-and-go with But. These are two different goalie-beating routes. Crucial: Winnipeg's first two Vilardi goals in that game were against Sebastian Cossa, and his third was empty-net, so none is evidence of Vejmelka conceding. Winnipeg-vs-Vejmelka direct goal-event evidence remains unestablished in this pass. Utah's Nov 30 Trocheck goal was against Fowler, not Skinner: Guenther rebound recovered and passed laterally for a one-timer. Vejmelka shut out Montreal Nov 30.",
-      "G1": "WPG candidate pool: Connor, Scheifele, Vilardi, Perfetti, Barron, Mercer, Iafallo, Lowry, Bjorck, Koepke, Yager, Bauer plus Morrissey, Salomonsson, Samberg, Pionk, Ferraro, Thrun. Vilardi's Nov23 hat trick is real but all three goals are excluded from Vejmelka matchup evidence (two against Cossa; one empty-net). UTA pool: Keller, Trocheck, Crouse, Lee, Cooley, Guenther, McBain, Hayton, But, O'Brien, Stenlund, Borikov plus Simashev, Weegar, Jones, Peeke, DeSimone, Biber. Direct goalie-event examples against Skinner: Crouse's rebound backhand over glove and Peeke's net-drive give-and-go. Trocheck's Nov30 rebound-to-lateral-pass finish against Fowler is current finishing context, not a Skinner concession. Cooley/But availability unresolved. Full player comparison incomplete; no survivor declared.",
+      "G0": "Both directions retained. Skinner and Vejmelka probable. Utah scored two non-empty-net goals against Skinner Nov23: Crouse's rebound backhand over the glove and Peeke's net-drive give-and-go. Winnipeg's three Vilardi goals that night were against Cossa twice and empty-net once, not Vejmelka. No equivalent WPG-Vejmelka concession route was established in reviewed sources; Utah attack side has clearer goalie-specific route.",
+      "G1": "Compared full projected WPG and UTA forward and defense pools. Utah direct Skinner scorers: Crouse (rebound backhand) and Peeke (net-driving give-and-go). Trocheck's Nov30 one-timer was against Fowler, not Skinner; Guenther was creator. Cooley and But are GTD, affecting the assist chains for Crouse/Peeke. Crouse remains first line with Keller/Trocheck; Peeke second defense pair with Jones. Crouse survives as the first-line forward with the direct rebound finish, while Peeke is closest challenger. WPG's projected forwards compared; Vilardi's Nov23 hat trick excluded as goalie-specific Vejmelka evidence because the goals were against Cossa/empty net.",
       "evaluated_players": [
         "Kyle Connor",
         "Mark Scheifele",
@@ -253,7 +283,26 @@
       ]
     }
   ],
-  "survivors": [],
+  "survivors": [
+    {
+      "player": "Juraj Slafkovsky",
+      "team": "MTL",
+      "matchup": "TBL@MTL",
+      "reason": "Direct goal against expected Vasilevskiy plus current-season goal; conditional starter matchup."
+    },
+    {
+      "player": "Jimmy Snuggerud",
+      "team": "STL",
+      "matchup": "PIT@STL",
+      "reason": "Two separate non-empty-net goals against expected Silovs; officially projected return on first line."
+    },
+    {
+      "player": "Lawson Crouse",
+      "team": "UTA",
+      "matchup": "WPG@UTA",
+      "reason": "Direct rebound-backhand goal against probable Skinner; current first-line role; Peeke is closest challenger."
+    }
+  ],
   "evaluated_players": [
     "Anthony Cirelli",
     "Brayden Point",
@@ -358,12 +407,8 @@
     "Nick DeSimone",
     "Gregor Biber"
   ],
-  "unfinished_matchups": [
-    "TBL@MTL",
-    "PIT@STL",
-    "WPG@UTA"
-  ],
-  "G2": "Not completed. No matchup survivors have passed a full G1 comparison across every eligible player, so no defensible collective Core 3 can be issued yet. Do not substitute historical goal totals, reputation, shot volume, goalie save percentage or partial-name lists. Resume with remaining player-by-player goal-event comparisons and pre-puck starter/availability refresh.",
+  "unfinished_matchups": [],
+  "G2": "Completed projected cross-slate comparison of the three matchup survivors. Slafkovsky has direct scorer-goalie history against Vasilevskiy and a current-season goal; Vasilevskiy remains unconfirmed, so his leg is conditional. Snuggerud has two distinct non-empty-net goals against Silovs and is projected to return on STL's first line. Crouse has a direct rebound-backhand goal against Skinner and is on UTA's first line. All three represent different actual finishing routes (turnover/net-front; rebound and below-goal-line feed; rebound/backhand). No weights or odds used. The requested three-game Core 3 is these three projected survivors.",
   "grade": null,
   "audit": {
     "prior_progress_correction": "Supersedes the 09:41 ET draft. It used goalie save percentages and incomplete lineups as selection inputs; those are not used here. Prior assertions that every goalie starter was confirmed are incorrect.",
@@ -373,7 +418,16 @@
       "Starter statuses remain mixed: only Fowler is marked confirmed by the goalie board; other starters are unconfirmed or probable.",
       "Cirelli, Buchnevich, Cooley and But have unresolved game-time/availability notes."
     ],
-    "coreIssued": false,
-    "cardSaved": false
+    "coreIssued": true,
+    "cardSaved": true,
+    "readbackPending": true,
+    "projectedOnly": true,
+    "confirmedResearch": "Not yet completed; individual games freeze at their puck drop. No post-start evidence may change the relevant leg."
+  },
+  "scheduleSource": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-2-2026",
+  "card": {
+    "path": "unrestricted/cards/2026-12-02.json",
+    "commit": "6c223984ad35107dae5cee7d4a9d7bb559efa147",
+    "status": "created_pending_readback"
   }
 }
