@@ -3141,8 +3141,8 @@ def compare_g0_shared_official_pbp(a,b):
             len({str(x) for x in sample_b})==len(sample_b) and
             len(sample_a)==len(sample_b)):
         return None
-    slate_date=str(a.get('date') or b.get('date') or '')
-    if not slate_date or slate_date!=str(b.get('date') or ''):
+    slate_date=str(da.get('historicalSampleAsOf') or '')
+    if not slate_date or slate_date!=str(db.get('historicalSampleAsOf') or ''):
         return None
 
     def credited_goal_counts(data, goalie_id):
@@ -3199,8 +3199,8 @@ def compare_g0_shared_official_pbp(a,b):
         winner=side
         comparisons.append({
             'goalOrigin':zone,
-            'goalieAcreditedGoalsConceded':ga,
-            'goalieBcreditedGoalsConceded':gb,
+            'goalieACreditedGoalsConceded':ga,
+            'goalieBCreditedGoalsConceded':gb,
             'goalieAEventIds':[[e['gameId'],e['eventId']] for e in events_a[zone]],
             'goalieBEventIds':[[e['gameId'],e['eventId']] for e in events_b[zone]],
         })
@@ -3215,8 +3215,8 @@ def compare_g0_shared_official_pbp(a,b):
             'samePeerPopulationId':population,
             'historicalAppearanceCountPerGoalie':len(sample_a),
             'goalOriginComparisons':comparisons,
-            'goalieAcreditedGoalEventsReviewed':sum(counts_a.values()),
-            'goalieBcreditedGoalEventsReviewed':sum(counts_b.values()),
+            'goalieACreditedGoalEventsReviewed':sum(counts_a.values()),
+            'goalieBCreditedGoalEventsReviewed':sum(counts_b.values()),
             'goaliePbpSourceUrls':[pa['sourceUrl'],pb['sourceUrl']],
             'actualCreditedGoalEventsOnly':True,
             'shotCountsAndSavePercentilesNotUsed':True,
