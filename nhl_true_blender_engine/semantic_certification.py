@@ -138,7 +138,7 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
         rows=e.get('comparisonRows')
         need(e.get('allAlternativesScanned') is True and isinstance(rows,list) and
              all(r.get('status') in ('DEFEATED','DIFFERENT_TARGET_LANE',
-                   'SOURCE_VERIFIED_ZERO_SHOTS_NO_DIRECT_LANE') for r in rows),
+                   'SOURCE_VERIFIED_ZERO_CREDITED_GOALS_IN_DIRECT_LANE') for r in rows),
              'G10_5_UNRESOLVED_DIRECT_RIVAL')
     elif gate=='G11':
         need(e.get('goalContinuationInSelectedRoute') is True and
@@ -197,7 +197,7 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
         need(isinstance(rows,list) and e.get('includesDepthAndDefense') is True
              and e.get('everyOtherActiveTeammate')==len(rows) and
              all(r.get('status') in ('DEFEATED','DIFFERENT_TARGET_LANE',
-                 'SOURCE_VERIFIED_ZERO_SHOTS_NO_DIRECT_LANE') for r in rows),
+                 'SOURCE_VERIFIED_ZERO_CREDITED_GOALS_IN_DIRECT_LANE') for r in rows),
              'G16_RIVAL_COMPETITION_NOT_RESOLVED')
     elif gate=='G17':
         c=e.get('counterevidence') or {}
