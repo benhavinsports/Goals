@@ -12,6 +12,8 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+from time import sleep
 
 NHL = "https://api-web.nhle.com/v1"
 FINAL_STATES = {"OFF", "FINAL"}
@@ -23,8 +25,21 @@ def utc_now():
 
 def official_json(url):
     req = Request(url, headers={"User-Agent": "Blender/1.0", "Accept": "application/json"})
-    with urlopen(req, timeout=20) as response:
+    with open_public(req, timeout=12) as response:
         return json.load(response)
+
+
+def open_public(request, timeout):
+    """Retry once at the server's requested delay, without bypassing limits."""
+    try:
+        return urlopen(request, timeout=timeout)
+    except HTTPError as error:
+        pause = error.headers.get("Retry-After", "")
+        if error.code not in (429, 503) or not pause.isdecimal() or int(pause)>15:
+            raise
+        error.close()
+        sleep(max(1, int(pause)))
+        return urlopen(request, timeout=timeout)
 
 
 def side(team):
@@ -60,6 +75,8 @@ def normalize_goals(payload, game_id, game_day, observed, source):
     home, away = side(payload["homeTeam"]), side(payload["awayTeam"])
     opponent = {home["id"]: away, away["id"]: home}
     results = []
+    player_names = {r.get("playerId"): (r.get("lastName") or {}).get("default")
+                    for r in payload.get("rosterSpots", [])}
     seen = set()
     for play in payload["plays"]:
         period = play.get("periodDescriptor", {})
@@ -80,8 +97,10 @@ def normalize_goals(payload, game_id, game_day, observed, source):
         row = {
             "type": "goal", "credited": True, "gameId": str(game_id), "eventId": event_id,
             "date": game_day, "shooterId": scorer, "ownerTeamId": team,
+            "scorer_last_name": player_names.get(scorer),
             "againstTeamId": opponent[team]["abbrev"], "againstOfficialTeamId": opponent[team]["id"],
             "goalieId": None if empty else goalie, "emptyNet": empty if (empty or goalie) else None,
+            "assist1PlayerId": d.get("assist1PlayerId"), "assist2PlayerId": d.get("assist2PlayerId"),
             "assistIds": [d[k] for k in ("assist1PlayerId", "assist2PlayerId") if d.get(k)],
             "officialShotType": d.get("shotType"), "shot_origin_xy": [d.get("xCoord"), d.get("yCoord")],
             "period": period.get("number"), "time_in_period": play.get("timeInPeriod"),
@@ -107,7 +126,7 @@ def normalize_goals(payload, game_id, game_day, observed, source):
     return results
 
 
-def collect(slate_day, lookback, workers=5, fetch=official_json):
+def collect(slate_day, lookback, workers=5, fetch=official_json, recaps=False):
     ref = date.fromisoformat(slate_day)
     if not 0 <= lookback <= 60:
         raise ValueError("lookback must be from 0 to 60 days")
@@ -140,8 +159,16 @@ def collect(slate_day, lookback, workers=5, fetch=official_json):
             goals.extend(rows)
             if error is not None:
                 failures.append(error)
+    annotations, recap_errors = [], []
+    if recaps:
+        if __package__:
+            from .nhl_recap_evidence import collect_annotations
+        else:
+            from nhl_recap_evidence import collect_annotations
+        annotations, recap_errors = collect_annotations(final, goals, workers=workers)
     return {
         "date": slate_day, "observed_at": utc_now(), "official_schedule": today,
+        "historical_goal_annotations": annotations, "recap_errors": recap_errors,
         "scheduled_game_ids": [g["game_id"] for g in today],
         "historicalOfficialPbpEvents": goals,
         "lookback_days": lookback, "final_games_requested": len(final), "collection_errors": failures,
@@ -155,8 +182,9 @@ def main():
     parser.add_argument("slate_date")
     parser.add_argument("--lookback", type=int, default=1)
     parser.add_argument("--output")
+    parser.add_argument("--nhl-recaps", action="store_true")
     args = parser.parse_args()
-    output = collect(args.slate_date, args.lookback)
+    output = collect(args.slate_date, args.lookback, recaps=args.nhl_recaps)
     encoded = json.dumps(output, indent=2) + "\n"
     if args.output:
         with open(args.output, "x", encoding="utf-8") as f:
@@ -167,3 +195,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
