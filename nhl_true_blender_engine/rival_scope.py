@@ -2,7 +2,7 @@
 
 
 G17_GOOD_RIVAL_STATUSES=('DEFEATED','DIFFERENT_TARGET_LANE',
-                         'SOURCE_VERIFIED_ZERO_SHOTS_NO_DIRECT_LANE')
+                         'SOURCE_VERIFIED_ZERO_CREDITED_GOALS_IN_DIRECT_LANE')
 
 
 def g17_resolved_without_eliminated_rivals(cdata,eliminated):
