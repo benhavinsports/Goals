@@ -1732,8 +1732,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     rivals=[x for x in live_teammates if str(x['id'])!=str(player['id']) and
             x.get('availability') not in ('OUT','SCRATCHED','INJURED')]
     # Use the actual G9 coverage finding and G4 shooter release, only now.
-    wins,rows=challenger_proof(player,rivals,weak,
-        (coverage_data or {}).get('greenWeakZones'),
+    wins,rows=challenger_proof(player,rivals,
+        g0_goal_review.get('goalZones'),None,
         opponent_coverage=coverage_data)
     # A same-route rival whose OWN direct evidence is strictly stronger owns
     # the route: that is a genuine G10.5 recipient-separation loss, not an
