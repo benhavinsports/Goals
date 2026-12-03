@@ -622,8 +622,7 @@ def player_releases(p, slate_date=None):
     b=p.get('release')
     if not receipt(b):return None
     data=b['data']
-    if not (data.get('archetype') and data.get('zone') and isinstance(data.get('attempts'), int)
-            and isinstance(data.get('ownedGoals'),int)):
+    if not (data.get('zone') and isinstance(data.get('ownedGoals'),int)):
         return None
     mechanism=shooter_mechanism(p,data,slate_date)
     return {**data,'mechanismReview':mechanism,
