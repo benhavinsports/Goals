@@ -1,0 +1,28 @@
+name: Research direct scorer-goalie route validation only
+on:
+  push:
+    branches: [research/nov24-all-direct-finishing-routes]
+    paths:
+      - ".github/workflows/research-direct-routes-check.yml"
+      - "nhl_true_blender_engine/direct_goal_routes.py"
+      - "nhl_true_blender_engine/engine.py"
+      - "tests/test_direct_goal_routes_source_research.py"
+permissions:
+  contents: read
+jobs:
+  research-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install original engine dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install -r nhl_true_blender_engine/requirements.txt
+      - name: Source and gate compilation
+        run: python -m compileall -q nhl_true_blender_engine
+      - name: Original gate integration and new scorer route tests
+        run: PYTHONPATH=. python -m pytest -q tests/test_direct_goal_routes_source_research.py tests/test_source_goal_and_roster_fidelity.py tests/test_multi_source_mechanism.py
