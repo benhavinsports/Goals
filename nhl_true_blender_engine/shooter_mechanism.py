@@ -111,29 +111,21 @@ def shooter_mechanism(player, release, slate_date=None):
         # made a valid player mechanism appear NOT_EXECUTED whenever their
         # historical shot-origin sample did not include tonight's selected lane.
         rows=checked
-    types=sorted({e['shotType'] for e in rows})
+    observed_shot_types=sorted({e['shotType'] for e in rows})
     raw=player.get('release') or {}
-    archetype=(raw.get('data') or {}).get('archetype')
-    # Existing independently sourced scouting may explicitly describe a
-    # finishing action. The known location-only adapter is never that proof.
-    explicit=(isinstance(archetype,str) and archetype.upper() not in ORIGIN_TAGS
-              and any(word in archetype.lower() for word in
-                  ('wrist','snap','slap','tip','deflect','backhand','wrap',
-                   'rebound','poke','batting')))
-    explicit=bool(explicit and raw.get('sourceUrl') and raw.get('observedAt'))
-    supported=bool(types or explicit)
-    # Independently credited goals are stronger finishing evidence than
-    # shot-type counts. Preserve shot actions and GOAL actions separately;
-    # never infer shot quality, puck-entry location or setup independence.
-    # Only NHL official PBP identifies a credited goal in this independent
-    # mechanism review. A MoneyPuck GOAL is useful corroborating shot-action
-    # evidence, never an additional official goal for the same scorer.
-    # Keep both provider records; do not combine them as two goal credits.
+    # Only official NHL credited goals establish the player's finishing
+    # mechanism. Shot, missed-shot and blocked-shot actions remain context;
+    # scouting labels and shot counts cannot independently pass G4.
     goal_events=[e for e in rows if e['type']=='goal'
-                 and e['sourceType']==SOURCE_TYPE]
+                 and e['sourceType']==SOURCE_TYPE
+                 and e.get('historicalGoalCreditedActorIdentity') is True]
     additional_provider_goals=[e for e in rows if e['type']=='goal'
                                and e['sourceType']==MONEYPUCK_SOURCE_TYPE]
     own_goal_types=sorted({e['shotType'] for e in goal_events})
+    types=own_goal_types
+    archetype=('credited-goal finish types: '+', '.join(own_goal_types)
+               if own_goal_types else None)
+    supported=bool(own_goal_types)
     selected_zone=release.get('zone')
     selected_lane_goals=[e for e in goal_events
                          if selected_zone and selected_zone in e['originZones']]
@@ -160,7 +152,8 @@ def shooter_mechanism(player, release, slate_date=None):
         'supported':supported,
         'archetype':('observed '+', '.join(types)+' release') if types else
                     archetype if explicit else None,
-        'observedShotTypes':types,'releaseOriginReference':release.get('zone'),
+        'observedShotTypes':observed_shot_types,'observedCreditedGoalTypes':own_goal_types,
+        'releaseOriginReference':release.get('zone'),
         'ownMechanismEvents':rows,
         'sourceIds':sorted({e['sourceUrl'] for e in rows} |
                            ({raw['sourceUrl']} if explicit else set())),
