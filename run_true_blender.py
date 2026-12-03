@@ -148,8 +148,30 @@ async def run(date, stage, state_dir="state", output_dir="runs"):
                 'errorType':type(exc).__name__,
                 'reason':str(exc)[:240],
                 'selectionGatesUnchanged':True}
+        # Export the exact same fully attached pregame source snapshot so
+        # the unrestricted engine can evaluate the identical full player pool
+        # without reconstructing or hand-authoring a second, incomplete slate.
+        source_snapshot_export={'status':'NOT_EXPORTED','path':None}
+        try:
+            source_snapshot_dir=state/'site_runs'
+            source_snapshot_dir.mkdir(parents=True,exist_ok=True)
+            source_snapshot_path=source_snapshot_dir/f'{date}-source-snapshot.json'
+            source_snapshot_path.write_text(
+                json.dumps(snapshot,ensure_ascii=False,default=str),
+                encoding='utf-8')
+            source_snapshot_export={
+                'status':'EXPORTED','path':str(source_snapshot_path),
+                'gameCount':len(snapshot.get('games',[])),
+                'playerCount':sum(len(g.get('players',[])) for g in snapshot.get('games',[])
+                                  if isinstance(g,dict)),
+                'sameFrozenPregameSnapshotForBothEngines':True}
+        except (OSError,TypeError,ValueError) as exc:
+            source_snapshot_export={
+                'status':'EXPORT_FAILED','errorType':type(exc).__name__,
+                'reason':str(exc)[:240]}
         print("BLENDER executing original G0-G18 and overlay", flush=True)
         result = execute(con, snapshot, date, stage, now=execution_now)
+        result['sourceSnapshotExport']=source_snapshot_export
         result['pregameFrozenReplayInputArchive']=pregame_replay_archive
         print(f"BLENDER first gate execution complete; Core present={bool(result.get('card'))}", flush=True)
         contradiction_research = result.get('g17ReviewSummary')
