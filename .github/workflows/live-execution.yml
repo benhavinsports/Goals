@@ -40,9 +40,11 @@ jobs:
           python -m pip install -r nhl_true_blender_engine/requirements.txt
       - name: Execute original G0-G18 plus overlay independently
         run: |
+          set -o pipefail
           python run_true_blender.py --date "${{ steps.request.outputs.date }}" --mode projected 2>&1 | tee original-engine.log
       - name: Execute unrestricted G0-G10 independently
         run: |
+          set -o pipefail
           mkdir -p isolated-results
           python -m unrestricted.run_from_nhl "${{ steps.request.outputs.date }}" --mode projected --lookback 1 --output "isolated-results/unrestricted-${{ steps.request.outputs.date }}-projected.json" 2>&1 | tee unrestricted-engine.log
       - name: Preserve both execution receipts without publishing or changing saved cards
