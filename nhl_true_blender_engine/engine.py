@@ -1852,18 +1852,18 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
         release['ownedGoals']>0)
     finish_corrob=bool(
         own and own.get('creditedGoalsVerified') is True and
-        (own.get('recipient') is True or edge_full_own_goal_reconciliation) and
         receipt(ownership) and rec and
-        (sample_goals or season_release_consistent) and
         receipt(player.get('release')) and release and
         type(release.get('ownedGoals')) is int and
-        (exact_matched_lane_goal or edge_full_own_goal_reconciliation))
+        exact_matched_lane_goal and
+        isinstance(mechanism.get('ownCreditedShotTypeGoals'),list) and
+        bool(mechanism.get('ownCreditedShotTypeGoals')))
     emit('G15',finish_corrob,
          {'independentHistoricalGoalFinishingEvidence':finish_corrob,
           'goalSourceReconciledToDatedAppearances':bool(rec),
-          'separateOfficialShotOriginSource':bool(receipt(player.get('release'))),
+          'separateOfficialGoalOriginSource':bool(receipt(player.get('release'))),
           'officialOwnedGoalsInMatchedOrigin':release.get('ownedGoals') if release else None,
-          'matchedOriginOwnOnNetShots':release.get('attempts') if release else None,
+          'matchedOriginOwnOnNetShotsIsDiagnosticOnly':True,
           'matchedOriginHasHistoricalGoal':exact_matched_lane_goal,
           'officialDatedSeasonGoals':season_data.get('officialPastSeasonGoals') if verified_season_goals else None,
           'totalOwnedGoalsFromEveryNhlEdgeOrigin':sum(
@@ -1872,9 +1872,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
               if edge_routes else None,
           'fullSeasonGoalCreditsReconciledAgainstEdgeOrigins':edge_full_own_goal_reconciliation,
           'directFinisherEvidenceMethod':(
-              'POSITIVE_OWN_GOALS_FROM_MATCHED_ROUTE' if exact_matched_lane_goal else
-              'OFFICIAL_FULL_SEASON_GOALS_MATCH_ALL_EDGE_OWN_ORIGINS_AND_SOURCED_MATCHED_LANE_SHOTS'
-              if edge_full_own_goal_reconciliation else None),
+              'POSITIVE_OWN_CREDITED_GOALS_FROM_MATCHED_ROUTE' if exact_matched_lane_goal else None),
           'sameLaneGoalsNotInferredFromScoringElsewhere':True,
           'seasonAndReleaseGoalCreditsConsistent':season_release_consistent if verified_season_goals else None,
           'independentSeasonLogSource':season_history.get('sourceUrl') if verified_season_goals else None,
