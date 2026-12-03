@@ -1660,8 +1660,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'projectedNotPromoted':bool(dep_data and dep_data.get('status')=='PROJECTED'),
           'deploymentConflict':bool(player.get('deploymentConflict'))},
          source_ids=[dep.get('sourceUrl','') if dep else ''])
-    # G7: two observed dates are the minimal meaning of recurrence. Compare
-    # credited goals OR dated shooter-owned attempts, not mere log existence.
+    # G7: two distinct credited-goal dates are the recurrence evidence.
+    # Shot attempts are not an alternative pass or elimination signal.
     source_steps(['Step4'],[])
     emit('G7',dated_recurrence['datedGoalRecurrence'],
          {'eventLogReconciled':rec,'multiGoalDateOnce':True,
@@ -1669,10 +1669,9 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
          source_ids=[p['sourceUrl'] for p in (
              player.get('gameLog'),player.get('mappedGoals'),player.get('pressure'))
              if receipt(p)],
-         # Complete dated counterevidence is an elimination, not "data missing".
-         eliminate=bool(rec and shot_review['valid']
-                        and shot_review['datedAppearanceAlignmentVerified']
-                        and not dated_recurrence['datedScoringOrShotRecurrence']))
+         # A reconciled complete goal log with no repeat credited-goal dates
+         # is direct G7 counterevidence; shot samples do not participate.
+         eliminate=bool(rec and not dated_recurrence['datedGoalRecurrence']))
     market=player.get('authenticMarket')
     # G8 explicitly neutral when unavailable; never invent market or eliminate a skater.
     emit('G8',True,{'market':evidence_data(market) if receipt(market) else None,
