@@ -113,9 +113,13 @@ def independently_dated_origin_route(player,zone):
            "shotsOnGoal":by_game.get(gid,{}).get("shotsOnGoal",0),
            "ownedGoals":by_game.get(gid,{}).get("ownedGoals",0)}
           for gid in normalized_ids]
+    goal_rows=[x for x in rows if x["ownedGoals"]>0]
     source_urls=sorted({u for gid in normalized_ids for u in sample_sources[gid]})
     return {"zone":zone,
             "ownedGoals":sum(x["ownedGoals"] for x in rows),
+            "goalDates":[x["date"] for x in goal_rows],
+            "goalGameIds":[x["gameId"] for x in goal_rows],
+            "goalAppearanceCount":len(goal_rows),
             "shotsOnGoal":sum(x["shotsOnGoal"] for x in rows),
             "appearanceCount":len(rows),
             "positiveShotAppearances":sum(x["shotsOnGoal"]>0 for x in rows),
