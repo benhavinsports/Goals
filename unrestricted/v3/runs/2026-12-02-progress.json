@@ -118,6 +118,11 @@
       "url": "https://www.nhl.com/blues/news/projected-lineup-dec-2-vs-pittsburgh",
       "publishedAt": "2026-12-02",
       "purpose": "Official Blues lineup update; Snuggerud returns, Buchnevich remains a possibility after morning incident."
+    },
+    {
+      "url": "https://www.nhl.com/news/utah-mammoth-winnipeg-jets-game-recap-november-23-2026",
+      "publishedAt": "2026-11-24",
+      "purpose": "Detailed event routes: Crouse scored a rebound backhand over Skinner's glove from in front; Peeke drove the net and finished a give-and-go with But. Confirms Vilardi's first two goals were against Cossa, and third was empty-net."
     }
   ],
   "matchups": [
@@ -206,8 +211,8 @@
     {
       "matchup": "WPG@UTA",
       "startET": "21:30",
-      "G0": "Both directions retained. WPG attacks probable Karel Vejmelka; UTA attacks probable Stuart Skinner. Official NHL projected lines: WPG Connor-Scheifele-Vilardi; Perfetti-Barron-Mercer; Iafallo-Lowry-Bjorck; Koepke-Yager-Bauer. UTA Keller-Trocheck-Crouse; Lee-Cooley-Guenther; McBain-Hayton-But; O'Brien-Stenlund-Borikov. WPG out: Bjugstad, Namestnikov, DeMelo, Rosen; Rosen/Namestnikov will not play. UTA out: Sergachev, Schmaltz, Nate Schmidt, Marino, Carcone, Lamoureux; Cooley/But game-time decisions. Actual UTA goals against Skinner on Nov 23: Andrew Peeke and Lawson Crouse; official scoring sheet confirms Skinner in WPG net. Crucial correction: Winnipeg's three Vilardi goals in that game were against Sebastian Cossa, not Vejmelka, so they cannot be used as Vejmelka concession evidence. Utah's Nov 30 Trocheck goal was against Jacob Fowler: Guenther rebound, lateral pass, Trocheck one-timer; it is an attacker finishing example, not a Skinner concession. Vejmelka shut out MTL Nov 30. Need actual Vejmelka-goalie-specific scoring events against WPG; none established in this pass.",
-      "G1": "WPG candidate pool includes Connor, Scheifele, Vilardi, Perfetti, Barron, Mercer, Iafallo, Lowry, Bjorck, Koepke, Yager, Bauer plus defensemen Morrissey, Salomonsson, Samberg, Pionk, Ferraro, Thrun. Vilardi's Nov 23 hat trick is real but came against Cossa, not tonight's projected Vejmelka; therefore it is not goalie-specific evidence for this matchup. UTA candidate pool includes Keller, Trocheck, Crouse, Lee, Cooley, Guenther, McBain, Hayton, But, O'Brien, Stenlund, Borikov plus defensemen Simashev, Weegar, Jones, Peeke, DeSimone, Biber. Direct scoring events against Skinner: Crouse and Peeke Nov 23; direct sequence details need event-level extraction. Trocheck's Nov30 rebound-to-lateral-pass finish against Fowler is current finishing context. Cooley/But availability unresolved. Full comparison incomplete; no survivor declared.",
+      "G0": "Both directions retained. WPG attacks probable Karel Vejmelka; UTA attacks probable Stuart Skinner. Official NHL projected lines and absences are recorded. Direct UTA goals against Skinner on Nov 23: Crouse converted a rebound from Cooley, backhanding it over Skinner's glove from in front after Samberg fanned on the clearing attempt; Peeke drove the net and scored on a give-and-go with But. These are two different goalie-beating routes. Crucial: Winnipeg's first two Vilardi goals in that game were against Sebastian Cossa, and his third was empty-net, so none is evidence of Vejmelka conceding. Winnipeg-vs-Vejmelka direct goal-event evidence remains unestablished in this pass. Utah's Nov 30 Trocheck goal was against Fowler, not Skinner: Guenther rebound recovered and passed laterally for a one-timer. Vejmelka shut out Montreal Nov 30.",
+      "G1": "WPG candidate pool: Connor, Scheifele, Vilardi, Perfetti, Barron, Mercer, Iafallo, Lowry, Bjorck, Koepke, Yager, Bauer plus Morrissey, Salomonsson, Samberg, Pionk, Ferraro, Thrun. Vilardi's Nov23 hat trick is real but all three goals are excluded from Vejmelka matchup evidence (two against Cossa; one empty-net). UTA pool: Keller, Trocheck, Crouse, Lee, Cooley, Guenther, McBain, Hayton, But, O'Brien, Stenlund, Borikov plus Simashev, Weegar, Jones, Peeke, DeSimone, Biber. Direct goalie-event examples against Skinner: Crouse's rebound backhand over glove and Peeke's net-drive give-and-go. Trocheck's Nov30 rebound-to-lateral-pass finish against Fowler is current finishing context, not a Skinner concession. Cooley/But availability unresolved. Full player comparison incomplete; no survivor declared.",
       "evaluated_players": [
         "Kyle Connor",
         "Mark Scheifele",
