@@ -441,31 +441,17 @@ def g0_full_slate(games, stage, now=None):
                     (x.get('sourceClass')=='INDEPENDENT_OFFICIAL_RINK_ORIGIN_PROXY'
                      and x.get('fullySourceComparedAreas',0)>0))
                 sample_peer=game.get('goaliePeerContexts',{}).get(str(x.get('goalieId')))
-                peer_data=evidence_data(sample_peer) or {}
-                peer_areas=peer_data.get('observedAreas') or {}
-                credited_concessions=[
-                    event for area in peer_areas.values() if isinstance(area,dict)
-                    for event in (area.get('officialConcededGoalEvents') or [])
-                    if isinstance(event,dict) and
-                       event.get('actualCreditedGoalConceded') is True
-                ]
-                peer_sample_games=(peer_data.get('sample') or {}).get('historicalGameIds')
-                goal_only_reviewed=bool(
-                    receipt(sample_peer) and
-                    peer_data.get('sourceClass')=='INDEPENDENT_OFFICIAL_RINK_ORIGIN_PROXY' and
-                    peer_data.get('samplePeerPopulationStable') is True and
-                    peer_data.get('peerPopulationIndependentOfProjectedStarters') is True and
-                    bool(peer_data.get('samplePeerPopulationId')) and
-                    isinstance(peer_sample_games,list) and bool(peer_sample_games) and
-                    credited_concessions)
+                goal_review=goalie_credited_goal_review(game,x.get('goalieId'),game.get('date'))
+                goal_only_reviewed=goal_review.get('reviewed') is True
                 proof={'goalieId':x.get('goalieId'),'status':x.get('status'),
                        'sourceUrl':src['sourceUrl'],'observedAt':src['observedAt'],
                        'weakZones':weak,'strengthZones':x.get('strengthZones',{}),
                        'counterevidence':x.get('counterevidence'),
                        'sample':x.get('sample'),
                        'profileReviewed':goal_only_reviewed,
-                       'goalieCreditedGoalEventsReviewed':len(credited_concessions),
-                       'goalieHistoricalAppearanceCount':len(peer_sample_games) if isinstance(peer_sample_games,list) else None,
+                       'goalieCreditedGoalEventsReviewed':len(goal_review.get('goalEvents') or []),
+                       'goalieGoalZones':goal_review.get('goalZones') or [],
+                       'goalieHistoricalAppearanceCount':goal_review.get('appearanceCount'),
                        'goalOnlyPbpSource':sample_peer.get('sourceUrl') if receipt(sample_peer) else None,
                        'evidenceScope':x.get('evidenceScope') or x.get('sourceType'),
                        'sourceClass':x.get('sourceClass'),
