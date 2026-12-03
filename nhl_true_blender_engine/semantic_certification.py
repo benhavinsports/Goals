@@ -78,13 +78,15 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
                  bool(mechanism.get('sourceIds')),
                  'G4_SHOT_ORIGIN_IS_NOT_FINISHING_MECHANISM')
     elif gate=='G5':
-        need((bool(e.get('goalieAlignedOwnRoutes')) and
-              all(zone in (e.get('weakZones') or {})
-                  for zone in e.get('goalieAlignedOwnRoutes',[]))) or
-             (e.get('shooterZone') in (e.get('weakZones') or {}) and
-              type(e.get('selectedRouteCreditedGoals')) is int and
-              e['selectedRouteCreditedGoals']>0),
-             'G5_NO_CREDITED_SCORER_GOALS_IN_GOALIE_CONCEDED_ZONE')
+        need(e.get('historicalGoalTypeToGoalieConcessionMatchFound') is True and
+             type(e.get('shooterGoalEventsReviewed')) is int and
+             e['shooterGoalEventsReviewed']>0 and
+             type(e.get('goalieConcededGoalEventsReviewed')) is int and
+             e['goalieConcededGoalEventsReviewed']>0 and
+             isinstance(e.get('creditedGoalToCreditedGoalMatches'),list) and
+             bool(e.get('creditedGoalToCreditedGoalMatches')) and
+             e.get('shotMetricsCannotPassOrEliminateG5') is True,
+             'G5_NO_MATCHED_CREDITED_SCORER_AND_GOALIE_GOAL_EVENTS')
     elif gate=='G6':
         d=e.get('deployment') or {}
         need(bool(d.get('EV')) and d.get('status') in ('PROJECTED','CONFIRMED'),
