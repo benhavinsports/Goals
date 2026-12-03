@@ -18,3 +18,7 @@ jobs:
       - run: python -m pip install -r nhl_true_blender_engine/requirements.txt
       - name: Compile application source
         run: python -m compileall -q nhl_true_blender_engine engine.py gate_executor.py run_true_blender.py nhl_data.py scripts
+      - name: Run regression tests
+        run: |
+          python -m unittest discover -s tests -p "test_*.py" -v
+          python -m unittest discover -s nhl_true_blender_engine/tests -p "test_*.py" -v
