@@ -99,10 +99,32 @@ class ScorerMechanismChainTests(unittest.TestCase):
             "allRoutes": [{"zone": "L_CIRCLE", "sog": 18, "ownedGoals": 2},
                           {"zone": "R_CIRCLE", "sog": 24, "ownedGoals": 2}]})}
         result = release_matched_to_g0_target(
-            player, receipt({"weakZones": weak}), receipt(defender))
+            player, receipt({"weakZones": weak}), receipt(defender),
+            goalie_goal_zones=["L_CIRCLE"])
         self.assertEqual(result["release"]["data"]["zone"], "L_CIRCLE")
         self.assertEqual(result["release"]["data"]["tonightRouteSelectionBasis"],
-                         "G0_GOALIE_G9_DEFENSE_MATCHUP_DOMINANCE")
+                         "ONLY_SOURCE_SUPPORTED_CREDITED_GOAL_ORIGIN")
+
+    def test_shot_only_weak_zone_cannot_select_scorer_route(self):
+        player = {"id": "123", "release": receipt({
+            "zone": "R_CIRCLE", "attempts": 24, "ownedGoals": 2,
+            "allRoutes": [{"zone": "L_CIRCLE", "sog": 18, "ownedGoals": 2},
+                          {"zone": "R_CIRCLE", "sog": 24, "ownedGoals": 2}]})}
+        result = release_matched_to_g0_target(
+            player, receipt({"weakZones": {"L_CIRCLE": {"shotsAgainst": 80}}}),
+            receipt({"zoneConcessions": {}}), goalie_goal_zones=[])
+        self.assertEqual(result["release"]["data"]["zone"], "R_CIRCLE")
+        self.assertIsNone(result["release"]["data"].get("g0MatchedCreditedGoalOrigin"))
+
+    def test_multiple_credited_goal_routes_remain_unresolved(self):
+        player = {"id": "123", "release": receipt({
+            "zone": "R_CIRCLE", "attempts": 24, "ownedGoals": 2,
+            "allRoutes": [{"zone": "L_CIRCLE", "sog": 18, "ownedGoals": 2},
+                          {"zone": "R_CIRCLE", "sog": 24, "ownedGoals": 2}]})}
+        result = release_matched_to_g0_target(
+            player, receipt({"weakZones": {}}), receipt({"zoneConcessions": {}}),
+            goalie_goal_zones=["L_CIRCLE","R_CIRCLE"])
+        self.assertTrue(result["release"]["data"]["tonightRouteUnresolved"])
 
     def test_g16_goal_concessions_not_shot_attempts(self):
         goalie = {"shotsAgainst": 45, "goalsAgainst": 10,
