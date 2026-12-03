@@ -3101,104 +3101,128 @@ def compare_g0_different_weak_origins(a,b):
 
 
 def compare_g0_shared_official_pbp(a,b):
-    """G0 only: compare BOTH goalies against ONE historical NHL PBP peer pool.
+    """G0 comparison from actual credited goalie-concession events only.
 
-    The NHL EDGE league percentile and local PBP sample percentiles are NOT
-    interchangeable. Only identical, date-locked peer-population IDs and
-    exact goalieInNetId PBP historical receipts make this review comparable.
-    The chosen attack direction still requires separate skater G3..G18
-    confirmation using its independently attached goalie/defense evidence.
+    Both goalie samples must be source-backed, date-locked, and contain the
+    same number of historical appearances. Their sets of observed goal-origin
+    zones must match; a direction wins only when it conceded strictly more
+    credited goals in EVERY shared zone. Shot counts, save percentages,
+    percentiles, expected goals and reputation are not selection inputs.
+    Ties, mixed zone outcomes, unequal samples or missing events stay open.
     """
     profiles=[x.get('targetGoalies') or [] for x in (a,b)]
-    if any(len(x)!=1 for x in profiles):return None
+    if any(len(x)!=1 for x in profiles):
+        return None
     orig_a,orig_b=profiles[0][0],profiles[1][0]
     pa,pb=orig_a.get('sameCohortPbp'),orig_b.get('sameCohortPbp')
-    if not isinstance(pa,dict) or not isinstance(pb,dict):return None
-    if not all(isinstance(x.get('sourceUrl'),str)
-               and x['sourceUrl'].startswith('https://') for x in (pa,pb)):
+    if not isinstance(pa,dict) or not isinstance(pb,dict):
+        return None
+    if not all(isinstance(x.get('sourceUrl'),str) and
+               x['sourceUrl'].startswith('https://api-web.nhle.com/')
+               for x in (pa,pb)):
         return None
     da,db=pa.get('data') or {},pb.get('data') or {}
     population=da.get('samplePeerPopulationId')
+    goalie_a=str(orig_a.get('goalieId') or '')
+    goalie_b=str(orig_b.get('goalieId') or '')
     if not (population and population==db.get('samplePeerPopulationId') and
             da.get('sourceClass')=='INDEPENDENT_OFFICIAL_RINK_ORIGIN_PROXY' and
             db.get('sourceClass')=='INDEPENDENT_OFFICIAL_RINK_ORIGIN_PROXY' and
             da.get('peerSampleNeverLeagueEDGEPercentile') is True and
             db.get('peerSampleNeverLeagueEDGEPercentile') is True and
-            str(da.get('goalieId'))==str(orig_a.get('goalieId')) and
-            str(db.get('goalieId'))==str(orig_b.get('goalieId'))):
+            str(da.get('goalieId'))==goalie_a and
+            str(db.get('goalieId'))==goalie_b and goalie_a and goalie_b):
         return None
-    wa,wb=da.get('weakZones') or {},db.get('weakZones') or {}
-    if not wa and not wb:return None
-    def qualified(zones):
-        return all(isinstance(v,dict) and type(v.get('shotsAgainst')) is int
-                   and v['shotsAgainst']>=20
-                   and type(v.get('goalsAgainst')) is int
-                   and 0<v['goalsAgainst']<=v['shotsAgainst']
-                   and type(v.get('samplePeerSavePctgPercentile')) in (int,float)
-                   and 0<=v['samplePeerSavePctgPercentile']<=1
-                   and v.get('peerComparedSameOrigin') is True
-                   and type(v.get('peerGoaliesSampled')) is int
-                   and v['peerGoaliesSampled']>=4
-                   for v in zones.values())
-    if not qualified(wa) or not qualified(wb):return None
-    if not wa or not wb:
-        one_sided=_g0_pbp_one_sided_weakness(a,b,pa,pb,da,db,wa,wb,qualified)
-        if one_sided is None:return None
-        original,proof=one_sided
-        return {**original,
-            'g0SelectionMethod':'SAME_HISTORICAL_OFFICIAL_PBP_ONE_SIDED_WEAKNESS',
-            'g0SelectedOnlyAfterBothStarterProfiles':True,
-            'g0DecisionProof':{
-                **proof,
-                'reason':'Same pre-slate official PBP peer pool: only one goalie has a peer-qualified weak origin, and the other goalie is better on BOTH goal rate and peer rank from every one of those origins',
-                'samePeerPopulationId':population,
-                'goaliePbpSourceUrls':[pa['sourceUrl'],pb['sourceUrl']],
-                'sourceCoherentIndependentHistoricalSample':True,
-                'opposingGoaliesIndividuallyIdentified':True,
-                'noWeightsOrExternalOdds':True,
-                'notGloveBlockerFiveHole':True,
-                'notGuaranteedTonightGoal':True,
-            }}
-    def comparable(original,context,zones):
-        g=original['targetGoalies'][0]
-        return {**original,'targetGoalies':[{
-            **g,'weakZones':zones,
-            'sourceClass':'INDEPENDENT_OFFICIAL_RINK_ORIGIN_PROXY',
-            'profileReviewed':True,'goalieProfileSourceUrl':context['sourceUrl']}]}
-    aa,bb=comparable(a,pa,wa),comparable(b,pb,wb)
-    chosen=compare_g0_different_weak_origins(aa,bb)
-    if chosen is None and set(wa)==set(wb):
-        # Same-origin zones: demand agreement between the DIRECT on-net
-        # goal allowance rate and the peer comparison for EVERY zone.
-        # No winner on conflict, exact ties or different peer denominators.
-        winner=None
-        for zone in sorted(wa):
-            x,y=wa[zone],wb[zone]
-            na,nb=x['shotsAgainst'],y['shotsAgainst']
-            ga,gb=x['goalsAgainst'],y['goalsAgainst']
-            ra,rb=x['samplePeerSavePctgPercentile'],y['samplePeerSavePctgPercentile']
-            side=('a' if ra<rb and ga*nb>gb*na else
-                  'b' if rb<ra and gb*na>ga*nb else None)
-            if side is None or (winner is not None and winner!=side):
+    sample_a=(da.get('sample') or {}).get('historicalGameIds')
+    sample_b=(db.get('sample') or {}).get('historicalGameIds')
+    if not (isinstance(sample_a,list) and sample_a and
+            isinstance(sample_b,list) and sample_b and
+            len({str(x) for x in sample_a})==len(sample_a) and
+            len({str(x) for x in sample_b})==len(sample_b) and
+            len(sample_a)==len(sample_b)):
+        return None
+    slate_date=str(a.get('date') or b.get('date') or '')
+    if not slate_date or slate_date!=str(b.get('date') or ''):
+        return None
+
+    def credited_goal_counts(data, goalie_id):
+        areas=data.get('observedAreas')
+        if not isinstance(areas,dict):
+            return None
+        counts={}
+        events_by_zone={}
+        for zone,detail in areas.items():
+            if not isinstance(zone,str) or not isinstance(detail,dict):
                 return None
-            winner=side
-        chosen=aa if winner=='a' else bb if winner=='b' else None
-    if chosen is None:return None
-    original=a if chosen['attacker']==a['attacker'] else b
-    proof=chosen.get('g0DecisionProof') or {}
-    return {**original,
-        'g0SelectionMethod':'SAME_HISTORICAL_OFFICIAL_PBP_GOALIE_PEER_POOL',
+            events=detail.get('officialConcededGoalEvents')
+            if not isinstance(events,list):
+                return None
+            accepted=[]
+            seen=set()
+            for event in events:
+                if not isinstance(event,dict):
+                    return None
+                event_date=event.get('date')
+                source=event.get('sourceUrl')
+                key=(str(event.get('gameId') or ''),str(event.get('eventId') or ''))
+                if (event.get('actualCreditedGoalConceded') is not True or
+                    str(event.get('goalieId') or '')!=goalie_id or
+                    not key[0] or not key[1] or key in seen or
+                    not isinstance(event_date,str) or event_date>=slate_date or
+                    not isinstance(source,str) or
+                    not source.startswith('https://api-web.nhle.com/')):
+                    return None
+                seen.add(key)
+                accepted.append(event)
+            if accepted:
+                counts[zone]=len(accepted)
+                events_by_zone[zone]=accepted
+        return (counts,events_by_zone) if counts else None
+
+    reviewed_a=credited_goal_counts(da,goalie_a)
+    reviewed_b=credited_goal_counts(db,goalie_b)
+    if not reviewed_a or not reviewed_b:
+        return None
+    counts_a,events_a=reviewed_a
+    counts_b,events_b=reviewed_b
+    if set(counts_a)!=set(counts_b):
+        return None
+    comparisons=[]
+    winner=None
+    for zone in sorted(counts_a):
+        ga,gb=counts_a[zone],counts_b[zone]
+        if ga==gb:
+            return None
+        side='a' if ga>gb else 'b'
+        if winner is not None and winner!=side:
+            return None
+        winner=side
+        comparisons.append({
+            'goalOrigin':zone,
+            'goalieAcreditedGoalsConceded':ga,
+            'goalieBcreditedGoalsConceded':gb,
+            'goalieAEventIds':[[e['gameId'],e['eventId']] for e in events_a[zone]],
+            'goalieBEventIds':[[e['gameId'],e['eventId']] for e in events_b[zone]],
+        })
+    if winner is None:
+        return None
+    chosen=a if winner=='a' else b
+    return {**chosen,
+        'g0SelectionMethod':'SAME_HISTORICAL_OFFICIAL_PBP_CREDITED_GOAL_ZONE_COUNTS',
         'g0SelectedOnlyAfterBothStarterProfiles':True,
         'g0DecisionProof':{
-            **proof,
-            'reason':'Same pre-slate official historical goalie PBP peer sample, not mixed with NHL EDGE ranking',
+            'reason':'One goalie conceded strictly more actual credited goals in every shared observed origin zone across equally sized historical appearance samples',
             'samePeerPopulationId':population,
+            'historicalAppearanceCountPerGoalie':len(sample_a),
+            'goalOriginComparisons':comparisons,
+            'goalieAcreditedGoalEventsReviewed':sum(counts_a.values()),
+            'goalieBcreditedGoalEventsReviewed':sum(counts_b.values()),
             'goaliePbpSourceUrls':[pa['sourceUrl'],pb['sourceUrl']],
-            'sourceCoherentIndependentHistoricalSample':True,
-            'opposingGoaliesIndividuallyIdentified':True,
+            'actualCreditedGoalEventsOnly':True,
+            'shotCountsAndSavePercentilesNotUsed':True,
             'noWeightsOrExternalOdds':True,
-            'notGloveBlockerFiveHole':True,
-            'notGuaranteedTonightGoal':True,
+            'noManualGoalieChoice':True,
+            'goalOriginIsApproximateRinkOriginNotGoalMouth':True,
         }}
 
 
@@ -3272,13 +3296,12 @@ def compare_g0_consensus_across_starters(a,b):
     agreed=None;audits=[]
     for goalie_a in left:
         for goalie_b in right:
-            if not goalie_a.get('profileReviewed') or not goalie_b.get('profileReviewed'):
-                return None
+            # G0 no longer accepts NHL EDGE shot-origin or save-percentile
+            # profiles as selection authority. Both exact goalie branches need
+            # their own official credited-goal concession event histories.
             aa={**a,'targetGoalies':[goalie_a]}
             bb={**b,'targetGoalies':[goalie_b]}
-            choice=(compare_g0_same_origin(aa,bb)
-                    or compare_g0_different_weak_origins(aa,bb)
-                    or compare_g0_shared_official_pbp(aa,bb))
+            choice=compare_g0_shared_official_pbp(aa,bb)
             if choice is None:
                 return None
             if agreed is not None and choice['attacker']!=agreed:
