@@ -1216,7 +1216,7 @@ def adjudicate_scoring_path(player, teammates, release, goalie_profile, coverage
         'positiveDirectGateEvidence':direct,
         'historicMatchedLaneOwnedGoals':(release or {}).get('ownedGoals'),
         'historicMatchedLaneOwnedGoalsExactlyPreserved':True,
-        'G15IndependentFinisherReconciledBeyondMatchedOrigin':cross_origin_finisher,
+        'G15IndependentFinisherReconciledBeyondMatchedOrigin':False,
         'neverClaimUnobservedSameLaneGoals':True,
         'futureAssistOrGoalOutcomeNeverProvedFromHistory':True,
         'G10_5DisplacedPrimaryEvidence':approved_rivals,
