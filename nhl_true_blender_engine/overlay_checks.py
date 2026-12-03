@@ -257,12 +257,29 @@ def independent_overlay(game,attacker,player,teammates,goalie,release,
           'shotPressureCannotPassOrEliminateStep9':True},
          src(player.get('mappedGoals'),player.get('recentOrigin')),
          contradiction=False)
-    emit('Step10',bool(receipt(goalie) and receipt(raw_release) and zone_match),
-         {'targetGoalieId':g.get('goalieId'),'ownRouteArea':zone,
-          'observedOwnMechanism':mechanism,
-          'weaknessAreaSummary':weak.get(zone) if zone else None,
-          'shotOriginVsGoalMouthKeptSeparate':True},
-         src(raw_release,goalie))
+    own_goal_events=(mechanism or {}).get('ownCreditedShotTypeGoals') or []
+    step10_goal_matches=[
+        {'scorerGoalGameId':own.get('gameId'),
+         'scorerGoalEventId':own.get('eventId'),
+         'goalieConcededGoalGameId':allowed.get('gameId'),
+         'goalieConcededGoalEventId':allowed.get('eventId'),
+         'shotType':own.get('shotType'),'goalOrigin':allowed.get('shotOrigin')}
+        for own in own_goal_events
+        for allowed in goalie_goal_events
+        if str(own.get('shotType') or '').casefold()==
+           str(allowed.get('shotType') or '').casefold() and
+           str(allowed.get('shotOrigin') or '').casefold().replace('_',' ').strip()==
+           str(zone or '').casefold().replace('_',' ').strip()
+    ]
+    step10_goal_match=bool(step10_goal_matches)
+    emit('Step10',step10_goal_match,
+         {'targetGoalieId':g.get('goalieId'),'ownCreditedGoalOrigin':zone,
+          'scorerCreditedGoalEvents':own_goal_events,
+          'goalieCreditedConcessionEvents':goalie_goal_events,
+          'creditedGoalToCreditedGoalMatches':step10_goal_matches,
+          'shotMetricsCannotPassOrEliminateStep10':True,
+          'goalOriginIsApproximateRinkOriginNotGoalMouth':True},
+         src(player.get('mappedGoals'),player.get('recentOrigin'),goalie_peer))
     rivals=[x for x in teammates if str(x.get('id'))!=str(player.get('id')) and
             x.get('availability') not in ('OUT','SCRATCHED','INJURED')]
     reviewed={str(x.get('challengerId')):x for x in challenger_rows}
