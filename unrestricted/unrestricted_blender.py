@@ -14,15 +14,18 @@ def goal_zone(e):
 
 def historical_evidence(ledger, slate_date):
     own,goalies,defenses=(c.defaultdict(list) for _ in range(3))
+    games = ledger.get("historicalGameMeta", {})
     for e in ledger.get("historicalOfficialPbpEvents", []):
         if e.get("type")!="goal" or not e.get("date") or e["date"]>=slate_date or e.get("credited") is False or not e.get("shooterId"): continue
         if e.get("published_at") and e["published_at"][:10]>=slate_date: continue
-        m=ledger["historicalGameMeta"].get(str(e["gameId"]),ledger["historicalGameMeta"].get(e["gameId"],{}))
+        game_id = e.get("gameId")
+        m = games.get(str(game_id), games.get(game_id, {}))
         a,h,t=map(str,(m.get("awayTeamId"),m.get("homeTeamId"),e.get("ownerTeamId")))
         opponent=h if t==a and a!="None" else a if t==h and h!="None" else None
         r=dict(e,goalZone=goal_zone(e))
         own[str(e["shooterId"])].append(r)
-        if e.get("goalieId") and not e.get("emptyNet"): goalies[str(e["goalieId"])].append(r)
+        if e.get("goalieId") and not e.get("emptyNet"):
+            goalies[str(e["goalieId"])].append(r)
         if opponent: defenses[opponent].append(r)
     return own,goalies,defenses
 
@@ -71,7 +74,10 @@ def evaluate(ledger,roster,slate_date):
             r["goalie_patterns"]=[w["supported"] for w in r["goalie_witnesses"]]
             r["defense_patterns"]=[w["supported"] for w in r["defense_witnesses"]]
             # Do not promote historical creator overlap without present deployment.
-            r["joint_goalie"]=any("finishingAction" in w["supported"] and ("goalZone" in w["supported"] or "goalieTarget" in w["supported"]) for w in r["goalie_witnesses"])
+            r["joint_goalie"] = any(
+                {"finishingAction", "goalieTarget"} <= set(w["supported"])
+                for w in r["goalie_witnesses"]
+            )
             r["joint_defense"]=any({"opportunityOrigin","defensiveBreakdown"}<=set(w["supported"]) for w in r["defense_witnesses"])
             r["aligned"]=bool(r["recipient_supported"] and r["joint_goalie"] and r["joint_defense"])
             r["competition_status"]="contested" if competitors else "no_documented_competitor"
@@ -80,6 +86,8 @@ def evaluate(ledger,roster,slate_date):
     opportunities = current_routes(ledger, roster, slate_date)
     for row in rows:
         row["current_routes"] = opportunities[(str(row["game_id"]), str(row["team"]), str(row["player_id"]))]
+        for route in row["current_routes"]:
+            route["goal_route_evidence"] = finishing_evidence(route["play"], row["routes"])
         row["recipient_status"] = recipient_status(row)
     return rows
 
@@ -143,10 +151,41 @@ def current_routes(ledger, roster, slate_date):
     return result
 
 
+def finishing_evidence(play, routes):
+    """Join current deployment to the relevant action, not any historical goal.
+
+    Preserve candidate and concession witnesses separately. A player need not
+    have scored in the same target before to demonstrate the finishing action.
+    Shot-origin zones and a role assignment cannot prove how a goalie was beaten.
+    """
+    action = route_value(play, "action")
+    target = route_value(play, "goalie_target") or route_value(play, "goalieTarget")
+    related = [r for r in routes
+               if action and action == route_value(r["goal"], "finishingAction")]
+    concessions = {}
+    for route in related:
+        for witness in route["goalie_witnesses"]:
+            e = witness["event"]
+            observed_target = route_value(e, "goalieTarget")
+            if ("finishingAction" not in witness["supported"] or not observed_target
+                    or (target and target != observed_target)):
+                continue
+            # Expose evidence; this collection is not a ranking.
+            key = (e.get("gameId"), e.get("eventId"), e.get("shooterId"), e.get("date"),
+                   observed_target, route_value(e, "delivery"))
+            concessions[key] = e
+    return {
+        "player_goals": [r["goal"] for r in related],
+        "goalie_concessions": list(concessions.values()),
+        "support": "documented" if related and concessions else "incomplete",
+    }
+
+
 def current_finishing_plays(row):
-    """G9 uses today's projected plays, not historical alignment counts."""
+    """Diagnostic candidates need a current role tied to documented goal evidence."""
     return [route for route in row.get("current_routes", [])
-            if route.get("status") in ("recipient_identified", "shared_finishing_role")]
+            if route.get("status") in ("recipient_identified", "shared_finishing_role")
+            and route.get("goal_route_evidence", {}).get("support") == "documented"]
 
 
 def recipient_status(row):
@@ -159,7 +198,7 @@ def recipient_status(row):
 
 
 def decide_recipients(rows, places=4):
-    """Select current play recipients individually; historical routes are context only.
+    """Compare supported current play recipients without ranking goal counts.
 
     A unique current finishing assignment takes precedence over a shared assignment.
     Within an otherwise indistinguishable group, retain the unresolved alternatives
@@ -196,18 +235,21 @@ def decide_recipients(rows, places=4):
 
 
 def select_core(rows):
-    """G10 assembles G9's selected recipients without re-ranking."""
+    """Legacy CLI assembles diagnostic candidates, not a certified 11-gate Core."""
     survivors, selected, competing = decide_recipients(rows)
     core = selected if 3 <= len(selected) <= 4 else []
-    return {"survivors": survivors, "qualified_count": len(survivors), "core": core,
+    return {"survivors": survivors, "qualified_count": len(survivors), "core": [],
+            "diagnostic_core": core, "certified": False,
+            "methodology_status": "diagnostic_cli_not_full_g0_g10",
             "resolved_player_ids": [p["player_id"] for p in selected],
             "competing_player_ids": [p["player_id"] for p in competing],
-            "selection_status": "assembled" if core else
+            "selection_status": "diagnostic_candidates_assembled" if core else
                 "recipient_choice_open" if competing else "awaiting_recipients",
             "boundary_tie": bool(competing), "unresolved_games": [
                 {"game": game_key(p), "player": p["player"], "route": r}
                 for p in rows for r in p.get("current_routes", [])
-                if r["status"] != "recipient_identified"],
+                if r["status"] != "recipient_identified"
+                or r.get("goal_route_evidence", {}).get("support") != "documented"],
             "missing_game_identity": [p["player"] for p in rows if game_key(p) is None],
             "grade": None}
 
