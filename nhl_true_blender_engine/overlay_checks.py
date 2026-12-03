@@ -268,7 +268,7 @@ def independent_overlay(game,attacker,player,teammates,goalie,release,
     reviewed={str(x.get('challengerId')):x for x in challenger_rows}
     all_reviewed=len(reviewed)==len(rivals) and all(str(x.get('id')) in reviewed for x in rivals)
     matching=[x for x in challenger_rows if x.get('sameLane')]
-    good_verdicts={'DEFEATED','DIFFERENT_TARGET_LANE','SOURCE_VERIFIED_ZERO_SHOTS_NO_DIRECT_LANE'}
+    good_verdicts={'DEFEATED','DIFFERENT_TARGET_LANE','SOURCE_VERIFIED_ZERO_CREDITED_GOALS_IN_DIRECT_LANE'}
     no_conflicts=all(x.get('status') in good_verdicts for x in challenger_rows)
     rival_src=sorted(set(url for x in challenger_rows for url in x.get('sourceUrls',[])
                         if isinstance(url,str) and url.startswith('https://')))
