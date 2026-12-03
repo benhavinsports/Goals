@@ -509,7 +509,9 @@ def g0_selected_goalie_branches(game, direction):
                     'sample','evidenceScope','sourceClass','goalieProfileSourceUrl',
                     'goalieProfileEvidenceId','sameGoalieIdentitySourceUrls',
                     'projectedBranchConflicts','officialProjectedLineupSourceUrls',
-                    'projectionAuthorityDecision','goalieTeam','sameCohortPbp'):
+                    'projectionAuthorityDecision','goalieTeam','sameCohortPbp',
+                    'goalieCreditedGoalEventsReviewed','goalieGoalZones',
+                    'goalieHistoricalAppearanceCount','goalOnlyPbpSource'):
             if key in proof:
                 data[key]=proof[key]
         data['g0SelectedBranchSnapshot']=True
