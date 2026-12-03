@@ -32,7 +32,7 @@ jobs:
               raise SystemExit('Only an explicitly dated projected run is permitted')
           date.fromisoformat(p['date'])
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              f.write('date='+p['date']+'\\n')
+              print('date='+p['date'], file=f)
           PY
       - name: Install source collection dependencies
         run: |
