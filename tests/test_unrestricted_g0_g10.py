@@ -1,0 +1,141 @@
+import copy
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ENGINE = Path(__file__).parents[1] / "unrestricted" / "run_g0_g10.py"
+DAY = "2026-12-03"
+A = {"source": "fixture", "published_at": "2026-12-03T17:00:00Z"}
+V = dict(A, date=DAY, mode="projected")
+
+
+def fixture(n=3):
+    start = "2026-12-04T00:00:00Z"
+    ledger = dict(V, as_of="2026-12-03T20:00:00Z",
+                  slate=dict(A, date=DAY, game_ids=[str(i) for i in range(n)]),
+                  games=[], historicalOfficialPbpEvents=[], opportunities=[], deployments=[])
+    roster = []
+    for i in range(n):
+        game_id, team, away = str(i), f"home{i}", f"away{i}"
+        player_id, goalie, home = f"p{i}", f"ag{i}", f"hg{i}"
+        ledger["games"].append(dict(V, game_id=game_id, start_utc=start, home_team=team,
+                                    away_team=away, home_goalie=home, away_goalie=goalie,
+                                    home_skater_ids=[player_id], away_skater_ids=[f"other{i}"]))
+        roster.append(dict(V, game_id=game_id, team=team, player_id=player_id,
+                           player=f"Player {i}", goalie=goalie, shoots="left"))
+        ledger["opportunities"].append(dict(V, game_id=game_id, team=team, unit="EV1",
+                                            start_utc=start, finishing_role="finisher",
+                                            action="put_back", goalie_target="low_glove",
+                                            shooting_orientation="left", creation="own_rebound",
+                                            opportunity_origin="recovery", defensive_breakdown="lost_mark"))
+        ledger["deployments"].append(dict(V, game_id=game_id, team=team, unit="EV1",
+                                          player_id=player_id, role="finisher"))
+        goal = dict(A, type="goal", credited=True, date="2026-11-29", gameId=200+i,
+                    finishingAction="one_timer", goalieTarget="high_blocker")
+        events = [
+            dict(goal, eventId=1, shooterId="different", goalieId=home),
+            dict(goal, eventId=2, shooterId="different", goalieId=goalie),
+            dict(goal, eventId=3, shooterId="different", goalieId=goalie,
+                 finishingAction="put_back", goalieTarget="low_glove", againstTeamId=away,
+                 opportunityOrigin="recovery", defensiveBreakdown="lost_mark"),
+            dict(goal, eventId=4, shooterId=player_id, goalieId="unrelated",
+                 finishingAction="put_back", goalieTarget="five_hole", delivery="own_rebound"),
+        ]
+        ledger["historicalOfficialPbpEvents"].extend(events)
+    return ledger, roster
+
+
+def invoke(ledger, roster):
+    with tempfile.TemporaryDirectory() as root:
+        here = Path(root)
+        (here / "ledger").write_text(json.dumps(ledger))
+        (here / "roster").write_text(json.dumps(roster))
+        return json.loads(subprocess.check_output([sys.executable, str(ENGINE),
+                          str(here / "ledger"), str(here / "roster"), DAY], text=True))
+
+
+class GateRunnerTests(unittest.TestCase):
+    def test_three_and_four_player_gate_execution_no_identical_prior_goal_required(self):
+        for n in (3, 4):
+            ledger, roster = fixture(n)
+            out = invoke(ledger, roster)
+            self.assertEqual(list(out["gate_trace"]), [f"G{i}" for i in range(11)])
+            self.assertTrue(out["certified"], out["missing_evidence"])
+            self.assertEqual(len(out["core"]), n)
+            self.assertEqual(out["stage"], "projected")
+            for row in out["core"]:
+                own = row["routes"][0]["scorer_goals"][0]
+                concession = row["routes"][0]["goalie_goals"][0]
+                self.assertNotEqual(own["goalieTarget"], concession["goalieTarget"])
+                self.assertNotEqual(own["goalieId"], concession["goalieId"])
+
+    def test_same_game_independent_role_is_allowed(self):
+        ledger, roster = fixture()
+        roster.append(dict(roster[0], player_id="extra", player="Extra"))
+        ledger["games"][0]["home_skater_ids"].append("extra")
+        opp = ledger["opportunities"][0]
+        ledger["opportunities"].append(dict(opp, unit="EV2"))
+        ledger["deployments"].append(dict(ledger["deployments"][0], player_id="extra", unit="EV2"))
+        old = ledger["historicalOfficialPbpEvents"][3]
+        ledger["historicalOfficialPbpEvents"].append(dict(old, eventId=5, shooterId="extra"))
+        out = invoke(ledger, roster)
+        self.assertEqual(len(out["core"]), 4)
+        self.assertEqual(sum(r["game_id"] == "0" for r in out["core"]), 2)
+
+    def test_missing_one_eligible_skater_blocks_full_core(self):
+        ledger, roster = fixture(4)
+        self.assertFalse(invoke(ledger, roster[:-1])["certified"])
+
+    def test_shot_or_zone_or_hindsight_does_not_substitute(self):
+        for update in (dict(type="shot-on-goal"), dict(goalieTarget=None, goalZone="inner_slot"),
+                       dict(date=DAY), dict(credited=False),
+                       dict(published_at="2026-12-03T21:00:00Z")):
+            ledger, roster = fixture()
+            ledger["historicalOfficialPbpEvents"][2].update(update)
+            out = invoke(ledger, roster)
+            self.assertFalse(out["certified"], update)
+            self.assertFalse(out["core"])
+            self.assertIsNone(out["gate_trace"]["G0"]["records"][0]["attacking_side"])
+
+    def test_same_profile_unresolved_never_carry_both_or_force_pick(self):
+        ledger, roster = fixture()
+        ledger["historicalOfficialPbpEvents"].append(dict(ledger["historicalOfficialPbpEvents"][2],
+                                                          goalieId="hg0", eventId=10))
+        out = invoke(ledger, roster)
+        self.assertFalse(out["certified"])
+        self.assertIsNone(out["gate_trace"]["G0"]["records"][0]["attacking_side"])
+
+    def test_missing_shared_challenger_evidence_cannot_prove_sole_ownership(self):
+        ledger, roster = fixture()
+        roster.append(dict(roster[0], player_id="challenger", player="Challenger"))
+        ledger["games"][0]["home_skater_ids"].append("challenger")
+        ledger["deployments"].append(dict(ledger["deployments"][0], player_id="challenger"))
+        out = invoke(ledger, roster)
+        self.assertFalse(out["certified"])
+        self.assertTrue(any("shared finishing" in e["reason"] for e in out["missing_evidence"]))
+
+    def test_complete_3_remaining_not_valid_when_schedule_missing_expected_game(self):
+        ledger, roster = fixture()
+        ledger["slate"]["game_ids"].append("missing")
+        self.assertFalse(invoke(ledger, roster)["certified"])
+
+    def test_freeze_and_projected_confirmed_separation(self):
+        ledger, roster = fixture()
+        later = copy.deepcopy(ledger)
+        later["as_of"] = later["games"][0]["start_utc"]
+        self.assertFalse(invoke(later, roster)["certified"])
+        ledger["mode"] = "confirmed"
+        self.assertFalse(invoke(ledger, roster)["certified"])
+
+    def test_no_order_based_cutoff_if_five_supported(self):
+        ledger, roster = fixture(5)
+        out = invoke(ledger, roster)
+        self.assertFalse(out["core"])
+        self.assertEqual(len(out["gate_trace"]["G9"]["records"][0]["supported"]), 5)
+
+
+if __name__ == "__main__":
+    unittest.main()
