@@ -1663,7 +1663,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     # G7: two observed dates are the minimal meaning of recurrence. Compare
     # credited goals OR dated shooter-owned attempts, not mere log existence.
     source_steps(['Step4'],[])
-    emit('G7',dated_recurrence['datedScoringOrShotRecurrence'],
+    emit('G7',dated_recurrence['datedGoalRecurrence'],
          {'eventLogReconciled':rec,'multiGoalDateOnce':True,
           'missedGamesExcluded':True,**dated_recurrence},
          source_ids=[p['sourceUrl'] for p in (
@@ -1831,37 +1831,33 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
          eliminate=bool(route_owned_by),
          source_ids=sorted({url for row in rows for url in row.get('sourceUrls',[])
              if url} | ({player['release']['sourceUrl']} if receipt(player.get('release')) else set())))
-    shots=player.get('pressure')
-    recent_shots=evidence_data(shots,'recentAppearanceShots')
-    route_pressure=independently_dated_origin_route(player,(release or {}).get('zone'))
-    bounded_route=(independently_bounded_origin_route(
-        player,(release or {}).get('zone')) if route_pressure is None else None)
-    observed_route=route_pressure or bounded_route
-    current_route_reviewed=bool(observed_route and
-        evidence_data(player.get('recentOrigin')).get('sampleAsOfSlateDate')==game.get('date'))
-    current_route_active=bool(current_route_reviewed and
-        ((route_pressure and route_pressure['shotsOnGoal']>0) or
-         (bounded_route and bounded_route['shotsOnGoalLowerBound']>0)))
-    # G11: observed own-shot pressure in separate actual appearances.
-    # [0,0,3] is one isolated active game, not recurring pressure.
+    # G11: route continuation is checked from actual credited goals in the
+    # selected scorer-origin lane. Shots/attempts cannot pass or eliminate a
+    # recipient; they remain separate diagnostics only.
+    recent_goal_route=independently_dated_origin_route(player,(release or {}).get('zone'))
+    recent_origin_data=evidence_data(player.get('recentOrigin')) or {}
+    goal_route_reviewed=bool(
+        recent_goal_route and
+        recent_origin_data.get('sampleAsOfSlateDate')==game.get('date'))
+    goal_route_events=(recent_goal_route or {}).get('goalDates') or []
+    goal_route_active=bool(goal_route_reviewed and goal_route_events)
     source_steps(['Step9'],[])
-    emit('G11',bool(receipt(shots) and shot_review['valid']
-                    and shot_review['repeatedOwnShotPressure'] and current_route_active),
-         {'recentOwnAttempts':recent_shots,
-          'shotContinuation':shot_review,
-          'selectedRouteRecentOrigin':observed_route,
-          'conservativeUnknownLocationBounds':bounded_route,
-          'currentShotPressureInSelectedRoute':current_route_active,
-          'noOneOffPressureCalledContinuation':True},
-         # Missing appearance dates are an evidence gap, not proof that
-         # the player failed to repeat his own shot pressure.
-         eliminate=bool(receipt(shots) and shot_review['valid']
-                        and shot_review['datedAppearanceAlignmentVerified']
-                        and (not shot_review['repeatedOwnShotPressure'] or
-                             (route_pressure is not None and current_route_reviewed and
-                              not current_route_active))),
-         source_ids=sorted(set(([shots['sourceUrl']] if receipt(shots) else [])+
-             ([player['recentOrigin']['sourceUrl']] if receipt(player.get('recentOrigin')) else []))))
+    emit('G11',bool(rec is not None and goal_route_active),
+         {'goalContinuationInSelectedRoute':goal_route_active,
+          'selectedRouteRecentGoalEvents':goal_route_events,
+          'selectedRouteRecentGoalGameIds':(recent_goal_route or {}).get('goalGameIds') or [],
+          'selectedRouteRecentCreditedGoals':(recent_goal_route or {}).get('ownedGoals'),
+          'selectedRouteRecentOrigin':recent_goal_route,
+          'eventLogReconciled':rec is not None,
+          'shotsAreContextOnlyNotSelectionEvidence':True,
+          'shotPressureCannotPassOrEliminateG11':True},
+         # No shot-only or incomplete route sample can manufacture a G11 PASS
+         # or an ELIMINATED verdict. A sourced current goal route is required.
+         eliminate=False,
+         source_ids=sorted(set(
+             [x['sourceUrl'] for x in (player.get('mappedGoals'),player.get('gameLog'),
+                                       player.get('officialGoalTotal'),player.get('recentOrigin'))
+              if receipt(x)])))
     emit('G12',bool(own and own.get('creditedGoalsVerified') is True and rec is not None),
          {'ownership':own,'officialGoalsReconciled':bool(rec)},
          source_ids=sorted(set(x['sourceUrl'] for x in (
