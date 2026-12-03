@@ -49,14 +49,14 @@ def observed_own_shot_appearances(pressure):
     }
 
 
-def observed_dated_recurrence(reconciled, shot_review):
-    """G7/Step4 source observation: documented repeat goal OR shot dates.
+def observed_dated_recurrence(reconciled, shot_review=None):
+    """G7/Step4 selection observation: distinct credited-goal dates only.
 
-    Goal dates are deduplicated by the reconciler; own shots must be mapped
-    to separate official appearance dates. A player with one isolated shot
-    and zero recent goal dates has not yet demonstrated recurrence.
+    Shot recurrence is retained as separately labelled context for audit,
+    never as an alternative PASS or a substitute for a goal.
     """
     r = reconciled if isinstance(reconciled, dict) else {}
+    shot_review = shot_review if isinstance(shot_review, dict) else {}
     goal_dates = r.get('distinctGoalDates')
     score_repeats = type(goal_dates) is int and goal_dates >= 2
     shot_repeats = (shot_review.get('datedAppearanceAlignmentVerified') is True
@@ -64,10 +64,11 @@ def observed_dated_recurrence(reconciled, shot_review):
     return {
         'datedGoalRecurrence': score_repeats,
         'datedOwnShotRecurrence': shot_repeats,
-        'datedScoringOrShotRecurrence': bool(r and (score_repeats or shot_repeats)),
+        'datedScoringOrShotRecurrence': bool(r and score_repeats),
         'distinctGoalDates': goal_dates,
         'positiveDatedShotAppearances': shot_review.get('positiveDatedShotAppearances', 0),
+        'shotsAreContextOnlyNotSelectionEvidence': True,
         'observedOnlyActualAppearances': True,
-        'noOneOffShotCalledRecurrence': True,
+        'noMissedGameZerosInvented': True,
         'noNewWeightOrRanking': True,
     }
