@@ -1,13 +1,13 @@
-# Unrestricted Blender V3 — frozen three-gate architecture
-Status: frozen working methodology; historical diagnostics preserved; no standalone automated implementation claimed.
+# Archived unrestricted experiment — NOT A SELECTION AUTHORITY
 
-G0 — Scoring environment: evaluate complete matchup interaction on both sides, including offense, defense, goalie, current personnel and deployment. No premature goalie-side exclusion.
-G1 — Individual identification: compare every eligible player within each matchup, including competing creation and finishing roles and self-created opportunities. Return the individual matchup survivor with comparative reasoning.
-G2 — Core selection: compare all available matchup survivors collectively and select the final unrestricted Core, with inclusion and exclusion reasoning. G2 is essential.
+**Status: ARCHIVED. Do not execute this three-gate G0–G2 methodology for current NHL selections.**
 
-Research, eligibility collection, confirmation, freeze and grading are outside the gates. No historical goal-count rankings, odds, star or reverse-star bias, invented weights, legacy labels, additional selection gates, or predetermined players. History is supporting context, not mandatory mechanism matching. Missing evidence in one matchup is disclosed; proceed with the other available matchups. Do not fabricate evidence. No architecture change without user authorization; audit execution first. Keep original and repeated runs separately. Use pre-puck evidence and grade only after freezing. No live wagering certification.
+The current user-authorized Unrestricted Blender is the eleven-responsibility G0–G10 architecture documented in [G0-G10-CONTRACT.md](../G0-G10-CONTRACT.md). Its snapshot runner is `unrestricted/run_g0_g10.py`; its input collector is `unrestricted/run_from_nhl.py`. The contract defines the exclusive responsibility of every gate, cumulative player conclusions, no per-gate pass/fail filters, no numerical weights, no mandatory teammate exclusivity, and collective G9 resolution followed by G10 assembly.
 
-Historical record (reported manual diagnostics, not independently reproduced):
+This file is retained only as an immutable historical record of the earlier v3 experiment. Its three-gate definitions below are superseded and must not be used to select players, publish cards, or describe a current execution.
+
+## Historical diagnostic record (not a current methodology or validated performance)
+
 | Date | Original ticket | Original hits | First reconstruction | Hits | Execution retest |
 |---|---|---:|---|---:|---|
 | Nov 22 | Cuylle/Rantanen/Kantserov | 1 | Jarvis/Johnston/Kantserov | 1 | Blake/Quinn/Kantserov, reported 3 |
@@ -17,6 +17,11 @@ Historical record (reported manual diagnostics, not independently reproduced):
 | Nov 25 B | Johnston/Boldy/Eriksson Ek | 1 | Boldy/Eriksson Ek/Johnston | 1 | Coleman/Norris/Leonard, reported 3 |
 | Nov 27 | Vilardi/Podkolzin/Doan | 1 | Vilardi/Draisaitl/Kulich | 3 | preserved |
 
-Original 7/18, 0/6; first reconstruction 14/18, 4/6; after Nov 22 retest composite 16/18, 5/6; after Nov 25 retest composite 18/18, 6/6. Composite uses repeated hindsight-exposed manual selections, not a fresh independent test. Individual comparisons were not exhaustive and G2 was subjective. Nov 25 NJD-CBJ evidence was missing; other 13 matchups proceeded. No verified predictive superiority. Do not hardcode historical selections into runtime.
+The historical composite figures were reported manual diagnostics, not independently reproduced prospective results. They include hindsight-exposed repeated selections and do not establish predictive superiority. Never hardcode historical selections into the runtime.
 
-Implementation: ChatGPT is the qualitative reasoner. No local model, external AI API, or paid service. ChatGPT researches with its available web and GitHub tools and records its actual G0, G1, G2 decisions and source receipts in a dated immutable paper-test record under unrestricted/v3/runs/. Do not run legacy selection logic. The three gates above are the selection methodology; no additional implementation dependency is required for ChatGPT-led execution. Small-slate policy is not newly established; requested Core size must be explicit. Historical diagnostics remain separate from prospective records. Do not activate the existing public dashboard with paper tests.
+## Authority
+
+- Current Unrestricted selection responsibilities: [G0–G10 contract](../G0-G10-CONTRACT.md).
+- Current runner: `unrestricted/run_g0_g10.py`.
+- Input acquisition/join: `unrestricted/run_from_nhl.py`.
+- The runner is not a live execution receipt. It requires a complete, source-backed projected or confirmed ledger and roster. No live Core may be claimed without those inputs, complete gate trace, and independently verified persistence.
