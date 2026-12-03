@@ -15,9 +15,11 @@ import sys
 from tempfile import TemporaryDirectory
 
 if __package__:
-    from .nhl_official_inputs import NHL, collect
+    from .nhl_official_inputs import NHL, collect, utc_now
+    from .nhl_projected_lineups import projected_games
 else:
-    from nhl_official_inputs import NHL, collect
+    from nhl_official_inputs import NHL, collect, utc_now
+    from nhl_projected_lineups import projected_games
 
 ANNOTATIONS = {
     "finishingAction", "goalieTarget", "opportunityOrigin", "defensiveBreakdown", "delivery",
@@ -60,7 +62,11 @@ def build_ledger(capture, evidence, mode):
     annotations_by_key = {}
     raw_goals = {(str(x["gameId"]), str(x["eventId"])): x
                  for x in capture.get("historicalOfficialPbpEvents", [])}
-    for row in evidence.get("historical_goal_annotations", []):
+    external = evidence.get("historical_goal_annotations", [])
+    external_ids = {(str(r["gameId"]), str(r["eventId"])) for r in external}
+    automatic = [r for r in capture.get("historical_goal_annotations", [])
+                 if (str(r["gameId"]), str(r["eventId"])) not in external_ids]
+    for row in [*automatic, *external]:
         k = str(row["gameId"]), str(row["eventId"])
         goal = raw_goals.get(k)
         if k in annotations_by_key or goal is None:
@@ -117,7 +123,10 @@ def execute(capture, evidence, mode):
     result["official_input_capture"] = {
         "observed_at": capture["observed_at"], "scheduled_game_ids": capture["scheduled_game_ids"],
         "credited_goal_count": len(capture["historicalOfficialPbpEvents"]),
-        "annotated_goal_count": len(evidence.get("historical_goal_annotations", [])),
+        "annotated_goal_count": sum(1 for g in ledger["historicalOfficialPbpEvents"] if g.get("annotation_source")),
+        "recap_errors": capture.get("recap_errors", []),
+        "projected_lineup_errors": capture.get("projected_lineup_errors", []),
+        "sourced_game_lineups": sum(not g.get("schedule_only") for g in ledger["games"]),
         "collection_errors": capture["collection_errors"],
         "source_limitations": capture["missing_from_source"],
     }
@@ -132,8 +141,13 @@ def main():
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    capture = collect(args.slate_date, args.lookback)
+    capture = collect(args.slate_date, args.lookback, recaps=True)
     evidence = json.loads(args.evidence.read_text(encoding="utf-8")) if args.evidence else {}
+    if args.mode == "projected" and not args.evidence:
+        games, roster, issues = projected_games(capture)
+        capture["projected_lineup_errors"] = issues
+        capture["observed_at"] = utc_now()
+        evidence = {"date":args.slate_date,"mode":args.mode,"games":games,"roster":roster}
     result = execute(capture, evidence, args.mode)
     encoded = json.dumps(result, indent=2) + "\n"
     if args.output:
@@ -145,3 +159,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
