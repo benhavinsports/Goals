@@ -18,9 +18,9 @@ class GoalOnlyRecurrenceTests(unittest.TestCase):
         self.assertTrue(result["datedOwnShotRecurrence"])
         self.assertTrue(result["shotsAreContextOnlyNotSelectionEvidence"])
 
-    def test_two_distinct_credited_goal_dates_pass_recurrence_without_shots(self):
+    def test_one_dated_credited_goal_passes_recurrence_without_shots(self):
         result = observed_dated_recurrence(
-            {"distinctGoalDates": 2},
+            {"distinctGoalDates": 1},
             {"datedAppearanceAlignmentVerified": False,
              "positiveDatedShotAppearances": 0},
         )
@@ -36,7 +36,7 @@ class GoalOnlyRecurrenceTests(unittest.TestCase):
              "datedOwnShotRecurrence": True},
             SOURCE, "PROJECTED",
         )
-        self.assertIn("G7_NO_REPEAT_DATED_CREDITED_GOAL_EVIDENCE", gaps)
+        self.assertIn("G7_NO_DATED_CREDITED_GOAL_EVIDENCE", gaps)
 
     def test_g11_shot_only_is_not_certified(self):
         gaps = audit_gate(
