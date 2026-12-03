@@ -6,6 +6,7 @@ Only the uniquely defensible, fully evidenced survivors can be published.
 """
 from __future__ import annotations
 import json
+import hashlib
 from dataclasses import dataclass
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -29,6 +30,7 @@ from .rival_scope import g17_resolved_without_eliminated_rivals
 from .semantic_certification import nonblocking_overlay_review
 from .route_continuation import observed_own_shot_appearances, observed_dated_recurrence
 from .shooter_mechanism import shooter_mechanism
+from .scorer_situation_chain import scorer_situations, separate_direct_recipients, scenario_gate_owners
 from .recent_origin import independently_dated_origin_route, independently_bounded_origin_route
 from .original_master_patch_requirements import ORIGINAL_MASTER_REQUIRED_BINDINGS, original_master_patch_binding_audit
 
@@ -1387,6 +1389,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
                     g17_review=None, stop_at_g16=False, cross_game_g16=None,
                     slate_date=None):
     d={}; proof=[]; deficient=[]; eliminated=False; first_elimination_gate=None
+    same_physical_situation_id=None
+    same_physical_situation_count=0
     # Teammates who passed G0-G10 (see stopped_before_g10_5). Only these are
     # meaningful G10.5/G16 challengers, for the master gate and its overlay.
     stopped=dict(stopped_before_g10_5 or {})
@@ -1437,6 +1441,15 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     # decision, and every independent step is executed exactly once.
     def emit(g, ok, detail, eliminate=False, source_ids=()):
         nonlocal eliminated,first_elimination_gate
+        # Cross-gate route identity is the same candidate/goalie/strength
+        # situation G4 and G5 sourced, not an independent per-gate score.
+        # Keep compact (historical state has a 100 MB persistence limit).
+        if same_physical_situation_id is not None and g in (
+            'G4','G5','G6','G7','G9','G10','G10.5','G11','G12','G15','G16','G17'):
+            detail={**detail,
+                    'samePhysicalFinishingSituationId':same_physical_situation_id,
+                    'samePhysicalFinishingSituationCount':same_physical_situation_count,
+                    'sameSituationEvidenceDoesNotProveFutureGoal':True}
         # Every candidate gets an ACTUAL G0-G18 source check. A previous
         # elimination is permanent, but it does NOT excuse skipping later
         # evidence checks or silently calling them completed.
@@ -1554,6 +1567,31 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'opposingGoalieBranchReviewed':direction_ok},
          source_ids=list(filter(None,[goalie_profile['sourceUrl'],
              goalie_profile['data'].get('goalieProfileSourceUrl')])))
+    # Build ONE SOURCE CHAIN per skater and G0 goalie branch. Its credited
+    # GOAL scorer, setup actors, strength situation, actual shot action, weak
+    # goalie origin and G9 defense remain the same through G4->G17. This is a
+    # candidate research redesign, not a postgame selection or added gate.
+    goalie_history=(game.get('goaliePeerContexts') or {}).get(goalie_id)
+    defense_chain=(game.get('coverage') or {}).get(attack_team)
+    scenario_cache_key=(str(game['id']),goalie_id,str(slate_date))
+    def shared_situations(athlete):
+        cache=athlete.setdefault('_originalScorerSituationByGoalieBranch',{})
+        if scenario_cache_key not in cache:
+            cache[scenario_cache_key]=scorer_situations(
+                athlete,goalie_history,goalie_id,str(game['id']),weak,
+                slate_date,defense_chain)
+        return cache[scenario_cache_key]
+    scoring_situations=shared_situations(player)
+    same_physical_situation_count=len(scoring_situations)
+    same_physical_situation_id=hashlib.sha256(
+        json.dumps({
+            'slateDate':slate_date,'gameId':str(game['id']),
+            'playerId':str(player['id']),'goalieId':goalie_id,
+            'sourceEventKeys':sorted((
+                x['origin'],x['shotType'],str(x['strengthCode']),
+                x['sourceEventProvenanceSha256'])
+                for x in scoring_situations)},sort_keys=True).encode()).hexdigest()
+    situation_owners=scenario_gate_owners(scoring_situations)
     # G4 evaluates the player's own dated shot-release mechanism independently
     # of whether EDGE has already supplied a goal-origin route. If a release
     # profile exists, reuse its validated mechanism review. If it does not,
@@ -1569,6 +1607,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
          {'archetype':mechanism.get('archetype') if mechanism else None,
           'ownRelease':release,'releaseEvidenceAvailable':bool(release),
           'individualMechanismReview':mechanism,
+          'sourceCoherentFinishingSituationCount':same_physical_situation_count,
+          'sourceCoherentFinishingSituationId':same_physical_situation_id,
           'G5OwnGoalieLaneAlignmentRemainsSeparate':True},
          source_ids=sorted(set(filter(None,[release_source]+mechanism_sources))))
     # G5 owns the direct shooter-origin / opposing-goalie weak-area
@@ -1588,7 +1628,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     # historical credited goal action with the TARGET GOALIE'S separately
     # sourced conceded goal action. Rink origin is a same-named historical
     # approximation, NOT evidence of glove/blocker/five-hole placement.
-    goalie_history=(game.get('goaliePeerContexts') or {}).get(goalie_id)
+    # Reuse the same goalie source already bound to the scorer situation.
     goalie_history_data=evidence_data(goalie_history) or {}
     peer_areas=goalie_history_data.get('observedAreas') or {}
     def _historical_zone_key(value):
@@ -1617,7 +1657,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
             _historical_zone_key(allowed.get('shotOrigin')) in
                 {_historical_zone_key(z) for z in own.get('originZones') or []})]
     source_steps(['Step3','Step10'],[])
-    emit('G5',bool(weak and release) and overlap,
+    emit('G5',bool(scoring_situations),
          {'shooterZone':release['zone'] if release else None,
           'goalieAlignedOwnRoutes':goalie_aligned_routes,
           'goalieAlignedCreditedShotTypeEvents':[
@@ -1634,6 +1674,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
               _historical_zone_key(area) in
                   {_historical_zone_key(z) for z in weak}],
           'scorerGoalieShotTypeGoalEventMatches':physical_goal_mechanism_matches[:60],
+          'sameOriginalScorerSituationChain':situation_owners['G5'],
           'historicalGoalTypeToGoalieConcessionMatchFound':bool(
               physical_goal_mechanism_matches),
           'historicalPbpPeerProvenance':(goalie_history or {}).get('sourceUrl'),
@@ -1646,7 +1687,9 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'tonightRouteSelectionBasis':(release or {}).get('tonightRouteSelectionBasis'),
           'historicalTotalsCannotResolveTonightRoute':True,
           'tonightRouteUnresolved':(release or {}).get('tonightRouteUnresolved',False)},
-         eliminate=bool(weak and release and not overlap),
+         # Incomplete GOAL event proof is an unresolved source limitation,
+         # not evidence that this athlete cannot score.
+         eliminate=False,
          source_ids=list(filter(None,[player.get('release',{}).get('sourceUrl'),
              goalie_profile['data'].get('goalieProfileSourceUrl'),goalie_profile['sourceUrl'],
              (goalie_history or {}).get('sourceUrl')])))
@@ -1781,6 +1824,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'directGoalProofIsHistoricalNotTonight':True,
           'futureAssistsVsGoalRecipientUnresolved':True,
           'futureNotAssistOrFeederProven':False,
+          'sharedPhysicalSituationAtG10':situation_owners['G10'],
           'G10_5AndG17MustSeparatelyReviewRecipientCompetition':True},
          eliminate=bool(own and own.get('recipient') is False),
          source_ids=sorted(set(x['sourceUrl'] for x in
@@ -1805,9 +1849,12 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     rivals=[x for x in live_teammates if str(x['id'])!=str(player['id']) and
             x.get('availability') not in ('OUT','SCRATCHED','INJURED')]
     # Use the actual G9 coverage finding and G4 shooter release, only now.
-    wins,rows=challenger_proof(player,rivals,weak,
-        (coverage_data or {}).get('greenWeakZones'),
-        opponent_coverage=coverage_data)
+    # G10.5 consumes exactly the SAME physical scoring situations G5 used,
+    # including distinct finishing action, historical setup, strength state,
+    # goalie branch, hand if sourced, and all meaningful teammates. Never
+    # rank two players by their historical same-area goal totals.
+    all_scenarios={str(x['id']):shared_situations(x) for x in [player]+rivals}
+    wins,rows=separate_direct_recipients(player,rivals,all_scenarios)
     # A same-route rival whose OWN direct evidence is strictly stronger owns
     # the route: that is a genuine G10.5 recipient-separation loss, not an
     # unresolved source gap. Unresolved rows (missing rival source, exact
@@ -1823,6 +1870,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     emit('G10.5',wins is True,
          {'comparisonRows':rows,'allAlternativesScanned':len(rows)==len(rivals),
           'noGuessTransfer':True,
+          'singleScorerSituationChain':True,
+          'scoringSituationComparison':situation_owners['G10.5'],
           'challengersStoppedBeforeG10_5':{k:v for k,v in sorted(stopped.items())
                                            if k!=str(player['id'])} or None,
           'eliminatedChallengersExcluded':sorted(eliminated_before-{str(player['id'])}) or None,
@@ -1863,7 +1912,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
          source_ids=sorted(set(([shots['sourceUrl']] if receipt(shots) else [])+
              ([player['recentOrigin']['sourceUrl']] if receipt(player.get('recentOrigin')) else []))))
     emit('G12',bool(own and own.get('creditedGoalsVerified') is True and rec is not None),
-         {'ownership':own,'officialGoalsReconciled':bool(rec)},
+         {'ownership':own,'officialGoalsReconciled':bool(rec),
+          'sharedPhysicalSituationAtG12':situation_owners['G12']},
          source_ids=sorted(set(x['sourceUrl'] for x in (
              ownership,player.get('gameLog'),player.get('mappedGoals'),
              player.get('officialGoalTotal')) if receipt(x))))
@@ -1956,6 +2006,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'seasonAndReleaseGoalCreditsConsistent':season_release_consistent if verified_season_goals else None,
           'independentSeasonLogSource':season_history.get('sourceUrl') if verified_season_goals else None,
           'futureGoalVersusAssistRoleNotProven':True,
+          'sharedPhysicalSituationAtG15':situation_owners['G15'],
           'notASecondCopyOfG10RecipientBoolean':True},
          source_ids=sorted(set(x['sourceUrl'] for x in (
              ownership,player.get('release'),player.get('mappedGoals'),
@@ -1974,6 +2025,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'includesDepthAndDefense':True,
           'routeOwnedByStrongerRival':route_owned_by or None,
           'crossGameFinalistCompetitionRunsAfterEveryGame':True,
+          'sharedPhysicalSituationAtG16':situation_owners['G16'],
           'crossGameFinalistCompetition':({
               'decision':global_row.get('g16Decision'),
               'dominatedBy':global_row.get('dominatedBy',[]),
@@ -2008,7 +2060,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     g10_5_resolved_rivals={str(row['challengerId']) for row in rows
         if row.get('status') in (
             'DEFEATED','SOURCE_VERIFIED_ZERO_SHOTS_NO_DIRECT_LANE',
-            'DIFFERENT_TARGET_LANE') and row.get('challengerId') is not None}
+            'DIFFERENT_TARGET_LANE','DIFFERENT_FINISHING_OPPORTUNITY') and row.get('challengerId') is not None}
     g17_excluded_rivals=eliminated_before | g10_5_resolved_rivals
     # G17 source retrieval must precede Step14's independent source
     # evaluation, but neither may run until the full-slate G16 decision.
