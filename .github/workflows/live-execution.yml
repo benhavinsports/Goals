@@ -59,6 +59,7 @@ jobs:
             unrestricted-engine.log
             runs/true_blender_${{ steps.request.outputs.date }}_projected.json
             state/site_runs/
+            state/true_blender.sqlite
             isolated-results/
           if-no-files-found: warn
           retention-days: 30
