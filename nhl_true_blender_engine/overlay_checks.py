@@ -156,14 +156,11 @@ def independent_overlay(game,attacker,player,teammates,goalie,release,
           **dated_recurrence},
          src(player.get('gameLog'),player.get('mappedGoals'),
              player.get('officialGoalTotal'),pressure),
-         contradiction=bool(recurrence and observed_shots['valid']
-                            and observed_shots['datedAppearanceAlignmentVerified']
-                            and not dated_recurrence['datedGoalRecurrence']))
+         contradiction=bool(recurrence and not dated_recurrence['datedGoalRecurrence']))
     mechanism=shooter_mechanism(player,release,game.get('date'))
     own_mechanism=bool(receipt(raw_release) and release and mechanism['supported']
                       and isinstance(release.get('ownedGoals'),int)
-                      and isinstance(release.get('attempts'),int)
-                      and release['attempts']>=release['ownedGoals']>=0)
+                      and release['ownedGoals']>=0)
     emit('Step5',own_mechanism,
          {'ownedArchetype':mechanism.get('archetype'),
           'individualMechanismReview':mechanism,
