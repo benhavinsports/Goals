@@ -2101,7 +2101,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
             'g18Deferred':defer_g18,
             'deficientGates':deficient,'route':route,'pathEvidence':path_proof,
             'overlayExecutionOrder':overlay_execution,
-            'pressure':evidence_data(shots),
+            'pressure':None,  # Legacy receipt field; not selection evidence.
             'release':release,'challengers':rows},execution_trace
 
 
