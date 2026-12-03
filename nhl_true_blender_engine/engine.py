@@ -632,105 +632,71 @@ def player_releases(p, slate_date=None):
 
 
 
-def release_matched_to_g0_target(player,goalie_profile,defensive_coverage=None):
-    """After G0 selects an attack side, match each skater's independently
-    observed OWN shot-origin routes to that goalie's evidenced weak origins.
-
-    Neither G0 nor the original release source is edited; no famous-player
-    shortcut. A different goalie branch gets its own independent comparison.
-    """
+def release_matched_to_g0_target(player,goalie_profile,defensive_coverage=None,
+                                  goalie_goal_zones=None):
+    """Match own credited-goal origins to actual target-goalie concessions."""
     wrapper=player.get('release')
     if not receipt(wrapper):
         return player
     base=wrapper['data']
     routes=base.get('allRoutes')
-    weak=goalie_profile.get('data',{}).get('weakZones') or {}
-    if not isinstance(routes,list) or not routes or not weak:
+    if not isinstance(routes,list) or not routes:
+        if base.get('zone') and type(base.get('ownedGoals')) is int:
+            routes=[{'zone':base.get('zone'),'ownedGoals':base.get('ownedGoals')}]
+        else:
+            return player
+    goal_zones={str(z).casefold().replace('_',' ').strip()
+                for z in (goalie_goal_zones or []) if isinstance(z,str)}
+    if not goal_zones:
         return player
-    matching=[r for r in routes if r.get('zone') in weak
-              and isinstance(r.get('sog'),int)
-              and isinstance(r.get('ownedGoals'),int)
-              and r['sog']>=r['ownedGoals']>0]
+    matching=[r for r in routes if isinstance(r,dict) and
+              str(r.get('zone') or '').casefold().replace('_',' ').strip() in goal_zones and
+              type(r.get('ownedGoals')) is int and r['ownedGoals']>0]
     if not matching:
         return player
-    # G0 remains first. Among the player's OWN observed shots against G0's
-    # goalie weakness, find a route independently supported by G9's actual
-    # opponent-defense shot-origin concessions. Do not force a mismatch merely
-    # because the skater scored more historical goals from another goalie-weak
-    # area. Every eligible route still requires separately verified G5/G9.
     defense=(defensive_coverage.get('data') or {}) if receipt(defensive_coverage) else {}
-    # A player's documented GOALS in the goalie's conceded-goal origin are
-    # the scorer alignment. Defensive shot-volume classifications are reviewed
-    # independently at G9 and cannot select or suppress the scoring lane.
-    # Only independent G9 goal-concession receipts can support a route.
-    # Shot-volume alone is not evidence that a defender concedes goals.
     concessions=defense.get('zoneConcessions') or {}
-    red=set(defense.get('redStrongZones') or [])
-    jointly_sourced=[r for r in matching if r['zone'] not in red
-                     and isinstance(concessions.get(r['zone']),dict)
-                     and concessions[r['zone']].get('independentGoalConcessionReview') is True]
-    # For multiple goalie-weak origins, compare only routes also supported
-    # by independent G9 goal concessions; retain unresolved routes in audit.
-    # A single goalie-aligned route still proceeds to the separate G9 gate.
-    considered=(jointly_sourced if len(matching)>1 and jointly_sourced
-                else matching)
-    # Selecting from multiple goalie-and-defense viable origins by historic
-    # goal count is not a TONIGHT decision. A sole verified route is enough;
-    # otherwise every alternative must be defeated by source-comparable
-    # opponent-specific goalie AND defensive exposure observations.
-    matchup_winners=(
-        [own for own in considered if all(
-            own is other or
-            (_tonight_route_comparison(
-                own['zone'],other['zone'],weak,defense) or {}).get('result')
-                    == 'CANDIDATE'
-            for other in considered)]
-        if len(considered)>1 and jointly_sourced else [])
-    matchup_aligned=len(considered)==1 or len(matchup_winners)==1
-    if not matchup_aligned:
-        # Preserve the original release WITHOUT manufacturing a new lane.
-        # G5 explicitly records this as unresolved and G18 cannot select it.
+    jointly_sourced=[
+        r for r in matching
+        if any(str(area).casefold().replace('_',' ').strip()==
+                   str(r.get('zone') or '').casefold().replace('_',' ').strip()
+               and isinstance(detail,dict)
+               and detail.get('independentGoalConcessionReview') is True
+               and 'GOALS_AGAINST_PEER' in (detail.get('positiveConcessionBases') or [])
+               for area,detail in concessions.items())
+    ]
+    considered=jointly_sourced if jointly_sourced else matching
+    if len(considered)!=1:
         result=dict(player)
         result['release']={**wrapper,'data':{
             **base,
-            'tonightRouteSelectionBasis':'UNRESOLVED_MATCHUP_NO_HISTORICAL_FALLBACK',
+            'tonightRouteSelectionBasis':'UNRESOLVED_MULTIPLE_CREDITED_GOAL_ZONES',
             'tonightRouteUnresolved':True,
-            'g0MatchedOwnOriginRoute':False,
-            'g9DefensiveLaneIndependentlyMatched':bool(jointly_sourced),
-            'g9CoverageSourceUrl':(
-                defensive_coverage.get('sourceUrl') if jointly_sourced else None),
-            'consideredOwnGoalieWeakRoutes':sorted(x['zone'] for x in matching),
-            'jointlyDefenseSupportedRoutes':sorted(x['zone'] for x in jointly_sourced),
-            'historicalTotalsCannotResolveTonightRoute':True,
+            'g0MatchedCreditedGoalOrigin':False,
+            'goalieCreditedGoalZones':sorted(goal_zones),
+            'ownCreditedGoalRoutes':sorted(str(x.get('zone')) for x in matching),
+            'jointlyDefenseSupportedGoalRoutes':sorted(str(x.get('zone')) for x in jointly_sourced),
+            'shotMetricsCannotResolveGoalRoute':True,
         }}
         return result
-    top=considered[0] if len(considered)==1 else matchup_winners[0]
-    tied_origin_evidence=None
+    selected=considered[0]
     observed=dict(base)
     observed.update({
-        'archetype':base.get('archetype') or 'OBSERVED_OWN_SHOT_ORIGIN',
-        'zone':top['zone'],
-        'attempts':top['sog'],
-        'ownedGoals':top['ownedGoals'],
-        'g0MatchedOwnOriginRoute':True,
+        'zone':selected['zone'],'ownedGoals':selected['ownedGoals'],
+        'g0MatchedCreditedGoalOrigin':True,
+        'g0GoalieCreditedGoalZones':sorted(goal_zones),
         'g9DefensiveLaneIndependentlyMatched':bool(jointly_sourced),
         'g9CoverageSourceUrl':defensive_coverage.get('sourceUrl') if jointly_sourced else None,
-        'consideredOwnGoalieWeakRoutes':sorted(x['zone'] for x in matching),
-        'originalPrimaryOrigin':base.get('zone'),
-        'primaryWasTiedBeforeG0':not bool(base.get('canDeterminePrimary',True)),
-        'candidateRouteReconstructedFrom':wrapper['sourceUrl'],
-        'tonightRouteSelectionBasis':(
-            'ONLY_JOINTLY_VIABLE_ORIGIN' if len(considered)==1 else
-            'G0_GOALIE_G9_DEFENSE_MATCHUP_DOMINANCE'),
+        'tonightRouteSelectionBasis':'ONLY_SOURCE_SUPPORTED_CREDITED_GOAL_ORIGIN',
         'tonightRouteUnresolved':False,
-        'historicalTotalsCannotResolveTonightRoute':True,
-        'datedPbpLaneTieResolution':tied_origin_evidence,
+        'shotMetricsCannotResolveGoalRoute':True,
         'anatomicalPlacementCertified':False,
-        'noPreG0SkaterPreference':True
+        'noPreG0SkaterPreference':True,
     })
     result=dict(player)
     result['release']={**wrapper,'data':observed}
     return result
+
 
 def reconcile_logs(p):
     """Aggregate only actual appearances and official dated goal events; no missed game zeros."""
@@ -3533,8 +3499,10 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
             branches=all_goalie_branches(match,stage).get(defender,[])
             for branch in branches:
                 goalie_id=str(branch['data'].get('goalieId') or 'UNKNOWN')
+                branch_goal_review=goalie_credited_goal_review(match,goalie_id,date)
                 scoped_players=[release_matched_to_g0_target(
-                    player,branch,match.get('coverage',{}).get(attacker)) for player in players]
+                    player,branch,match.get('coverage',{}).get(attacker),
+                    branch_goal_review.get('goalZones')) for player in players]
                 stopped=stopped_before_g10_5([
                     evaluate_skater(match,attacker,x,players,branch,stage,
                                      stop_at_g10=True,slate_date=date)[0]
@@ -3582,8 +3550,10 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
         branches=all_goalie_branches(match,stage).get(defender,[])
         for branch in branches:
             goalie_id=str(branch['data'].get('goalieId') or 'UNKNOWN')
+            branch_goal_review=goalie_credited_goal_review(match,goalie_id,date)
             scoped_players=[release_matched_to_g0_target(
-                player,branch,match.get('coverage',{}).get(attacker))
+                player,branch,match.get('coverage',{}).get(attacker),
+                branch_goal_review.get('goalZones'))
                 for player in players]
             stopped=stopped_before_g10_5([
                 evaluate_skater(match,attacker,p,players,branch,stage,
@@ -3642,9 +3612,11 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
             goalie=g0_source_coherent_scorer_goalie(
                 preliminary_game,direction,original)
             scoped={**preliminary_game,'_g0SelectedDirection':direction}
+            branch_goal_review=goalie_credited_goal_review(
+                preliminary_game,(goalie.get('data') or {}).get('goalieId'),date)
             scoped_players=[release_matched_to_g0_target(
-                person,goalie,preliminary_game.get('coverage',{}).get(attack))
-                for person in team_players]
+                person,goalie,preliminary_game.get('coverage',{}).get(attack),
+                branch_goal_review.get('goalZones')) for person in team_players]
             stopped=stopped_before_g10_5([
                 evaluate_skater(scoped,attack,person,team_players,goalie,stage,
                                 stop_at_g10=True,slate_date=date)[0]
@@ -3707,8 +3679,11 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
         for original_branch in branches:
             branch=g0_source_coherent_scorer_goalie(match,direction,original_branch)
             scoped_game={**match,'_g0SelectedDirection':direction}
-            scoped_players=[release_matched_to_g0_target(player,branch,match.get('coverage',{}).get(team))
-                            for player in players]
+            branch_goal_review=goalie_credited_goal_review(
+                match,(branch.get('data') or {}).get('goalieId'),date)
+            scoped_players=[release_matched_to_g0_target(
+                player,branch,match.get('coverage',{}).get(team),
+                branch_goal_review.get('goalZones')) for player in players]
             # Pass 1 actually executes only G0-G10 (teammate-independent).
             # No G10.5/G16/G17 decisions are computed before the rivals are scoped.
             stopped=stopped_before_g10_5([
