@@ -1930,7 +1930,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     # contradiction review after its original comparison has been decided.
     g10_5_resolved_rivals={str(row['challengerId']) for row in rows
         if row.get('status') in (
-            'DEFEATED','SOURCE_VERIFIED_ZERO_SHOTS_NO_DIRECT_LANE',
+            'DEFEATED','SOURCE_VERIFIED_ZERO_CREDITED_GOALS_IN_DIRECT_LANE',
             'DIFFERENT_TARGET_LANE') and row.get('challengerId') is not None}
     g17_excluded_rivals=eliminated_before | g10_5_resolved_rivals
     # G17 source retrieval must precede Step14's independent source
@@ -2465,7 +2465,7 @@ def _authorized_retraction_reselection(con, existing, legs, selected, date, stag
     if (not comparison or
             any(row.get('status') not in (
                 'DEFEATED', 'DIFFERENT_TARGET_LANE',
-                'SOURCE_VERIFIED_ZERO_SHOTS_NO_DIRECT_LANE')
+                'SOURCE_VERIFIED_ZERO_CREDITED_GOALS_IN_DIRECT_LANE')
                 for row in comparison)):
         return None
 
@@ -2725,7 +2725,7 @@ def source_verified_g0_direction_replacement(
     c=item['candidate']; rows=c.get('challengers') or []
     if (not rows or any(r.get('status') not in (
             'DEFEATED','DIFFERENT_TARGET_LANE',
-            'SOURCE_VERIFIED_ZERO_SHOTS_NO_DIRECT_LANE') for r in rows)
+            'SOURCE_VERIFIED_ZERO_CREDITED_GOALS_IN_DIRECT_LANE') for r in rows)
             or c['dispositions']['G10.5']['disposition']!='PASS'
             or c['dispositions']['G17']['disposition']!='PASS'):
         return None
@@ -2819,7 +2819,7 @@ def build_verified_replacement(con, existing, legs, selected, date, stage,
     if (not g105_details.get('allAlternativesScanned') or
             (not rows and not prior_player_eliminated_before_g105) or
             any(r['status'] not in ('DEFEATED', 'DIFFERENT_TARGET_LANE',
-                                    'SOURCE_VERIFIED_ZERO_SHOTS_NO_DIRECT_LANE') for r in rows)):
+                                    'SOURCE_VERIFIED_ZERO_CREDITED_GOALS_IN_DIRECT_LANE') for r in rows)):
         return None
     if candidate['dispositions']['G10.5']['disposition'] != 'PASS':
         return None
