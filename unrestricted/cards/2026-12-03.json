@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-03",
+  "engine": "unrestricted-v3",
+  "stage": "PROJECTED",
+  "status": "projected",
+  "verified": false,
+  "publishedAt": "2026-12-03T10:45:00-05:00",
+  "core": [
+    {
+      "player": "Leon Draisaitl",
+      "team": "EDM",
+      "gameId": null,
+      "matchup": "WSH@EDM",
+      "directRoute": "Current 2026-27 finisher with 26 goals through Dec 2; projected first line with McDavid and Podkolzin, PP1 with McDavid, Nugent-Hopkins, Kapanen and Bouchard. Compared against McDavid (17), Podkolzin (14), Bouchard (13) and Washington's Tuch (15), Leonard and Wilson. Selected for current actual finishing production plus current first-line/PP1 role; no historical goalie matchups or shots used.",
+      "sourceIds": [
+        "https://fantasyteamadvice.com/nhl/starting-lineups",
+        "https://daily.hockey/starting-goalies/2026-12-03",
+        "https://pucksandstats.com/stats/skaters/goals/"
+      ],
+      "gates": {
+        "G0": "Washington projects Wilson/Dubois/Protas first line and Tuch/Leonard/Ilya Protas second; Tuch is PP1. Edmonton projects McDavid/Draisaitl/Podkolzin first line, with McDavid/Draisaitl on PP1 alongside Bouchard and Nugent-Hopkins. Thompson/Levi expected, not confirmed.",
+        "G1": "Compared Draisaitl (26 goals, L1/PP1), McDavid (17, L1/PP1), Podkolzin (14, L1/PP2), Bouchard (13, PP1) against Washington's Tuch (15, L2/PP1), Leonard, Wilson and Protas. Draisaitl leads the current goal output and has the same first-line/PP1 role as the strongest competing finisher.",
+        "G2": "Selected over the other 11 matchup survivors after cross-slate comparison. His 26 current goals are the highest among this slate's survivors, with first-line and PP1 finishing deployment. No market, historical matchup or shot-volume inputs."
+      }
+    },
+    {
+      "player": "Kirill Kaprizov",
+      "team": "MIN",
+      "gameId": null,
+      "matchup": "MIN@LAK",
+      "directRoute": "Current 2026-27 finisher with 20 goals through Dec 2; projected first line with Boldy and Eriksson Ek and current PP1. Compared directly with Boldy (15) and Eriksson Ek (12), plus LA's Kempe, Panarin, Byfield and Fiala. Selected for current goal production and first-line/PP1 finishing placement; no historical goalie matchup or shots used.",
+      "sourceIds": [
+        "https://fantasyteamadvice.com/nhl/starting-lineups",
+        "https://daily.hockey/starting-goalies/2026-12-03",
+        "https://pucksandstats.com/stats/skaters/goals/"
+      ],
+      "gates": {
+        "G0": "Minnesota projects Boldy/Eriksson Ek/Kaprizov first line, all three in the current first-unit finishing group; Los Angeles projects Laferriere/Kempe/Panarin first line and Zuccarello/Byfield/Fiala second, with Kempe/Panarin/Byfield on PP1. Wallstedt/Kuemper expected. Quinn Hughes and Yurov out for Minnesota.",
+        "G1": "Compared Kaprizov (20 goals, L1/PP1), Boldy (15, L1/PP1), Eriksson Ek (12, L1/PP1) and Minnesota's other finishers against Kempe, Panarin, Byfield and Fiala. Kaprizov's current goal output leads this same-line comparison while maintaining PP1 finishing deployment.",
+        "G2": "Selected over the other 11 matchup survivors after cross-slate comparison. His 20 current goals are second-highest among the slate's survivors, and he remains in the first-line/PP1 finishing group. No market, historical matchup or shot-volume inputs."
+      }
+    },
+    {
+      "player": "Tage Thompson",
+      "team": "BUF",
+      "gameId": null,
+      "matchup": "BUF@CGY",
+      "directRoute": "Current 2026-27 finisher with 17 goals through Dec 2; projected Buffalo first line with Krebs and Kulich, and PP1 with Kulich, Doan, Dahlin and Quinn. Compared against Quinn (14), Buffalo's other active forwards and Calgary's available PP1 names including Coronato. Calgary's full lines are not posted, so this leg retains a lineup-evidence limitation. No historical goalie matchup or shots used.",
+      "sourceIds": [
+        "https://fantasyteamadvice.com/nhl/starting-lineups",
+        "https://daily.hockey/starting-goalies/2026-12-03",
+        "https://pucksandstats.com/stats/skaters/goals/"
+      ],
+      "gates": {
+        "G0": "Buffalo projects Krebs/Kulich/Thompson first line, Quinn/Norris/Helenius second; Thompson/Kulich/Doan/Quinn/Dahlin on PP1. Calgary lineups not posted in the same-day report; PP1 names Frost/Farabee/Gridin/Coronato/Parekh. Lyon/Wolf expected. Calgary's full forward-role comparison remains incomplete.",
+        "G1": "Compared Thompson (17 goals, L1/PP1) and Quinn (14, L2/PP1) against Buffalo's other active forwards and Calgary's currently listed PP1 finishers, especially Coronato. Thompson leads the verified current-goal comparison and has the top-line/PP1 route. Calgary lineup gap disclosed.",
+        "G2": "Selected as the third cross-slate survivor after comparison with Lehkonen (18, PP2), Stützle (16, PP1), Aho (15, PP1), Kantserov (15, PP1), Cooley (15, conditional) and the other survivors. Thompson has 17 current goals and a first-line/PP1 role. Calgary lineup incompleteness remains a disclosed limitation."
+      }
+    }
+  ],
+  "survivors": [
+    {
+      "player": "Auston Matthews",
+      "team": "TOR",
+      "matchup": "FLA@TOR",
+      "status": "projected"
+    },
+    {
+      "player": "Tim Stützle",
+      "team": "OTT",
+      "matchup": "NJD@OTT",
+      "status": "projected"
+    },
+    {
+      "player": "Artturi Lehkonen",
+      "team": "COL",
+      "matchup": "COL@DET",
+      "status": "projected"
+    },
+    {
+      "player": "Macklin Celebrini",
+      "team": "SJS",
+      "matchup": "SJS@NYR",
+      "status": "projected"
+    },
+    {
+      "player": "Sebastian Aho",
+      "team": "CAR",
+      "matchup": "CBJ@CAR",
+      "status": "projected"
+    },
+    {
+      "player": "Matvei Michkov",
+      "team": "PHI",
+      "matchup": "NYI@PHI",
+      "status": "projected"
+    },
+    {
+      "player": "Roman Kantserov",
+      "team": "CHI",
+      "matchup": "CHI@NSH",
+      "status": "projected"
+    },
+    {
+      "player": "Tage Thompson",
+      "team": "BUF",
+      "matchup": "BUF@CGY",
+      "status": "conditional"
+    },
+    {
+      "player": "Leon Draisaitl",
+      "team": "EDM",
+      "matchup": "WSH@EDM",
+      "status": "projected"
+    },
+    {
+      "player": "Jason Robertson",
+      "team": "DAL",
+      "matchup": "DAL@SEA",
+      "status": "projected"
+    },
+    {
+      "player": "Logan Cooley",
+      "team": "UTA",
+      "matchup": "UTA@VGK",
+      "status": "conditional"
+    },
+    {
+      "player": "Kirill Kaprizov",
+      "team": "MIN",
+      "matchup": "MIN@LAK",
+      "status": "projected"
+    }
+  ],
+  "evaluated_players": [
+    "Auston Matthews",
+    "Brady Tkachuk",
+    "Sam Bennett",
+    "Sam Reinhart",
+    "Carter Verhaeghe",
+    "Matthew Tkachuk",
+    "William Nylander",
+    "John Tavares",
+    "Tim Stützle",
+    "Jack Hughes",
+    "Nico Hischier",
+    "Drake Batherson",
+    "Timo Meier",
+    "Dylan Cozens",
+    "Fabian Zetterlund",
+    "Artturi Lehkonen",
+    "Brock Nelson",
+    "Lucas Raymond",
+    "Emmitt Finnie",
+    "Alex DeBrincat",
+    "Nazem Kadri",
+    "Gabriel Landeskog",
+    "Macklin Celebrini",
+    "Ivar Stenberg",
+    "Tyler Toffoli",
+    "Will Smith",
+    "Michael Misa",
+    "Mika Zibanejad",
+    "Pavel Dorofeyev",
+    "Alexis Lafrenière",
+    "J.T. Miller",
+    "William Cuylle",
+    "Sebastian Aho",
+    "Andrei Svechnikov",
+    "Mark Jankowski",
+    "Seth Jarvis",
+    "Logan Stankoven",
+    "Adam Fantilli",
+    "Valeri Nichushkin",
+    "Kent Johnson",
+    "Matthew Knies",
+    "Matvei Michkov",
+    "Bo Horvat",
+    "Mathew Barzal",
+    "Brayden Schenn",
+    "Simon Holmstrom",
+    "Travis Konecny",
+    "Trevor Zegras",
+    "Owen Tippett",
+    "Tyson Foerster",
+    "Roman Kantserov",
+    "Frank Nazar",
+    "Steven Stamkos",
+    "Filip Forsberg",
+    "Ryan O'Reilly",
+    "Jonathan Marchessault",
+    "Tage Thompson",
+    "Jack Quinn",
+    "Jiri Kulich",
+    "Matthew Coronato",
+    "Morgan Frost",
+    "Joel Farabee",
+    "Matvei Gridin",
+    "Leon Draisaitl",
+    "Connor McDavid",
+    "Vasily Podkolzin",
+    "Evan Bouchard",
+    "Alex Tuch",
+    "Ryan Leonard",
+    "Tom Wilson",
+    "Aliaksei Protas",
+    "Jason Robertson",
+    "Mikko Rantanen",
+    "Wyatt Johnston",
+    "Roope Hintz",
+    "Matty Beniers",
+    "Jordan Eberle",
+    "Chandler Stephenson",
+    "Kaapo Kakko",
+    "Logan Cooley",
+    "Jack Eichel",
+    "Mark Stone",
+    "Dylan Guenther",
+    "Clayton Keller",
+    "Lawson Crouse",
+    "Vincent Trocheck",
+    "Kirill Kaprizov",
+    "Matt Boldy",
+    "Joel Eriksson Ek",
+    "Adrian Kempe",
+    "Artemi Panarin",
+    "Quinton Byfield",
+    "Kevin Fiala"
+  ],
+  "sourceReceipts": [
+    {
+      "url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026",
+      "publishedAt": "2026-12-03",
+      "retrievedAt": "2026-12-03T10:45:00-05:00",
+      "purpose": "Official 12-game schedule and current-day team context."
+    },
+    {
+      "url": "https://fantasyteamadvice.com/nhl/starting-lineups",
+      "publishedAt": "2026-12-03T10:00:00-05:00",
+      "retrievedAt": "2026-12-03T10:45:00-05:00",
+      "purpose": "Same-day projected active player pools, lines, PP units, injury tags and goalie labels; 1 confirmed, 18 expected, 5 not posted."
+    },
+    {
+      "url": "https://daily.hockey/starting-goalies/2026-12-03",
+      "publishedAt": "2026-12-03",
+      "retrievedAt": "2026-12-03T10:45:00-05:00",
+      "purpose": "Current goalie identity/status cross-check across all 12 games; only likely/leaning labels used, not goalie performance metrics."
+    },
+    {
+      "url": "https://pucksandstats.com/stats/skaters/goals/",
+      "publishedAt": "2026-12-03T00:33:00-05:00",
+      "retrievedAt": "2026-12-03T10:45:00-05:00",
+      "purpose": "Actual 2026-27 goal totals through Dec 2; only goal totals were considered."
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-2-2026",
+      "publishedAt": "2026-12-03",
+      "retrievedAt": "2026-12-03T10:45:00-05:00",
+      "purpose": "Injury and availability cross-check."
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-02",
+      "retrievedAt": "2026-12-03T10:45:00-05:00",
+      "purpose": "NHL's latest published lineup article was dated Dec 2; used only as secondary background, not as Dec 3 confirmation."
+    }
+  ],
+  "grade": null,
+  "limitations": [
+    "PROJECTED ONLY: no final confirmed card; no puck-drop freezes have occurred.",
+    "FantasyTeamAdvice reports only one goalie confirmed, 18 expected and five not posted at its 10:00 AM ET update. Daily.hockey shows likely/leaning statuses, not confirmations.",
+    "Toronto goalie conflict: FantasyTeamAdvice labels Bobrovsky confirmed while daily.hockey leans Stolarz; Florida Markstrom is expected/leaning.",
+    "Calgary's complete forward lines and Vegas' complete lines were not posted in the same-day lineup report; their matchups continue with disclosed gaps.",
+    "Utah Cooley is a conditional survivor pending final availability.",
+    "No historical head-to-head or prior goalie-concession data used. No odds, shots, attempts, blocks, xG or volume stats used. Current-season actual goals and current projected role were used."
+  ]
+}
