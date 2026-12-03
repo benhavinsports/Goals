@@ -3480,31 +3480,10 @@ def execute(con, snapshot, date, stage='PROJECTED', now=None):
         if len(options)!=2 or not all(o['goalieProfileEvidenced'] for o in options):
             errors.append(f"{match['id']} G0 both attack directions REQUIRE independent goalie profiles; one-sided source presence is NOT a selection rule")
             continue
-        # Never choose an attack side from the NUMBER or containment of
-        # weak-zone labels. Different zone sets are not a vulnerability
-        # comparison: each goalie must be compared using its source-backed
-        # per-origin peer percentile and observed goals/on-net shots below.
-        # Same-origin and cross-origin comparators are the only quantitative
-        # G0 decisions; unresolved or noncomparable profiles remain unresolved.
-        comparative=compare_g0_same_origin(options[0],options[1])
-        if comparative is not None:
-            selected_directions[str(match['id'])]={**comparative,
-                'g0SelectionMethod':'MATCHED_ORIGIN_DIRECT_GOAL_RATE_AND_PEER_PERCENTILE',
-                'g0SelectedOnlyAfterBothStarterProfiles':True}
-            continue
-        # Different goalie weaknesses are not unreviewed/uncomparable merely
-        # because they come from different named zones. Compare the league's
-        # normalized SOURCE percentile on each goalie's independently
-        # demonstrated worst vulnerable origin, while the full opposing
-        # profiles stay on record and every skater later passes G4/G5/G9.
-        distinct=compare_g0_different_weak_origins(options[0],options[1])
-        if distinct is not None:
-            selected_directions[str(match['id'])]=distinct
-            continue
-        # Both goalie directions and every projected starter must be
-        # source-reviewed BEFORE advancing players. A common official PBP
-        # peer cohort can resolve mixed NHL EDGE/PBP evidence WITHOUT ever
-        # comparing their incompatible percentile populations directly.
+        # G0 is now goal-only: compare both opposing goalies' actual credited
+        # concessions in the same observed goal-origin zones and equal-sized
+        # historical appearance samples. Shot counts, save percentages and
+        # weak-zone percentiles are never selection authority.
         consensus=compare_g0_consensus_across_starters(options[0],options[1])
         if consensus is not None and len(consensus['targetGoalies'])==1:
             selected_directions[str(match['id'])]=consensus
