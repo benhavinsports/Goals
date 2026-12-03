@@ -8,7 +8,7 @@ from datetime import datetime,timezone
 import hashlib
 import json
 from .engine import (all_goalie_branches,g0_selected_goalie_branches,
-                     challenger_proof,player_releases,release_matched_to_g0_target,
+                     challenger_proof,player_releases,release_matched_to_g0_target,goalie_credited_goal_review,
                      g0_source_coherent_scorer_goalie,receipt,evidence_data)
 from .enrichment import ingest
 
@@ -67,9 +67,13 @@ def review_all_candidates(con,snapshot,date,stage,selected_directions=None,
                 defense_wrapper=game.get("coverage",{}).get(attacker)
                 defending=(defense_wrapper or {}).get("data") or {}
                 g9_green=defending.get("greenWeakZones")
-                variants=[
-                    release_matched_to_g0_target(p,b,defense_wrapper)
+                branch_goal_reviews=[
+                    goalie_credited_goal_review(game,(b.get('data') or {}).get('goalieId'),date)
                     for b in branches]
+                variants=[
+                    release_matched_to_g0_target(
+                        p,b,defense_wrapper,review.get('goalZones'))
+                    for b,review in zip(branches,branch_goal_reviews)]
                 scoped=variants[0] if variants else p
                 own=player_releases(scoped)
                 if not own or not receipt(scoped.get("release")):
@@ -82,49 +86,44 @@ def review_all_candidates(con,snapshot,date,stage,selected_directions=None,
                 opposing=[]
                 branch_reviews=[]
                 rows=[]
-                for b,variant in zip(branches,variants):
+                for b,variant,goal_review in zip(branches,variants,branch_goal_reviews):
                     data=b["data"]
-                    weak=data.get("weakZones") or {}
-                    strong=data.get("strengthZones") or {}
+                    goal_zones=set(goal_review.get("goalZones") or [])
                     route=player_releases(variant)
                     zone=route.get("zone") if route and receipt(variant.get("release")) else None
-                    if zone:
+                    zone_match=bool(zone and zone in goal_zones)
+                    if zone_match:
                         branch_ok,branch_rows=challenger_proof(
-                            variant,rivals,weak,g9_green,
+                            variant,rivals,goal_zones,g9_green,
                             opponent_coverage=defending)
                     else:
                         branch_ok,branch_rows=False,[]
                     branch_reviews.append({
                         "goalieId":data.get("goalieId"),
-                        "shooterZone":zone,
+                        "shooterCreditedGoalZone":zone,
                         "everyRivalReviewed":len(branch_rows)==len(rivals),
                         "everyDirectRivalDefeated":branch_ok is True,
                         "rivalResults":branch_rows})
-                    # Preserve the complete branch-specific challenger evidence.
-                    # A different goalie can contradict a rival defeat; never
-                    # hide those rows behind the first goalie's comparison.
                     rows.extend([{**item,"opposingGoalieId":data.get("goalieId")}
                                  for item in branch_rows])
                     opposing.append({
                         "goalieId":data.get("goalieId"),
                         "starterStatus":data.get("status"),
                         "starterSourceUrl":b["sourceUrl"],
-                        "goalieWeakProfileUrl":data.get("goalieProfileSourceUrl"),
+                        "goalOnlyPbpSource":goal_review.get("sourceUrl"),
                         "sourceKind":data.get("sourceType"),
-                        "ownScoringOrigin":zone,
-                        "physicalOriginMatch":bool(zone and zone in weak),
-                        "observedStrongerArea":bool(zone and zone in strong),
-                        "anatomicalPlacementVerified":bool(
-                            data.get("anatomicalWeaknessCertified",False)),
-                        "observedWeakAreaNames":sorted(weak),
-                        "observedStrengthAreaNames":sorted(strong),
+                        "ownCreditedGoalOrigin":zone,
+                        "physicalGoalOriginMatch":zone_match,
+                        "goalieCreditedGoalZones":sorted(goal_zones),
+                        "goalieCreditedGoalEventsReviewed":len(goal_review.get("goalEvents") or []),
+                        "anatomicalPlacementVerified":False,
                     })
-                usable=[b for b in opposing if b["physicalOriginMatch"]]
+                usable=[b for b in opposing if b["physicalGoalOriginMatch"]]
                 # An unresolved or missing goalie branch is still a genuine
                 # source gap. Agreement requires matching own origins in ALL
                 # branches as well as successful teammate separation in ALL.
                 same_origin=bool(branch_reviews and all(
-                    item["shooterZone"]==own["zone"] for item in branch_reviews))
+                    item["shooterCreditedGoalZone"]==own["zone"] for item in branch_reviews))
                 every_branch_matches=bool(
                     branches and len(usable)==len(branches) and same_origin)
                 every_rival_reviewed=bool(
@@ -134,8 +133,7 @@ def review_all_candidates(con,snapshot,date,stage,selected_directions=None,
                     for item in branch_reviews))
                 lineup_available=bool(dep and dep.get("EV") and
                         dep.get("status") in ("PROJECTED","CONFIRMED"))
-                known_contradiction=any(b["observedStrongerArea"]
-                                        for b in opposing)
+                known_contradiction=False
                 source_unresolved=not (
                     every_branch_matches and every_rival_reviewed and
                     lineup_available and rival_ok and not known_contradiction)
@@ -143,12 +141,12 @@ def review_all_candidates(con,snapshot,date,stage,selected_directions=None,
 
                 contradiction={
                     "sourceType":SCOPE,
-                    "goalieStrengthReview":{
+                    "goalieCreditedGoalReview":{
                         "source":opposing,
-                        "sourceScope":"GOALIE_SHOT_ORIGIN_VS_SHOOTER_OWN_AREA",
+                        "sourceScope":"GOALIE_CREDITED_GOAL_ORIGIN_VS_SCORER_CREDITED_GOAL_ORIGIN",
                         "opposingBranchesReviewed":len(opposing),
                         "strongerAreaContradiction":known_contradiction,
-                        "matchedWeakAreas":len(usable),
+                        "matchedCreditedGoalZones":len(usable),
                         "everyStarterBranchMatched":every_branch_matches,
                         "sameOwnOriginAcrossStarterBranches":same_origin,
                     },
@@ -168,11 +166,11 @@ def review_all_candidates(con,snapshot,date,stage,selected_directions=None,
                         "G9OpponentDefenseWeakZonesUsed":list(g9_green) if isinstance(g9_green,list) else None,
                         "matchesG10_5GoalieAndDefenseRouteScope":g9_green is not None,
                     },
-                    "currentRinkOrigin":own["zone"],
+                    "currentCreditedGoalOrigin":own["zone"],
                     "ownReleaseSource":scoped["release"]["sourceUrl"],
                     "outcome":status,
                     "unresolved":source_unresolved,
-                    "scope":"observed shot origins, NOT anatomical goal-mouth coordinates",
+                    "scope":"observed credited-goal origins, NOT anatomical goal-mouth coordinates",
                     "anatomicalWeaknessCertified":False,
                     "notGoalScoreCertainty":True,
                     "sameIndependentlySelectedG0GoalieSourceAsScorerG5":
@@ -181,7 +179,7 @@ def review_all_candidates(con,snapshot,date,stage,selected_directions=None,
                     "G0SelectionDoesNotCopyG17Verdict":True,
                 }
                 sources=[p["release"]["sourceUrl"]]+[
-                    b["goalieWeakProfileUrl"] or b["starterSourceUrl"] for b in opposing]
+                    b["goalOnlyPbpSource"] or b["starterSourceUrl"] for b in opposing]
                 if p.get("deployment"):
                     sources.append(p["deployment"]["sourceUrl"])
                 payload={**contradiction,"sourceUrls":sorted(set(sources))}
