@@ -1,0 +1,33 @@
+import unittest
+from unrestricted.nhl_recap_evidence import extract, recap_url
+
+SOURCE = "https://www.nhl.com/news/fixture"
+STAMP = "2026-12-03T15:00:00Z"
+G = dict(gameId="447",eventId=1,date="2026-12-02",shooterId=11,goalieId=12,
+         emptyNet=False,scorer_last_name="Keller",period=1,time_in_period="09:49")
+
+def parse(body, g=G):
+    return extract(f'<div class="oc-c-markdown-stories">{body}</div>',[g],SOURCE,STAMP)
+
+class Recaps(unittest.TestCase):
+    def test_exact_event_body_target_and_finish(self):
+        row, = parse("<p>Keller scored at 9:49 of the first, finishing with a wrist shot over the blocker.</p>")
+        self.assertEqual((row["gameId"],row["eventId"],row["goalieTarget"],row["finishingAction"]),
+                         ("447",1,"blocker_side","wrist"))
+        self.assertEqual((row["source"],row["published_at"]),(SOURCE,STAMP))
+
+    def test_missing_or_non_goalie_target_remains_unknown(self):
+        for paragraph in [
+            "Keller scored at 9:49 of the first with a wrist shot from the slot.",
+            "Keller scored at 9:49 of the first with a wrist shot to the far side.",
+            "Keller scored at 9:49 of the first with a wrist shot over the blocker, then the goal was waved off.",
+            "Lee scored at 9:49 of the first with a wrist shot over the blocker.",
+            "Keller scored at 9:49 of the third with a wrist shot over the blocker.",
+        ]:
+            self.assertEqual(parse(f'<p>{paragraph}</p>'),[])
+        self.assertEqual(parse("<p>Keller scored with a wrist shot over the blocker at 9:49 of the first.</p>",
+                               dict(G,emptyNet=True)),[])
+
+    def test_exact_dated_recap(self):
+        self.assertTrue(recap_url(dict(away_team="WPG",home_team="UTA",date=G["date"])).endswith(
+            "winnipeg-jets-utah-mammoth-game-recap-december-2-2026"))
