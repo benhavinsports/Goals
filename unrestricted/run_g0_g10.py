@@ -63,12 +63,16 @@ def run(ledger, roster, date):
     trace = {f"G{i}": {"responsibility": name, "records": []}
              for i, name in enumerate(GATES)}
     missing = []
+    blocking_errors = []
 
     def record(gate, **row):
         trace[f"G{gate}"]["records"].append(row)
 
-    def issue(gate, reason, **keys):
-        missing.append(dict(gate=f"G{gate}", reason=reason, **keys))
+    def issue(gate, reason, *, blocking=True, **keys):
+        item = dict(gate=f"G{gate}", reason=reason, **keys)
+        missing.append(item)
+        if blocking:
+            blocking_errors.append(item)
 
     as_of = utc_instant(ledger.get("as_of"))
     games = ledger.get("games", [])
@@ -92,10 +96,11 @@ def run(ledger, roster, date):
             issue(0, "full scheduled slate coverage not established")
         goal_events, contradictions = valid_goals(ledger, as_of, date)
         if contradictions:
-            issue(2, "conflicting credited goal records", goal_ids=contradictions)
+            issue(2, "conflicting credited goal records excluded from evidence", blocking=False, goal_ids=contradictions)
         ids = Counter(eid(g.get("game_id")) for g in games)
         roster_keys = Counter((eid(p.get("game_id")), eid(p.get("team")), eid(p.get("player_id")))
                               for p in roster)
+        complete_game_ids = set()
         for game in games:
             gid = eid(game.get("game_id"))
             cutoff = utc_instant(game.get("start_utc"))
@@ -107,13 +112,13 @@ def run(ledger, roster, date):
                     or not game.get("away_team") or game.get("home_team") == game.get("away_team")
                     or not game.get("home_goalie") or not game.get("away_goalie")
                     or game.get("home_goalie") == game.get("away_goalie")):
-                issue(0, "unverified or frozen game", game_id=gid)
+                issue(0, "unverified or frozen game; this matchup is excluded from G9", blocking=False, game_id=gid)
                 continue
             selected, profiles = target_side(game, goal_events)
             record(0, game_id=gid, attacking_side=selected, source=game["source"],
                    goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
             if not selected:
-                issue(0, "actual concession profiles do not distinguish one goalie", game_id=gid)
+                issue(0, "actual concession profiles do not distinguish one goalie; this matchup remains unresolved", blocking=False, game_id=gid)
                 continue
             other = "home" if selected == "away" else "away"
             team = eid(game[f"{selected}_team"])
@@ -133,7 +138,9 @@ def run(ledger, roster, date):
                 set(expected) == observed == roster_ids)
             record(1, game_id=gid, team=team, eligible_player_ids=sorted(observed), complete=complete)
             if not complete:
-                issue(1, "eligible skater census mismatch or missing source", game_id=gid)
+                issue(1, "eligible skater census mismatch; this matchup is excluded from G9 until its full pool is sourced", blocking=False, game_id=gid)
+            else:
+                complete_game_ids.add(gid)
             # Compare all verified skaters, including ones without a documented route.
             eligible = [dict(p, game_id=gid, team=team, player_id=eid(p["player_id"]))
                         for p in verified_roster if eid(p["player_id"]) in expected]
@@ -202,57 +209,116 @@ def run(ledger, roster, date):
                 for gate, key, fields in ix:
                     record(gate, **identity, **{key: [{f: route[f] for f in fields} for route in plays]})
                 row = dict(p, routes=plays, opponent=opponent, start_utc=game["start_utc"],
-                           confirmed=mode == "confirmed" and p.get("confirmed") is True)
+                           pool_complete=complete, confirmed=mode == "confirmed" and p.get("confirmed") is True)
                 contenders.append(row)
-    # G9 considers every skater. Unknown remains visible rather than negative
-    # evidence. A route can be called established only as a positive conjunction;
-    # selection is collective, not 9 successive player eliminations.
-    established = []
+    # G9 is one collective interpretation of the complete, eligible candidate pool.
+    # Evidence dimensions remain separate: an unknown handedness, defensive route,
+    # or creation detail is not silently converted into a negative finding.
+    # A candidate route can enter the collective comparison when today's sourced
+    # deployment identifies a finishing role and at least one independent,
+    # dated scorer-owned finish OR goalie concession supports the route.
+    # Shared finishing assignments remain visible candidates; G8 does not impose
+    # mandatory teammate exclusivity. G9 never truncates or ranks a pool by volume.
+    candidate_routes = []
+    choices_by_identity = {}
+    collective_profiles = []
     for p in contenders:
+        player_key = (str(p["game_id"]), str(p["player_id"]))
+        route_rows = []
         for route in p["routes"]:
             facts = route["facts"]
-            independently_supported = all(v for k, v in facts.items() if k != "independent_recipient")
-            if independently_supported:
-                established.append((p, route))
-                if not facts["independent_recipient"]:
-                    key = (p["game_id"], p["team"], route["unit"], route["action"],
-                           route["target"], tuple(sorted(route["finishing_player_ids"])))
-                    roles[key].add(p["player_id"])
-    independent = {(p["game_id"], p["player_id"]) for p, r in established
-                   if r["facts"]["independent_recipient"]}
-    contested = set()
-    for key, supported in sorted(roles.items()):
-        occupants = set(key[-1])
-        # Absence of another skater's data is not a negative finding. Shared
-        # projection does not establish ownership without independent evidence.
-        contested.update((key[0], pid) for pid in (occupants & supported)
-                         if (key[0], pid) not in independent)
-        record(9, game_id=key[0], action=key[3], target=key[4],
-               shared_role_alternatives=sorted(occupants),
-               credited_route_support=sorted(supported))
-    choices = list({(p["game_id"], p["player_id"]): p for p, route in established
-                    if (p["game_id"], p["player_id"]) not in contested}.values())
-    if contested:
-        issue(9, "shared finishing route lacks independent distinction",
-              contenders=sorted(contested))
-    # G9 makes no arbitrary ordering or cutoff among equally supported skaters.
-    if len({p["player_id"] for p in choices}) != len(choices):
-        issue(9, "same skater appears in multiple games")
-    if not 3 <= len(choices) <= 4:
-        issue(9, "collective evidence does not resolve a complete three- or four-player Core")
+            current_finishing_role = (
+                facts["deployment"] and
+                route["status"] in ("recipient_identified", "shared_finishing_role")
+            )
+            independent_route_evidence = (
+                facts["finisher_history"] or facts["goalie_concession"]
+            )
+            developed = bool(
+                p.get("pool_complete") and
+                str(p["game_id"]) in complete_game_ids and
+                current_finishing_role and independent_route_evidence
+            )
+            conclusion = {
+                "action": route["action"],
+                "goalie_target": route["target"],
+                "current_role_status": route["status"],
+                "gate_contributions": {
+                    "G2_shooter_archetype": "SUPPORTED" if facts["finisher_history"] else "UNKNOWN",
+                    "G3_handedness": "SUPPORTED" if facts["shooting_orientation"] else "UNKNOWN",
+                    "G4_finishing_mechanism": (
+                        "SUPPORTED" if facts["finisher_history"] and facts["goalie_concession"]
+                        else "PARTIAL" if facts["finisher_history"] or facts["goalie_concession"]
+                        else "UNKNOWN"
+                    ),
+                    "G5_deployment": "SUPPORTED" if facts["deployment"] else "UNKNOWN",
+                    "G6_defensive_interaction": "SUPPORTED" if facts["defense"] else "UNKNOWN",
+                    "G7_puck_creation": "SUPPORTED" if facts["puck_creation"] else "UNKNOWN",
+                    "G8_finishing_ownership": (
+                        "UNIQUE_ROLE" if route["status"] == "recipient_identified"
+                        else "SHARED_ROLE_RETAINED" if route["status"] == "shared_finishing_role"
+                        else "UNKNOWN"
+                    ),
+                },
+                "scorer_owned_goal_events": [
+                    [e.get("gameId"), e.get("eventId")] for e in route["scorer_goals"]
+                ],
+                "goalie_concession_events": [
+                    [e.get("gameId"), e.get("eventId")] for e in route["goalie_goals"]
+                ],
+                "defensive_concession_events": [
+                    [e.get("gameId"), e.get("eventId")] for e in route["defense_goals"]
+                ],
+                "puck_creation_events": [
+                    [e.get("gameId"), e.get("eventId")] for e in route["creation_goals"]
+                ],
+                "developed_for_collective_comparison": developed,
+            }
+            route_rows.append(conclusion)
+            if developed:
+                choices_by_identity[player_key] = p
+                candidate_routes.append((p, route, conclusion))
+        collective_profiles.append({
+            "game_id": p["game_id"],
+            "player_id": p["player_id"],
+            "player": p["player"],
+            "pool_complete": p.get("pool_complete") is True,
+            "routes": route_rows,
+            "cumulative_conclusion": (
+                "HAS_SOURCE_SUPPORTED_CURRENT_FINISHING_ROUTE"
+                if any(x["developed_for_collective_comparison"] for x in route_rows)
+                else "RETAINED_IN_POOL_BUT_ROUTE_NOT_YET_ESTABLISHED"
+            ),
+        })
+
+    choices = list(choices_by_identity.values())
+    duplicate_players = len({p["player_id"] for p in choices}) != len(choices)
+    if duplicate_players:
+        issue(9, "same stable player identity appears in multiple games")
+    resolved = 3 <= len(choices) <= 4 and not duplicate_players and not blocking_errors
+    if len(choices) < 3:
+        issue(9, "collective evidence currently identifies fewer than three distinct recipients",
+              candidate_count=len(choices))
+    elif len(choices) > 4:
+        issue(9, "collective evidence leaves more than four distinct recipients; no arbitrary cutoff applied",
+              candidate_count=len(choices))
     record(9, evaluated=[[p["game_id"], p["player_id"]] for p in contenders],
+           complete_pool_games=sorted(complete_game_ids),
+           candidate_profiles=collective_profiles,
            supported=[[p["game_id"], p["player_id"]] for p in choices],
-           resolved=not missing)
-    core = choices if not missing else []
-    record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core))
+           resolved=resolved,
+           selection_policy="collective cumulative conclusions; unknown dimensions remain unknown; shared finishing roles retained; no weights, rank cutoff, or game quota")
+    core = choices if resolved else []
+    record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),
+           exact_G9_decisions_preserved=True)
     return {"date": date, "slate_date": date, "as_of": ledger.get("as_of"),
             "stage": mode, "mode": mode, "core": core,
             "games": [{"game_id": eid(g.get("game_id")), "start_utc": g.get("start_utc"),
                        "confirmed": mode == "confirmed" and g.get("confirmed") is True}
                       for g in games],
-            "gate_trace": trace, "missing_evidence": missing, "evaluated": contenders,
+            "gate_trace": trace, "missing_evidence": missing, "blocking_errors": blocking_errors, "evaluated": contenders,
             "selection_status": "assembled" if core else "unresolved",
-            "certified": bool(core), "certification_scope": "source-backed supplied snapshot; not independently collected"}
+            "certified": bool(core), "certification_scope": "source-backed supplied snapshot; not independently collected", "engine": "unrestricted-g0-g10"}
 
 
 def main():
