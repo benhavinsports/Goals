@@ -1074,51 +1074,32 @@ def adjudicate_scoring_path(player, teammates, release, goalie_profile, coverage
     all_gates=all(dispositions.get(g,{}).get('disposition')=='PASS'
                   for g in ('G0','G3','G4','G5','G6','G7','G9',
                             'G10','G10.5','G12','G15','G16','G17'))
-    # G15 has already separately certified either OWN scored goals in this
-    # target lane, or a fully reconciled OWN season-goal record AND observed
-    # own on-net shots from this exact goalie/defense-matched lane. G18 only
-    # assembles a proved route; it must not silently reintroduce the old
-    # exact-lane-scored-goal demand that was repaired at G15.
+    # G15 requires the player's own credited goal in the selected route.
+    # No shot-only cross-origin fallback can create a final scorer label.
     g15=dispositions.get('G15') or {}
-    finisher=(g15.get('details') or {})
     lane_scored=bool(release and type(release.get('ownedGoals')) is int
                      and release['ownedGoals']>0)
-    own_lanes_shot=bool(release and type(release.get('attempts')) is int
-                        and release['attempts']>0)
-    cross_origin_finisher=bool(
-        g15.get('disposition')=='PASS' and
-        finisher.get('fullSeasonGoalCreditsReconciledAgainstEdgeOrigins') is True and
-        finisher.get('matchedOriginHasHistoricalGoal') is False and
-        type(finisher.get('officialOwnedGoalsInMatchedOrigin')) is int and
-        finisher['officialOwnedGoalsInMatchedOrigin']==0 and
-        type(finisher.get('officialDatedSeasonGoals')) is int and
-        finisher['officialDatedSeasonGoals']>0 and
-        type(finisher.get('totalOwnedGoalsFromEveryNhlEdgeOrigin')) is int and
-        finisher['totalOwnedGoalsFromEveryNhlEdgeOrigin']==
-            finisher['officialDatedSeasonGoals'] and
-        type(finisher.get('matchedOriginOwnOnNetShots')) is int and
-        finisher['matchedOriginOwnOnNetShots']==(release or {}).get('attempts') and
-        finisher['matchedOriginOwnOnNetShots']>0 and
-        finisher.get('sameLaneGoalsNotInferredFromScoringElsewhere') is True and
-        finisher.get('directFinisherEvidenceMethod')==
-        'OFFICIAL_FULL_SEASON_GOALS_MATCH_ALL_EDGE_OWN_ORIGINS_AND_SOURCED_MATCHED_LANE_SHOTS')
-    credited_finisher=bool(lane_scored or cross_origin_finisher)
+    def norm_zone(value):
+        return str(value or '').casefold().replace('_',' ').strip()
+    zone_key=norm_zone(zone)
+    goalie_goal_zones={norm_zone(x) for x in
+                       (goalie_data.get('goalieGoalZones') or [])}
+    defense_concessions=cover.get('zoneConcessions') or {}
+    defense_goal_match=any(
+        norm_zone(area)==zone_key and isinstance(detail,dict) and
+        detail.get('independentGoalConcessionReview') is True and
+        'GOALS_AGAINST_PEER' in (detail.get('positiveConcessionBases') or [])
+        for area,detail in defense_concessions.items())
     direct={
         'G0ThruG17SourcePass':all_gates,
         'independentOwnScoringSource':receipt(player.get('release')),
-        'observedOwnOnNetShotsInSelectedLane':own_lanes_shot,
-        'goalieWeakAreaDirectlyMatched':bool(zone and zone in (goalie_data.get('weakZones') or {})),
-        # G18 assembles G9's completed independent review; absence from
-        # an elevated-goals green list cannot impose a new G18 veto.
-        'independentDefenseAreaDirectlyMatched':bool(
-            dispositions.get('G9',{}).get('disposition')=='PASS'
-            and zone in (cover.get('zoneConcessions') or {})),
+        'ownCreditedGoalInSelectedLane':lane_scored,
+        'goalieCreditedGoalZoneDirectlyMatched':bool(zone_key and zone_key in goalie_goal_zones),
+        'independentDefenseCreditedGoalZoneDirectlyMatched':bool(
+            dispositions.get('G9',{}).get('disposition')=='PASS' and defense_goal_match),
         'historicallyCreditedIndependentGoalRecipient':bool(
             own.get('creditedGoalsVerified') is True and
-            (own.get('recipient') is True or (
-                finisher.get('fullSeasonGoalCreditsReconciledAgainstEdgeOrigins') is True and
-                finisher.get('seasonAndReleaseGoalCreditsConsistent') is True)) and
-            receipt(player.get('release')) and credited_finisher and
+            receipt(player.get('release')) and lane_scored and
             g15.get('disposition')=='PASS'),
         'allRelevantChallengersReviewed':bool(dispositions.get('G10.5',{}).get('disposition')=='PASS'
             and dispositions.get('G16',{}).get('disposition')=='PASS'),
@@ -1191,8 +1172,8 @@ def adjudicate_scoring_path(player, teammates, release, goalie_profile, coverage
     physical_anomaly=bool(who_supported and receipt(who) and
         who_data.get('directIndependentRoute') is True and
         isinstance(who_data.get('mechanism'),str) and who_data['mechanism'].strip() and
-        direct['goalieWeakAreaDirectlyMatched'] and
-        direct['independentDefenseAreaDirectlyMatched'] and all_gates)
+        direct['goalieCreditedGoalZoneDirectlyMatched'] and
+        direct['independentDefenseCreditedGoalZoneDirectlyMatched'] and all_gates)
     # If two different source-supported mechanisms compete, even the path
     # label must survive contradiction review; there is no WHO-over-TRANSFER
     # priority or arbitrary fallback ordering.
