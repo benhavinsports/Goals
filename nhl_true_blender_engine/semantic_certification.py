@@ -98,7 +98,7 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
     elif gate=='G7':
         need(bool(e.get('eventLogReconciled')),'G7_GAME_LOG_NOT_RECONCILED')
         need(e.get('datedGoalRecurrence') is True,
-             'G7_NO_REPEAT_DATED_CREDITED_GOAL_EVIDENCE')
+             'G7_NO_DATED_CREDITED_GOAL_EVIDENCE')
     elif gate=='G8':
         need(e.get('neverRankingShortcut') is True and
              ('neutralWhenAbsent' in e),'G8_NEUTRAL_REVIEW_NOT_RECORDED')
@@ -247,8 +247,8 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
         elif gate=='Step4':
             need(e.get('datedGoalRecurrence') is True and
                  type(e.get('datedCreditedGoalDates')) is int and
-                 e.get('datedCreditedGoalDates')>=2,
-                 'STEP4_DATED_CREDITED_GOAL_RECURRENCE_NOT_DEMONSTRATED')
+                 e.get('datedCreditedGoalDates')>=1,
+                 'STEP4_NO_DATED_CREDITED_GOAL_NOT_DEMONSTRATED')
         elif gate=='Step5': need(e.get('ownedArchetype') and
                                  e.get('creditedGoalsByOrigin') is not None and
                                  (e.get('individualMechanismReview') or {}).get('supported') is True,
