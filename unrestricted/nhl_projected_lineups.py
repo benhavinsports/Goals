@@ -1,6 +1,7 @@
 """Dated NHL.com projected lineup intake; never promotes projections to confirmed."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 import re
 import unicodedata
 
@@ -10,6 +11,8 @@ try:
 except ImportError:
     from nhl_official_inputs import NHL, official_json, utc_now
     from nhl_recap_evidence import Body, SLUGS, official_recap
+
+BTL = "https://www.betweenthelineshockey.com/tonight.md"
 
 NICKNAMES = {"CBJ":"blue jackets","VGK":"golden knights","TOR":"maple leafs","UTA":"mammoth"}
 
@@ -60,6 +63,49 @@ def roster_index(data):
     return names
 
 
+def projected_markdown(text, games, slate_day, as_of):
+    """Read published projections only when game, date and scheduled start agree."""
+    if not re.search(r"(?m)^# .+\(games dated "+re.escape(slate_day)+r"\)\s*$",text):
+        return {}
+    stamps = re.findall(r"(?m)^- (?:Lineups and injuries|Starting goalies) updated: (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) UTC",text)
+    if len(stamps)!=2:
+        return {}
+    observed = [datetime.fromisoformat(s).replace(tzinfo=timezone.utc) for s in stamps]
+    if any(t>as_of or t.astimezone(ZoneInfo("America/New_York")).date().isoformat()!=slate_day for t in observed):
+        return {}
+    blocks = re.split(r"(?m)^## ",text)[1:]
+    found={}
+    for g in games:
+        a,h=(g[f"{s}_team"] for s in ("away","home"))
+        if not all(t in SLUGS for t in (a,h)):
+            continue
+        matchup = SLUGS[a].replace("-"," ")+" at "+SLUGS[h].replace("-"," ")
+        pieces=[block for block in blocks if norm(block.splitlines()[0])==norm(matchup)]
+        if len(pieces)!=1:
+            continue
+        block=pieces[0]
+        local=datetime.fromisoformat(g["start_utc"].replace("Z","+00:00")).astimezone(ZoneInfo("America/New_York"))
+        if f"Game date and time: {local:%Y-%m-%d %H:%M}" not in block:
+            continue
+        goalies=re.findall(r"(?m)^- (.+?) \(([A-Z]{3})\), (?:Confirmed|Unconfirmed)\b",block)
+        projections=[]
+        for team in (a,h):
+            starters=[name for name,code in goalies if code==team]
+            sections=[section for section in re.split(r"(?m)^### ",block)[1:]
+                      if norm(section.splitlines()[0])==norm(SLUGS[team].replace("-"," "))]
+            if len(sections)!=1 or len(starters)!=1:
+                break
+            skaters=[]
+            for line in re.findall(r"(?m)^[1-4]\. (.+)$",sections[0]):
+                skaters.extend(re.split(r"\s+(?:--|—|–|-)\s+",line.strip()))
+            if len(skaters)!=18 or len(set(map(norm,skaters)))!=18:
+                break
+            projections.append((skaters,starters))
+        if len(projections)==2:
+            found[str(g["game_id"])]=projections
+    return found
+
+
 def projected_games(capture, fetch_html=official_recap, fetch_roster=official_json):
     day = date.fromisoformat(capture["date"])
     season = day.year if day.month>=9 else day.year-1
@@ -72,6 +118,13 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
     except (OSError, ValueError):
         common = ""
     matching_day = article_day(common) == day.isoformat()
+    fallbacks = {}
+    if not matching_day:
+        try:
+            btl = fetch_html(BTL)
+            fallbacks = projected_markdown(btl,capture["official_schedule"],day.isoformat(),datetime.now(timezone.utc))
+        except (OSError,ValueError):
+            pass
     def one(game):
         a,h = (game[f"{side}_team"] for side in ("away","home"))
         if (not a in SLUGS or not h in SLUGS or game.get("game_state") not in {"FUT","PRE"}
@@ -79,6 +132,8 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
             return None,[],None
         source, html = daily, common
         projecting = [player_lines(html,t) for t in (a,h)] if matching_day else []
+        if (not projecting or not all(projecting)) and game["game_id"] in fallbacks:
+            source, projecting = BTL, fallbacks[game["game_id"]]
         if not projecting or not all(projecting):
             source = f"https://www.nhl.com/news/{SLUGS[a]}-{SLUGS[h]}-game-preview-{stamp}"
             try:
