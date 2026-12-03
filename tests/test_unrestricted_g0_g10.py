@@ -145,5 +145,56 @@ class GateRunnerTests(unittest.TestCase):
         self.assertEqual(len(out["gate_trace"]["G9"]["records"][0]["supported"]), 5)
 
 
+    def test_g9_resolves_five_supported_by_direct_corroboration(self):
+        ledger, roster = fixture(5)
+        # All five satisfy previous gate evidence. Four have direct witnesses
+        # demonstrating their own proposed net-entry, the other is only an
+        # independently documented finishing action against a different target.
+        for i in range(4):
+            ledger["historicalOfficialPbpEvents"][4*i+3]["goalieTarget"] = "low_glove"
+        out = invoke(ledger, roster)
+        self.assertTrue(out["certified"], out["missing_evidence"])
+        self.assertEqual({p["player_id"] for p in out["core"]}, {"p0", "p1", "p2", "p3"})
+        g9 = out["gate_trace"]["G9"]["records"]
+        self.assertEqual(len(g9[0]["supported"]), 5)
+        self.assertTrue(any(r.get("better_supported") == ["0", "p0"]
+                            and r.get("challenger") == ["4", "p4"]
+                            for r in g9))
+        reversed_out = invoke(dict(ledger, games=ledger["games"][::-1]), roster[::-1])
+        self.assertEqual(reversed_out["gate_trace"]["G10"], out["gate_trace"]["G10"])
+
+    def test_g9_does_not_veto_two_supported_shared_finishers(self):
+        ledger, roster = fixture(4)
+        roster.append(dict(roster[0], player_id="challenger", player="Challenger"))
+        ledger["games"][0]["home_skater_ids"].append("challenger")
+        ledger["deployments"].append(dict(ledger["deployments"][0], player_id="challenger"))
+        for i in range(3):
+            ledger["historicalOfficialPbpEvents"][4*i+3]["goalieTarget"] = "low_glove"
+        finish = ledger["historicalOfficialPbpEvents"][3]
+        ledger["historicalOfficialPbpEvents"].append(dict(finish, eventId=7, shooterId="challenger"))
+        out = invoke(ledger, roster)
+        self.assertTrue(out["certified"], out["missing_evidence"])
+        self.assertEqual({r["player_id"] for r in out["core"]}, {"p0", "challenger", "p1", "p2"})
+        profiles = out["gate_trace"]["G9"]["records"][0]["candidate_profiles"]
+        self.assertEqual({p["player_id"] for p in profiles
+                          if p["routes"][0]["current_role_status"] == "shared_finishing_role"},
+                         {"p0", "challenger"})
+
+    def test_g9_keeps_incomparable_cutoff_unresolved(self):
+        ledger, roster = fixture(6)
+        # Three players have direct net-entry precedent, and three are backed
+        # by a conceded goal on the exact creation route. Neither dimension
+        # alone is privileged, so G9 cannot invent four choices.
+        for i in range(3):
+            ledger["historicalOfficialPbpEvents"][4*i+3]["goalieTarget"] = "low_glove"
+        for i in range(3, 6):
+            ledger["historicalOfficialPbpEvents"][4*i+2]["delivery"] = "own_rebound"
+        out = invoke(ledger, roster)
+        self.assertFalse(out["certified"])
+        self.assertEqual(out["core"], [])
+        self.assertTrue(any(len(r.get("unresolved_boundary", [])) == 6
+                            for r in out["gate_trace"]["G9"]["records"]))
+
+
 if __name__ == "__main__":
     unittest.main()
