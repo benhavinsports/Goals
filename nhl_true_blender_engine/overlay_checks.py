@@ -64,12 +64,36 @@ def independent_overlay(game,attacker,player,teammates,goalie,release,
                 detail['semanticProofGaps']=gaps
                 detail['evidenceReviewedButInsufficient']=True
         records.append(gate_record(game,player['id'],step,verdict,detail,list(sources)))
+    # Step0 independently checks the exact target goalie's actual credited
+    # goal concessions. Shot-derived weak areas cannot establish this review.
+    goalie_peer=game.get('goaliePeerContexts',{}).get(str(g.get('goalieId')))
+    goalie_peer_data=evidence_data(goalie_peer) or {}
+    goalie_goal_events=[
+        event for area in (goalie_peer_data.get('observedAreas') or {}).values()
+        if isinstance(area,dict)
+        for event in (area.get('officialConcededGoalEvents') or [])
+        if isinstance(event,dict) and
+           event.get('actualCreditedGoalConceded') is True and
+           str(event.get('goalieId') or '')==str(g.get('goalieId'))
+    ]
+    goalie_goal_zones=sorted({
+        str(event.get('shotOrigin')) for event in goalie_goal_events
+        if isinstance(event.get('shotOrigin'),str) and event.get('shotOrigin')
+    })
+    step0_goal_reviewed=bool(
+        receipt(goalie_peer) and goalie_goal_events and goalie_goal_zones and
+        goalie_peer_data.get('samplePeerPopulationStable') is True and
+        goalie_peer_data.get('peerPopulationIndependentOfProjectedStarters') is True)
     # Each step is an independent source check; do not reuse G0-G18 verdicts.
-    emit('Step0',bool(receipt(goalie) and weak and g.get('sample')),
+    emit('Step0',step0_goal_reviewed,
          {'attackSide':attacker,'targetGoalie':g.get('goalieId'),
-          'status':g.get('status'),'weakOrigins':sorted(weak),
+          'status':g.get('status'),
+          'goalieCreditedGoalEvents':goalie_goal_events,
+          'goalieCreditedGoalZones':goalie_goal_zones,
+          'goalieGoalOnlyHistoryReviewed':step0_goal_reviewed,
+          'shotMetricsNotUsedForStep0':True,
           'projectedVsConfirmedSeparated':True},
-         src(goalie))
+         src(goalie,goalie_peer))
     source_players=roster_data.get('players')
     eligible=bool(isinstance(source_players,list) and
                   any(str(x.get('id'))==str(player.get('id')) for x in source_players))
