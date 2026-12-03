@@ -18,3 +18,6 @@ jobs:
       - run: python -m pip install -r nhl_true_blender_engine/requirements.txt
       - name: Compile application source
         run: python -m compileall -q nhl_true_blender_engine engine.py gate_executor.py run_true_blender.py nhl_data.py scripts
+
+      - name: Verify scorer-chain owner and pregame source cutoff
+        run: python -m pytest -q tests/test_scorer_chain_research.py

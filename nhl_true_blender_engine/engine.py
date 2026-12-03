@@ -29,6 +29,7 @@ from .rival_scope import g17_resolved_without_eliminated_rivals
 from .semantic_certification import nonblocking_overlay_review
 from .route_continuation import observed_own_shot_appearances, observed_dated_recurrence
 from .shooter_mechanism import shooter_mechanism
+from .scorer_chain_research import observe_existing_gate_chain
 from .recent_origin import independently_dated_origin_route, independently_bounded_origin_route
 from .original_master_patch_requirements import ORIGINAL_MASTER_REQUIRED_BINDINGS, original_master_patch_binding_audit
 
@@ -1616,6 +1617,9 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
                 str(allowed.get('shotType') or '').strip().casefold() and
             _historical_zone_key(allowed.get('shotOrigin')) in
                 {_historical_zone_key(z) for z in own.get('originZones') or []})]
+    scorer_chain_observation=observe_existing_gate_chain(
+        player['id'], scorer_goal_events, goalie_goal_events,
+        [t['id'] for t in live_teammates])
     source_steps(['Step3','Step10'],[])
     emit('G5',bool(weak and release) and overlap,
          {'shooterZone':release['zone'] if release else None,
@@ -1626,6 +1630,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'mechanismShotTypes':(mechanism or {}).get('observedShotTypes',[]),
           'mechanismGoalTypes':(mechanism or {}).get('ownCreditedGoalShotTypes',[]),
           'mechanismEventLevelAlignmentReviewed':True,
+          'scorerChainResearchObservation':scorer_chain_observation,
           'opposingGoalieHistoricalGoalShotTypesByMatchedOrigin':[
               {'shotOrigin':area,
                'shotTypes':detail.get('officialConcededGoalShotTypeCounts')}
@@ -1771,6 +1776,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     emit('G10',historic_direct,
          {'goalCreditOwned':own,
           'historicalDirectGoalRecipientVerified':historic_direct,
+          'scorerChainResearchObservation':scorer_chain_observation,
           'historicalDirectGoalRecipientVerificationMethod':
               'RECENT_DATED_PBP_BOXSCORE' if sample_goals else
               'FULL_SEASON_GAME_LOG_PLUS_ALL_EDGE_ORIGIN_GOAL_RECONCILIATION'
@@ -1822,6 +1828,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     source_steps(['Step10.5'],rows)
     emit('G10.5',wins is True,
          {'comparisonRows':rows,'allAlternativesScanned':len(rows)==len(rivals),
+          'scorerChainResearchObservation':scorer_chain_observation,
           'noGuessTransfer':True,
           'challengersStoppedBeforeG10_5':{k:v for k,v in sorted(stopped.items())
                                            if k!=str(player['id'])} or None,
@@ -1863,7 +1870,8 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
          source_ids=sorted(set(([shots['sourceUrl']] if receipt(shots) else [])+
              ([player['recentOrigin']['sourceUrl']] if receipt(player.get('recentOrigin')) else []))))
     emit('G12',bool(own and own.get('creditedGoalsVerified') is True and rec is not None),
-         {'ownership':own,'officialGoalsReconciled':bool(rec)},
+         {'ownership':own,'officialGoalsReconciled':bool(rec),
+          'scorerChainResearchObservation':scorer_chain_observation},
          source_ids=sorted(set(x['sourceUrl'] for x in (
              ownership,player.get('gameLog'),player.get('mappedGoals'),
              player.get('officialGoalTotal')) if receipt(x))))
@@ -1937,6 +1945,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
         (exact_matched_lane_goal or edge_full_own_goal_reconciliation))
     emit('G15',finish_corrob,
          {'independentHistoricalGoalFinishingEvidence':finish_corrob,
+          'scorerChainResearchObservation':scorer_chain_observation,
           'goalSourceReconciledToDatedAppearances':bool(rec),
           'separateOfficialShotOriginSource':bool(receipt(player.get('release'))),
           'officialOwnedGoalsInMatchedOrigin':release.get('ownedGoals') if release else None,
@@ -2045,6 +2054,7 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
                      cross_source_resolved),
          {'goalieBranch':goalie_profile['data'].get('goalieId'),
           'counterevidence':cdata,'retainsConflictingSources':True,
+          'scorerChainResearchObservation':scorer_chain_observation,
           'sourceDerivedReviewResolved':cross_source_resolved,
           'eliminatedRivalsIgnoredInRivalReview':g17_live['ignoredEliminatedRivals'] or None,
           'G10_5ResolvedRivalsExcludedFromG17':sorted(g10_5_resolved_rivals) or None},
