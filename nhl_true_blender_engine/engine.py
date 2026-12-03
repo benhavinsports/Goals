@@ -1613,16 +1613,17 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
           'lineupStillRequiresIndependentG6':True},
          eliminate=eligibility in ('OUT','SCRATCHED','INJURED'),
          source_ids=[roster['sourceUrl']] if receipt(roster) else [])
-    g3_reviewed=bool(direction_ok and weak and goalie_profile['data'].get('sample')
-                      and goalie_profile['data'].get('counterevidence'))
+    g3_reviewed=bool(direction_ok and g0_goal_review.get('reviewed') is True)
     emit('G3',g3_reviewed,
-         {'goalieSample':goalie_profile['data'].get('sample'),
-          'goalieWeakZones':weak,
-          'goalieStrengthZones':goalie_profile['data'].get('strengthZones'),
-          'counterevidence':goalie_profile['data'].get('counterevidence'),
-          'opposingGoalieBranchReviewed':direction_ok},
+         {'goalieCreditedGoalEvents':g0_goal_review.get('goalEvents') or [],
+          'goalieCreditedGoalZones':g0_goal_review.get('goalZones') or [],
+          'goalieCreditedGoalEventsReviewed':len(g0_goal_review.get('goalEvents') or []),
+          'goalieHistoricalAppearanceCount':g0_goal_review.get('appearanceCount'),
+          'goalOnlyPbpSource':g0_goal_review.get('sourceUrl'),
+          'opposingGoalieBranchReviewed':direction_ok,
+          'shotMetricsNotUsedForG3':True},
          source_ids=list(filter(None,[goalie_profile['sourceUrl'],
-             goalie_profile['data'].get('goalieProfileSourceUrl')])))
+             g0_goal_review.get('sourceUrl')])))
     # G4 evaluates the player's own dated shot-release mechanism independently
     # of whether EDGE has already supplied a goal-origin route. If a release
     # profile exists, reuse its validated mechanism review. If it does not,
