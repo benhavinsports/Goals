@@ -398,7 +398,15 @@ async def collect_goalie_pbp_fallback(client,con,snapshot,date,stage,max_games=1
                     pid,own_samples,
                     peer_counts=reference_stats if fixed_cohort else None)
                     if pid in target_only else None)
-                if derived and derived["fullySourceComparedAreas"]>0:
+                actual_goal_events=[
+                    event
+                    for area in (derived or {}).get("observedAreas",{}).values()
+                    if isinstance(area,dict)
+                    for event in (area.get("officialConcededGoalEvents") or [])
+                    if isinstance(event,dict) and
+                       event.get("actualCreditedGoalConceded") is True
+                ]
+                if derived and actual_goal_events:
                     # The comparison cohort is stable ONLY when sourced from
                     # the independently collected league-wide pre-slate PBP
                     # set, never from today's projected starter collection.
