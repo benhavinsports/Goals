@@ -27,7 +27,24 @@ jobs:
           mkdir -p site/data
           if [ -d unrestricted/cards ]; then
             latest=$(find unrestricted/cards -maxdepth 1 -name '????-??-??.json' | sort | tail -1)
-            if [ -n "$latest" ]; then cp "$latest" site/data/unrestricted-core.json; fi
+            if [ -n "$latest" ]; then
+              if python - "$latest" <<'PY'
+          import json, sys
+          card=json.load(open(sys.argv[1], encoding="utf-8"))
+          valid=(card.get("engine")=="unrestricted-g0-g10"
+                 and card.get("certified") is True
+                 and card.get("stage") in ("projected","confirmed")
+                 and bool(card.get("run_id"))
+                 and bool(card.get("input_sha256"))
+                 and bool(card.get("core")))
+          raise SystemExit(0 if valid else 1)
+          PY
+              then
+                cp "$latest" site/data/unrestricted-core.json
+              else
+                echo "Refusing to publish legacy, experimental, or uncertified unrestricted card: $latest"
+              fi
+            fi
           fi
           node --check site/app.js
           rm -f site/data/season-history.json
