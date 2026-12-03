@@ -92,6 +92,7 @@ class MultiSourceMechanismTests(unittest.TestCase):
                 "events": [
                     {"playerId": "8470001", "gameId": "2026020156",
                      "eventId": "55", "type": "goal", "shotType": "Wrist",
+                     "scorerPlayerId": "8470001",
                      "sourceType": NHL_SOURCE, "date": "2026-11-12",
                      "sourceUrl": official, "x": 80, "y": 5},
                     {"playerId": "8470001", "gameId": "2026020156",
@@ -107,6 +108,7 @@ class MultiSourceMechanismTests(unittest.TestCase):
         self.assertEqual(len(result["ownCreditedShotTypeGoals"]), 1)
         self.assertEqual(len(result["additionalProviderGoalEventObservations"]), 1)
         self.assertTrue(result["MoneyPuckShotActionsCannotDoubleCountOfficialGoals"])
+        self.assertTrue(result["supported"])
         self.assertEqual(len(result["ownMechanismEvents"]), 2)
 
     def test_mechanism_validation_accepts_both_sources_without_conflating_ids(self):
@@ -160,8 +162,9 @@ class MultiSourceMechanismTests(unittest.TestCase):
             },
         }
         result = shooter_mechanism(player, {"zone": zone}, "2026-11-21")
-        self.assertTrue(result["supported"])
+        self.assertFalse(result["supported"])
         self.assertEqual(result["observedShotTypes"], ["Wrist"])
+        self.assertEqual(result["ownCreditedShotTypeGoals"], [])
         self.assertEqual(result["ownMechanismEvents"][0]["sourceType"], MONEYPUCK_SOURCE)
 
     def test_failed_source_does_not_become_gate_elimination(self):
