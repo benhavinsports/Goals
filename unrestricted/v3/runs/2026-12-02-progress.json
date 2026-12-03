@@ -3,79 +3,372 @@
   "engine": "unrestricted-v3",
   "stage": "PROJECTED",
   "status": "partial_research",
-  "observedAt": "2026-12-02T09:41:55-05:00",
+  "observedAt": "2026-12-02T17:00:00-05:00",
   "schedule": [
     {
+      "gameId": 416,
       "matchup": "TBL@MTL",
       "startET": "19:30"
     },
     {
+      "gameId": 417,
       "matchup": "PIT@STL",
       "startET": "20:00"
     },
     {
+      "gameId": 418,
       "matchup": "WPG@UTA",
       "startET": "21:30"
     }
   ],
+  "methodology": "Frozen unrestricted/v3/SPEC.md only: G0 complete matchup interaction both sides; G1 compare eligible players and competing creation/finishing roles within each matchup; G2 compare all matchup survivors collectively. No odds, shots, attempts, blocks, save percentages, historical goal-count ranking, star bias, invented weights, or legacy logic used as selection evidence. Actual goals and documented scoring sequences may be used as supporting context, not as predetermined selection.",
+  "starter_status_as_of_source_refresh": {
+    "source": "https://hockeyinsights.ca/goalies/",
+    "sourcePublishedAt": "2026-12-02T18:00:00Z",
+    "goalies": [
+      {
+        "team": "TBL",
+        "player": "Andrei Vasilevskiy",
+        "status": "unconfirmed"
+      },
+      {
+        "team": "MTL",
+        "player": "Jacob Fowler",
+        "status": "confirmed"
+      },
+      {
+        "team": "PIT",
+        "player": "Arturs Silovs",
+        "status": "unconfirmed"
+      },
+      {
+        "team": "STL",
+        "player": "Joel Hofer",
+        "status": "probable"
+      },
+      {
+        "team": "WPG",
+        "player": "Stuart Skinner",
+        "status": "probable"
+      },
+      {
+        "team": "UTA",
+        "player": "Karel Vejmelka",
+        "status": "probable"
+      }
+    ],
+    "note": "Do not treat NHL.com's projected goalie ordering as confirmation. Recheck starters before each puck drop."
+  },
   "sources": [
     {
-      "url": "https://www.nhl.com/schedule/2026-12-02",
-      "limitation": "page shell only; official API inaccessible"
+      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "publishedAt": "2026-12-02",
+      "purpose": "Official NHL projected lines, goalies, scratches, injuries, and game-time decisions for all six teams."
     },
     {
-      "url": "https://nhlfantasydata.com/",
-      "updated": "2026-12-02T09:08:00-05:00"
+      "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-2-2026",
+      "publishedAt": "2026-12-02",
+      "purpose": "Official injury and game-time status updates."
     },
     {
-      "url": "https://www.koogasports.com/starting-goalies/2026-12-02",
-      "updated": "2026-12-02T03:24:00-05:00"
+      "url": "https://hockeyinsights.ca/goalies/",
+      "publishedAt": "2026-12-02T18:00:00Z",
+      "purpose": "Starter status board; distinguishes confirmed, probable and unconfirmed."
     },
     {
-      "url": "https://daily.hockey/starting-goalies/2026-12-02"
+      "url": "https://hockeyinsights.ca/film-room/",
+      "purpose": "NHL tracking-based goal replays since 2023-24; goal-only sequences, passes, rushes, rebounds, screens and goalie movement. Public page explains limits."
+    },
+    {
+      "url": "https://www.nhl.com/news/tampa-bay-lightning-florida-panthers-game-recap-november-28-2026",
+      "publishedAt": "2026-11-29",
+      "purpose": "Tampa actual scoring events: Goncalves deflection; O'Reilly wrist finish after Point recovery/transition; goalie conceded Verhaeghe one-timer after Bennett turnover."
+    },
+    {
+      "url": "https://www.nhl.com/news/st-louis-blues-pittsburgh-penguins-game-recap-november-19-2026",
+      "publishedAt": "2026-11-20",
+      "purpose": "Actual goalie-specific events: Silovs conceded Holloway crease deflection and Snuggerud rebound/above-crease wrist finishes; Hofer conceded Rakell redirection. Empty-net goal excluded."
+    },
+    {
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020350.HTM",
+      "publishedAt": "2026-11-20",
+      "purpose": "Official scoring summary for Nov 19 PIT-STL; confirms goal scorers, goalie assignments, and empty-net status."
+    },
+    {
+      "url": "https://www.nhl.com/news/utah-mammoth-winnipeg-jets-game-recap-november-23-2026",
+      "publishedAt": "2026-11-24",
+      "purpose": "Actual scoring in UTA-WPG; confirms Vilardi hat trick occurred against Cossa, not Vejmelka, and Skinner was WPG goalie."
+    },
+    {
+      "url": "https://www.nhl.com/scores/htmlreports/20262027/GS020382.HTM",
+      "publishedAt": "2026-11-24",
+      "purpose": "Official scoring summary for Nov 23 UTA-WPG; confirms Peeke and Crouse scored against Skinner; Utah's netminder was Cossa."
+    },
+    {
+      "url": "https://www.nhl.com/news/montreal-canadiens-utah-mammoth-game-recap-november-30-2026",
+      "publishedAt": "2026-12-01",
+      "purpose": "Actual Trocheck OT goal against Fowler: Guenther rebound recovered and passed laterally to Trocheck for one-timer; Vejmelka shut out Montreal."
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-2-2026",
+      "publishedAt": "2026-12-02",
+      "purpose": "Official current scoring context and injuries; Guentzel's four goals in six-game point streak; team standings and matchup notes."
+    },
+    {
+      "url": "https://www.nhl.com/blues/news/projected-lineup-dec-2-vs-pittsburgh",
+      "publishedAt": "2026-12-02",
+      "purpose": "Official Blues lineup update; Snuggerud returns, Buchnevich remains a possibility after morning incident."
     }
   ],
   "matchups": [
     {
       "matchup": "TBL@MTL",
-      "G0": "Vasilevskiy recent .940 over five starts; Montreal Fowler versus Dobes uncertainty materially changes Tampa route. Montreal faces a goalie in better recent form; Tampa personnel and defensive interaction not fully verified.",
-      "G1": "Guentzel recent four goals in six-game point streak; Matheson recent assists indicate creation but do not exclude his finishing. Point and other Tampa finishers require current deployment and goal mechanism comparison; Montreal pool incomplete."
+      "startET": "19:30",
+      "G0": "Both directions retained. TBL attacks confirmed Jacob Fowler; Montreal attacks projected/unconfirmed Andrei Vasilevskiy. Official NHL lineup: TBL Point-Guentzel-Cirelli (Cirelli game-time decision), Mikheyev-Gourde-Girgensons, James-O'Reilly-Goncalves, Viel-Mercuri-Sabourin; D pairs D'Astous-Carlson, McDonagh-Crozier, Lilleberg-Moser. TBL unavailable: Kucherov, Hagel, Hedman, Cernak, Holmberg, Geekie. MTL lines: Newhook-Suzuki-Demidov, Caufield-Larkin-Slafkovsky, Texier-Danault-Evans, Xhekaj-Kapanen-Anderson; Anderson returns; Matheson/Guhle not ready. Direct goal context: Slafkovsky has documented prior goals against Vasilevskiy (goalie matchup record); do not assume Vasilevskiy starts. Fowler's recent 41 goals-against dataset has no Tampa player on the published 3+ goals list; that is not proof no Tampa player has scored on him. Tampa's Nov 28 actual goals: Goncalves deflection of Guentzel point shot; O'Reilly wrist finish from left circle after Point recovered a failed clear. Montreal's Nov 30 game was shut out by Vejmelka; not evidence of a goalie weakness. Need actual player-level event comparison across all eligible forwards and confirmation of Vasilevskiy/Cirelli.",
+      "G1": "Compared the full projected forward groups, not just top line. Tampa goal-event candidates from recent official recaps: Guentzel (two goals Nov 27 vs OTT; assist on Goncalves Nov 28), Goncalves (deflection Nov 28), O'Reilly (transition/wrist finish Nov 28), Point (created O'Reilly goal), plus Mikheyev, Gourde, Girgensons and Cirelli if cleared. Montreal current group: Newhook, Suzuki, Demidov, Caufield, Larkin, Slafkovsky, Texier, Danault, Evans, Xhekaj, Kapanen, Anderson. Actual goal examples: Slafkovsky and Suzuki scored Nov 28 vs VGK; Newhook, Suzuki and Evans have documented prior scoring events in November; Anderson returns after eight games. This is not yet a complete individual event-by-event comparison; no matchup survivor declared.",
+      "evaluated_players": [
+        "Anthony Cirelli",
+        "Brayden Point",
+        "Jake Guentzel",
+        "Ilya Mikheyev",
+        "Yanni Gourde",
+        "Zemgus Girgensons",
+        "Dominic James",
+        "Sam O'Reilly",
+        "Gage Goncalves",
+        "Jeffrey Viel",
+        "Lucas Mercuri",
+        "Scott Sabourin",
+        "Alex Newhook",
+        "Nick Suzuki",
+        "Ivan Demidov",
+        "Cole Caufield",
+        "Dylan Larkin",
+        "Juraj Slafkovsky",
+        "Alexandre Texier",
+        "Phillip Danault",
+        "Jake Evans",
+        "Florian Xhekaj",
+        "Oliver Kapanen",
+        "Josh Anderson",
+        "Lane Hutson",
+        "David Reinbacher",
+        "Adam Engstrom",
+        "Noah Dobson",
+        "Arber Xhekaj",
+        "Alexandre Carrier"
+      ]
     },
     {
       "matchup": "PIT@STL",
-      "G0": "Silovs .868 season versus Hofer .919; Pittsburgh faces stronger season goalie but Hofer recent .899 and St Louis allows more shots. Both sides remain eligible; defensive mechanisms unverified.",
-      "G1": "Buchnevich and Snuggerud each four recent goals, latter across four-game streak; Thomas/Holloway/Neighbours projected together, Pittsburgh Rakell/Crosby/Rust projected together. Need actual goal mechanisms and depth/defense comparisons."
+      "startET": "20:00",
+      "G0": "Both directions retained. PIT attacks probable Joel Hofer; STL attacks unconfirmed Arturs Silovs. Official NHL projected lines: PIT Rakell-Crosby-Rust; Novak-Kindel-Malkin; McGroarty-Lapierre-Koivunen; Dewar-Lizotte-Calvert. STL Neighbours-Thomas-Snuggerud; Holloway-McTavish-McMichael; Kaskimaki-Buchnevich/Buchnevich status uncertain-Berggren; Toropchenko-Suter-Dvorsky. Snuggerud activated and expected back; Buchnevich a possibility after morning skate incident. Direct event evidence from Nov 19: Silovs conceded Holloway's crease-area skate deflection and Snuggerud's rebound wrist finish plus another Snuggerud wrist finish above the crease after a pass from Thomas below goal line; Holloway's empty-net goal excluded. Hofer conceded Rakell's first-period redirection from a point shot; Rakell's second goal was with Silovs pulled and is excluded from goalie vulnerability. Hofer also has historical direct goals-against from current PIT finisher Rust, but this is supporting context only. Need refresh both starters and Buchnevich.",
+      "G1": "Compared all projected PIT forwards and STL forwards, including depth roles. Direct event candidates: Rakell (redirection against Hofer Nov 19; second empty-net goal excluded), Rust (documented historical goals against Hofer; top shot type wrist in goalie shooter record), Crosby (assisted Rakell's later empty-net goal, not a goalie-concession event), Malkin/Novak/Kindel remain competing finishers. STL: Snuggerud (two goalie-concession goals vs Silovs: rebound wrist and above-crease wrist off pass), Holloway (crease-area skate deflection; empty-net goal excluded), Thomas (creation/assist route), Neighbours (assist/low-zone involvement), Buchnevich (availability uncertain), Dvorsky and remaining forwards. Individual comparison incomplete; no survivor declared.",
+      "evaluated_players": [
+        "Rickard Rakell",
+        "Sidney Crosby",
+        "Bryan Rust",
+        "Tommy Novak",
+        "Ben Kindel",
+        "Evgeni Malkin",
+        "Rutger McGroarty",
+        "Hendrix Lapierre",
+        "Ville Koivunen",
+        "Connor Dewar",
+        "Blake Lizotte",
+        "Atley Calvert",
+        "Trevor van Riemsdyk",
+        "Erik Karlsson",
+        "Samuel Girard",
+        "Kaedan Korczak",
+        "Spencer Stastney",
+        "Kris Letang",
+        "Jake Neighbours",
+        "Robert Thomas",
+        "Jimmy Snuggerud",
+        "Dylan Holloway",
+        "Mason McTavish",
+        "Connor McMichael",
+        "Aleksanteri Kaskimaki",
+        "Pavel Buchnevich",
+        "Jonatan Berggren",
+        "Alexey Toropchenko",
+        "Pius Suter",
+        "Dalibor Dvorsky",
+        "Philip Broberg",
+        "Logan Mailloux",
+        "Justin Barron",
+        "Colton Parayko",
+        "Cam Fowler",
+        "Brandon Carlo"
+      ]
     },
     {
       "matchup": "WPG@UTA",
-      "G0": "Skinner .889 season and .914 last five; Utah starter Vejmelka or Cossa, latter .873 season. Winnipeg and Utah both have plausible scoring routes; no confirmed starters or defensive mechanism evidence.",
-      "G1": "Cooley four goals and six assists in seven-game streak; Guenther one goal and four assists in four-game streak; Sergachev one goal and three assists in three-game streak. Winnipeg Connor/Scheifele/Vilardi projected together; compare actual finishing and remaining skaters."
+      "startET": "21:30",
+      "G0": "Both directions retained. WPG attacks probable Karel Vejmelka; UTA attacks probable Stuart Skinner. Official NHL projected lines: WPG Connor-Scheifele-Vilardi; Perfetti-Barron-Mercer; Iafallo-Lowry-Bjorck; Koepke-Yager-Bauer. UTA Keller-Trocheck-Crouse; Lee-Cooley-Guenther; McBain-Hayton-But; O'Brien-Stenlund-Borikov. WPG out: Bjugstad, Namestnikov, DeMelo, Rosen; Rosen/Namestnikov will not play. UTA out: Sergachev, Schmaltz, Nate Schmidt, Marino, Carcone, Lamoureux; Cooley/But game-time decisions. Actual UTA goals against Skinner on Nov 23: Andrew Peeke and Lawson Crouse; official scoring sheet confirms Skinner in WPG net. Crucial correction: Winnipeg's three Vilardi goals in that game were against Sebastian Cossa, not Vejmelka, so they cannot be used as Vejmelka concession evidence. Utah's Nov 30 Trocheck goal was against Jacob Fowler: Guenther rebound, lateral pass, Trocheck one-timer; it is an attacker finishing example, not a Skinner concession. Vejmelka shut out MTL Nov 30. Need actual Vejmelka-goalie-specific scoring events against WPG; none established in this pass.",
+      "G1": "WPG candidate pool includes Connor, Scheifele, Vilardi, Perfetti, Barron, Mercer, Iafallo, Lowry, Bjorck, Koepke, Yager, Bauer plus defensemen Morrissey, Salomonsson, Samberg, Pionk, Ferraro, Thrun. Vilardi's Nov 23 hat trick is real but came against Cossa, not tonight's projected Vejmelka; therefore it is not goalie-specific evidence for this matchup. UTA candidate pool includes Keller, Trocheck, Crouse, Lee, Cooley, Guenther, McBain, Hayton, But, O'Brien, Stenlund, Borikov plus defensemen Simashev, Weegar, Jones, Peeke, DeSimone, Biber. Direct scoring events against Skinner: Crouse and Peeke Nov 23; direct sequence details need event-level extraction. Trocheck's Nov30 rebound-to-lateral-pass finish against Fowler is current finishing context. Cooley/But availability unresolved. Full comparison incomplete; no survivor declared.",
+      "evaluated_players": [
+        "Kyle Connor",
+        "Mark Scheifele",
+        "Gabriel Vilardi",
+        "Cole Perfetti",
+        "Morgan Barron",
+        "Dawson Mercer",
+        "Alex Iafallo",
+        "Adam Lowry",
+        "Viggo Bjorck",
+        "Cole Koepke",
+        "Brayden Yager",
+        "Tyrel Bauer",
+        "Josh Morrissey",
+        "Elias Salomonsson",
+        "Dylan Samberg",
+        "Neal Pionk",
+        "Mario Ferraro",
+        "Henry Thrun",
+        "Clayton Keller",
+        "Vincent Trocheck",
+        "Lawson Crouse",
+        "Anders Lee",
+        "Logan Cooley",
+        "Dylan Guenther",
+        "Jack McBain",
+        "Barrett Hayton",
+        "Daniil But",
+        "Liam O'Brien",
+        "Kevin Stenlund",
+        "Yegor Borikov",
+        "Dmitri Simashev",
+        "Mackenzie Weegar",
+        "Zac Jones",
+        "Andrew Peeke",
+        "Nick DeSimone",
+        "Gregor Biber"
+      ]
     }
   ],
   "survivors": [],
   "evaluated_players": [
+    "Anthony Cirelli",
+    "Brayden Point",
     "Jake Guentzel",
-    "Mike Matheson",
-    "Pavel Buchnevich",
-    "Jimmy Snuggerud",
-    "Robert Thomas",
-    "Dylan Holloway",
-    "Jake Neighbours",
+    "Ilya Mikheyev",
+    "Yanni Gourde",
+    "Zemgus Girgensons",
+    "Dominic James",
+    "Sam O'Reilly",
+    "Gage Goncalves",
+    "Jeffrey Viel",
+    "Lucas Mercuri",
+    "Scott Sabourin",
+    "Alex Newhook",
+    "Nick Suzuki",
+    "Ivan Demidov",
+    "Cole Caufield",
+    "Dylan Larkin",
+    "Juraj Slafkovsky",
+    "Alexandre Texier",
+    "Phillip Danault",
+    "Jake Evans",
+    "Florian Xhekaj",
+    "Oliver Kapanen",
+    "Josh Anderson",
+    "Lane Hutson",
+    "David Reinbacher",
+    "Adam Engstrom",
+    "Noah Dobson",
+    "Arber Xhekaj",
+    "Alexandre Carrier",
     "Rickard Rakell",
     "Sidney Crosby",
     "Bryan Rust",
-    "Logan Cooley",
-    "Dylan Guenther",
-    "Mikhail Sergachev",
+    "Tommy Novak",
+    "Ben Kindel",
+    "Evgeni Malkin",
+    "Rutger McGroarty",
+    "Hendrix Lapierre",
+    "Ville Koivunen",
+    "Connor Dewar",
+    "Blake Lizotte",
+    "Atley Calvert",
+    "Trevor van Riemsdyk",
+    "Erik Karlsson",
+    "Samuel Girard",
+    "Kaedan Korczak",
+    "Spencer Stastney",
+    "Kris Letang",
+    "Jake Neighbours",
+    "Robert Thomas",
+    "Jimmy Snuggerud",
+    "Dylan Holloway",
+    "Mason McTavish",
+    "Connor McMichael",
+    "Aleksanteri Kaskimaki",
+    "Pavel Buchnevich",
+    "Jonatan Berggren",
+    "Alexey Toropchenko",
+    "Pius Suter",
+    "Dalibor Dvorsky",
+    "Philip Broberg",
+    "Logan Mailloux",
+    "Justin Barron",
+    "Colton Parayko",
+    "Cam Fowler",
+    "Brandon Carlo",
     "Kyle Connor",
     "Mark Scheifele",
-    "Gabriel Vilardi"
+    "Gabriel Vilardi",
+    "Cole Perfetti",
+    "Morgan Barron",
+    "Dawson Mercer",
+    "Alex Iafallo",
+    "Adam Lowry",
+    "Viggo Bjorck",
+    "Cole Koepke",
+    "Brayden Yager",
+    "Tyrel Bauer",
+    "Josh Morrissey",
+    "Elias Salomonsson",
+    "Dylan Samberg",
+    "Neal Pionk",
+    "Mario Ferraro",
+    "Henry Thrun",
+    "Clayton Keller",
+    "Vincent Trocheck",
+    "Lawson Crouse",
+    "Anders Lee",
+    "Logan Cooley",
+    "Dylan Guenther",
+    "Jack McBain",
+    "Barrett Hayton",
+    "Daniil But",
+    "Liam O'Brien",
+    "Kevin Stenlund",
+    "Yegor Borikov",
+    "Dmitri Simashev",
+    "Mackenzie Weegar",
+    "Zac Jones",
+    "Andrew Peeke",
+    "Nick DeSimone",
+    "Gregor Biber"
   ],
   "unfinished_matchups": [
     "TBL@MTL",
     "PIT@STL",
     "WPG@UTA"
   ],
-  "G2": "No defensible completed matchup survivors yet; no card issued.",
-  "grade": null
+  "G2": "Not completed. No matchup survivors have passed a full G1 comparison across every eligible player, so no defensible collective Core 3 can be issued yet. Do not substitute historical goal totals, reputation, shot volume, goalie save percentage or partial-name lists. Resume with remaining player-by-player goal-event comparisons and pre-puck starter/availability refresh.",
+  "grade": null,
+  "audit": {
+    "prior_progress_correction": "Supersedes the 09:41 ET draft. It used goalie save percentages and incomplete lineups as selection inputs; those are not used here. Prior assertions that every goalie starter was confirmed are incorrect.",
+    "limitations": [
+      "The public Film Room exposes goal-only NHL tracking and scoring-play categories, but the searchable page does not expose a complete downloadable, goalie-by-goalie event table with every goal-mouth entry coordinate for this run.",
+      "The goalie shooter boards show direct historical scorer-goalie goal records and dominant shot type, but are not used as rankings or as a substitute for inspecting every goal event.",
+      "Starter statuses remain mixed: only Fowler is marked confirmed by the goalie board; other starters are unconfirmed or probable.",
+      "Cirelli, Buchnevich, Cooley and But have unresolved game-time/availability notes."
+    ],
+    "coreIssued": false,
+    "cardSaved": false
+  }
 }
