@@ -1674,34 +1674,43 @@ def evaluate_skater(game, attack_team, player, teammates, goalie_profile, stage,
     coverage_data=evidence_data(coverage)
     # G9 independently reviews team defensive coverage of this scored-goal
     # origin, without inheriting G5's verdict or reusing shot volume as goals.
-    zone_concession=(coverage_data.get('zoneConcessions') or {}).get(
-        release['zone']) if coverage_data and release else None
-    match=bool(receipt(coverage) and release and
-        isinstance(zone_concession,dict) and
-        zone_concession.get('independentGoalConcessionReview') is True and
-        release['zone'] not in coverage_data.get('redStrongZones',[]))
+    # G9 uses the player's OWN credited-goal origin zones, then checks
+    # independently sourced opponent goals conceded in those same zones.
+    # NHL EDGE shot-only release zones cannot create a positive match or veto.
+    scorer_goal_zones=set()
+    for event in (mechanism or {}).get('ownCreditedShotTypeGoals') or []:
+        for origin in event.get('originZones') or []:
+            scorer_goal_zones.add(_historical_zone_key(origin))
+    all_zone_concessions=(coverage_data.get('zoneConcessions') or {}) if coverage_data else {}
+    matched_goal_concessions=[
+        {'zone':area,'evidence':detail}
+        for area,detail in all_zone_concessions.items()
+        if _historical_zone_key(area) in scorer_goal_zones and
+           isinstance(detail,dict) and
+           detail.get('independentGoalConcessionReview') is True and
+           'GOALS_AGAINST_PEER' in (detail.get('positiveConcessionBases') or [])
+    ]
+    match=bool(receipt(coverage) and scorer_goal_zones and matched_goal_concessions)
     g9_sources=sorted(set(
         ([coverage['sourceUrl']] if receipt(coverage) else [])+
         [u for u in ((coverage_data or {}).get('sourceUrls') or [])
-         if isinstance(u,str) and u.startswith('https://')]))
+         if isinstance(u,str) and u.startswith('https://')]+
+        list((mechanism or {}).get('sourceIds') or [])))
     source_steps(['Step8'],[])
-    emit('G9',match,{'shooterZone':release['zone'] if release else None,
-                   'greenTarget':coverage_data.get('greenWeakZones',[]) if coverage_data else None,
-                   'redAvoid':coverage_data.get('redStrongZones',[]) if coverage_data else None,
+    emit('G9',match,{'scorerCreditedGoalZones':sorted(scorer_goal_zones),
+                   'matchedCreditedGoalConcessions':matched_goal_concessions,
                    'coverageSourceType':coverage_data.get('sourceType') if coverage_data else None,
                    'coverageComparison':coverage_data.get('comparison') if coverage_data else None,
-                   'zoneConcessionEvidence':zone_concession,
                    'independentDefensiveCoverageReviewed':bool(
-                       receipt(coverage) and isinstance(zone_concession,dict)),
+                       receipt(coverage) and isinstance(all_zone_concessions,dict)),
                    'defensiveGoalConcessionsActuallyReviewed':bool(
-                       isinstance(zone_concession,dict) and
-                       zone_concession.get('independentGoalConcessionReview') is True),
-                   'goalieGoalZoneAlignmentFromG5':bool(overlap),
+                       any(isinstance(v,dict) and
+                           v.get('independentGoalConcessionReview') is True
+                           for v in all_zone_concessions.values())),
+                   'goalZoneConcessionSupported':match,
                    'shotVolumeNotGoalScoringVeto':True,
-                   'lowShotVolumeNotStrengthEvidence':bool(
-                       coverage_data and coverage_data.get(
-                           'lowShotVolumeIsNotEvidenceOfDefensiveStrength') is True)},
-         eliminate=bool(coverage_data and release and release['zone'] in coverage_data.get('redStrongZones',[])),
+                   'lowShotVolumeNotStrengthEvidence':True},
+         eliminate=False,
          source_ids=g9_sources)
     ownership=player.get('finishOwnership');own=evidence_data(ownership)
     # G10 proves historical OWN goal credit. It cannot certify that this
