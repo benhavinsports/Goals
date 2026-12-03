@@ -53,6 +53,54 @@ class GoalOnlyRecurrenceTests(unittest.TestCase):
             "G11_NO_DATED_CREDITED_GOAL_CONTINUATION_IN_SELECTED_ROUTE", gaps
         )
 
+    def test_g5_shot_overlap_cannot_pass_without_credited_goal_match(self):
+        gaps = audit_gate(
+            "G5",
+            {"goalieAlignedOwnRoutes": ["LOW_SLOT"],
+             "weakZones": {"LOW_SLOT": {"shotsAgainst": 80}},
+             "shooterZone": "LOW_SLOT",
+             "selectedRouteCreditedGoals": 2},
+            SOURCE, "PROJECTED",
+        )
+        self.assertIn("G5_NO_MATCHED_CREDITED_SCORER_AND_GOALIE_GOAL_EVENTS", gaps)
+
+    def test_g5_credited_goal_to_credited_goal_match_passes(self):
+        gaps = audit_gate(
+            "G5",
+            {"historicalGoalTypeToGoalieConcessionMatchFound": True,
+             "shooterGoalEventsReviewed": 2,
+             "goalieConcededGoalEventsReviewed": 4,
+             "creditedGoalToCreditedGoalMatches": [{"scorerGoalEventId": 12}],
+             "shotMetricsCannotPassOrEliminateG5": True},
+            SOURCE, "PROJECTED",
+        )
+        self.assertFalse(any(x.startswith("G5_") for x in gaps))
+
+    def test_g9_shot_zone_overlap_cannot_pass_without_goal_concession(self):
+        gaps = audit_gate(
+            "G9",
+            {"independentDefensiveCoverageReviewed": True,
+             "defensiveGoalConcessionsActuallyReviewed": True,
+             "shooterZone": "LOW_SLOT",
+             "redAvoid": [],
+             "shotVolumeNotGoalScoringVeto": True},
+            SOURCE, "PROJECTED",
+        )
+        self.assertIn("G9_NO_MATCHED_CREDITED_SCORER_AND_DEFENSE_GOAL_ZONES", gaps)
+
+    def test_g9_requires_scorer_and_defense_credited_goal_zone_match(self):
+        gaps = audit_gate(
+            "G9",
+            {"independentDefensiveCoverageReviewed": True,
+             "defensiveGoalConcessionsActuallyReviewed": True,
+             "goalZoneConcessionSupported": True,
+             "scorerCreditedGoalZones": ["LOW_SLOT"],
+             "matchedCreditedGoalConcessions": [{"zone": "Low Slot"}],
+             "shotVolumeNotGoalScoringVeto": True},
+            SOURCE, "PROJECTED",
+        )
+        self.assertFalse(any(x.startswith("G9_") for x in gaps))
+
     def test_g11_requires_recent_credited_goal_in_selected_route(self):
         gaps = audit_gate(
             "G11",
