@@ -105,15 +105,17 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
         need(e.get('neverRankingShortcut') is True and
              ('neutralWhenAbsent' in e),'G8_NEUTRAL_REVIEW_NOT_RECORDED')
     elif gate=='G9':
-        # G9 is independent opponent defensive context, not another scorer
-        # qualification based on attempts/on-net volume. G5 already owns the
-        # scorer's credited-goal origin vs goalie conceded-goal origin.
+        # G9 requires the scorer's own credited-goal origin to overlap an
+        # independently observed opponent credited-goal concession zone.
         need(e.get('independentDefensiveCoverageReviewed') is True and
              e.get('defensiveGoalConcessionsActuallyReviewed') is True and
+             e.get('goalZoneConcessionSupported') is True and
+             isinstance(e.get('scorerCreditedGoalZones'),list) and
+             bool(e.get('scorerCreditedGoalZones')) and
+             isinstance(e.get('matchedCreditedGoalConcessions'),list) and
+             bool(e.get('matchedCreditedGoalConcessions')) and
              e.get('shotVolumeNotGoalScoringVeto') is True,
-             'G9_DEFENSIVE_GOAL_CONCESSIONS_NOT_REVIEWED')
-        need(e.get('shooterZone') not in (e.get('redAvoid') or []),
-             'G9_POSITIVE_DEFENSIVE_COUNTEREVIDENCE')
+             'G9_NO_MATCHED_CREDITED_SCORER_AND_DEFENSE_GOAL_ZONES')
     elif gate=='G10':
         need(e.get('historicalDirectGoalRecipientVerified') is True and
              e.get('futureNotAssistOrFeederProven') is False,
