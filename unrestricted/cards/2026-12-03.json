@@ -4,7 +4,7 @@
   "stage": "PROJECTED",
   "status": "projected",
   "verified": false,
-  "publishedAt": "2026-12-03T10:45:00-05:00",
+  "publishedAt": "2026-12-03T10:11:00-05:00",
   "core": [
     {
       "player": "Leon Draisaitl",
@@ -231,37 +231,37 @@
     {
       "url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026",
       "publishedAt": "2026-12-03",
-      "retrievedAt": "2026-12-03T10:45:00-05:00",
+      "retrievedAt": "2026-12-03T10:11:00-05:00",
       "purpose": "Official 12-game schedule and current-day team context."
     },
     {
       "url": "https://fantasyteamadvice.com/nhl/starting-lineups",
       "publishedAt": "2026-12-03T10:00:00-05:00",
-      "retrievedAt": "2026-12-03T10:45:00-05:00",
+      "retrievedAt": "2026-12-03T10:11:00-05:00",
       "purpose": "Same-day projected active player pools, lines, PP units, injury tags and goalie labels; 1 confirmed, 18 expected, 5 not posted."
     },
     {
       "url": "https://daily.hockey/starting-goalies/2026-12-03",
       "publishedAt": "2026-12-03",
-      "retrievedAt": "2026-12-03T10:45:00-05:00",
+      "retrievedAt": "2026-12-03T10:11:00-05:00",
       "purpose": "Current goalie identity/status cross-check across all 12 games; only likely/leaning labels used, not goalie performance metrics."
     },
     {
       "url": "https://pucksandstats.com/stats/skaters/goals/",
       "publishedAt": "2026-12-03T00:33:00-05:00",
-      "retrievedAt": "2026-12-03T10:45:00-05:00",
+      "retrievedAt": "2026-12-03T10:11:00-05:00",
       "purpose": "Actual 2026-27 goal totals through Dec 2; only goal totals were considered."
     },
     {
       "url": "https://www.nhl.com/news/nhl-status-report-news-and-notes-december-2-2026",
       "publishedAt": "2026-12-03",
-      "retrievedAt": "2026-12-03T10:45:00-05:00",
+      "retrievedAt": "2026-12-03T10:11:00-05:00",
       "purpose": "Injury and availability cross-check."
     },
     {
       "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
       "publishedAt": "2026-12-02",
-      "retrievedAt": "2026-12-03T10:45:00-05:00",
+      "retrievedAt": "2026-12-03T10:11:00-05:00",
       "purpose": "NHL's latest published lineup article was dated Dec 2; used only as secondary background, not as Dec 3 confirmation."
     }
   ],
