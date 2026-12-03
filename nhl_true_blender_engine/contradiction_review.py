@@ -91,10 +91,11 @@ def review_all_candidates(con,snapshot,date,stage,selected_directions=None,
                     goal_zones=set(goal_review.get("goalZones") or [])
                     route=player_releases(variant)
                     zone=route.get("zone") if route and receipt(variant.get("release")) else None
-                    zone_match=bool(zone and zone in goal_zones)
+                    zone_match=bool(zone and str(zone).casefold().replace('_',' ').strip() in
+                                  {str(z).casefold().replace('_',' ').strip() for z in goal_zones})
                     if zone_match:
                         branch_ok,branch_rows=challenger_proof(
-                            variant,rivals,goal_zones,g9_green,
+                            variant,rivals,goal_zones,None,
                             opponent_coverage=defending)
                     else:
                         branch_ok,branch_rows=False,[]
