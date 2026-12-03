@@ -1,0 +1,60 @@
+name: Isolated December 3 Blender execution
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/live-execution-request.json'
+      - '.github/workflows/live-execution.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: isolated-nhl-live-execution
+  cancel-in-progress: false
+jobs:
+  execute-both-engines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read requested slate
+        id: request
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import date
+          p=json.load(open('.github/live-execution-request.json'))
+          if set(p)-{'date','mode','requestId'} or p.get('mode')!='projected':
+              raise SystemExit('Only an explicitly dated projected run is permitted')
+          date.fromisoformat(p['date'])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('date='+p['date']+'\\n')
+          PY
+      - name: Install source collection dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install -r nhl_true_blender_engine/requirements.txt
+      - name: Execute original G0-G18 plus overlay independently
+        run: |
+          python run_true_blender.py --date "${{ steps.request.outputs.date }}" --mode projected 2>&1 | tee original-engine.log
+      - name: Execute unrestricted G0-G10 independently
+        run: |
+          mkdir -p isolated-results
+          python -m unrestricted.run_from_nhl "${{ steps.request.outputs.date }}" --mode projected --lookback 1 --output "isolated-results/unrestricted-${{ steps.request.outputs.date }}-projected.json" 2>&1 | tee unrestricted-engine.log
+      - name: Preserve both execution receipts without publishing or changing saved cards
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-blender-isolated-${{ steps.request.outputs.date }}-${{ github.run_id }}
+          path: |
+            original-engine.log
+            unrestricted-engine.log
+            runs/true_blender_${{ steps.request.outputs.date }}_projected.json
+            state/site_runs/
+            isolated-results/
+          if-no-files-found: warn
+          retention-days: 30
