@@ -39,7 +39,15 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
         need(bool(sources),'NO_SOURCE_ATTRIBUTION')
     if gate=='G0':
         need(e.get('directionSelectedBeforeSkaters') is True,'G0_DIRECTION_NOT_PROVED')
-        need(bool(e.get('targetGoalie')) and bool(e.get('weakZones')),'G0_GOALIE_WEAKNESS_NOT_PROVED')
+        need(bool(e.get('targetGoalie')) and
+             type(e.get('goalieCreditedGoalEventsReviewed')) is int and
+             e['goalieCreditedGoalEventsReviewed']>0 and
+             type(e.get('goalieHistoricalAppearanceCount')) is int and
+             e['goalieHistoricalAppearanceCount']>0 and
+             isinstance(e.get('goalOnlyPbpSource'),str) and
+             e['goalOnlyPbpSource'].startswith('https://api-web.nhle.com/'),
+             'G0_GOALIE_CREDITED_GOAL_HISTORY_NOT_PROVED')
+        need(e.get('shotMetricsNotUsedForG0') is True,'G0_SHOT_METRICS_USED')
         need(e.get('selectedAttacker')==e.get('attacker'),'G0_ATTACK_SIDE_MISMATCH')
         need(e.get('branchStatus') in ('PROJECTED','EXPECTED','CONFIRMED'),'G0_GOALIE_STATUS_UNKNOWN')
     elif gate=='G1':
@@ -63,8 +71,14 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
                  'G2_CURRENT_AVAILABILITY_NOT_SOURCE_VERIFIED')
     elif gate=='G3':
         need(e.get('opposingGoalieBranchReviewed') is True,'G3_GOALIE_BRANCH_NOT_REVIEWED')
-        need(bool(e.get('goalieSample')) and bool(e.get('goalieWeakZones')) and
-             bool(e.get('counterevidence')),'G3_WEAKNESS_AND_COUNTEREVIDENCE_INCOMPLETE')
+        need(isinstance(e.get('goalieCreditedGoalEvents'),list) and
+             bool(e.get('goalieCreditedGoalEvents')) and
+             isinstance(e.get('goalieCreditedGoalZones'),list) and
+             bool(e.get('goalieCreditedGoalZones')) and
+             type(e.get('goalieHistoricalAppearanceCount')) is int and
+             e['goalieHistoricalAppearanceCount']>0 and
+             e.get('shotMetricsNotUsedForG3') is True,
+             'G3_GOALIE_CREDITED_GOAL_CONCESSIONS_NOT_REVIEWED')
     elif gate=='G4':
         own=e.get('ownRelease') or {}
         need(bool(e.get('archetype')) and bool(own.get('zone')),'G4_OWN_RELEASE_MISSING')
