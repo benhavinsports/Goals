@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-03",
+  "engine": "original-g0-g18-plus-overlay_and_unrestricted-g0-g10",
+  "stage": "PROJECTED",
+  "status": "EXECUTED_NO_CORE",
+  "asOf": "2026-12-03T19:19:26-05:00",
+  "timezone": "America/New_York",
+  "run": {
+    "githubActionsRunId": 47234981961,
+    "url": "https://github.com/benhavinsports/Goals/actions/runs/47234981961",
+    "artifactId": 15788996775,
+    "artifactUrl": "https://github.com/benhavinsports/Goals/actions/runs/47234981961/artifacts/15788996775",
+    "commit": "9aeeb7b5ba97f7ae2be361dd3b31f08bf17d74c9"
+  },
+  "scheduleSource": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026",
+  "schedule": [
+    {
+      "matchup": "FLA@TOR",
+      "startET": "7:00 PM",
+      "stateAtCutoff": "LIVE_FROZEN"
+    },
+    {
+      "matchup": "NJD@OTT",
+      "startET": "7:00 PM",
+      "stateAtCutoff": "LIVE_FROZEN"
+    },
+    {
+      "matchup": "COL@DET",
+      "startET": "7:00 PM",
+      "stateAtCutoff": "LIVE_FROZEN"
+    },
+    {
+      "matchup": "SJS@NYR",
+      "startET": "7:00 PM",
+      "stateAtCutoff": "LIVE_FROZEN"
+    },
+    {
+      "matchup": "CBJ@CAR",
+      "startET": "7:00 PM",
+      "stateAtCutoff": "LIVE_FROZEN"
+    },
+    {
+      "matchup": "NYI@PHI",
+      "startET": "7:30 PM",
+      "stateAtCutoff": "PREGAME"
+    },
+    {
+      "matchup": "CHI@NSH",
+      "startET": "8:00 PM",
+      "stateAtCutoff": "PREGAME"
+    },
+    {
+      "matchup": "BUF@CGY",
+      "startET": "8:00 PM",
+      "stateAtCutoff": "PREGAME"
+    },
+    {
+      "matchup": "WSH@EDM",
+      "startET": "8:00 PM",
+      "stateAtCutoff": "PREGAME"
+    },
+    {
+      "matchup": "DAL@SEA",
+      "startET": "10:00 PM",
+      "stateAtCutoff": "PREGAME"
+    },
+    {
+      "matchup": "UTA@VGK",
+      "startET": "10:00 PM",
+      "stateAtCutoff": "PREGAME"
+    },
+    {
+      "matchup": "MIN@LAK",
+      "startET": "10:00 PM",
+      "stateAtCutoff": "PREGAME"
+    }
+  ],
+  "original": {
+    "entrypoint": "run_true_blender.py -> nhl_true_blender_engine.engine.execute",
+    "gateOrder": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G7",
+      "G8",
+      "G9",
+      "G10",
+      "G10.5",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16",
+      "G17",
+      "G18"
+    ],
+    "eligibleSkatersResearched": 322,
+    "gateRows": 6454,
+    "goalieDirectionBranchesResearched": 14,
+    "acceptedAttackSideDecisions": 0,
+    "preCoreQualifiedSurvivors": 0,
+    "core": null,
+    "corePublished": false,
+    "unresolvedPregameMatchups": [
+      "NYI@PHI",
+      "CHI@NSH",
+      "BUF@CGY",
+      "WSH@EDM",
+      "DAL@SEA",
+      "UTA@VGK",
+      "MIN@LAK"
+    ],
+    "blocker": "For all seven pregame games, production G0 reported that neither a shared official goalie-peer comparison nor unanimous projected-starter evidence distinguished one attacking direction. NHL EDGE profiles in the artifact are explicitly rink shot-origin data, not goal-mouth concession locations; they were not promoted to a Core."
+  },
+  "unrestricted": {
+    "entrypoint": "unrestricted.run_from_nhl -> unrestricted.run_g0_g10",
+    "runId": "2026-12-03.projected.13de57eb992929706681337a",
+    "inputSha256": "13de57eb992929706681337a65acc5380870fd485d15a3a3c1f48729ef03af32",
+    "evaluatedPlayers": 0,
+    "eligiblePool": [],
+    "core": [],
+    "certified": false,
+    "selectionStatus": "unresolved",
+    "officialCreditedGoalsCaptured": 18,
+    "goalAnnotationsCaptured": 4,
+    "sourcedGameLineups": 2,
+    "projectedLineupErrors": [
+      {
+        "matchup": "NYI@PHI",
+        "reason": "cannot join full projected lineup to exact NHL player IDs"
+      },
+      {
+        "matchup": "CHI@NSH",
+        "reason": "cannot join full projected lineup to exact NHL player IDs"
+      },
+      {
+        "matchup": "BUF@CGY",
+        "reason": "projected skater census incomplete"
+      },
+      {
+        "matchup": "DAL@SEA",
+        "reason": "cannot join full projected lineup to exact NHL player IDs"
+      },
+      {
+        "matchup": "UTA@VGK",
+        "reason": "projected skater census incomplete"
+      }
+    ],
+    "blocker": "The NHL evidence wrapper did not produce an eligible player roster. Its evaluated array and Core array are empty; G9 consequently has zero collective recipients."
+  },
+  "sourceReceipts": [
+    {
+      "url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026",
+      "purpose": "Official full 12-game schedule and slate context"
+    },
+    {
+      "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+      "purpose": "Same-day NHL projected lines, scratches, injuries and listed goalie rotations"
+    },
+    {
+      "url": "https://www.dailyfaceoff.com/starting-goalies/2026-12-03",
+      "purpose": "Dated starter status and independent goalie identity checks"
+    },
+    {
+      "url": "https://www.puckwired.com/analysis/features/nhl-goal-heat-map/",
+      "purpose": "Actual NHL PBP-derived credited-goal concession locations by goalie; source was reviewed but not integrated into the production G0 input contract in this run"
+    }
+  ],
+  "coreIssued": false,
+  "grade": null,
+  "savedCardsChanged": false,
+  "note": "This is an execution audit, not a Core card. No player identity was invented, no started game was reopened, and the existing historical/archival card was not overwritten."
+}
