@@ -1201,6 +1201,95 @@
       "Need goalie route data refreshed through Dec 2 where possible; Puckwired's heat-map page itself says updated Nov 28.",
       "Need current line/availability confirmation for late-game skaters; projected reports differ."
     ],
-    "outcome": "The search materially reduced missing goal-event data. It did not justify a G0 side selection because starting-goalie identities are unresolved and Kokko's lateral target evidence is incomplete. No G1 or G2 selection issued; no card rewritten."
+    "outcome": "The search materially reduced missing goal-event data. It did not justify a G0 side selection because starting-goalie identities are unresolved and Kokko's lateral target evidence is incomplete. No G1 or G2 selection issued; no card rewritten.",
+    "latestStarterRefresh": {
+      "asOf": "2026-12-03T20:56:04-05:00",
+      "games": {
+        "DAL@SEA": {
+          "DAL": {
+            "name": "Jake Oettinger",
+            "status": "expected/unconfirmed",
+            "source": "https://www.edgehalla.com/nhl/starting-goalies/today"
+          },
+          "SEA": {
+            "name": "Nikke Kokko",
+            "status": "likely; starter crease at morning skate",
+            "source": "https://www.dailyfaceoff.com/starting-goalies"
+          },
+          "conflictingSources": [
+            "https://www.koogasports.com/starting-goalies/2026-12-03",
+            "https://www.nhl.com/news/dallas-stars-seattle-kraken-game-preview-december-1-2026"
+          ],
+          "note": "Daily Faceoff's Mike Harrington report says Kokko is in starter's crease. NHL.com Dec 1 projected Oettinger and Daccord. Current sources do not call Oettinger confirmed."
+        },
+        "UTA@VGK": {
+          "UTA": {
+            "name": "Sebastian Cossa",
+            "status": "expected, projected 79-90%",
+            "source": "https://www.edgehalla.com/nhl/starting-goalies/today"
+          },
+          "VGK": {
+            "name": "Carter Hart",
+            "status": "expected, projected 56-72%",
+            "source": "https://www.edgehalla.com/nhl/starting-goalies/today"
+          },
+          "conflictingSources": [
+            "https://www.fantasyteamadvice.com/nhl/starting-lineups",
+            "https://www.breakawaystats.com/nhl/lineups"
+          ],
+          "note": "FantasyTeamAdvice and earlier lineup sources list Hill/Vejmelka; Edgehalla and KOOGA project Cossa/Hart. Neither confirmed."
+        },
+        "MIN@LAK": {
+          "MIN": {
+            "name": "Jesper Wallstedt",
+            "status": "confirmed by beat reporter Joe Smith per BreakawayStats",
+            "source": "https://www.breakawaystats.com/nhl/lineups/wild"
+          },
+          "LAK": {
+            "name": "Darcy Kuemper",
+            "status": "expected; official Kings preview says expected start",
+            "source": "https://www.nhl.com/kings/news/tune-in-kings-versus-wild-december-3"
+          },
+          "conflictingSources": [
+            "https://www.fsroundup.com/nhl/starting-goalies",
+            "https://www.dailyfaceoff.com/starting-goalies"
+          ],
+          "note": "Latest NHL.com Dec 3 projected lineup lists Kuemper/Forsberg; Kings team preview says Kuemper expected. Wallstedt has beat-reporter confirmation."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.nhl.com/news/minnesota-wild-los-angeles-kings-game-preview-december-3-2026",
+          "retrievedAt": "2026-12-03T20:56:04-05:00",
+          "purpose": "Official same-day projected lineups; Wallstedt/Kuemper goalie options."
+        },
+        {
+          "url": "https://www.dailyfaceoff.com/starting-goalies",
+          "retrievedAt": "2026-12-03T20:56:04-05:00",
+          "purpose": "Kokko likely at Seattle starter's crease; Oettinger unconfirmed."
+        },
+        {
+          "url": "https://www.edgehalla.com/nhl/starting-goalies/today",
+          "retrievedAt": "2026-12-03T20:56:04-05:00",
+          "purpose": "Current late-game projections; Cossa/Hart and Wallstedt/Kuemper."
+        },
+        {
+          "url": "https://www.breakawaystats.com/nhl/lineups/wild",
+          "retrievedAt": "2026-12-03T20:56:04-05:00",
+          "purpose": "Joe Smith confirmation for Wallstedt; Kings goalie still unconfirmed."
+        },
+        {
+          "url": "https://www.koogasports.com/starting-goalies/2026-12-03",
+          "retrievedAt": "2026-12-03T20:56:04-05:00",
+          "purpose": "Alternative projections and confidence levels."
+        },
+        {
+          "url": "https://www.fantasyteamadvice.com/nhl/starting-lineups",
+          "retrievedAt": "2026-12-03T20:56:04-05:00",
+          "purpose": "Conflicting UTA/VGK projected starter listing."
+        }
+      ],
+      "conclusion": "Deep search now provides goal-distance/goal-type concession evidence for all plausible late-game goalies except lateral target coordinates for Kokko. Starter identity remains unresolved in DAL@SEA and UTA@VGK; MIN@LAK has Wallstedt reported confirmed and Kuemper expected. Since earlier nine games are frozen, no full-slate Core can be reselected. No partial card issued."
+    }
   }
 }
