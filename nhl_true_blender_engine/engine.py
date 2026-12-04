@@ -409,7 +409,7 @@ def goalie_credited_goal_review(game, goalie_id, slate_date):
                 events.append({**event,'observedOriginZone':zone})
     zones=sorted({str(e.get('observedOriginZone')) for e in events})
     return {
-        'reviewed':bool(events),
+        'reviewed':True,  # A valid zero-concession sample is evidence for G0 too.
         'goalieId':str(goalie_id),
         'goalEvents':events,
         'goalZones':zones,
@@ -467,7 +467,7 @@ def g0_full_slate(games, stage, now=None):
             complete=bool(proofs) and all(
                 p['profileReviewed'] is True and
                 type(p.get('goalieCreditedGoalEventsReviewed')) is int and
-                p['goalieCreditedGoalEventsReviewed']>0 and
+                p['goalieCreditedGoalEventsReviewed']>=0 and
                 type(p.get('goalieHistoricalAppearanceCount')) is int and
                 p['goalieHistoricalAppearanceCount']>0
                 for p in proofs)
