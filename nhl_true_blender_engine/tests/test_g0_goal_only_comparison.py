@@ -81,17 +81,27 @@ class G0GoalOnlyComparisonTests(unittest.TestCase):
         a,b=directions(profile("goalie-a",2),profile("goalie-b",2))
         self.assertIsNone(compare_g0_shared_official_pbp(a,b))
 
-    def test_different_goal_zone_sets_remain_unresolved(self):
+    def test_different_goal_zone_sets_do_not_block_goalie_selection(self):
         a,b=directions(
             profile("goalie-a",2,zones={"LOW_SLOT":2}),
             profile("goalie-b",2,zones={"HIGH_SLOT":2}),
         )
-        self.assertIsNone(compare_g0_shared_official_pbp(a,b))
+        result=compare_g0_shared_official_pbp(a,b)
+        self.assertIsNotNone(result)
+        self.assertEqual(result['attacker'],'FLA')
 
-    def test_unequal_appearance_samples_remain_unresolved(self):
+    def test_unequal_appearance_samples_are_compared_by_rate(self):
         a,b=directions(profile("goalie-a",3,sample_games=10),
                        profile("goalie-b",1,sample_games=9))
-        self.assertIsNone(compare_g0_shared_official_pbp(a,b))
+        result=compare_g0_shared_official_pbp(a,b)
+        self.assertIsNotNone(result)
+        self.assertEqual(result['attacker'],'FLA')
+
+    def test_zero_concessions_is_a_valid_goalie_comparison(self):
+        a,b=directions(profile('goalie-a',1),profile('goalie-b',0))
+        result=compare_g0_shared_official_pbp(a,b)
+        self.assertIsNotNone(result)
+        self.assertEqual(result['attacker'],'FLA')
 
     def test_shot_only_or_uncredited_events_cannot_select_a_side(self):
         a,b=directions(profile("goalie-a",3),profile("goalie-b",1))
