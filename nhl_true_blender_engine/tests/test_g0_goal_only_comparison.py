@@ -65,7 +65,7 @@ class G0GoalOnlyComparisonTests(unittest.TestCase):
         proof=result["g0DecisionProof"]
         self.assertTrue(proof["actualCreditedGoalEventsOnly"])
         self.assertTrue(proof["shotCountsAndSavePercentilesNotUsed"])
-        self.assertEqual(proof["historicalAppearanceCountPerGoalie"],10)
+        self.assertEqual(proof["goalieAHistoricalAppearances"],10)
 
     def test_shot_counts_and_percentiles_cannot_flip_g0(self):
         a1,b1=directions(profile("goalie-a",3),profile("goalie-b",1))
@@ -83,8 +83,8 @@ class G0GoalOnlyComparisonTests(unittest.TestCase):
 
     def test_different_goal_zone_sets_do_not_block_goalie_selection(self):
         a,b=directions(
-            profile("goalie-a",2,zones={"LOW_SLOT":2}),
-            profile("goalie-b",2,zones={"HIGH_SLOT":2}),
+            profile("goalie-a",3,zones={"LOW_SLOT":3}),
+            profile("goalie-b",1,zones={"HIGH_SLOT":1}),
         )
         result=compare_g0_shared_official_pbp(a,b)
         self.assertIsNotNone(result)
