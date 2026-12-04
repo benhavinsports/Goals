@@ -3010,14 +3010,13 @@ def compare_g0_different_weak_origins(a,b):
 
 
 def compare_g0_shared_official_pbp(a,b):
-    """G0 comparison from actual credited goalie-concession events only.
+    """G0 selects the attack side by the exact opposing goalies' credited goals conceded per appearance.
 
-    Both goalie samples must be source-backed, date-locked, and contain the
-    same number of historical appearances. Their sets of observed goal-origin
-    zones must match; a direction wins only when it conceded strictly more
-    credited goals in EVERY shared zone. Shot counts, save percentages,
-    percentiles, expected goals and reputation are not selection inputs.
-    Ties, mixed zone outcomes, unequal samples or missing events stay open.
+    Use only source-verified official credited-goal events against each identified
+    goalie. Compare overall concession rates; do not require identical zone sets
+    or identical sample sizes, and never use shots, save percentages, xG, odds,
+    reputation, or arbitrary weights. A tied rate or missing goalie identity/
+    sample remains unresolved.
     """
     profiles=[x.get('targetGoalies') or [] for x in (a,b)]
     if any(len(x)!=1 for x in profiles):
@@ -3031,113 +3030,91 @@ def compare_g0_shared_official_pbp(a,b):
                for x in (pa,pb)):
         return None
     da,db=pa.get('data') or {},pb.get('data') or {}
-    population=da.get('samplePeerPopulationId')
     goalie_a=str(orig_a.get('goalieId') or '')
     goalie_b=str(orig_b.get('goalieId') or '')
-    if not (population and population==db.get('samplePeerPopulationId') and
+    population=da.get('samplePeerPopulationId')
+    if not (goalie_a and goalie_b and population and
+            population==db.get('samplePeerPopulationId') and
             da.get('sourceClass')=='INDEPENDENT_OFFICIAL_RINK_ORIGIN_PROXY' and
             db.get('sourceClass')=='INDEPENDENT_OFFICIAL_RINK_ORIGIN_PROXY' and
-            da.get('peerSampleNeverLeagueEDGEPercentile') is True and
-            db.get('peerSampleNeverLeagueEDGEPercentile') is True and
             da.get('samplePeerPopulationStable') is True and
             db.get('samplePeerPopulationStable') is True and
             da.get('peerPopulationIndependentOfProjectedStarters') is True and
             db.get('peerPopulationIndependentOfProjectedStarters') is True and
             str(da.get('goalieId'))==goalie_a and
-            str(db.get('goalieId'))==goalie_b and goalie_a and goalie_b):
+            str(db.get('goalieId'))==goalie_b):
         return None
     sample_a=(da.get('sample') or {}).get('historicalGameIds')
     sample_b=(db.get('sample') or {}).get('historicalGameIds')
     if not (isinstance(sample_a,list) and sample_a and
             isinstance(sample_b,list) and sample_b and
             len({str(x) for x in sample_a})==len(sample_a) and
-            len({str(x) for x in sample_b})==len(sample_b) and
-            len(sample_a)==len(sample_b)):
+            len({str(x) for x in sample_b})==len(sample_b)):
         return None
-    slate_date=str(da.get('historicalSampleAsOf') or '')
-    if not slate_date or slate_date!=str(db.get('historicalSampleAsOf') or ''):
+    asof=str(da.get('historicalSampleAsOf') or '')
+    if not asof or asof!=str(db.get('historicalSampleAsOf') or ''):
         return None
 
-    def credited_goal_counts(data, goalie_id, sample_game_ids):
-        allowed_games={str(x) for x in sample_game_ids}
+    def credited_goals(data, goalie_id, sample_games):
+        allowed={str(x) for x in sample_games}
         areas=data.get('observedAreas')
         if not isinstance(areas,dict):
             return None
-        counts={}
-        events_by_zone={}
+        events=[]; seen=set()
         for zone,detail in areas.items():
             if not isinstance(zone,str) or not isinstance(detail,dict):
                 return None
-            events=detail.get('officialConcededGoalEvents')
-            if not isinstance(events,list):
+            rows=detail.get('officialConcededGoalEvents')
+            if not isinstance(rows,list):
                 return None
-            accepted=[]
-            seen=set()
-            for event in events:
+            for event in rows:
                 if not isinstance(event,dict):
                     return None
+                if event.get('actualCreditedGoalConceded') is not True:
+                    continue
                 event_date=event.get('date')
                 source=event.get('sourceUrl')
-                key=(str(event.get('gameId') or ''),str(event.get('eventId') or ''))
-                if (event.get('actualCreditedGoalConceded') is not True or
-                    str(event.get('goalieId') or '')!=goalie_id or
-                    not key[0] or key[0] not in allowed_games or not key[1] or key in seen or
-                    event.get('shotOrigin')!=zone or
-                    not isinstance(event_date,str) or event_date>=slate_date or
+                game_id=str(event.get('gameId') or '')
+                event_id=str(event.get('eventId') or '')
+                key=(game_id,event_id)
+                if (str(event.get('goalieId') or '')!=goalie_id or
+                    not game_id or game_id not in allowed or not event_id or
+                    key in seen or event.get('shotOrigin')!=zone or
+                    not isinstance(event_date,str) or event_date>=asof or
                     not isinstance(source,str) or
                     not source.startswith('https://api-web.nhle.com/')):
                     return None
                 seen.add(key)
-                accepted.append(event)
-            if accepted:
-                counts[zone]=len(accepted)
-                events_by_zone[zone]=accepted
-        return (counts,events_by_zone) if counts else None
+                events.append({**event,'observedOriginZone':zone})
+        return events
 
-    reviewed_a=credited_goal_counts(da,goalie_a,sample_a)
-    reviewed_b=credited_goal_counts(db,goalie_b,sample_b)
-    if not reviewed_a or not reviewed_b:
+    events_a=credited_goals(da,goalie_a,sample_a)
+    events_b=credited_goals(db,goalie_b,sample_b)
+    if events_a is None or events_b is None:
         return None
-    counts_a,events_a=reviewed_a
-    counts_b,events_b=reviewed_b
-    if set(counts_a)!=set(counts_b):
+    rate_a=len(events_a)/len(sample_a)
+    rate_b=len(events_b)/len(sample_b)
+    if rate_a==rate_b:
         return None
-    comparisons=[]
-    winner=None
-    for zone in sorted(counts_a):
-        ga,gb=counts_a[zone],counts_b[zone]
-        if ga==gb:
-            return None
-        side='a' if ga>gb else 'b'
-        if winner is not None and winner!=side:
-            return None
-        winner=side
-        comparisons.append({
-            'goalOrigin':zone,
-            'goalieACreditedGoalsConceded':ga,
-            'goalieBCreditedGoalsConceded':gb,
-            'goalieAEventIds':[[e['gameId'],e['eventId']] for e in events_a[zone]],
-            'goalieBEventIds':[[e['gameId'],e['eventId']] for e in events_b[zone]],
-        })
-    if winner is None:
-        return None
-    chosen=a if winner=='a' else b
+    chosen=a if rate_a>rate_b else b
     return {**chosen,
-        'g0SelectionMethod':'SAME_HISTORICAL_OFFICIAL_PBP_CREDITED_GOAL_ZONE_COUNTS',
+        'g0SelectionMethod':'OFFICIAL_CREDITED_GOALS_CONCEDED_PER_APPEARANCE',
         'g0SelectedOnlyAfterBothStarterProfiles':True,
         'g0DecisionProof':{
-            'reason':'One goalie conceded strictly more actual credited goals in every shared observed origin zone across equally sized historical appearance samples',
+            'reason':'Attack the side facing the goalie with the higher source-verified credited-goal concessions per sampled appearance',
             'samePeerPopulationId':population,
-            'historicalAppearanceCountPerGoalie':len(sample_a),
-            'goalOriginComparisons':comparisons,
-            'goalieACreditedGoalEventsReviewed':sum(counts_a.values()),
-            'goalieBCreditedGoalEventsReviewed':sum(counts_b.values()),
-            'goaliePbpSourceUrls':[pa['sourceUrl'],pb['sourceUrl']],
+            'goalieACreditedGoalsConceded':len(events_a),
+            'goalieBCreditedGoalsConceded':len(events_b),
+            'goalieAHistoricalAppearances':len(sample_a),
+            'goalieBHistoricalAppearances':len(sample_b),
+            'goalieACreditedGoalsPerAppearance':rate_a,
+            'goalieBCreditedGoalsPerAppearance':rate_b,
+            'goalieAEventIds':[[e['gameId'],e['eventId']] for e in events_a],
+            'goalieBEventIds':[[e['gameId'],e['eventId']] for e in events_b],
             'actualCreditedGoalEventsOnly':True,
             'shotCountsAndSavePercentilesNotUsed':True,
             'noWeightsOrExternalOdds':True,
             'noManualGoalieChoice':True,
-            'goalOriginIsApproximateRinkOriginNotGoalMouth':True,
         }}
 
 
