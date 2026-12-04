@@ -519,7 +519,8 @@
     "confirmedResearch": "Not yet complete; all 12 games remain pregame at this projected stage.",
     "selectionMethodChanged": false,
     "cardCommit": "4faafada1c6cee933e1c6bc029bf8bef195ae47e",
-    "cardReadback": "Verified from main after write; projected Core 3 is Leon Draisaitl, Kirill Kaprizov, Tage Thompson."
+    "cardReadback": "Verified from main after write; projected Core 3 is Leon Draisaitl, Kirill Kaprizov, Tage Thompson.",
+    "latestContinuation": "Research refreshed for the three 10 PM ET games only; no replacement card published. Existing projected card left unchanged."
   },
   "survivors": [
     {
@@ -614,5 +615,92 @@
     "saved": true,
     "readback": true,
     "commit": "4faafada1c6cee933e1c6bc029bf8bef195ae47e"
+  },
+  "lastContinuation": {
+    "observedAt": "2026-12-03T20:43:00-05:00",
+    "scope": "Only the three not-yet-started 10:00 PM ET games were refreshed. The other nine games were already at or past scheduled puck drop and remained frozen.",
+    "remainingGames": [
+      {
+        "matchup": "DAL@SEA",
+        "startET": "10:00 PM",
+        "goalies": {
+          "DAL": "Jake Oettinger (projected; not confirmed in retrieved source)",
+          "SEA": "Joey Daccord (projected; Nikke Kokko reported likely/crease at morning skate by Daily Faceoff)"
+        },
+        "lineupEvidence": "Projected lines and PP units retrieved; Dallas and Seattle lineup sources differ on some line placements. NHL.com preview from Dec 1 is stale for Dec 3."
+      },
+      {
+        "matchup": "UTA@VGK",
+        "startET": "10:00 PM",
+        "goalies": {
+          "UTA": "Sebastian Cossa (projection conflicts with another source listing Karel Vejmelka)",
+          "VGK": "Carter Hart (projected; other source lists Adin Hill)"
+        },
+        "lineupEvidence": "Projected forward lines and PP units retrieved; goalie and some lineup identities conflict across sources."
+      },
+      {
+        "matchup": "MIN@LAK",
+        "startET": "10:00 PM",
+        "goalies": {
+          "MIN": "Jesper Wallstedt (confirmed by one lineup source)",
+          "LAK": "Darcy Kuemper (projected/unconfirmed)"
+        },
+        "lineupEvidence": "NHL.com Dec 3 projected lineup includes Hughes returning; team Kings preview also provides projected lines."
+      }
+    ],
+    "methodDecision": {
+      "repositoryAuthority": "unrestricted/v3/SPEC.md currently labels three-gate G0-G2 archived and points to unrestricted/G0-G10-CONTRACT.md as current methodology.",
+      "userDirection": "The user replied 'Go' after being asked whether to continue with the three-gate methodology despite its archived repository status. This does not resolve the conflict between the archived spec and current repository authority.",
+      "currentSelection": "No new selection made. No names substituted, no new Core issued."
+    },
+    "blockers": [
+      "The active G0-G10 contract requires sourced, dated, credited goal-event annotations including finishingAction and goalieTarget to compare goalie-specific concession routes. Those annotations were not retrieved for all three remaining matchups.",
+      "G1 requires a complete, sourced eligible-skater census for each selected attacking side; retrieved lineup sources are projected and conflicting in places.",
+      "The late-game goalie identities are not consistently confirmed across independent sources, especially DAL@SEA and UTA@VGK.",
+      "Because the earlier nine games are frozen, any current result would be explicitly limited to the three remaining games and must not be described as a full-slate run."
+    ],
+    "sources": [
+      {
+        "url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026",
+        "retrievedAt": "2026-12-03T20:43:00-05:00",
+        "note": "Official NHL schedule and game preview context."
+      },
+      {
+        "url": "https://www.nhl.com/news/minnesota-wild-los-angeles-kings-game-preview-december-3-2026",
+        "retrievedAt": "2026-12-03T20:43:00-05:00",
+        "note": "NHL.com projected lines, Hughes return and injuries for MIN@LAK."
+      },
+      {
+        "url": "https://www.nhl.com/kings/news/tune-in-kings-versus-wild-december-3",
+        "retrievedAt": "2026-12-03T20:43:00-05:00",
+        "note": "Kings projected lineup and player context."
+      },
+      {
+        "url": "https://www.breakawaystats.com/nhl/lineups/stars",
+        "retrievedAt": "2026-12-03T20:43:00-05:00",
+        "note": "DAL projected lines, PP units, projected Oettinger."
+      },
+      {
+        "url": "https://www.breakawaystats.com/nhl/lineups/kraken",
+        "retrievedAt": "2026-12-03T20:43:00-05:00",
+        "note": "SEA projected lines, PP units, projected Daccord."
+      },
+      {
+        "url": "https://www.insidetherink.com/nhl-game-preview-utah-mammoth-at-vegas-golden-knights-with-line-combinations-12-03-2026/",
+        "retrievedAt": "2026-12-03T20:43:00-05:00",
+        "note": "UTA/VGK projected lines and special teams."
+      },
+      {
+        "url": "https://www.breakawaystats.com/nhl/lineups/wild",
+        "retrievedAt": "2026-12-03T20:43:00-05:00",
+        "note": "MIN lines and Wallstedt confirmed; LA goalie still unconfirmed."
+      },
+      {
+        "url": "https://www.dailyfaceoff.com/starting-goalies/2026-12-03",
+        "retrievedAt": "2026-12-03T20:43:00-05:00",
+        "note": "Goalie confirmation board; Nikke Kokko likely for Seattle, others unconfirmed."
+      }
+    ],
+    "outcome": "No defensible G0-G2 Core can be issued from the currently retrieved evidence without inventing goalie concession routes, player census or resolving the repository-method conflict."
   }
 }
