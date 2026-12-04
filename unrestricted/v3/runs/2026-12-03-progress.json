@@ -520,7 +520,7 @@
     "selectionMethodChanged": false,
     "cardCommit": "4faafada1c6cee933e1c6bc029bf8bef195ae47e",
     "cardReadback": "Verified from main after write; projected Core 3 is Leon Draisaitl, Kirill Kaprizov, Tage Thompson.",
-    "latestContinuation": "Same-day Daily Faceoff refresh confirms DeSmith, Hill, Wallstedt; Kokko and Kuemper are likely, Cossa unconfirmed. Same-day lineups recovered for all three remaining matchups. NHL PBP coordinate API documentation found; actual Kokko x/y not retrieved. No picks changed."
+    "latestContinuation": "Translated goalie goal-location data into attack-side routes and documented all six-team player pools for the three remaining games. Best projected target is UTA attacking Carter Hart's slot/close concessions; Seattle attacking DeSmith is conditional; LA attacking Wallstedt is conditional. No card overwritten."
   },
   "survivors": [
     {
@@ -1485,5 +1485,61 @@
       ],
       "result": "G0 evidence is materially more complete. Goal-only goalie profiles exist for the plausible starters, and projected lineups are now retrieved for all three games. Still no full-slate selection: nine games have already frozen; for remaining games UTA starter Cossa is unconfirmed, Kokko's lateral goal-target coordinates are not recovered, and LA starter Kuemper remains likely rather than confirmed. No post-start evidence used; no core selection or card changes."
     }
+  },
+  "routeInterpretation": {
+    "asOf": "2026-12-03T20:56:04-05:00",
+    "note": "Translate recovered goal-concession evidence into attack-side direction. This is a late-game continuation only; earlier nine games remain frozen. No existing authoritative card changed.",
+    "games": [
+      {
+        "matchup": "DAL@SEA",
+        "targetGoalie": "Casey DeSmith (DAL)",
+        "attackSide": "SEA",
+        "route": "DeSmith's credited-goal profile is strongly slot-concentrated: 82.4% slot, 29.4% within 10 feet, mean goal distance 21 ft. Translate this as Seattle's attack route being interior/slot access, not perimeter volume. Kokko's nine NHL goals-against are mostly wrist/snap concessions from 12–37 ft, but that small prior-season sample is less compelling than DeSmith's larger current-season route profile.",
+        "eligibleSkaters": [
+          "Jordan Eberle",
+          "Matty Beniers",
+          "Kaapo Kakko",
+          "Mackie Samoskevich",
+          "Chandler Stephenson",
+          "Ryan Winterton"
+        ],
+        "playerContext": "Eberle leads Seattle with 9 goals; Beniers 7; Samoskevich 6. Eberle and Beniers are current finishing candidates, not automatic selections. Seattle's lines have Eberle/Stephenson second line and Beniers/Kakko/Samoskevich first line.",
+        "status": "conditional_on_DeSmith_start; latest goalie sources conflict with Oettinger/Daccord projections."
+      },
+      {
+        "matchup": "UTA@VGK",
+        "targetGoalie": "Carter Hart (VGK)",
+        "attackSide": "UTA",
+        "route": "Hart's credited-goal profile is slot-heavy (76.7%) with 32.6% within 10 ft and mean distance 18.3 ft. Translate as Utah's inside-slot/close finishing route. Cossa's profile also shows close/slot exposure, but Hart is the more likely Vegas starter in KOOGA (56% vs Hill 44%) and Edgehalla (58% vs Hill 42%).",
+        "eligibleSkaters": [
+          "Logan Cooley",
+          "Vincent Trocheck",
+          "Clayton Keller",
+          "Dylan Guenther",
+          "Anders Lee",
+          "Lawson Crouse"
+        ],
+        "playerContext": "Cooley has 15 goals and PP1; Trocheck 9; Keller 8; Guenther 7. Cooley is a second-line center on the current projection but PP1 finisher; Guenther is also PP1. This is the most coherent Utah attack route if Hart starts.",
+        "status": "projected_side_not_confirmed; Carter Hart projection stronger than Hill in two sources."
+      },
+      {
+        "matchup": "MIN@LAK",
+        "targetGoalie": "Jesper Wallstedt (MIN)",
+        "attackSide": "LAK",
+        "route": "Wallstedt's credited-goal profile is 70.6% slot with 17.6% within 10 ft and 24 ft mean distance. Translate as LA's attack needing interior slot access; Kuemper's profile is slightly lower slot share (65.9%) but more goals within 10 ft (22.7%).",
+        "eligibleSkaters": [
+          "Artemi Panarin",
+          "Alex Laferriere",
+          "Adrian Kempe",
+          "Kevin Fiala",
+          "Quinton Byfield",
+          "Mats Zuccarello"
+        ],
+        "playerContext": "Panarin has 8 goals; Laferriere and Kempe 7 each; Byfield 6 on the retrieved HockeyWeights sample. NHL.com projects Panarin–Laferriere–Kempe as the first line and Fiala–Byfield–Zuccarello second. No PP unit used because the retrieved official preview does not list it.",
+        "status": "projected_side_not_confirmed; Wallstedt reported confirmed by beat source in prior progress, while current public goalie boards still show unconfirmed."
+      }
+    ],
+    "comparison": "Across the three late games, the clearest current goalie-route target is Carter Hart if he starts: 76.7% of credited goals against from the slot and 32.6% from within 10 ft. DeSmith is similarly slot-concentrated, but his starter status conflicts across sources. Wallstedt is also slot-concentrated; Kuemper shifts slightly more toward within-10-foot concessions. These route profiles indicate attack side, not an automatic scorer. Candidate finishers still need actual credited-goal action/target comparison before G9/G10.",
+    "coreDecision": "No three-leg late-game Core published. Do not mistake this three-game continuation for a full-slate Core; the other nine games are frozen. Existing Dec 3 card remains unchanged."
   }
 }
