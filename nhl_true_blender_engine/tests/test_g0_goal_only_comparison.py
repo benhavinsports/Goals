@@ -103,10 +103,21 @@ class G0GoalOnlyComparisonTests(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertEqual(result['attacker'],'FLA')
 
-    def test_shot_only_or_uncredited_events_cannot_select_a_side(self):
+    def test_uncredited_event_is_excluded_but_other_credited_goals_still_count(self):
         a,b=directions(profile("goalie-a",3),profile("goalie-b",1))
         event=a["targetGoalies"][0]["sameCohortPbp"]["data"]["observedAreas"]["LOW_SLOT"]["officialConcededGoalEvents"][0]
         event["actualCreditedGoalConceded"]=False
+        result=compare_g0_shared_official_pbp(a,b)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["attacker"],"FLA")
+        self.assertEqual(result["g0DecisionProof"]["goalieACreditedGoalsConceded"],2)
+
+    def test_only_uncredited_events_cannot_select_a_side(self):
+        a,b=directions(profile("goalie-a",3),profile("goalie-b",1))
+        for direction in (a,b):
+            events=direction["targetGoalies"][0]["sameCohortPbp"]["data"]["observedAreas"]["LOW_SLOT"]["officialConcededGoalEvents"]
+            for event in events:
+                event["actualCreditedGoalConceded"]=False
         self.assertIsNone(compare_g0_shared_official_pbp(a,b))
 
     def test_wrong_goalie_or_out_of_sample_event_cannot_select_a_side(self):
