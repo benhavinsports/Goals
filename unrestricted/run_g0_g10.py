@@ -109,6 +109,12 @@ def resolve_collectively(choices, established, record):
     profiles = defaultdict(list)
     for p, route, conclusion in established:
         axes = evidence_axes(route)
+        if route["facts"]["shooting_orientation"]:
+            axes["current_shooting_orientation"] = True
+        if route["facts"]["deployment"]:
+            axes["current_finishing_access"] = True
+        if route["facts"]["independent_recipient"]:
+            axes["individual_finishing_assignment"] = True
         # Credited own mechanism and opposing concession are explicit evidence,
         # not minimum requirements; partial and shared candidates stay in G9.
         if conclusion['scorer_owned_goal_events']:
@@ -259,7 +265,10 @@ def run(ledger, roster, date):
                     hands = route_value(play, "shooting_orientation")
                     own_fit = [e for e in own if action and signature(e)[0] == action]
                     goalie_fit = [
-                        e for e in conceded if action and target and signature(e) == (action, target)]
+                        e for e in conceded if action and target and signature(e) == (action, target)
+                        and (not route_value(e, "shooterHandedness") or not handedness or
+                             {"l": "left", "r": "right"}.get(route_value(e, "shooterHandedness"), route_value(e, "shooterHandedness")) ==
+                             {"l": "left", "r": "right"}.get(handedness, handedness))]
                     origin = route_value(play, "opportunity_origin")
                     breakdown = route_value(play, "defensive_breakdown")
                     creation = route_value(play, "creation")
@@ -318,7 +327,8 @@ def run(ledger, roster, date):
             facts = route["facts"]
             current_finishing_role = (
                 facts["deployment"] and
-                route["status"] in ("recipient_identified", "shared_finishing_role")
+                route["status"] in ("recipient_identified", "shared_finishing_role") and
+                p["player_id"] in {eid(x) for x in route["finishing_player_ids"]}
             )
             independent_route_evidence = (
                 facts["finisher_history"] or facts["goalie_concession"]
