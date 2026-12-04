@@ -520,7 +520,7 @@
     "selectionMethodChanged": false,
     "cardCommit": "4faafada1c6cee933e1c6bc029bf8bef195ae47e",
     "cardReadback": "Verified from main after write; projected Core 3 is Leon Draisaitl, Kirill Kaprizov, Tage Thompson.",
-    "latestContinuation": "Deep search recovered all nine credited Kokko GA events from official NHL PBP and goal-location aggregates for DeSmith/Cossa/Hill/Hart/Wallstedt/Kuemper/Forsberg. Starter conflicts and Kokko lateral target coordinates remain unresolved. No card changed."
+    "latestContinuation": "Same-day Daily Faceoff refresh confirms DeSmith, Hill, Wallstedt; Kokko and Kuemper are likely, Cossa unconfirmed. Same-day lineups recovered for all three remaining matchups. NHL PBP coordinate API documentation found; actual Kokko x/y not retrieved. No picks changed."
   },
   "survivors": [
     {
@@ -1290,6 +1290,200 @@
         }
       ],
       "conclusion": "Deep search now provides goal-distance/goal-type concession evidence for all plausible late-game goalies except lateral target coordinates for Kokko. Starter identity remains unresolved in DAL@SEA and UTA@VGK; MIN@LAK has Wallstedt reported confirmed and Kuemper expected. Since earlier nine games are frozen, no full-slate Core can be reselected. No partial card issued."
+    },
+    "finalLateSlateRefresh": {
+      "asOf": "2026-12-03T20:56:04-05:00",
+      "goalieStatusCorrected": {
+        "DAL@SEA": {
+          "DAL": {
+            "name": "Casey DeSmith",
+            "status": "confirmed",
+            "confirmation": "Mike Heika, reported by Daily Faceoff at 2026-12-03T20:26:03Z",
+            "url": "https://www.dailyfaceoff.com/starting-goalies"
+          },
+          "SEA": {
+            "name": "Nikke Kokko",
+            "status": "likely_not_confirmed",
+            "confirmation": "In starter's crease at morning skate; Mike Harrington report",
+            "url": "https://www.dailyfaceoff.com/starting-goalies"
+          }
+        },
+        "UTA@VGK": {
+          "UTA": {
+            "name": "Sebastian Cossa",
+            "status": "unconfirmed",
+            "url": "https://www.dailyfaceoff.com/starting-goalies"
+          },
+          "VGK": {
+            "name": "Adin Hill",
+            "status": "confirmed",
+            "confirmation": "Jesse Granger report at 2026-12-03T19:33:04Z",
+            "url": "https://www.dailyfaceoff.com/starting-goalies"
+          }
+        },
+        "MIN@LAK": {
+          "MIN": {
+            "name": "Jesper Wallstedt",
+            "status": "confirmed",
+            "confirmation": "Joe Smith report at 2026-12-03T19:15:51Z",
+            "url": "https://www.dailyfaceoff.com/starting-goalies"
+          },
+          "LAK": {
+            "name": "Darcy Kuemper",
+            "status": "likely_not_confirmed",
+            "confirmation": "Zach Dooley / LA Kings Insider report at 2026-12-03T20:10:16Z",
+            "url": "https://www.dailyfaceoff.com/starting-goalies"
+          }
+        }
+      },
+      "lineupFindings": {
+        "DAL@SEA": {
+          "DAL": {
+            "line1": [
+              "Jason Robertson",
+              "Roope Hintz",
+              "Arttu Hyry"
+            ],
+            "line2": [
+              "Justin Hryckowian",
+              "Wyatt Johnston",
+              "Mikko Rantanen"
+            ],
+            "pp1": [
+              "Jason Robertson",
+              "Roope Hintz",
+              "Wyatt Johnston",
+              "Mikko Rantanen",
+              "Miro Heiskanen"
+            ],
+            "source": "https://linecombos.com/lines/dallas-stars",
+            "updated": "2026-12-03 06:57 ET"
+          },
+          "SEA": {
+            "line1": [
+              "Kaapo Kakko",
+              "Matty Beniers",
+              "Mackie Samoskevich"
+            ],
+            "line2": [
+              "Ryan Winterton",
+              "Chandler Stephenson",
+              "Jordan Eberle"
+            ],
+            "source": "https://insidetherink.com/stats/nhl/teams/sea/lines/",
+            "updated": "2026-12-03 09:09 ET"
+          }
+        },
+        "UTA@VGK": {
+          "source": "https://www.nhl.com/news/utah-mammoth-vegas-golden-knights-game-preview-december-3-2026",
+          "UTA": {
+            "line1": [
+              "Clayton Keller",
+              "Vincent Trocheck",
+              "Lawson Crouse"
+            ],
+            "line2": [
+              "Anders Lee",
+              "Logan Cooley",
+              "Dylan Guenther"
+            ],
+            "goalieCandidates": [
+              "Sebastian Cossa",
+              "Karel Vejmelka"
+            ],
+            "scratched": [
+              "Artem Duda",
+              "Liam O'Brien"
+            ]
+          },
+          "VGK": {
+            "line1": [
+              "Brett Howden",
+              "Jack Eichel",
+              "Braeden Bowman"
+            ],
+            "line2": [
+              "Trevor Connelly",
+              "William Karlsson",
+              "Mitch Marner"
+            ],
+            "line3": [
+              "Ivan Barbashev",
+              "Tomas Hertl",
+              "Victor Olofsson"
+            ],
+            "goalieCandidates": [
+              "Adin Hill",
+              "Carter Hart"
+            ],
+            "scratched": [
+              "Alexander Holtz"
+            ],
+            "injured": [
+              "Noah Hanifin",
+              "Mark Stone"
+            ]
+          }
+        },
+        "MIN@LAK": {
+          "source": "https://www.nhl.com/news/minnesota-wild-los-angeles-kings-game-preview-december-3-2026",
+          "MIN": {
+            "line1": [
+              "Kirill Kaprizov",
+              "Joel Eriksson Ek",
+              "Matt Boldy"
+            ],
+            "line2": [
+              "Blake Coleman",
+              "Michael McCarron",
+              "Bobby Brink"
+            ],
+            "pp1": [
+              "Maxim Shabanov",
+              "Joel Eriksson Ek",
+              "Kirill Kaprizov",
+              "Quinn Hughes",
+              "Matt Boldy"
+            ],
+            "goalieCandidates": [
+              "Jesper Wallstedt",
+              "Filip Gustavsson"
+            ]
+          },
+          "LAK": {
+            "line1": [
+              "Artemi Panarin",
+              "Alex Laferriere",
+              "Adrian Kempe"
+            ],
+            "line2": [
+              "Kevin Fiala",
+              "Quinton Byfield",
+              "Mats Zuccarello"
+            ],
+            "goalieCandidates": [
+              "Darcy Kuemper",
+              "Anton Forsberg"
+            ]
+          }
+        }
+      },
+      "kokkoCoordinates": {
+        "status": "Partially missing; official NHL HTML play-by-play provides credited goal scorer, shot type and distance but not lateral target x/y in rendered report.",
+        "eventsRecovered": 9,
+        "source": "https://www.daily.hockey/players/8483668/nikke-kokko",
+        "coordinateDataPossibility": "NHL play-by-play event feeds contain x/y event coordinates. Public documentation confirms coordinate fields, but direct NHL API endpoint could not be retrieved in this run. The coordinates need to be fetched from a structured event feed, not inferred from distance.",
+        "docs": "https://py.sportsdataverse.org/docs/nhl/reference/nhl_api_web/web",
+        "eventApiDocs": "https://developer.sportradar.com/ice-hockey/docs/nhl-ig-live-game-retrieval"
+      },
+      "keyCorrections": [
+        "DeSmith is confirmed, not merely projected.",
+        "Kokko is likely, not confirmed; starter's crease at morning skate.",
+        "Adin Hill is confirmed; Cossa remains unconfirmed.",
+        "Wallstedt is confirmed; Kuemper is likely, not confirmed.",
+        "Earlier record statements that all goalie identities remained unresolved were too broad. This refresh supersedes those statements."
+      ],
+      "result": "G0 evidence is materially more complete. Goal-only goalie profiles exist for the plausible starters, and projected lineups are now retrieved for all three games. Still no full-slate selection: nine games have already frozen; for remaining games UTA starter Cossa is unconfirmed, Kokko's lateral goal-target coordinates are not recovered, and LA starter Kuemper remains likely rather than confirmed. No post-start evidence used; no core selection or card changes."
     }
   }
 }
