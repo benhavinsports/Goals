@@ -520,7 +520,7 @@
     "selectionMethodChanged": false,
     "cardCommit": "4faafada1c6cee933e1c6bc029bf8bef195ae47e",
     "cardReadback": "Verified from main after write; projected Core 3 is Leon Draisaitl, Kirill Kaprizov, Tage Thompson.",
-    "latestContinuation": "Retrieved updated 20:49 ET goalie board and projected lines for all three remaining games. G0 goal-only location evidence is still missing for Kokko, Hill, and LA's conflicting starter. No Core issued; no historical or shot-only metrics substituted."
+    "latestContinuation": "Deep search recovered all nine credited Kokko GA events from official NHL PBP and goal-location aggregates for DeSmith/Cossa/Hill/Hart/Wallstedt/Kuemper/Forsberg. Starter conflicts and Kokko lateral target coordinates remain unresolved. No card changed."
   },
   "survivors": [
     {
@@ -996,5 +996,211 @@
       }
     ],
     "result": "No G0 side can be selected with goal-location evidence for both opposing goalies in all three games. Therefore no G1 player pool is narrowed to a single attacking side and no G2/Core selection is made. The existing earlier projected card remains unchanged; the three-game remainder is not a full-slate run."
+  },
+  "deepSearch": {
+    "asOf": "2026-12-03T20:56:04-05:00",
+    "scope": "Targeted recovery of missing credited-goal location data for the three 10:00 PM ET games. No selections changed; no card changed.",
+    "importantCorrection": "Earlier note that Kokko had no goal-location evidence was too broad. Official NHL play-by-play reports give shot type and distance for his nine credited goals against across three 2025-26 NHL starts. Lateral target/xy is still not exposed in the text report.",
+    "goalOnlyEvidence": {
+      "DAL@SEA": {
+        "goalies": {
+          "CaseyDeSmith": {
+            "season": "2026-27 through Nov 28 dataset",
+            "goalsAgainst": 17,
+            "avgDistanceFt": 21,
+            "within10FtPct": 29.4,
+            "slotPct": 82.4,
+            "source": "https://www.puckwired.com/analysis/features/nhl-goal-heat-map/"
+          },
+          "NikkeKokko": {
+            "season": "2025-26 NHL sample, 3 starts",
+            "creditedGoalsAgainst": 9,
+            "events": [
+              {
+                "scorer": "Hunter Brzustewicz",
+                "shot": "wrist",
+                "distanceFt": 27,
+                "gameDate": "2026-04-11",
+                "source": "https://www.nhl.com/scores/htmlreports/20252026/PL021273.HTM"
+              },
+              {
+                "scorer": "Quinton Byfield",
+                "shot": "wrist",
+                "distanceFt": 26,
+                "gameDate": "2026-04-13",
+                "source": "https://www.nhl.com/scores/htmlreports/20252026/PL021291.HTM"
+              },
+              {
+                "scorer": "Quinton Byfield",
+                "shot": "wrist",
+                "distanceFt": 12,
+                "gameDate": "2026-04-13",
+                "source": "https://www.nhl.com/scores/htmlreports/20252026/PL021291.HTM"
+              },
+              {
+                "scorer": "Trevor Moore",
+                "shot": "wrist",
+                "distanceFt": 27,
+                "gameDate": "2026-04-13",
+                "source": "https://www.nhl.com/scores/htmlreports/20252026/PL021291.HTM"
+              },
+              {
+                "scorer": "Adrian Kempe",
+                "shot": "snap",
+                "distanceFt": 32,
+                "gameDate": "2026-04-13",
+                "source": "https://www.nhl.com/scores/htmlreports/20252026/PL021291.HTM"
+              },
+              {
+                "scorer": "Shea Theodore",
+                "shot": "wrist",
+                "distanceFt": 37,
+                "gameDate": "2026-04-15",
+                "source": "https://www.nhl.com/scores/htmlreports/20252026/PL021306.HTM"
+              },
+              {
+                "scorer": "Mitch Marner",
+                "shot": "tip-in",
+                "distanceFt": 34,
+                "gameDate": "2026-04-15",
+                "source": "https://www.nhl.com/scores/htmlreports/20252026/PL021306.HTM"
+              },
+              {
+                "scorer": "Reilly Smith",
+                "shot": "snap",
+                "distanceFt": 16,
+                "gameDate": "2026-04-15",
+                "source": "https://www.nhl.com/scores/htmlreports/20252026/PL021306.HTM"
+              },
+              {
+                "scorer": "Reilly Smith",
+                "shot": "wrist",
+                "distanceFt": 8,
+                "gameDate": "2026-04-15",
+                "source": "https://www.nhl.com/scores/htmlreports/20252026/PL021306.HTM"
+              }
+            ],
+            "sourceNote": "Distances and shot types are official NHL credited-goal descriptions; the 19:58 third-period Laferriere goal in PL021291 is an empty-net goal and excluded. NHL reports do not expose lateral goal coordinates in the text view. Kokko's sample is only nine goals and from last season."
+          }
+        },
+        "starters": "Still unresolved across sources: Daily Faceoff lists Kokko likely and Oettinger unconfirmed; KOOGA projects Oettinger 76%/Daccord 100% strong; earlier FS Roundup status in prior note conflicts. Do not call either goalie confirmed until a same-day team/beat confirmation is found.",
+        "G0": "Partially recoverable. DeSmith current-season concession profile and Kokko's nine credited goal events now available. Need verify actual starter identities and find lateral/target coordinates for Kokko; small sample caveat."
+      },
+      "UTA@VGK": {
+        "goalieProfiles": {
+          "SebastianCossa": {
+            "goalsAgainst": 30,
+            "avgDistanceFt": 23,
+            "within10FtPct": 36.7,
+            "slotPct": 66.7
+          },
+          "AdinHill": {
+            "goalsAgainst": 32,
+            "avgDistanceFt": 18,
+            "within10FtPct": 34.4,
+            "slotPct": 65.6
+          },
+          "CarterHart": {
+            "goalsAgainst": 43,
+            "avgDistanceFt": 18.3,
+            "within10FtPct": 32.6,
+            "slotPct": 76.7
+          }
+        },
+        "source": "https://www.puckwired.com/analysis/features/nhl-goal-heat-map/",
+        "sourceDate": "Page itself states updated Nov 28, 2026; don't represent as Dec 3 fresh confirmation.",
+        "starters": "Conflicting projections: KOOGA Cossa 90%, Carter Hart 56% vs Hill 44%; Edgehalla projects Cossa/Hart; Breakaway projects Vejmelka/Hill; earlier FS Roundup reported Cossa/Hill. Need current same-day confirmation for both sides.",
+        "G0": "Goal-location profiles recovered for all three plausible goalies. Selection still held because starter identities are unresolved."
+      },
+      "MIN@LAK": {
+        "goalieProfiles": {
+          "JesperWallstedt": {
+            "goalsAgainst": 51,
+            "avgDistanceFt": 24,
+            "within10FtPct": 17.6,
+            "slotPct": 70.6
+          },
+          "DarcyKuemper": {
+            "goalsAgainst": 44,
+            "avgDistanceFt": 23.2,
+            "within10FtPct": 22.7,
+            "slotPct": 65.9
+          },
+          "AntonForsberg": {
+            "goalsAgainst": 22,
+            "avgDistanceFt": 24.5,
+            "within10FtPct": 22.7,
+            "slotPct": 77.3
+          }
+        },
+        "source": "https://www.puckwired.com/analysis/features/nhl-goal-heat-map/",
+        "sourceDate": "Page itself states updated Nov 28, 2026; don't represent as Dec 3 fresh confirmation.",
+        "starters": "Daily Faceoff has Wallstedt and Kuemper unconfirmed; KOOGA projects Wallstedt 66%/Kuemper 56% (Forsberg alternate 44%); NHL Kings preview points to Kuemper. Earlier FS Roundup lists Forsberg projected. Need current confirmation.",
+        "G0": "Goal-location profiles recovered for all plausible starters. Starter identity unresolved, so no attacking side selected."
+      }
+    },
+    "sourceReceipts": [
+      {
+        "url": "https://www.puckwired.com/analysis/features/nhl-goal-heat-map/",
+        "retrievedAt": "2026-12-03T20:56:04-05:00",
+        "publishedAt": "Updated Nov 28, 2026",
+        "purpose": "Goal-only goalie location profile for DeSmith, Cossa, Hill, Hart, Wallstedt, Kuemper and Forsberg. Gives goals against, mean distance, percent within 10 feet and slot percentage; no shot attempts used."
+      },
+      {
+        "url": "https://www.nhl.com/scores/htmlreports/20252026/PL021273.HTM",
+        "retrievedAt": "2026-12-03T20:56:04-05:00",
+        "publishedAt": "2026-04-11",
+        "purpose": "Official NHL play-by-play: Kokko credited goal against Hunter Brzustewicz, wrist shot, 27 ft."
+      },
+      {
+        "url": "https://www.nhl.com/scores/htmlreports/20252026/PL021291.HTM",
+        "retrievedAt": "2026-12-03T20:56:04-05:00",
+        "publishedAt": "2026-04-13",
+        "purpose": "Official NHL play-by-play: Kokko credited goals against Byfield 26 ft and 12 ft, Moore 27 ft, Kempe 32 ft; Laferriere 21 ft is empty-net and excluded."
+      },
+      {
+        "url": "https://www.nhl.com/scores/htmlreports/20252026/PL021306.HTM",
+        "retrievedAt": "2026-12-03T20:56:04-05:00",
+        "publishedAt": "2026-04-15",
+        "purpose": "Official NHL play-by-play: Kokko credited goals against Theodore 37 ft, Marner 34 ft, Smith 16 ft and 8 ft."
+      },
+      {
+        "url": "https://www.dailyfaceoff.com/starting-goalies",
+        "retrievedAt": "2026-12-03T20:56:04-05:00",
+        "publishedAt": "2026-12-03",
+        "purpose": "Starter status; Kokko likely, Oettinger unconfirmed, Wallstedt/Kuemper unconfirmed."
+      },
+      {
+        "url": "https://www.koogasports.com/starting-goalies/2026-12-03",
+        "retrievedAt": "2026-12-03T20:56:04-05:00",
+        "publishedAt": "2026-12-03 2:07 AM PT",
+        "purpose": "Alternative projections; Oettinger 76%, Daccord 100% strong, Cossa 90%, Hart 56%, Wallstedt 66%, Kuemper 56%."
+      },
+      {
+        "url": "https://www.edgehalla.com/nhl/starting-goalies/today",
+        "retrievedAt": "2026-12-03T20:56:04-05:00",
+        "publishedAt": "2026-12-02 3:15 PM ET",
+        "purpose": "Conflicting projections for UTA/VGK and other games."
+      },
+      {
+        "url": "https://www.breakawaystats.com/nhl/lineups",
+        "retrievedAt": "2026-12-03T20:56:04-05:00",
+        "publishedAt": "2026-12-03 5:03 AM ET",
+        "purpose": "Projected starters and lines; conflicting with other starter sources."
+      },
+      {
+        "url": "https://www.nhl.com/kings/news/tune-in-kings-versus-wild-december-3",
+        "retrievedAt": "2026-12-03T20:56:04-05:00",
+        "publishedAt": "2026-12-03",
+        "purpose": "Official Kings lineup context; Kuemper listed as expected starter."
+      }
+    ],
+    "remainingGaps": [
+      "Need same-day authoritative goalie confirmation for DAL/SEA, UTA/VGK and MIN/LAK; sources conflict.",
+      "Need Kokko lateral target coordinates/zone for the nine historical credited goals; official HTML play-by-play exposes shot type and distance but not x/y or left/right.",
+      "Need goalie route data refreshed through Dec 2 where possible; Puckwired's heat-map page itself says updated Nov 28.",
+      "Need current line/availability confirmation for late-game skaters; projected reports differ."
+    ],
+    "outcome": "The search materially reduced missing goal-event data. It did not justify a G0 side selection because starting-goalie identities are unresolved and Kokko's lateral target evidence is incomplete. No G1 or G2 selection issued; no card rewritten."
   }
 }
