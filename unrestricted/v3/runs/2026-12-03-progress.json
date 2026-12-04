@@ -520,7 +520,7 @@
     "selectionMethodChanged": false,
     "cardCommit": "4faafada1c6cee933e1c6bc029bf8bef195ae47e",
     "cardReadback": "Verified from main after write; projected Core 3 is Leon Draisaitl, Kirill Kaprizov, Tage Thompson.",
-    "latestContinuation": "Research refreshed for the three 10 PM ET games only; no replacement card published. Existing projected card left unchanged."
+    "latestContinuation": "Retrieved updated 20:49 ET goalie board and projected lines for all three remaining games. G0 goal-only location evidence is still missing for Kokko, Hill, and LA's conflicting starter. No Core issued; no historical or shot-only metrics substituted."
   },
   "survivors": [
     {
@@ -702,5 +702,299 @@
       }
     ],
     "outcome": "No defensible G0-G2 Core can be issued from the currently retrieved evidence without inventing goalie concession routes, player census or resolving the repository-method conflict."
+  },
+  "continuationUpdate": {
+    "asOf": "2026-12-03T20:49:31-05:00",
+    "scope": "Three remaining games scheduled for 10:00 PM ET only; earlier nine remain frozen. Full official schedule cross-checked.",
+    "scheduleSource": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026",
+    "lateGames": [
+      {
+        "matchup": "DAL@SEA",
+        "startET": "10:00 PM ET",
+        "goalies": {
+          "DAL": {
+            "name": "Casey DeSmith",
+            "status": "confirmed",
+            "source": "https://www.fsroundup.com/nhl/starting-goalies"
+          },
+          "SEA": {
+            "name": "Nikke Kokko",
+            "status": "confirmed",
+            "source": "https://www.fsroundup.com/nhl/starting-goalies"
+          }
+        },
+        "goalieGoalEvidence": {
+          "DAL": {
+            "goalsAgainst": 17,
+            "averageGoalDistanceFt": 21,
+            "within10FtPct": 29.4,
+            "slotPct": 82.4,
+            "source": "https://www.puckwired.com/analysis/features/nhl-goal-heat-map/"
+          },
+          "SEA": {
+            "goalsAgainst": "8 in last 5 games per EliteProspects; no verified goal-location breakdown retrieved",
+            "source": "https://www.eliteprospects.com/player/535844/niklas-kokko"
+          }
+        },
+        "attackingPool": {
+          "DAL": [
+            "Jason Robertson",
+            "Roope Hintz",
+            "Arttu Hyry",
+            "Justin Hryckowian",
+            "Wyatt Johnston",
+            "Mikko Rantanen",
+            "Jamie Benn",
+            "Sam Steel",
+            "Tyler Seguin",
+            "Oskar Back",
+            "Radek Faksa",
+            "David Perron"
+          ],
+          "SEA": [
+            "Kaapo Kakko",
+            "Matty Beniers",
+            "Mackie Samoskevich",
+            "Ryan Winterton",
+            "Chandler Stephenson",
+            "Jordan Eberle",
+            "Matthew Wood",
+            "Frederick Gaudreau",
+            "Jani Nyman",
+            "Jacob Melanson",
+            "Ben Meyers",
+            "Curtis Douglas"
+          ]
+        },
+        "pp1": {
+          "DAL": [
+            "Wyatt Johnston",
+            "Roope Hintz",
+            "Mikko Rantanen",
+            "Miro Heiskanen",
+            "Jason Robertson"
+          ],
+          "SEA": [
+            "Kaapo Kakko",
+            "Matty Beniers",
+            "Jordan Eberle",
+            "Chandler Stephenson",
+            "Vince Dunn"
+          ]
+        },
+        "lineupSource": "https://insidetherink.com/nhl-game-preview-dallas-stars-at-seattle-kraken-with-line-combinations-12-03-2026/",
+        "status": "G0 incomplete: DeSmith goal-location evidence present; Kokko goalie goal-location evidence unavailable. Full player pool retrieved."
+      },
+      {
+        "matchup": "UTA@VGK",
+        "startET": "10:00 PM ET",
+        "goalies": {
+          "UTA": {
+            "name": "Sebastian Cossa",
+            "status": "projected",
+            "source": "https://www.fsroundup.com/nhl/starting-goalies"
+          },
+          "VGK": {
+            "name": "Adin Hill",
+            "status": "confirmed",
+            "source": "https://www.fsroundup.com/nhl/starting-goalies"
+          }
+        },
+        "goalieGoalEvidence": {
+          "UTA": {
+            "goalsAgainst": 36,
+            "highDangerGoalsAgainst": 19,
+            "source": "https://www.edgehalla.com/nhl/goalies/sebastian-cossa-8482657",
+            "note": "High-danger goal count is actual goals; specific goal-zone location distribution not retrieved."
+          },
+          "VGK": {
+            "source": "https://deepmetricanalytics.com/nhl/player/8478499",
+            "note": "Source provides location-specific save percentages on shots, not a credited-goal location breakdown; excluded from G0."
+          }
+        },
+        "attackingPool": {
+          "UTA": [
+            "Clayton Keller",
+            "Vincent Trocheck",
+            "Lawson Crouse",
+            "Anders Lee",
+            "Logan Cooley",
+            "Dylan Guenther",
+            "Jack McBain",
+            "Barrett Hayton",
+            "Daniil But",
+            "Liam O'Brien",
+            "Kevin Stenlund",
+            "Yegor Borikov"
+          ],
+          "VGK": [
+            "Ivan Barbashev",
+            "Jack Eichel",
+            "Braeden Bowman",
+            "Trevor Connelly",
+            "William Karlsson",
+            "Mitch Marner",
+            "Brett Howden",
+            "Tomas Hertl",
+            "Victor Olofsson",
+            "Raphael Lavoie",
+            "Nic Dowd",
+            "Marc Gatcomb"
+          ]
+        },
+        "pp1": {
+          "UTA": [
+            "Dylan Guenther",
+            "Logan Cooley",
+            "Vincent Trocheck",
+            "Clayton Keller",
+            "Zac Jones"
+          ],
+          "VGK": [
+            "Tomas Hertl",
+            "Jack Eichel",
+            "Victor Olofsson",
+            "Shea Theodore",
+            "Mitch Marner"
+          ]
+        },
+        "lineupSource": "https://insidetherink.com/nhl-game-preview-utah-mammoth-at-vegas-golden-knights-with-line-combinations-12-03-2026/",
+        "status": "G0 incomplete: Cossa goal type evidence but not goal-zone; Hill source only shot-location save rates, which are excluded. Full projected forward pool retrieved; But/Connelly availability needs confirmation."
+      },
+      {
+        "matchup": "MIN@LAK",
+        "startET": "10:00 PM ET",
+        "goalies": {
+          "MIN": {
+            "name": "Jesper Wallstedt",
+            "status": "confirmed",
+            "source": "https://www.fsroundup.com/nhl/starting-goalies"
+          },
+          "LAK": {
+            "name": "Anton Forsberg",
+            "status": "projected_conflicting_with_official_Kings_preview",
+            "alternate": "Darcy Kuemper",
+            "source": "https://www.fsroundup.com/nhl/starting-goalies",
+            "conflictSource": "https://www.nhl.com/kings/news/tune-in-kings-versus-wild-december-3"
+          }
+        },
+        "goalieGoalEvidence": {
+          "MIN": {
+            "goalsAgainst": 55,
+            "averageGoalDistanceFt": 23.2,
+            "within10FtPct": 18.2,
+            "slotPct": 69.1,
+            "goalTypes": {
+              "wrist": 27,
+              "snap": 13,
+              "tipIn": 8,
+              "backhand": 3,
+              "slap": 3,
+              "deflection": 1
+            },
+            "source": "https://www.puckwired.com/analysis/features/nhl-goal-heat-map/"
+          },
+          "LAK": {
+            "goalsAgainst": 26,
+            "source": "https://www.edgehalla.com/nhl/players/anton-forsberg-8476341",
+            "note": "Actual goals-against total and shot map available, but text extraction does not provide a verified goal-zone breakdown."
+          }
+        },
+        "attackingPool": {
+          "MIN": [
+            "Kirill Kaprizov",
+            "Joel Eriksson Ek",
+            "Matt Boldy",
+            "Blake Coleman",
+            "Michael McCarron",
+            "Bobby Brink",
+            "Maxim Shabanov",
+            "Ryan Hartman",
+            "Nick Foligno",
+            "Marcus Foligno",
+            "Nico Sturm",
+            "Yakov Trenin"
+          ],
+          "LAK": [
+            "Artemi Panarin",
+            "Alex Laferriere",
+            "Adrian Kempe",
+            "Kevin Fiala",
+            "Quinton Byfield",
+            "Mats Zuccarello",
+            "Trevor Moore",
+            "Vinnie Hinostroza",
+            "Warren Foegele",
+            "Scott Laughton",
+            "Corey Perry"
+          ]
+        },
+        "pp1": {
+          "MIN": [
+            "Maxim Shabanov",
+            "Joel Eriksson Ek",
+            "Kirill Kaprizov",
+            "Brock Faber",
+            "Matt Boldy"
+          ],
+          "LAK": "Not verified from the retrieved official team preview."
+        },
+        "lineupSource": "https://www.nhl.com/kings/news/tune-in-kings-versus-wild-december-3",
+        "status": "G0 incomplete: Wallstedt goal-location evidence present; Forsberg/Kuemper goalie identity and goal-zone data unresolved. Full projected forward pool partially retrieved."
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.nhl.com/news/nhl-on-tap-news-and-notes-december-3-2026",
+        "retrievedAt": "2026-12-03T20:49:31-05:00",
+        "purpose": "Official 12-game schedule; remaining 10 PM ET matchups."
+      },
+      {
+        "url": "https://www.fsroundup.com/nhl/starting-goalies",
+        "retrievedAt": "2026-12-03T20:49:31-05:00",
+        "purpose": "Current goalie board: DeSmith and Kokko confirmed; Hill and Wallstedt confirmed; Cossa projected; Forsberg projected."
+      },
+      {
+        "url": "https://www.puckwired.com/analysis/features/nhl-goal-heat-map/",
+        "retrievedAt": "2026-12-03T20:49:31-05:00",
+        "purpose": "Actual credited goals-against locations: DeSmith and Wallstedt profiles; no shots/attempts used."
+      },
+      {
+        "url": "https://www.edgehalla.com/nhl/goalies/sebastian-cossa-8482657",
+        "retrievedAt": "2026-12-03T20:49:31-05:00",
+        "purpose": "Cossa actual goal totals by finishing class; no exact zone distribution in retrieved text."
+      },
+      {
+        "url": "https://deepmetricanalytics.com/nhl/player/8478499",
+        "retrievedAt": "2026-12-03T20:49:31-05:00",
+        "purpose": "Adin Hill location save rates are shot-based and deliberately excluded from goal-only G0."
+      },
+      {
+        "url": "https://www.edgehalla.com/nhl/players/anton-forsberg-8476341",
+        "retrievedAt": "2026-12-03T20:49:31-05:00",
+        "purpose": "Forsberg actual goals-against count and goal map; no text-readable zone breakdown."
+      },
+      {
+        "url": "https://insidetherink.com/nhl-game-preview-dallas-stars-at-seattle-kraken-with-line-combinations-12-03-2026/",
+        "retrievedAt": "2026-12-03T20:49:31-05:00",
+        "purpose": "Dallas and Seattle projected player pool and PP units."
+      },
+      {
+        "url": "https://insidetherink.com/nhl-game-preview-utah-mammoth-at-vegas-golden-knights-with-line-combinations-12-03-2026/",
+        "retrievedAt": "2026-12-03T20:49:31-05:00",
+        "purpose": "Utah and Vegas projected player pool and PP units."
+      },
+      {
+        "url": "https://www.nhl.com/kings/news/tune-in-kings-versus-wild-december-3",
+        "retrievedAt": "2026-12-03T20:49:31-05:00",
+        "purpose": "Official Kings projected lineup; Darcy Kuemper expected starter, creating conflict with goalie board."
+      },
+      {
+        "url": "https://www.breakawaystats.com/nhl/lineups/wild",
+        "retrievedAt": "2026-12-03T20:49:31-05:00",
+        "purpose": "Minnesota projected line and PP1 assignment."
+      }
+    ],
+    "result": "No G0 side can be selected with goal-location evidence for both opposing goalies in all three games. Therefore no G1 player pool is narrowed to a single attacking side and no G2/Core selection is made. The existing earlier projected card remains unchanged; the three-game remainder is not a full-slate run."
   }
 }
