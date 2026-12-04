@@ -520,7 +520,7 @@
     "selectionMethodChanged": false,
     "cardCommit": "4faafada1c6cee933e1c6bc029bf8bef195ae47e",
     "cardReadback": "Verified from main after write; projected Core 3 is Leon Draisaitl, Kirill Kaprizov, Tage Thompson.",
-    "latestContinuation": "Translated goalie goal-location data into attack-side routes and documented all six-team player pools for the three remaining games. Best projected target is UTA attacking Carter Hart's slot/close concessions; Seattle attacking DeSmith is conditional; LA attacking Wallstedt is conditional. No card overwritten."
+    "latestContinuation": "Completed a goal-location-led G0/G1/G2 translation for the three late games. Projected late-window candidates: Jordan Eberle, Logan Cooley, Adrian Kempe. No authoritative full-slate card overwritten; all three goalie identities remain projected and selections are predictions."
   },
   "survivors": [
     {
@@ -1541,5 +1541,233 @@
     ],
     "comparison": "Across the three late games, the clearest current goalie-route target is Carter Hart if he starts: 76.7% of credited goals against from the slot and 32.6% from within 10 ft. DeSmith is similarly slot-concentrated, but his starter status conflicts across sources. Wallstedt is also slot-concentrated; Kuemper shifts slightly more toward within-10-foot concessions. These route profiles indicate attack side, not an automatic scorer. Candidate finishers still need actual credited-goal action/target comparison before G9/G10.",
     "coreDecision": "No three-leg late-game Core published. Do not mistake this three-game continuation for a full-slate Core; the other nine games are frozen. Existing Dec 3 card remains unchanged."
+  },
+  "lateGameTranslation": {
+    "date": "2026-12-03",
+    "researchedAt": "2026-12-03",
+    "basis": "Current-season credited-goal location profiles and credited-goal scoring totals; today's projected lines/goalies. Attempts, shots, blocks, odds and historical head-to-head are not used.",
+    "goalieComparisons": [
+      {
+        "matchup": "DAL@SEA",
+        "goalies": {
+          "JakeOettinger": {
+            "goalsAgainst": 39,
+            "avgGoalDistanceFt": 19.4,
+            "within10FtPct": 25.6,
+            "slotPct": 71.8
+          },
+          "JoeyDaccord": {
+            "goalsAgainst": 36,
+            "avgGoalDistanceFt": 22.3,
+            "within10FtPct": 22.2,
+            "slotPct": 75
+          }
+        },
+        "attackSide": "SEA",
+        "target": "Jake Oettinger",
+        "reason": "Oettinger has more credited goals against, a shorter average concession distance and a larger within-10-foot share. Daccord has the higher slot share, so the profiles are mixed; the close-range/total concession comparison favors targeting Oettinger.",
+        "goalieStatus": "projected, not confirmed"
+      },
+      {
+        "matchup": "UTA@VGK",
+        "goalies": {
+          "SebastianCossa": {
+            "goalsAgainst": 30,
+            "avgGoalDistanceFt": 23,
+            "within10FtPct": 36.7,
+            "slotPct": 66.7
+          },
+          "CarterHart": {
+            "goalsAgainst": 43,
+            "avgGoalDistanceFt": 18.3,
+            "within10FtPct": 32.6,
+            "slotPct": 76.7
+          },
+          "AdinHill": {
+            "goalsAgainst": 32,
+            "avgGoalDistanceFt": 18,
+            "within10FtPct": 34.4,
+            "slotPct": 65.6
+          },
+          "KarelVejmelka": {
+            "goalsAgainst": 56,
+            "avgGoalDistanceFt": 22.2,
+            "within10FtPct": 30.4,
+            "slotPct": 67.9
+          }
+        },
+        "attackSide": "UTA",
+        "target": "Carter Hart",
+        "reason": "Among the projected VGK candidates, Hart has substantially more credited goals against and the highest slot share; Hill has a higher within-10-foot share but far fewer goals against. Hart is the clearer slot target if he starts.",
+        "goalieStatus": "Hart projected; Hill/Vejmelka conflict remains in some reports"
+      },
+      {
+        "matchup": "MIN@LAK",
+        "goalies": {
+          "JesperWallstedt": {
+            "goalsAgainst": 51,
+            "avgGoalDistanceFt": 24,
+            "within10FtPct": 17.6,
+            "slotPct": 70.6
+          },
+          "DarcyKuemper": {
+            "goalsAgainst": 44,
+            "avgGoalDistanceFt": 23.2,
+            "within10FtPct": 22.7,
+            "slotPct": 65.9
+          }
+        },
+        "attackSide": "LAK",
+        "target": "Jesper Wallstedt",
+        "reason": "Wallstedt has more credited goals against and a higher slot share; Kuemper has a higher close-range share but fewer goals against. The route comparison favors LA attacking Wallstedt's slot concessions.",
+        "goalieStatus": "Wallstedt projected; Kuemper projected for LA"
+      }
+    ],
+    "scorerComparisons": [
+      {
+        "matchup": "DAL@SEA",
+        "eligibleSide": "SEA",
+        "players": [
+          {
+            "player": "Jordan Eberle",
+            "team": "SEA",
+            "goals": 9,
+            "role": "projected second line, PP1",
+            "goalLocation": "6 of 8 goals within 10 feet in Puckwired's Nov 28 snapshot"
+          },
+          {
+            "player": "Matty Beniers",
+            "team": "SEA",
+            "goals": 7,
+            "role": "projected first line, PP1"
+          },
+          {
+            "player": "Kaapo Kakko",
+            "team": "SEA",
+            "goals": 6,
+            "role": "projected first line, PP1"
+          },
+          {
+            "player": "Mackie Samoskevich",
+            "team": "SEA",
+            "goals": 6,
+            "role": "projected first line, PP2"
+          }
+        ],
+        "survivor": "Jordan Eberle",
+        "reason": "Best direct finisher fit: highest current goal total among listed SEA forwards and six documented net-front goals in the earlier location snapshot; second-line/PP1 route remains active."
+      },
+      {
+        "matchup": "UTA@VGK",
+        "eligibleSide": "UTA",
+        "players": [
+          {
+            "player": "Logan Cooley",
+            "team": "UTA",
+            "goals": 15,
+            "role": "projected second line, PP1",
+            "goalLocation": "6 of 12 goals within 10 feet in Puckwired's Nov 28 snapshot"
+          },
+          {
+            "player": "Clayton Keller",
+            "team": "UTA",
+            "goals": 8,
+            "role": "projected first line, PP1"
+          },
+          {
+            "player": "Dylan Guenther",
+            "team": "UTA",
+            "goals": 7,
+            "role": "projected second line, PP1"
+          },
+          {
+            "player": "Vincent Trocheck",
+            "team": "UTA",
+            "role": "projected first line, PP1"
+          }
+        ],
+        "survivor": "Logan Cooley",
+        "reason": "Highest current goal total among the compared Utah forwards and a documented net-front scoring share; PP1 finishing role connects to Hart's slot/close concessions."
+      },
+      {
+        "matchup": "MIN@LAK",
+        "eligibleSide": "LAK",
+        "players": [
+          {
+            "player": "Artemi Panarin",
+            "team": "LAK",
+            "goals": 10,
+            "role": "projected first line",
+            "goalLocation": "34.5 ft average goal distance in Puckwired's Nov 28 snapshot"
+          },
+          {
+            "player": "Alex Laferriere",
+            "team": "LAK",
+            "goals": 7,
+            "role": "projected first line"
+          },
+          {
+            "player": "Adrian Kempe",
+            "team": "LAK",
+            "goals": 7,
+            "role": "projected first line"
+          },
+          {
+            "player": "Quinton Byfield",
+            "team": "LAK",
+            "goals": 7,
+            "role": "projected second line"
+          }
+        ],
+        "survivor": "Adrian Kempe",
+        "reason": "Panarin leads raw goals but his documented average scoring distance (34.5 ft) is a weaker match to Wallstedt's slot-concession profile. Kempe's first-line finishing role and seven goals provide the strongest available direct route among the other listed LA finishers; player-specific target-location data for Kempe remains unavailable in this snapshot."
+      }
+    ],
+    "collectiveComparison": "Within the three late matchups, Cooley and Eberle have the clearest direct goal-location alignment (six net-front goals each in the Nov 28 snapshot) with the selected goalie concession routes. Kempe is the LA choice based on first-line finishing deployment and current credited goals, but his individual goal-location profile is not documented here. This is a projected late-window continuation, not a replacement for the frozen full-slate card.",
+    "sourceReceipts": [
+      {
+        "url": "https://www.puckwired.com/analysis/features/nhl-goal-heat-map/",
+        "publishedAt": "updated 2026-11-28 03:00 ET",
+        "retrievedDate": "2026-12-03",
+        "use": "Goalie credited-goal concessions and individual net-front/average-distance scorer profiles."
+      },
+      {
+        "url": "https://www.nhl.com/news/nhl-lineup-projections-2026-27-season",
+        "publishedAt": "2026-12-03",
+        "retrievedDate": "2026-12-03",
+        "use": "Slate-wide projected lines and goalies."
+      },
+      {
+        "url": "https://bettorscoutingreport.com/nhl/game/2026-12-03_dallas-stars_at_seattle-kraken/lines-stats",
+        "publishedAt": "2026-12-02",
+        "retrievedDate": "2026-12-03",
+        "use": "Dallas/Seattle current-season credited goal totals and projected roles; shot/attempt columns deliberately ignored."
+      },
+      {
+        "url": "https://hockeyweights.com/sea/",
+        "publishedAt": "2026-12-03",
+        "retrievedDate": "2026-12-03",
+        "use": "Seattle current-season goal totals."
+      },
+      {
+        "url": "https://thehockeydash.com/players",
+        "publishedAt": "2026-12-03",
+        "retrievedDate": "2026-12-03",
+        "use": "Current-season league player goal totals for Cooley, Keller, Guenther, Panarin and other candidates."
+      },
+      {
+        "url": "https://www.nhl.com/kings/news/tune-in-kings-versus-wild-december-3",
+        "publishedAt": "2026-12-03",
+        "retrievedDate": "2026-12-03",
+        "use": "LA projected forward lines."
+      },
+      {
+        "url": "https://insidetherink.com/nhl-game-preview-utah-mammoth-at-vegas-golden-knights-with-line-combinations-12-03-2026/",
+        "publishedAt": "2026-12-03",
+        "retrievedDate": "2026-12-03",
+        "use": "Utah/Vegas projected lines and PP1 assignments."
+      }
+    ],
+    "decision": "Projected late-window selections from the three remaining games: Jordan Eberle (SEA), Logan Cooley (UTA), Adrian Kempe (LAK). These are predictions, not verified outcomes. Not written as the authoritative full-slate card."
   }
 }
