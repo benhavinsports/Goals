@@ -155,7 +155,7 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
                 starter=lookup.get(norm(goalies[0]))
                 if (not all(sk) or not starter or starter.get("positionCode")!="G"
                         or any(p.get("positionCode")=="G" for p in sk)):
-                    raise ValueError("cannot join full projected lineup to exact NHL player IDs")
+                    raise ValueError(f"{team}: cannot join full projected lineup to exact NHL player IDs; unmatched skaters={[name for name, p in zip(skaters, sk) if not p]}; projected starter={goalies[0]!r}; starter matched={bool(starter)}")
                 teams[team]=(sk,starter,roster_url)
         except (OSError,ValueError,KeyError,TypeError) as e:
             return None,[],{"game_id":game["game_id"],"source":source,"reason":str(e)}
