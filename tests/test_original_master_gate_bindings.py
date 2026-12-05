@@ -5,6 +5,7 @@ Core issuance blocker. Source: saved Sept29–Nov3 master + Nov19 phase2 receipt
 """
 import unittest
 from nhl_true_blender_engine.engine import MASTER, GATE_PATCHES, gate_record
+from nhl_true_blender_engine.semantic_certification import audit_gate
 from nhl_true_blender_engine.original_master_patch_requirements import (
     ORIGINAL_MASTER_REQUIRED_BINDINGS, original_master_patch_binding_audit)
 
@@ -25,6 +26,27 @@ class OriginalMasterGateSourceTests(unittest.TestCase):
                       report["byGate"]["G18"]["missingRequiredBindingIds"])
         self.assertTrue(report["notGateDecisionOrImplementationCertification"])
         self.assertTrue(report["notASelectionBlocker"])
+
+    def test_step0_accepts_the_actual_overlay_goal_receipt_shape(self):
+        evidence={
+            "independentOverlayEvaluation":True,
+            "checkedBeforeG18":True,
+            "masterGateVerdictCopied":False,
+            "goalieGoalOnlyHistoryReviewed":True,
+            "targetGoalie":"8476434",
+            "goalieCreditedGoalEvents":[{
+                "actualCreditedGoalConceded":True,
+                "goalieId":"8476434",
+                "sourceUrl":"https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play",
+            }],
+            "goalieCreditedGoalZones":["High Slot"],
+            "shotMetricsNotUsedForStep0":True,
+        }
+        source=["https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play"]
+        self.assertEqual(audit_gate("Step0",evidence,source,"PROJECTED"),[])
+        evidence["goalieCreditedGoalZones"]=[]
+        self.assertIn("STEP0_GOALIE_NOT_REVIEWED",
+                      audit_gate("Step0",evidence,source,"PROJECTED"))
 
     def test_original_disposition_evidence_and_order_never_changed(self):
         for gate in MASTER:
