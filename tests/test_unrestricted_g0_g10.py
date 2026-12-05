@@ -85,6 +85,43 @@ class GateRunnerTests(unittest.TestCase):
         self.assertEqual([r["team"] for r in g1], ["home0"])
         self.assertEqual(g1[0]["eligible_player_ids"], ["p0"])
 
+    def test_g3_compares_player_hand_to_target_goalie_concessions_not_self_orientation(self):
+        ledger, roster = fixture()
+        player = next(p for p in roster if p["player_id"] == "p0")
+        player.update(shoots="left", shoots_source="fixture",
+                      shoots_published_at="2026-12-03T17:00:00Z")
+        conceded = ledger["historicalOfficialPbpEvents"][2]
+        conceded.update(shooterHandedness="left",
+                        shooterHandednessSource="fixture",
+                        shooterHandednessPublishedAt="2026-12-03T17:00:00Z")
+        out = invoke(ledger, roster)
+        g3 = next(r for r in out["gate_trace"]["G3"]["records"]
+                  if r.get("player_id") == "p0")
+        route = next(r for r in out["evaluated"] if r["player_id"] == "p0")["routes"][0]
+        self.assertEqual(g3["shoots"], "left")
+        self.assertEqual(g3["opposing_goalie_concession_handedness"], ["left"])
+        self.assertTrue(g3["hand_matches_target_goalie_concession"])
+        self.assertTrue(route["facts"]["shooting_orientation"])
+
+    def test_g3_does_not_pass_by_comparing_player_hand_to_itself(self):
+        ledger, roster = fixture()
+        player = next(p for p in roster if p["player_id"] == "p0")
+        player.update(shoots="left", shoots_source="fixture",
+                      shoots_published_at="2026-12-03T17:00:00Z")
+        conceded = ledger["historicalOfficialPbpEvents"][2]
+        conceded.update(shooterHandedness="right",
+                        shooterHandednessSource="fixture",
+                        shooterHandednessPublishedAt="2026-12-03T17:00:00Z")
+        # The old opportunity field mirrors the player's own hand. It must
+        # not substitute for an independent target-goalie concession match.
+        out = invoke(ledger, roster)
+        g3 = next(r for r in out["gate_trace"]["G3"]["records"]
+                  if r.get("player_id") == "p0")
+        route = next(r for r in out["evaluated"] if r["player_id"] == "p0")["routes"][0]
+        self.assertEqual(g3["opposing_goalie_concession_handedness"], ["right"])
+        self.assertFalse(g3["hand_matches_target_goalie_concession"])
+        self.assertFalse(route["facts"]["shooting_orientation"])
+
     def test_g4_mechanism_is_not_filtered_by_g3_handedness(self):
         ledger, roster = fixture()
         ledger["historicalOfficialPbpEvents"][2]["shooterHandedness"] = "right"
@@ -102,6 +139,27 @@ class GateRunnerTests(unittest.TestCase):
         g7 = next(r for r in out["gate_trace"]["G7"]["records"] if r["player_id"] == "p0")
         self.assertEqual(g4["mechanism"][0]["scorer_goals"], [])
         self.assertEqual(g7["creation"][0]["creation_goals"][0]["eventId"], 4)
+
+    def test_g7_uses_credited_setup_assist_without_delivery_annotation(self):
+        ledger, roster = fixture()
+        helper = {"game_id":"0","team":"home0","player_id":"helper",
+                  "player":"Helper","shoots":"right"}
+        roster.append(helper)
+        ledger["games"][0]["home_skater_ids"].append("helper")
+        opportunity = ledger["opportunities"][0]
+        opportunity.update(setup_role="setup", creation=None, setup_player_ids=["helper"])
+        ledger["deployments"].append(dict(
+            ledger["deployments"][0], player_id="helper", role="setup"
+        ))
+        own_goal = ledger["historicalOfficialPbpEvents"][3]
+        own_goal.pop("delivery", None)
+        own_goal["assist1PlayerId"] = "helper"
+        out = invoke(ledger, roster)
+        row = next(x for x in out["evaluated"] if x["player_id"] == "p0")
+        route = next(r for r in row["routes"] if r["action"] == "put_back")
+        self.assertEqual(route["setup_player_ids"], ["helper"])
+        self.assertEqual(route["creation_goals"][0]["eventId"], 4)
+        self.assertTrue(route["facts"]["puck_creation"])
 
     def test_unresolved_setup_does_not_erase_known_finisher_ownership(self):
         ledger, roster = fixture()
