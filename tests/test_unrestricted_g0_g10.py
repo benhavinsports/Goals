@@ -195,20 +195,32 @@ class GateRunnerTests(unittest.TestCase):
         self.assertTrue(any(x["gate"] == "G1" for x in out["blocking_errors"]))
         self.assertEqual(len(out["gate_trace"]["G9"]["records"][0]["complete_pool_games"]), 3)
 
-    def test_shot_or_zone_or_hindsight_does_not_substitute(self):
-        for update in (dict(type="shot-on-goal"), dict(goalieTarget=None),
-                       dict(date=DAY), dict(credited=False),
+    def test_shot_or_hindsight_does_not_create_goalie_concession_evidence(self):
+        for update in (dict(type="shot-on-goal"), dict(date=DAY),
+                       dict(credited=False),
                        dict(published_at="2026-12-03T21:00:00Z")):
             ledger, roster = fixture()
-            # A route is not source-supported if both its scorer-owned finish
-            # and the opposing-goalie concession are invalid or lack the target.
+            # Invalid/non-goal/future records are excluded. G0 still compares
+            # the remaining credited goalie concessions instead of stopping.
             ledger["historicalOfficialPbpEvents"][2].update(update)
             ledger["historicalOfficialPbpEvents"][3].update(update)
             out = invoke(ledger, roster)
-            self.assertFalse(out["certified"], update)
-            self.assertFalse(out["core"])
-            self.assertEqual(out["gate_trace"]["G0"]["records"][0]["attacking_sides"], [])
-            self.assertIsNone(out["gate_trace"]["G0"]["records"][0]["attacking_side"])
+            g0 = out["gate_trace"]["G0"]["records"][0]
+            self.assertEqual(g0["attacking_sides"], ["away"], update)
+            self.assertEqual(g0["attacking_side"], "away", update)
+            self.assertFalse(g0["route_tie_is_terminal"])
+
+        # Missing route annotation is not the same as zero goals conceded:
+        # use actual credited goalie goals as the next comparison.
+        ledger, roster = fixture()
+        ledger["historicalOfficialPbpEvents"][1]["goalieTarget"] = None
+        ledger["historicalOfficialPbpEvents"][2]["goalieTarget"] = None
+        out = invoke(ledger, roster)
+        g0 = out["gate_trace"]["G0"]["records"][0]
+        self.assertEqual(g0["goalie_profiles"]["home"], [])
+        self.assertEqual(g0["attacking_side"], "home")
+        self.assertEqual(g0["opponent_vulnerability"]["home"]["goalie_goals_conceded"], 2)
+        self.assertEqual(g0["opponent_vulnerability"]["away"]["goalie_goals_conceded"], 1)
 
         # A broad rink-origin label neither proves nor invalidates an otherwise
         # source-backed action/goalie-target route.
@@ -249,15 +261,55 @@ class GateRunnerTests(unittest.TestCase):
         self.assertEqual(len(g0["goalie_profiles"]["away"]), 2)
         self.assertEqual(g0["attacking_side"], "home")
 
-    def test_g0_tied_goalie_route_profiles_leave_game_unresolved(self):
+    def test_g0_route_and_zone_tie_falls_through_to_goalie_goals_conceded(self):
         ledger, roster = fixture()
-        ledger["historicalOfficialPbpEvents"].append(dict(ledger["historicalOfficialPbpEvents"][2],
-                                                          goalieId="hg0", eventId=10))
+        # Equalize both goalies' distinct route and target-zone profiles.
+        ledger["historicalOfficialPbpEvents"].append(dict(
+            ledger["historicalOfficialPbpEvents"][2], goalieId="hg0",
+            againstTeamId="home0", eventId=10))
+        # Add an actual credited goal against ag0 without route annotation.
+        # It counts as a goal conceded, but does not invent a finishing route.
+        extra = dict(ledger["historicalOfficialPbpEvents"][1],
+                     goalieId="ag0", againstTeamId="away0", eventId=11)
+        extra.pop("finishingAction", None)
+        extra.pop("goalieTarget", None)
+        ledger["historicalOfficialPbpEvents"].append(extra)
         out = invoke(ledger, roster)
         g0 = out["gate_trace"]["G0"]["records"][0]
-        self.assertEqual(g0["attacking_sides"], [])
-        self.assertIsNone(g0["attacking_side"])
-        self.assertFalse(any(r["game_id"] == "0" for r in out["gate_trace"]["G1"]["records"]))
+        self.assertEqual(len(g0["goalie_profiles"]["home"]), 2)
+        self.assertEqual(len(g0["goalie_profiles"]["away"]), 2)
+        self.assertEqual(len({target for _, target in g0["goalie_profiles"]["home"]}), 2)
+        self.assertEqual(len({target for _, target in g0["goalie_profiles"]["away"]}), 2)
+        self.assertEqual(g0["attacking_side"], "home")
+        self.assertEqual(g0["attacking_sides"], ["home"])
+        self.assertEqual(g0["opponent_vulnerability"]["home"]["goalie_goals_conceded"], 3)
+        self.assertEqual(g0["opponent_vulnerability"]["away"]["goalie_goals_conceded"], 2)
+        self.assertEqual(g0["selection_basis"], "more actual credited goals conceded by the target goalie")
+        self.assertFalse(g0["route_tie_is_terminal"])
+        self.assertTrue(any(r["game_id"] == "0" for r in out["gate_trace"]["G1"]["records"]))
+
+    def test_g0_equal_goalie_goals_falls_through_to_team_defensive_weakness(self):
+        ledger, roster = fixture()
+        # Equalize goalie routes, target zones and total goalie goals conceded.
+        ledger["historicalOfficialPbpEvents"].append(dict(
+            ledger["historicalOfficialPbpEvents"][2], goalieId="hg0",
+            againstTeamId="home0", eventId=10))
+        # A separately credited goal against home0 carries a documented
+        # defensive breakdown but is not assigned to either target goalie.
+        extra = dict(ledger["historicalOfficialPbpEvents"][2],
+                     goalieId="other", againstTeamId="home0", eventId=11,
+                     defensiveBreakdown="behind_coverage")
+        extra.pop("finishingAction", None)
+        extra.pop("goalieTarget", None)
+        ledger["historicalOfficialPbpEvents"].append(extra)
+        out = invoke(ledger, roster)
+        g0 = out["gate_trace"]["G0"]["records"][0]
+        self.assertEqual(g0["opponent_vulnerability"]["home"]["goalie_goals_conceded"], 2)
+        self.assertEqual(g0["opponent_vulnerability"]["away"]["goalie_goals_conceded"], 2)
+        self.assertEqual(g0["opponent_vulnerability"]["home"]["defensive_breakdown_events"], 1)
+        self.assertEqual(g0["opponent_vulnerability"]["away"]["defensive_breakdown_events"], 2)
+        self.assertEqual(g0["attacking_side"], "away")
+        self.assertEqual(g0["selection_basis"], "weaker documented team-defense concession profile")
 
     def test_shared_finishing_assignment_keeps_both_candidates_in_the_full_pool(self):
         ledger, roster = fixture()
