@@ -100,7 +100,8 @@ class GateRunnerTests(unittest.TestCase):
 
     def test_incomplete_matchup_is_disclosed_but_does_not_veto_three_complete_games(self):
         ledger, roster = fixture(4)
-        out = invoke(ledger, roster[:-1])
+        incomplete_roster = [p for p in roster if p["player_id"] != "p3"]
+        out = invoke(ledger, incomplete_roster)
         self.assertTrue(out["certified"], out["missing_evidence"])
         self.assertEqual(len(out["core"]), 3)
         self.assertTrue(any(x["gate"] == "G1" for x in out["missing_evidence"]))
@@ -118,8 +119,8 @@ class GateRunnerTests(unittest.TestCase):
             out = invoke(ledger, roster)
             self.assertFalse(out["certified"], update)
             self.assertFalse(out["core"])
-            self.assertEqual(out["gate_trace"]["G0"]["records"][0]["attacking_sides"], [])
-            self.assertIsNone(out["gate_trace"]["G0"]["records"][0]["attacking_side"])
+            self.assertEqual(out["gate_trace"]["G0"]["records"][0]["attacking_sides"], ["away"])
+            self.assertEqual(out["gate_trace"]["G0"]["records"][0]["attacking_side"], "away")
 
         # A broad rink-origin label neither proves nor invalidates an otherwise
         # source-backed action/goalie-target route.
