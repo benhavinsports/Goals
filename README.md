@@ -18,7 +18,7 @@ The old repository is used as source material only. All new commits and future r
 
 ## Projected lineup provenance
 
-The Unrestricted projected-lineup adapter reads dated goalie status, PP1/PP2 assignments and injury information from RotoWire's NHL starting-lineups page. The official NHL current roster is used for stable player identity and the complete skater census only; it is not treated as a projected lineup. NHL.com preview articles and third-party projection feeds are not lineup inputs. Players without an explicitly sourced current unit remain in the eligible pool with deployment unknown; the adapter does not invent an even-strength line assignment.
+The Unrestricted projected-lineup adapter reads dated goalie status, PP1/PP2 assignments and injury information from RotoWire's NHL starting-lineups page. It supplements these with explicit even-strength Line 1–4 player/team/position rows from RotoWire's advanced-lineups page, preserving a separate URL and timestamp for each unit. Only rows actually published by RotoWire are used; hidden or missing entries are not inferred. The official NHL current roster is used for stable player identity and the complete skater census only; it is not treated as a projected lineup. NHL.com preview articles and third-party projection feeds are not lineup inputs. Players without an explicitly sourced current unit remain in the eligible pool with deployment unknown.
 
 ## Multi-source shooter-mechanism research
 
