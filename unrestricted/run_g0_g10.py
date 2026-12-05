@@ -226,16 +226,11 @@ def resolve_collectively(choices, established, record):
                corroboration=axes)
 
     def covers(a, b):
-        # Evidence types are comparable only within the same G4 finishing
-        # mechanism (action + net-entry target). G6 and G7 stay independent:
-        # their corroboration can strengthen or weaken a matching G4 route,
-        # but cannot change the route identity. A snap/glove route cannot
-        # defeat a wrist/five-hole or deflection route merely because it has
-        # more documented evidence dimensions.
+        # Compare independent corroboration across the entire attacking pool.
+        # G4 route identity describes the mechanism, not eligibility for comparison.
         return bool(a and b) and all(
-            any(route_key == challenger_route and challenger_axes <= winner_axes
-                for route_key, winner_axes in a)
-            for challenger_route, challenger_axes in b
+            any(challenger_axes <= winner_axes for _, winner_axes in a)
+            for _, challenger_axes in b
         )
 
     rivals = {key(p): set() for p in choices}
