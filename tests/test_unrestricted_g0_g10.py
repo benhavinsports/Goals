@@ -161,6 +161,23 @@ class GateRunnerTests(unittest.TestCase):
         self.assertEqual([p["player_id"] for p in altered["core"]],
                          [p["player_id"] for p in baseline["core"]])
 
+    def test_g0_selects_more_distinct_routes_when_profiles_are_incomparable(self):
+        ledger, roster = fixture()
+        ledger["historicalOfficialPbpEvents"].append(dict(
+            ledger["historicalOfficialPbpEvents"][2], eventId=10,
+            goalieId="ag0", shooterId="different",
+            finishingAction="snap", goalieTarget="glove_side"))
+        ledger["historicalOfficialPbpEvents"].append(dict(
+            ledger["historicalOfficialPbpEvents"][2], eventId=11,
+            goalieId="hg0", shooterId="different",
+            finishingAction="slap", goalieTarget="blocker_side"))
+        out = invoke(ledger, roster)
+        g0 = out["gate_trace"]["G0"]["records"][0]
+        self.assertEqual(len(g0["goalie_profiles"]["home"]), 3)
+        self.assertEqual(len(g0["goalie_profiles"]["away"]), 2)
+        self.assertEqual(g0["attacking_side"], "home")
+        self.assertEqual(g0["attacking_sides"], ["home"])
+
     def test_g0_tied_goalie_route_profiles_leave_game_unresolved(self):
         ledger, roster = fixture()
         ledger["historicalOfficialPbpEvents"].append(dict(ledger["historicalOfficialPbpEvents"][2],
@@ -203,6 +220,25 @@ class GateRunnerTests(unittest.TestCase):
         self.assertFalse(out["core"])
         self.assertEqual(len(out["gate_trace"]["G9"]["records"][0]["supported"]), 5)
 
+
+    def test_g9_does_not_let_one_scoring_route_defeat_different_routes(self):
+        ledger, roster = fixture(4)
+        actions = ("wrist", "snap", "deflection", "slap")
+        targets = ("glove_side", "blocker_side", "five_hole", "over_shoulder")
+        for i, (action, target) in enumerate(zip(actions, targets)):
+            ledger["opportunities"][i]["action"] = action
+            ledger["opportunities"][i]["goalie_target"] = target
+            ledger["historicalOfficialPbpEvents"][4*i+2].update(
+                finishingAction=action, goalieTarget=target)
+            ledger["historicalOfficialPbpEvents"][4*i+3].update(
+                finishingAction=action, goalieTarget=target)
+        out = invoke(ledger, roster)
+        self.assertTrue(out["certified"], out["missing_evidence"])
+        self.assertEqual(len(out["core"]), 4)
+        self.assertEqual({p["player_id"] for p in out["core"]},
+                         {"p0", "p1", "p2", "p3"})
+        g9 = out["gate_trace"]["G9"]["records"]
+        self.assertFalse(any(row.get("better_supported") for row in g9))
 
     def test_g9_resolves_five_supported_by_direct_corroboration(self):
         ledger, roster = fixture(5)
