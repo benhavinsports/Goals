@@ -178,6 +178,18 @@ class GateRunnerTests(unittest.TestCase):
         self.assertEqual(g0["attacking_side"], "home")
         self.assertEqual(g0["attacking_sides"], ["home"])
 
+    def test_g0_uses_distinct_goal_target_zones_when_route_counts_tie(self):
+        ledger, roster = fixture()
+        ledger["historicalOfficialPbpEvents"].append(dict(
+            ledger["historicalOfficialPbpEvents"][2], eventId=12,
+            goalieId="hg0", shooterId="different",
+            finishingAction="wrist", goalieTarget="high_blocker"))
+        out = invoke(ledger, roster)
+        g0 = out["gate_trace"]["G0"]["records"][0]
+        self.assertEqual(len(g0["goalie_profiles"]["home"]), 2)
+        self.assertEqual(len(g0["goalie_profiles"]["away"]), 2)
+        self.assertEqual(g0["attacking_side"], "home")
+
     def test_g0_tied_goalie_route_profiles_leave_game_unresolved(self):
         ledger, roster = fixture()
         ledger["historicalOfficialPbpEvents"].append(dict(ledger["historicalOfficialPbpEvents"][2],
