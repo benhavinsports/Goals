@@ -320,6 +320,7 @@ def run(ledger, roster, date):
                         entry = dict(action=action, target=target, creation=creation,
                                      origin=origin, facts=facts, status=route["status"],
                                      unit=play["unit"], source=play["source"],
+                                     setup_status=route["setup_status"],
                                      setup_player_ids=setup,
                                      finishing_player_ids=route["finishing_player_ids"],
                                      scorer_goals=own_fit, goalie_goals=goalie_fit, defense_goals=defense_fit,
@@ -328,7 +329,7 @@ def run(ledger, roster, date):
                     ix = ((4, "mechanism", ("action", "target", "scorer_goals", "goalie_goals")),
                           (5, "current_access", ("unit", "source", "status")),
                           (6, "defense", ("origin", "defense_goals")),
-                          (7, "creation", ("creation", "setup_player_ids", "creation_goals")),
+                          (7, "creation", ("creation", "setup_status", "setup_player_ids", "creation_goals")),
                           (8, "recipient", ("target", "finishing_player_ids", "facts")))
                     for gate, key, fields in ix:
                         record(gate, **identity, **{key: [{f: route[f] for f in fields} for route in plays]})
