@@ -137,10 +137,12 @@ def resolve_collectively(choices, established, record):
             axes['credited_finisher_mechanism'] = conclusion['scorer_owned_goal_events']
         if conclusion['goalie_concession_events']:
             axes['opposing_goalie_mechanism'] = conclusion['goalie_concession_events']
-        route_identity = (
-            route["action"], route["target"], route["creation"],
-            route["origin"], route.get("breakdown"),
-        )
+        # G4 scoring-mechanism identity is the finishing action plus
+        # goalie net-entry target. G6 defensive interaction and G7 creation
+        # remain independent corroboration axes; they must not be folded
+        # into the G4 route key or they make different arrival paths
+        # incomparable by construction.
+        route_identity = (route["action"], route["target"])
         profiles[key(p)].append((route_identity, frozenset(axes)))
         record(9, player=list(key(p)), route={"unit": route["unit"],
                "action": route["action"], "net_entry": route["target"],
@@ -149,9 +151,12 @@ def resolve_collectively(choices, established, record):
                corroboration=axes)
 
     def covers(a, b):
-        # Evidence types are comparable only within the same scoring route.
-        # A snap/glove route cannot defeat a wrist/five-hole or deflection route
-        # merely because it has more documented evidence dimensions.
+        # Evidence types are comparable only within the same G4 finishing
+        # mechanism (action + net-entry target). G6 and G7 stay independent:
+        # their corroboration can strengthen or weaken a matching G4 route,
+        # but cannot change the route identity. A snap/glove route cannot
+        # defeat a wrist/five-hole or deflection route merely because it has
+        # more documented evidence dimensions.
         return bool(a and b) and all(
             any(route_key == challenger_route and challenger_axes <= winner_axes
                 for route_key, winner_axes in a)
