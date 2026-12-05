@@ -233,6 +233,26 @@ class GateRunnerTests(unittest.TestCase):
         self.assertEqual(len(out["gate_trace"]["G9"]["records"][0]["supported"]), 5)
 
 
+    def test_g9_keeps_g6_g7_independent_from_g4_route_identity(self):
+        ledger, roster = fixture(5)
+        for i in range(4):
+            ledger["historicalOfficialPbpEvents"][4*i+3]["goalieTarget"] = "low_glove"
+        # Candidate 4 arrives at the same finishing action/net-entry route
+        # through a different creation and defensive-breakdown situation.
+        # G6/G7 must remain independent evidence, not split the G4 route key.
+        ledger["opportunities"][4].update(
+            creation="pass", opportunity_origin="rush",
+            defensive_breakdown="lost_gap")
+        out = invoke(ledger, roster)
+        self.assertTrue(out["certified"], out["missing_evidence"])
+        self.assertEqual({p["player_id"] for p in out["core"]},
+                         {"p0", "p1", "p2", "p3"})
+        self.assertTrue(any(
+            row.get("better_supported") == ["0", "p0"]
+            and row.get("challenger") == ["4", "p4"]
+            for row in out["gate_trace"]["G9"]["records"]
+        ))
+
     def test_g9_does_not_let_one_scoring_route_defeat_different_routes(self):
         ledger, roster = fixture(4)
         actions = ("wrist", "snap", "deflection", "slap")
