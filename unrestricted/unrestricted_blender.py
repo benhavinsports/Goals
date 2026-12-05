@@ -139,17 +139,23 @@ def current_routes(ledger, roster, slate_date):
         finishers = occupants[play["finishing_role"]]
         setup = occupants.get(play.get("setup_role"), set())
         for pid in finishers:
-            if play.get("setup_role") and not (setup - {pid}):
-                status = "setup_unresolved"
-            elif len(finishers) > 1:
+            # Setup evidence and finishing ownership are separate facts.
+            # Missing a documented facilitator must never erase a known
+            # finisher or convert a shared finishing assignment into unknown.
+            setup_ids = sorted(setup - {pid})
+            setup_status = (
+                "setup_identified" if setup_ids else "setup_unresolved"
+            ) if play.get("setup_role") else "not_required"
+            if len(finishers) > 1:
                 status = "shared_finishing_role"
             elif play.get("role_projection_method") == "HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT":
                 status = "projected_candidate"
             else:
                 status = "recipient_identified"
-            result[(str(play["game_id"]), str(play["team"]), pid)].append({"play": play, "status": status,
-                                "setup_player_ids": sorted(setup - {pid}),
-                                "finishing_player_ids": sorted(finishers)})
+            result[(str(play["game_id"]), str(play["team"]), pid)].append({
+                "play": play, "status": status, "setup_status": setup_status,
+                "setup_player_ids": setup_ids,
+                "finishing_player_ids": sorted(finishers)})
     return result
 
 
