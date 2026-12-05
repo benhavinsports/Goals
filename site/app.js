@@ -480,18 +480,36 @@ function detailsData(leg){
 function renderPool(){
  const holder=$("pool-list");if(!holder)return;
  holder.replaceChildren();
- const rows=state.latest?.survivors||[];
  const report=state.latest;
+ const candidates=report?.candidatePool||[];
+ const groups=new Map();
+ for(const r of candidates){
+   const key=String(r.game_id??r.gameId??"");
+   if(!key)continue;
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(r);
+ }
  if(report?.gamesScheduled && report?.gamesCovered!==undefined){
    const note=el("div","notice");
-   note.appendChild(el("p","", "Saved solver research · "+report.gamesCovered+" / "+report.gamesScheduled+" games covered"));
+   note.appendChild(el("p","","Saved solver research · "+report.gamesCovered+" / "+report.gamesScheduled+" games covered"));
    if(report.observedAt)note.appendChild(el("p","","Input cutoff: "+report.observedAt));
-   if(report.verified!==true)note.appendChild(el("p","","Incomplete slate research; no issued Core."));
+   if(report.verified!==true)note.appendChild(el("p","","Research only; no issued Core."));
    if(report.sourceRun){const a=el("a","","Source workflow run "+report.sourceRun);a.href="https://github.com/benhavinsports/Goals/actions/runs/"+encodeURIComponent(report.sourceRun);note.appendChild(a);}
    holder.appendChild(note);
  }
- if(!rows.length){holder.appendChild(el("p","empty-state","No unrestricted survivor evidence published."));return;}
- for(const r of rows){const p=el("div","notice");p.appendChild(el("strong","",r.player||r.name||"Unnamed player"));p.appendChild(el("p","",r.matchup||(r.team&&r.opponent?r.team+" vs "+r.opponent:r.team)||"Matchup not supplied"));if(r.status)p.appendChild(el("p","",r.status));holder.appendChild(p);}
+ const rows=report?.survivors||[];
+ if(!groups.size && !rows.length){holder.appendChild(el("p","empty-state","No game survivor decision published."));return;}
+ const byGame=new Map(rows.map(r=>[String(r.game_id??r.gameId),r]));
+ for(const r of rows){const key=String(r.game_id??r.gameId);if(!groups.has(key))groups.set(key,[r]);}
+ for(const [key,group] of groups){
+   const p=el("div","notice"), first=group[0], winner=byGame.get(key);
+   p.appendChild(el("strong","",first.team&&first.opponent?first.team+" vs "+first.opponent:first.matchup||"Game "+key));
+   if(winner){p.appendChild(el("p","",winner.player));p.appendChild(el("p","","Sole G9-selected recipient in this matchup"+(report.verified?"":" · research only")));}
+   else{p.appendChild(el("p","","No unique game survivor recorded."));}
+   const detail=document.createElement("details");detail.appendChild(el("summary","",group.length+" G9 research candidate"+(group.length===1?"":"s")));
+   for(const r of group){detail.appendChild(el("p","",(r.player||r.name||"Unnamed player")+" · "+(r.status||"G9 supported")));}
+   p.appendChild(detail);holder.appendChild(p);
+ }
 }
 function renderAll(){
  renderPicker();renderHeader();renderCards();
@@ -567,7 +585,7 @@ function unrestrictedFeed(u){
  if(!date||!Array.isArray(u.core)||!String(u.engine||"").startsWith("unrestricted"))return {latest:null,archive:[]};
  const legs=u.core.map(p=>({...p,playerId:p.playerId??p.player_id??p.player,gameId:p.gameId??p.game_id??null,matchup:p.matchup??null,path:"UNRESTRICTED",directRoute:p.directRoute??"Scoring route not included",unrestricted:true}));
  const entry={date,cardId:u.cardId||"unrestricted-"+date,stage:u.stage||"UNRESTRICTED",current_legs:legs,verified:u.verified===true,unrestricted:true,hasGateEvidence:false,grade:u.grade||null,revision:u.revision};
- return {latest:{date,stage:entry.stage,verified:entry.verified,card:{cardId:entry.cardId,current_legs:legs},publishedAt:u.publishedAt,selectionFunnel:{surveyedEligibleSkaters:u.evaluated_players},unrestricted:true,survivors:u.survivors||[],gamesCovered:u.games_covered,gamesScheduled:u.games_scheduled,observedAt:u.as_of,sourceRun:u.source_workflow_run_id},archive:[entry]};
+ return {latest:{date,stage:entry.stage,verified:entry.verified,card:{cardId:entry.cardId,current_legs:legs},publishedAt:u.publishedAt,selectionFunnel:{surveyedEligibleSkaters:u.evaluated_players},unrestricted:true,survivors:u.survivors||[],candidatePool:u.candidate_pool||[],gamesCovered:u.games_covered,gamesScheduled:u.games_scheduled,observedAt:u.as_of,sourceRun:u.source_workflow_run_id},archive:[entry]};
 }
 async function boot(){
  $("refresh").addEventListener("click",()=>window.location.reload());

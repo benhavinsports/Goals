@@ -6,6 +6,23 @@
   "core": [],
   "survivors": [
     {
+      "game_id": "2026020474",
+      "player_id": "8479675",
+      "player": "Trevor Moore",
+      "team": "LAK",
+      "opponent": "UTA",
+      "status": "G9 SELECTED (UNCERTIFIED)"
+    }
+  ],
+  "evaluated_players": 144,
+  "as_of": "2026-12-05T23:09:26Z",
+  "run_id": "2026-12-05.projected.721692d280f9c9a94ac37f90",
+  "source_commit": "c911e9d9ba544090a1cf5bb0b2c01065e19f6ad0",
+  "source_workflow_run_id": "47580780059",
+  "games_covered": 7,
+  "games_scheduled": 12,
+  "candidate_pool": [
+    {
       "game_id": "2026020470",
       "player_id": "8480039",
       "player": "Martin Necas",
@@ -133,12 +150,5 @@
       "opponent": "DAL",
       "status": "DEFEATED IN G9"
     }
-  ],
-  "evaluated_players": 144,
-  "as_of": "2026-12-05T23:09:26Z",
-  "run_id": "2026-12-05.projected.721692d280f9c9a94ac37f90",
-  "source_commit": "c911e9d9ba544090a1cf5bb0b2c01065e19f6ad0",
-  "source_workflow_run_id": "47580780059",
-  "games_covered": 7,
-  "games_scheduled": 12
+  ]
 }

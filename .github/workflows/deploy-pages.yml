@@ -85,7 +85,7 @@ jobs:
               selected = {tuple(key) for key in identities}
               defeated = {tuple(map(str, key)) for row in trace['G9']['records']
                           for key in row.get('defeated_challengers', [])}
-              result['survivors'] = [
+              result['candidate_pool'] = [
                   {k: p[k] for k in ('game_id','player_id','player','team','opponent') if k in p}
                   | {'status': 'G9 SELECTED' if (str(p['game_id']),str(p['player_id'])) in selected
                       else 'DEFEATED IN G9' if (str(p['game_id']),str(p['player_id'])) in defeated
@@ -93,6 +93,13 @@ jobs:
                   for p in result['evaluated']
                   if (str(p['game_id']),str(p['player_id'])) in supported
               ]
+              # Do not call defeated or shared candidates game survivors.
+              # This is a display projection, never an additional selection gate.
+              by_game = {}
+              for p in result['candidate_pool']:
+                  if (str(p['game_id']),str(p['player_id'])) in selected:
+                      by_game.setdefault(str(p['game_id']), []).append(p)
+              result['survivors'] = [group[0] for group in by_game.values() if len(group) == 1]
               # Persist observed research separately from any issued Core.
               if (result.get('engine') == 'unrestricted-g0-g10'
                       and result.get('run_id') and result.get('input_sha256')
@@ -101,6 +108,7 @@ jobs:
                   progress.parent.mkdir(parents=True, exist_ok=True)
                   summary = {'date': day, 'engine': result['engine'], 'stage': result['stage'],
                              'verified': False, 'core': [], 'survivors': result['survivors'],
+                             'candidate_pool': result['candidate_pool'],
                              'evaluated_players': len(result.get('evaluated', [])),
                              'publishedAt': issued.isoformat(), 'as_of': result['as_of'],
                              'run_id': result['run_id'], 'source_commit': os.environ['SOURCE_COMMIT'],
@@ -148,7 +156,7 @@ jobs:
           out.mkdir(parents=True, exist_ok=True)
           def display(r):
               return {k:r[k] for k in ('date','engine','stage','verified','publishedAt',
-                  'core','survivors','evaluated_players','grade','run_id','source_commit',
+                  'core','survivors','candidate_pool','evaluated_players','grade','run_id','source_commit',
                   'source_workflow_run_id','games_covered','games_scheduled','as_of') if k in r}
           # A verified card wins for its own date; otherwise expose research, not a fabricated Core.
           entries = {r['date']: display(r) for r in cards}
