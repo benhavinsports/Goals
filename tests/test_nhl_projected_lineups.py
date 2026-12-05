@@ -1,5 +1,5 @@
 import unittest
-from unrestricted.nhl_projected_lineups import ROTOWIRE, _resolve_roster_player, projected_games
+from unrestricted.nhl_projected_lineups import ROTOWIRE, ROTOWIRE_ADV, _resolve_roster_player, projected_games
 
 class ProjectedLineups(unittest.TestCase):
     def test_abbreviated_name_resolution_never_guesses_a_collision(self):
@@ -17,6 +17,24 @@ class ProjectedLineups(unittest.TestCase):
         )
 
     def test_live_projected_intake_uses_rotowire_and_official_roster_identity(self):
+        advanced_html = """
+        <html><body>
+        <h1>DraftKings NHL DFS Matchups &amp; Advanced Stats - Dec. 05, 2026</h1>
+        <h2>Line 1</h2>
+        <table>
+          <tr><th>NAME</th><th>TEAM</th><th>POS</th><th>TOI</th></tr>
+          <tr><td>Alex Finnie</td><td>DET</td><td>C</td><td>14:00</td></tr>
+          <tr><td>Moritz Seider</td><td>DET</td><td>LD</td><td>23:00</td></tr>
+          <tr><td>Pavel Zacha</td><td>BOS</td><td>C</td><td>15:00</td></tr>
+        </table>
+        <h2>Line 2</h2>
+        <table>
+          <tr><th>NAME</th><th>TEAM</th><th>POS</th><th>TOI</th></tr>
+          <tr><td>Morgan Geekie</td><td>BOS</td><td>RW</td><td>14:00</td></tr>
+        </table>
+        </body></html>
+        """
+
         html = """
         <html><body>
         <h1>Starting NHL lineups for December 5, 2026</h1>
@@ -74,8 +92,11 @@ class ProjectedLineups(unittest.TestCase):
         urls = []
         def fetch_html(url):
             urls.append(url)
-            self.assertEqual(url, ROTOWIRE)
-            return html
+            if url == ROTOWIRE:
+                return html
+            if url == ROTOWIRE_ADV:
+                return advanced_html
+            raise AssertionError(url)
 
         def fetch_roster(url):
             if url.endswith("/DET/current"):
