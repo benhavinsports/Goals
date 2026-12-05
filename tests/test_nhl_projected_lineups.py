@@ -122,7 +122,7 @@ class ProjectedLineups(unittest.TestCase):
             fetch_roster=fetch_roster,
             observed_at=lambda: "2026-12-05T15:00:00Z",
         )
-        self.assertEqual(urls, [ROTOWIRE])
+        self.assertEqual(urls, [ROTOWIRE, ROTOWIRE_ADV])
         self.assertEqual(len(games), 1, issues)
         game = games[0]
         self.assertEqual(game["away_goalie"], "901")
