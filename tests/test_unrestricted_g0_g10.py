@@ -26,6 +26,10 @@ def fixture(n=3):
                                     home_skater_ids=[player_id], away_skater_ids=[f"other{i}"]))
         roster.append(dict(V, game_id=game_id, team=team, player_id=player_id,
                            player=f"Player {i}", goalie=goalie, shoots="left"))
+        # Unrestricted evaluates both attacking sides. The opposing roster is
+        # present even when it has no qualifying finishing route in this fixture.
+        roster.append(dict(V, game_id=game_id, team=away, player_id=f"other{i}",
+                           player=f"Away Player {i}", goalie=home, shoots="right"))
         ledger["opportunities"].append(dict(V, game_id=game_id, team=team, unit="EV1",
                                             start_utc=start, finishing_role="finisher",
                                             action="put_back", goalie_target="low_glove",
@@ -102,15 +106,21 @@ class GateRunnerTests(unittest.TestCase):
             out = invoke(ledger, roster)
             self.assertFalse(out["certified"], update)
             self.assertFalse(out["core"])
-            self.assertIsNone(out["gate_trace"]["G0"]["records"][0]["attacking_side"])
+            self.assertEqual(out["gate_trace"]["G0"]["records"][0]["attacking_sides"],
+                             ["home", "away"])
+            self.assertNotIn("attacking_side", out["gate_trace"]["G0"]["records"][0])
 
-    def test_same_profile_unresolved_never_carry_both_or_force_pick(self):
+    def test_same_goalie_profiles_do_not_remove_either_attack_side(self):
         ledger, roster = fixture()
         ledger["historicalOfficialPbpEvents"].append(dict(ledger["historicalOfficialPbpEvents"][2],
                                                           goalieId="hg0", eventId=10))
         out = invoke(ledger, roster)
-        self.assertFalse(out["certified"])
-        self.assertIsNone(out["gate_trace"]["G0"]["records"][0]["attacking_side"])
+        g0 = out["gate_trace"]["G0"]["records"][0]
+        self.assertEqual(g0["attacking_sides"], ["home", "away"])
+        self.assertNotIn("attacking_side", g0)
+        g1 = out["gate_trace"]["G1"]["records"]
+        self.assertEqual({r["team"] for r in g1 if r["complete"]},
+                         {"home0", "away0"})
 
     def test_shared_finishing_assignment_keeps_both_independent_candidates(self):
         ledger, roster = fixture()

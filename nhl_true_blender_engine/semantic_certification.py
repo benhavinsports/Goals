@@ -252,8 +252,20 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
              e.get('checkedBeforeG18') is True and
              e.get('masterGateVerdictCopied') is False,
              'OVERLAY_NOT_INDEPENDENTLY_REVIEWED')
-        if gate=='Step0': need(bool(e.get('weakOrigins')) and bool(e.get('targetGoalie')),
-                               'STEP0_GOALIE_NOT_REVIEWED')
+        if gate=='Step0':
+            events=e.get('goalieCreditedGoalEvents')
+            zones=e.get('goalieCreditedGoalZones')
+            target=e.get('targetGoalie')
+            need(e.get('goalieGoalOnlyHistoryReviewed') is True and
+                 isinstance(events,list) and bool(events) and
+                 isinstance(zones,list) and bool(zones) and bool(target) and
+                 all(isinstance(event,dict) and
+                     event.get('actualCreditedGoalConceded') is True and
+                     str(event.get('goalieId') or '')==str(target) and
+                     isinstance(event.get('sourceUrl'),str) and
+                     event['sourceUrl'].startswith('https://api-web.nhle.com/')
+                     for event in events),
+                 'STEP0_GOALIE_NOT_REVIEWED')
         elif gate=='Step1': need(e.get('candidateOnCurrentRoster') is True,
                                  'STEP1_ROSTER_NOT_REVIEWED')
         elif gate=='Step2': need(bool(e.get('venue')) and

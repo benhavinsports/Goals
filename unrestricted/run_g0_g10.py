@@ -43,20 +43,19 @@ def valid_goals(ledger, as_of, date):
     return [g for key, g in valid.items() if key not in contradictory], sorted(contradictory)
 
 
-def target_side(game, goals):
+def goalie_profiles_by_attack_side(game, goals):
+    """Return independent goalie-concession profiles for BOTH attack sides.
+
+    This is evidence intake only. Unrestricted G0 never selects one side or
+    discards a matchup because the profiles tie or one side lacks a profile.
+    """
     profiles = {}
     for side, other in (("home", "away"), ("away", "home")):
         goalie = eid(game.get(f"{other}_goalie"))
         observed = [e for e in goals if goalie and goalie == eid(e.get("goalieId"))
                     and all(signature(e))]
         profiles[side] = {signature(e) for e in observed}
-    # No volume, league rank, arbitrary goalie tiebreak, or second attacking side.
-    if not all(profiles.values()):
-        return None, profiles
-    for side, other in (("home", "away"), ("away", "home")):
-        if profiles[side] > profiles[other]:
-            return side, profiles
-    return None, profiles
+    return profiles
 
 
 def goal_id(goal):
@@ -209,7 +208,7 @@ def run(ledger, roster, date):
                     or game.get("home_goalie") == game.get("away_goalie")):
                 issue(0, "unverified or frozen game; this matchup is excluded from G9", blocking=False, game_id=gid)
                 continue
-            _, profiles = target_side(game, goal_events)
+            profiles = goalie_profiles_by_attack_side(game, goal_events)
             record(0, game_id=gid, attacking_sides=["home", "away"], source=game["source"],
                    goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
             complete_sides = set()
@@ -315,8 +314,8 @@ def run(ledger, roster, date):
     # Evidence dimensions remain separate: an unknown handedness, defensive route,
     # or creation detail is not silently converted into a negative finding.
     # A candidate route can enter the collective comparison when today's sourced
-    # deployment identifies a finishing role and at least one independent,
-    # dated scorer-owned finish OR goalie concession supports the route.
+    # deployment identifies a finishing role and BOTH an independent,
+    # dated scorer-owned finish AND an exact opposing-goalie concession support it.
     # Shared finishing assignments remain visible candidates; G8 does not impose
     # mandatory teammate exclusivity. G9 never truncates or ranks a pool by volume.
     candidate_routes = []
@@ -333,7 +332,7 @@ def run(ledger, roster, date):
                 p["player_id"] in {eid(x) for x in route["finishing_player_ids"]}
             )
             independent_route_evidence = (
-                facts["finisher_history"] or facts["goalie_concession"]
+                facts["finisher_history"] and facts["goalie_concession"]
             )
             developed = bool(
                 p.get("pool_complete") and
