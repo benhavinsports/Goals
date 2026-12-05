@@ -124,7 +124,9 @@ class GateRunnerTests(unittest.TestCase):
 
     def test_g4_mechanism_is_not_filtered_by_g3_handedness(self):
         ledger, roster = fixture()
-        ledger["historicalOfficialPbpEvents"][2]["shooterHandedness"] = "right"
+        ledger["historicalOfficialPbpEvents"][2].update(
+            shooterHandedness="right", shooterHandednessSource="fixture",
+            shooterHandednessPublishedAt="2026-12-03T17:00:00Z")
         out = invoke(ledger, roster)
         g4 = next(r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == "p0")
         self.assertEqual(g4["mechanism"][0]["goalie_goals"][0]["eventId"], 3)
