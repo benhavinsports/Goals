@@ -1,4 +1,4 @@
-name: Isolated December 3 Blender execution
+name: Unrestricted G0-G10 live execution only
 on:
   push:
     branches: [main]
@@ -10,10 +10,10 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: isolated-nhl-live-execution
+  group: unrestricted-nhl-live-execution
   cancel-in-progress: false
 jobs:
-  execute-both-engines:
+  execute-unrestricted-engine:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -39,27 +39,19 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           python -m pip install -r nhl_true_blender_engine/requirements.txt
-      - name: Execute original G0-G18 plus overlay independently
-        run: |
-          set -o pipefail
-          python run_true_blender.py --date "${{ steps.request.outputs.date }}" --mode projected 2>&1 | tee original-engine.log
       - name: Execute unrestricted G0-G10 independently
         if: ${{ !cancelled() && steps.request.outcome == 'success' && steps.source_dependencies.outcome == 'success' }}
         run: |
           set -o pipefail
           mkdir -p isolated-results
-          python -m unrestricted.run_from_nhl "${{ steps.request.outputs.date }}" --mode projected --lookback 14 --source-snapshot "state/site_runs/${{ steps.request.outputs.date }}-source-snapshot.json" --output "isolated-results/unrestricted-${{ steps.request.outputs.date }}-projected.json" 2>&1 | tee unrestricted-engine.log
-      - name: Preserve both execution receipts without publishing or changing saved cards
+          python -m unrestricted.run_from_nhl "${{ steps.request.outputs.date }}" --mode projected --lookback 14 --output "isolated-results/unrestricted-${{ steps.request.outputs.date }}-projected.json" 2>&1 | tee unrestricted-engine.log
+      - name: Preserve unrestricted execution output without publishing or changing saved cards
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: nhl-blender-isolated-${{ steps.request.outputs.date }}-${{ github.run_id }}
           path: |
-            original-engine.log
             unrestricted-engine.log
-            runs/true_blender_${{ steps.request.outputs.date }}_projected.json
-            state/site_runs/
-            state/true_blender.sqlite
             isolated-results/
           if-no-files-found: warn
           retention-days: 30
