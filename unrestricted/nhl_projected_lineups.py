@@ -12,6 +12,7 @@ except ImportError:
     from nhl_recap_evidence import SLUGS, official_recap
 
 ROTOWIRE = "https://www.rotowire.com/hockey/nhl-lineups.php"
+ROTOWIRE_ADV = "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
 
 
 def norm(value):
@@ -58,7 +59,7 @@ class _RotoWireText(HTMLParser):
 
 
 ROSTER_UNAVAILABLE = {"OUT", "IR", "IR-LT", "IR-NR"}
-INJURY_STATUSES = {"DTD", "OUT", "IR", "IR-LT", "IR-NR"}
+INJURY_STATUSES = {"DTD", "DAY", "OUT", "IR", "IR-LT", "IR-NR"}
 POSITIONS = {"C", "LW", "RW", "LD", "RD"}
 
 
@@ -76,6 +77,125 @@ def _rotowire_blocks(html, slate_day):
     if not any(expected.match(norm(line)) for line in lines):
         raise ValueError(f"RotoWire lineup page is not dated {slate_day}")
     return lines
+
+
+class _RotoWireAdvanced(HTMLParser):
+    TEXT_BLOCKS = {"a", "br", "div", "li", "p", "section", "article",
+                   "h1", "h2", "h3", "h4", "span"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.events = []
+        self.parts = []
+        self.table = None
+        self.row = None
+        self.cell = None
+        self.skip = 0
+
+    def flush_text(self):
+        value = re.sub(r"\s+", " ", " ".join(self.parts)).strip()
+        if value:
+            self.events.append(("text", value))
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style", "noscript"}:
+            self.skip += 1
+        if tag in self.TEXT_BLOCKS:
+            self.flush_text()
+        if tag == "table":
+            self.flush_text()
+            self.table = []
+        elif tag == "tr" and self.table is not None:
+            self.flush_text()
+            self.row = []
+        elif tag in {"td", "th"} and self.row is not None:
+            self.flush_text()
+            self.cell = []
+
+    def handle_data(self, data):
+        if self.skip:
+            return
+        self.parts.append(data)
+        if self.cell is not None:
+            self.cell.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in {"td", "th"} and self.cell is not None:
+            self.flush_text()
+            self.row.append(re.sub(r"\s+", " ", " ".join(self.cell)).strip())
+            self.cell = None
+        elif tag == "tr" and self.row is not None and self.table is not None:
+            self.flush_text()
+            if self.row:
+                self.table.append(self.row)
+            self.row = None
+        elif tag == "table" and self.table is not None:
+            self.flush_text()
+            self.events.append(("table", self.table))
+            self.table = None
+        if tag in self.TEXT_BLOCKS:
+            self.flush_text()
+        if tag in {"script", "style", "noscript"} and self.skip:
+            self.skip -= 1
+
+
+def _rotowire_advanced_units(html, slate_day):
+    """Read only explicit RotoWire even-strength line labels and player rows."""
+    parser = _RotoWireAdvanced()
+    parser.feed(html)
+    parser.flush_text()
+    day = date.fromisoformat(slate_day)
+    month = day.strftime("%b").lower()
+    date_pattern = re.compile(rf"\b{re.escape(month)}\s+0?{day.day}\s+{day.year}\b", re.I)
+    if not any(kind == "text" and date_pattern.search(norm(value))
+               for kind, value in parser.events):
+        raise ValueError(f"RotoWire advanced-lineup page is not dated {slate_day}")
+
+    assignments = {team: [] for team in SLUGS}
+    injuries = {team: {} for team in SLUGS}
+    pending_line = None
+    for kind, value in parser.events:
+        if kind == "text":
+            key = norm(value)
+            match = re.fullmatch(r"line ([1-4])", key)
+            if match:
+                pending_line = int(match.group(1))
+            elif key in {"goalies", "goalie", "power play lines", "line statistics"}:
+                pending_line = None
+            continue
+        if kind != "table" or pending_line is None:
+            continue
+
+        rows = value or []
+        header_index = next((
+            i for i, row in enumerate(rows)
+            if {"name", "team", "pos"}.issubset({norm(cell) for cell in row})
+        ), None)
+        if header_index is None:
+            pending_line = None
+            continue
+        headers = [norm(cell) for cell in rows[header_index]]
+        name_index, team_index, pos_index = (
+            headers.index("name"), headers.index("team"), headers.index("pos")
+        )
+        for row in rows[header_index + 1:]:
+            if max(name_index, team_index, pos_index) >= len(row):
+                continue
+            raw_name = row[name_index].strip()
+            team = row[team_index].strip().upper()
+            pos = row[pos_index].strip().upper()
+            if team not in SLUGS or not raw_name or pos not in POSITIONS:
+                continue
+            player_name, status = _split_injury_status(raw_name)
+            if not player_name:
+                continue
+            if status:
+                injuries[team][norm(player_name)] = status
+            unit = f"EV:F{pending_line}" if pos in {"C", "LW", "RW"} else f"EV:D{pending_line}"
+            assignments[team].append({"name": player_name, "unit": unit})
+        pending_line = None
+    return assignments, injuries
 
 
 def _team_aliases(team):
@@ -110,7 +230,10 @@ def _split_injury_status(value):
     if match:
         return match.group(1).strip(), match.group(2).upper()
     if value.upper() in INJURY_STATUSES:
-        return "", value.upper()
+        status = "DTD" if value.upper() == "DAY" else value.upper()
+        return "", status
+    if match and match.group(2).upper() == "DAY":
+        return match.group(1).strip(), "DTD"
     return value, None
 
 
@@ -230,6 +353,21 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
     except Exception as exc:
         return [], [], [{"source": ROTOWIRE, "reason": str(exc)}]
 
+    advanced_assignments = {team: [] for team in SLUGS}
+    advanced_injuries = {team: {} for team in SLUGS}
+    advanced_observed = None
+    try:
+        advanced_html = fetch_html(ROTOWIRE_ADV)
+        advanced_assignments, advanced_injuries = _rotowire_advanced_units(
+            advanced_html, slate_day
+        )
+        advanced_observed = observed_at()
+    except Exception as exc:
+        # Advanced line units supplement the dated starting-lineups page.
+        # Their absence never removes a skater from the eligible population.
+        issues.append({"source": ROTOWIRE_ADV, "reason": str(exc)})
+
+
     for game in capture["official_schedule"]:
         gid = str(game["game_id"])
         start = datetime.fromisoformat(game["start_utc"].replace("Z", "+00:00"))
@@ -291,10 +429,19 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
                 entries = [p for kind in ("forwards", "defensemen", "goalies")
                            for p in roster_data[team].get(kind, [])]
                 injuries_by_id = {}
-                for injury_name, status in team_data[team]["injuries"].items():
+                injury_sources_by_id = {}
+                all_injuries = dict(team_data[team]["injuries"])
+                all_injuries.update(advanced_injuries.get(team, {}))
+                for injury_name, status in all_injuries.items():
                     player = _resolve_roster_player(injury_name, entries)
                     if player:
-                        injuries_by_id[str(player["id"])] = status
+                        player_id = str(player["id"])
+                        prior = injuries_by_id.get(player_id)
+                        if status in ROSTER_UNAVAILABLE or prior not in ROSTER_UNAVAILABLE:
+                            injuries_by_id[player_id] = status
+                        injury_sources_by_id.setdefault(player_id, []).append(
+                            ROTOWIRE_ADV if injury_name in advanced_injuries.get(team, {}) else ROTOWIRE
+                        )
                     else:
                         issues.append({
                             "game_id": gid, "team": team,
@@ -303,6 +450,8 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
                         })
 
                 units_by_id = {}
+                unit_sources_by_id = {}
+                unit_times_by_id = {}
                 for assignment in team_data[team]["power_play"]:
                     player = _resolve_roster_player(assignment["name"], entries)
                     if not player:
@@ -313,8 +462,28 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
                         })
                         continue
                     player_id = str(player["id"])
+                    unit = assignment["unit"]
                     units_by_id.setdefault(player_id, [])
-                    units_by_id[player_id].append(assignment["unit"])
+                    units_by_id[player_id].append(unit)
+                    unit_sources_by_id.setdefault(player_id, {})[unit] = ROTOWIRE
+                    unit_times_by_id.setdefault(player_id, {})[unit] = observed
+
+                for assignment in advanced_assignments.get(team, []):
+                    player = _resolve_roster_player(assignment["name"], entries)
+                    if not player:
+                        issues.append({
+                            "game_id": gid, "team": team,
+                            "player": assignment["name"],
+                            "reason": "RotoWire advanced-line player did not resolve uniquely to official roster",
+                        })
+                        continue
+                    player_id = str(player["id"])
+                    unit = assignment["unit"]
+                    units_by_id.setdefault(player_id, [])
+                    units_by_id[player_id].append(unit)
+                    unit_sources_by_id.setdefault(player_id, {})[unit] = ROTOWIRE_ADV
+                    if advanced_observed:
+                        unit_times_by_id.setdefault(player_id, {})[unit] = advanced_observed
 
                 rows = []
                 for kind in ("forwards", "defensemen"):
@@ -326,6 +495,8 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
                         if injury_status in ROSTER_UNAVAILABLE:
                             continue
                         units = sorted(set(units_by_id.get(player_id, [])))
+                        unit_sources = unit_sources_by_id.get(player_id, {})
+                        unit_times = unit_times_by_id.get(player_id, {})
                         rows.append({
                             "game_id": gid,
                             "team": team,
@@ -341,10 +512,13 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
                             "identity_published_at": observed,
                             "projected_units": units,
                             "projected_unit": units[0] if units else None,
-                            "unit_source": ROTOWIRE if units else None,
-                            "unit_published_at": observed if units else None,
+                            "unit_source": unit_sources.get(units[0]) if units else None,
+                            "unit_published_at": unit_times.get(units[0]) if units else None,
+                            "unit_source_by_unit": unit_sources,
+                            "unit_published_at_by_unit": unit_times,
                             "availability": "QUESTIONABLE" if injury_status == "DTD" else "UNVERIFIED",
-                            "availability_source": ROTOWIRE if injury_status else None,
+                            "availability_source": (injury_sources_by_id.get(player_id) or [ROTOWIRE])[0]
+                                if injury_status else None,
                             "availability_published_at": observed if injury_status else None,
                         })
                 if not rows:
