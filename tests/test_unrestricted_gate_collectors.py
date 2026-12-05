@@ -26,18 +26,20 @@ class IndependentGateCollectorTests(unittest.TestCase):
     def test_each_gate_calls_only_its_registered_sources(self):
         calls = []
 
-        def adapter(source_id):
+        def adapter(source_id, required_fields):
             def collect(**request):
                 calls.append((source_id, request))
+                row = {field: "x" for field in required_fields}
+                row["value"] = source_id
                 return {
-                    "records": [{"value": source_id}],
+                    "records": [row],
                     "source_url": f"https://sources.example/{source_id}",
                     "observed_at": "2026-12-05T16:00:00Z",
                 }
             return collect
 
         adapters = {
-            source.source_id: adapter(source.source_id)
+            source.source_id: adapter(source.source_id, gate.required_fields)
             for gate in GATE_SPECS for source in gate.sources
         }
         out = collect_gate_evidence(
@@ -64,7 +66,11 @@ class IndependentGateCollectorTests(unittest.TestCase):
         def healthy(**request):
             calls.append("healthy")
             return {
-                "records": [{"player_id": "p1"}],
+                "records": [{
+                    "game_id": "g1", "team": "T", "player_id": "p1",
+                    "position": "C", "line": 1, "goalie_id": "goalie",
+                    "lineup_status": "EXPECTED",
+                }],
                 "source_url": "https://sources.example/healthy",
                 "observed_at": "2026-12-05T16:00:00Z",
             }
@@ -99,6 +105,23 @@ class IndependentGateCollectorTests(unittest.TestCase):
         self.assertEqual(out["G0"]["records"], [])
         self.assertEqual(out["G0"]["status"], "SOURCES_CHECKED_NO_RECORDS")
         self.assertEqual(out["G1"]["status"], "NO_SOURCE_ADAPTERS")
+
+
+    def test_incomplete_gate_record_is_retained_as_partial_not_converted_to_failure(self):
+        source_id = GATE_SPECS[0].sources[0].source_id
+        out = collect_gate_evidence(
+            "2026-12-05", "projected", ["g1"], ["p1"],
+            {source_id: lambda **_: {
+                "records": [{"goalie_id": "goalie1"}],
+                "source_url": "https://sources.example/g0",
+                "observed_at": "2026-12-05T16:00:00Z",
+            }},
+        )
+        self.assertEqual(out["G0"]["status"], "EVIDENCE_COLLECTED_PARTIAL")
+        self.assertEqual(out["G0"]["records"][0]["_gate_missing_fields"],
+                         ["finishing_action", "goal_event_id", "goalie_target",
+                          "shooter_hand", "shooter_position"])
+        self.assertFalse(out["G0"]["records"][0]["_gate_record_complete"])
 
     def test_records_require_a_source_receipt(self):
         source_id = GATE_SPECS[0].sources[0].source_id
