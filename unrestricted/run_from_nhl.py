@@ -6,7 +6,7 @@ nor the evidence file can designate a Core. The selection runner alone does.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from datetime import date, datetime
 from hashlib import sha256
 import json
 from pathlib import Path
