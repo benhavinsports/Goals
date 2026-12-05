@@ -195,8 +195,8 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
         if datetime.fromisoformat(observed.replace("Z","+00:00")) >= datetime.fromisoformat(game["start_utc"].replace("Z","+00:00")):
             return None,[],{"game_id":game["game_id"],"source":source,"reason":"collection crossed puck cutoff"}
         attrs={"mode":"projected","source":source,"published_at":observed,"confirmed":False}
-        sk_a,g_a,src_a=teams[a]
-        sk_h,g_h,src_h=teams[h]
+        sk_a,g_a,src_a,units_a=teams[a]
+        sk_h,g_h,src_h,units_h=teams[h]
         g={**game,**attrs,"away_goalie":g_a["id"],"home_goalie":g_h["id"],
            "away_skater_ids":[p["id"] for p in sk_a],"home_skater_ids":[p["id"] for p in sk_h]}
         ps=[{**attrs,"game_id":game["game_id"],"team":team,"player_id":p["id"],
