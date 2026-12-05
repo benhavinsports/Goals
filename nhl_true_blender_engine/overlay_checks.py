@@ -16,6 +16,58 @@ from .recent_origin import independently_dated_origin_route, independently_bound
 STEP_ORDER=([f'Step{i}' for i in range(11)]+['Step10.5']+
             [f'Step{i}' for i in range(11,15)])
 
+
+def _zone_key(value):
+    return str(value or '').casefold().replace('_',' ').strip()
+
+
+def credited_goal_zone_match(scorer_goal_events, goalie_goal_events, zone):
+    """Compare actual credited scorer and goalie goals by rink-origin zone only.
+
+    Shot type belongs to Step10/G5 mechanism comparison. Recent recurrence
+    belongs to Step9/G7. Neither is a prerequisite for this independent zone
+    comparison.
+    """
+    key = _zone_key(zone)
+    if not key:
+        return {
+            'scorerCreditedGoalEventsInZone': [],
+            'goalieCreditedConcessionEventsInZone': [],
+            'scorerCreditedGoalZones': [],
+            'goalieCreditedGoalZones': [],
+            'goalieWeakOriginMatch': False,
+            'creditedGoalZoneMatch': False,
+        }
+    scorer = [
+        event for event in (scorer_goal_events or [])
+        if isinstance(event, dict) and event.get('type') == 'goal'
+        and event.get('historicalGoalCreditedActorIdentity') is True
+        and key in {_zone_key(origin) for origin in event.get('originZones') or []}
+    ]
+    goalie = [
+        event for event in (goalie_goal_events or [])
+        if isinstance(event, dict) and event.get('actualCreditedGoalConceded') is True
+        and _zone_key(event.get('shotOrigin')) == key
+    ]
+    scorer_zones = sorted({
+        str(origin) for event in scorer
+        for origin in event.get('originZones') or []
+        if _zone_key(origin) == key
+    })
+    goalie_zones = sorted({
+        str(event.get('shotOrigin')) for event in goalie
+        if isinstance(event.get('shotOrigin'), str)
+    })
+    matched = bool(scorer and goalie)
+    return {
+        'scorerCreditedGoalEventsInZone': scorer,
+        'goalieCreditedConcessionEventsInZone': goalie,
+        'scorerCreditedGoalZones': scorer_zones,
+        'goalieCreditedGoalZones': goalie_zones,
+        'goalieWeakOriginMatch': matched,
+        'creditedGoalZoneMatch': matched,
+    }
+
 def independent_overlay(game,attacker,player,teammates,goalie,release,
                         recurrence,challenger_rows,stage,receipt,evidence_data,gate_record,only_steps=None,
                         eliminated_rivals=()):
@@ -121,32 +173,41 @@ def independent_overlay(game,attacker,player,teammates,goalie,release,
           'travelDistanceNotInvented':ctx.get('travelMiles') is None,
           'restSourceReviewed':has_rest,
           'contextSourcePresent':receipt(context)},src(context))
-    # Step3 compares the player's own credited goals with actual credited
-    # goals conceded by this exact target goalie in the same observed origin.
-    # NHL EDGE shot overlap and defensive shot volume cannot pass or veto it.
-    own_goal_route=independently_dated_origin_route(player,zone)
+    # Step3 is the credited-goal ZONE comparison only. Do not require a
+    # recent goal date (Step9) or a matching shot type (Step10).
+    mechanism=shooter_mechanism(player,release,game.get('date'))
     goalie_peer=game.get('goaliePeerContexts',{}).get(str(g.get('goalieId')))
     goalie_peer_data=evidence_data(goalie_peer) or {}
     goalie_goal_events=[]
     for area,detail in (goalie_peer_data.get('observedAreas') or {}).items():
-        if str(area).casefold().replace('_',' ').strip()==str(zone or '').casefold().replace('_',' ').strip():
+        if _zone_key(area)==_zone_key(zone):
             goalie_goal_events.extend([
                 event for event in (detail.get('officialConcededGoalEvents') or [])
                 if isinstance(event,dict) and
-                   event.get('actualCreditedGoalConceded') is True
+                   event.get('actualCreditedGoalConceded') is True and
+                   str(event.get('goalieId') or '')==str(g.get('goalieId'))
             ])
-    step3_goal_match=bool(
-        own_goal_route and own_goal_route.get('goalDates') and goalie_goal_events)
+    zone_match=credited_goal_zone_match(
+        (mechanism or {}).get('ownCreditedShotTypeGoals') or [],
+        goalie_goal_events, zone)
+    opponent_defender_avoid_zone=(
+        _zone_key(zone) in {_zone_key(x) for x in red}
+        if isinstance(cov.get('redStrongZones'),list) else None
+    )
+    step3_goal_match=bool(zone_match['creditedGoalZoneMatch'])
     emit('Step3',step3_goal_match,
-         {'playerCreditedGoalDatesInRoute':(own_goal_route or {}).get('goalDates') or [],
-          'playerCreditedGoalsInRoute':(own_goal_route or {}).get('ownedGoals'),
-          'targetGoalieId':g.get('goalieId'),
-          'targetGoalieCreditedConcessionEventsInRoute':goalie_goal_events,
-          'creditedGoalToCreditedGoalRouteMatch':step3_goal_match,
+         {'targetGoalieId':g.get('goalieId'),
+          **zone_match,
+          'opponentDefenderAvoidZone':opponent_defender_avoid_zone,
+          'shotTypeNotUsedAsStep3Veto':True,
+          'recentGoalRecurrenceNotRequiredAtStep3':True,
+          'recentGoalRecurrenceBelongsToStep9':True,
+          'shotTypeMechanismMatchBelongsToStep10':True,
           'shotOriginOverlapIsDiagnosticOnly':True,
           'shotMetricsCannotPassOrEliminateStep3':True,
           'goalOriginIsApproximateRinkOriginNotGoalMouth':True},
-         src(player.get('recentOrigin'),goalie_peer),
+         sorted(set(src(player.get('shotMechanism'),goalie_peer,coverage)
+                    +list((mechanism or {}).get('sourceIds') or []))),
          contradiction=False)
     # Step4 separately reviews the SAME dated pregame observations but
     # does not copy master G7's disposition or mark a single attempt recurring.
@@ -158,7 +219,6 @@ def independent_overlay(game,attacker,player,teammates,goalie,release,
          src(player.get('gameLog'),player.get('mappedGoals'),
              player.get('officialGoalTotal'),pressure),
          contradiction=bool(recurrence and not dated_recurrence['datedGoalRecurrence']))
-    mechanism=shooter_mechanism(player,release,game.get('date'))
     own_mechanism=bool(receipt(raw_release) and release and mechanism['supported']
                       and isinstance(release.get('ownedGoals'),int)
                       and release['ownedGoals']>=0)
@@ -275,6 +335,7 @@ def independent_overlay(game,attacker,player,teammates,goalie,release,
     step10_goal_match=bool(step10_goal_matches)
     emit('Step10',step10_goal_match,
          {'targetGoalieId':g.get('goalieId'),'ownCreditedGoalOrigin':zone,
+          'ownRouteArea':zone,
           'scorerCreditedGoalEvents':own_goal_events,
           'goalieCreditedConcessionEvents':goalie_goal_events,
           'creditedGoalToCreditedGoalMatches':step10_goal_matches,
