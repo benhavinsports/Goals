@@ -62,9 +62,15 @@ def select_attack_side(profiles):
     unresolved; never carry both sides.
     """
     home, away = profiles.get("home", set()), profiles.get("away", set())
-    if len(home) > len(away):
+    def breadth(routes):
+        return (
+            len(routes),
+            len({target for _, target in routes if target}),
+        )
+    home_breadth, away_breadth = breadth(home), breadth(away)
+    if home_breadth > away_breadth:
         return "home"
-    if len(away) > len(home):
+    if away_breadth > home_breadth:
         return "away"
     return None
 
@@ -243,8 +249,8 @@ def run(ledger, roster, date):
                    attacking_side=selected_side,
                    target_goalie=game.get("away_goalie" if selected_side == "home" else "home_goalie")
                        if selected_side else None,
-                   selection_basis="greater count of distinct credited-goal finishing-action/net-entry routes"
-                       if selected_side else "unresolved: distinct concession route counts tied",
+                   selection_basis="more distinct credited finishing routes, then more distinct net-entry target zones"
+                       if selected_side else "unresolved: distinct concession route breadth tied",
                    source=game["source"],
                    goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
             if selected_side is None:
