@@ -1,10 +1,5 @@
 name: Unrestricted G0-G10 live execution only
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/live-execution-request.json'
-      - '.github/workflows/live-execution.yml'
   workflow_dispatch:
   schedule:
     - cron: '15 * * * *'
@@ -50,7 +45,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p isolated-results
-          python -m unrestricted.run_from_nhl "${{ steps.request.outputs.date }}" --mode projected --lookback 14 --output "isolated-results/unrestricted-${{ steps.request.outputs.date }}-projected.json" 2>&1 | tee unrestricted-engine.log
+          python -m unrestricted.run_from_nhl "${{ steps.request.outputs.date }}" --mode projected --lookback 14 --input-snapshot-dir input-snapshots --output "isolated-results/unrestricted-${{ steps.request.outputs.date }}-projected.json" 2>&1 | tee unrestricted-engine.log
       - name: Preserve unrestricted execution output without publishing or changing saved cards
         if: always()
         uses: actions/upload-artifact@v4
@@ -61,3 +56,37 @@ jobs:
             isolated-results/
           if-no-files-found: warn
           retention-days: 30
+      - name: Preserve exact solver inputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-blender-inputs-${{ steps.request.outputs.date }}-${{ github.run_id }}
+          path: input-snapshots/
+          if-no-files-found: ignore
+          retention-days: 90
+      - name: Identify full-slate output without changing solver selections
+        id: coverage
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          files = list(Path("isolated-results").glob("*.json"))
+          full = False
+          if len(files) == 1:
+              result = json.loads(files[0].read_text())
+              expected = set(map(str, result["official_input_capture"]["scheduled_game_ids"]))
+              trace = result["gate_trace"]
+              g0 = {str(row["game_id"]) for row in trace["G0"]["records"] if row.get("attacking_side")}
+              g1 = {str(row["game_id"]) for row in trace["G1"]["records"] if row.get("complete")}
+              full = bool(expected) and expected == g0 == g1
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              print("full_slate=" + str(full).lower(), file=f)
+          PY
+      - name: Retain full-slate output independently of later partial runs
+        if: steps.coverage.outputs.full_slate == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-blender-full-slate-${{ steps.request.outputs.date }}-${{ github.run_id }}
+          path: isolated-results/
+          if-no-files-found: error
+          retention-days: 90

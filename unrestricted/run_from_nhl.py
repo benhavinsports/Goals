@@ -484,7 +484,7 @@ def derive_projected_route_inputs(ledger, roster):
     return opportunities,deployments
 
 
-def execute(capture, evidence, mode):
+def execute(capture, evidence, mode, input_snapshot_dir=None):
     ledger, roster = build_ledger(capture, evidence, mode)
     handedness_coverage = collect_handedness(
         roster, ledger["historicalOfficialPbpEvents"], capture["date"]
@@ -503,6 +503,10 @@ def execute(capture, evidence, mode):
         ledger_path, roster_path = path / "ledger.json", path / "roster.json"
         ledger_path.write_text(json.dumps(ledger), encoding="utf-8")
         roster_path.write_text(json.dumps(roster), encoding="utf-8")
+        if input_snapshot_dir is not None:
+            input_snapshot_dir.mkdir(parents=True, exist_ok=True)
+            (input_snapshot_dir / "ledger.json").write_bytes(ledger_path.read_bytes())
+            (input_snapshot_dir / "roster.json").write_bytes(roster_path.read_bytes())
         completed = subprocess.run(
             [sys.executable, str(runner), str(ledger_path), str(roster_path), capture["date"]],
             capture_output=True, text=True, check=True,
@@ -553,6 +557,7 @@ def main():
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--source-snapshot", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--input-snapshot-dir", type=Path)
     args = parser.parse_args()
     capture = collect(args.slate_date, args.lookback, recaps=True)
     evidence = json.loads(args.evidence.read_text(encoding="utf-8")) if args.evidence else {}
@@ -567,7 +572,7 @@ def main():
         capture["projected_lineup_errors"] = issues
         capture["observed_at"] = utc_now()
         evidence = {"date":args.slate_date,"mode":args.mode,"games":games,"roster":roster}
-    result = execute(capture, evidence, args.mode)
+    result = execute(capture, evidence, args.mode, args.input_snapshot_dir)
     encoded = json.dumps(result, indent=2) + "\n"
     if args.output:
         with args.output.open("x", encoding="utf-8") as f:
