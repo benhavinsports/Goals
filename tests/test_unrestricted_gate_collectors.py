@@ -100,7 +100,7 @@ class IndependentGateCollectorTests(unittest.TestCase):
         )
         self.assertEqual(seen[0], {
             "slate_date": "2026-12-05", "stage": "confirmed",
-            "game_ids": ["g1"], "player_ids": ["p1"],
+            "game_ids": ["g1"], "player_ids": ["p1"], "as_of": None,
         })
         self.assertEqual(out["G0"]["records"], [])
         self.assertEqual(out["G0"]["status"], "SOURCES_CHECKED_NO_RECORDS")
