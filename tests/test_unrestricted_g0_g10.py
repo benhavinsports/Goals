@@ -102,7 +102,10 @@ class GateRunnerTests(unittest.TestCase):
                        dict(date=DAY), dict(credited=False),
                        dict(published_at="2026-12-03T21:00:00Z")):
             ledger, roster = fixture()
+            # A route is not source-supported if both its scorer-owned finish
+            # and the opposing-goalie concession are invalid or absent.
             ledger["historicalOfficialPbpEvents"][2].update(update)
+            ledger["historicalOfficialPbpEvents"][3].update(update)
             out = invoke(ledger, roster)
             self.assertFalse(out["certified"], update)
             self.assertFalse(out["core"])
@@ -173,7 +176,7 @@ class GateRunnerTests(unittest.TestCase):
         reversed_out = invoke(dict(ledger, games=ledger["games"][::-1]), roster[::-1])
         self.assertEqual(reversed_out["gate_trace"]["G10"], out["gate_trace"]["G10"])
 
-    def test_g9_does_not_veto_two_supported_shared_finishers(self):
+    def test_g9_keeps_both_supported_shared_finishers_without_forcing_a_cutoff(self):
         ledger, roster = fixture(4)
         roster.append(dict(roster[0], player_id="challenger", player="Challenger"))
         ledger["games"][0]["home_skater_ids"].append("challenger")
@@ -183,12 +186,13 @@ class GateRunnerTests(unittest.TestCase):
         finish = ledger["historicalOfficialPbpEvents"][3]
         ledger["historicalOfficialPbpEvents"].append(dict(finish, eventId=7, shooterId="challenger"))
         out = invoke(ledger, roster)
-        self.assertTrue(out["certified"], out["missing_evidence"])
-        self.assertEqual({r["player_id"] for r in out["core"]}, {"p0", "challenger", "p1", "p2"})
+        self.assertFalse(out["core"])
         profiles = out["gate_trace"]["G9"]["records"][0]["candidate_profiles"]
-        self.assertEqual({p["player_id"] for p in profiles
-                          if p["routes"][0]["current_role_status"] == "shared_finishing_role"},
-                         {"p0", "challenger"})
+        shared = {p["player_id"] for p in profiles
+                  if p["routes"][0]["current_role_status"] == "shared_finishing_role"}
+        self.assertEqual(shared, {"p0", "challenger"})
+        self.assertTrue(any(x["gate"] == "G9" and "incomparable" in x["reason"]
+                            for x in out["missing_evidence"]))
 
     def test_g9_keeps_incomparable_cutoff_unresolved(self):
         ledger, roster = fixture(6)
