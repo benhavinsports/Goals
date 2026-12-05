@@ -271,8 +271,16 @@ def run(ledger, roster, date):
                     pid = p["player_id"]
                     identity = dict(game_id=gid, player_id=pid)
                     own = [e for e in goal_events if eid(e.get("shooterId")) == pid]
-                    record(2, **identity, goal_ids=[(e["gameId"], e["eventId"]) for e in own],
-                           actions=sorted({signature(e)[0] for e in own if signature(e)[0]}))
+                    record(2, **identity, shooter_archetype={
+                        "credited_goal_ids": [list(goal_id(e)) for e in own],
+                        "finishing_actions": sorted({signature(e)[0] for e in own if signature(e)[0]}),
+                        "net_entry_targets": sorted({signature(e)[1] for e in own if signature(e)[1]}),
+                        "creation_deliveries": sorted({route_value(e, "delivery") for e in own
+                                                       if route_value(e, "delivery")}),
+                        "goal_zones": sorted({route_value(e, "goalZone") for e in own
+                                              if route_value(e, "goalZone")}),
+                        "status": "documented" if own else "unknown",
+                    })
                     handedness = route_value(p, "shoots")
                     record(3, **identity, shoots=handedness or None, source=p["source"],
                            player_goal_handedness=sorted({route_value(e, "shooterHandedness")
@@ -285,6 +293,15 @@ def run(ledger, roster, date):
                                route_value(route["play"], "shooting_orientation")
                                for route in projections[(gid, team, pid)]
                                if route_value(route["play"], "shooting_orientation")}),
+                           route_orientation_comparison=[{
+                               "orientation": route_value(route["play"], "shooting_orientation"),
+                               "matches_player_hand": (
+                                   {"l": "left", "r": "right"}.get(handedness, handedness) ==
+                                   {"l": "left", "r": "right"}.get(
+                                       route_value(route["play"], "shooting_orientation"),
+                                       route_value(route["play"], "shooting_orientation"))
+                               )
+                           } for route in projections[(gid, team, pid)]],
                            interpretation="orientation is recorded independently; it does not filter G4 mechanism evidence")
                     plays = []
                     for route in projections[(gid, team, pid)]:
@@ -321,7 +338,8 @@ def run(ledger, roster, date):
                             "independent_recipient": route["status"] == "recipient_identified",
                         }
                         entry = dict(action=action, target=target, creation=creation,
-                                     origin=origin, facts=facts, status=route["status"],
+                                     origin=origin, breakdown=breakdown,
+                                     facts=facts, status=route["status"],
                                      unit=play["unit"], source=play["source"],
                                      setup_status=route["setup_status"],
                                      setup_player_ids=setup,
@@ -330,10 +348,11 @@ def run(ledger, roster, date):
                                      creation_goals=creation_fit)
                         plays.append(entry)
                     ix = ((4, "mechanism", ("action", "target", "scorer_goals", "goalie_goals")),
-                          (5, "current_access", ("unit", "source", "status")),
-                          (6, "defense", ("origin", "defense_goals")),
+                          (5, "current_access", ("unit", "source", "status", "finishing_player_ids")),
+                          (6, "defense", ("origin", "breakdown", "defense_goals")),
                           (7, "creation", ("creation", "setup_status", "setup_player_ids", "creation_goals")),
-                          (8, "recipient", ("target", "finishing_player_ids", "facts")))
+                          (8, "recipient", ("target", "status", "setup_player_ids",
+                                            "finishing_player_ids", "facts")))
                     for gate, key, fields in ix:
                         record(gate, **identity, **{key: [{f: route[f] for f in fields} for route in plays]})
                     row = dict(p, routes=plays, opponent=opponent, start_utc=game["start_utc"],
