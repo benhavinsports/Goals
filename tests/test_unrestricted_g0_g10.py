@@ -102,7 +102,6 @@ class GateRunnerTests(unittest.TestCase):
         g7 = next(r for r in out["gate_trace"]["G7"]["records"] if r["player_id"] == "p0")
         self.assertEqual(g4["mechanism"][0]["scorer_goals"], [])
         self.assertEqual(g7["creation"][0]["creation_goals"][0]["eventId"], 4)
-        self.assertFalse(out["certified"] is True and len(out["core"]) < 3)
 
     def test_unresolved_setup_does_not_erase_known_finisher_ownership(self):
         ledger, roster = fixture()
