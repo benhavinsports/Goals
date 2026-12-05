@@ -2,6 +2,7 @@ import unittest
 
 from nhl_true_blender_engine.route_continuation import observed_dated_recurrence
 from nhl_true_blender_engine.semantic_certification import audit_gate
+from nhl_true_blender_engine.overlay_checks import credited_goal_zone_match
 
 SOURCE = ["https://example.test/official-nhl-goal-events"]
 
@@ -26,6 +27,51 @@ class GoalOnlyRecurrenceTests(unittest.TestCase):
         )
         self.assertTrue(result["datedGoalRecurrence"])
         self.assertTrue(result["datedScoringOrShotRecurrence"])
+
+    def test_step3_credited_goal_zone_match_is_independent_of_action_and_recent_recurrence(self):
+        scorer = [{
+            "type":"goal","historicalGoalCreditedActorIdentity":True,
+            "originZones":["Low Slot"],"shotType":"backhand",
+            "date":"2026-09-25","eventId":"goal-1",
+        }]
+        goalie = [{
+            "actualCreditedGoalConceded":True,"shotOrigin":"Low Slot",
+            "shotType":"wrist","goalieId":"goalie-1","eventId":"goal-2",
+        }]
+        result = credited_goal_zone_match(scorer, goalie, "LOW_SLOT")
+        self.assertTrue(result["creditedGoalZoneMatch"])
+        self.assertTrue(result["goalieWeakOriginMatch"])
+        evidence = {**result, "opponentDefenderAvoidZone":None}
+        gaps = audit_gate("Step3", evidence, SOURCE, "PROJECTED")
+        self.assertFalse(any(x.startswith("STEP3_") for x in gaps))
+
+    def test_step3_shot_attempt_overlap_cannot_substitute_for_credited_goal_zone(self):
+        scorer = [{
+            "type":"shot-on-goal","historicalGoalCreditedActorIdentity":False,
+            "originZones":["Low Slot"],"shotType":"wrist",
+        }]
+        goalie = [{
+            "actualCreditedGoalConceded":True,"shotOrigin":"Low Slot",
+            "shotType":"wrist","goalieId":"goalie-1",
+        }]
+        result = credited_goal_zone_match(scorer, goalie, "Low Slot")
+        self.assertFalse(result["creditedGoalZoneMatch"])
+        evidence = {**result, "opponentDefenderAvoidZone":None}
+        gaps = audit_gate("Step3", evidence, SOURCE, "PROJECTED")
+        self.assertIn("STEP3_ATTACK_ZONE_NOT_PROVED", gaps)
+
+    def test_step10_requires_explicit_own_route_area_field(self):
+        gaps = audit_gate("Step10", {
+            "targetGoalieId":"goalie-1",
+            "ownCreditedGoalOrigin":"Low Slot",
+        }, SOURCE, "PROJECTED")
+        self.assertIn("STEP10_GOALIE_ROUTE_NOT_PROVED", gaps)
+        gaps = audit_gate("Step10", {
+            "targetGoalieId":"goalie-1",
+            "ownCreditedGoalOrigin":"Low Slot",
+            "ownRouteArea":"Low Slot",
+        }, SOURCE, "PROJECTED")
+        self.assertFalse(any(x.startswith("STEP10_") for x in gaps))
 
     def test_g7_shot_only_is_not_certified(self):
         gaps = audit_gate(
