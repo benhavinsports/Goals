@@ -153,14 +153,17 @@ def resolve_collectively(choices, established, record):
     while remaining:
         frontier = sorted(pid for pid in remaining if not (rivals[pid] & remaining))
         if not frontier or len(selected) + len(frontier) > 4:
-            record(9, unresolved_boundary=[list(pid) for pid in frontier])
+            record(9, unresolved_boundary=[list(pid) for pid in frontier],
+                   already_selected=[list(pid) for pid in selected])
             return []
+        winners = set(frontier)
         selected.extend(frontier)
-        record(9, selected_frontier=[list(pid) for pid in frontier])
-        if len(selected) >= 3:
-            return [by_id[pid] for pid in selected]
-        remaining.difference_update(frontier)
-    return []
+        defeated = {pid for pid in remaining - winners if rivals[pid] & winners}
+        record(9, selected_frontier=[list(pid) for pid in frontier],
+               defeated_challengers=[list(pid) for pid in sorted(defeated)],
+               reason="remove only candidates directly dominated by a selected, better-supported route")
+        remaining.difference_update(winners | defeated)
+    return [by_id[pid] for pid in selected] if 3 <= len(selected) <= 4 else []
 
 
 def run(ledger, roster, date):
