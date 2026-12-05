@@ -99,7 +99,8 @@ def evidence_axes(route):
         e for e in goalie_goals if goal_id(e) in defense_ids])
     witness("goalie_beaten_on_same_creation_route", [
         e for e in goalie_goals
-        if route_value(e, "delivery") == route["creation"]
+        if route["creation"] and route["origin"]
+        and route_value(e, "delivery") == route["creation"]
         and route_value(e, "opportunityOrigin") == route["origin"]])
     if setup_ids:
         def credited_creators(e):
@@ -108,6 +109,8 @@ def evidence_axes(route):
             return {eid(x) for x in (*ids, e.get("assist1PlayerId"), e.get("assist2PlayerId"))}
         witness("current_creator_credited_on_same_finish", [
             e for e in route["creation_goals"] if credited_creators(e) & setup_ids])
+    if route["facts"].get("shooting_orientation"):
+        axes["same_handedness_as_target_goalie_concession"] = True
     return axes
 
 
@@ -307,33 +310,39 @@ def run(ledger, roster, date):
                                               if route_value(e, "goalZone")}),
                         "status": "documented" if own else "unknown",
                     })
-                    handedness = route_value(p, "shoots")
-                    record(3, **identity, shoots=handedness or None, source=p["source"],
-                           player_goal_handedness=sorted({route_value(e, "shooterHandedness")
-                                                          for e in own
-                                                          if route_value(e, "shooterHandedness")}),
-                           opposing_goalie_concession_handedness=sorted({
-                               route_value(e, "shooterHandedness") for e in conceded
-                               if route_value(e, "shooterHandedness")}),
-                           current_route_orientations=sorted({
-                               route_value(route["play"], "shooting_orientation")
-                               for route in projections[(gid, team, pid)]
-                               if route_value(route["play"], "shooting_orientation")}),
-                           route_orientation_comparison=[{
-                               "orientation": route_value(route["play"], "shooting_orientation"),
-                               "matches_player_hand": (
-                                   {"l": "left", "r": "right"}.get(handedness, handedness) ==
-                                   {"l": "left", "r": "right"}.get(
-                                       route_value(route["play"], "shooting_orientation"),
-                                       route_value(route["play"], "shooting_orientation"))
-                               )
-                           } for route in projections[(gid, team, pid)]],
-                           interpretation="orientation is recorded independently; it does not filter G4 mechanism evidence")
+                    hand_source = p.get("shoots_source") or p.get("source")
+                    hand_published_at = p.get("shoots_published_at") or p.get("published_at")
+                    raw_hand = str(route_value(p, "shoots") or "").strip().lower()
+                    handedness = {"l": "left", "r": "right"}.get(raw_hand, raw_hand)
+                    hand_receipt = receipt(
+                        {"source": hand_source, "published_at": hand_published_at}, as_of
+                    )
+                    if not hand_receipt or handedness not in {"left", "right"}:
+                        handedness = None
+
+                    def sourced_goal_hand(event):
+                        raw = str(event.get("shooterHandedness") or "").strip().lower()
+                        value = {"l": "left", "r": "right"}.get(raw, raw)
+                        if value not in {"left", "right"} or not receipt(
+                            {"source": event.get("shooterHandednessSource"),
+                             "published_at": event.get("shooterHandednessPublishedAt")}, as_of
+                        ):
+                            return None
+                        return value
+
+                    own_handedness = sorted({h for e in own if (h := sourced_goal_hand(e))})
+                    conceded_handedness = sorted({h for e in conceded if (h := sourced_goal_hand(e))})
+                    handedness_supported = bool(handedness and handedness in conceded_handedness)
+                    record(3, **identity, shoots=handedness, source=hand_source,
+                           published_at=hand_published_at,
+                           player_goal_handedness=own_handedness,
+                           opposing_goalie_concession_handedness=conceded_handedness,
+                           hand_matches_target_goalie_concession=handedness_supported,
+                           interpretation="candidate hand must match a handedness on a credited goal conceded by the target goalie; no shot-attempt proxy or self-comparison")
                     plays = []
                     for route in projections[(gid, team, pid)]:
                         play = route["play"]
                         action, target = route_value(play, "action"), route_value(play, "goalie_target")
-                        hands = route_value(play, "shooting_orientation")
                         own_fit = [e for e in own if action and signature(e)[0] == action]
                         goalie_fit = [
                             e for e in conceded if action and target and signature(e) == (action, target)]
@@ -343,18 +352,25 @@ def run(ledger, roster, date):
                         defense_fit = [e for e in defense if origin and breakdown
                                        and route_value(e, "opportunityOrigin") == origin
                                        and route_value(e, "defensiveBreakdown") == breakdown]
-                        # G7 is independent of G4's action match: trace how this
-                        # player has created/received credited goals, not just
-                        # goals that used tonight's proposed finishing action.
-                        creation_fit = [e for e in own if creation and
-                                        route_value(e, "delivery") == creation]
                         setup = route["setup_player_ids"]
+                        setup_ids = {eid(x) for x in setup}
+                        goal_ref = play.get("historical_goal_reference") or {}
+                        goal_ref_key = (eid(goal_ref.get("gameId")), eid(goal_ref.get("eventId")))
+                        def setup_credited_on_finish(event):
+                            assists = {eid(event.get("assist1PlayerId")), eid(event.get("assist2PlayerId"))}
+                            same_event = not all(goal_ref_key) or goal_id(event) == goal_ref_key
+                            return bool(setup_ids & assists) and same_event
+                        # G7 traces the actual setup-to-finisher chain. A credited
+                        # assist from a current projected setup teammate is direct
+                        # evidence even when the recap did not label a delivery type.
+                        creation_fit = [
+                            e for e in own
+                            if (creation and route_value(e, "delivery") == creation)
+                            or setup_credited_on_finish(e)
+                        ]
                         setup_supported = bool(setup) if play.get("setup_role") else (
                             creation in {"self_created", "self_recovery", "own_rebound"})
-                        hand_supported = (
-                            handedness in {"left", "right", "l", "r"} and
-                            {"l": "left", "r": "right"}.get(handedness, handedness) ==
-                            {"l": "left", "r": "right"}.get(hands, hands))
+                        hand_supported = handedness_supported
                         facts = {
                             "finisher_history": bool(own_fit), "goalie_concession": bool(goalie_fit),
                             "shooting_orientation": hand_supported, "defense": bool(defense_fit),
