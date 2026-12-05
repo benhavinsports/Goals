@@ -1,6 +1,6 @@
 from copy import deepcopy
 import unittest
-from unrestricted.run_from_nhl import build_ledger, derive_projected_route_inputs
+from unrestricted.run_from_nhl import build_ledger, derive_projected_route_inputs, evidence_from_source_snapshot
 from unrestricted.unrestricted_blender import current_routes
 
 DATE = "2026-12-03"
@@ -32,6 +32,53 @@ class JoinTest(unittest.TestCase):
         self.assertEqual(goal["annotation_source"], ANN["source"])
         self.assertEqual(goal["goalieTarget"], "blocker")
         self.assertEqual(goal["published_at"], NOW)
+
+    def test_source_snapshot_builds_both_sides_full_roster_and_separate_ev_pp_units(self):
+        snapshot={
+            "date":DATE,
+            "games":[{
+                "id":"33","date":DATE,"away":"TOR","home":"MTL",
+                "startUTC":"2026-12-04T00:00:00Z","gameState":"FUT",
+                "officialSourceUrl":"https://api-web.nhle.com/v1/schedule/2026-12-03",
+                "officialObservedAt":"2026-12-03T16:00:00Z",
+                "goalies":{
+                    "TOR":[{"sourceUrl":"https://nhl.com/goalies","observedAt":"2026-12-03T16:00:00Z",
+                            "data":{"goalieId":"g1","status":"EXPECTED","projectedPreferred":True}}],
+                    "MTL":[{"sourceUrl":"https://nhl.com/goalies","observedAt":"2026-12-03T16:00:00Z",
+                            "data":{"goalieId":"g2","status":"EXPECTED","projectedPreferred":True}}],
+                },
+                "rosters":{
+                    "TOR":{"sourceUrl":"https://api-web.nhle.com/v1/roster/TOR/current",
+                           "observedAt":"2026-12-03T16:00:00Z","data":{"players":[
+                               {"id":"11","name":"Scorer","position":"C","availability":"UNVERIFIED",
+                                "deployment":{"sourceUrl":"https://dailyfaceoff.com/tor","observedAt":"2026-12-03T16:00:00Z",
+                                              "data":{"EV":"F1","PP":1,"status":"PROJECTED"}}},
+                               {"id":"12","name":"Injured","position":"L","availability":"INJURED"},
+                               {"id":"13","name":"Goalie","position":"G","availability":"UNVERIFIED"},
+                           ]}},
+                    "MTL":{"sourceUrl":"https://api-web.nhle.com/v1/roster/MTL/current",
+                           "observedAt":"2026-12-03T16:00:00Z","data":{"players":[
+                               {"id":"21","name":"Defender","position":"D","availability":"PROJECTED_ACTIVE",
+                                "deployment":{"sourceUrl":"https://dailyfaceoff.com/mtl","observedAt":"2026-12-03T16:00:00Z",
+                                              "data":{"EV":"D1","PP":2,"status":"PROJECTED"}}},
+                           ]}},
+                },
+            }],
+        }
+        capture={"date":DATE,"observed_at":"2026-12-03T17:00:00Z",
+                 "official_schedule":[{"game_id":"33","date":DATE,"home_team":"MTL","away_team":"TOR",
+                                       "start_utc":"2026-12-04T00:00:00Z","game_state":"FUT"}]}
+        evidence=evidence_from_source_snapshot(snapshot,capture,"projected")
+        game=evidence["games"][0]
+        self.assertEqual(set(game["home_skater_ids"]),{"21"})
+        self.assertEqual(set(game["away_skater_ids"]),{"11"})
+        self.assertEqual(game["home_goalie"],"g2")
+        self.assertEqual(game["away_goalie"],"g1")
+        by_id={p["player_id"]:p for p in evidence["roster"]}
+        self.assertEqual(by_id["11"]["projected_units"],["EV:F1","PP:PP1"])
+        self.assertEqual(by_id["21"]["projected_units"],["EV:D1","PP:PP2"])
+        self.assertNotIn("12",by_id)
+        self.assertNotIn("13",by_id)
 
     def test_projected_route_inputs_require_credited_goal_annotation_and_current_unit(self):
         game={"game_id":"33","date":DATE,"home_team":"MTL","away_team":"TOR",

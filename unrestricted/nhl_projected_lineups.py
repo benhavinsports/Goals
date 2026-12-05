@@ -18,6 +18,7 @@ NICKNAMES = {"CBJ":"blue jackets","VGK":"golden knights","TOR":"maple leafs","UT
 
 
 def norm(value):
+    value = value.replace("’","'").replace("‘","'").replace("ʼ","'")
     value = unicodedata.normalize("NFKD", value).encode("ascii", errors="ignore").decode()
     return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
 
@@ -201,7 +202,9 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
            "away_skater_ids":[p["id"] for p in sk_a],"home_skater_ids":[p["id"] for p in sk_h]}
         ps=[{**attrs,"game_id":game["game_id"],"team":team,"player_id":p["id"],
              "player":native_name(p),"goalie":opp,"shoots":p.get("shootsCatches"),
-             "projected_unit":unit_by_name[norm(native_name(p))],"unit_source":source,
+             "projected_unit":unit_by_name[norm(native_name(p))],
+             "projected_units":["EV:"+unit_by_name[norm(native_name(p))]],
+             "unit_source":source,"unit_published_at":observed,
              "identity_source":url}
             for team,opp,players,url,unit_by_name in
             [(a,g_h["id"],sk_a,src_a,teams[a][3]),(h,g_a["id"],sk_h,src_h,teams[h][3])]

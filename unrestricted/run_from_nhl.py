@@ -102,6 +102,142 @@ def build_ledger(capture, evidence, mode):
     return ledger, evidence.get("roster", [])
 
 
+def choose_projected_goalie(rows, as_of, start_utc):
+    """Select only a uniquely source-supported projected/confirmed starter."""
+    valid=[]
+    start=instant(start_utc)
+    for row in rows or []:
+        data=row.get("data") or {}
+        goalie_id=str(data.get("goalieId") or "")
+        observed=row.get("observedAt")
+        source=row.get("sourceUrl")
+        status=str(data.get("status") or "").upper()
+        if not goalie_id or not observed or not source:
+            continue
+        try:
+            published=instant(observed)
+        except (TypeError,ValueError):
+            continue
+        if published>as_of or published>=start:
+            continue
+        if status not in {"EXPECTED","CONFIRMED","PROJECTED","STARTER"} and data.get("projectedPreferred") is not True:
+            continue
+        valid.append({"id":goalie_id,"status":status,
+                      "preferred":data.get("projectedPreferred") is True,
+                      "source":source,"published_at":observed})
+    preferred={x["id"] for x in valid if x["preferred"]}
+    confirmed={x["id"] for x in valid if x["status"]=="CONFIRMED"}
+    all_ids={x["id"] for x in valid}
+    selected=preferred if len(preferred)==1 else confirmed if len(confirmed)==1 else all_ids if len(all_ids)==1 else set()
+    if len(selected)!=1:
+        return None,valid
+    chosen=next(iter(selected))
+    return chosen,[x for x in valid if x["id"]==chosen]
+
+
+def evidence_from_source_snapshot(snapshot, capture, mode):
+    """Build the independent Unrestricted pool from the frozen official source snapshot.
+
+    The Original engine's gate decisions/cards are never read. Only shared raw
+    schedule, roster, goalie-identity and projected deployment evidence is reused.
+    """
+    slate_day=capture["date"]
+    if snapshot.get("date")!=slate_day:
+        raise ValueError("Original source snapshot date does not match Unrestricted slate")
+    as_of=instant(capture["observed_at"])
+    schedule={str(g["game_id"]):g for g in capture["official_schedule"]}
+    games=[]
+    roster=[]
+    issues=[]
+    for source_game in snapshot.get("games",[]):
+        gid=str(source_game.get("id") or "")
+        official=schedule.get(gid)
+        if not official:
+            issues.append({"game_id":gid,"reason":"source snapshot game absent from official schedule"})
+            continue
+        home=str(source_game.get("home") or "")
+        away=str(source_game.get("away") or "")
+        if (home!=official["home_team"] or away!=official["away_team"]
+                or source_game.get("date")!=slate_day
+                or source_game.get("startUTC")!=official["start_utc"]):
+            issues.append({"game_id":gid,"reason":"source snapshot matchup/date/start disagrees with official schedule"})
+            continue
+        start=official["start_utc"]
+        home_goalie,home_goalie_sources=choose_projected_goalie(
+            source_game.get("goalies",{}).get(home,[]),as_of,start)
+        away_goalie,away_goalie_sources=choose_projected_goalie(
+            source_game.get("goalies",{}).get(away,[]),as_of,start)
+        row={
+            "game_id":gid,"date":slate_day,"home_team":home,"away_team":away,
+            "start_utc":start,"game_state":source_game.get("gameState"),
+            "mode":mode,"confirmed":False,
+            "source":source_game.get("officialSourceUrl"),
+            "published_at":source_game.get("officialObservedAt"),
+            "home_goalie":home_goalie,"away_goalie":away_goalie,
+            "home_goalie_sources":home_goalie_sources,
+            "away_goalie_sources":away_goalie_sources,
+            "home_skater_ids":[],"away_skater_ids":[],
+        }
+        if not row["source"] or not row["published_at"]:
+            issues.append({"game_id":gid,"reason":"official game source receipt missing"})
+            continue
+        for team,opponent_goalie,side in (
+            (home,away_goalie,"home"),(away,home_goalie,"away")
+        ):
+            team_roster=(source_game.get("rosters",{}).get(team) or {})
+            roster_data=team_roster.get("data") or {}
+            roster_source=team_roster.get("sourceUrl")
+            roster_at=team_roster.get("observedAt")
+            if not roster_source or not roster_at:
+                issues.append({"game_id":gid,"team":team,"reason":"official roster receipt missing"})
+                continue
+            for player in roster_data.get("players",[]):
+                if str(player.get("position") or "").upper()=="G":
+                    continue
+                availability=str(player.get("availability") or "UNVERIFIED").upper()
+                if availability in {"INJURED","SCRATCHED","UNAVAILABLE","IR","LTIR"}:
+                    continue
+                player_id=str(player.get("id") or "")
+                if not player_id:
+                    continue
+                dep=player.get("deployment") or {}
+                dep_data=dep.get("data") or {}
+                dep_source=dep.get("sourceUrl")
+                dep_at=dep.get("observedAt")
+                units=[]
+                ev=dep_data.get("EV") or dep_data.get("canonicalEV")
+                pp=dep_data.get("PP") or dep_data.get("canonicalPP")
+                if ev and dep_source and dep_at and dep_data.get("status","PROJECTED") in {"PROJECTED","CONFIRMED"}:
+                    units.append("EV:"+str(ev))
+                if pp and dep_source and dep_at and dep_data.get("status","PROJECTED") in {"PROJECTED","CONFIRMED"}:
+                    pp_value=str(pp)
+                    units.append("PP:"+ (pp_value if pp_value.upper().startswith("PP") else "PP"+pp_value))
+                player_row={
+                    "game_id":gid,"team":team,"player_id":player_id,
+                    "player":player.get("name"),"position":player.get("position"),
+                    "availability":availability,"goalie":opponent_goalie,
+                    "shoots":player.get("shootsCatches"),
+                    "mode":mode,"confirmed":False,
+                    "source":roster_source,"published_at":roster_at,
+                    "identity_source":roster_source,
+                    "projected_units":units,
+                    "projected_unit":units[0] if units else None,
+                    "unit_source":dep_source,"unit_published_at":dep_at,
+                    "deployment_status":dep_data.get("status"),
+                    "deployment_source_type":dep_data.get("sourceType"),
+                }
+                roster.append(player_row)
+                row[f"{side}_skater_ids"].append(player_id)
+        games.append(row)
+    return {
+        "date":slate_day,"mode":mode,"games":games,"roster":roster,
+        "opportunities":[],"deployments":[],
+        "source_snapshot_sha256":sha256(json.dumps(snapshot,sort_keys=True,separators=(",",":")).encode()).hexdigest(),
+        "source_snapshot_game_count":len(snapshot.get("games",[])),
+        "source_snapshot_issues":issues,
+    }
+
+
 def derive_projected_route_inputs(ledger, roster):
     """Project historical scorer/assist roles only onto a sourced current line unit.
 
@@ -116,7 +252,8 @@ def derive_projected_route_inputs(ledger, roster):
     for row in roster:
         gid=str(row.get("game_id") or "")
         pid=str(row.get("player_id") or "")
-        if gid and pid and row.get("projected_unit"):
+        units=row.get("projected_units") or ([row.get("projected_unit")] if row.get("projected_unit") else [])
+        if gid and pid and units:
             current.setdefault((gid,pid),[]).append(row)
     opportunities=[]
     deployments=[]
@@ -158,30 +295,34 @@ def derive_projected_route_inputs(ledger, roster):
             start=instant(game["start_utc"])
             for scorer in scorer_rows:
                 team=str(scorer["team"])
-                unit=str(scorer["projected_unit"])
-                unit_source=scorer.get("unit_source") or scorer.get("source")
-                unit_at=scorer.get("published_at")
-                if not unit_source or not unit_at:
-                    continue
-                published=max(instant(annotation_at),instant(unit_at))
-                if published>=start or published>as_of:
-                    continue
-                add_role(gid,team,unit,pid,"finisher",unit_source,unit_at,goal_ref,annotation_source)
-                setup_ids=[]
-                for assist_id in (goal.get("assist1PlayerId"),goal.get("assist2PlayerId")):
-                    if not assist_id:
+                units=scorer.get("projected_units") or ([scorer.get("projected_unit")] if scorer.get("projected_unit") else [])
+                for unit in units:
+                    unit=str(unit)
+                    unit_source=scorer.get("unit_source") or scorer.get("source")
+                    unit_at=scorer.get("unit_published_at") or scorer.get("published_at")
+                    if not unit_source or not unit_at:
                         continue
-                    for assist in current.get((gid,str(assist_id)),[]):
-                        if str(assist.get("team"))==team and str(assist.get("projected_unit"))==unit:
-                            add_role(gid,team,unit,assist_id,"setup",
-                                     assist.get("unit_source") or assist.get("source"),
-                                     assist.get("published_at"),goal_ref,annotation_source)
-                            setup_ids.append(str(assist_id))
-                key=(gid,team,pid,goal_ref["gameId"],goal_ref["eventId"],unit)
-                if key in opportunity_keys:
-                    continue
-                opportunity_keys.add(key)
-                opportunities.append({
+                    published=max(instant(annotation_at),instant(unit_at))
+                    if published>=start or published>as_of:
+                        continue
+                    add_role(gid,team,unit,pid,"finisher",unit_source,unit_at,goal_ref,annotation_source)
+                    setup_ids=[]
+                    for assist_id in (goal.get("assist1PlayerId"),goal.get("assist2PlayerId")):
+                        if not assist_id:
+                            continue
+                        for assist in current.get((gid,str(assist_id)),[]):
+                            assist_units=assist.get("projected_units") or ([assist.get("projected_unit")] if assist.get("projected_unit") else [])
+                            if str(assist.get("team"))==team and unit in [str(x) for x in assist_units]:
+                                add_role(gid,team,unit,assist_id,"setup",
+                                         assist.get("unit_source") or assist.get("source"),
+                                         assist.get("unit_published_at") or assist.get("published_at"),
+                                         goal_ref,annotation_source)
+                                setup_ids.append(str(assist_id))
+                    key=(gid,team,pid,goal_ref["gameId"],goal_ref["eventId"],unit)
+                    if key in opportunity_keys:
+                        continue
+                    opportunity_keys.add(key)
+                    opportunities.append({
                     "game_id":gid,"team":team,"unit":unit,
                     "start_utc":game["start_utc"],"date":slate_day,
                     "mode":"projected","confirmed":False,
@@ -197,6 +338,7 @@ def derive_projected_route_inputs(ledger, roster):
                     "historical_goalie_id":str(goal.get("goalieId") or ""),
                     "setup_role":"setup" if setup_ids else None,
                     "setup_player_ids":sorted(set(setup_ids)),
+                    "unit_kind":"PP" if unit.startswith("PP:") else "EV",
                     "role_projection_method":"HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT",
                     "not_current_role_confirmation":True,
                 })
@@ -227,7 +369,10 @@ def execute(capture, evidence, mode):
     result["run_id"] = f'{capture["date"]}.{mode}.{fingerprint[:24]}'
     result["input_sha256"] = fingerprint
     result["official_input_capture"] = {
-        "observed_at": capture["observed_at"], "scheduled_game_ids": capture["scheduled_game_ids"],
+        "observed_at": capture["observed_at"],
+        "source_snapshot_sha256": evidence.get("source_snapshot_sha256"),
+        "source_snapshot_game_count": evidence.get("source_snapshot_game_count"),
+        "source_snapshot_issues": evidence.get("source_snapshot_issues", []), "scheduled_game_ids": capture["scheduled_game_ids"],
         "credited_goal_count": len(capture["historicalOfficialPbpEvents"]),
         "annotated_goal_count": sum(1 for g in ledger["historicalOfficialPbpEvents"] if g.get("annotation_source")),
         "recap_errors": capture.get("recap_errors", []),
@@ -237,7 +382,9 @@ def execute(capture, evidence, mode):
         "source_limitations": capture["missing_from_source"],
         "lookback_days": capture.get("lookback_days"),
         "eligible_projected_skater_rows": len(roster),
-        "players_with_projected_unit": sum(1 for p in roster if p.get("projected_unit")),
+        "players_with_projected_unit": sum(1 for p in roster if p.get("projected_units") or p.get("projected_unit")),
+        "players_with_ev_unit": sum(1 for p in roster if any(str(u).startswith("EV:") for u in p.get("projected_units",[]))),
+        "players_with_pp_unit": sum(1 for p in roster if any(str(u).startswith("PP:") for u in p.get("projected_units",[]))),
         "opportunity_records": len(ledger["opportunities"]),
         "derived_opportunity_records": len(derived_opportunities),
         "deployment_role_records": len(ledger["deployments"]),
@@ -256,11 +403,18 @@ def main():
     parser.add_argument("--mode", type=str.lower, choices=["projected", "confirmed"], default="projected")
     parser.add_argument("--lookback", type=int, default=14)
     parser.add_argument("--evidence", type=Path)
+    parser.add_argument("--source-snapshot", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     capture = collect(args.slate_date, args.lookback, recaps=True)
     evidence = json.loads(args.evidence.read_text(encoding="utf-8")) if args.evidence else {}
-    if args.mode == "projected" and not args.evidence:
+    if args.mode == "projected" and args.source_snapshot:
+        snapshot=json.loads(args.source_snapshot.read_text(encoding="utf-8"))
+        evidence=evidence_from_source_snapshot(snapshot,capture,args.mode)
+        capture["projected_lineup_errors"]=evidence.get("source_snapshot_issues",[])
+        capture["projected_lineup_source"]="ORIGINAL_FROZEN_OFFICIAL_SOURCE_SNAPSHOT"
+        capture["observed_at"]=utc_now()
+    elif args.mode == "projected" and not args.evidence:
         games, roster, issues = projected_games(capture)
         capture["projected_lineup_errors"] = issues
         capture["observed_at"] = utc_now()
