@@ -25,12 +25,12 @@ def _rotowire_blocks(html, slate_day):
     from bs4 import BeautifulSoup
     from datetime import datetime
     soup=BeautifulSoup(html,"html.parser")
-    text=soup.get_text("\\n",strip=True)
+    text=soup.get_text("\n",strip=True)
     # RotoWire page displays its own date near the page heading. Require exact
     # slate date before any lineup content can be consumed.
     month=datetime.strptime(slate_day,"%Y-%m-%d").strftime("%B")
     day=str(int(slate_day[8:10]))
-    if not re.search(r"Starting NHL lineups for "+re.escape(month)+r"\\s+"+day+r",text,re.I):
+    if not re.search(r"Starting NHL lineups for "+re.escape(month)+r"\\s+"+re.escape(day)+r"(?:,|\\b)",text,re.I):
         raise ValueError("RotoWire lineup page date does not match requested slate")
     teams={"ANA":"anaheim ducks","BOS":"boston bruins","BUF":"buffalo sabres",
       "CAR":"carolina hurricanes","CBJ":"columbus blue jackets","CGY":"calgary flames",
