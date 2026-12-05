@@ -13,12 +13,13 @@ from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from concurrent.futures import ThreadPoolExecutor
 
 if __package__:
-    from .nhl_official_inputs import NHL, collect, utc_now
+    from .nhl_official_inputs import NHL, collect, utc_now, official_json
     from .nhl_projected_lineups import projected_games
 else:
-    from nhl_official_inputs import NHL, collect, utc_now
+    from nhl_official_inputs import NHL, collect, utc_now, official_json
     from nhl_projected_lineups import projected_games
 
 ANNOTATIONS = {
@@ -143,6 +144,121 @@ def choose_projected_goalie(rows, as_of, start_utc):
         return None,valid
     chosen=next(iter(selected))
     return chosen,[x for x in valid if x["id"]==chosen]
+
+
+def collect_handedness(roster, goals, slate_day, fetch=official_json, observed_at=utc_now, workers=12):
+    """Join NHL Stats bios handedness to every current skater and credited goal shooter.
+
+    The batch bios report is preferred. Missing/ambiguous IDs are resolved from
+    the NHL player landing endpoint; unknown hands stay unknown.
+    """
+    day = date.fromisoformat(slate_day)
+    season_start = day.year if day.month >= 9 else day.year - 1
+    season_id = f"{season_start}{season_start + 1}"
+    bios_url = (
+        "https://api.nhle.com/stats/rest/en/skater/bios"
+        f"?cayenneExp=seasonId={season_id}&limit=-1&start=0"
+    )
+    required = {
+        str(row.get("player_id")) for row in roster if row.get("player_id")
+    } | {
+        str(goal.get("shooterId")) for goal in goals if goal.get("shooterId")
+    }
+    by_id = {}
+    ambiguous = set()
+    batch_error = None
+    try:
+        payload = fetch(bios_url)
+        rows = payload.get("data") if isinstance(payload, dict) else None
+        if not isinstance(rows, list):
+            raise ValueError("NHL Stats skater bios response has no data list")
+        for row in rows:
+            pid = str(row.get("playerId") or "")
+            hand = str(row.get("shootsCatches") or "").strip().upper()
+            if pid not in required or hand not in {"L", "R"}:
+                continue
+            if pid in by_id and by_id[pid][0] != hand:
+                ambiguous.add(pid)
+            else:
+                by_id[pid] = (hand, bios_url, None)
+        for pid in ambiguous:
+            by_id.pop(pid, None)
+        batch_at = observed_at()
+        by_id = {
+            pid: (hand, source, batch_at)
+            for pid, (hand, source, _) in by_id.items()
+        }
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        batch_error = str(error)
+        by_id = {}
+
+    missing = sorted(required - set(by_id))
+    def landing(pid):
+        url = f"{NHL}/player/{pid}/landing"
+        try:
+            payload = fetch(url)
+            hand = str((payload or {}).get("shootsCatches") or "").strip().upper()
+            if hand not in {"L", "R"}:
+                raise ValueError("player landing has no L/R shootsCatches value")
+            return pid, (hand, url, observed_at()), None
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            return pid, None, str(error)
+
+    fallback_errors = {}
+    if missing:
+        with ThreadPoolExecutor(max_workers=max(1, min(workers, len(missing)))) as pool:
+            for pid, result, error in pool.map(landing, missing):
+                if result:
+                    by_id[pid] = result
+                elif error:
+                    fallback_errors[pid] = error
+
+    # Preserve an already sourced L/R value only when no newer NHL profile
+    # source supplied it; never invent a handedness for an unknown player.
+    for row in roster:
+        pid = str(row.get("player_id") or "")
+        if pid in by_id:
+            hand, source, stamp = by_id[pid]
+            row["shoots"] = hand
+            row["shoots_source"] = source
+            row["shoots_published_at"] = stamp
+            row["shoots_source_type"] = (
+                "NHL_STATS_REST_SKATER_BIOS" if source == bios_url else "NHL_PLAYER_LANDING"
+            )
+        elif str(row.get("shoots") or "").strip().upper() in {"L", "R"}:
+            row["shoots"] = str(row["shoots"]).strip().upper()
+            row["shoots_source"] = row.get("source")
+            row["shoots_published_at"] = row.get("published_at")
+            row["shoots_source_type"] = "OFFICIAL_ROSTER_FIELD"
+        else:
+            row["shoots"] = None
+            row["shoots_source"] = None
+            row["shoots_published_at"] = None
+            row["shoots_source_type"] = None
+
+    for goal in goals:
+        pid = str(goal.get("shooterId") or "")
+        if pid in by_id:
+            hand, source, stamp = by_id[pid]
+            goal["shooterHandedness"] = hand
+            goal["shooterHandednessSource"] = source
+            goal["shooterHandednessPublishedAt"] = stamp
+
+    latest = [v[2] for v in by_id.values() if v[2]]
+    return {
+        "status": "DATED_HANDEDNESS_JOINED" if by_id else "HANDEDNESS_UNAVAILABLE",
+        "bios_source": bios_url,
+        "bios_error": batch_error,
+        "bios_matched_count": sum(1 for v in by_id.values() if v[1] == bios_url),
+        "player_landing_fallback_count": sum(1 for v in by_id.values() if v[1] != bios_url),
+        "matched_player_count": len(by_id),
+        "required_player_count": len(required),
+        "missing_player_ids": sorted(required - set(by_id)),
+        "ambiguous_bios_player_ids": sorted(ambiguous),
+        "fallback_errors": fallback_errors,
+        "observed_at": max(latest, key=instant) if latest else observed_at(),
+        "independent_source_per_player": True,
+    }
 
 
 def evidence_from_source_snapshot(snapshot, capture, mode):
@@ -338,7 +454,7 @@ def derive_projected_route_inputs(ledger, roster):
                         "mode":"projected","confirmed":False,
                         "finishing_role":"finisher","action":goal["finishingAction"],
                         "goalie_target":goal["goalieTarget"],
-                        "shooting_orientation":scorer.get("shoots"),
+                        "shooting_orientation":None,
                         "creation":goal.get("delivery"),
                         "opportunity_origin":goal.get("opportunityOrigin"),
                         "defensive_breakdown":goal.get("defensiveBreakdown"),
@@ -357,6 +473,12 @@ def derive_projected_route_inputs(ledger, roster):
 
 def execute(capture, evidence, mode):
     ledger, roster = build_ledger(capture, evidence, mode)
+    handedness_coverage = collect_handedness(
+        roster, ledger["historicalOfficialPbpEvents"], capture["date"]
+    )
+    if handedness_coverage.get("observed_at"):
+        capture["observed_at"] = handedness_coverage["observed_at"]
+        ledger["as_of"] = handedness_coverage["observed_at"]
     derived_opportunities, derived_deployments = ([], [])
     if mode == "projected":
         derived_opportunities, derived_deployments = derive_projected_route_inputs(ledger, roster)
@@ -386,6 +508,7 @@ def execute(capture, evidence, mode):
         "projected_lineup_source": capture.get("projected_lineup_source"),
         "scheduled_game_ids": capture["scheduled_game_ids"],
         "credited_goal_count": len(capture["historicalOfficialPbpEvents"]),
+        "handedness_coverage": handedness_coverage,
         "annotated_goal_count": sum(1 for g in ledger["historicalOfficialPbpEvents"] if g.get("annotation_source")),
         "recap_errors": capture.get("recap_errors", []),
         "projected_lineup_errors": capture.get("projected_lineup_errors", []),
