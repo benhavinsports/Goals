@@ -1,6 +1,6 @@
 from copy import deepcopy
 import unittest
-from unrestricted.run_from_nhl import build_ledger, derive_projected_route_inputs, evidence_from_source_snapshot
+from unrestricted.run_from_nhl import (build_ledger, choose_projected_goalie, derive_projected_route_inputs, evidence_from_source_snapshot, instant)
 from unrestricted.unrestricted_blender import current_routes
 
 DATE = "2026-12-03"
@@ -79,6 +79,46 @@ class JoinTest(unittest.TestCase):
         self.assertEqual(by_id["21"]["projected_units"],["EV:D1","PP:PP2"])
         self.assertNotIn("12",by_id)
         self.assertNotIn("13",by_id)
+
+    def test_explicitly_nonpreferred_goalie_does_not_block_sole_neutral_projection(self):
+        rows = [
+            {"sourceUrl":"https://www.nhl.com/news/preview",
+             "observedAt":"2026-12-03T16:00:00Z",
+             "data":{"goalieId":"garand","status":"EXPECTED"}},
+            {"sourceUrl":"https://daily.hockey/starting-goalies",
+             "observedAt":"2026-12-03T16:30:00Z",
+             "data":{"goalieId":"korpisalo","status":"EXPECTED","projectedPreferred":False}},
+        ]
+        chosen, matched = choose_projected_goalie(
+            rows, instant(NOW), "2026-12-04T00:00:00Z")
+        self.assertEqual(chosen, "garand")
+        self.assertEqual({x["id"] for x in matched}, {"garand"})
+
+    def test_multiple_neutral_goalie_projections_remain_unresolved(self):
+        rows = [
+            {"sourceUrl":"https://www.nhl.com/news/preview",
+             "observedAt":"2026-12-03T16:00:00Z",
+             "data":{"goalieId":"g1","status":"EXPECTED"}},
+            {"sourceUrl":"https://www.betweenthelineshockey.com/tonight.md",
+             "observedAt":"2026-12-03T16:30:00Z",
+             "data":{"goalieId":"g2","status":"EXPECTED"}},
+        ]
+        chosen, _ = choose_projected_goalie(
+            rows, instant(NOW), "2026-12-04T00:00:00Z")
+        self.assertIsNone(chosen)
+
+    def test_confirmed_goalie_overrides_conflicting_projected_preference(self):
+        rows = [
+            {"sourceUrl":"https://daily.hockey/starting-goalies",
+             "observedAt":"2026-12-03T16:00:00Z",
+             "data":{"goalieId":"g1","status":"EXPECTED","projectedPreferred":True}},
+            {"sourceUrl":"https://www.nhl.com/news/preview",
+             "observedAt":"2026-12-03T16:30:00Z",
+             "data":{"goalieId":"g2","status":"CONFIRMED","projectedPreferred":False}},
+        ]
+        chosen, _ = choose_projected_goalie(
+            rows, instant(NOW), "2026-12-04T00:00:00Z")
+        self.assertEqual(chosen, "g2")
 
     def test_projected_route_inputs_require_credited_goal_annotation_and_current_unit(self):
         game={"game_id":"33","date":DATE,"home_team":"MTL","away_team":"TOR",
