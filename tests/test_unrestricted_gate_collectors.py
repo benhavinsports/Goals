@@ -1,4 +1,5 @@
 import unittest
+from copy import deepcopy
 
 from unrestricted.gate_collectors import (
     GATE_SPECS,
@@ -83,7 +84,7 @@ class IndependentGateCollectorTests(unittest.TestCase):
         seen = []
 
         def adapter(**request):
-            seen.append(request)
+            seen.append(deepcopy(request))
             request["game_ids"].append("mutated")
             return {"records": [], "status": "EMPTY"}
 
@@ -106,7 +107,7 @@ class IndependentGateCollectorTests(unittest.TestCase):
             {source_id: lambda **_: {"records": [{"goalie_id": "goalie1"}]}},
         )
         self.assertEqual(out["G0"]["records"], [])
-        self.assertIn("HTTPS source_url required", out["G0"]["source_errors"][0]["error"])
+        self.assertIn("records require an HTTPS source_url", out["G0"]["source_errors"][0]["error"])
 
 
 if __name__ == "__main__":
