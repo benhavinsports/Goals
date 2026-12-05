@@ -200,14 +200,19 @@ class GateRunnerTests(unittest.TestCase):
                        dict(credited=False),
                        dict(published_at="2026-12-03T21:00:00Z")):
             ledger, roster = fixture()
-            # Invalid/non-goal/future records are excluded. G0 still compares
-            # the remaining credited goalie concessions instead of stopping.
+            # Keep independently credited goalie-goal evidence on the target
+            # side; invalid shot/future/uncredited rows must not decide G0.
+            extra = dict(ledger["historicalOfficialPbpEvents"][1],
+                         goalieId="ag0", eventId=20, shooterId="another")
+            extra.pop("finishingAction", None)
+            extra.pop("goalieTarget", None)
+            ledger["historicalOfficialPbpEvents"].append(extra)
             ledger["historicalOfficialPbpEvents"][2].update(update)
             ledger["historicalOfficialPbpEvents"][3].update(update)
             out = invoke(ledger, roster)
             g0 = out["gate_trace"]["G0"]["records"][0]
-            self.assertEqual(g0["attacking_sides"], ["away"], update)
-            self.assertEqual(g0["attacking_side"], "away", update)
+            self.assertEqual(g0["attacking_sides"], ["home"], update)
+            self.assertEqual(g0["attacking_side"], "home", update)
             self.assertFalse(g0["route_tie_is_terminal"])
 
         # Missing route annotation is not the same as zero goals conceded:
