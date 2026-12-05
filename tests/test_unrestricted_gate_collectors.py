@@ -13,6 +13,8 @@ class IndependentGateCollectorTests(unittest.TestCase):
                          [f"G{i}" for i in range(9)])
         plan = source_plan()
         self.assertEqual(set(plan), {f"G{i}" for i in range(9)})
+        primary_sources = [spec["sources"][0]["source_id"] for spec in plan.values()]
+        self.assertEqual(len(primary_sources), len(set(primary_sources)))
         for gate_id, spec in plan.items():
             self.assertGreaterEqual(len(spec["sources"]), 1, gate_id)
             self.assertTrue(spec["required_fields"], gate_id)
