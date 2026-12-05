@@ -127,13 +127,13 @@ class GateRunnerTests(unittest.TestCase):
         self.assertEqual(len(out["core"]), 4)
         self.assertEqual(sum(r["game_id"] == "0" for r in out["core"]), 2)
 
-    def test_incomplete_matchup_is_disclosed_but_does_not_veto_three_complete_games(self):
+    def test_incomplete_selected_attack_pool_cannot_issue_a_partial_slate_core(self):
         ledger, roster = fixture(4)
         incomplete_roster = [p for p in roster if p["player_id"] != "p3"]
         out = invoke(ledger, incomplete_roster)
-        self.assertTrue(out["certified"], out["missing_evidence"])
-        self.assertEqual(len(out["core"]), 3)
-        self.assertTrue(any(x["gate"] == "G1" for x in out["missing_evidence"]))
+        self.assertFalse(out["certified"])
+        self.assertEqual(out["core"], [])
+        self.assertTrue(any(x["gate"] == "G1" for x in out["blocking_errors"]))
         self.assertEqual(len(out["gate_trace"]["G9"]["records"][0]["complete_pool_games"]), 3)
 
     def test_shot_or_zone_or_hindsight_does_not_substitute(self):
