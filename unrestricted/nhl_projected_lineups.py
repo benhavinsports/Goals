@@ -176,7 +176,7 @@ def _rotowire_blocks(html, slate_day):
     lines = parser.lines
     day = date.fromisoformat(slate_day)
     expected = re.compile(
-        rf"^starting nhl lineups for {re.escape(day.strftime('%B').lower())}\s+{day.day},\s*{day.year}$",
+        rf"^starting nhl lineups for {re.escape(day.strftime('%B').lower())}\s+{day.day}\s+{day.year}$",
         re.I,
     )
     if not any(expected.match(norm(line)) for line in lines):
