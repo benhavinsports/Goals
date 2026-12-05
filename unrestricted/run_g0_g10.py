@@ -281,6 +281,8 @@ def run(ledger, roster, date):
     games = ledger.get("games", [])
     mode = ledger.get("mode")
     contenders = []
+    expected_games = []
+    complete_game_ids = set()
     roles = defaultdict(set)
     if not as_of:
         issue(0, "timestamped snapshot required")
@@ -303,7 +305,6 @@ def run(ledger, roster, date):
         ids = Counter(eid(g.get("game_id")) for g in games)
         roster_keys = Counter((eid(p.get("game_id")), eid(p.get("team")), eid(p.get("player_id")))
                               for p in roster)
-        complete_game_ids = set()
         for game in games:
             gid = eid(game.get("game_id"))
             cutoff = utc_instant(game.get("start_utc"))
@@ -566,10 +567,16 @@ def run(ledger, roster, date):
     comparison_records = []
     def compare_record(_gate, **row):
         comparison_records.append(row)
+    # G9 resolves the entire slate, not a subset of the scheduled games.
+    # Retain all collected evidence; G10 still assembles G9 exactly.
+    full_slate = bool(expected_games) and set(expected_games) == complete_game_ids
+    full_slate = full_slate and not any(x['gate'] in ('G0', 'G1') for x in blocking_errors)
     selected = (resolve_collectively(choices, candidate_routes, compare_record)
-                if len(choices) >= 3 else [])
+                if full_slate and len(choices) >= 3 else [])
     resolved = 3 <= len(selected) <= 4 and not duplicate_players
-    if len(choices) < 3:
+    if not full_slate:
+        issue(9, "full scheduled attacking population required for collective resolution")
+    elif len(choices) < 3:
         issue(9, "collective evidence currently identifies fewer than three distinct recipients",
               candidate_count=len(choices))
     elif not selected:

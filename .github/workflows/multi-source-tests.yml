@@ -1,14 +1,5 @@
-name: Multi-source evidence integration
+name: Archived Original and diagnostic regression tests
 on:
-  push:
-    branches: [main]
-    paths:
-      - "nhl_true_blender_engine/moneypuck_shot_events.py"
-      - "nhl_true_blender_engine/historical_shots.py"
-      - "nhl_true_blender_engine/shooter_mechanism.py"
-      - "tests/**"
-      - ".github/workflows/multi-source-tests.yml"
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,4 +16,6 @@ jobs:
       - name: Compile evidence adapters and engine
         run: python -m compileall -q nhl_true_blender_engine
       - name: Test provider normalization, identity, and G4 handoff
-        run: python -m unittest discover -s tests -v
+        run: |
+          python -m unittest discover -s tests -v
+          python -m unittest discover -s nhl_true_blender_engine/tests -p "test_*.py" -v
