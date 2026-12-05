@@ -334,7 +334,7 @@ def run(ledger, roster, date):
                 p["player_id"] in {eid(x) for x in route["finishing_player_ids"]}
             )
             independent_route_evidence = (
-                facts["finisher_history"] or facts["goalie_concession"]
+                facts["finisher_history"] and facts["goalie_concession"]
             )
             developed = bool(
                 p.get("pool_complete") and
