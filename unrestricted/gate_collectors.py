@@ -123,6 +123,7 @@ def collect_gate_evidence(
     game_ids: list[str],
     player_ids: list[str],
     adapters: Mapping[str, Callable[..., Mapping[str, Any]]],
+    as_of: str | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Run each gate's own adapters independently and preserve source receipts.
 
@@ -141,6 +142,7 @@ def collect_gate_evidence(
         "stage": stage,
         "game_ids": list(game_ids),
         "player_ids": list(player_ids),
+        "as_of": as_of,
     }
     output: dict[str, dict[str, Any]] = {}
     for spec in GATE_SPECS:
@@ -177,12 +179,25 @@ def collect_gate_evidence(
                     raise ValueError("records require observed_at")
                 if any(not isinstance(row, Mapping) for row in records):
                     raise TypeError("every evidence record must be a mapping")
-                gate["records"].extend({
-                    **row,
-                    "_gate_source_id": source.source_id,
-                    "_gate_source_url": source_url,
-                    "_gate_observed_at": observed_at,
-                } for row in records if isinstance(row, Mapping))
+                observed = datetime.fromisoformat(observed_at.replace("Z", "+00:00")) if observed_at else None
+                if observed is not None and observed.tzinfo is None:
+                    raise ValueError("observed_at must include a timezone")
+                if as_of:
+                    cutoff = datetime.fromisoformat(as_of.replace("Z", "+00:00"))
+                    if cutoff.tzinfo is None:
+                        raise ValueError("as_of must include a timezone")
+                    if observed and observed > cutoff:
+                        raise ValueError("source receipt was observed after the run cutoff")
+                for row in records:
+                    missing_fields = sorted(set(spec.required_fields) - set(row))
+                    gate["records"].append({
+                        **row,
+                        "_gate_source_id": source.source_id,
+                        "_gate_source_url": source_url,
+                        "_gate_observed_at": observed_at,
+                        "_gate_missing_fields": missing_fields,
+                        "_gate_record_complete": not missing_fields,
+                    })
                 gate["receipts"].append({
                     "source_id": source.source_id,
                     "source_name": source.source_name,
@@ -199,7 +214,8 @@ def collect_gate_evidence(
                     "error": f"{type(exc).__name__}: {exc}",
                 })
         if gate["records"]:
-            gate["status"] = "EVIDENCE_COLLECTED"
+            gate["status"] = ("EVIDENCE_COLLECTED" if all(r["_gate_record_complete"] for r in gate["records"])
+                              else "EVIDENCE_COLLECTED_PARTIAL")
         elif gate["receipts"]:
             gate["status"] = "SOURCES_CHECKED_NO_RECORDS"
         output[spec.gate_id] = gate
