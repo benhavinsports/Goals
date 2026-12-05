@@ -376,17 +376,14 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
             for team in (away, home):
                 url = f"{NHL}/roster/{team}/current"
                 payload = fetch_roster(url)
-                data = payload.get("data") if isinstance(payload, dict) else None
+                data = payload.get("data", payload) if isinstance(payload, dict) else None
                 if not isinstance(data, dict):
                     raise ValueError(f"official identity roster missing for {team}")
                 roster_data[team] = data
                 roster_urls[team] = url
 
             goalie_ids = {}
-            team_skater_rows = {}
-            for team, other in ((away, home), (home, away)):
-                entries = [p for kind in ("forwards", "defensemen", "goalies")
-                           for p in roster_data[team].get(kind, [])]
+            for team in (away, home):
                 goalie_entries = roster_data[team].get("goalies", [])
                 goalie = _resolve_roster_player(team_data[team]["goalie_name"], goalie_entries)
                 if not goalie:
@@ -395,6 +392,10 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
                     )
                 goalie_ids[team] = str(goalie["id"])
 
+            team_skater_rows = {}
+            for team, other in ((away, home), (home, away)):
+                entries = [p for kind in ("forwards", "defensemen", "goalies")
+                           for p in roster_data[team].get(kind, [])]
                 injuries_by_id = {}
                 for injury_name, status in team_data[team]["injuries"].items():
                     player = _resolve_roster_player(injury_name, entries)
