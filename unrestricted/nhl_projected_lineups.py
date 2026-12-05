@@ -15,6 +15,118 @@ except ImportError:
 ROTOWIRE = "https://www.rotowire.com/hockey/nhl-lineups.php"
 
 
+def norm(value):
+    value = value.replace("’","'").replace("‘","'").replace("ʼ","'")
+    value = unicodedata.normalize("NFKD", value).encode("ascii", errors="ignore").decode()
+    return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
+
+
+def native_name(p):
+    return p["firstName"]["default"] + " " + p["lastName"]["default"]
+
+
+def article_day(html):
+    matches = re.findall(r'class="nhl-c-article__date"[^>]*>\s*<time datetime="(\d{4}-\d\d-\d\d)',html)
+    return matches[0] if len(matches)==1 else None
+
+
+def player_lines(html, team):
+    tag = NICKNAMES.get(team,SLUGS.get(team,"").rsplit("-",1)[-1])
+    b = Body()
+    b.feed(html)
+    start = [i for i,p in enumerate(b.paragraphs) if norm(p) == tag+" projected lineup"]
+    if len(start)!=1:
+        return None
+    skaters, goalies, assignments = [], [], []
+    forward_unit = defense_unit = 0
+    for p in b.paragraphs[start[0]+1:]:
+        if re.search(r"^(?:scratched|injured|status report)\b",p,re.I) or p.lower().endswith("projected lineup"):
+            break
+        names = re.split(r"\s+(?:--|—|–|-)\s+",p)
+        if len(names)==3 and not goalies and forward_unit<4:
+            forward_unit += 1
+            unit = f"F{forward_unit}"
+            skaters += names
+            assignments.extend((name,unit) for name in names)
+        elif len(names)==2 and not goalies and defense_unit<3:
+            defense_unit += 1
+            unit = f"D{defense_unit}"
+            skaters += names
+            assignments.extend((name,unit) for name in names)
+        elif len(names)==1:
+            goalies += names
+        else:
+            return None
+    if (len(skaters)!=18 or len(set(map(norm,skaters)))!=18
+            or forward_unit!=4 or defense_unit!=3 or not 1<=len(goalies)<=2):
+        return None
+    return skaters, goalies, assignments
+
+def roster_index(data):
+    entries = [p for kind in ("forwards","defensemen","goalies") for p in data.get(kind,[])]
+    names = {}
+    for p in entries:
+        n=norm(native_name(p))
+        names[n]=None if n in names else p
+    return names
+
+
+def projected_markdown(text, games, slate_day, as_of):
+    """Read published projections only when game, date, start and all units agree."""
+    if not re.search(r"(?m)^# .+\(games dated "+re.escape(slate_day)+r"\)\s*$",text):
+        return {}
+    stamps = re.findall(r"(?m)^- (?:Lineups and injuries|Starting goalies) updated: (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) UTC",text)
+    if len(stamps)!=2:
+        return {}
+    observed = [datetime.fromisoformat(s).replace(tzinfo=timezone.utc) for s in stamps]
+    if any(t>as_of or t.astimezone(ZoneInfo("America/New_York")).date().isoformat()!=slate_day for t in observed):
+        return {}
+    blocks = re.split(r"(?m)^## ",text)[1:]
+    found={}
+    for g in games:
+        a,h=(g[f"{s}_team"] for s in ("away","home"))
+        if not all(t in SLUGS for t in (a,h)):
+            continue
+        matchup = SLUGS[a].replace("-"," ")+" at "+SLUGS[h].replace("-"," ")
+        pieces=[block for block in blocks if norm(block.splitlines()[0])==norm(matchup)]
+        if len(pieces)!=1:
+            continue
+        block=pieces[0]
+        local=datetime.fromisoformat(g["start_utc"].replace("Z","+00:00")).astimezone(ZoneInfo("America/New_York"))
+        if f"Game date and time: {local:%Y-%m-%d %H:%M}" not in block:
+            continue
+        goalies=re.findall(r"(?m)^- (.+?) \(([A-Z]{3})\), (?:Confirmed|Unconfirmed)\b",block)
+        projections=[]
+        for team in (a,h):
+            starters=[name for name,code in goalies if code==team]
+            sections=[section for section in re.split(r"(?m)^### ",block)[1:]
+                      if norm(section.splitlines()[0])==norm(SLUGS[team].replace("-"," "))]
+            if len(sections)!=1 or len(starters)!=1:
+                break
+            skaters, assignments = [], []
+            forward_units, defense_units = set(), set()
+            for number, line in re.findall(r"(?m)^([1-4])\. (.+)$",sections[0]):
+                names = re.split(r"\s+(?:--|—|–|-)\s+",line.strip())
+                if len(names)==3 and number in {"1","2","3","4"}:
+                    unit=f"F{number}"
+                    forward_units.add(number)
+                elif len(names)==2 and number in {"1","2","3"}:
+                    unit=f"D{number}"
+                    defense_units.add(number)
+                else:
+                    continue
+                skaters.extend(names)
+                assignments.extend((name,unit) for name in names)
+            if (len(skaters)!=18 or len(set(map(norm,skaters)))!=18
+                    or forward_units!={"1","2","3","4"} or defense_units!={"1","2","3"}):
+                break
+            projections.append((skaters,starters,assignments))
+        if len(projections)==2:
+            found[str(g["game_id"])]=projections
+    return found
+
+
+
 def _rotowire_blocks(html, slate_day):
     """Parse RotoWire's dated NHL daily lineup page into game/team structures.
 
