@@ -348,12 +348,25 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
         try:
             block = _game_lines(lines, game)
             headers = {team: _team_header_index(block, team) for team in (away, home)}
-            if any(index is None for index in headers.values()):
+            if any(index is None for index in headers.values()) or headers[away] == headers[home]:
                 raise ValueError(f"RotoWire team heading missing for {away}-{home}")
-            sections = {}
-            for team, other in ((away, home), (home, away)):
-                own, rival = headers[team], headers[other]
-                sections[team] = block[own:rival] if own < rival else block[own:]
+            # RotoWire prints BOTH team headings first, then each team's
+            # goalie/status/PP/injury block in the same displayed team order.
+            ordered_teams = [team for _, team in sorted((headers[t], t) for t in (away, home))]
+            detail_start = max(headers.values()) + 1
+            goalie_status_positions = [
+                i for i in range(detail_start, len(block))
+                if norm(block[i]) in {"confirmed", "expected", "unknown"}
+            ]
+            if len(goalie_status_positions) < 2:
+                raise ValueError(f"RotoWire did not publish both goalie status blocks for {away}-{home}")
+            second_goalie_start = goalie_status_positions[1] - 1
+            if second_goalie_start <= detail_start:
+                raise ValueError(f"RotoWire goalie blocks are incomplete for {away}-{home}")
+            sections = {
+                ordered_teams[0]: block[detail_start:second_goalie_start],
+                ordered_teams[1]: block[second_goalie_start:],
+            }
             team_data = {
                 team: _parse_rotowire_team(sections[team], team)
                 for team in (away, home)
