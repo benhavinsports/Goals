@@ -55,15 +55,16 @@ def goalie_profiles_by_attack_side(game, goals):
 
 
 def select_attack_side(profiles):
-    """G0 selects only the side attacking the goalie with the broader proven route set.
+    """G0 attacks only the goalie with more distinct credited scoring routes.
 
-    Equal or incomparable concession sets are unresolved; never carry both sides.
-    Goal totals and shot-volume data are deliberately absent from this comparison.
+    Compare the breadth of demonstrated finishing-action/net-entry concessions,
+    not total goals, shots, attempts, odds or save rates. Equal route counts are
+    unresolved; never carry both sides.
     """
     home, away = profiles.get("home", set()), profiles.get("away", set())
-    if home > away:
+    if len(home) > len(away):
         return "home"
-    if away > home:
+    if len(away) > len(home):
         return "away"
     return None
 
@@ -130,12 +131,26 @@ def resolve_collectively(choices, established, record):
             axes['credited_finisher_mechanism'] = conclusion['scorer_owned_goal_events']
         if conclusion['goalie_concession_events']:
             axes['opposing_goalie_mechanism'] = conclusion['goalie_concession_events']
-        profiles[key(p)].append(frozenset(axes))
+        route_identity = (
+            route["action"], route["target"], route["creation"],
+            route["origin"], route.get("breakdown"),
+        )
+        profiles[key(p)].append((route_identity, frozenset(axes)))
         record(9, player=list(key(p)), route={"unit": route["unit"],
-               "action": route["action"], "net_entry": route["target"]}, corroboration=axes)
+               "action": route["action"], "net_entry": route["target"],
+               "creation": route["creation"], "origin": route["origin"],
+               "defensive_breakdown": route.get("breakdown")},
+               corroboration=axes)
 
     def covers(a, b):
-        return bool(a and b) and all(any(right <= left for left in a) for right in b)
+        # Evidence types are comparable only within the same scoring route.
+        # A snap/glove route cannot defeat a wrist/five-hole or deflection route
+        # merely because it has more documented evidence dimensions.
+        return bool(a and b) and all(
+            any(route_key == challenger_route and challenger_axes <= winner_axes
+                for route_key, winner_axes in a)
+            for challenger_route, challenger_axes in b
+        )
 
     rivals = {key(p): set() for p in choices}
     by_id = {key(p): p for p in choices}
@@ -228,8 +243,8 @@ def run(ledger, roster, date):
                    attacking_side=selected_side,
                    target_goalie=game.get("away_goalie" if selected_side == "home" else "home_goalie")
                        if selected_side else None,
-                   selection_basis="strictly broader distinct credited-goal concession route set"
-                       if selected_side else "unresolved: concession route sets tied or incomparable",
+                   selection_basis="greater count of distinct credited-goal finishing-action/net-entry routes"
+                       if selected_side else "unresolved: distinct concession route counts tied",
                    source=game["source"],
                    goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
             if selected_side is None:
