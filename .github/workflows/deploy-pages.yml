@@ -29,14 +29,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Locate completed native full-slate artifact
+      - name: Locate completed native solver artifact
         id: native
         if: github.event_name == 'workflow_run'
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
-          name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[] | select(.expired == false and (.name | startswith("nhl-blender-full-slate-"))) | .name')
+          name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[] | select(.expired == false and (.name | startswith("nhl-blender-isolated-"))) | .name')
           echo "name=$name" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         if: github.event_name == 'workflow_run' && steps.native.outputs.name != ''
@@ -81,25 +81,39 @@ jobs:
               target = Path('unrestricted/cards') / (day + '.json')
               issued = datetime.now(timezone.utc)
               pregame = all(issued < datetime.fromisoformat(g['start_utc'].replace('Z', '+00:00')) for g in result['games'])
+              supported = {tuple(map(str, key)) for key in trace['G9']['records'][0]['supported']}
+              selected = {tuple(key) for key in identities}
+              defeated = {tuple(map(str, key)) for row in trace['G9']['records']
+                          for key in row.get('defeated_challengers', [])}
+              result['survivors'] = [
+                  {k: p[k] for k in ('game_id','player_id','player','team','opponent') if k in p}
+                  | {'status': 'G9 SELECTED' if (str(p['game_id']),str(p['player_id'])) in selected
+                      else 'DEFEATED IN G9' if (str(p['game_id']),str(p['player_id'])) in defeated
+                      else 'G9 SUPPORTED'}
+                  for p in result['evaluated']
+                  if (str(p['game_id']),str(p['player_id'])) in supported
+              ]
+              # Persist observed research separately from any issued Core.
+              if (result.get('engine') == 'unrestricted-g0-g10'
+                      and result.get('run_id') and result.get('input_sha256')
+                      and day == datetime.now(ZoneInfo('America/New_York')).date().isoformat()):
+                  progress = Path('unrestricted/progress') / (day + '.json')
+                  progress.parent.mkdir(parents=True, exist_ok=True)
+                  summary = {'date': day, 'engine': result['engine'], 'stage': result['stage'],
+                             'verified': False, 'core': [], 'survivors': result['survivors'],
+                             'evaluated_players': len(result.get('evaluated', [])),
+                             'publishedAt': issued.isoformat(), 'as_of': result['as_of'],
+                             'run_id': result['run_id'], 'source_commit': os.environ['SOURCE_COMMIT'],
+                             'source_workflow_run_id': os.environ['SOURCE_RUN'],
+                             'games_covered': len(g0 & g1), 'games_scheduled': len(expected)}
+                  prior = json.loads(progress.read_text()) if progress.exists() else {}
+                  if (summary['games_covered'], summary['as_of']) >= (prior.get('games_covered', -1), prior.get('as_of', '')):
+                      progress.write_text(json.dumps(summary, indent=2) + '\n')
               if valid and pregame and not target.exists():
                   result['verified'] = True
                   result['publishedAt'] = issued.isoformat()
                   result['source_commit'] = os.environ['SOURCE_COMMIT']
                   result['source_workflow_run_id'] = os.environ['SOURCE_RUN']
-                  # Publish G9's actual source-supported candidates separately
-                  # from the exact G10 Core. Never infer or add a player.
-                  supported = {tuple(map(str, key)) for key in trace['G9']['records'][0]['supported']}
-                  selected = {tuple(key) for key in identities}
-                  defeated = {tuple(map(str, key)) for row in trace['G9']['records']
-                              for key in row.get('defeated_challengers', [])}
-                  result['survivors'] = [
-                      {k: p[k] for k in ('game_id','player_id','player','team','opponent') if k in p}
-                      | {'status': 'CORE' if (str(p['game_id']),str(p['player_id'])) in selected
-                          else 'DEFEATED IN G9' if (str(p['game_id']),str(p['player_id'])) in defeated
-                          else 'G9 SUPPORTED'}
-                      for p in result['evaluated']
-                      if (str(p['game_id']),str(p['player_id'])) in supported
-                  ]
                   result['evaluated_players'] = len(result.get('evaluated', []))
                   target.parent.mkdir(parents=True, exist_ok=True)
                   with target.open('x') as f:
@@ -109,11 +123,12 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               print('saved=' + str(saved).lower(), file=f)
           PY
-          if [ "$(git status --porcelain unrestricted/cards)" != "" ]; then
+          if [ "$(git status --porcelain unrestricted/cards unrestricted/progress)" != "" ]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add unrestricted/cards
-            git commit -m 'Preserve native full-slate unrestricted card'
+            if [ -d unrestricted/progress ]; then git add unrestricted/progress; fi
+            git commit -m 'Preserve native Unrestricted research and issued cards'
             git push origin main
           fi
       - name: Build Goals dashboard from saved native output only
@@ -134,8 +149,14 @@ jobs:
           def display(r):
               return {k:r[k] for k in ('date','engine','stage','verified','publishedAt',
                   'core','survivors','evaluated_players','grade','run_id','source_commit',
-                  'source_workflow_run_id') if k in r}
-          (out/'unrestricted-core.json').write_text(json.dumps(display(cards[-1]) if cards else {}, indent=2)+'\n')
+                  'source_workflow_run_id','games_covered','games_scheduled','as_of') if k in r}
+          # A verified card wins for its own date; otherwise expose research, not a fabricated Core.
+          entries = {r['date']: display(r) for r in cards}
+          for p in Path('unrestricted/progress').glob('????-??-??.json'):
+              r = json.loads(p.read_text())
+              entries.setdefault(r['date'], display(r))
+          latest = entries[max(entries)] if entries else {}
+          (out/'unrestricted-core.json').write_text(json.dumps(latest, indent=2)+'\n')
           (out/'unrestricted-history.json').write_text(json.dumps([display(r) for r in cards], indent=2)+'\n')
           PY
           node --check site/app.js
