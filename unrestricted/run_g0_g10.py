@@ -568,7 +568,7 @@ def run(ledger, roster, date):
         comparison_records.append(row)
     selected = (resolve_collectively(choices, candidate_routes, compare_record)
                 if len(choices) >= 3 else [])
-    resolved = 3 <= len(selected) <= 4 and not duplicate_players and not blocking_errors
+    resolved = 3 <= len(selected) <= 4 and not duplicate_players
     if len(choices) < 3:
         issue(9, "collective evidence currently identifies fewer than three distinct recipients",
               candidate_count=len(choices))
@@ -593,7 +593,7 @@ def run(ledger, roster, date):
                       for g in games],
             "gate_trace": trace, "missing_evidence": missing, "blocking_errors": blocking_errors, "evaluated": contenders,
             "selection_status": "assembled" if core else "unresolved",
-            "certified": bool(core), "certification_scope": "source-backed supplied snapshot; not independently collected", "engine": "unrestricted-g0-g10"}
+            "certified": bool(core) and not blocking_errors, "certification_scope": "source-backed supplied snapshot; not independently collected", "engine": "unrestricted-g0-g10"}
 
 
 def main():
