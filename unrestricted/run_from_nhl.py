@@ -424,8 +424,14 @@ def derive_projected_route_inputs(ledger, roster):
                 units=scorer.get("projected_units") or ([scorer.get("projected_unit")] if scorer.get("projected_unit") else [])
                 for unit in units:
                     unit=str(unit)
-                    unit_source=scorer.get("unit_source") or scorer.get("source")
-                    unit_at=scorer.get("unit_published_at") or scorer.get("published_at")
+                    unit_source=(
+                        (scorer.get("unit_source_by_unit") or {}).get(unit)
+                        or scorer.get("unit_source") or scorer.get("source")
+                    )
+                    unit_at=(
+                        (scorer.get("unit_published_at_by_unit") or {}).get(unit)
+                        or scorer.get("unit_published_at") or scorer.get("published_at")
+                    )
                     if not unit_source or not unit_at:
                         continue
                     published=max(instant(annotation_at),instant(unit_at))
@@ -439,9 +445,16 @@ def derive_projected_route_inputs(ledger, roster):
                         for assist in current.get((gid,str(assist_id)),[]):
                             assist_units=assist.get("projected_units") or ([assist.get("projected_unit")] if assist.get("projected_unit") else [])
                             if str(assist.get("team"))==team and unit in [str(x) for x in assist_units]:
+                                assist_source=(
+                                    (assist.get("unit_source_by_unit") or {}).get(unit)
+                                    or assist.get("unit_source") or assist.get("source")
+                                )
+                                assist_at=(
+                                    (assist.get("unit_published_at_by_unit") or {}).get(unit)
+                                    or assist.get("unit_published_at") or assist.get("published_at")
+                                )
                                 add_role(gid,team,unit,assist_id,"setup",
-                                         assist.get("unit_source") or assist.get("source"),
-                                         assist.get("unit_published_at") or assist.get("published_at"),
+                                         assist_source,assist_at,
                                          goal_ref,annotation_source)
                                 setup_ids.append(str(assist_id))
                     key=(gid,team,pid,goal_ref["gameId"],goal_ref["eventId"],unit)
