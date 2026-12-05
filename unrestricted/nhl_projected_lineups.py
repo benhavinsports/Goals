@@ -154,10 +154,26 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
             return None,[],None
         source, html = daily, common
         projecting = [player_lines(html,t) for t in (a,h)] if matching_day else []
-        if (not projecting or not all(projecting)) and game["game_id"] in fallbacks:
-            source, projecting = BTL, fallbacks[game["game_id"]]
+        failures=[]
+        # A dated NHL.com article may cover only some matchups. Do not treat
+        # the existence of that article as proof that other source paths are
+        # unnecessary: recover each missing matchup independently.
         if not projecting or not all(projecting):
-            failures=[]
+            if game["game_id"] in fallbacks:
+                source, projecting = BTL, fallbacks[game["game_id"]]
+            else:
+                try:
+                    btl = fetch_html(BTL)
+                    recovered = projected_markdown(
+                        btl, [game], day.isoformat(), datetime.now(timezone.utc)
+                    )
+                    if game["game_id"] in recovered:
+                        source, projecting = BTL, recovered[game["game_id"]]
+                    else:
+                        failures.append("Between The Lines: dated matchup/lineup evidence incomplete")
+                except (OSError, ValueError) as e:
+                    failures.append(f"Between The Lines: {e}")
+        if not projecting or not all(projecting):
             projecting=[]
             for page_kind in ("projected-lineups","game-preview"):
                 candidate_source = f"https://www.nhl.com/news/{SLUGS[a]}-{SLUGS[h]}-{page_kind}-{stamp}"
