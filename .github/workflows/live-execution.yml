@@ -2,7 +2,7 @@ name: Unrestricted G0-G10 live execution only
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 * * * *'
+    - cron: '15,45 * * * *'
 permissions:
   contents: read
   actions: read
