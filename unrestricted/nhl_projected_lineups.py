@@ -38,21 +38,30 @@ def player_lines(html, team):
     start = [i for i,p in enumerate(b.paragraphs) if norm(p) == tag+" projected lineup"]
     if len(start)!=1:
         return None
-    skaters, goalies = [], []
+    skaters, goalies, assignments = [], [], []
+    forward_unit = defense_unit = 0
     for p in b.paragraphs[start[0]+1:]:
         if re.search(r"^(?:scratched|injured|status report)\b",p,re.I) or p.lower().endswith("projected lineup"):
             break
         names = re.split(r"\s+(?:--|—|–|-)\s+",p)
-        if len(names)>1 and not goalies:
+        if len(names)==3 and not goalies and forward_unit<4:
+            forward_unit += 1
+            unit = f"F{forward_unit}"
             skaters += names
+            assignments.extend((name,unit) for name in names)
+        elif len(names)==2 and not goalies and defense_unit<3:
+            defense_unit += 1
+            unit = f"D{defense_unit}"
+            skaters += names
+            assignments.extend((name,unit) for name in names)
         elif len(names)==1:
             goalies += names
         else:
             return None
-    if len(skaters)!=18 or len(set(map(norm,skaters)))!=18 or not 1<=len(goalies)<=2:
+    if (len(skaters)!=18 or len(set(map(norm,skaters)))!=18
+            or forward_unit!=4 or defense_unit!=3 or not 1<=len(goalies)<=2):
         return None
-    return skaters, goalies
-
+    return skaters, goalies, assignments
 
 def roster_index(data):
     entries = [p for kind in ("forwards","defensemen","goalies") for p in data.get(kind,[])]
@@ -64,7 +73,7 @@ def roster_index(data):
 
 
 def projected_markdown(text, games, slate_day, as_of):
-    """Read published projections only when game, date and scheduled start agree."""
+    """Read published projections only when game, date, start and all units agree."""
     if not re.search(r"(?m)^# .+\(games dated "+re.escape(slate_day)+r"\)\s*$",text):
         return {}
     stamps = re.findall(r"(?m)^- (?:Lineups and injuries|Starting goalies) updated: (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) UTC",text)
@@ -95,16 +104,27 @@ def projected_markdown(text, games, slate_day, as_of):
                       if norm(section.splitlines()[0])==norm(SLUGS[team].replace("-"," "))]
             if len(sections)!=1 or len(starters)!=1:
                 break
-            skaters=[]
-            for line in re.findall(r"(?m)^[1-4]\. (.+)$",sections[0]):
-                skaters.extend(re.split(r"\s+(?:--|—|–|-)\s+",line.strip()))
-            if len(skaters)!=18 or len(set(map(norm,skaters)))!=18:
+            skaters, assignments = [], []
+            forward_units, defense_units = set(), set()
+            for number, line in re.findall(r"(?m)^([1-4])\. (.+)$",sections[0]):
+                names = re.split(r"\s+(?:--|—|–|-)\s+",line.strip())
+                if len(names)==3 and number in {"1","2","3","4"}:
+                    unit=f"F{number}"
+                    forward_units.add(number)
+                elif len(names)==2 and number in {"1","2","3"}:
+                    unit=f"D{number}"
+                    defense_units.add(number)
+                else:
+                    continue
+                skaters.extend(names)
+                assignments.extend((name,unit) for name in names)
+            if (len(skaters)!=18 or len(set(map(norm,skaters)))!=18
+                    or forward_units!={"1","2","3","4"} or defense_units!={"1","2","3"}):
                 break
-            projections.append((skaters,starters))
+            projections.append((skaters,starters,assignments))
         if len(projections)==2:
             found[str(g["game_id"])]=projections
     return found
-
 
 def projected_games(capture, fetch_html=official_recap, fetch_roster=official_json):
     day = date.fromisoformat(capture["date"])
@@ -125,9 +145,10 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
             fallbacks = projected_markdown(btl,capture["official_schedule"],day.isoformat(),datetime.now(timezone.utc))
         except (OSError,ValueError):
             pass
+
     def one(game):
         a,h = (game[f"{side}_team"] for side in ("away","home"))
-        if (not a in SLUGS or not h in SLUGS or game.get("game_state") not in {"FUT","PRE"}
+        if (a not in SLUGS or h not in SLUGS or game.get("game_state") not in {"FUT","PRE"}
                 or start_at >= datetime.fromisoformat(game["start_utc"].replace("Z","+00:00"))):
             return None,[],None
         source, html = daily, common
@@ -135,20 +156,28 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
         if (not projecting or not all(projecting)) and game["game_id"] in fallbacks:
             source, projecting = BTL, fallbacks[game["game_id"]]
         if not projecting or not all(projecting):
-            source = f"https://www.nhl.com/news/{SLUGS[a]}-{SLUGS[h]}-game-preview-{stamp}"
-            try:
-                html=fetch_html(source)
-                date_seen = article_day(html)
-                if not date_seen or not day-timedelta(days=1)<=date.fromisoformat(date_seen)<=day:
-                    raise ValueError("undated or stale projected matchup preview")
-                projecting = [player_lines(html,t) for t in (a,h)]
-            except (OSError,ValueError) as e:
-                return None,[],{"game_id":game["game_id"],"source":source,"reason":str(e)}
-        if not all(projecting):
-            return None,[],{"game_id":game["game_id"],"source":source,"reason":"projected skater census incomplete"}
+            failures=[]
+            projecting=[]
+            for page_kind in ("projected-lineups","game-preview"):
+                candidate_source = f"https://www.nhl.com/news/{SLUGS[a]}-{SLUGS[h]}-{page_kind}-{stamp}"
+                try:
+                    candidate_html=fetch_html(candidate_source)
+                    date_seen = article_day(candidate_html)
+                    if not date_seen or not day-timedelta(days=1)<=date.fromisoformat(date_seen)<=day:
+                        raise ValueError("undated or stale projected matchup page")
+                    candidate_projection=[player_lines(candidate_html,t) for t in (a,h)]
+                    if all(candidate_projection):
+                        source, projecting = candidate_source, candidate_projection
+                        break
+                    failures.append(f"{page_kind}: projected skater census or line-unit assignment incomplete")
+                except (OSError,ValueError) as e:
+                    failures.append(f"{page_kind}: {e}")
+            if not projecting or not all(projecting):
+                return None,[],{"game_id":game["game_id"],"source":source,
+                                "reason":"; ".join(failures) or "projected skater census incomplete"}
         teams={}
         try:
-            for team,(skaters,goalies) in zip((a,h),projecting):
+            for team,(skaters,goalies,assignments) in zip((a,h),projecting):
                 roster_url=f"{NHL}/roster/{team}/current"
                 lookup=roster_index(fetch_roster(roster_url))
                 sk=[lookup.get(norm(name)) for name in skaters]
@@ -156,7 +185,10 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
                 if (not all(sk) or not starter or starter.get("positionCode")!="G"
                         or any(p.get("positionCode")=="G" for p in sk)):
                     raise ValueError(f"{team}: cannot join full projected lineup to exact NHL player IDs; unmatched skaters={[name for name, p in zip(skaters, sk) if not p]}; projected starter={goalies[0]!r}; starter matched={bool(starter)}")
-                teams[team]=(sk,starter,roster_url)
+                unit_by_name={norm(name):unit for name,unit in assignments}
+                if set(unit_by_name)!=set(map(norm,skaters)):
+                    raise ValueError(f"{team}: projected line-unit assignment does not cover the complete skater census")
+                teams[team]=(sk,starter,roster_url,unit_by_name)
         except (OSError,ValueError,KeyError,TypeError) as e:
             return None,[],{"game_id":game["game_id"],"source":source,"reason":str(e)}
         observed = utc_now()
@@ -165,12 +197,17 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
         attrs={"mode":"projected","source":source,"published_at":observed,"confirmed":False}
         sk_a,g_a,src_a=teams[a]
         sk_h,g_h,src_h=teams[h]
-        g={**game,**attrs, "away_goalie":g_a["id"],"home_goalie":g_h["id"],
+        g={**game,**attrs,"away_goalie":g_a["id"],"home_goalie":g_h["id"],
            "away_skater_ids":[p["id"] for p in sk_a],"home_skater_ids":[p["id"] for p in sk_h]}
         ps=[{**attrs,"game_id":game["game_id"],"team":team,"player_id":p["id"],
              "player":native_name(p),"goalie":opp,"shoots":p.get("shootsCatches"),
-             "identity_source":url} for team,opp,players,url in [(a,g_h["id"],sk_a,src_a),(h,g_a["id"],sk_h,src_h)] for p in players]
+             "projected_unit":unit_by_name[norm(native_name(p))],"unit_source":source,
+             "identity_source":url}
+            for team,opp,players,url,unit_by_name in
+            [(a,g_h["id"],sk_a,src_a,teams[a][3]),(h,g_a["id"],sk_h,src_h,teams[h][3])]
+            for p in players]
         return g,ps,None
+
     with ThreadPoolExecutor(max_workers=3) as pool:
         for g,ps,issue in pool.map(one,capture["official_schedule"]):
             if g:

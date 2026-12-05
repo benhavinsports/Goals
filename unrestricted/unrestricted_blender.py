@@ -143,6 +143,8 @@ def current_routes(ledger, roster, slate_date):
                 status = "setup_unresolved"
             elif len(finishers) > 1:
                 status = "shared_finishing_role"
+            elif play.get("role_projection_method") == "HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT":
+                status = "projected_candidate"
             else:
                 status = "recipient_identified"
             result[(str(play["game_id"]), str(play["team"]), pid)].append({"play": play, "status": status,
@@ -184,8 +186,8 @@ def finishing_evidence(play, routes):
 def current_finishing_plays(row):
     """Diagnostic candidates need a current role tied to documented goal evidence."""
     return [route for route in row.get("current_routes", [])
-            if route.get("status") in ("recipient_identified", "shared_finishing_role")
-            and route.get("goal_route_evidence", {}).get("support") == "documented"]
+            if route.get("status") in ("recipient_identified", "shared_finishing_role", "projected_candidate")
+            and route.get("goal_route_evidence", {}).get("support") == "documented"
 
 
 def recipient_status(row):

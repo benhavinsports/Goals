@@ -1,6 +1,7 @@
 from copy import deepcopy
 import unittest
-from unrestricted.run_from_nhl import build_ledger
+from unrestricted.run_from_nhl import build_ledger, derive_projected_route_inputs
+from unrestricted.unrestricted_blender import current_routes
 
 DATE = "2026-12-03"
 NOW = "2026-12-03T17:00:00Z"
@@ -31,6 +32,64 @@ class JoinTest(unittest.TestCase):
         self.assertEqual(goal["annotation_source"], ANN["source"])
         self.assertEqual(goal["goalieTarget"], "blocker")
         self.assertEqual(goal["published_at"], NOW)
+
+    def test_projected_route_inputs_require_credited_goal_annotation_and_current_unit(self):
+        game={"game_id":"33","date":DATE,"home_team":"MTL","away_team":"TOR",
+              "start_utc":"2026-12-04T00:00:00Z","source":"https://nhl.com/game",
+              "published_at":"2026-12-03T16:00:00Z","mode":"projected"}
+        ledger={
+            "as_of":"2026-12-03T17:00:00Z","mode":"projected",
+            "slate":{"date":DATE},"games":[game],
+            "historicalOfficialPbpEvents":[{
+                "type":"goal","credited":True,"emptyNet":False,
+                "gameId":"32","eventId":"8","date":"2026-12-01",
+                "shooterId":"11","goalieId":"12","assist1PlayerId":"13",
+                "finishingAction":"one_timer","goalieTarget":"blocker",
+                "delivery":"stretch_pass","opportunityOrigin":"rush",
+                "defensiveBreakdown":"behind_coverage",
+                "source":"https://www.nhl.com/recap","annotation_source":"https://www.nhl.com/recap",
+                "published_at":"2026-12-03T16:30:00Z",
+            }],
+            "opportunities":[],"deployments":[],
+        }
+        roster=[
+            {"game_id":"33","team":"TOR","player_id":"11","player":"Scorer",
+             "projected_unit":"F1","unit_source":"https://www.nhl.com/projected-lineups",
+             "source":"https://www.nhl.com/projected-lineups",
+             "published_at":"2026-12-03T16:00:00Z","mode":"projected","shoots":"left"},
+            {"game_id":"33","team":"TOR","player_id":"13","player":"Assist",
+             "projected_unit":"F1","unit_source":"https://www.nhl.com/projected-lineups",
+             "source":"https://www.nhl.com/projected-lineups",
+             "published_at":"2026-12-03T16:00:00Z","mode":"projected","shoots":"right"},
+        ]
+        plays,roles=derive_projected_route_inputs(ledger,roster)
+        self.assertEqual(len(plays),1)
+        self.assertEqual(plays[0]["historical_goal_reference"]["eventId"],"8")
+        self.assertTrue(plays[0]["not_current_role_confirmation"])
+        self.assertEqual({(r["player_id"],r["role"]) for r in roles},
+                         {("11","finisher"),("13","setup")})
+        ledger["opportunities"]=plays
+        ledger["deployments"]=roles
+        routes=current_routes(ledger,roster,DATE)
+        self.assertEqual(routes[("33","TOR","11")][0]["status"],"projected_candidate")
+
+    def test_no_projected_unit_or_no_goalie_target_means_no_route(self):
+        ledger={
+            "as_of":"2026-12-03T17:00:00Z","mode":"projected",
+            "slate":{"date":DATE},
+            "games":[{"game_id":"33","date":DATE,"start_utc":"2026-12-04T00:00:00Z"}],
+            "historicalOfficialPbpEvents":[{
+                "type":"goal","credited":True,"emptyNet":False,"gameId":"32","eventId":"8",
+                "date":"2026-12-01","shooterId":"11","goalieId":"12",
+                "finishingAction":"one_timer","goalieTarget":None,
+                "source":"https://www.nhl.com/recap","published_at":"2026-12-03T16:30:00Z",
+            }],
+        }
+        roster=[{"game_id":"33","team":"TOR","player_id":"11","published_at":"2026-12-03T16:00:00Z",
+                 "source":"https://www.nhl.com/roster","mode":"projected"}]
+        plays,roles=derive_projected_route_inputs(ledger,roster)
+        self.assertEqual(plays,[])
+        self.assertEqual(roles,[])
 
     def test_wrong_event_wrong_goalie_and_future_annotation_are_rejected(self):
         for key, value in (("eventId", 99), ("goalieId", 23), ("published_at", "2026-12-04T03:00:00Z")):

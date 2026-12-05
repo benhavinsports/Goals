@@ -329,7 +329,8 @@ def run(ledger, roster, date):
             facts = route["facts"]
             current_finishing_role = (
                 facts["deployment"] and
-                route["status"] in ("recipient_identified", "shared_finishing_role") and
+                (route["status"] in ("recipient_identified", "shared_finishing_role") or
+                 (mode == "projected" and route["status"] == "projected_candidate")) and
                 p["player_id"] in {eid(x) for x in route["finishing_player_ids"]}
             )
             independent_route_evidence = (
@@ -358,6 +359,7 @@ def run(ledger, roster, date):
                     "G8_finishing_ownership": (
                         "UNIQUE_ROLE" if route["status"] == "recipient_identified"
                         else "SHARED_ROLE_RETAINED" if route["status"] == "shared_finishing_role"
+                        else "PROJECTED_ROLE_CANDIDATE" if route["status"] == "projected_candidate"
                         else "UNKNOWN"
                     ),
                 },

@@ -11,7 +11,11 @@ class ProjectedLineups(unittest.TestCase):
         html='<div class="nhl-c-article__date"><time datetime="2026-12-03T13:00:00">December 03, 2026</time></div>'
         html+='<div class="oc-c-markdown-stories">'+body+'</div>'
         self.assertEqual(article_day(html),'2026-12-03')
-        self.assertEqual(player_lines(html,'TOR'),(skaters,['Starting Goalie','Backup Goalie']))
+        parsed=player_lines(html,'TOR')
+        self.assertEqual(parsed[:2],(skaters,['Starting Goalie','Backup Goalie']))
+        units=parsed[2]
+        self.assertEqual({unit for _,unit in units},{"F1","F2","F3","F4","D1","D2","D3"})
+        self.assertEqual(len(units),18)
         self.assertIsNone(player_lines(html,'FLA'))
         self.assertIsNone(player_lines(html.replace(' -- First17 Last17',''),'TOR'))
     def test_name_match_collision_is_not_last_write_wins(self):
