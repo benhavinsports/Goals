@@ -122,13 +122,23 @@ def choose_projected_goalie(rows, as_of, start_utc):
             continue
         if status not in {"EXPECTED","CONFIRMED","PROJECTED","STARTER"} and data.get("projectedPreferred") is not True:
             continue
+        preference = data.get("projectedPreferred")
         valid.append({"id":goalie_id,"status":status,
-                      "preferred":data.get("projectedPreferred") is True,
+                      "preferred":preference is True,
+                      "explicitly_not_preferred":preference is False,
                       "source":source,"published_at":observed})
     preferred={x["id"] for x in valid if x["preferred"]}
     confirmed={x["id"] for x in valid if x["status"]=="CONFIRMED"}
     all_ids={x["id"] for x in valid}
-    selected=preferred if len(preferred)==1 else confirmed if len(confirmed)==1 else all_ids if len(all_ids)==1 else set()
+    explicitly_not_preferred={x["id"] for x in valid if x["explicitly_not_preferred"]}
+    remaining=all_ids-explicitly_not_preferred
+    # A unique confirmed starter outranks a projected preference. Otherwise
+    # use one preferred candidate, or the sole candidate not explicitly
+    # disfavored by the dated projection source. Multiple neutral candidates
+    # remain unresolved; never choose by list order.
+    selected=(confirmed if len(confirmed)==1 else
+              preferred if len(preferred)==1 else
+              remaining if len(remaining)==1 else set())
     if len(selected)!=1:
         return None,valid
     chosen=next(iter(selected))
