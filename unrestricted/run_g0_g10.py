@@ -54,29 +54,101 @@ def goalie_profiles_by_attack_side(game, goals):
     return profiles
 
 
-def select_attack_side(profiles):
-    """G0 attacks only the goalie with more distinct credited scoring routes.
+def goal_id(goal):
+    return (eid(goal.get("gameId")), eid(goal.get("eventId")))
 
-    Compare the breadth of demonstrated finishing-action/net-entry concessions,
-    not total goals, shots, attempts, odds or save rates. Equal route counts are
-    unresolved; never carry both sides.
+
+def opponent_vulnerability_by_attack_side(game, goals):
+    """Compare the full opposing goalie + team-defense concession profile."""
+    profiles = {}
+    for side, other in (("home", "away"), ("away", "home")):
+        goalie = eid(game.get(f"{other}_goalie"))
+        opponent_team = eid(game.get(f"{other}_team"))
+        goalie_goals = [e for e in goals if goalie and goalie == eid(e.get("goalieId"))]
+        team_goals = [e for e in goals
+                      if opponent_team and opponent_team == eid(e.get("againstTeamId"))]
+        breakdown_goals = [e for e in team_goals if route_value(e, "defensiveBreakdown")]
+        profiles[side] = {
+            "target_goalie_id": goalie,
+            "opponent_team": opponent_team,
+            "goalie_goals_conceded": len({goal_id(e) for e in goalie_goals}),
+            "team_goals_conceded": len({goal_id(e) for e in team_goals}),
+            "defensive_breakdown_events": len({goal_id(e) for e in breakdown_goals}),
+            "defensive_breakdown_types": sorted({
+                str(route_value(e, "defensiveBreakdown")) for e in breakdown_goals
+            }),
+            "goalie_goal_event_ids": [list(goal_id(e)) for e in goalie_goals],
+            "defensive_breakdown_goal_event_ids": [list(goal_id(e)) for e in breakdown_goals],
+        }
+    return profiles
+
+
+def select_attack_side(profiles, opponent_vulnerability=None):
+    """G0 always compares the full opponent; a route/zone tie is not a stop.
+
+    Route breadth and target-zone breadth are compared when BOTH goalie
+    branches have documented routes. An empty route profile is not treated as
+    proof of zero weakness: it falls through to actual credited goals allowed.
+    If route evidence ties or is not comparable, compare goalie goals conceded,
+    then documented team defensive breakdowns and team goals conceded.
     """
     home, away = profiles.get("home", set()), profiles.get("away", set())
-    def breadth(routes):
+    if home and away:
+        if len(home) != len(away):
+            return "home" if len(home) > len(away) else "away"
+        home_zones = len({target for _, target in home if target})
+        away_zones = len({target for _, target in away if target})
+        if home_zones != away_zones:
+            return "home" if home_zones > away_zones else "away"
+
+    vulnerability = opponent_vulnerability or {}
+    home_v = vulnerability.get("home", {})
+    away_v = vulnerability.get("away", {})
+    home_goalie_goals = home_v.get("goalie_goals_conceded", 0)
+    away_goalie_goals = away_v.get("goalie_goals_conceded", 0)
+    if home_goalie_goals != away_goalie_goals:
+        return "home" if home_goalie_goals > away_goalie_goals else "away"
+
+    def defensive_profile(value):
         return (
-            len(routes),
-            len({target for _, target in routes if target}),
+            value.get("defensive_breakdown_events", 0),
+            len(value.get("defensive_breakdown_types", [])),
+            value.get("team_goals_conceded", 0),
         )
-    home_breadth, away_breadth = breadth(home), breadth(away)
-    if home_breadth > away_breadth:
-        return "home"
-    if away_breadth > home_breadth:
-        return "away"
+
+    home_defense = defensive_profile(home_v)
+    away_defense = defensive_profile(away_v)
+    if home_defense != away_defense:
+        return "home" if home_defense > away_defense else "away"
     return None
 
 
-def goal_id(goal):
-    return (eid(goal.get("gameId")), eid(goal.get("eventId")))
+def attack_side_selection_basis(profiles, opponent_vulnerability, selected_side):
+    if selected_side is None:
+        return "additional source-backed goalie/defense comparison required; route/zone equality is not terminal"
+    home, away = profiles.get("home", set()), profiles.get("away", set())
+    if home and away:
+        if len(home) != len(away):
+            return "more distinct credited finishing-action/net-entry concession routes"
+        home_zones = len({target for _, target in home if target})
+        away_zones = len({target for _, target in away if target})
+        if home_zones != away_zones:
+            return "more distinct net-entry target zones"
+    home_v = opponent_vulnerability.get("home", {})
+    away_v = opponent_vulnerability.get("away", {})
+    if home_v.get("goalie_goals_conceded", 0) != away_v.get("goalie_goals_conceded", 0):
+        return "more actual credited goals conceded by the target goalie"
+    home_defense = (
+        home_v.get("defensive_breakdown_events", 0),
+        len(home_v.get("defensive_breakdown_types", [])),
+        home_v.get("team_goals_conceded", 0),
+    )
+    away_defense = (
+        away_v.get("defensive_breakdown_events", 0),
+        len(away_v.get("defensive_breakdown_types", [])),
+        away_v.get("team_goals_conceded", 0),
+    )
+    return "weaker documented team-defense concession profile" if home_defense != away_defense else "source-backed opponent vulnerability comparison"
 
 
 def evidence_axes(route):
@@ -251,18 +323,23 @@ def run(ledger, roster, date):
                 issue(0, "unverified or frozen scheduled game; full-slate target selection is incomplete", game_id=gid)
                 continue
             profiles = goalie_profiles_by_attack_side(game, goal_events)
-            selected_side = select_attack_side(profiles)
+            opponent_vulnerability = opponent_vulnerability_by_attack_side(game, goal_events)
+            selected_side = select_attack_side(profiles, opponent_vulnerability)
+            selection_basis = attack_side_selection_basis(
+                profiles, opponent_vulnerability, selected_side
+            )
             record(0, game_id=gid,
                    attacking_sides=[selected_side] if selected_side else [],
                    attacking_side=selected_side,
                    target_goalie=game.get("away_goalie" if selected_side == "home" else "home_goalie")
                        if selected_side else None,
-                   selection_basis="more distinct credited finishing routes, then more distinct net-entry target zones"
-                       if selected_side else "unresolved: distinct concession route breadth tied",
+                   selection_basis=selection_basis,
+                   route_tie_is_terminal=False,
+                   opponent_vulnerability=opponent_vulnerability,
                    source=game["source"],
                    goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
             if selected_side is None:
-                issue(0, "no single attack side established from goalie-specific credited concessions",
+                issue(0, "additional source-backed goalie/defense comparison required after route, zone, goalie-goal and defensive-breakdown review",
                       game_id=gid)
             for selected in ((selected_side,) if selected_side else ()):
                 other = "home" if selected == "away" else "away"
