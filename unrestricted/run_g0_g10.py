@@ -161,8 +161,8 @@ def resolve_collectively(choices, established, record):
                 rivals[challenger].add(winner)
                 record(9, better_supported=list(winner), challenger=list(challenger),
                        reason="route corroboration covers the challenger and adds direct evidence",
-                       supporting_axes=sorted(set().union(*a)),
-                       challenger_axes=sorted(set().union(*b)))
+                       supporting_axes=sorted(set().union(*(axes for _, axes in a))),
+                       challenger_axes=sorted(set().union(*(axes for _, axes in b))))
     remaining = set(rivals)
     selected = []
     while remaining:
