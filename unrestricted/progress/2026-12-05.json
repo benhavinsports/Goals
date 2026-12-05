@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-05",
+  "engine": "unrestricted-g0-g10",
+  "stage": "projected",
+  "verified": false,
+  "core": [],
+  "survivors": [
+    {
+      "game_id": "2026020470",
+      "player_id": "8480039",
+      "player": "Martin Necas",
+      "team": "COL",
+      "opponent": "NYR",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020470",
+      "player_id": "8475754",
+      "player": "Brock Nelson",
+      "team": "COL",
+      "opponent": "NYR",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020470",
+      "player_id": "8475768",
+      "player": "Jaden Schwartz",
+      "team": "COL",
+      "opponent": "NYR",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020470",
+      "player_id": "8478038",
+      "player": "Devon Toews",
+      "team": "COL",
+      "opponent": "NYR",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020471",
+      "player_id": "8482093",
+      "player": "Seth Jarvis",
+      "team": "CAR",
+      "opponent": "TOR",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020471",
+      "player_id": "8480762",
+      "player": "Eric Robinson",
+      "team": "CAR",
+      "opponent": "TOR",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020472",
+      "player_id": "8484803",
+      "player": "Trevor Connelly",
+      "team": "VGK",
+      "opponent": "WPG",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020472",
+      "player_id": "8478403",
+      "player": "Jack Eichel",
+      "team": "VGK",
+      "opponent": "WPG",
+      "status": "G9 SELECTED (UNCERTIFIED)"
+    },
+    {
+      "game_id": "2026020472",
+      "player_id": "8479353",
+      "player": "Brett Howden",
+      "team": "VGK",
+      "opponent": "WPG",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020472",
+      "player_id": "8476448",
+      "player": "William Karlsson",
+      "team": "VGK",
+      "opponent": "WPG",
+      "status": "G9 SELECTED (UNCERTIFIED)"
+    },
+    {
+      "game_id": "2026020472",
+      "player_id": "8477447",
+      "player": "Shea Theodore",
+      "team": "VGK",
+      "opponent": "WPG",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020473",
+      "player_id": "8481557",
+      "player": "Matt Boldy",
+      "team": "MIN",
+      "opponent": "PHI",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020473",
+      "player_id": "8482122",
+      "player": "Brock Faber",
+      "team": "MIN",
+      "opponent": "PHI",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020474",
+      "player_id": "8479675",
+      "player": "Trevor Moore",
+      "team": "LAK",
+      "opponent": "UTA",
+      "status": "G9 SELECTED (UNCERTIFIED)"
+    },
+    {
+      "game_id": "2026020475",
+      "player_id": "8481032",
+      "player": "Paul Cotter",
+      "team": "VAN",
+      "opponent": "DAL",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020475",
+      "player_id": "8482079",
+      "player": "Marco Rossi",
+      "team": "VAN",
+      "opponent": "DAL",
+      "status": "DEFEATED IN G9"
+    }
+  ],
+  "evaluated_players": 144,
+  "as_of": "2026-12-05T23:09:26Z",
+  "run_id": "2026-12-05.projected.721692d280f9c9a94ac37f90",
+  "source_commit": "c911e9d9ba544090a1cf5bb0b2c01065e19f6ad0",
+  "source_workflow_run_id": "47580780059",
+  "games_covered": 7,
+  "games_scheduled": 12
+}

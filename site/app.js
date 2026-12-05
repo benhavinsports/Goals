@@ -481,6 +481,15 @@ function renderPool(){
  const holder=$("pool-list");if(!holder)return;
  holder.replaceChildren();
  const rows=state.latest?.survivors||[];
+ const report=state.latest;
+ if(report?.gamesScheduled && report?.gamesCovered!==undefined){
+   const note=el("div","notice");
+   note.appendChild(el("p","", "Saved solver research · "+report.gamesCovered+" / "+report.gamesScheduled+" games covered"));
+   if(report.observedAt)note.appendChild(el("p","","Input cutoff: "+report.observedAt));
+   if(report.verified!==true)note.appendChild(el("p","","Incomplete slate research; no issued Core."));
+   if(report.sourceRun){const a=el("a","","Source workflow run "+report.sourceRun);a.href="https://github.com/benhavinsports/Goals/actions/runs/"+encodeURIComponent(report.sourceRun);note.appendChild(a);}
+   holder.appendChild(note);
+ }
  if(!rows.length){holder.appendChild(el("p","empty-state","No unrestricted survivor evidence published."));return;}
  for(const r of rows){const p=el("div","notice");p.appendChild(el("strong","",r.player||r.name||"Unnamed player"));p.appendChild(el("p","",r.matchup||(r.team&&r.opponent?r.team+" vs "+r.opponent:r.team)||"Matchup not supplied"));if(r.status)p.appendChild(el("p","",r.status));holder.appendChild(p);}
 }
@@ -558,7 +567,7 @@ function unrestrictedFeed(u){
  if(!date||!Array.isArray(u.core)||!String(u.engine||"").startsWith("unrestricted"))return {latest:null,archive:[]};
  const legs=u.core.map(p=>({...p,playerId:p.playerId??p.player_id??p.player,gameId:p.gameId??p.game_id??null,matchup:p.matchup??null,path:"UNRESTRICTED",directRoute:p.directRoute??"Scoring route not included",unrestricted:true}));
  const entry={date,cardId:u.cardId||"unrestricted-"+date,stage:u.stage||"UNRESTRICTED",current_legs:legs,verified:u.verified===true,unrestricted:true,hasGateEvidence:false,grade:u.grade||null,revision:u.revision};
- return {latest:{date,stage:entry.stage,verified:entry.verified,card:{cardId:entry.cardId,current_legs:legs},publishedAt:u.publishedAt,selectionFunnel:{surveyedEligibleSkaters:u.evaluated_players},unrestricted:true,survivors:u.survivors||[]},archive:[entry]};
+ return {latest:{date,stage:entry.stage,verified:entry.verified,card:{cardId:entry.cardId,current_legs:legs},publishedAt:u.publishedAt,selectionFunnel:{surveyedEligibleSkaters:u.evaluated_players},unrestricted:true,survivors:u.survivors||[],gamesCovered:u.games_covered,gamesScheduled:u.games_scheduled,observedAt:u.as_of,sourceRun:u.source_workflow_run_id},archive:[entry]};
 }
 async function boot(){
  $("refresh").addEventListener("click",()=>window.location.reload());
