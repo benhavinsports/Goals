@@ -223,6 +223,21 @@ class GateRunnerTests(unittest.TestCase):
         reversed_out = invoke(dict(ledger, games=ledger["games"][::-1]), roster[::-1])
         self.assertEqual(reversed_out["gate_trace"]["G10"], out["gate_trace"]["G10"])
 
+    def test_g9_removes_dominated_challengers_before_counting_core(self):
+        ledger, roster = fixture(4)
+        # Two players have the same direct route corroboration; the other two
+        # remain weaker challengers. The machine must not count defeated names
+        # as extra Core recipients just to reach three.
+        for i in (0, 1):
+            ledger["historicalOfficialPbpEvents"][4*i+3]["goalieTarget"] = "low_glove"
+        out = invoke(ledger, roster)
+        self.assertFalse(out["core"])
+        g9 = out["gate_trace"]["G9"]["records"]
+        self.assertTrue(any(set(tuple(x) for x in row.get("defeated_challengers", [])) ==
+                            {("2", "p2"), ("3", "p3")} for row in g9))
+        self.assertTrue(any(x["gate"] == "G9" and "fewer than three" in x["reason"]
+                            for x in out["missing_evidence"]))
+
     def test_g9_keeps_both_supported_shared_finishers_without_forcing_a_cutoff(self):
         ledger, roster = fixture(4)
         roster.append(dict(roster[0], player_id="challenger", player="Challenger"))
