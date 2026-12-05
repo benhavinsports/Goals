@@ -249,61 +249,154 @@ def run(ledger, roster, date):
                     pid = p["player_id"]
                     identity = dict(game_id=gid, player_id=pid)
                     own = [e for e in goal_events if eid(e.get("shooterId")) == pid]
-                    record(2, **identity, goal_ids=[(e["gameId"], e["eventId"]) for e in own],
-                           actions=sorted({signature(e)[0] for e in own if signature(e)[0]}))
+                    goalie_events = conceded
+                    # G2: the player's finishing archetype comes from the player's
+                    # complete credited-goal history. It is not filtered by tonight's
+                    # proposed action; that matchup is evaluated separately at G4.
+                    archetype = {
+                        "credited_goal_ids": [list(goal_id(e)) for e in own],
+                        "finishing_actions": sorted({signature(e)[0] for e in own if signature(e)[0]}),
+                        "goalie_targets": sorted({signature(e)[1] for e in own if signature(e)[1]}),
+                        "deliveries": sorted({route_value(e, "delivery") for e in own if route_value(e, "delivery")}),
+                        "goal_zones": sorted({route_value(e, "goalZone") for e in own if route_value(e, "goalZone")}),
+                        "evidence_status": "documented" if own else "unknown",
+                    }
+                    record(2, **identity, shooter_archetype=archetype)
+
                     handedness = route_value(p, "shoots")
-                    record(3, **identity, shoots=handedness or None, source=p["source"],
-                           independent_goal_handedness=sorted({route_value(e, "shooterHandedness")
-                                                               for e in own
-                                                               if route_value(e, "shooterHandedness")}))
                     plays = []
                     for route in projections[(gid, team, pid)]:
                         play = route["play"]
                         action, target = route_value(play, "action"), route_value(play, "goalie_target")
-                        hands = route_value(play, "shooting_orientation")
-                        own_fit = [e for e in own if action and signature(e)[0] == action]
-                        goalie_fit = [
-                            e for e in conceded if action and target and signature(e) == (action, target)
-                            and (not route_value(e, "shooterHandedness") or not handedness or
-                                 {"l": "left", "r": "right"}.get(route_value(e, "shooterHandedness"), route_value(e, "shooterHandedness")) ==
-                                 {"l": "left", "r": "right"}.get(handedness, handedness))]
+                        orientation = route_value(play, "shooting_orientation")
+                        # G3 is independent of the proposed finishing mechanism:
+                        # compare the player's documented hand/orientation with
+                        # goalie concessions by shooter hand across all actions.
+                        normalized_hand = {"l": "left", "r": "right"}.get(handedness, handedness)
+                        normalized_orientation = {"l": "left", "r": "right"}.get(orientation, orientation)
+                        hand_concessions = [
+                            e for e in goalie_events
+                            if route_value(e, "shooterHandedness") in (normalized_hand, handedness)
+                        ] if normalized_hand else []
+                        hand_supported = bool(
+                            normalized_hand in {"left", "right"}
+                            and normalized_orientation == normalized_hand
+                        )
+                        record(3, **identity, opportunity_action=action or None,
+                               player_hand=normalized_hand or None,
+                               opportunity_orientation=normalized_orientation or None,
+                               goalie_concession_goal_ids=[list(goal_id(e)) for e in hand_concessions],
+                               alignment="documented" if hand_supported else "unknown")
+
+                        # G4: compare the specific finishing action and net-entry
+                        # target against the player's own finishes and this goalie's
+                        # actual concessions. No handedness condition is applied here.
+                        own_mechanism = [e for e in own if action and signature(e)[0] == action]
+                        goalie_mechanism = [
+                            e for e in goalie_events
+                            if action and target and signature(e) == (action, target)
+                        ]
+                        mechanism = {
+                            "action": action or None, "goalie_target": target or None,
+                            "player_goal_ids": [list(goal_id(e)) for e in own_mechanism],
+                            "goalie_concession_ids": [list(goal_id(e)) for e in goalie_mechanism],
+                            "status": ("corroborated" if own_mechanism and goalie_mechanism
+                                       else "player_only" if own_mechanism
+                                       else "goalie_only" if goalie_mechanism else "unknown"),
+                        }
+                        record(4, **identity, finishing_mechanism=mechanism)
+
+                        # G5: current deployment/access only. It does not decide
+                        # whether the player uniquely owns a shared finishing role.
+                        deployed_finishers = sorted({eid(x) for x in route["finishing_player_ids"] if eid(x)})
+                        deployment_supported = bool(
+                            play.get("unit") and play.get("source")
+                            and pid in deployed_finishers
+                        )
+                        deployment = {
+                            "unit": play.get("unit"), "source": play.get("source"),
+                            "finishing_role": play.get("finishing_role", "finisher"),
+                            "deployed_finisher_ids": deployed_finishers,
+                            "access": "documented" if deployment_supported else "unknown",
+                        }
+                        record(5, **identity, deployment=deployment)
+
+                        # G6: defensive interaction is measured from opponent
+                        # concessions, independently of the goalie's route.
                         origin = route_value(play, "opportunity_origin")
                         breakdown = route_value(play, "defensive_breakdown")
+                        defense_fit = [
+                            e for e in defense
+                            if origin and breakdown
+                            and route_value(e, "opportunityOrigin") == origin
+                            and route_value(e, "defensiveBreakdown") == breakdown
+                        ]
+                        defensive = {
+                            "opportunity_origin": origin or None,
+                            "defensive_breakdown": breakdown or None,
+                            "concession_goal_ids": [list(goal_id(e)) for e in defense_fit],
+                            "status": "documented" if defense_fit else "unknown",
+                        }
+                        record(6, **identity, defensive_interaction=defensive)
+
+                        # G7: puck creation traces delivery and setup contribution.
+                        # It does not reuse G4's action match as its evidence test.
                         creation = route_value(play, "creation")
-                        defense_fit = [e for e in defense if origin and breakdown
-                                       and route_value(e, "opportunityOrigin") == origin
-                                       and route_value(e, "defensiveBreakdown") == breakdown]
-                        creation_fit = [e for e in own_fit if creation and
-                                        route_value(e, "delivery") == creation]
-                        setup = route["setup_player_ids"]
-                        setup_supported = bool(setup) if play.get("setup_role") else (
-                            creation in {"self_created", "self_recovery", "own_rebound"})
-                        hand_supported = (
-                            handedness in {"left", "right", "l", "r"} and
-                            {"l": "left", "r": "right"}.get(handedness, handedness) ==
-                            {"l": "left", "r": "right"}.get(hands, hands))
+                        creation_fit = [
+                            e for e in own
+                            if creation and route_value(e, "delivery") == creation
+                        ]
+                        setup_ids = sorted({eid(x) for x in route["setup_player_ids"] if eid(x)})
+                        if play.get("setup_role"):
+                            setup_supported = bool(setup_ids)
+                        else:
+                            setup_supported = creation in {"self_created", "self_recovery", "own_rebound"}
+                        creation_evidence = {
+                            "creation_type": creation or None,
+                            "setup_player_ids": setup_ids,
+                            "player_creation_goal_ids": [list(goal_id(e)) for e in creation_fit],
+                            "status": ("documented" if creation_fit and setup_supported
+                                       else "partial" if creation_fit or setup_supported else "unknown"),
+                        }
+                        record(7, **identity, puck_creation=creation_evidence)
+
+                        # G8: finishing ownership identifies finishers, facilitators,
+                        # shared assignments and challengers. It is not a deployment
+                        # gate and never imposes teammate exclusivity.
+                        ownership_status = (
+                            "shared_finishing_role" if len(deployed_finishers) > 1
+                            else "recipient_identified" if deployed_finishers == [pid]
+                            else "unresolved"
+                        )
+                        ownership = {
+                            "finishing_player_ids": deployed_finishers,
+                            "setup_player_ids": setup_ids,
+                            "player_owns_finish": pid in deployed_finishers,
+                            "shared": len(deployed_finishers) > 1,
+                            "status": ownership_status,
+                        }
+                        record(8, **identity, finishing_ownership=ownership)
+
+                        # Compatibility projection consumed by the existing G9
+                        # collective resolver. Each fact is sourced from its own
+                        # gate record above; G9 itself is intentionally unchanged.
                         facts = {
-                            "finisher_history": bool(own_fit), "goalie_concession": bool(goalie_fit),
-                            "shooting_orientation": hand_supported, "defense": bool(defense_fit),
+                            "finisher_history": bool(own),
+                            "goalie_concession": bool(goalie_mechanism),
+                            "shooting_orientation": hand_supported,
+                            "defense": bool(defense_fit),
                             "puck_creation": bool(creation_fit and setup_supported),
-                            "deployment": bool(play.get("unit")) and route["status"] != "setup_unresolved",
-                            "independent_recipient": route["status"] == "recipient_identified",
+                            "deployment": deployment_supported,
+                            "independent_recipient": ownership_status == "recipient_identified",
                         }
                         entry = dict(action=action, target=target, creation=creation,
                                      origin=origin, facts=facts, status=route["status"],
                                      unit=play["unit"], source=play["source"],
-                                     setup_player_ids=setup,
-                                     finishing_player_ids=route["finishing_player_ids"],
-                                     scorer_goals=own_fit, goalie_goals=goalie_fit, defense_goals=defense_fit,
-                                     creation_goals=creation_fit)
+                                     setup_player_ids=setup_ids,
+                                     finishing_player_ids=deployed_finishers,
+                                     scorer_goals=own_mechanism, goalie_goals=goalie_mechanism,
+                                     defense_goals=defense_fit, creation_goals=creation_fit)
                         plays.append(entry)
-                    ix = ((4, "mechanism", ("action", "target", "scorer_goals", "goalie_goals")),
-                          (5, "current_access", ("unit", "source", "status")),
-                          (6, "defense", ("origin", "defense_goals")),
-                          (7, "creation", ("creation", "setup_player_ids", "creation_goals")),
-                          (8, "recipient", ("target", "finishing_player_ids", "facts")))
-                    for gate, key, fields in ix:
-                        record(gate, **identity, **{key: [{f: route[f] for f in fields} for route in plays]})
                     row = dict(p, routes=plays, opponent=opponent, start_utc=game["start_utc"],
                                pool_complete=complete, confirmed=mode == "confirmed" and p.get("confirmed") is True)
                     contenders.append(row)
