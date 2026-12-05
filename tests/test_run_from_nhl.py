@@ -101,24 +101,31 @@ class JoinTest(unittest.TestCase):
         }
         roster=[
             {"game_id":"33","team":"TOR","player_id":"11","player":"Scorer",
-             "projected_unit":"F1","unit_source":"https://www.nhl.com/projected-lineups",
+             "projected_unit":"EV:F1","projected_units":["EV:F1","PP:PP1"],
+             "unit_source":"https://www.nhl.com/projected-lineups",
              "source":"https://www.nhl.com/projected-lineups",
-             "published_at":"2026-12-03T16:00:00Z","mode":"projected","shoots":"left"},
+             "published_at":"2026-12-03T16:00:00Z","unit_published_at":"2026-12-03T16:00:00Z",
+             "mode":"projected","shoots":"left"},
             {"game_id":"33","team":"TOR","player_id":"13","player":"Assist",
-             "projected_unit":"F1","unit_source":"https://www.nhl.com/projected-lineups",
+             "projected_unit":"EV:F1","projected_units":["EV:F1","PP:PP1"],
+             "unit_source":"https://www.nhl.com/projected-lineups",
              "source":"https://www.nhl.com/projected-lineups",
-             "published_at":"2026-12-03T16:00:00Z","mode":"projected","shoots":"right"},
+             "published_at":"2026-12-03T16:00:00Z","unit_published_at":"2026-12-03T16:00:00Z",
+             "mode":"projected","shoots":"right"},
         ]
         plays,roles=derive_projected_route_inputs(ledger,roster)
-        self.assertEqual(len(plays),1)
-        self.assertEqual(plays[0]["historical_goal_reference"]["eventId"],"8")
-        self.assertTrue(plays[0]["not_current_role_confirmation"])
-        self.assertEqual({(r["player_id"],r["role"]) for r in roles},
-                         {("11","finisher"),("13","setup")})
+        self.assertEqual(len(plays),2)
+        self.assertEqual({p["unit"] for p in plays},{"EV:F1","PP:PP1"})
+        self.assertTrue(all(p["not_current_role_confirmation"] for p in plays))
+        self.assertEqual({(r["player_id"],r["role"],r["unit"]) for r in roles},
+                         {("11","finisher","EV:F1"),("13","setup","EV:F1"),
+                          ("11","finisher","PP:PP1"),("13","setup","PP:PP1")})
         ledger["opportunities"]=plays
         ledger["deployments"]=roles
         routes=current_routes(ledger,roster,DATE)
-        self.assertEqual(routes[("33","TOR","11")][0]["status"],"projected_candidate")
+        self.assertEqual(len(routes[("33","TOR","11")]),2)
+        self.assertTrue(all(r["status"]=="projected_candidate"
+                            for r in routes[("33","TOR","11")]))
 
     def test_no_projected_unit_or_no_goalie_target_means_no_route(self):
         ledger={
