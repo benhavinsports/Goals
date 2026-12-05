@@ -6,6 +6,8 @@ on:
       - '.github/live-execution-request.json'
       - '.github/workflows/live-execution.yml'
   workflow_dispatch:
+  schedule:
+    - cron: '15 * * * *'
 permissions:
   contents: read
   actions: read
@@ -26,8 +28,12 @@ jobs:
         run: |
           python - <<'PY'
           import json, os
-          from datetime import date
-          p=json.load(open('.github/live-execution-request.json'))
+          from datetime import date, datetime
+          from zoneinfo import ZoneInfo
+          if os.environ.get('GITHUB_EVENT_NAME') == 'schedule':
+              p={'date': datetime.now(ZoneInfo('America/New_York')).date().isoformat(), 'mode': 'projected'}
+          else:
+              p=json.load(open('.github/live-execution-request.json'))
           if set(p)-{'date','mode','requestId'} or p.get('mode')!='projected':
               raise SystemExit('Only an explicitly dated projected run is permitted')
           date.fromisoformat(p['date'])
