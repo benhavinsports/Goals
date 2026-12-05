@@ -14,6 +14,8 @@ except ImportError:
 
 ROTOWIRE = "https://www.rotowire.com/hockey/nhl-lineups.php"
 
+NICKNAMES = {"CBJ":"blue jackets","VGK":"golden knights","TOR":"maple leafs","UTA":"mammoth"}
+
 
 def norm(value):
     value = value.replace("’","'").replace("‘","'").replace("ʼ","'")
