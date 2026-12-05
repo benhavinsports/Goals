@@ -226,14 +226,13 @@ def _team_header_index(lines, team):
 
 def _split_injury_status(value):
     value = re.sub(r"\s+", " ", str(value or "")).strip()
-    match = re.match(r"^(.*?)\s+(DTD|OUT|IR(?:-LT|-NR)?)$", value, re.I)
+    match = re.match(r"^(.*?)\s+(DTD|DAY|OUT|IR(?:-LT|-NR)?)$", value, re.I)
     if match:
-        return match.group(1).strip(), match.group(2).upper()
+        status = match.group(2).upper()
+        return match.group(1).strip(), ("DTD" if status == "DAY" else status)
     if value.upper() in INJURY_STATUSES:
         status = "DTD" if value.upper() == "DAY" else value.upper()
         return "", status
-    if match and match.group(2).upper() == "DAY":
-        return match.group(1).strip(), "DTD"
     return value, None
 
 
@@ -430,9 +429,11 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
                            for p in roster_data[team].get(kind, [])]
                 injuries_by_id = {}
                 injury_sources_by_id = {}
-                all_injuries = dict(team_data[team]["injuries"])
-                all_injuries.update(advanced_injuries.get(team, {}))
-                for injury_name, status in all_injuries.items():
+                all_injuries = (
+                    list(team_data[team]["injuries"].items())
+                    + list(advanced_injuries.get(team, {}).items())
+                )
+                for injury_name, status in all_injuries:
                     player = _resolve_roster_player(injury_name, entries)
                     if player:
                         player_id = str(player["id"])
