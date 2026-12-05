@@ -162,8 +162,20 @@ async def run(date, stage, state_dir="state", output_dir="runs"):
             source_snapshot_export={
                 'status':'EXPORTED','path':str(source_snapshot_path),
                 'gameCount':len(snapshot.get('games',[])),
-                'playerCount':sum(len(g.get('players',[])) for g in snapshot.get('games',[])
-                                  if isinstance(g,dict)),
+                'rosterTeamCount':sum(len(g.get('rosters',{})) for g in snapshot.get('games',[])
+                                      if isinstance(g,dict)),
+                'playerCount':sum(
+                    len(team.get('data',{}).get('players',[]))
+                    for g in snapshot.get('games',[]) if isinstance(g,dict)
+                    for team in g.get('rosters',{}).values() if isinstance(team,dict)),
+                'eligibleSkaterCount':sum(
+                    1 for g in snapshot.get('games',[]) if isinstance(g,dict)
+                    for team in g.get('rosters',{}).values() if isinstance(team,dict)
+                    for player in team.get('data',{}).get('players',[])
+                    if isinstance(player,dict)
+                    and str(player.get('position') or '').upper()!='G'
+                    and str(player.get('availability') or 'UNVERIFIED').upper()
+                        not in {'INJURED','SCRATCHED','UNAVAILABLE','IR','LTIR'}),
                 'sameFrozenPregameSnapshotForBothEngines':True}
         except (OSError,TypeError,ValueError) as exc:
             source_snapshot_export={
