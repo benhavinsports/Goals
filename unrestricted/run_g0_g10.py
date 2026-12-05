@@ -314,8 +314,9 @@ def run(ledger, roster, date):
     # Evidence dimensions remain separate: an unknown handedness, defensive route,
     # or creation detail is not silently converted into a negative finding.
     # A candidate route can enter the collective comparison when today's sourced
-    # deployment identifies a finishing role and BOTH an independent,
-    # dated scorer-owned finish AND an exact opposing-goalie concession support it.
+    # deployment identifies a finishing role and at least one independent,
+    # dated scorer-owned finish OR goalie concession supports the route. G9
+    # retains partial routes as challengers; it does not convert unknowns to negatives.
     # Shared finishing assignments remain visible candidates; G8 does not impose
     # mandatory teammate exclusivity. G9 never truncates or ranks a pool by volume.
     candidate_routes = []
@@ -332,7 +333,7 @@ def run(ledger, roster, date):
                 p["player_id"] in {eid(x) for x in route["finishing_player_ids"]}
             )
             independent_route_evidence = (
-                facts["finisher_history"] and facts["goalie_concession"]
+                facts["finisher_history"] or facts["goalie_concession"]
             )
             developed = bool(
                 p.get("pool_complete") and

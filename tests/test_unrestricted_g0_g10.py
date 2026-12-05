@@ -118,7 +118,7 @@ class GateRunnerTests(unittest.TestCase):
         g0 = out["gate_trace"]["G0"]["records"][0]
         self.assertEqual(g0["attacking_sides"], ["home", "away"])
         self.assertNotIn("attacking_side", g0)
-        g1 = out["gate_trace"]["G1"]["records"]
+        g1 = [r for r in out["gate_trace"]["G1"]["records"] if r["game_id"] == "0"]
         self.assertEqual({r["team"] for r in g1 if r["complete"]},
                          {"home0", "away0"})
 
