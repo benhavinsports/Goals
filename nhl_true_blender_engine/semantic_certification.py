@@ -272,6 +272,11 @@ def audit_gate(gate, evidence, source_ids, stage, *, preserve_historical_contrac
                                  e.get('restSourceReviewed') is True,
                                  'STEP2_REST_NOT_PROVED')
         elif gate=='Step3': need(e.get('goalieWeakOriginMatch') is True and
+                                 e.get('creditedGoalZoneMatch') is True and
+                                 isinstance(e.get('scorerCreditedGoalZones'),list) and
+                                 bool(e.get('scorerCreditedGoalZones')) and
+                                 isinstance(e.get('goalieCreditedGoalZones'),list) and
+                                 bool(e.get('goalieCreditedGoalZones')) and
                                  e.get('opponentDefenderAvoidZone') is not True,
                                  'STEP3_ATTACK_ZONE_NOT_PROVED')
         elif gate=='Step4':
