@@ -85,6 +85,36 @@ class GateRunnerTests(unittest.TestCase):
         self.assertEqual([r["team"] for r in g1], ["home0"])
         self.assertEqual(g1[0]["eligible_player_ids"], ["p0"])
 
+    def test_g4_mechanism_is_not_filtered_by_g3_handedness(self):
+        ledger, roster = fixture()
+        ledger["historicalOfficialPbpEvents"][2]["shooterHandedness"] = "right"
+        out = invoke(ledger, roster)
+        g4 = next(r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == "p0")
+        self.assertEqual(g4["mechanism"][0]["goalie_goals"][0]["eventId"], 3)
+        g3 = next(r for r in out["gate_trace"]["G3"]["records"] if r["player_id"] == "p0")
+        self.assertIn("right", g3["opposing_goalie_concession_handedness"])
+
+    def test_g7_creation_history_is_independent_of_g4_finishing_action(self):
+        ledger, roster = fixture()
+        ledger["historicalOfficialPbpEvents"][3]["finishingAction"] = "wrist_shot"
+        out = invoke(ledger, roster)
+        g4 = next(r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == "p0")
+        g7 = next(r for r in out["gate_trace"]["G7"]["records"] if r["player_id"] == "p0")
+        self.assertEqual(g4["mechanism"][0]["scorer_goals"], [])
+        self.assertEqual(g7["creation"][0]["creation_goals"][0]["eventId"], 4)
+        self.assertTrue(out["certified"])
+
+    def test_unresolved_setup_does_not_erase_known_finisher_ownership(self):
+        ledger, roster = fixture()
+        ledger["opportunities"][0]["setup_role"] = "creator"
+        out = invoke(ledger, roster)
+        route = out["evaluated"][0]["routes"][0]
+        self.assertEqual(route["status"], "recipient_identified")
+        self.assertEqual(route["setup_status"], "setup_unresolved")
+        self.assertTrue(route["facts"]["deployment"])
+        self.assertEqual(route["facts"]["independent_recipient"], True)
+        self.assertTrue(out["certified"])
+
     def test_same_game_independent_role_is_allowed(self):
         ledger, roster = fixture()
         roster.append(dict(roster[0], player_id="extra", player="Extra"))
