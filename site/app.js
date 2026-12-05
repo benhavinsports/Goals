@@ -482,7 +482,7 @@ function renderPool(){
  holder.replaceChildren();
  const rows=state.latest?.survivors||[];
  if(!rows.length){holder.appendChild(el("p","empty-state","No unrestricted survivor evidence published."));return;}
- for(const r of rows){const p=el("div","notice");p.appendChild(el("strong","",r.player||r.name||"Unnamed player"));p.appendChild(el("p","",r.matchup||r.team||"Matchup not supplied"));holder.appendChild(p);}
+ for(const r of rows){const p=el("div","notice");p.appendChild(el("strong","",r.player||r.name||"Unnamed player"));p.appendChild(el("p","",r.matchup||(r.team&&r.opponent?r.team+" vs "+r.opponent:r.team)||"Matchup not supplied"));if(r.status)p.appendChild(el("p","",r.status));holder.appendChild(p);}
 }
 function renderAll(){
  renderPicker();renderHeader();renderCards();

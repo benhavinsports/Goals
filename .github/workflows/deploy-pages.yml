@@ -86,7 +86,20 @@ jobs:
                   result['publishedAt'] = issued.isoformat()
                   result['source_commit'] = os.environ['SOURCE_COMMIT']
                   result['source_workflow_run_id'] = os.environ['SOURCE_RUN']
-                  result['survivors'] = core
+                  # Publish G9's actual source-supported candidates separately
+                  # from the exact G10 Core. Never infer or add a player.
+                  supported = {tuple(map(str, key)) for key in trace['G9']['records'][0]['supported']}
+                  selected = {tuple(key) for key in identities}
+                  defeated = {tuple(map(str, key)) for row in trace['G9']['records']
+                              for key in row.get('defeated_challengers', [])}
+                  result['survivors'] = [
+                      {k: p[k] for k in ('game_id','player_id','player','team','opponent') if k in p}
+                      | {'status': 'CORE' if (str(p['game_id']),str(p['player_id'])) in selected
+                          else 'DEFEATED IN G9' if (str(p['game_id']),str(p['player_id'])) in defeated
+                          else 'G9 SUPPORTED'}
+                      for p in result['evaluated']
+                      if (str(p['game_id']),str(p['player_id'])) in supported
+                  ]
                   result['evaluated_players'] = len(result.get('evaluated', []))
                   target.parent.mkdir(parents=True, exist_ok=True)
                   with target.open('x') as f:
