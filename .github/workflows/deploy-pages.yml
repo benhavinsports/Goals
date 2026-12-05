@@ -1,11 +1,5 @@
 name: Publish static unrestricted dashboard
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'site/**'
-      - 'unrestricted/cards/**'
-      - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
   workflow_run:
     workflows: ['Unrestricted G0-G10 live execution only']
@@ -14,18 +8,13 @@ on:
 permissions:
   contents: write
   actions: read
-  pages: write
-  id-token: write
 concurrency:
   group: unrestricted-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   deploy:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,13 +38,16 @@ jobs:
       - name: Save first complete certified native card without replacing history
         id: save
         if: github.event_name == 'workflow_run' && steps.native.outputs.name != ''
+        env:
+          SOURCE_COMMIT: ${{ github.event.workflow_run.head_sha }}
+          SOURCE_RUN: ${{ github.event.workflow_run.id }}
         run: |
           python - <<'PY'
           import json, os
           from datetime import date
           from pathlib import Path
           from zoneinfo import ZoneInfo
-          from datetime import datetime
+          from datetime import datetime, timezone
           files = list(Path('native-result').rglob('*.json'))
           saved = False
           if len(files) == 1:
@@ -77,9 +69,13 @@ jobs:
                        and 3 <= len(core) <= 4 and identities == front
                        and not result.get('blocking_errors'))
               target = Path('unrestricted/cards') / (day + '.json')
-              if valid and not target.exists():
+              issued = datetime.now(timezone.utc)
+              pregame = all(issued < datetime.fromisoformat(g['start_utc'].replace('Z', '+00:00')) for g in result['games'])
+              if valid and pregame and not target.exists():
                   result['verified'] = True
-                  result['publishedAt'] = result['as_of']
+                  result['publishedAt'] = issued.isoformat()
+                  result['source_commit'] = os.environ['SOURCE_COMMIT']
+                  result['source_workflow_run_id'] = os.environ['SOURCE_RUN']
                   result['survivors'] = core
                   result['evaluated_players'] = len(result.get('evaluated', []))
                   target.parent.mkdir(parents=True, exist_ok=True)
@@ -97,39 +93,62 @@ jobs:
             git commit -m 'Preserve native full-slate unrestricted card'
             git push origin main
           fi
-      - name: Copy saved unrestricted card only (no selection)
-        if: github.event_name != 'workflow_run' || steps.save.outputs.saved == 'true'
+      - name: Locate saved native receipts for public synchronization
+        id: pending
         run: |
-          mkdir -p site/data
-          if [ -d unrestricted/cards ]; then
-            latest=$(find unrestricted/cards -maxdepth 1 -name '????-??-??.json' | sort | tail -1)
-            if [ -n "$latest" ]; then
-              if python - "$latest" <<'PY'
-          import json, sys
-          card=json.load(open(sys.argv[1], encoding="utf-8"))
-          valid=(card.get("engine")=="unrestricted-g0-g10"
-                 and card.get("certified") is True
-                 and card.get("stage") in ("projected","confirmed")
-                 and bool(card.get("run_id"))
-                 and bool(card.get("input_sha256"))
-                 and bool(card.get("core")))
-          raise SystemExit(0 if valid else 1)
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          count = 0
+          for p in Path('unrestricted/cards').glob('????-??-??.json'):
+              r = json.loads(p.read_text())
+              if r.get('engine') == 'unrestricted-g0-g10' and r.get('certified') is True and r.get('source_commit') and r.get('source_workflow_run_id'):
+                  count += 1
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              print('count=' + str(count), file=f)
           PY
-              then
-                cp "$latest" site/data/unrestricted-core.json
-              else
-                echo "Refusing to publish legacy, experimental, or uncertified unrestricted card: $latest"
-              fi
-            fi
+      - name: Verify existing public-site credential is configured
+        if: steps.pending.outputs.count != '0'
+        env:
+          PUBLIC_SITE_PUSH_TOKEN: ${{ secrets.PUBLIC_SITE_PUSH_TOKEN }}
+        run: |
+          if [ -z "$PUBLIC_SITE_PUSH_TOKEN" ]; then
+            echo "::error::PUBLIC_SITE_PUSH_TOKEN is not configured. Saved native cards remain preserved."
+            exit 1
           fi
-          node --check site/app.js
-          rm -f site/data/season-history.json
-      - uses: actions/configure-pages@v5
-        if: github.event_name != 'workflow_run' || steps.save.outputs.saved == 'true'
-      - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'workflow_run' || steps.save.outputs.saved == 'true'
+      - uses: actions/checkout@v4
+        if: steps.pending.outputs.count != '0'
         with:
-          path: site
-      - id: deployment
-        if: github.event_name != 'workflow_run' || steps.save.outputs.saved == 'true'
-        uses: actions/deploy-pages@v4
+          repository: benhavinsports/NHL-true-blender
+          ref: main
+          token: ${{ secrets.PUBLIC_SITE_PUSH_TOKEN }}
+          path: public-site
+      - name: Validate and synchronize exact saved native receipts
+        if: steps.pending.outputs.count != '0'
+        run: |
+          node <<'JS'
+          const fs = require('node:fs'), path = require('node:path');
+          const {seal, assemble} = require('./public-site/publication/build.cjs');
+          const dir = 'public-site/publication/receipts';
+          fs.mkdirSync(dir, {recursive:true});
+          for (const name of fs.readdirSync('unrestricted/cards').sort()) {
+            if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(name)) continue;
+            const r = JSON.parse(fs.readFileSync(path.join('unrestricted/cards', name), 'utf8'));
+            if (r.engine !== 'unrestricted-g0-g10' || r.certified !== true || !r.source_commit || !r.source_workflow_run_id) continue;
+            const receipt = seal(r, {engine:r.engine, run_id:r.run_id,
+              source_repository:'benhavinsports/Goals', source_commit:r.source_commit,
+              issued_at:r.publishedAt, revision:0});
+            const target = path.join(dir, receipt.run_id + '.json');
+            if (!fs.existsSync(target)) fs.writeFileSync(target, JSON.stringify(receipt, null, 2)+'\n', {flag:'wx'});
+          }
+          assemble(dir);
+          JS
+          cd public-site
+          node --test publication/publication.test.cjs
+          if [ "$(git status --porcelain publication/receipts)" != "" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add publication/receipts
+            git commit -m 'Publish saved native Unrestricted Blender receipts'
+            git push origin main
+          fi
