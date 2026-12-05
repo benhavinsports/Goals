@@ -369,7 +369,7 @@ class GateRunnerTests(unittest.TestCase):
             for row in out["gate_trace"]["G9"]["records"]
         ))
 
-    def test_g9_does_not_let_one_scoring_route_defeat_different_routes(self):
+    def test_g9_retains_equally_supported_distinct_routes(self):
         ledger, roster = fixture(4)
         actions = ("wrist", "snap", "deflection", "slap")
         targets = ("glove_side", "blocker_side", "five_hole", "over_shoulder")
@@ -387,6 +387,18 @@ class GateRunnerTests(unittest.TestCase):
                          {"p0", "p1", "p2", "p3"})
         g9 = out["gate_trace"]["G9"]["records"]
         self.assertFalse(any(row.get("better_supported") for row in g9))
+
+    def test_g9_compares_distinct_mechanisms_collectively(self):
+        ledger, roster = fixture(5)
+        for i in range(4):
+            ledger["historicalOfficialPbpEvents"][4*i+3]["goalieTarget"] = "low_glove"
+        ledger["opportunities"][4].update(action="snap", goalie_target="blocker_side")
+        ledger["historicalOfficialPbpEvents"][19].update(finishingAction="snap")
+        out = invoke(ledger, roster)
+        self.assertEqual({p["player_id"] for p in out["core"]},
+                         {"p0", "p1", "p2", "p3"})
+        self.assertTrue(any(row.get("challenger") == ["4", "p4"]
+                            for row in out["gate_trace"]["G9"]["records"]))
 
     def test_g9_resolves_five_supported_by_direct_corroboration(self):
         ledger, roster = fixture(5)
