@@ -144,8 +144,7 @@ class GateRunnerTests(unittest.TestCase):
 
     def test_g7_uses_credited_setup_assist_without_delivery_annotation(self):
         ledger, roster = fixture()
-        helper = {"game_id":"0","team":"home0","player_id":"helper",
-                  "player":"Helper","shoots":"right"}
+        helper = dict(roster[0], player_id="helper", player="Helper", shoots="right")
         roster.append(helper)
         ledger["games"][0]["home_skater_ids"].append("helper")
         opportunity = ledger["opportunities"][0]
