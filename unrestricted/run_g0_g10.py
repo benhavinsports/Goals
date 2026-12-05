@@ -44,11 +44,7 @@ def valid_goals(ledger, as_of, date):
 
 
 def goalie_profiles_by_attack_side(game, goals):
-    """Return independent goalie-concession profiles for BOTH attack sides.
-
-    This is evidence intake only. Unrestricted G0 never selects one side or
-    discards a matchup because the profiles tie or one side lacks a profile.
-    """
+    """Compare each opposing goalie's distinct credited finish/concession routes."""
     profiles = {}
     for side, other in (("home", "away"), ("away", "home")):
         goalie = eid(game.get(f"{other}_goalie"))
@@ -56,6 +52,20 @@ def goalie_profiles_by_attack_side(game, goals):
                     and all(signature(e))]
         profiles[side] = {signature(e) for e in observed}
     return profiles
+
+
+def select_attack_side(profiles):
+    """G0 selects only the side attacking the goalie with the broader proven route set.
+
+    Equal or incomparable concession sets are unresolved; never carry both sides.
+    Goal totals and shot-volume data are deliberately absent from this comparison.
+    """
+    home, away = profiles.get("home", set()), profiles.get("away", set())
+    if home > away:
+        return "home"
+    if away > home:
+        return "away"
+    return None
 
 
 def goal_id(goal):
@@ -209,10 +219,20 @@ def run(ledger, roster, date):
                 issue(0, "unverified or frozen game; this matchup is excluded from G9", blocking=False, game_id=gid)
                 continue
             profiles = goalie_profiles_by_attack_side(game, goal_events)
-            record(0, game_id=gid, attacking_sides=["home", "away"], source=game["source"],
+            selected_side = select_attack_side(profiles)
+            record(0, game_id=gid,
+                   attacking_sides=[selected_side] if selected_side else [],
+                   attacking_side=selected_side,
+                   target_goalie=game.get("away_goalie" if selected_side == "home" else "home_goalie")
+                       if selected_side else None,
+                   selection_basis="strictly broader distinct credited-goal concession route set"
+                       if selected_side else "unresolved: concession route sets tied or incomparable",
+                   source=game["source"],
                    goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
-            complete_sides = set()
-            for selected in ("home", "away"):
+            if selected_side is None:
+                issue(0, "no single attack side established from goalie-specific credited concessions",
+                      blocking=False, game_id=gid)
+            for selected in ((selected_side,) if selected_side else ()):
                 other = "home" if selected == "away" else "away"
                 team = eid(game[f"{selected}_team"])
                 opponent = eid(game[f"{other}_team"])
@@ -232,9 +252,8 @@ def run(ledger, roster, date):
                 record(1, game_id=gid, team=team, eligible_player_ids=sorted(observed), complete=complete)
                 if not complete:
                     issue(1, "eligible skater census mismatch; this matchup is excluded from G9 until its full pool is sourced", blocking=False, game_id=gid)
-                else:
-                    complete_sides.add(selected)
-                # Compare all verified skaters, including ones without a documented route.
+                # Compare every verified skater on the G0-selected attacking side,
+                # including players without a currently documented finishing route.
                 eligible = [dict(p, game_id=gid, team=team, player_id=eid(p["player_id"]))
                             for p in verified_roster if eid(p["player_id"]) in expected]
                 filtered = dict(ledger, opportunities=[
@@ -253,9 +272,17 @@ def run(ledger, roster, date):
                            actions=sorted({signature(e)[0] for e in own if signature(e)[0]}))
                     handedness = route_value(p, "shoots")
                     record(3, **identity, shoots=handedness or None, source=p["source"],
-                           independent_goal_handedness=sorted({route_value(e, "shooterHandedness")
-                                                               for e in own
-                                                               if route_value(e, "shooterHandedness")}))
+                           player_goal_handedness=sorted({route_value(e, "shooterHandedness")
+                                                          for e in own
+                                                          if route_value(e, "shooterHandedness")}),
+                           opposing_goalie_concession_handedness=sorted({
+                               route_value(e, "shooterHandedness") for e in conceded
+                               if route_value(e, "shooterHandedness")}),
+                           current_route_orientations=sorted({
+                               route_value(route["play"], "shooting_orientation")
+                               for route in projections[(gid, team, pid)]
+                               if route_value(route["play"], "shooting_orientation")}),
+                           interpretation="orientation is recorded independently; it does not filter G4 mechanism evidence")
                     plays = []
                     for route in projections[(gid, team, pid)]:
                         play = route["play"]
@@ -263,17 +290,17 @@ def run(ledger, roster, date):
                         hands = route_value(play, "shooting_orientation")
                         own_fit = [e for e in own if action and signature(e)[0] == action]
                         goalie_fit = [
-                            e for e in conceded if action and target and signature(e) == (action, target)
-                            and (not route_value(e, "shooterHandedness") or not handedness or
-                                 {"l": "left", "r": "right"}.get(route_value(e, "shooterHandedness"), route_value(e, "shooterHandedness")) ==
-                                 {"l": "left", "r": "right"}.get(handedness, handedness))]
+                            e for e in conceded if action and target and signature(e) == (action, target)]
                         origin = route_value(play, "opportunity_origin")
                         breakdown = route_value(play, "defensive_breakdown")
                         creation = route_value(play, "creation")
                         defense_fit = [e for e in defense if origin and breakdown
                                        and route_value(e, "opportunityOrigin") == origin
                                        and route_value(e, "defensiveBreakdown") == breakdown]
-                        creation_fit = [e for e in own_fit if creation and
+                        # G7 is independent of G4's action match: trace how this
+                        # player has created/received credited goals, not just
+                        # goals that used tonight's proposed finishing action.
+                        creation_fit = [e for e in own if creation and
                                         route_value(e, "delivery") == creation]
                         setup = route["setup_player_ids"]
                         setup_supported = bool(setup) if play.get("setup_role") else (
@@ -286,7 +313,8 @@ def run(ledger, roster, date):
                             "finisher_history": bool(own_fit), "goalie_concession": bool(goalie_fit),
                             "shooting_orientation": hand_supported, "defense": bool(defense_fit),
                             "puck_creation": bool(creation_fit and setup_supported),
-                            "deployment": bool(play.get("unit")) and route["status"] != "setup_unresolved",
+                            "deployment": bool(play.get("unit")) and
+                                pid in {eid(x) for x in route["finishing_player_ids"]},
                             "independent_recipient": route["status"] == "recipient_identified",
                         }
                         entry = dict(action=action, target=target, creation=creation,
@@ -307,8 +335,8 @@ def run(ledger, roster, date):
                     row = dict(p, routes=plays, opponent=opponent, start_utc=game["start_utc"],
                                pool_complete=complete, confirmed=mode == "confirmed" and p.get("confirmed") is True)
                     contenders.append(row)
-            if complete_sides == {"home", "away"}:
-                complete_game_ids.add(gid)
+                if complete:
+                    complete_game_ids.add(gid)
 
     # G9 is one collective interpretation of the complete, eligible candidate pool.
     # Evidence dimensions remain separate: an unknown handedness, defensive route,
@@ -334,7 +362,7 @@ def run(ledger, roster, date):
                 p["player_id"] in {eid(x) for x in route["finishing_player_ids"]}
             )
             independent_route_evidence = (
-                facts["finisher_history"] and facts["goalie_concession"]
+                facts["finisher_history"] or facts["goalie_concession"]
             )
             developed = bool(
                 p.get("pool_complete") and
@@ -401,7 +429,8 @@ def run(ledger, roster, date):
     comparison_records = []
     def compare_record(_gate, **row):
         comparison_records.append(row)
-    selected = resolve_collectively(choices, candidate_routes, compare_record) if len(choices) > 4 else choices
+    selected = (resolve_collectively(choices, candidate_routes, compare_record)
+                if len(choices) >= 3 else [])
     resolved = 3 <= len(selected) <= 4 and not duplicate_players and not blocking_errors
     if len(choices) < 3:
         issue(9, "collective evidence currently identifies fewer than three distinct recipients",
