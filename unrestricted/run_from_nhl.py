@@ -276,7 +276,7 @@ def derive_projected_route_inputs(ledger, roster):
 
     for goal in ledger.get("historicalOfficialPbpEvents",[]):
         if (goal.get("type")!="goal" or goal.get("credited") is not True
-                or goal.get("emptyNet") is True
+                or goal.get("emptyNet") is True or not goal.get("goalieId")
                 or not goal.get("finishingAction") or not goal.get("goalieTarget")):
             continue
         scorer_id=str(goal.get("shooterId") or "")
@@ -323,25 +323,25 @@ def derive_projected_route_inputs(ledger, roster):
                         continue
                     opportunity_keys.add(key)
                     opportunities.append({
-                    "game_id":gid,"team":team,"unit":unit,
-                    "start_utc":game["start_utc"],"date":slate_day,
-                    "mode":"projected","confirmed":False,
-                    "finishing_role":"finisher","action":goal["finishingAction"],
-                    "goalie_target":goal["goalieTarget"],
-                    "shooting_orientation":scorer.get("shoots"),
-                    "creation":goal.get("delivery"),
-                    "opportunity_origin":goal.get("opportunityOrigin"),
-                    "defensive_breakdown":goal.get("defensiveBreakdown"),
-                    "source":annotation_source,"published_at":published.isoformat(),
-                    "deployment_source":unit_source,
-                    "historical_goal_reference":goal_ref,
-                    "historical_goalie_id":str(goal.get("goalieId") or ""),
-                    "setup_role":"setup" if setup_ids else None,
-                    "setup_player_ids":sorted(set(setup_ids)),
-                    "unit_kind":"PP" if unit.startswith("PP:") else "EV",
-                    "role_projection_method":"HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT",
-                    "not_current_role_confirmation":True,
-                })
+                        "game_id":gid,"team":team,"unit":unit,
+                        "start_utc":game["start_utc"],"date":slate_day,
+                        "mode":"projected","confirmed":False,
+                        "finishing_role":"finisher","action":goal["finishingAction"],
+                        "goalie_target":goal["goalieTarget"],
+                        "shooting_orientation":scorer.get("shoots"),
+                        "creation":goal.get("delivery"),
+                        "opportunity_origin":goal.get("opportunityOrigin"),
+                        "defensive_breakdown":goal.get("defensiveBreakdown"),
+                        "source":annotation_source,"published_at":published.isoformat(),
+                        "deployment_source":unit_source,
+                        "historical_goal_reference":goal_ref,
+                        "historical_goalie_id":str(goal.get("goalieId") or ""),
+                        "setup_role":"setup" if setup_ids else None,
+                        "setup_player_ids":sorted(set(setup_ids)),
+                        "unit_kind":"PP" if unit.startswith("PP:") else "EV",
+                        "role_projection_method":"HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT",
+                        "not_current_role_confirmation":True,
+                    })
     return opportunities,deployments
 
 
@@ -372,7 +372,9 @@ def execute(capture, evidence, mode):
         "observed_at": capture["observed_at"],
         "source_snapshot_sha256": evidence.get("source_snapshot_sha256"),
         "source_snapshot_game_count": evidence.get("source_snapshot_game_count"),
-        "source_snapshot_issues": evidence.get("source_snapshot_issues", []), "scheduled_game_ids": capture["scheduled_game_ids"],
+        "source_snapshot_issues": evidence.get("source_snapshot_issues", []),
+        "projected_lineup_source": capture.get("projected_lineup_source"),
+        "scheduled_game_ids": capture["scheduled_game_ids"],
         "credited_goal_count": len(capture["historicalOfficialPbpEvents"]),
         "annotated_goal_count": sum(1 for g in ledger["historicalOfficialPbpEvents"] if g.get("annotation_source")),
         "recap_errors": capture.get("recap_errors", []),
