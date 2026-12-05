@@ -26,8 +26,8 @@ def fixture(n=3):
                                     home_skater_ids=[player_id], away_skater_ids=[f"other{i}"]))
         roster.append(dict(V, game_id=game_id, team=team, player_id=player_id,
                            player=f"Player {i}", goalie=goalie, shoots="left"))
-        # Unrestricted evaluates both attacking sides. The opposing roster is
-        # present even when it has no qualifying finishing route in this fixture.
+        # G0 selects the home attack against the goalie with the broader
+        # distinct credited-concession route set; away roster is not eligible.
         roster.append(dict(V, game_id=game_id, team=away, player_id=f"other{i}",
                            player=f"Away Player {i}", goalie=home, shoots="right"))
         ledger["opportunities"].append(dict(V, game_id=game_id, team=team, unit="EV1",
@@ -76,6 +76,15 @@ class GateRunnerTests(unittest.TestCase):
                 self.assertNotEqual(own["goalieTarget"], concession["goalieTarget"])
                 self.assertNotEqual(own["goalieId"], concession["goalieId"])
 
+    def test_g0_selects_one_side_and_g1_censuses_only_that_full_pool(self):
+        ledger, roster = fixture()
+        out = invoke(ledger, roster)
+        g0 = out["gate_trace"]["G0"]["records"][0]
+        self.assertEqual(g0["attacking_side"], "home")
+        g1 = [r for r in out["gate_trace"]["G1"]["records"] if r["game_id"] == "0"]
+        self.assertEqual([r["team"] for r in g1], ["home0"])
+        self.assertEqual(g1[0]["eligible_player_ids"], ["p0"])
+
     def test_same_game_independent_role_is_allowed(self):
         ledger, roster = fixture()
         roster.append(dict(roster[0], player_id="extra", player="Extra"))
@@ -109,9 +118,8 @@ class GateRunnerTests(unittest.TestCase):
             out = invoke(ledger, roster)
             self.assertFalse(out["certified"], update)
             self.assertFalse(out["core"])
-            self.assertEqual(out["gate_trace"]["G0"]["records"][0]["attacking_sides"],
-                             ["home", "away"])
-            self.assertNotIn("attacking_side", out["gate_trace"]["G0"]["records"][0])
+            self.assertEqual(out["gate_trace"]["G0"]["records"][0]["attacking_sides"], [])
+            self.assertIsNone(out["gate_trace"]["G0"]["records"][0]["attacking_side"])
 
         # A broad rink-origin label neither proves nor invalidates an otherwise
         # source-backed action/goalie-target route.
@@ -123,17 +131,15 @@ class GateRunnerTests(unittest.TestCase):
         self.assertEqual([p["player_id"] for p in altered["core"]],
                          [p["player_id"] for p in baseline["core"]])
 
-    def test_same_goalie_profiles_do_not_remove_either_attack_side(self):
+    def test_g0_tied_goalie_route_profiles_leave_game_unresolved(self):
         ledger, roster = fixture()
         ledger["historicalOfficialPbpEvents"].append(dict(ledger["historicalOfficialPbpEvents"][2],
                                                           goalieId="hg0", eventId=10))
         out = invoke(ledger, roster)
         g0 = out["gate_trace"]["G0"]["records"][0]
-        self.assertEqual(g0["attacking_sides"], ["home", "away"])
-        self.assertNotIn("attacking_side", g0)
-        g1 = [r for r in out["gate_trace"]["G1"]["records"] if r["game_id"] == "0"]
-        self.assertEqual({r["team"] for r in g1 if r["complete"]},
-                         {"home0", "away0"})
+        self.assertEqual(g0["attacking_sides"], [])
+        self.assertIsNone(g0["attacking_side"])
+        self.assertFalse(any(r["game_id"] == "0" for r in out["gate_trace"]["G1"]["records"]))
 
     def test_shared_finishing_assignment_keeps_both_candidates_in_the_full_pool(self):
         ledger, roster = fixture()
