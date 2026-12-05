@@ -187,7 +187,7 @@ def current_finishing_plays(row):
     """Diagnostic candidates need a current role tied to documented goal evidence."""
     return [route for route in row.get("current_routes", [])
             if route.get("status") in ("recipient_identified", "shared_finishing_role", "projected_candidate")
-            and route.get("goal_route_evidence", {}).get("support") == "documented"
+            and route.get("goal_route_evidence", {}).get("support") == "documented"]
 
 
 def recipient_status(row):
