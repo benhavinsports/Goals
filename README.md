@@ -16,6 +16,10 @@ The integrated selection authority is `nhl_true_blender_engine.engine.execute`. 
 
 The old repository is used as source material only. All new commits and future repairs are in this repository.
 
+## Projected lineup provenance
+
+The Unrestricted projected-lineup adapter reads dated goalie status, PP1/PP2 assignments and injury information from RotoWire's NHL starting-lineups page. The official NHL current roster is used for stable player identity and the complete skater census only; it is not treated as a projected lineup. NHL.com preview articles and third-party projection feeds are not lineup inputs. Players without an explicitly sourced current unit remain in the eligible pool with deployment unknown; the adapter does not invent an even-strength line assignment.
+
 ## Multi-source shooter-mechanism research
 
 G4 collects player-owned shot-type evidence from both official NHL dated play-by-play and the published MoneyPuck season shot-event ZIP. MoneyPuck rows are joined to official NHL game IDs/dates and stable NHL player IDs; their provider record IDs are never mislabeled as NHL event IDs. This evidence supplements G4 only. It does not replace official appearance/boxscore reconciliation, recent pressure, goal-credit ownership, or deployment evidence. Provider failures are retained as source failures and the pregame recovery loop continues searching; no gate verdict is fabricated.
