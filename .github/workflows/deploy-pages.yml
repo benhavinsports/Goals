@@ -1,5 +1,10 @@
 name: Publish Goals dashboard
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
   workflow_run:
     workflows: ['Unrestricted G0-G10 live execution only']
