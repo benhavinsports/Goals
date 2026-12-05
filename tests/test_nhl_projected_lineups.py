@@ -106,7 +106,7 @@ class ProjectedLineups(unittest.TestCase):
 
         def fetch_roster(url):
             if url.endswith("/DET/current"):
-                return {"data": det}
+                return det  # The live NHL endpoint returns a raw roster object.
             if url.endswith("/BOS/current"):
                 return {"data": bos}
             raise AssertionError(url)
@@ -129,7 +129,7 @@ class ProjectedLineups(unittest.TestCase):
             observed_at=lambda: "2026-12-05T15:00:00Z",
         )
         self.assertEqual(urls, [ROTOWIRE])
-        self.assertEqual(len(games), 1)
+        self.assertEqual(len(games), 1, issues)
         game = games[0]
         self.assertEqual(game["away_goalie"], "901")
         self.assertEqual(game["home_goalie"], "902")
