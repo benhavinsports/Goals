@@ -219,7 +219,7 @@ def run(ledger, roster, date):
                     or not game.get("away_team") or game.get("home_team") == game.get("away_team")
                     or not game.get("home_goalie") or not game.get("away_goalie")
                     or game.get("home_goalie") == game.get("away_goalie")):
-                issue(0, "unverified or frozen game; this matchup is excluded from G9", blocking=False, game_id=gid)
+                issue(0, "unverified or frozen scheduled game; full-slate target selection is incomplete", game_id=gid)
                 continue
             profiles = goalie_profiles_by_attack_side(game, goal_events)
             selected_side = select_attack_side(profiles)
@@ -234,7 +234,7 @@ def run(ledger, roster, date):
                    goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
             if selected_side is None:
                 issue(0, "no single attack side established from goalie-specific credited concessions",
-                      blocking=False, game_id=gid)
+                      game_id=gid)
             for selected in ((selected_side,) if selected_side else ()):
                 other = "home" if selected == "away" else "away"
                 team = eid(game[f"{selected}_team"])
@@ -254,7 +254,7 @@ def run(ledger, roster, date):
                     set(expected) == observed == roster_ids)
                 record(1, game_id=gid, team=team, eligible_player_ids=sorted(observed), complete=complete)
                 if not complete:
-                    issue(1, "eligible skater census mismatch; this matchup is excluded from G9 until its full pool is sourced", blocking=False, game_id=gid)
+                    issue(1, "eligible skater census mismatch; the full G0-selected attacking pool is incomplete", game_id=gid)
                 # Compare every verified skater on the G0-selected attacking side,
                 # including players without a currently documented finishing route.
                 eligible = [dict(p, game_id=gid, team=team, player_id=eid(p["player_id"]))
