@@ -7,8 +7,13 @@ on:
       - 'unrestricted/cards/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
+  workflow_run:
+    workflows: ['Unrestricted G0-G10 live execution only']
+    types: [completed]
+    branches: [main]
 permissions:
-  contents: read
+  contents: write
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -16,13 +21,84 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Locate completed native full-slate artifact
+        id: native
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[] | select(.expired == false and (.name | startswith("nhl-blender-full-slate-"))) | .name')
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'workflow_run' && steps.native.outputs.name != ''
+        with:
+          name: ${{ steps.native.outputs.name }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: native-result
+      - name: Save first complete certified native card without replacing history
+        id: save
+        if: github.event_name == 'workflow_run' && steps.native.outputs.name != ''
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import date
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          from datetime import datetime
+          files = list(Path('native-result').rglob('*.json'))
+          saved = False
+          if len(files) == 1:
+              result = json.loads(files[0].read_text())
+              day = date.fromisoformat(result['date']).isoformat()
+              core = result.get('core', [])
+              trace = result['gate_trace']
+              expected = set(map(str, result['official_input_capture']['scheduled_game_ids']))
+              g0 = {str(x['game_id']) for x in trace['G0']['records'] if x.get('attacking_side')}
+              g1 = {str(x['game_id']) for x in trace['G1']['records'] if x.get('complete')}
+              front = trace['G9']['records'][-1].get('selected_frontier', [])
+              identities = [[str(x['game_id']), str(x['player_id'])] for x in core]
+              valid = (day == datetime.now(ZoneInfo('America/New_York')).date().isoformat()
+                       and result.get('engine') == 'unrestricted-g0-g10'
+                       and result.get('certified') is True
+                       and result.get('stage') == 'projected'
+                       and result.get('run_id') and result.get('input_sha256')
+                       and bool(expected) and expected == g0 == g1
+                       and 3 <= len(core) <= 4 and identities == front
+                       and not result.get('blocking_errors'))
+              target = Path('unrestricted/cards') / (day + '.json')
+              if valid and not target.exists():
+                  result['verified'] = True
+                  result['publishedAt'] = result['as_of']
+                  result['survivors'] = core
+                  result['evaluated_players'] = len(result.get('evaluated', []))
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with target.open('x') as f:
+                      json.dump(result, f, indent=2)
+                      f.write('\n')
+                  saved = True
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              print('saved=' + str(saved).lower(), file=f)
+          PY
+          if [ "$(git status --porcelain unrestricted/cards)" != "" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add unrestricted/cards
+            git commit -m 'Preserve native full-slate unrestricted card'
+            git push origin main
+          fi
       - name: Copy saved unrestricted card only (no selection)
+        if: github.event_name != 'workflow_run' || steps.save.outputs.saved == 'true'
         run: |
           mkdir -p site/data
           if [ -d unrestricted/cards ]; then
@@ -49,8 +125,11 @@ jobs:
           node --check site/app.js
           rm -f site/data/season-history.json
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'workflow_run' || steps.save.outputs.saved == 'true'
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'workflow_run' || steps.save.outputs.saved == 'true'
         with:
           path: site
       - id: deployment
+        if: github.event_name != 'workflow_run' || steps.save.outputs.saved == 'true'
         uses: actions/deploy-pages@v4
