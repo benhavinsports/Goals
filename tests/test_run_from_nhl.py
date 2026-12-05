@@ -1,6 +1,6 @@
 from copy import deepcopy
 import unittest
-from unrestricted.run_from_nhl import (build_ledger, choose_projected_goalie, derive_projected_route_inputs, evidence_from_source_snapshot, instant)
+from unrestricted.run_from_nhl import (build_ledger, choose_projected_goalie, collect_handedness, derive_projected_route_inputs, evidence_from_source_snapshot, instant)
 from unrestricted.unrestricted_blender import current_routes
 
 DATE = "2026-12-03"
@@ -166,6 +166,41 @@ class JoinTest(unittest.TestCase):
         self.assertEqual(len(routes[("33","TOR","11")]),2)
         self.assertTrue(all(r["status"]=="projected_candidate"
                             for r in routes[("33","TOR","11")]))
+
+    def test_handedness_uses_batch_bios_then_player_landing_for_missing_ids(self):
+        roster = [
+            {"player_id":"11","shoots":None,"source":"https://nhl.com/roster",
+             "published_at":NOW},
+            {"player_id":"12","shoots":None,"source":"https://nhl.com/roster",
+             "published_at":NOW},
+        ]
+        goals = [{"shooterId":"11"}, {"shooterId":"13"}]
+        calls = []
+        def fake_fetch(url):
+            calls.append(url)
+            if "/skater/bios?" in url:
+                return {"data":[{"playerId":11,"shootsCatches":"L"}]}
+            if url.endswith("/player/12/landing"):
+                return {"shootsCatches":"R"}
+            if url.endswith("/player/13/landing"):
+                return {"shootsCatches":"L"}
+            raise ValueError("unexpected URL")
+        coverage = collect_handedness(
+            roster, goals, DATE, fetch=fake_fetch, observed_at=lambda:NOW, workers=2
+        )
+        by_id = {row["player_id"]:row for row in roster}
+        self.assertEqual(by_id["11"]["shoots"], "L")
+        self.assertIn("/skater/bios?", by_id["11"]["shoots_source"])
+        self.assertEqual(by_id["12"]["shoots"], "R")
+        self.assertTrue(by_id["12"]["shoots_source"].endswith("/player/12/landing"))
+        self.assertEqual(goals[0]["shooterHandedness"], "L")
+        self.assertEqual(goals[1]["shooterHandedness"], "L")
+        self.assertTrue(goals[1]["shooterHandednessSource"].endswith("/player/13/landing"))
+        self.assertEqual(coverage["matched_player_count"], 3)
+        self.assertEqual(coverage["bios_matched_count"], 1)
+        self.assertEqual(coverage["player_landing_fallback_count"], 2)
+        self.assertEqual(coverage["missing_player_ids"], [])
+        self.assertEqual(len(calls), 3)
 
     def test_no_projected_unit_or_no_goalie_target_means_no_route(self):
         ledger={
