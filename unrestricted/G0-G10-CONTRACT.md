@@ -4,8 +4,8 @@ This is the current methodology, not a claim of live implementation. The Novembe
 
 | Gate | Exclusive responsibility |
 | --- | --- |
-| G0 Target selection | Compare goalie-specific credited concessions and select one attacking side per game. Do not carry both sides into G1. |
-| G1 Eligible population | Enumerate every available skater on the selected attacking side; distinguish projected from confirmed. |
+| G0 Target selection | Compare goalie-specific credited concessions for both attacking sides; retain both sides in G1. |
+| G1 Eligible population | Enumerate every available skater on both attacking sides; distinguish projected from confirmed. |
 | G2 Shooter archetype | Develop each skater's finishing profile from actual credited goals in the matchup's context. |
 | G3 Handedness | Interpret shooting orientation relative to the scoring route and net exposure. |
 | G4 Finishing mechanism | Relate the skater's finishing action to how the opposing goalie was actually beaten. |
