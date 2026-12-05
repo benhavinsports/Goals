@@ -149,8 +149,8 @@ class GateRunnerTests(unittest.TestCase):
             out = invoke(ledger, roster)
             self.assertFalse(out["certified"], update)
             self.assertFalse(out["core"])
-            self.assertEqual(out["gate_trace"]["G0"]["records"][0]["attacking_sides"], ["away"])
-            self.assertEqual(out["gate_trace"]["G0"]["records"][0]["attacking_side"], "away")
+            self.assertEqual(out["gate_trace"]["G0"]["records"][0]["attacking_sides"], [])
+            self.assertIsNone(out["gate_trace"]["G0"]["records"][0]["attacking_side"])
 
         # A broad rink-origin label neither proves nor invalidates an otherwise
         # source-backed action/goalie-target route.
