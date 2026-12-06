@@ -4,16 +4,122 @@
   "stage": "projected",
   "verified": false,
   "core": [],
-  "survivors": [],
+  "survivors": [
+    {
+      "game_id": "2026020476",
+      "player_id": "8471215",
+      "player": "Evgeni Malkin",
+      "team": "PIT",
+      "opponent": "SJS",
+      "status": "MATCHUP SURVIVOR"
+    },
+    {
+      "game_id": "2026020479",
+      "player_id": "8478233",
+      "player": "Andrew Mangiapane",
+      "team": "CHI",
+      "opponent": "EDM",
+      "status": "MATCHUP SURVIVOR"
+    }
+  ],
   "pregame": true,
-  "candidate_pool": [],
-  "evaluated_players": 0,
-  "publishedAt": "2026-12-06T07:41:00.279444+00:00",
-  "as_of": "2026-12-06T07:40:45Z",
-  "run_id": "2026-12-06.projected.613f8d9e880b8ec7ff1301e4",
-  "source_commit": "5ce557bb5c104b8a40708985c89df31e6ecdaaf2",
-  "source_workflow_run_id": "47623973537",
+  "candidate_pool": [
+    {
+      "game_id": "2026020476",
+      "player_id": "8471215",
+      "player": "Evgeni Malkin",
+      "team": "PIT",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020477",
+      "player_id": "8482145",
+      "player": "Mavrik Bourque",
+      "team": "NSH",
+      "opponent": "STL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020477",
+      "player_id": "8476887",
+      "player": "Filip Forsberg",
+      "team": "NSH",
+      "opponent": "STL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020477",
+      "player_id": "8481535",
+      "player": "Nils Hoglander",
+      "team": "NSH",
+      "opponent": "STL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020478",
+      "player_id": "8481528",
+      "player": "Dylan Cozens",
+      "team": "OTT",
+      "opponent": "MTL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020478",
+      "player_id": "8482092",
+      "player": "Ridly Greig",
+      "team": "OTT",
+      "opponent": "MTL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020478",
+      "player_id": "8481596",
+      "player": "Shane Pinto",
+      "team": "OTT",
+      "opponent": "MTL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020478",
+      "player_id": "8482105",
+      "player": "Jake Sanderson",
+      "team": "OTT",
+      "opponent": "MTL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020479",
+      "player_id": "8478233",
+      "player": "Andrew Mangiapane",
+      "team": "CHI",
+      "opponent": "EDM",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020481",
+      "player_id": "8484145",
+      "player": "Zach Benson",
+      "team": "BUF",
+      "opponent": "SEA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020481",
+      "player_id": "8480839",
+      "player": "Rasmus Dahlin",
+      "team": "BUF",
+      "opponent": "SEA",
+      "status": "G9 SUPPORTED"
+    }
+  ],
+  "evaluated_players": 126,
+  "publishedAt": "2026-12-06T08:11:49.908523+00:00",
+  "as_of": "2026-12-06T08:11:30Z",
+  "run_id": "2026-12-06.projected.e15319d42ec0c1b85cf80683",
+  "source_commit": "f4dbfa5dad73a5cbbe898b775edc55dbe748fba1",
+  "source_workflow_run_id": "47626505664",
   "trigger_event": "schedule",
-  "games_covered": 0,
+  "games_covered": 6,
   "games_scheduled": 6
 }
