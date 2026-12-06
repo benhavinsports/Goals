@@ -1,5 +1,9 @@
 name: Unrestricted G0-G10 live execution only
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/live-execution-request.json'
   workflow_dispatch:
   schedule:
     - cron: '15 * * * *'
