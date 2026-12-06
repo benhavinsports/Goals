@@ -14,30 +14,30 @@
       "mode": "projected",
       "confirmed": false,
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2026-12-06T17:13:35Z",
+      "published_at": "2026-12-06T17:28:19Z",
       "identity_source": "https://api-web.nhle.com/v1/roster/SEA/current",
-      "identity_published_at": "2026-12-06T17:13:35Z",
+      "identity_published_at": "2026-12-06T17:28:19Z",
       "projected_units": [
         "EV:F3",
         "PP:PP2"
       ],
       "projected_unit": "EV:F3",
       "unit_source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-      "unit_published_at": "2026-12-06T17:13:35Z",
+      "unit_published_at": "2026-12-06T17:28:20Z",
       "unit_source_by_unit": {
         "PP:PP2": "https://www.rotowire.com/hockey/nhl-lineups.php",
         "EV:F3": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
       },
       "unit_published_at_by_unit": {
-        "PP:PP2": "2026-12-06T17:13:35Z",
-        "EV:F3": "2026-12-06T17:13:35Z"
+        "PP:PP2": "2026-12-06T17:28:19Z",
+        "EV:F3": "2026-12-06T17:28:20Z"
       },
       "availability": "UNVERIFIED",
       "availability_source": null,
       "availability_published_at": null,
-      "shoots_source": "https://api-web.nhle.com/v1/player/8484241/landing",
-      "shoots_published_at": "2026-12-06T17:13:39Z",
-      "shoots_source_type": "NHL_PLAYER_LANDING",
+      "shoots_source": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+      "shoots_published_at": "2026-12-06T17:28:22Z",
+      "shoots_source_type": "NHL_STATS_REST_SKATER_BIOS",
       "routes": [
         {
           "action": "wrist",
@@ -92,15 +92,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020427/ev439.json",
               "highlight_url": "https://nhl.com/video/edm-sea-wood-scores-goal-against-devon-levi-6408999074112",
               "source": "https://www.nhl.com/news/edmonton-oilers-seattle-kraken-game-recap-november-28-2026",
-              "observed_at": "2026-12-06T17:13:22Z",
-              "published_at": "2026-12-06T17:13:29Z",
+              "observed_at": "2026-12-06T17:28:02Z",
+              "published_at": "2026-12-06T17:28:11Z",
               "finishingAction": "wrist",
               "goalieTarget": "blocker_side",
               "annotation_source": "https://www.nhl.com/news/edmonton-oilers-seattle-kraken-game-recap-november-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020427/play-by-play",
               "shooterHandedness": "R",
-              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8484241/landing",
-              "shooterHandednessPublishedAt": "2026-12-06T17:13:39Z"
+              "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+              "shooterHandednessPublishedAt": "2026-12-06T17:28:22Z"
             }
           ],
           "goalie_goals": [
@@ -133,15 +133,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020413/ev409.json",
               "highlight_url": "https://nhl.com/video/pit-buf-lizotte-scores-goal-against-ukko-pekka-luukkonen-6408973047112",
               "source": "https://www.nhl.com/news/pittsburgh-penguins-buffalo-sabres-game-recap-november-27-2026",
-              "observed_at": "2026-12-06T17:13:22Z",
-              "published_at": "2026-12-06T17:13:31Z",
+              "observed_at": "2026-12-06T17:28:03Z",
+              "published_at": "2026-12-06T17:28:14Z",
               "finishingAction": "wrist",
               "goalieTarget": "blocker_side",
               "annotation_source": "https://www.nhl.com/news/pittsburgh-penguins-buffalo-sabres-game-recap-november-27-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020413/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481481/landing",
-              "shooterHandednessPublishedAt": "2026-12-06T17:13:38Z"
+              "shooterHandednessPublishedAt": "2026-12-06T17:28:26Z"
             }
           ],
           "defense_goals": [],
@@ -202,15 +202,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020427/ev439.json",
               "highlight_url": "https://nhl.com/video/edm-sea-wood-scores-goal-against-devon-levi-6408999074112",
               "source": "https://www.nhl.com/news/edmonton-oilers-seattle-kraken-game-recap-november-28-2026",
-              "observed_at": "2026-12-06T17:13:22Z",
-              "published_at": "2026-12-06T17:13:29Z",
+              "observed_at": "2026-12-06T17:28:02Z",
+              "published_at": "2026-12-06T17:28:11Z",
               "finishingAction": "wrist",
               "goalieTarget": "blocker_side",
               "annotation_source": "https://www.nhl.com/news/edmonton-oilers-seattle-kraken-game-recap-november-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020427/play-by-play",
               "shooterHandedness": "R",
-              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8484241/landing",
-              "shooterHandednessPublishedAt": "2026-12-06T17:13:39Z"
+              "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+              "shooterHandednessPublishedAt": "2026-12-06T17:28:22Z"
             }
           ],
           "goalie_goals": [
@@ -243,15 +243,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020413/ev409.json",
               "highlight_url": "https://nhl.com/video/pit-buf-lizotte-scores-goal-against-ukko-pekka-luukkonen-6408973047112",
               "source": "https://www.nhl.com/news/pittsburgh-penguins-buffalo-sabres-game-recap-november-27-2026",
-              "observed_at": "2026-12-06T17:13:22Z",
-              "published_at": "2026-12-06T17:13:31Z",
+              "observed_at": "2026-12-06T17:28:03Z",
+              "published_at": "2026-12-06T17:28:14Z",
               "finishingAction": "wrist",
               "goalieTarget": "blocker_side",
               "annotation_source": "https://www.nhl.com/news/pittsburgh-penguins-buffalo-sabres-game-recap-november-27-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020413/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481481/landing",
-              "shooterHandednessPublishedAt": "2026-12-06T17:13:38Z"
+              "shooterHandednessPublishedAt": "2026-12-06T17:28:26Z"
             }
           ],
           "defense_goals": [],
@@ -285,15 +285,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020427/ev439.json",
               "highlight_url": "https://nhl.com/video/edm-sea-wood-scores-goal-against-devon-levi-6408999074112",
               "source": "https://www.nhl.com/news/edmonton-oilers-seattle-kraken-game-recap-november-28-2026",
-              "observed_at": "2026-12-06T17:13:22Z",
-              "published_at": "2026-12-06T17:13:29Z",
+              "observed_at": "2026-12-06T17:28:02Z",
+              "published_at": "2026-12-06T17:28:11Z",
               "finishingAction": "wrist",
               "goalieTarget": "blocker_side",
               "annotation_source": "https://www.nhl.com/news/edmonton-oilers-seattle-kraken-game-recap-november-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020427/play-by-play",
               "shooterHandedness": "R",
-              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8484241/landing",
-              "shooterHandednessPublishedAt": "2026-12-06T17:13:39Z"
+              "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+              "shooterHandednessPublishedAt": "2026-12-06T17:28:22Z"
             }
           ]
         }
@@ -312,26 +312,26 @@
       "mode": "projected",
       "confirmed": false,
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2026-12-06T17:13:35Z",
+      "published_at": "2026-12-06T17:28:19Z",
       "identity_source": "https://api-web.nhle.com/v1/roster/PIT/current",
-      "identity_published_at": "2026-12-06T17:13:35Z",
+      "identity_published_at": "2026-12-06T17:28:19Z",
       "projected_units": [
         "PP:PP1"
       ],
       "projected_unit": "PP:PP1",
       "unit_source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "unit_published_at": "2026-12-06T17:13:35Z",
+      "unit_published_at": "2026-12-06T17:28:19Z",
       "unit_source_by_unit": {
         "PP:PP1": "https://www.rotowire.com/hockey/nhl-lineups.php"
       },
       "unit_published_at_by_unit": {
-        "PP:PP1": "2026-12-06T17:13:35Z"
+        "PP:PP1": "2026-12-06T17:28:19Z"
       },
       "availability": "UNVERIFIED",
       "availability_source": null,
       "availability_published_at": null,
       "shoots_source": "https://api-web.nhle.com/v1/player/8471215/landing",
-      "shoots_published_at": "2026-12-06T17:13:36Z",
+      "shoots_published_at": "2026-12-06T17:28:22Z",
       "shoots_source_type": "NHL_PLAYER_LANDING",
       "routes": [
         {
@@ -384,15 +384,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020432/ev104.json",
               "highlight_url": "https://nhl.com/video/cbj-pit-malkin-scores-goal-against-cam-talbot-6409064396112",
               "source": "https://www.nhl.com/news/columbus-blue-jackets-pittsburgh-penguins-game-recap-november-30-2026",
-              "observed_at": "2026-12-06T17:13:21Z",
-              "published_at": "2026-12-06T17:13:26Z",
+              "observed_at": "2026-12-06T17:28:02Z",
+              "published_at": "2026-12-06T17:28:09Z",
               "finishingAction": "wrist",
               "goalieTarget": "five_hole",
               "annotation_source": "https://www.nhl.com/news/columbus-blue-jackets-pittsburgh-penguins-game-recap-november-30-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020432/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8471215/landing",
-              "shooterHandednessPublishedAt": "2026-12-06T17:13:36Z"
+              "shooterHandednessPublishedAt": "2026-12-06T17:28:22Z"
             }
           ],
           "goalie_goals": [],
@@ -414,26 +414,26 @@
       "mode": "projected",
       "confirmed": false,
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2026-12-06T17:13:35Z",
+      "published_at": "2026-12-06T17:28:19Z",
       "identity_source": "https://api-web.nhle.com/v1/roster/CHI/current",
-      "identity_published_at": "2026-12-06T17:13:35Z",
+      "identity_published_at": "2026-12-06T17:28:19Z",
       "projected_units": [
         "PP:PP2"
       ],
       "projected_unit": "PP:PP2",
       "unit_source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "unit_published_at": "2026-12-06T17:13:35Z",
+      "unit_published_at": "2026-12-06T17:28:19Z",
       "unit_source_by_unit": {
         "PP:PP2": "https://www.rotowire.com/hockey/nhl-lineups.php"
       },
       "unit_published_at_by_unit": {
-        "PP:PP2": "2026-12-06T17:13:35Z"
+        "PP:PP2": "2026-12-06T17:28:19Z"
       },
       "availability": "UNVERIFIED",
       "availability_source": null,
       "availability_published_at": null,
       "shoots_source": "https://api-web.nhle.com/v1/player/8478233/landing",
-      "shoots_published_at": "2026-12-06T17:13:37Z",
+      "shoots_published_at": "2026-12-06T17:28:24Z",
       "shoots_source_type": "NHL_PLAYER_LANDING",
       "routes": [
         {
@@ -490,15 +490,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020411/ev110.json",
               "highlight_url": "https://nhl.com/video/nyr-chi-mangiapane-scores-ppg-against-dylan-garand-6408968950112",
               "source": "https://www.nhl.com/news/new-york-rangers-chicago-blackhawks-game-recap-november-27-2026",
-              "observed_at": "2026-12-06T17:13:22Z",
-              "published_at": "2026-12-06T17:13:30Z",
+              "observed_at": "2026-12-06T17:28:03Z",
+              "published_at": "2026-12-06T17:28:13Z",
               "finishingAction": "snap",
               "goalieTarget": "blocker_side",
               "annotation_source": "https://www.nhl.com/news/new-york-rangers-chicago-blackhawks-game-recap-november-27-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020411/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478233/landing",
-              "shooterHandednessPublishedAt": "2026-12-06T17:13:37Z"
+              "shooterHandednessPublishedAt": "2026-12-06T17:28:24Z"
             }
           ],
           "goalie_goals": [],
@@ -532,15 +532,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020411/ev110.json",
               "highlight_url": "https://nhl.com/video/nyr-chi-mangiapane-scores-ppg-against-dylan-garand-6408968950112",
               "source": "https://www.nhl.com/news/new-york-rangers-chicago-blackhawks-game-recap-november-27-2026",
-              "observed_at": "2026-12-06T17:13:22Z",
-              "published_at": "2026-12-06T17:13:30Z",
+              "observed_at": "2026-12-06T17:28:03Z",
+              "published_at": "2026-12-06T17:28:13Z",
               "finishingAction": "snap",
               "goalieTarget": "blocker_side",
               "annotation_source": "https://www.nhl.com/news/new-york-rangers-chicago-blackhawks-game-recap-november-27-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020411/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478233/landing",
-              "shooterHandednessPublishedAt": "2026-12-06T17:13:37Z"
+              "shooterHandednessPublishedAt": "2026-12-06T17:28:24Z"
             }
           ]
         }
@@ -660,11 +660,11 @@
     }
   ],
   "evaluated_players": 125,
-  "publishedAt": "2026-12-06T17:13:56.827770+00:00",
-  "as_of": "2026-12-06T17:13:40Z",
-  "run_id": "2026-12-06.projected.51c27279bdad969c03128375",
-  "source_commit": "79aacfdad95a4e413a4dfeda81a862f68d61f5e5",
-  "source_workflow_run_id": "47677750310",
+  "publishedAt": "2026-12-06T17:28:54.126672+00:00",
+  "as_of": "2026-12-06T17:28:28Z",
+  "run_id": "2026-12-06.projected.7ed45fb54fa63e138c865ec0",
+  "source_commit": "42e3d531371cac06c5d9fc26c6a867ff2a2533f0",
+  "source_workflow_run_id": "47679233682",
   "trigger_event": "schedule",
   "games_covered": 6,
   "games_scheduled": 6
