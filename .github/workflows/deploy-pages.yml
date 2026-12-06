@@ -94,13 +94,13 @@ jobs:
                   for p in result['evaluated']
                   if (str(p['game_id']),str(p['player_id'])) in supported
               ]
-              # Do not call defeated or shared candidates game survivors.
-              # This is a display projection, never an additional selection gate.
-              by_game = {}
-              for p in result['candidate_pool']:
-                  if (str(p['game_id']),str(p['player_id'])) in selected:
-                      by_game.setdefault(str(p['game_id']), []).append(p)
-              result['survivors'] = [group[0] for group in by_game.values() if len(group) == 1]
+              # Use the solver's own distinct matchup decisions, not Core membership.
+              matchup_ids = {tuple(map(str, key)) for key in result.get('matchup_survivors', [])}
+              result['survivors'] = [
+                  dict(p, status='MATCHUP SURVIVOR')
+                  for p in result['candidate_pool']
+                  if (str(p['game_id']),str(p['player_id'])) in matchup_ids
+              ]
               # Persist observed research separately from any issued Core.
               if (result.get('engine') == 'unrestricted-g0-g10'
                       and result.get('run_id') and result.get('input_sha256')

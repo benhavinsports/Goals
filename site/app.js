@@ -504,7 +504,7 @@ function renderPool(){
  for(const [key,group] of groups){
    const p=el("div","notice"), first=group[0], winner=byGame.get(key);
    p.appendChild(el("strong","",first.team&&first.opponent?first.team+" vs "+first.opponent:first.matchup||"Game "+key));
-   if(winner){p.appendChild(el("p","",winner.player));p.appendChild(el("p","","Sole G9-selected recipient in this matchup"+(report.verified?"":" · research only")));}
+   if(winner){p.appendChild(el("p","",winner.player));p.appendChild(el("p","","G9 matchup survivor"+(report.verified?"":" · research only")));}
    else{p.appendChild(el("p","","No unique game survivor recorded."));}
    const detail=document.createElement("details");detail.appendChild(el("summary","",group.length+" G9 research candidate"+(group.length===1?"":"s")));
    for(const r of group){detail.appendChild(el("p","",(r.player||r.name||"Unnamed player")+" · "+(r.status||"G9 supported")));}

@@ -435,7 +435,9 @@ class GateRunnerTests(unittest.TestCase):
         g9 = out["gate_trace"]["G9"]["records"]
         self.assertTrue(any(set(tuple(x) for x in row.get("defeated_challengers", [])) ==
                             {("2", "p2"), ("3", "p3")} for row in g9))
-        self.assertTrue(any(x["gate"] == "G9" and "incomparable" in x["reason"]
+        self.assertEqual(out["collective_frontier"], [["0", "p0"], ["1", "p1"]])
+        self.assertEqual(out["matchup_survivors"], [["0", "p0"], ["1", "p1"], ["2", "p2"], ["3", "p3"]])
+        self.assertTrue(any(x["gate"] == "G9" and "fewer than three recipients" in x["reason"]
                             for x in out["missing_evidence"]))
 
     def test_g9_keeps_both_supported_shared_finishers_without_forcing_a_cutoff(self):
@@ -453,6 +455,7 @@ class GateRunnerTests(unittest.TestCase):
         shared = {p["player_id"] for p in profiles if p["routes"] and
                   p["routes"][0]["current_role_status"] == "shared_finishing_role"}
         self.assertEqual(shared, {"p0", "challenger"})
+        self.assertFalse(any(x[0] == "0" for x in out["matchup_survivors"]))
         self.assertTrue(any(x["gate"] == "G9" and "incomparable" in x["reason"]
                             for x in out["missing_evidence"]))
 
