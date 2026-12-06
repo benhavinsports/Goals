@@ -2,8 +2,1238 @@
   "date": "2026-12-05",
   "engine": "unrestricted-g0-g10",
   "stage": "projected",
-  "verified": false,
-  "core": [],
+  "verified": true,
+  "core": [
+    {
+      "game_id": "2026020474",
+      "team": "LAK",
+      "player_id": "8479675",
+      "player": "Trevor Moore",
+      "goalie": "8478872",
+      "shoots": "L",
+      "mode": "projected",
+      "confirmed": false,
+      "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "published_at": "2026-12-06T00:32:11Z",
+      "identity_source": "https://api-web.nhle.com/v1/roster/LAK/current",
+      "identity_published_at": "2026-12-06T00:32:11Z",
+      "projected_units": [
+        "EV:F3",
+        "PP:PP2"
+      ],
+      "projected_unit": "EV:F3",
+      "unit_source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
+      "unit_published_at": "2026-12-06T00:32:12Z",
+      "unit_source_by_unit": {
+        "PP:PP2": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "EV:F3": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
+      },
+      "unit_published_at_by_unit": {
+        "PP:PP2": "2026-12-06T00:32:11Z",
+        "EV:F3": "2026-12-06T00:32:12Z"
+      },
+      "availability": "UNVERIFIED",
+      "availability_source": null,
+      "availability_published_at": null,
+      "shoots_source": "https://api-web.nhle.com/v1/player/8479675/landing",
+      "shoots_published_at": "2026-12-06T00:32:20Z",
+      "shoots_source_type": "NHL_PLAYER_LANDING",
+      "routes": [
+        {
+          "action": "snap",
+          "target": "glove_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": true,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": true,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "EV:F3",
+          "source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8475287"
+          ],
+          "finishing_player_ids": [
+            "8479675"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020379",
+              "eventId": 737,
+              "date": "2026-11-23",
+              "shooterId": 8479675,
+              "ownerTeamId": 26,
+              "scorer_last_name": "Moore",
+              "againstTeamId": "MTL",
+              "againstOfficialTeamId": 8,
+              "goalieId": 8482487,
+              "emptyNet": false,
+              "assist1PlayerId": 8475287,
+              "assist2PlayerId": 8476469,
+              "assistIds": [
+                8475287,
+                8476469
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                -57,
+                -18
+              ],
+              "period": 2,
+              "time_in_period": "14:57",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020379/ev737.json",
+              "highlight_url": "https://nhl.com/video/lak-mtl-moore-scores-goal-against-jakub-dobes-6408794332112",
+              "source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "published_at": "2026-12-06T00:32:07Z",
+              "finishingAction": "snap",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020379/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8479675/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:20Z"
+            }
+          ],
+          "goalie_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020447",
+              "eventId": 531,
+              "date": "2026-12-02",
+              "shooterId": 8476392,
+              "ownerTeamId": 52,
+              "scorer_last_name": "Lowry",
+              "againstTeamId": "UTA",
+              "againstOfficialTeamId": 68,
+              "goalieId": 8478872,
+              "emptyNet": false,
+              "assist1PlayerId": 8480113,
+              "assist2PlayerId": null,
+              "assistIds": [
+                8480113
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                70,
+                -18
+              ],
+              "period": 2,
+              "time_in_period": "03:52",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020447/ev531.json",
+              "highlight_url": "https://nhl.com/video/wpg-uta-lowry-scores-goal-against-karel-vejmelka-6409191552112",
+              "source": "https://www.nhl.com/news/winnipeg-jets-utah-mammoth-game-recap-december-2-2026",
+              "observed_at": "2026-12-06T00:31:54Z",
+              "published_at": "2026-12-06T00:31:59Z",
+              "finishingAction": "snap",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/winnipeg-jets-utah-mammoth-game-recap-december-2-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020447/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8476392/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:18Z"
+            }
+          ],
+          "defense_goals": [],
+          "creation_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020379",
+              "eventId": 737,
+              "date": "2026-11-23",
+              "shooterId": 8479675,
+              "ownerTeamId": 26,
+              "scorer_last_name": "Moore",
+              "againstTeamId": "MTL",
+              "againstOfficialTeamId": 8,
+              "goalieId": 8482487,
+              "emptyNet": false,
+              "assist1PlayerId": 8475287,
+              "assist2PlayerId": 8476469,
+              "assistIds": [
+                8475287,
+                8476469
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                -57,
+                -18
+              ],
+              "period": 2,
+              "time_in_period": "14:57",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020379/ev737.json",
+              "highlight_url": "https://nhl.com/video/lak-mtl-moore-scores-goal-against-jakub-dobes-6408794332112",
+              "source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "published_at": "2026-12-06T00:32:07Z",
+              "finishingAction": "snap",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020379/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8479675/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:20Z"
+            }
+          ]
+        },
+        {
+          "action": "snap",
+          "target": "glove_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": true,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": true,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "PP:PP2",
+          "source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8475287"
+          ],
+          "finishing_player_ids": [
+            "8479675"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020379",
+              "eventId": 737,
+              "date": "2026-11-23",
+              "shooterId": 8479675,
+              "ownerTeamId": 26,
+              "scorer_last_name": "Moore",
+              "againstTeamId": "MTL",
+              "againstOfficialTeamId": 8,
+              "goalieId": 8482487,
+              "emptyNet": false,
+              "assist1PlayerId": 8475287,
+              "assist2PlayerId": 8476469,
+              "assistIds": [
+                8475287,
+                8476469
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                -57,
+                -18
+              ],
+              "period": 2,
+              "time_in_period": "14:57",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020379/ev737.json",
+              "highlight_url": "https://nhl.com/video/lak-mtl-moore-scores-goal-against-jakub-dobes-6408794332112",
+              "source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "published_at": "2026-12-06T00:32:07Z",
+              "finishingAction": "snap",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020379/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8479675/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:20Z"
+            }
+          ],
+          "goalie_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020447",
+              "eventId": 531,
+              "date": "2026-12-02",
+              "shooterId": 8476392,
+              "ownerTeamId": 52,
+              "scorer_last_name": "Lowry",
+              "againstTeamId": "UTA",
+              "againstOfficialTeamId": 68,
+              "goalieId": 8478872,
+              "emptyNet": false,
+              "assist1PlayerId": 8480113,
+              "assist2PlayerId": null,
+              "assistIds": [
+                8480113
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                70,
+                -18
+              ],
+              "period": 2,
+              "time_in_period": "03:52",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020447/ev531.json",
+              "highlight_url": "https://nhl.com/video/wpg-uta-lowry-scores-goal-against-karel-vejmelka-6409191552112",
+              "source": "https://www.nhl.com/news/winnipeg-jets-utah-mammoth-game-recap-december-2-2026",
+              "observed_at": "2026-12-06T00:31:54Z",
+              "published_at": "2026-12-06T00:31:59Z",
+              "finishingAction": "snap",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/winnipeg-jets-utah-mammoth-game-recap-december-2-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020447/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8476392/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:18Z"
+            }
+          ],
+          "defense_goals": [],
+          "creation_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020379",
+              "eventId": 737,
+              "date": "2026-11-23",
+              "shooterId": 8479675,
+              "ownerTeamId": 26,
+              "scorer_last_name": "Moore",
+              "againstTeamId": "MTL",
+              "againstOfficialTeamId": 8,
+              "goalieId": 8482487,
+              "emptyNet": false,
+              "assist1PlayerId": 8475287,
+              "assist2PlayerId": 8476469,
+              "assistIds": [
+                8475287,
+                8476469
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                -57,
+                -18
+              ],
+              "period": 2,
+              "time_in_period": "14:57",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020379/ev737.json",
+              "highlight_url": "https://nhl.com/video/lak-mtl-moore-scores-goal-against-jakub-dobes-6408794332112",
+              "source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "published_at": "2026-12-06T00:32:07Z",
+              "finishingAction": "snap",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020379/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8479675/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:20Z"
+            }
+          ]
+        }
+      ],
+      "opponent": "UTA",
+      "start_utc": "2026-12-06T03:00:00Z",
+      "pool_complete": true
+    },
+    {
+      "game_id": "2026020472",
+      "team": "WPG",
+      "player_id": "8476460",
+      "player": "Mark Scheifele",
+      "goalie": "8479394",
+      "shoots": "R",
+      "mode": "projected",
+      "confirmed": false,
+      "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "published_at": "2026-12-06T00:32:11Z",
+      "identity_source": "https://api-web.nhle.com/v1/roster/WPG/current",
+      "identity_published_at": "2026-12-06T00:32:11Z",
+      "projected_units": [
+        "EV:F1",
+        "PP:PP1"
+      ],
+      "projected_unit": "EV:F1",
+      "unit_source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
+      "unit_published_at": "2026-12-06T00:32:12Z",
+      "unit_source_by_unit": {
+        "PP:PP1": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "EV:F1": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
+      },
+      "unit_published_at_by_unit": {
+        "PP:PP1": "2026-12-06T00:32:11Z",
+        "EV:F1": "2026-12-06T00:32:12Z"
+      },
+      "availability": "UNVERIFIED",
+      "availability_source": null,
+      "availability_published_at": null,
+      "shoots_source": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+      "shoots_published_at": "2026-12-06T00:32:17Z",
+      "shoots_source_type": "NHL_STATS_REST_SKATER_BIOS",
+      "routes": [
+        {
+          "action": "slap",
+          "target": "glove_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "facts": {
+            "finisher_history": false,
+            "goalie_concession": false,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": false,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "shared_finishing_role",
+          "unit": "PP:PP1",
+          "source": "https://www.nhl.com/news/winnipeg-jets-boston-bruins-game-recap-november-25-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8477504",
+            "8478398"
+          ],
+          "finishing_player_ids": [
+            "8476460",
+            "8477504",
+            "8478398"
+          ],
+          "scorer_goals": [],
+          "goalie_goals": [],
+          "defense_goals": [],
+          "creation_goals": []
+        },
+        {
+          "action": "deflection",
+          "target": "glove_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": true,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": true,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "shared_finishing_role",
+          "unit": "EV:F1",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8478398"
+          ],
+          "finishing_player_ids": [
+            "8476460",
+            "8478398"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020369",
+              "eventId": 703,
+              "date": "2026-11-21",
+              "shooterId": 8476460,
+              "ownerTeamId": 52,
+              "scorer_last_name": "Scheifele",
+              "againstTeamId": "VGK",
+              "againstOfficialTeamId": 54,
+              "goalieId": 8479394,
+              "emptyNet": false,
+              "assist1PlayerId": 8478398,
+              "assist2PlayerId": 8477504,
+              "assistIds": [
+                8478398,
+                8477504
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                77,
+                -3
+              ],
+              "period": 2,
+              "time_in_period": "14:36",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020369/ev703.json",
+              "highlight_url": "https://nhl.com/video/vgk-wpg-scheifele-scores-goal-against-carter-hart-6408720408112",
+              "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "published_at": "2026-12-06T00:32:10Z",
+              "finishingAction": "deflection",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020369/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:17Z"
+            }
+          ],
+          "goalie_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020385",
+              "eventId": 701,
+              "date": "2026-11-24",
+              "shooterId": 8482703,
+              "ownerTeamId": 22,
+              "scorer_last_name": "Dach",
+              "againstTeamId": "VGK",
+              "againstOfficialTeamId": 54,
+              "goalieId": 8479394,
+              "emptyNet": false,
+              "assist1PlayerId": 8480803,
+              "assist2PlayerId": 8478472,
+              "assistIds": [
+                8480803,
+                8478472
+              ],
+              "officialShotType": "tip-in",
+              "shot_origin_xy": [
+                -82,
+                3
+              ],
+              "period": 2,
+              "time_in_period": "03:03",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020385/ev701.json",
+              "highlight_url": "https://nhl.com/video/vgk-edm-dach-scores-goal-against-carter-hart-6408851594112",
+              "source": "https://www.nhl.com/news/vegas-golden-knights-edmonton-oilers-game-recap-november-24-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "official_deflection": "tip-in",
+              "published_at": "2026-12-06T00:32:07Z",
+              "finishingAction": "deflection",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/vegas-golden-knights-edmonton-oilers-game-recap-november-24-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020385/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482703/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:23Z"
+            },
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020369",
+              "eventId": 703,
+              "date": "2026-11-21",
+              "shooterId": 8476460,
+              "ownerTeamId": 52,
+              "scorer_last_name": "Scheifele",
+              "againstTeamId": "VGK",
+              "againstOfficialTeamId": 54,
+              "goalieId": 8479394,
+              "emptyNet": false,
+              "assist1PlayerId": 8478398,
+              "assist2PlayerId": 8477504,
+              "assistIds": [
+                8478398,
+                8477504
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                77,
+                -3
+              ],
+              "period": 2,
+              "time_in_period": "14:36",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020369/ev703.json",
+              "highlight_url": "https://nhl.com/video/vgk-wpg-scheifele-scores-goal-against-carter-hart-6408720408112",
+              "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "published_at": "2026-12-06T00:32:10Z",
+              "finishingAction": "deflection",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020369/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:17Z"
+            }
+          ],
+          "defense_goals": [],
+          "creation_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020369",
+              "eventId": 703,
+              "date": "2026-11-21",
+              "shooterId": 8476460,
+              "ownerTeamId": 52,
+              "scorer_last_name": "Scheifele",
+              "againstTeamId": "VGK",
+              "againstOfficialTeamId": 54,
+              "goalieId": 8479394,
+              "emptyNet": false,
+              "assist1PlayerId": 8478398,
+              "assist2PlayerId": 8477504,
+              "assistIds": [
+                8478398,
+                8477504
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                77,
+                -3
+              ],
+              "period": 2,
+              "time_in_period": "14:36",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020369/ev703.json",
+              "highlight_url": "https://nhl.com/video/vgk-wpg-scheifele-scores-goal-against-carter-hart-6408720408112",
+              "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "published_at": "2026-12-06T00:32:10Z",
+              "finishingAction": "deflection",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020369/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:17Z"
+            }
+          ]
+        },
+        {
+          "action": "deflection",
+          "target": "glove_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": true,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": true,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "shared_finishing_role",
+          "unit": "PP:PP1",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8477504",
+            "8478398"
+          ],
+          "finishing_player_ids": [
+            "8476460",
+            "8477504",
+            "8478398"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020369",
+              "eventId": 703,
+              "date": "2026-11-21",
+              "shooterId": 8476460,
+              "ownerTeamId": 52,
+              "scorer_last_name": "Scheifele",
+              "againstTeamId": "VGK",
+              "againstOfficialTeamId": 54,
+              "goalieId": 8479394,
+              "emptyNet": false,
+              "assist1PlayerId": 8478398,
+              "assist2PlayerId": 8477504,
+              "assistIds": [
+                8478398,
+                8477504
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                77,
+                -3
+              ],
+              "period": 2,
+              "time_in_period": "14:36",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020369/ev703.json",
+              "highlight_url": "https://nhl.com/video/vgk-wpg-scheifele-scores-goal-against-carter-hart-6408720408112",
+              "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "published_at": "2026-12-06T00:32:10Z",
+              "finishingAction": "deflection",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020369/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:17Z"
+            }
+          ],
+          "goalie_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020385",
+              "eventId": 701,
+              "date": "2026-11-24",
+              "shooterId": 8482703,
+              "ownerTeamId": 22,
+              "scorer_last_name": "Dach",
+              "againstTeamId": "VGK",
+              "againstOfficialTeamId": 54,
+              "goalieId": 8479394,
+              "emptyNet": false,
+              "assist1PlayerId": 8480803,
+              "assist2PlayerId": 8478472,
+              "assistIds": [
+                8480803,
+                8478472
+              ],
+              "officialShotType": "tip-in",
+              "shot_origin_xy": [
+                -82,
+                3
+              ],
+              "period": 2,
+              "time_in_period": "03:03",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020385/ev701.json",
+              "highlight_url": "https://nhl.com/video/vgk-edm-dach-scores-goal-against-carter-hart-6408851594112",
+              "source": "https://www.nhl.com/news/vegas-golden-knights-edmonton-oilers-game-recap-november-24-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "official_deflection": "tip-in",
+              "published_at": "2026-12-06T00:32:07Z",
+              "finishingAction": "deflection",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/vegas-golden-knights-edmonton-oilers-game-recap-november-24-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020385/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482703/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:23Z"
+            },
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020369",
+              "eventId": 703,
+              "date": "2026-11-21",
+              "shooterId": 8476460,
+              "ownerTeamId": 52,
+              "scorer_last_name": "Scheifele",
+              "againstTeamId": "VGK",
+              "againstOfficialTeamId": 54,
+              "goalieId": 8479394,
+              "emptyNet": false,
+              "assist1PlayerId": 8478398,
+              "assist2PlayerId": 8477504,
+              "assistIds": [
+                8478398,
+                8477504
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                77,
+                -3
+              ],
+              "period": 2,
+              "time_in_period": "14:36",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020369/ev703.json",
+              "highlight_url": "https://nhl.com/video/vgk-wpg-scheifele-scores-goal-against-carter-hart-6408720408112",
+              "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "published_at": "2026-12-06T00:32:10Z",
+              "finishingAction": "deflection",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020369/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:17Z"
+            }
+          ],
+          "defense_goals": [],
+          "creation_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020369",
+              "eventId": 703,
+              "date": "2026-11-21",
+              "shooterId": 8476460,
+              "ownerTeamId": 52,
+              "scorer_last_name": "Scheifele",
+              "againstTeamId": "VGK",
+              "againstOfficialTeamId": 54,
+              "goalieId": 8479394,
+              "emptyNet": false,
+              "assist1PlayerId": 8478398,
+              "assist2PlayerId": 8477504,
+              "assistIds": [
+                8478398,
+                8477504
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                77,
+                -3
+              ],
+              "period": 2,
+              "time_in_period": "14:36",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020369/ev703.json",
+              "highlight_url": "https://nhl.com/video/vgk-wpg-scheifele-scores-goal-against-carter-hart-6408720408112",
+              "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "published_at": "2026-12-06T00:32:10Z",
+              "finishingAction": "deflection",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020369/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:17Z"
+            }
+          ]
+        },
+        {
+          "action": "wrist",
+          "target": "glove_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "facts": {
+            "finisher_history": false,
+            "goalie_concession": true,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": false,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "shared_finishing_role",
+          "unit": "EV:F1",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+          "setup_status": "not_required",
+          "setup_player_ids": [],
+          "finishing_player_ids": [
+            "8476460",
+            "8478398"
+          ],
+          "scorer_goals": [],
+          "goalie_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020369",
+              "eventId": 823,
+              "date": "2026-11-21",
+              "shooterId": 8478398,
+              "ownerTeamId": 52,
+              "scorer_last_name": "Connor",
+              "againstTeamId": "VGK",
+              "againstOfficialTeamId": 54,
+              "goalieId": 8479394,
+              "emptyNet": false,
+              "assist1PlayerId": 8480145,
+              "assist2PlayerId": null,
+              "assistIds": [
+                8480145
+              ],
+              "officialShotType": "wrist",
+              "shot_origin_xy": [
+                -66,
+                13
+              ],
+              "period": 3,
+              "time_in_period": "04:05",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020369/ev823.json",
+              "highlight_url": "https://nhl.com/video/vgk-wpg-connor-scores-goal-against-carter-hart-6408719966112",
+              "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "published_at": "2026-12-06T00:32:10Z",
+              "finishingAction": "wrist",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020369/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478398/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:19Z"
+            }
+          ],
+          "defense_goals": [],
+          "creation_goals": []
+        },
+        {
+          "action": "wrist",
+          "target": "glove_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "facts": {
+            "finisher_history": false,
+            "goalie_concession": true,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": false,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "shared_finishing_role",
+          "unit": "PP:PP1",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+          "setup_status": "not_required",
+          "setup_player_ids": [],
+          "finishing_player_ids": [
+            "8476460",
+            "8477504",
+            "8478398"
+          ],
+          "scorer_goals": [],
+          "goalie_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020369",
+              "eventId": 823,
+              "date": "2026-11-21",
+              "shooterId": 8478398,
+              "ownerTeamId": 52,
+              "scorer_last_name": "Connor",
+              "againstTeamId": "VGK",
+              "againstOfficialTeamId": 54,
+              "goalieId": 8479394,
+              "emptyNet": false,
+              "assist1PlayerId": 8480145,
+              "assist2PlayerId": null,
+              "assistIds": [
+                8480145
+              ],
+              "officialShotType": "wrist",
+              "shot_origin_xy": [
+                -66,
+                13
+              ],
+              "period": 3,
+              "time_in_period": "04:05",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020369/ev823.json",
+              "highlight_url": "https://nhl.com/video/vgk-wpg-connor-scores-goal-against-carter-hart-6408719966112",
+              "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "observed_at": "2026-12-06T00:31:56Z",
+              "published_at": "2026-12-06T00:32:10Z",
+              "finishingAction": "wrist",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020369/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478398/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:19Z"
+            }
+          ],
+          "defense_goals": [],
+          "creation_goals": []
+        }
+      ],
+      "opponent": "VGK",
+      "start_utc": "2026-12-06T00:00:00Z",
+      "pool_complete": true
+    },
+    {
+      "game_id": "2026020467",
+      "team": "NJD",
+      "player_id": "8481721",
+      "player": "Arseny Gritsyuk",
+      "goalie": "8481668",
+      "shoots": "L",
+      "mode": "projected",
+      "confirmed": false,
+      "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "published_at": "2026-12-06T00:32:11Z",
+      "identity_source": "https://api-web.nhle.com/v1/roster/NJD/current",
+      "identity_published_at": "2026-12-06T00:32:11Z",
+      "projected_units": [
+        "PP:PP2"
+      ],
+      "projected_unit": "PP:PP2",
+      "unit_source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "unit_published_at": "2026-12-06T00:32:11Z",
+      "unit_source_by_unit": {
+        "PP:PP2": "https://www.rotowire.com/hockey/nhl-lineups.php"
+      },
+      "unit_published_at_by_unit": {
+        "PP:PP2": "2026-12-06T00:32:11Z"
+      },
+      "availability": "UNVERIFIED",
+      "availability_source": null,
+      "availability_published_at": null,
+      "shoots_source": "https://api-web.nhle.com/v1/player/8481721/landing",
+      "shoots_published_at": "2026-12-06T00:32:22Z",
+      "shoots_source_type": "NHL_PLAYER_LANDING",
+      "routes": [
+        {
+          "action": "snap",
+          "target": "blocker_side",
+          "creation": "",
+          "origin": "rush",
+          "breakdown": "",
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": false,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": true,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "PP:PP2",
+          "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8482146"
+          ],
+          "finishing_player_ids": [
+            "8481721"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020449",
+              "eventId": 537,
+              "date": "2026-12-03",
+              "shooterId": 8481721,
+              "ownerTeamId": 1,
+              "scorer_last_name": "Gritsyuk",
+              "againstTeamId": "OTT",
+              "againstOfficialTeamId": 9,
+              "goalieId": 8476999,
+              "emptyNet": false,
+              "assist1PlayerId": 8482146,
+              "assist2PlayerId": 8478399,
+              "assistIds": [
+                8482146,
+                8478399
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                61,
+                16
+              ],
+              "period": 2,
+              "time_in_period": "04:46",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020449/ev537.json",
+              "highlight_url": "https://nhl.com/video/njd-ott-gritsyuk-scores-goal-against-linus-ullmark-6409242491112",
+              "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+              "observed_at": "2026-12-06T00:31:54Z",
+              "published_at": "2026-12-06T00:31:57Z",
+              "opportunityOrigin": "rush",
+              "finishingAction": "snap",
+              "goalieTarget": "blocker_side",
+              "annotation_source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020449/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481721/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:22Z"
+            }
+          ],
+          "goalie_goals": [],
+          "defense_goals": [],
+          "creation_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020449",
+              "eventId": 537,
+              "date": "2026-12-03",
+              "shooterId": 8481721,
+              "ownerTeamId": 1,
+              "scorer_last_name": "Gritsyuk",
+              "againstTeamId": "OTT",
+              "againstOfficialTeamId": 9,
+              "goalieId": 8476999,
+              "emptyNet": false,
+              "assist1PlayerId": 8482146,
+              "assist2PlayerId": 8478399,
+              "assistIds": [
+                8482146,
+                8478399
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                61,
+                16
+              ],
+              "period": 2,
+              "time_in_period": "04:46",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020449/ev537.json",
+              "highlight_url": "https://nhl.com/video/njd-ott-gritsyuk-scores-goal-against-linus-ullmark-6409242491112",
+              "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+              "observed_at": "2026-12-06T00:31:54Z",
+              "published_at": "2026-12-06T00:31:57Z",
+              "opportunityOrigin": "rush",
+              "finishingAction": "snap",
+              "goalieTarget": "blocker_side",
+              "annotation_source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020449/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481721/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:22Z"
+            }
+          ]
+        }
+      ],
+      "opponent": "PIT",
+      "start_utc": "2026-12-05T20:00:00Z",
+      "pool_complete": true
+    },
+    {
+      "game_id": "2026020471",
+      "team": "CAR",
+      "player_id": "8482093",
+      "player": "Seth Jarvis",
+      "goalie": "8476932",
+      "shoots": "R",
+      "mode": "projected",
+      "confirmed": false,
+      "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "published_at": "2026-12-06T00:32:11Z",
+      "identity_source": "https://api-web.nhle.com/v1/roster/CAR/current",
+      "identity_published_at": "2026-12-06T00:32:11Z",
+      "projected_units": [
+        "PP:PP1"
+      ],
+      "projected_unit": "PP:PP1",
+      "unit_source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "unit_published_at": "2026-12-06T00:32:11Z",
+      "unit_source_by_unit": {
+        "PP:PP1": "https://www.rotowire.com/hockey/nhl-lineups.php"
+      },
+      "unit_published_at_by_unit": {
+        "PP:PP1": "2026-12-06T00:32:11Z"
+      },
+      "availability": "UNVERIFIED",
+      "availability_source": null,
+      "availability_published_at": null,
+      "shoots_source": "https://api-web.nhle.com/v1/player/8482093/landing",
+      "shoots_published_at": "2026-12-06T00:32:23Z",
+      "shoots_source_type": "NHL_PLAYER_LANDING",
+      "routes": [
+        {
+          "action": "snap",
+          "target": "glove_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": false,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": true,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "PP:PP1",
+          "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8475791",
+            "8482809"
+          ],
+          "finishing_player_ids": [
+            "8482093"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020453",
+              "eventId": 85,
+              "date": "2026-12-03",
+              "shooterId": 8482093,
+              "ownerTeamId": 12,
+              "scorer_last_name": "Jarvis",
+              "againstTeamId": "CBJ",
+              "againstOfficialTeamId": 29,
+              "goalieId": 8482982,
+              "emptyNet": false,
+              "assist1PlayerId": 8475791,
+              "assist2PlayerId": 8482809,
+              "assistIds": [
+                8475791,
+                8482809
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                -68,
+                -11
+              ],
+              "period": 1,
+              "time_in_period": "01:31",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020453/ev85.json",
+              "highlight_url": "https://nhl.com/video/cbj-car-jarvis-scores-ppg-against-jet-greaves-6409239298112",
+              "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+              "observed_at": "2026-12-06T00:31:54Z",
+              "published_at": "2026-12-06T00:31:57Z",
+              "finishingAction": "snap",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020453/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482093/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:23Z"
+            }
+          ],
+          "goalie_goals": [],
+          "defense_goals": [],
+          "creation_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020453",
+              "eventId": 85,
+              "date": "2026-12-03",
+              "shooterId": 8482093,
+              "ownerTeamId": 12,
+              "scorer_last_name": "Jarvis",
+              "againstTeamId": "CBJ",
+              "againstOfficialTeamId": 29,
+              "goalieId": 8482982,
+              "emptyNet": false,
+              "assist1PlayerId": 8475791,
+              "assist2PlayerId": 8482809,
+              "assistIds": [
+                8475791,
+                8482809
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                -68,
+                -11
+              ],
+              "period": 1,
+              "time_in_period": "01:31",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020453/ev85.json",
+              "highlight_url": "https://nhl.com/video/cbj-car-jarvis-scores-ppg-against-jet-greaves-6409239298112",
+              "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+              "observed_at": "2026-12-06T00:31:54Z",
+              "published_at": "2026-12-06T00:31:57Z",
+              "finishingAction": "snap",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020453/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482093/landing",
+              "shooterHandednessPublishedAt": "2026-12-06T00:32:23Z"
+            }
+          ]
+        }
+      ],
+      "opponent": "TOR",
+      "start_utc": "2026-12-06T00:00:00Z",
+      "pool_complete": true
+    }
+  ],
   "survivors": [
     {
       "game_id": "2026020467",
@@ -70,7 +1300,7 @@
       "player": "Alex DeBrincat",
       "team": "DET",
       "opponent": "BOS",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020464",
@@ -78,7 +1308,7 @@
       "player": "Emmitt Finnie",
       "team": "DET",
       "opponent": "BOS",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020464",
@@ -86,7 +1316,7 @@
       "player": "Lucas Raymond",
       "team": "DET",
       "opponent": "BOS",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020465",
@@ -94,7 +1324,7 @@
       "player": "Brady Tkachuk",
       "team": "FLA",
       "opponent": "MTL",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020465",
@@ -102,7 +1332,7 @@
       "player": "Carter Verhaeghe",
       "team": "FLA",
       "opponent": "MTL",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020465",
@@ -110,7 +1340,7 @@
       "player": "Aaron Ekblad",
       "team": "FLA",
       "opponent": "MTL",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020466",
@@ -118,7 +1348,7 @@
       "player": "Mavrik Bourque",
       "team": "NSH",
       "opponent": "CBJ",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020466",
@@ -126,7 +1356,7 @@
       "player": "Filip Forsberg",
       "team": "NSH",
       "opponent": "CBJ",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020466",
@@ -134,7 +1364,7 @@
       "player": "Nils Hoglander",
       "team": "NSH",
       "opponent": "CBJ",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020467",
@@ -142,7 +1372,7 @@
       "player": "Arseny Gritsyuk",
       "team": "NJD",
       "opponent": "PIT",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SELECTED"
     },
     {
       "game_id": "2026020468",
@@ -150,7 +1380,7 @@
       "player": "Matt Coronato",
       "team": "CGY",
       "opponent": "WSH",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020470",
@@ -158,7 +1388,7 @@
       "player": "Martin Necas",
       "team": "COL",
       "opponent": "NYR",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020470",
@@ -166,7 +1396,7 @@
       "player": "Brock Nelson",
       "team": "COL",
       "opponent": "NYR",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020470",
@@ -174,7 +1404,7 @@
       "player": "Jaden Schwartz",
       "team": "COL",
       "opponent": "NYR",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020470",
@@ -182,7 +1412,7 @@
       "player": "Devon Toews",
       "team": "COL",
       "opponent": "NYR",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020471",
@@ -190,7 +1420,7 @@
       "player": "Seth Jarvis",
       "team": "CAR",
       "opponent": "TOR",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SELECTED"
     },
     {
       "game_id": "2026020471",
@@ -198,7 +1428,7 @@
       "player": "Eric Robinson",
       "team": "CAR",
       "opponent": "TOR",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020472",
@@ -206,7 +1436,7 @@
       "player": "Morgan Barron",
       "team": "WPG",
       "opponent": "VGK",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020472",
@@ -214,7 +1444,7 @@
       "player": "Kyle Connor",
       "team": "WPG",
       "opponent": "VGK",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020472",
@@ -222,7 +1452,7 @@
       "player": "Adam Lowry",
       "team": "WPG",
       "opponent": "VGK",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020472",
@@ -230,7 +1460,7 @@
       "player": "Mark Scheifele",
       "team": "WPG",
       "opponent": "VGK",
-      "status": "G9 SUPPORTED"
+      "status": "G9 SELECTED"
     },
     {
       "game_id": "2026020472",
@@ -238,7 +1468,7 @@
       "player": "Josh Morrissey",
       "team": "WPG",
       "opponent": "VGK",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020473",
@@ -246,7 +1476,7 @@
       "player": "Matt Boldy",
       "team": "MIN",
       "opponent": "PHI",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020473",
@@ -254,7 +1484,7 @@
       "player": "Brock Faber",
       "team": "MIN",
       "opponent": "PHI",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020474",
@@ -262,7 +1492,7 @@
       "player": "Trevor Moore",
       "team": "LAK",
       "opponent": "UTA",
-      "status": "G9 SUPPORTED"
+      "status": "G9 SELECTED"
     },
     {
       "game_id": "2026020475",
@@ -270,7 +1500,7 @@
       "player": "Paul Cotter",
       "team": "VAN",
       "opponent": "DAL",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020475",
@@ -278,15 +1508,15 @@
       "player": "Marco Rossi",
       "team": "VAN",
       "opponent": "DAL",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 244,
-  "publishedAt": "2026-12-06T00:18:06.981834+00:00",
-  "as_of": "2026-12-06T00:17:45Z",
-  "run_id": "2026-12-05.projected.cf42382187995f110bf06b2e",
-  "source_commit": "b18c4570ba0fc562b39812d3eaaa505876d33693",
-  "source_workflow_run_id": "47586901862",
+  "evaluated_players": 243,
+  "publishedAt": "2026-12-06T00:32:47.866544+00:00",
+  "as_of": "2026-12-06T00:32:25Z",
+  "run_id": "2026-12-05.projected.812a229729cb8f550c442fd2",
+  "source_commit": "364e731ffcfbef388c813a3dd22335020b662f16",
+  "source_workflow_run_id": "47588204187",
   "trigger_event": "push",
   "games_covered": 12,
   "games_scheduled": 12
