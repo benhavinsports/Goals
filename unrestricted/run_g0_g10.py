@@ -309,14 +309,14 @@ def run(ledger, roster, date):
             gid = eid(game.get("game_id"))
             cutoff = utc_instant(game.get("start_utc"))
             if (not gid or ids[gid] != 1 or game.get("date") != date or not cutoff
-                    or as_of >= cutoff or not receipt(game, as_of)
+                    or (not ledger.get("whole_slate") and as_of >= cutoff) or not receipt(game, as_of)
                     or game.get("mode") != mode
                     or (mode == "confirmed" and game.get("confirmed") is not True)
                     or not game.get("home_team")
                     or not game.get("away_team") or game.get("home_team") == game.get("away_team")
                     or not game.get("home_goalie") or not game.get("away_goalie")
                     or game.get("home_goalie") == game.get("away_goalie")):
-                issue(0, "unverified or frozen scheduled game; full-slate target selection is incomplete", game_id=gid)
+                issue(0, "unverified scheduled game evidence", game_id=gid)
                 continue
             profiles = goalie_profiles_by_attack_side(game, goal_events)
             opponent_vulnerability = opponent_vulnerability_by_attack_side(game, goal_events)
@@ -567,23 +567,21 @@ def run(ledger, roster, date):
     comparison_records = []
     def compare_record(_gate, **row):
         comparison_records.append(row)
-    # G9 resolves the entire slate, not a subset of the scheduled games.
-    # Retain all collected evidence; G10 still assembles G9 exactly.
+    # Compare all available evidence; report slate coverage independently.
+    # G10 assembles G9 exactly without a time or coverage veto.
     full_slate = bool(expected_games) and set(expected_games) == complete_game_ids
     full_slate = full_slate and not any(x['gate'] in ('G0', 'G1') for x in blocking_errors)
     selected = (resolve_collectively(choices, candidate_routes, compare_record)
-                if full_slate and len(choices) >= 3 else [])
+                if len(choices) >= 3 else [])
     resolved = 3 <= len(selected) <= 4 and not duplicate_players
-    if not full_slate:
-        issue(9, "full scheduled attacking population required for collective resolution")
-    elif len(choices) < 3:
+    if len(choices) < 3:
         issue(9, "collective evidence currently identifies fewer than three distinct recipients",
               candidate_count=len(choices))
     elif not selected:
         issue(9, "collective evidence remains incomparable at the Core cutoff; no arbitrary cutoff applied",
               candidate_count=len(choices))
     record(9, evaluated=[[p["game_id"], p["player_id"]] for p in contenders],
-           complete_pool_games=sorted(complete_game_ids),
+           complete_pool_games=sorted(complete_game_ids), full_slate_coverage=full_slate,
            candidate_profiles=collective_profiles,
            supported=[[p["game_id"], p["player_id"]] for p in choices],
            selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
@@ -595,6 +593,8 @@ def run(ledger, roster, date):
            exact_G9_decisions_preserved=True)
     return {"date": date, "slate_date": date, "as_of": ledger.get("as_of"),
             "stage": mode, "mode": mode, "core": core,
+            "evaluation_window": "whole_slate" if ledger.get("whole_slate") else "pregame",
+            "pregame": bool(as_of and games and all(utc_instant(x.get("start_utc")) and as_of < utc_instant(x["start_utc"]) for x in games)),
             "games": [{"game_id": eid(g.get("game_id")), "start_utc": g.get("start_utc"),
                        "confirmed": mode == "confirmed" and g.get("confirmed") is True}
                       for g in games],

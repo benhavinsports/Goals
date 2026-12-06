@@ -93,6 +93,7 @@ def build_ledger(capture, evidence, mode):
         goals.append(goal)
     ledger = {
         "as_of": capture["observed_at"], "mode": mode,
+        "whole_slate": evidence.get("whole_slate") is True,
         "slate": {"game_ids": list(games_by_id), "date": slate_day,
                   "source": f"{NHL}/score/{slate_day}", "published_at": capture["observed_at"]},
         "games": [supported_games.get(k, dict(v, mode=mode, published_at=v["observed_at"],
@@ -435,7 +436,7 @@ def derive_projected_route_inputs(ledger, roster):
                     if not unit_source or not unit_at:
                         continue
                     published=max(instant(annotation_at),instant(unit_at))
-                    if published>=start or published>as_of:
+                    if published>as_of or (not ledger.get("whole_slate") and published>=start):
                         continue
                     add_role(gid,team,unit,pid,"finisher",unit_source,unit_at,goal_ref,annotation_source)
                     setup_ids=[]
@@ -568,10 +569,10 @@ def main():
         capture["projected_lineup_source"]="ORIGINAL_FROZEN_OFFICIAL_SOURCE_SNAPSHOT"
         capture["observed_at"]=utc_now()
     elif args.mode == "projected" and not args.evidence:
-        games, roster, issues = projected_games(capture)
+        games, roster, issues = projected_games(capture, whole_slate=True)
         capture["projected_lineup_errors"] = issues
         capture["observed_at"] = utc_now()
-        evidence = {"date":args.slate_date,"mode":args.mode,"games":games,"roster":roster}
+        evidence = {"date":args.slate_date,"mode":args.mode,"games":games,"roster":roster,"whole_slate":True}
     result = execute(capture, evidence, args.mode, args.input_snapshot_dir)
     encoded = json.dumps(result, indent=2) + "\n"
     if args.output:

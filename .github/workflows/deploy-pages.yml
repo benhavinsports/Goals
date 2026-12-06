@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'schedule' && github.event.workflow_run.head_repository.full_name == github.repository)
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch') && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -51,6 +51,7 @@ jobs:
         env:
           SOURCE_COMMIT: ${{ github.event.workflow_run.head_sha }}
           SOURCE_RUN: ${{ github.event.workflow_run.id }}
+          SOURCE_TRIGGER: ${{ github.event.workflow_run.event }}
         run: |
           python - <<'PY'
           import json, os
@@ -107,19 +108,21 @@ jobs:
                   progress = Path('unrestricted/progress') / (day + '.json')
                   progress.parent.mkdir(parents=True, exist_ok=True)
                   summary = {'date': day, 'engine': result['engine'], 'stage': result['stage'],
-                             'verified': False, 'core': [], 'survivors': result['survivors'],
+                             'verified': bool(valid), 'core': core, 'survivors': result['survivors'],
+                             'pregame': pregame,
                              'candidate_pool': result['candidate_pool'],
                              'evaluated_players': len(result.get('evaluated', [])),
                              'publishedAt': issued.isoformat(), 'as_of': result['as_of'],
                              'run_id': result['run_id'], 'source_commit': os.environ['SOURCE_COMMIT'],
                              'source_workflow_run_id': os.environ['SOURCE_RUN'],
-                             'trigger_event': 'schedule',
+                             'trigger_event': os.environ['SOURCE_TRIGGER'],
                              'games_covered': len(g0 & g1), 'games_scheduled': len(expected)}
                   prior = json.loads(progress.read_text()) if progress.exists() else {}
                   if (summary['games_covered'], summary['as_of']) >= (prior.get('games_covered', -1), prior.get('as_of', '')):
                       progress.write_text(json.dumps(summary, indent=2) + '\n')
-              if valid and pregame and not target.exists():
+              if valid and not target.exists():
                   result['verified'] = True
+                  result['pregame'] = pregame
                   result['publishedAt'] = issued.isoformat()
                   result['source_commit'] = os.environ['SOURCE_COMMIT']
                   result['source_workflow_run_id'] = os.environ['SOURCE_RUN']
@@ -158,12 +161,12 @@ jobs:
           def display(r):
               return {k:r[k] for k in ('date','engine','stage','verified','publishedAt',
                   'core','survivors','candidate_pool','evaluated_players','grade','run_id','source_commit',
-                  'source_workflow_run_id','games_covered','games_scheduled','as_of') if k in r}
+                  'source_workflow_run_id','games_covered','games_scheduled','as_of','pregame') if k in r}
           # A verified card wins for its own date; otherwise expose research, not a fabricated Core.
           entries = {r['date']: display(r) for r in cards}
           for p in Path('unrestricted/progress').glob('????-??-??.json'):
               r = json.loads(p.read_text())
-              if r.get('trigger_event') == 'schedule':
+              if r.get('trigger_event') in ('schedule','push','workflow_dispatch'):
                   entries.setdefault(r['date'], display(r))
           latest = entries[max(entries)] if entries else {}
           (out/'unrestricted-core.json').write_text(json.dumps(latest, indent=2)+'\n')

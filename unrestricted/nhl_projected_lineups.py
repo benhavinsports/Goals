@@ -338,7 +338,7 @@ def _game_lines(lines, game):
     return lines[start + 2:end]
 
 
-def projected_games(capture, fetch_html=official_recap, fetch_roster=official_json, observed_at=utc_now):
+def projected_games(capture, fetch_html=official_recap, fetch_roster=official_json, observed_at=utc_now, *, whole_slate=False):
     """Build projected NHL player pools from RotoWire; NHL feeds supply identity only."""
     slate_day = capture["date"]
     now = datetime.fromisoformat(observed_at().replace("Z", "+00:00"))
@@ -370,7 +370,7 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
     for game in capture["official_schedule"]:
         gid = str(game["game_id"])
         start = datetime.fromisoformat(game["start_utc"].replace("Z", "+00:00"))
-        if start <= now or game.get("game_state") not in {"FUT", "PRE"}:
+        if not whole_slate and (start <= now or game.get("game_state") not in {"FUT", "PRE"}):
             continue
         away, home = game["away_team"], game["home_team"]
         if away not in SLUGS or home not in SLUGS:

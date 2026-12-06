@@ -339,6 +339,11 @@ class GateRunnerTests(unittest.TestCase):
         later = copy.deepcopy(ledger)
         later["as_of"] = later["games"][0]["start_utc"]
         self.assertFalse(invoke(later, roster)["certified"])
+        later["whole_slate"] = True
+        live = invoke(later, roster)
+        self.assertEqual(len(live["gate_trace"]["G0"]["records"]), len(later["games"]))
+        self.assertEqual(len(live["core"]), 3)
+        self.assertFalse(live["pregame"])
         ledger["mode"] = "confirmed"
         self.assertFalse(invoke(ledger, roster)["certified"])
 

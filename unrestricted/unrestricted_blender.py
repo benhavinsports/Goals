@@ -116,9 +116,9 @@ def current_routes(ledger, roster, slate_date):
     for play in plays:
         cutoff = utc_instant(play.get("start_utc"))
         published = utc_instant(play.get("published_at"))
-        if not (cutoff and published and published < cutoff and play.get("source")):
+        if not (cutoff and published and play.get("source")) or (not ledger.get("whole_slate") and published >= cutoff):
             continue
-        if not as_of or published > as_of or as_of >= cutoff or play.get("date") != slate_date:
+        if not as_of or published > as_of or (not ledger.get("whole_slate") and as_of >= cutoff) or play.get("date") != slate_date:
             continue
         keys = ("game_id", "team", "unit")
         if any(not str(play.get(k) or "").strip() for k in keys):
