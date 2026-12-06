@@ -4,7 +4,64 @@
   "stage": "projected",
   "verified": false,
   "core": [],
-  "survivors": [],
+  "survivors": [
+    {
+      "game_id": "2026020467",
+      "player_id": "8481721",
+      "player": "Arseny Gritsyuk",
+      "team": "NJD",
+      "opponent": "PIT",
+      "status": "MATCHUP SURVIVOR"
+    },
+    {
+      "game_id": "2026020468",
+      "player_id": "8482679",
+      "player": "Matt Coronato",
+      "team": "CGY",
+      "opponent": "WSH",
+      "status": "MATCHUP SURVIVOR"
+    },
+    {
+      "game_id": "2026020471",
+      "player_id": "8482093",
+      "player": "Seth Jarvis",
+      "team": "CAR",
+      "opponent": "TOR",
+      "status": "MATCHUP SURVIVOR"
+    },
+    {
+      "game_id": "2026020472",
+      "player_id": "8476460",
+      "player": "Mark Scheifele",
+      "team": "WPG",
+      "opponent": "VGK",
+      "status": "MATCHUP SURVIVOR"
+    },
+    {
+      "game_id": "2026020473",
+      "player_id": "8481557",
+      "player": "Matt Boldy",
+      "team": "MIN",
+      "opponent": "PHI",
+      "status": "MATCHUP SURVIVOR"
+    },
+    {
+      "game_id": "2026020474",
+      "player_id": "8479675",
+      "player": "Trevor Moore",
+      "team": "LAK",
+      "opponent": "UTA",
+      "status": "MATCHUP SURVIVOR"
+    },
+    {
+      "game_id": "2026020475",
+      "player_id": "8482079",
+      "player": "Marco Rossi",
+      "team": "VAN",
+      "opponent": "DAL",
+      "status": "MATCHUP SURVIVOR"
+    }
+  ],
   "pregame": false,
   "candidate_pool": [
     {
@@ -225,11 +282,11 @@
     }
   ],
   "evaluated_players": 244,
-  "publishedAt": "2026-12-06T00:11:43.281114+00:00",
-  "as_of": "2026-12-06T00:11:22Z",
-  "run_id": "2026-12-05.projected.eb2976f0f441b1b2d470f7c5",
-  "source_commit": "ae084303913ccedac6f8ad18030b9534c40c1651",
-  "source_workflow_run_id": "47586351243",
+  "publishedAt": "2026-12-06T00:18:06.981834+00:00",
+  "as_of": "2026-12-06T00:17:45Z",
+  "run_id": "2026-12-05.projected.cf42382187995f110bf06b2e",
+  "source_commit": "b18c4570ba0fc562b39812d3eaaa505876d33693",
+  "source_workflow_run_id": "47586901862",
   "trigger_event": "push",
   "games_covered": 12,
   "games_scheduled": 12
