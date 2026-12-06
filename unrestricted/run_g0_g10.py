@@ -186,7 +186,7 @@ def evidence_axes(route):
     return axes
 
 
-def resolve_collectively(choices, established, record):
+def resolve_collectively(choices, established, record, *, whole_slate=False):
     """Choose a complete evidence frontier, never half of an unresolved boundary.
 
     A stronger profile must preserve every corroboration in the weaker player's
@@ -249,11 +249,51 @@ def resolve_collectively(choices, established, record):
     grouped = defaultdict(set)
     for pid in rivals:
         grouped[pid[0]].add(pid)
+    matchup_winners = []
     for gid, members in sorted(grouped.items()):
         frontier = sorted(pid for pid in members if not (rivals[pid] & members))
         record(9, matchup_game_id=gid, matchup_frontier=[list(pid) for pid in frontier],
                matchup_survivor=list(frontier[0]) if len(frontier) == 1 else None,
                matchup_candidates=[list(pid) for pid in sorted(members)])
+        if len(frontier) == 1:
+            matchup_winners.append(frontier[0])
+    if whole_slate:
+        # Cross-game comparison is a new decision, not an elimination of
+        # matchup ownership. Compare documented finishing mechanisms and
+        # their target goalie's concession, then the latest exact route
+        # witness when the direct evidence category is equal.
+        tiers = defaultdict(list)
+        route_witnesses = defaultdict(list)
+        for p, route, conclusion in established:
+            pid = key(p)
+            own = [e for e in route["scorer_goals"]
+                   if route_value(e, "goalieTarget") == route["target"]]
+            conceded = route["goalie_goals"]
+            if own or conceded:
+                direct = bool(own and conceded)
+                latest = max((str(e.get("date") or "") for e in own+conceded), default="")
+                route_witnesses[pid].append((direct, bool(own), latest))
+        for pid in matchup_winners:
+            witnesses = route_witnesses[pid]
+            if not witnesses:
+                continue
+            category = max(witnesses)
+            tiers[category].append(pid)
+            record(9, core_candidate=list(pid), direct_scorer_goalie_route=category[0],
+                   own_exact_net_entry=category[1], latest_route_witness_date=category[2])
+        selected = []
+        for category in sorted(tiers, reverse=True):
+            frontier = sorted(tiers[category])
+            if len(selected)+len(frontier)>4:
+                record(9, unresolved_boundary=[list(pid) for pid in frontier],
+                       already_selected=[list(pid) for pid in selected])
+                break
+            selected.extend(frontier)
+            record(9, selected_frontier=[list(pid) for pid in frontier],
+                   reason="matchup survivor comparison: exact scorer and opposing goalie route, then exact finishing witness date")
+            if len(selected)>=3:
+                break
+        return [by_id[pid] for pid in selected] if 3<=len(selected)<=4 else []
     remaining = set(rivals)
     selected = []
     while remaining:
@@ -581,7 +621,7 @@ def run(ledger, roster, date):
     # G10 assembles G9 exactly without a time or coverage veto.
     full_slate = bool(expected_games) and set(expected_games) == complete_game_ids
     full_slate = full_slate and not any(x['gate'] in ('G0', 'G1') for x in blocking_errors)
-    selected = (resolve_collectively(choices, candidate_routes, compare_record)
+    selected = (resolve_collectively(choices, candidate_routes, compare_record, whole_slate=ledger.get('whole_slate') is True)
                 if choices else [])
     matchup_survivors = [r["matchup_survivor"] for r in comparison_records
                          if r.get("matchup_survivor")]
@@ -604,7 +644,7 @@ def run(ledger, roster, date):
            matchup_survivors=matchup_survivors, collective_frontier=collective_frontier,
            selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
            resolved=resolved,
-           selection_policy="collective cumulative conclusions; unknown dimensions remain unknown; shared finishing roles retained; no weights, arbitrary rank cutoff, or game quota")
+           selection_policy=("matchup survivors; direct scorer-to-goalie route corroboration, then latest exact route witness; retain ties within four" if ledger.get("whole_slate") else "collective cumulative conclusions; unknown dimensions remain unknown; shared finishing roles retained; no weights, arbitrary rank cutoff, or game quota"))
     trace["G9"]["records"].extend(comparison_records)
     core = selected if resolved else []
     record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),

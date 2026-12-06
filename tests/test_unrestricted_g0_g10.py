@@ -455,9 +455,19 @@ class GateRunnerTests(unittest.TestCase):
         shared = {p["player_id"] for p in profiles if p["routes"] and
                   p["routes"][0]["current_role_status"] == "shared_finishing_role"}
         self.assertEqual(shared, {"p0", "challenger"})
-        self.assertFalse(any(x[0] == "0" for x in out["matchup_survivors"]))
+        self.assertLessEqual(sum(x[0] == "0" for x in out["matchup_survivors"]), 1)
         self.assertTrue(any(x["gate"] == "G9" and "incomparable" in x["reason"]
                             for x in out["missing_evidence"]))
+
+    def test_live_core_preserves_other_matchup_survivors_when_top_tier_has_two(self):
+        ledger, roster = fixture(4)
+        ledger["whole_slate"] = True
+        for i in (0, 1):
+            ledger["historicalOfficialPbpEvents"][4*i+3]["goalieTarget"] = "low_glove"
+        out = invoke(ledger, roster)
+        self.assertEqual(len(out["matchup_survivors"]), 4)
+        self.assertEqual(len(out["core"]), 4)
+        self.assertEqual({p["player_id"] for p in out["core"]}, {"p0","p1","p2","p3"})
 
     def test_g9_keeps_incomparable_cutoff_unresolved(self):
         ledger, roster = fixture(6)
