@@ -4,24 +4,97 @@
   "stage": "projected",
   "verified": false,
   "core": [],
-  "survivors": [
-    {
-      "game_id": "2026020474",
-      "player_id": "8479675",
-      "player": "Trevor Moore",
-      "team": "LAK",
-      "opponent": "UTA",
-      "status": "G9 SELECTED (UNCERTIFIED)"
-    }
-  ],
-  "evaluated_players": 144,
-  "as_of": "2026-12-05T23:09:26Z",
-  "run_id": "2026-12-05.projected.721692d280f9c9a94ac37f90",
-  "source_commit": "c911e9d9ba544090a1cf5bb0b2c01065e19f6ad0",
-  "source_workflow_run_id": "47580780059",
-  "games_covered": 7,
-  "games_scheduled": 12,
+  "survivors": [],
+  "pregame": false,
   "candidate_pool": [
+    {
+      "game_id": "2026020464",
+      "player_id": "8479337",
+      "player": "Alex DeBrincat",
+      "team": "DET",
+      "opponent": "BOS",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020464",
+      "player_id": "8484471",
+      "player": "Emmitt Finnie",
+      "team": "DET",
+      "opponent": "BOS",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020464",
+      "player_id": "8482078",
+      "player": "Lucas Raymond",
+      "team": "DET",
+      "opponent": "BOS",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020465",
+      "player_id": "8480801",
+      "player": "Brady Tkachuk",
+      "team": "FLA",
+      "opponent": "MTL",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020465",
+      "player_id": "8477409",
+      "player": "Carter Verhaeghe",
+      "team": "FLA",
+      "opponent": "MTL",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020465",
+      "player_id": "8477932",
+      "player": "Aaron Ekblad",
+      "team": "FLA",
+      "opponent": "MTL",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020466",
+      "player_id": "8482145",
+      "player": "Mavrik Bourque",
+      "team": "NSH",
+      "opponent": "CBJ",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020466",
+      "player_id": "8476887",
+      "player": "Filip Forsberg",
+      "team": "NSH",
+      "opponent": "CBJ",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020466",
+      "player_id": "8481535",
+      "player": "Nils Hoglander",
+      "team": "NSH",
+      "opponent": "CBJ",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020467",
+      "player_id": "8481721",
+      "player": "Arseny Gritsyuk",
+      "team": "NJD",
+      "opponent": "PIT",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020468",
+      "player_id": "8482679",
+      "player": "Matt Coronato",
+      "team": "CGY",
+      "opponent": "WSH",
+      "status": "DEFEATED IN G9"
+    },
     {
       "game_id": "2026020470",
       "player_id": "8480039",
@@ -72,42 +145,42 @@
     },
     {
       "game_id": "2026020472",
-      "player_id": "8484803",
-      "player": "Trevor Connelly",
-      "team": "VGK",
-      "opponent": "WPG",
+      "player_id": "8480289",
+      "player": "Morgan Barron",
+      "team": "WPG",
+      "opponent": "VGK",
       "status": "DEFEATED IN G9"
     },
     {
       "game_id": "2026020472",
-      "player_id": "8478403",
-      "player": "Jack Eichel",
-      "team": "VGK",
-      "opponent": "WPG",
-      "status": "G9 SELECTED (UNCERTIFIED)"
-    },
-    {
-      "game_id": "2026020472",
-      "player_id": "8479353",
-      "player": "Brett Howden",
-      "team": "VGK",
-      "opponent": "WPG",
+      "player_id": "8478398",
+      "player": "Kyle Connor",
+      "team": "WPG",
+      "opponent": "VGK",
       "status": "DEFEATED IN G9"
     },
     {
       "game_id": "2026020472",
-      "player_id": "8476448",
-      "player": "William Karlsson",
-      "team": "VGK",
-      "opponent": "WPG",
-      "status": "G9 SELECTED (UNCERTIFIED)"
+      "player_id": "8476392",
+      "player": "Adam Lowry",
+      "team": "WPG",
+      "opponent": "VGK",
+      "status": "DEFEATED IN G9"
     },
     {
       "game_id": "2026020472",
-      "player_id": "8477447",
-      "player": "Shea Theodore",
-      "team": "VGK",
-      "opponent": "WPG",
+      "player_id": "8476460",
+      "player": "Mark Scheifele",
+      "team": "WPG",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020472",
+      "player_id": "8477504",
+      "player": "Josh Morrissey",
+      "team": "WPG",
+      "opponent": "VGK",
       "status": "DEFEATED IN G9"
     },
     {
@@ -132,7 +205,7 @@
       "player": "Trevor Moore",
       "team": "LAK",
       "opponent": "UTA",
-      "status": "G9 SELECTED (UNCERTIFIED)"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020475",
@@ -150,5 +223,14 @@
       "opponent": "DAL",
       "status": "DEFEATED IN G9"
     }
-  ]
+  ],
+  "evaluated_players": 244,
+  "publishedAt": "2026-12-06T00:11:43.281114+00:00",
+  "as_of": "2026-12-06T00:11:22Z",
+  "run_id": "2026-12-05.projected.eb2976f0f441b1b2d470f7c5",
+  "source_commit": "ae084303913ccedac6f8ad18030b9534c40c1651",
+  "source_workflow_run_id": "47586351243",
+  "trigger_event": "push",
+  "games_covered": 12,
+  "games_scheduled": 12
 }
