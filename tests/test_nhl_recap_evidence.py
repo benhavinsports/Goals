@@ -55,6 +55,14 @@ class Recaps(unittest.TestCase):
                          ("rush", "beaten_to_net"))
         self.assertNotIn("goalieTarget", row)
 
+    def test_intercepted_pass_into_goal_is_recorded_for_defense_without_a_goalie_zone(self):
+        row, = parse("<p>Keller made it 2-1 at 9:49 of the first. "
+                     "Bailey intercepted Carter's pass behind the net and found Keller, "
+                     "who lifted the puck over the pad.</p>")
+        self.assertEqual(row["opportunityOrigin"], "turnover")
+        self.assertEqual(row["defensiveBreakdown"], "intercepted_pass")
+        self.assertNotIn("goalieTarget", row)
+
     def test_exact_dated_recap(self):
         self.assertTrue(recap_url(dict(away_team="WPG",home_team="UTA",date=G["date"])).endswith(
             "winnipeg-jets-utah-mammoth-game-recap-december-2-2026"))

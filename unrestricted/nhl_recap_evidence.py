@@ -40,6 +40,7 @@ ORIGINS = [
     ("rush", r"\b(?:odd[- ]man rush|(?:off|on) (?:the|a) rush|2[- ]on[- ]1|3[- ]on[- ]2)\b"),
 ]
 BREAKDOWNS = [
+    ("intercepted_pass", r"\bintercepted [a-z'.-]+(?: [a-z'.-]+){0,3}'s pass\b[^.!?]{0,45}\band (?:found|fed|sent|scored|beat)\b"),
     ("screen", r"\b(?:through a screen|past a [a-z' -]+ screen)\b"),
     ("missed_clear", r"\b(?:failed to clear|fanned on (?:his|the) clear)\b"),
     ("behind_coverage", r"\b(?:got|getting) behind\b"),
