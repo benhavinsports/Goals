@@ -455,8 +455,16 @@ class GateRunnerTests(unittest.TestCase):
         shared = {p["player_id"] for p in profiles if p["routes"] and
                   p["routes"][0]["current_role_status"] == "shared_finishing_role"}
         self.assertEqual(shared, {"p0", "challenger"})
-        self.assertLessEqual(sum(x[0] == "0" for x in out["matchup_survivors"]), 1)
-        self.assertTrue(any(x["gate"] == "G9" and "incomparable" in x["reason"]
+        records = out["gate_trace"]["G9"]["records"]
+        matchup = next(row for row in records if row.get("matchup_game_id") == "0")
+        self.assertIsNone(matchup["matchup_survivor"])
+        self.assertEqual(matchup["matchup_frontier"], [["0", "challenger"], ["0", "p0"]])
+        # Both tied teammates can still lose the slate-wide comparison.
+        # The local tie is not an incomparable slate-wide cutoff.
+        self.assertEqual(out["collective_frontier"], [["1", "p1"], ["2", "p2"]])
+        self.assertTrue(any(x["gate"] == "G9"
+                            and "fewer than three recipients" in x["reason"]
+                            and x.get("survivor_count") == 2
                             for x in out["missing_evidence"]))
 
     def test_live_core_preserves_other_matchup_survivors_when_top_tier_has_two(self):
