@@ -3,8 +3,648 @@
   "engine": "unrestricted-g0-g10",
   "stage": "projected",
   "verified": false,
-  "core": [],
+  "core": [
+    {
+      "game_id": "2026020482",
+      "team": "COL",
+      "player_id": "8475754",
+      "player": "Brock Nelson",
+      "goalie": "8478009",
+      "shoots": "L",
+      "mode": "projected",
+      "confirmed": false,
+      "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "published_at": "2026-12-07T23:35:04Z",
+      "identity_source": "https://api-web.nhle.com/v1/roster/COL/current",
+      "identity_published_at": "2026-12-07T23:35:04Z",
+      "projected_units": [
+        "PP:PP2"
+      ],
+      "projected_unit": "PP:PP2",
+      "unit_source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "unit_published_at": "2026-12-07T23:35:04Z",
+      "unit_source_by_unit": {
+        "PP:PP2": "https://www.rotowire.com/hockey/nhl-lineups.php"
+      },
+      "unit_published_at_by_unit": {
+        "PP:PP2": "2026-12-07T23:35:04Z"
+      },
+      "availability": "UNVERIFIED",
+      "availability_source": null,
+      "availability_published_at": null,
+      "shoots_source": "https://api-web.nhle.com/v1/player/8475754/landing",
+      "shoots_published_at": "2026-12-07T23:35:07Z",
+      "shoots_source_type": "NHL_PLAYER_LANDING",
+      "routes": [
+        {
+          "action": "snap",
+          "target": "glove_side",
+          "creation": "",
+          "origin": "turnover",
+          "breakdown": "",
+          "opponent_breakdowns": [],
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": true,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": true,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "PP:PP2",
+          "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-recap-november-28-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8486171"
+          ],
+          "finishing_player_ids": [
+            "8475754"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020425",
+              "eventId": 360,
+              "date": "2026-11-28",
+              "shooterId": 8475754,
+              "ownerTeamId": 21,
+              "scorer_last_name": "Nelson",
+              "againstTeamId": "SJS",
+              "againstOfficialTeamId": 28,
+              "goalieId": 8477968,
+              "emptyNet": false,
+              "assist1PlayerId": 8486171,
+              "assist2PlayerId": null,
+              "assistIds": [
+                8486171
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                -72,
+                2
+              ],
+              "period": 1,
+              "time_in_period": "11:48",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020425/ev360.json",
+              "highlight_url": "https://nhl.com/video/sjs-col-nelson-scores-goal-against-alex-nedeljkovic-6408997626112",
+              "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-recap-november-28-2026",
+              "observed_at": "2026-12-07T23:34:44Z",
+              "published_at": "2026-12-07T23:34:57Z",
+              "finishingAction": "snap",
+              "goalieTarget": "glove_side",
+              "opportunityOrigin": "turnover",
+              "annotation_source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-recap-november-28-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020425/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475754/landing",
+              "shooterHandednessPublishedAt": "2026-12-07T23:35:07Z"
+            }
+          ],
+          "goalie_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020381",
+              "eventId": 766,
+              "date": "2026-11-23",
+              "shooterId": 8475690,
+              "ownerTeamId": 10,
+              "scorer_last_name": "Tanev",
+              "againstTeamId": "NYI",
+              "againstOfficialTeamId": 2,
+              "goalieId": 8478009,
+              "emptyNet": false,
+              "assist1PlayerId": 8479318,
+              "assist2PlayerId": 8477426,
+              "assistIds": [
+                8479318,
+                8477426
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                -59,
+                12
+              ],
+              "period": 3,
+              "time_in_period": "03:52",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020381/ev766.json",
+              "highlight_url": "https://nhl.com/video/tor-nyi-tanev-scores-goal-against-ilya-sorokin-6408795142112",
+              "source": "https://www.nhl.com/news/toronto-maple-leafs-new-york-islanders-game-recap-november-23-2026",
+              "observed_at": "2026-12-07T23:34:46Z",
+              "published_at": "2026-12-07T23:35:02Z",
+              "finishingAction": "snap",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/toronto-maple-leafs-new-york-islanders-game-recap-november-23-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020381/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475690/landing",
+              "shooterHandednessPublishedAt": "2026-12-07T23:35:07Z"
+            }
+          ],
+          "defense_goals": [],
+          "creation_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020425",
+              "eventId": 360,
+              "date": "2026-11-28",
+              "shooterId": 8475754,
+              "ownerTeamId": 21,
+              "scorer_last_name": "Nelson",
+              "againstTeamId": "SJS",
+              "againstOfficialTeamId": 28,
+              "goalieId": 8477968,
+              "emptyNet": false,
+              "assist1PlayerId": 8486171,
+              "assist2PlayerId": null,
+              "assistIds": [
+                8486171
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                -72,
+                2
+              ],
+              "period": 1,
+              "time_in_period": "11:48",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020425/ev360.json",
+              "highlight_url": "https://nhl.com/video/sjs-col-nelson-scores-goal-against-alex-nedeljkovic-6408997626112",
+              "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-recap-november-28-2026",
+              "observed_at": "2026-12-07T23:34:44Z",
+              "published_at": "2026-12-07T23:34:57Z",
+              "finishingAction": "snap",
+              "goalieTarget": "glove_side",
+              "opportunityOrigin": "turnover",
+              "annotation_source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-recap-november-28-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020425/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475754/landing",
+              "shooterHandednessPublishedAt": "2026-12-07T23:35:07Z"
+            }
+          ]
+        }
+      ],
+      "opponent": "NYI",
+      "start_utc": "2026-12-07T18:00:00Z",
+      "pool_complete": true
+    },
+    {
+      "game_id": "2026020483",
+      "team": "CBJ",
+      "player_id": "8475745",
+      "player": "Charlie Coyle",
+      "goalie": "8476883",
+      "shoots": "R",
+      "mode": "projected",
+      "confirmed": false,
+      "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "published_at": "2026-12-07T23:35:04Z",
+      "identity_source": "https://api-web.nhle.com/v1/roster/CBJ/current",
+      "identity_published_at": "2026-12-07T23:35:04Z",
+      "projected_units": [
+        "EV:F3",
+        "PP:PP1"
+      ],
+      "projected_unit": "EV:F3",
+      "unit_source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
+      "unit_published_at": "2026-12-07T23:35:05Z",
+      "unit_source_by_unit": {
+        "PP:PP1": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "EV:F3": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
+      },
+      "unit_published_at_by_unit": {
+        "PP:PP1": "2026-12-07T23:35:04Z",
+        "EV:F3": "2026-12-07T23:35:05Z"
+      },
+      "availability": "UNVERIFIED",
+      "availability_source": null,
+      "availability_published_at": null,
+      "shoots_source": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+      "shoots_published_at": "2026-12-07T23:35:07Z",
+      "shoots_source_type": "NHL_STATS_REST_SKATER_BIOS",
+      "routes": [
+        {
+          "action": "backhand",
+          "target": "glove_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "opponent_breakdowns": [],
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": false,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": false,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "EV:F3",
+          "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+          "setup_status": "not_required",
+          "setup_player_ids": [],
+          "finishing_player_ids": [
+            "8475745"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020453",
+              "eventId": 942,
+              "date": "2026-12-03",
+              "shooterId": 8475745,
+              "ownerTeamId": 29,
+              "scorer_last_name": "Coyle",
+              "againstTeamId": "CAR",
+              "againstOfficialTeamId": 12,
+              "goalieId": 8481611,
+              "emptyNet": false,
+              "assist1PlayerId": 8482705,
+              "assist2PlayerId": 8478460,
+              "assistIds": [
+                8482705,
+                8478460
+              ],
+              "officialShotType": "backhand",
+              "shot_origin_xy": [
+                78,
+                0
+              ],
+              "period": 3,
+              "time_in_period": "12:49",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020453/ev942.json",
+              "highlight_url": "https://nhl.com/video/cbj-car-coyle-scores-goal-against-pyotr-kochetkov-6409245646112",
+              "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+              "observed_at": "2026-12-07T23:34:43Z",
+              "published_at": "2026-12-07T23:34:50Z",
+              "finishingAction": "backhand",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020453/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+              "shooterHandednessPublishedAt": "2026-12-07T23:35:07Z"
+            }
+          ],
+          "goalie_goals": [],
+          "defense_goals": [],
+          "creation_goals": []
+        },
+        {
+          "action": "backhand",
+          "target": "glove_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "opponent_breakdowns": [],
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": false,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": true,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "PP:PP1",
+          "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8478460"
+          ],
+          "finishing_player_ids": [
+            "8475745"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020453",
+              "eventId": 942,
+              "date": "2026-12-03",
+              "shooterId": 8475745,
+              "ownerTeamId": 29,
+              "scorer_last_name": "Coyle",
+              "againstTeamId": "CAR",
+              "againstOfficialTeamId": 12,
+              "goalieId": 8481611,
+              "emptyNet": false,
+              "assist1PlayerId": 8482705,
+              "assist2PlayerId": 8478460,
+              "assistIds": [
+                8482705,
+                8478460
+              ],
+              "officialShotType": "backhand",
+              "shot_origin_xy": [
+                78,
+                0
+              ],
+              "period": 3,
+              "time_in_period": "12:49",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020453/ev942.json",
+              "highlight_url": "https://nhl.com/video/cbj-car-coyle-scores-goal-against-pyotr-kochetkov-6409245646112",
+              "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+              "observed_at": "2026-12-07T23:34:43Z",
+              "published_at": "2026-12-07T23:34:50Z",
+              "finishingAction": "backhand",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020453/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+              "shooterHandednessPublishedAt": "2026-12-07T23:35:07Z"
+            }
+          ],
+          "goalie_goals": [],
+          "defense_goals": [],
+          "creation_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020453",
+              "eventId": 942,
+              "date": "2026-12-03",
+              "shooterId": 8475745,
+              "ownerTeamId": 29,
+              "scorer_last_name": "Coyle",
+              "againstTeamId": "CAR",
+              "againstOfficialTeamId": 12,
+              "goalieId": 8481611,
+              "emptyNet": false,
+              "assist1PlayerId": 8482705,
+              "assist2PlayerId": 8478460,
+              "assistIds": [
+                8482705,
+                8478460
+              ],
+              "officialShotType": "backhand",
+              "shot_origin_xy": [
+                78,
+                0
+              ],
+              "period": 3,
+              "time_in_period": "12:49",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020453/ev942.json",
+              "highlight_url": "https://nhl.com/video/cbj-car-coyle-scores-goal-against-pyotr-kochetkov-6409245646112",
+              "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+              "observed_at": "2026-12-07T23:34:43Z",
+              "published_at": "2026-12-07T23:34:50Z",
+              "finishingAction": "backhand",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020453/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
+              "shooterHandednessPublishedAt": "2026-12-07T23:35:07Z"
+            }
+          ]
+        }
+      ],
+      "opponent": "TBL",
+      "start_utc": "2026-12-08T00:00:00Z",
+      "pool_complete": true
+    },
+    {
+      "game_id": "2026020484",
+      "team": "NJD",
+      "player_id": "8481721",
+      "player": "Arseny Gritsyuk",
+      "goalie": "8476914",
+      "shoots": "L",
+      "mode": "projected",
+      "confirmed": false,
+      "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "published_at": "2026-12-07T23:35:04Z",
+      "identity_source": "https://api-web.nhle.com/v1/roster/NJD/current",
+      "identity_published_at": "2026-12-07T23:35:04Z",
+      "projected_units": [
+        "EV:F2",
+        "PP:PP2"
+      ],
+      "projected_unit": "EV:F2",
+      "unit_source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
+      "unit_published_at": "2026-12-07T23:35:05Z",
+      "unit_source_by_unit": {
+        "PP:PP2": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "EV:F2": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
+      },
+      "unit_published_at_by_unit": {
+        "PP:PP2": "2026-12-07T23:35:04Z",
+        "EV:F2": "2026-12-07T23:35:05Z"
+      },
+      "availability": "UNVERIFIED",
+      "availability_source": null,
+      "availability_published_at": null,
+      "shoots_source": "https://api-web.nhle.com/v1/player/8481721/landing",
+      "shoots_published_at": "2026-12-07T23:35:11Z",
+      "shoots_source_type": "NHL_PLAYER_LANDING",
+      "routes": [
+        {
+          "action": "snap",
+          "target": "blocker_side",
+          "creation": "",
+          "origin": "rush",
+          "breakdown": "",
+          "opponent_breakdowns": [],
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": false,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": false,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "EV:F2",
+          "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+          "setup_status": "not_required",
+          "setup_player_ids": [],
+          "finishing_player_ids": [
+            "8481721"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020449",
+              "eventId": 537,
+              "date": "2026-12-03",
+              "shooterId": 8481721,
+              "ownerTeamId": 1,
+              "scorer_last_name": "Gritsyuk",
+              "againstTeamId": "OTT",
+              "againstOfficialTeamId": 9,
+              "goalieId": 8476999,
+              "emptyNet": false,
+              "assist1PlayerId": 8482146,
+              "assist2PlayerId": 8478399,
+              "assistIds": [
+                8482146,
+                8478399
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                61,
+                16
+              ],
+              "period": 2,
+              "time_in_period": "04:46",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020449/ev537.json",
+              "highlight_url": "https://nhl.com/video/njd-ott-gritsyuk-scores-goal-against-linus-ullmark-6409242491112",
+              "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+              "observed_at": "2026-12-07T23:34:43Z",
+              "published_at": "2026-12-07T23:34:49Z",
+              "finishingAction": "snap",
+              "goalieTarget": "blocker_side",
+              "opportunityOrigin": "rush",
+              "annotation_source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020449/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481721/landing",
+              "shooterHandednessPublishedAt": "2026-12-07T23:35:11Z"
+            }
+          ],
+          "goalie_goals": [],
+          "defense_goals": [],
+          "creation_goals": []
+        },
+        {
+          "action": "snap",
+          "target": "blocker_side",
+          "creation": "",
+          "origin": "rush",
+          "breakdown": "",
+          "opponent_breakdowns": [],
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": false,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": true,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "PP:PP2",
+          "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8482146"
+          ],
+          "finishing_player_ids": [
+            "8481721"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020449",
+              "eventId": 537,
+              "date": "2026-12-03",
+              "shooterId": 8481721,
+              "ownerTeamId": 1,
+              "scorer_last_name": "Gritsyuk",
+              "againstTeamId": "OTT",
+              "againstOfficialTeamId": 9,
+              "goalieId": 8476999,
+              "emptyNet": false,
+              "assist1PlayerId": 8482146,
+              "assist2PlayerId": 8478399,
+              "assistIds": [
+                8482146,
+                8478399
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                61,
+                16
+              ],
+              "period": 2,
+              "time_in_period": "04:46",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020449/ev537.json",
+              "highlight_url": "https://nhl.com/video/njd-ott-gritsyuk-scores-goal-against-linus-ullmark-6409242491112",
+              "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+              "observed_at": "2026-12-07T23:34:43Z",
+              "published_at": "2026-12-07T23:34:49Z",
+              "finishingAction": "snap",
+              "goalieTarget": "blocker_side",
+              "opportunityOrigin": "rush",
+              "annotation_source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020449/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481721/landing",
+              "shooterHandednessPublishedAt": "2026-12-07T23:35:11Z"
+            }
+          ],
+          "goalie_goals": [],
+          "defense_goals": [],
+          "creation_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020449",
+              "eventId": 537,
+              "date": "2026-12-03",
+              "shooterId": 8481721,
+              "ownerTeamId": 1,
+              "scorer_last_name": "Gritsyuk",
+              "againstTeamId": "OTT",
+              "againstOfficialTeamId": 9,
+              "goalieId": 8476999,
+              "emptyNet": false,
+              "assist1PlayerId": 8482146,
+              "assist2PlayerId": 8478399,
+              "assistIds": [
+                8482146,
+                8478399
+              ],
+              "officialShotType": "snap",
+              "shot_origin_xy": [
+                61,
+                16
+              ],
+              "period": 2,
+              "time_in_period": "04:46",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020449/ev537.json",
+              "highlight_url": "https://nhl.com/video/njd-ott-gritsyuk-scores-goal-against-linus-ullmark-6409242491112",
+              "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+              "observed_at": "2026-12-07T23:34:43Z",
+              "published_at": "2026-12-07T23:34:49Z",
+              "finishingAction": "snap",
+              "goalieTarget": "blocker_side",
+              "opportunityOrigin": "rush",
+              "annotation_source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020449/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481721/landing",
+              "shooterHandednessPublishedAt": "2026-12-07T23:35:11Z"
+            }
+          ]
+        }
+      ],
+      "opponent": "NYR",
+      "start_utc": "2026-12-08T00:00:00Z",
+      "pool_complete": true
+    }
+  ],
   "survivors": [
+    {
+      "game_id": "2026020482",
+      "player_id": "8475754",
+      "player": "Brock Nelson",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "MATCHUP SURVIVOR"
+    },
     {
       "game_id": "2026020483",
       "player_id": "8475745",
@@ -46,7 +686,7 @@
       "player": "Brock Nelson",
       "team": "COL",
       "opponent": "NYI",
-      "status": "G9 SUPPORTED"
+      "status": "G9 SELECTED"
     },
     {
       "game_id": "2026020482",
@@ -70,7 +710,7 @@
       "player": "Charlie Coyle",
       "team": "CBJ",
       "opponent": "TBL",
-      "status": "G9 SUPPORTED"
+      "status": "G9 SELECTED"
     },
     {
       "game_id": "2026020484",
@@ -78,7 +718,7 @@
       "player": "Arseny Gritsyuk",
       "team": "NJD",
       "opponent": "NYR",
-      "status": "G9 SUPPORTED"
+      "status": "G9 SELECTED"
     },
     {
       "game_id": "2026020485",
@@ -98,11 +738,11 @@
     }
   ],
   "evaluated_players": 83,
-  "publishedAt": "2026-12-07T23:30:03.446002+00:00",
-  "as_of": "2026-12-07T23:29:33Z",
-  "run_id": "2026-12-07.projected.e299bf76572b0b9da50af9fd",
-  "source_commit": "cdd5fdd33d875bee8dde17dd59c7fd22756b94ea",
-  "source_workflow_run_id": "47944732929",
+  "publishedAt": "2026-12-07T23:35:39.229290+00:00",
+  "as_of": "2026-12-07T23:35:13Z",
+  "run_id": "2026-12-07.projected.f9f4ee7dac64bed23702dc79",
+  "source_commit": "62157f2ed8abe3ff4a626ece308f851ecbf7a6c4",
+  "source_workflow_run_id": "47945649167",
   "trigger_event": "push",
   "games_covered": 4,
   "games_scheduled": 4
