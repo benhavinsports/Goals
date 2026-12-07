@@ -133,11 +133,11 @@ def extract(html, goals, source, observed_at):
         # A relative far/short side alone is NOT a repeatable goalie-body
         # concession because it depends on where the scorer shot from.
         targets = specific
-        if len(targets) != 1:
-            continue
         out = {"gameId":goal["gameId"], "eventId":goal["eventId"], "date":goal["date"],
                "shooterId":goal["shooterId"], "goalieId":goal["goalieId"], "source":source,
-               "published_at":observed_at, "goalieTarget":targets[0], "annotation_method":"NHL recap matched to credited scorer and goal clock"}
+               "published_at":observed_at, "annotation_method":"NHL recap matched to credited scorer and goal clock"}
+        if len(targets) == 1:
+            out["goalieTarget"] = targets[0]
         for key, patterns in (("finishingAction", ACTIONS), ("opportunityOrigin", ORIGINS),
                               ("defensiveBreakdown", BREAKDOWNS)):
             hits = [tag for tag, pattern in patterns if re.search(pattern,p)]
@@ -149,9 +149,13 @@ def extract(html, goals, source, observed_at):
         # the separate recap net-entry description, and never as a route by itself.
         official_action = {"wrist":"wrist", "snap":"snap", "slap":"slap", "backhand":"backhand",
                            "tip-in":"deflection", "deflected":"deflection"}.get(goal.get("officialShotType"))
-        if not out.get("finishingAction") and official_action:
+        if "goalieTarget" in out and not out.get("finishingAction") and official_action:
             out["finishingAction"] = official_action
-        if "finishingAction" in out:
+        # G6/G7 observations don't depend on a G4 goal-mouth description.
+        # Retain the explicitly observed event context without guessing a zone
+        # or treating an action by itself as a goalie concession route.
+        if (("goalieTarget" in out and "finishingAction" in out)
+                or "opportunityOrigin" in out or "defensiveBreakdown" in out):
             output.append(out)
     return output
 

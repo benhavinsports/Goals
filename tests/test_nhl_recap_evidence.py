@@ -28,6 +28,21 @@ class Recaps(unittest.TestCase):
         self.assertEqual(parse("<p>Keller scored with a wrist shot over the blocker at 9:49 of the first.</p>",
                                dict(G,emptyNet=True)),[])
 
+    def test_keeps_defense_and_origin_even_without_net_entry(self):
+        row, = parse("<p>Keller scored at 9:49 of the first on the rush through a screen.</p>",
+                     dict(G, officialShotType="wrist"))
+        self.assertEqual((row["eventId"], row["defensiveBreakdown"], row["opportunityOrigin"]),
+                         (1, "screen", "rush"))
+        self.assertEqual(row["source"], SOURCE)
+        self.assertNotIn("goalieTarget", row)
+        self.assertNotIn("finishingAction", row)
+
+    def test_conflicting_goalie_zones_do_not_erase_independent_context(self):
+        row, = parse("<p>Keller scored at 9:49 of the first through a screen. "
+                     "The recap mentioned both blocker-side and glove-side.</p>")
+        self.assertEqual(row["defensiveBreakdown"], "screen")
+        self.assertNotIn("goalieTarget", row)
+
     def test_exact_dated_recap(self):
         self.assertTrue(recap_url(dict(away_team="WPG",home_team="UTA",date=G["date"])).endswith(
             "winnipeg-jets-utah-mammoth-game-recap-december-2-2026"))
