@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-07",
+  "engine": "unrestricted-g0-g10",
+  "stage": "projected",
+  "verified": false,
+  "core": [],
+  "survivors": [
+    {
+      "game_id": "2026020483",
+      "player_id": "8475745",
+      "player": "Charlie Coyle",
+      "team": "CBJ",
+      "opponent": "TBL",
+      "status": "MATCHUP SURVIVOR"
+    }
+  ],
+  "pregame": true,
+  "candidate_pool": [
+    {
+      "game_id": "2026020482",
+      "player_id": "8477476",
+      "player": "Artturi Lehkonen",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020482",
+      "player_id": "8480039",
+      "player": "Martin Necas",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020482",
+      "player_id": "8475754",
+      "player": "Brock Nelson",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020482",
+      "player_id": "8475768",
+      "player": "Jaden Schwartz",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020482",
+      "player_id": "8478038",
+      "player": "Devon Toews",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020483",
+      "player_id": "8475745",
+      "player": "Charlie Coyle",
+      "team": "CBJ",
+      "opponent": "TBL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020485",
+      "player_id": "8478440",
+      "player": "Dylan Strome",
+      "team": "WSH",
+      "opponent": "VAN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020485",
+      "player_id": "8484873",
+      "player": "Cole Hutson",
+      "team": "WSH",
+      "opponent": "VAN",
+      "status": "G9 SUPPORTED"
+    }
+  ],
+  "evaluated_players": 86,
+  "publishedAt": "2026-12-07T08:21:24.555663+00:00",
+  "as_of": "2026-12-07T08:21:07Z",
+  "run_id": "2026-12-07.projected.9789cb8ee1bc12c02c6bd980",
+  "source_commit": "7b799e923445c9e802974d95b5bed61b47162667",
+  "source_workflow_run_id": "47779419296",
+  "trigger_event": "schedule",
+  "games_covered": 4,
+  "games_scheduled": 4
+}
