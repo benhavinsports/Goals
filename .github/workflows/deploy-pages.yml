@@ -81,7 +81,12 @@ jobs:
                        and not result.get('blocking_errors'))
               target = Path('unrestricted/cards') / (day + '.json')
               issued = datetime.now(timezone.utc)
-              pregame = all(issued < datetime.fromisoformat(g['start_utc'].replace('Z', '+00:00')) for g in result['games'])
+              # This workflow issues an initial whole-slate card, not a mix of
+              # per-game frozen snapshots. Keep late output as research only.
+              pregame = (result.get('pregame') is True and bool(result['games'])
+                         and all(issued < datetime.fromisoformat(g['start_utc'].replace('Z', '+00:00'))
+                                 for g in result['games']))
+              valid = valid and pregame
               supported = {tuple(map(str, key)) for key in trace['G9']['records'][0]['supported']}
               selected = {tuple(key) for key in identities}
               defeated = {tuple(map(str, key)) for row in trace['G9']['records']
