@@ -138,6 +138,18 @@ def current_routes(ledger, roster, slate_date):
                 occupants[role.get("role")].add(pid)
         finishers = occupants[play["finishing_role"]]
         setup = occupants.get(play.get("setup_role"), set())
+        historical_projection = (
+            play.get("role_projection_method")
+            == "HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT"
+        )
+        if historical_projection:
+            # These are separate hypotheses derived from individual credited
+            # events. A unit mate is not a co-finisher on every event-derived
+            # route; keep their independently evidenced routes for comparison.
+            goal = play.get("historical_goal_reference") or {}
+            credited_finisher = str(goal.get("scorerId") or "")
+            finishers = finishers & {credited_finisher} if credited_finisher else set()
+            setup = setup & {str(p) for p in (play.get("setup_player_ids") or [])}
         for pid in finishers:
             # Setup evidence and finishing ownership are separate facts.
             # Missing a documented facilitator must never erase a known
@@ -148,7 +160,7 @@ def current_routes(ledger, roster, slate_date):
             ) if play.get("setup_role") else "not_required"
             if len(finishers) > 1:
                 status = "shared_finishing_role"
-            elif play.get("role_projection_method") == "HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT":
+            elif historical_projection:
                 status = "projected_candidate"
             else:
                 status = "recipient_identified"

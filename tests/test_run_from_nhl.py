@@ -17,6 +17,27 @@ ANN = {"gameId": 32, "eventId": 8, "date": PAST["date"], "shooterId": 11, "goali
 EV = {"date": DATE, "mode": "projected", "historical_goal_annotations": [ANN]}
 
 class JoinTest(unittest.TestCase):
+    def test_credited_play_does_not_borrow_roles_from_other_plays_on_same_unit(self):
+        base = dict(game_id="33", team="MTL", unit="PP:PP1", date=DATE,
+                    published_at=NOW, source="https://www.nhl.com/fixture")
+        method = "HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT"
+        actions = [dict(base, start_utc=GAME["start_utc"], action="snap",
+                        finishing_role="finisher", setup_role="setup",
+                        role_projection_method=method, setup_player_ids=[creator],
+                        historical_goal_reference={"scorerId": finisher, "eventId": event})
+                   for finisher, creator, event in (("11", "12", "8"), ("12", "13", "9"))]
+        roles = [dict(base, player_id=player, role=role) for player, role in (
+            ("11", "finisher"), ("12", "finisher"), ("12", "setup"), ("13", "setup"))]
+        roster = [dict(base, player_id=player) for player in ("11", "12", "13")]
+        routes = current_routes(dict(as_of=NOW, opportunities=actions, deployments=roles), roster, DATE)
+        for finisher, creator, event in (("11", "12", "8"), ("12", "13", "9")):
+            route, = routes[("33", "MTL", finisher)]
+            self.assertEqual(route["play"]["historical_goal_reference"]["eventId"], event)
+            self.assertEqual(route["status"], "projected_candidate")
+            self.assertEqual(route["finishing_player_ids"], [finisher])
+            self.assertEqual(route["setup_player_ids"], [creator])
+        self.assertFalse(routes[("33", "MTL", "13")])
+
     def test_no_roster_or_route_is_fabricated(self):
         ledger, roster = build_ledger(CAP, {}, "projected")
         self.assertEqual(ledger["slate"]["game_ids"], ["33"])
