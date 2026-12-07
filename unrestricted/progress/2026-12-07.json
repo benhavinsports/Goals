@@ -22,7 +22,7 @@
       "status": "MATCHUP SURVIVOR"
     }
   ],
-  "pregame": true,
+  "pregame": false,
   "candidate_pool": [
     {
       "game_id": "2026020482",
@@ -97,12 +97,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 84,
-  "publishedAt": "2026-12-07T16:17:09.521863+00:00",
-  "as_of": "2026-12-07T16:16:51Z",
-  "run_id": "2026-12-07.projected.714d323bcaebcf7abe881883",
-  "source_commit": "2c470f6e5e549c99636202a1bde4e91ea2d85d91",
-  "source_workflow_run_id": "47864301050",
+  "evaluated_players": 83,
+  "publishedAt": "2026-12-07T22:57:15.808883+00:00",
+  "as_of": "2026-12-07T22:56:53Z",
+  "run_id": "2026-12-07.projected.f89c9c167e4f9dc608660f40",
+  "source_commit": "f38ec0fde08e32a357ab906a054396a4cc22fcf0",
+  "source_workflow_run_id": "47939193394",
   "trigger_event": "schedule",
   "games_covered": 4,
   "games_scheduled": 4
