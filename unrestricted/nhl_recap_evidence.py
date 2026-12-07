@@ -25,7 +25,7 @@ TARGETS = [
 ACTIONS = [
     ("put_back", r"\b(?:scor(?:e|ed|ing)|buri(?:ed|es)|bur(?:y|ying)|driv(?:e|es|ing)|pounc(?:ed|es)|knock(?:ed|s)|convert(?:ed|s)|put(?:s)?|backhand(?:ed|s)?)\b[^.]{0,50}\brebound\b"),
     ("deflection", r"\b(?:tip(?:ped|ping)|deflect(?:ed|ing)|redirect(?:ed|ing))\b"),
-    ("one_timer", r"\bone[- ]timer\b"),
+    ("one_timer", r"\bone[- ]tim(?:er|ed|ing|es)\b"),
     ("backhand", r"\bbackhand(?:ed)?\b"),
     ("wrist", r"\bwrist shot\b"),
     ("slap", r"\bslap shot\b"),
@@ -37,12 +37,13 @@ ORIGINS = [
     ("turnover", r"\b(?:turnover|intercepted|failed clear)\b"),
     ("faceoff_win", r"\bface[- ]off win\b"),
     ("give_and_go", r"\bgive[- ]and[- ]go\b"),
-    ("rush", r"\b(?:odd[- ]man rush|on the rush|2[- ]on[- ]1|3[- ]on[- ]2)\b"),
+    ("rush", r"\b(?:odd[- ]man rush|(?:off|on) (?:the|a) rush|2[- ]on[- ]1|3[- ]on[- ]2)\b"),
 ]
 BREAKDOWNS = [
     ("screen", r"\b(?:through a screen|past a [a-z' -]+ screen)\b"),
     ("missed_clear", r"\b(?:failed to clear|fanned on (?:his|the) clear)\b"),
     ("behind_coverage", r"\b(?:got|getting) behind\b"),
+    ("beaten_to_net", r"\b(?:beat|beating) (?:(?:one|two|three|[1-3]) )?defenders? to the net\b"),
     ("unpressured", r"\bfailed to pressure\b"),
 ]
 PERIODS = {1:r"(?:of|in) the first(?: period)?\b",

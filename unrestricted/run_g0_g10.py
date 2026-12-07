@@ -166,6 +166,10 @@ def evidence_axes(route):
 
     witness("same_net_entry_finish", [
         e for e in own_goals if route_value(e, "goalieTarget") == route["target"]])
+    # G6 is independent of G4. A documented defensive failure on
+    # this origin can inform G9 without being the same goal as the
+    # target-goalie's exact finishing/entry concession.
+    witness("opponent_defensive_breakdown_on_same_origin", defense_goals)
     defense_ids = {goal_id(e) for e in defense_goals}
     witness("opponent_goalie_and_defense_same_play", [
         e for e in goalie_goals if goal_id(e) in defense_ids])
@@ -472,9 +476,17 @@ def run(ledger, roster, date):
                         origin = route_value(play, "opportunity_origin")
                         breakdown = route_value(play, "defensive_breakdown")
                         creation = route_value(play, "creation")
-                        defense_fit = [e for e in defense if origin and breakdown
+                        # Own route origin and opponent failure are separate evidence.
+                        # Require a documented breakdown by tonight's opponent on
+                        # the same origin. Do not require the scorer's past opponent
+                        # to have made that exact mistake; do respect an explicitly
+                        # stated defensive interaction on the projected route.
+                        defense_fit = [e for e in defense if origin
                                        and route_value(e, "opportunityOrigin") == origin
-                                       and route_value(e, "defensiveBreakdown") == breakdown]
+                                       and route_value(e, "defensiveBreakdown")
+                                       and (not breakdown or route_value(e, "defensiveBreakdown") == breakdown)]
+                        opponent_breakdowns = sorted({route_value(e, "defensiveBreakdown")
+                                                       for e in defense_fit})
                         setup = route["setup_player_ids"]
                         setup_ids = {eid(x) for x in setup}
                         goal_ref = play.get("historical_goal_reference") or {}
@@ -504,7 +516,7 @@ def run(ledger, roster, date):
                         }
                         entry = dict(action=action, target=target, creation=creation,
                                      origin=origin, breakdown=breakdown,
-                                     facts=facts, status=route["status"],
+                                     opponent_breakdowns=opponent_breakdowns, facts=facts, status=route["status"],
                                      unit=play["unit"], source=play["source"],
                                      setup_status=route["setup_status"],
                                      setup_player_ids=setup,
@@ -514,7 +526,7 @@ def run(ledger, roster, date):
                         plays.append(entry)
                     ix = ((4, "mechanism", ("action", "target", "scorer_goals", "goalie_goals")),
                           (5, "current_access", ("unit", "source", "status", "finishing_player_ids")),
-                          (6, "defense", ("origin", "breakdown", "defense_goals")),
+                          (6, "defense", ("origin", "breakdown", "opponent_breakdowns", "defense_goals")),
                           (7, "creation", ("creation", "setup_status", "setup_player_ids", "creation_goals")),
                           (8, "recipient", ("target", "status", "setup_player_ids",
                                             "finishing_player_ids", "facts")))

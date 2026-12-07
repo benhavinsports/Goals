@@ -43,6 +43,18 @@ class Recaps(unittest.TestCase):
         self.assertEqual(row["defensiveBreakdown"], "screen")
         self.assertNotIn("goalieTarget", row)
 
+    def test_described_one_timing_overrides_generic_credited_shot_type(self):
+        row, = parse("<p>Keller scored at 9:49, one-timing a pass over the glove.</p>",
+                     dict(G, officialShotType="snap"))
+        self.assertEqual(row["finishingAction"], "one_timer")
+
+    def test_explicit_defenders_beaten_off_rush_are_independent_of_goalie_zone(self):
+        row, = parse("<p>Keller tied it at 9:49, beating two defenders to the net off the rush "
+                     "and redirecting a centering pass past the extended pad.</p>")
+        self.assertEqual((row["opportunityOrigin"], row["defensiveBreakdown"]),
+                         ("rush", "beaten_to_net"))
+        self.assertNotIn("goalieTarget", row)
+
     def test_exact_dated_recap(self):
         self.assertTrue(recap_url(dict(away_team="WPG",home_team="UTA",date=G["date"])).endswith(
             "winnipeg-jets-utah-mammoth-game-recap-december-2-2026"))

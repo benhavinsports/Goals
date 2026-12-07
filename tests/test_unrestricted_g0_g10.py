@@ -76,6 +76,32 @@ class GateRunnerTests(unittest.TestCase):
                 self.assertNotEqual(own["goalieTarget"], concession["goalieTarget"])
                 self.assertNotEqual(own["goalieId"], concession["goalieId"])
 
+    def test_g6_joins_current_origin_to_independent_opponent_breakdown(self):
+        for outcome, mutate in (
+            (["lost_mark"], lambda event: None),
+            ([], lambda event: event.update(againstTeamId="another-team")),
+            ([], lambda event: event.update(opportunityOrigin="rush")),
+            ([], lambda event: event.pop("defensiveBreakdown")),
+        ):
+            ledger, roster = fixture()
+            ledger["opportunities"][0].pop("defensive_breakdown")
+            mutate(ledger["historicalOfficialPbpEvents"][2])
+            out = invoke(ledger, roster)
+            evidence, = next(r["defense"] for r in out["gate_trace"]["G6"]["records"]
+                             if r["player_id"] == "p0")
+            self.assertEqual(evidence["opponent_breakdowns"], outcome)
+            self.assertEqual(bool(evidence["defense_goals"]), bool(outcome))
+
+    def test_g9_keeps_defense_axis_without_an_identical_goalie_concession(self):
+        from unrestricted.run_g0_g10 import evidence_axes
+        defense = {"gameId": "101", "eventId": "5", "defensiveBreakdown": "beaten_to_net"}
+        goalie = {"gameId": "102", "eventId": "8"}
+        axes = evidence_axes(dict(scorer_goals=[], goalie_goals=[goalie], defense_goals=[defense],
+                                  setup_player_ids=[], target="blocker", creation="", origin="rush",
+                                  facts={}))
+        self.assertEqual(axes["opponent_defensive_breakdown_on_same_origin"], [("101", "5")])
+        self.assertNotIn("opponent_goalie_and_defense_same_play", axes)
+
     def test_g0_selects_one_side_and_g1_censuses_only_that_full_pool(self):
         ledger, roster = fixture()
         out = invoke(ledger, roster)
