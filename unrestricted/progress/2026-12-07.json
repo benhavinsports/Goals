@@ -12,6 +12,14 @@
       "team": "CBJ",
       "opponent": "TBL",
       "status": "MATCHUP SURVIVOR"
+    },
+    {
+      "game_id": "2026020484",
+      "player_id": "8481721",
+      "player": "Arseny Gritsyuk",
+      "team": "NJD",
+      "opponent": "NYR",
+      "status": "MATCHUP SURVIVOR"
     }
   ],
   "pregame": true,
@@ -65,6 +73,14 @@
       "status": "G9 SUPPORTED"
     },
     {
+      "game_id": "2026020484",
+      "player_id": "8481721",
+      "player": "Arseny Gritsyuk",
+      "team": "NJD",
+      "opponent": "NYR",
+      "status": "G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020485",
       "player_id": "8478440",
       "player": "Dylan Strome",
@@ -81,12 +97,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 86,
-  "publishedAt": "2026-12-07T08:21:24.555663+00:00",
-  "as_of": "2026-12-07T08:21:07Z",
-  "run_id": "2026-12-07.projected.9789cb8ee1bc12c02c6bd980",
-  "source_commit": "7b799e923445c9e802974d95b5bed61b47162667",
-  "source_workflow_run_id": "47779419296",
+  "evaluated_players": 84,
+  "publishedAt": "2026-12-07T16:17:09.521863+00:00",
+  "as_of": "2026-12-07T16:16:51Z",
+  "run_id": "2026-12-07.projected.714d323bcaebcf7abe881883",
+  "source_commit": "2c470f6e5e549c99636202a1bde4e91ea2d85d91",
+  "source_workflow_run_id": "47864301050",
   "trigger_event": "schedule",
   "games_covered": 4,
   "games_scheduled": 4
