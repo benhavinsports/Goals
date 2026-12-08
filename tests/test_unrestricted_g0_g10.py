@@ -53,12 +53,10 @@ def fixture(n=3):
 
 
 def invoke(ledger, roster):
-    with tempfile.TemporaryDirectory() as root:
-        here = Path(root)
-        (here / "ledger").write_text(json.dumps(ledger))
-        (here / "roster").write_text(json.dumps(roster))
-        return json.loads(subprocess.check_output([sys.executable, str(ENGINE),
-                          str(here / "ledger"), str(here / "roster"), DAY], text=True))
+    # Historical helper tests exercise the archived snapshot behavior only.
+    # The production run() path is covered by test_unrestricted_sequential_gates.py.
+    from unrestricted.run_g0_g10 import legacy_run
+    return legacy_run(ledger, roster, DAY)
 
 
 class GateRunnerTests(unittest.TestCase):
