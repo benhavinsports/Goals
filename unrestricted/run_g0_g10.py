@@ -253,14 +253,17 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
     grouped = defaultdict(set)
     for pid in rivals:
         grouped[pid[0]].add(pid)
-    matchup_winners = []
+    matchup_frontier_candidates = []
     for gid, members in sorted(grouped.items()):
         frontier = sorted(pid for pid in members if not (rivals[pid] & members))
         record(9, matchup_game_id=gid, matchup_frontier=[list(pid) for pid in frontier],
                matchup_survivor=list(frontier[0]) if len(frontier) == 1 else None,
                matchup_candidates=[list(pid) for pid in sorted(members)])
-        if len(frontier) == 1:
-            matchup_winners.append(frontier[0])
+        # Unrestricted permits multiple independent finishers from one game.
+        # Keep every undominated local frontier member for the slate-wide
+        # comparison; never discard an entire game merely because its frontier
+        # contains more than one candidate.
+        matchup_frontier_candidates.extend(frontier)
     if whole_slate:
         # Cross-game comparison is a new decision, not an elimination of
         # matchup ownership. Compare documented finishing mechanisms and
@@ -287,7 +290,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
                     "target_goalie_weakness_target": route["target"],
                     "latest_route_witness_date": latest,
                 })
-        for pid in matchup_winners:
+        for pid in matchup_frontier_candidates:
             witnesses = route_witnesses[pid]
             if not witnesses:
                 continue
