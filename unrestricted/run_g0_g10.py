@@ -693,6 +693,16 @@ def run(ledger, roster, date):
             "certified": bool(core) and not blocking_errors, "certification_scope": "source-backed supplied snapshot; not independently collected", "engine": "unrestricted-g0-g10"}
 
 
+# The original snapshot implementation remains available only for archived
+# regression fixtures. Production CLI and the live adapter use the sequential
+# G0-G10 eliminator runner below.
+legacy_run = run
+try:
+    from .sequential_gates import run_sequential as run
+except ImportError:
+    from sequential_gates import run_sequential as run
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ledger")
