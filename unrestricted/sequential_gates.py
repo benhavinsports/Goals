@@ -92,12 +92,25 @@ def _select_attack_side(profiles, vulnerability):
                len(a["positive_goal_zones"]))
         if hs != aws:
             return "home" if hs > aws else "away"
-    return base.select_attack_side(profiles, vulnerability)
+    # G0 is goalie-target selection only. Team-defense comparisons belong to G6.
+    home, away = profiles.get("home", set()), profiles.get("away", set())
+    if home and away:
+        if len(home) != len(away):
+            return "home" if len(home) > len(away) else "away"
+        home_zones = len({target for _, target in home if target})
+        away_zones = len({target for _, target in away if target})
+        if home_zones != away_zones:
+            return "home" if home_zones > away_zones else "away"
+    hv = vulnerability.get("home", {})
+    av = vulnerability.get("away", {})
+    if hv.get("goalie_goals_conceded", 0) != av.get("goalie_goals_conceded", 0):
+        return "home" if hv.get("goalie_goals_conceded", 0) > av.get("goalie_goals_conceded", 0) else "away"
+    return None
 
 
 def _selection_basis(vulnerability, profiles, selected):
     if selected is None:
-        return "no source-backed difference established after NHL EDGE credited-goal areas and official goalie/defense concessions"
+        return "no goalie-only weakness difference established from NHL EDGE credited goals and official goalie concessions"
     h = vulnerability.get("home", {}).get("edge_goal_profile")
     a = vulnerability.get("away", {}).get("edge_goal_profile")
     if h and a:
@@ -106,8 +119,16 @@ def _selection_basis(vulnerability, profiles, selected):
         aws = (a["weakest_zone_goals_against"], a["total_goals_against"],
                len(a["positive_goal_zones"]))
         if hs != aws:
-            return "opposing goalie conceded more actual goals in its weakest NHL EDGE rink area, then total credited goals against"
-    return base.attack_side_selection_basis(profiles, vulnerability, selected)
+            return "target goalie conceded more credited goals in its weakest NHL EDGE rink area, then total credited goals against"
+    home, away = profiles.get("home", set()), profiles.get("away", set())
+    if home and away and len(home) != len(away):
+        return "target goalie has more distinct credited finishing-action/net-entry concession routes"
+    if home and away:
+        hz = len({target for _, target in home if target})
+        az = len({target for _, target in away if target})
+        if hz != az:
+            return "target goalie has more distinct credited-goal concession zones"
+    return "target goalie has more actual credited goals conceded in the shared evidence window"
 
 
 def _resolve_collectively_no_recency(choices, established, record):
