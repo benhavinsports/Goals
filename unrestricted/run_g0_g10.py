@@ -335,7 +335,6 @@ def run(ledger, roster, date):
     games = ledger.get("games", [])
     mode = ledger.get("mode")
     contenders = []
-    eligible_census = []
     expected_games = []
     complete_game_ids = set()
     roles = defaultdict(set)
@@ -424,17 +423,11 @@ def run(ledger, roster, date):
                 projections = current_routes(filtered, eligible, date)
                 conceded = [e for e in goal_events if eid(e.get("goalieId")) == goalie]
                 defense = [e for e in goal_events if eid(e.get("againstTeamId")) == opponent]
-                target_actions = {signature(e)[0] for e in conceded if all(signature(e))}
                 for p in eligible:
-                    eligible_census.append(dict(p))
                     pid = p["player_id"]
                     identity = dict(game_id=gid, player_id=pid)
                     own = [e for e in goal_events if eid(e.get("shooterId")) == pid]
-                    own_actions = {signature(e)[0] for e in own if signature(e)[0]}
-                    aligned_actions = sorted(own_actions & target_actions)
-                    record(2, **identity, advanced=bool(aligned_actions), aligned_actions=aligned_actions,
-                           decision="aligned_archetype" if aligned_actions else "no_documented_archetype_alignment",
-                           shooter_archetype={
+                    record(2, **identity, shooter_archetype={
                         "credited_goal_ids": [list(goal_id(e)) for e in own],
                         "finishing_actions": sorted({signature(e)[0] for e in own if signature(e)[0]}),
                         "net_entry_targets": sorted({signature(e)[1] for e in own if signature(e)[1]}),
@@ -444,8 +437,6 @@ def run(ledger, roster, date):
                                               if route_value(e, "goalZone")}),
                         "status": "documented" if own else "unknown",
                     })
-                    if not aligned_actions:
-                        continue
                     hand_source = p.get("shoots_source") or p.get("source")
                     hand_published_at = p.get("shoots_published_at") or p.get("published_at")
                     raw_hand = str(route_value(p, "shoots") or "").strip().lower()
@@ -469,16 +460,12 @@ def run(ledger, roster, date):
                     own_handedness = sorted({h for e in own if (h := sourced_goal_hand(e))})
                     conceded_handedness = sorted({h for e in conceded if (h := sourced_goal_hand(e))})
                     handedness_supported = bool(handedness and handedness in conceded_handedness)
-                    record(3, **identity, advanced=handedness_supported,
-                           decision="aligned_handedness" if handedness_supported else "no_documented_handedness_alignment",
-                           shoots=handedness, source=hand_source,
+                    record(3, **identity, shoots=handedness, source=hand_source,
                            published_at=hand_published_at,
                            player_goal_handedness=own_handedness,
                            opposing_goalie_concession_handedness=conceded_handedness,
                            hand_matches_target_goalie_concession=handedness_supported,
                            interpretation="candidate hand must match a handedness on a credited goal conceded by the target goalie; no shot-attempt proxy or self-comparison")
-                    if not handedness_supported:
-                        continue
                     plays = []
                     for route in projections[(gid, team, pid)]:
                         play = route["play"]
@@ -543,39 +530,23 @@ def run(ledger, roster, date):
                           (7, "creation", ("creation", "setup_status", "setup_player_ids", "creation_goals")),
                           (8, "recipient", ("target", "status", "setup_player_ids",
                                             "finishing_player_ids", "facts")))
-                    # Preserve the same route across gates, without treating missing
-                    # documentation as proof of incompatibility.
-                    def qualifies(gate, route):
-                        facts = route["facts"]
-                        if gate == 4:
-                            return facts["finisher_history"] and facts["goalie_concession"]
-                        if gate == 5:
-                            return facts["deployment"]
-                        if gate == 6:
-                            return facts["defense"]
-                        if gate == 7:
-                            return facts["puck_creation"]
-                        return (pid in {eid(x) for x in route["finishing_player_ids"]}
-                                and route["status"] in ("recipient_identified", "shared_finishing_role", "projected_candidate"))
                     for gate, key, fields in ix:
-                        passing = [route for route in plays if qualifies(gate, route)]
-                        record(gate, **identity, advanced=bool(passing),
-                               decision="route_alignment_established" if passing else "no_documented_route_alignment",
-                               entering_routes=len(plays), advancing_routes=len(passing),
-                               **{key: [{f: route[f] for f in fields} for route in plays]})
-                        plays = passing
-                        if not plays:
-                            break
-                    if not plays:
-                        continue
+                        record(gate, **identity, **{key: [{f: route[f] for f in fields} for route in plays]})
                     row = dict(p, routes=plays, opponent=opponent, start_utc=game["start_utc"],
                                pool_complete=complete, confirmed=mode == "confirmed" and p.get("confirmed") is True)
                     contenders.append(row)
                 if complete:
                     complete_game_ids.add(gid)
 
-    # G9 compares only recipients with continuous G2–G8 alignment.
-    # Shared finishing roles remain eligible if their routes survive G8.
+    # G9 is one collective interpretation of the complete, eligible candidate pool.
+    # Evidence dimensions remain separate: an unknown handedness, defensive route,
+    # or creation detail is not silently converted into a negative finding.
+    # A candidate route can enter the collective comparison when today's sourced
+    # deployment identifies a finishing role and at least one independent,
+    # dated scorer-owned finish OR goalie concession supports the route. G9
+    # retains partial routes as challengers; it does not convert unknowns to negatives.
+    # Shared finishing assignments remain visible candidates; G8 does not impose
+    # mandatory teammate exclusivity. G9 never truncates or ranks a pool by volume.
     candidate_routes = []
     choices_by_identity = {}
     collective_profiles = []
@@ -591,7 +562,7 @@ def run(ledger, roster, date):
                 p["player_id"] in {eid(x) for x in route["finishing_player_ids"]}
             )
             independent_route_evidence = (
-                facts["finisher_history"] and facts["goalie_concession"]
+                facts["finisher_history"] or facts["goalie_concession"]
             )
             developed = bool(
                 p.get("pool_complete") and
@@ -698,12 +669,7 @@ def run(ledger, roster, date):
             "games": [{"game_id": eid(g.get("game_id")), "start_utc": g.get("start_utc"),
                        "confirmed": mode == "confirmed" and g.get("confirmed") is True}
                       for g in games],
-            "gate_trace": trace, "missing_evidence": missing, "blocking_errors": blocking_errors,
-            "eligible_census": eligible_census, "evaluated": contenders,
-            "gate_progression": {f"G{i}": {
-                "entered": len(trace[f"G{i}"]["records"]),
-                "advanced": sum(row.get("advanced") is True for row in trace[f"G{i}"]["records"])
-            } for i in range(2, 9)},
+            "gate_trace": trace, "missing_evidence": missing, "blocking_errors": blocking_errors, "evaluated": contenders,
             "selection_status": "assembled" if core else "unresolved",
             "certified": bool(core) and not blocking_errors, "certification_scope": "source-backed supplied snapshot; not independently collected", "engine": "unrestricted-g0-g10"}
 
