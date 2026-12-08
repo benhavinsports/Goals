@@ -50,7 +50,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p isolated-results
-          python -m unrestricted.run_from_nhl "${{ steps.request.outputs.date }}" --mode projected --lookback 75 --input-snapshot-dir input-snapshots --output "isolated-results/unrestricted-${{ steps.request.outputs.date }}-projected.json" 2>&1 | tee unrestricted-engine.log
+          python -m unrestricted.run_from_nhl "${{ steps.request.outputs.date }}" --mode projected --lookback 60 --input-snapshot-dir input-snapshots --output "isolated-results/unrestricted-${{ steps.request.outputs.date }}-projected.json" 2>&1 | tee unrestricted-engine.log
       - name: Preserve unrestricted execution output without publishing or changing saved cards
         if: always()
         uses: actions/upload-artifact@v4
