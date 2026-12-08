@@ -76,6 +76,46 @@ class GateRunnerTests(unittest.TestCase):
                 self.assertNotEqual(own["goalieTarget"], concession["goalieTarget"])
                 self.assertNotEqual(own["goalieId"], concession["goalieId"])
 
+    def test_whole_slate_matches_independent_scorer_capability_to_goalie_weakness(self):
+        ledger, roster = fixture(3)
+        ledger["whole_slate"] = True
+        # Each skater scored the same finishing action against an unrelated
+        # goalie and at a different net-entry target. The target goalie has
+        # independently conceded that action at tonight's target. No
+        # head-to-head goalie identity or identical prior target is required.
+        out = invoke(ledger, roster)
+        self.assertTrue(out["certified"], out["missing_evidence"])
+        self.assertEqual(len(out["core"]), 3)
+        for row in out["core"]:
+            route = row["routes"][0]
+            own = route["scorer_goals"][0]
+            conceded = route["goalie_goals"][0]
+            self.assertNotEqual(own["goalieId"], conceded["goalieId"])
+            self.assertNotEqual(own["goalieTarget"], route["target"])
+            self.assertEqual(own["finishingAction"], conceded["finishingAction"])
+            self.assertEqual(conceded["goalieTarget"], route["target"])
+        alignments = [x for x in out["gate_trace"]["G9"]["records"]
+                      if x.get("direct_capability_vulnerability_alignment")]
+        self.assertEqual(len(alignments), 3)
+        self.assertTrue(all(x["scorer_action_capability"] and x["target_goalie_concession"]
+                            for x in alignments))
+
+    def test_whole_slate_does_not_promote_one_sided_profiles_into_core(self):
+        ledger, roster = fixture(3)
+        ledger["whole_slate"] = True
+        # Player 0 has shooter capability but no matching target-goalie weakness.
+        ledger["historicalOfficialPbpEvents"][2]["finishingAction"] = "wrist"
+        # Player 1 has a target-goalie concession but no own credited-goal capability.
+        ledger["historicalOfficialPbpEvents"][7]["shooterId"] = "different-player"
+        out = invoke(ledger, roster)
+        self.assertEqual(out["core"], [])
+        alignments = [x for x in out["gate_trace"]["G9"]["records"]
+                      if x.get("direct_capability_vulnerability_alignment")]
+        self.assertEqual({tuple(x["player"]) for x in alignments}, {("2", "p2")})
+        self.assertTrue(any(x["gate"] == "G9" and
+                            "fewer than three recipients" in x["reason"]
+                            for x in out["missing_evidence"]))
+
     def test_g6_joins_current_origin_to_independent_opponent_breakdown(self):
         for outcome, mutate in (
             (["lost_mark"], lambda event: None),
