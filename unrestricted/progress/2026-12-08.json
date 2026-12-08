@@ -2,18 +2,965 @@
   "date": "2026-12-08",
   "engine": "unrestricted-g0-g10",
   "stage": "projected",
-  "verified": false,
-  "core": [],
-  "survivors": [],
+  "verified": true,
+  "core": [
+    {
+      "game_id": "2026020493",
+      "team": "NSH",
+      "player_id": "8482145",
+      "player": "Mavrik Bourque",
+      "goalie": "8481692",
+      "shoots": "R",
+      "mode": "projected",
+      "confirmed": false,
+      "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "published_at": "2026-12-08T08:16:15Z",
+      "identity_source": "https://api-web.nhle.com/v1/roster/NSH/current",
+      "identity_published_at": "2026-12-08T08:16:15Z",
+      "projected_units": [
+        "PP:PP2"
+      ],
+      "projected_unit": "PP:PP2",
+      "unit_source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "unit_published_at": "2026-12-08T08:16:15Z",
+      "unit_source_by_unit": {
+        "PP:PP2": "https://www.rotowire.com/hockey/nhl-lineups.php"
+      },
+      "unit_published_at_by_unit": {
+        "PP:PP2": "2026-12-08T08:16:15Z"
+      },
+      "availability": "UNVERIFIED",
+      "availability_source": null,
+      "availability_published_at": null,
+      "shoots_source": "https://api-web.nhle.com/v1/player/8482145/landing",
+      "shoots_published_at": "2026-12-08T08:16:28Z",
+      "shoots_source_type": "NHL_PLAYER_LANDING",
+      "routes": [
+        {
+          "action": "wrist",
+          "target": "blocker_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "opponent_breakdowns": [],
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": true,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": true,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "PP:PP2",
+          "source": "https://www.nhl.com/news/nashville-predators-dallas-stars-game-recap-november-25-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8476869"
+          ],
+          "finishing_player_ids": [
+            "8482145"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020395",
+              "eventId": 405,
+              "date": "2026-11-25",
+              "shooterId": 8482145,
+              "ownerTeamId": 18,
+              "scorer_last_name": "Bourque",
+              "againstTeamId": "DAL",
+              "againstOfficialTeamId": 25,
+              "goalieId": 8479979,
+              "emptyNet": false,
+              "assist1PlayerId": 8476869,
+              "assist2PlayerId": 8475158,
+              "assistIds": [
+                8476869,
+                8475158
+              ],
+              "officialShotType": "wrist",
+              "shot_origin_xy": [
+                71,
+                -14
+              ],
+              "period": 1,
+              "time_in_period": "19:02",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020395/ev405.json",
+              "highlight_url": "https://nhl.com/video/nsh-dal-bourque-scores-goal-against-jake-oettinger-6408898515112",
+              "source": "https://www.nhl.com/news/nashville-predators-dallas-stars-game-recap-november-25-2026",
+              "observed_at": "2026-12-08T08:15:59Z",
+              "published_at": "2026-12-08T08:16:14Z",
+              "finishingAction": "wrist",
+              "goalieTarget": "blocker_side",
+              "annotation_source": "https://www.nhl.com/news/nashville-predators-dallas-stars-game-recap-november-25-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020395/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482145/landing",
+              "shooterHandednessPublishedAt": "2026-12-08T08:16:28Z"
+            }
+          ],
+          "goalie_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020455",
+              "eventId": 786,
+              "date": "2026-12-03",
+              "shooterId": 8484145,
+              "ownerTeamId": 7,
+              "scorer_last_name": "Benson",
+              "againstTeamId": "CGY",
+              "againstOfficialTeamId": 20,
+              "goalieId": 8481692,
+              "emptyNet": false,
+              "assist1PlayerId": 8479420,
+              "assist2PlayerId": 8480839,
+              "assistIds": [
+                8479420,
+                8480839
+              ],
+              "officialShotType": "wrist",
+              "shot_origin_xy": [
+                -79,
+                -7
+              ],
+              "period": 2,
+              "time_in_period": "19:41",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020455/ev786.json",
+              "highlight_url": "https://nhl.com/video/buf-cgy-benson-scores-goal-against-dustin-wolf-6409246834112",
+              "source": "https://www.nhl.com/news/buffalo-sabres-calgary-flames-game-recap-december-3-2026",
+              "observed_at": "2026-12-08T08:15:57Z",
+              "published_at": "2026-12-08T08:16:04Z",
+              "finishingAction": "wrist",
+              "goalieTarget": "blocker_side",
+              "annotation_source": "https://www.nhl.com/news/buffalo-sabres-calgary-flames-game-recap-december-3-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020455/play-by-play",
+              "shooterHandedness": "L",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8484145/landing",
+              "shooterHandednessPublishedAt": "2026-12-08T08:16:30Z"
+            }
+          ],
+          "defense_goals": [],
+          "creation_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020395",
+              "eventId": 405,
+              "date": "2026-11-25",
+              "shooterId": 8482145,
+              "ownerTeamId": 18,
+              "scorer_last_name": "Bourque",
+              "againstTeamId": "DAL",
+              "againstOfficialTeamId": 25,
+              "goalieId": 8479979,
+              "emptyNet": false,
+              "assist1PlayerId": 8476869,
+              "assist2PlayerId": 8475158,
+              "assistIds": [
+                8476869,
+                8475158
+              ],
+              "officialShotType": "wrist",
+              "shot_origin_xy": [
+                71,
+                -14
+              ],
+              "period": 1,
+              "time_in_period": "19:02",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020395/ev405.json",
+              "highlight_url": "https://nhl.com/video/nsh-dal-bourque-scores-goal-against-jake-oettinger-6408898515112",
+              "source": "https://www.nhl.com/news/nashville-predators-dallas-stars-game-recap-november-25-2026",
+              "observed_at": "2026-12-08T08:15:59Z",
+              "published_at": "2026-12-08T08:16:14Z",
+              "finishingAction": "wrist",
+              "goalieTarget": "blocker_side",
+              "annotation_source": "https://www.nhl.com/news/nashville-predators-dallas-stars-game-recap-november-25-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020395/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482145/landing",
+              "shooterHandednessPublishedAt": "2026-12-08T08:16:28Z"
+            }
+          ]
+        }
+      ],
+      "opponent": "CGY",
+      "start_utc": "2026-12-09T01:00:00Z",
+      "pool_complete": true
+    },
+    {
+      "game_id": "2026020489",
+      "team": "CHI",
+      "player_id": "8483493",
+      "player": "Frank Nazar",
+      "goalie": "8481668",
+      "shoots": "R",
+      "mode": "projected",
+      "confirmed": false,
+      "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "published_at": "2026-12-08T08:16:15Z",
+      "identity_source": "https://api-web.nhle.com/v1/roster/CHI/current",
+      "identity_published_at": "2026-12-08T08:16:15Z",
+      "projected_units": [
+        "EV:F2",
+        "PP:PP2"
+      ],
+      "projected_unit": "EV:F2",
+      "unit_source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
+      "unit_published_at": "2026-12-08T08:16:16Z",
+      "unit_source_by_unit": {
+        "PP:PP2": "https://www.rotowire.com/hockey/nhl-lineups.php",
+        "EV:F2": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
+      },
+      "unit_published_at_by_unit": {
+        "PP:PP2": "2026-12-08T08:16:15Z",
+        "EV:F2": "2026-12-08T08:16:16Z"
+      },
+      "availability": "UNVERIFIED",
+      "availability_source": null,
+      "availability_published_at": null,
+      "shoots_source": "https://api-web.nhle.com/v1/player/8483493/landing",
+      "shoots_published_at": "2026-12-08T08:16:30Z",
+      "shoots_source_type": "NHL_PLAYER_LANDING",
+      "routes": [
+        {
+          "action": "deflection",
+          "target": "glove_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "opponent_breakdowns": [],
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": false,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": false,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "EV:F2",
+          "source": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026",
+          "setup_status": "not_required",
+          "setup_player_ids": [],
+          "finishing_player_ids": [
+            "8483493"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020479",
+              "eventId": 238,
+              "date": "2026-12-06",
+              "shooterId": 8483493,
+              "ownerTeamId": 16,
+              "scorer_last_name": "Nazar",
+              "againstTeamId": "EDM",
+              "againstOfficialTeamId": 22,
+              "goalieId": 8482221,
+              "emptyNet": false,
+              "assist1PlayerId": 8481568,
+              "assist2PlayerId": 8477987,
+              "assistIds": [
+                8481568,
+                8477987
+              ],
+              "officialShotType": "tip-in",
+              "shot_origin_xy": [
+                -76,
+                -1
+              ],
+              "period": 1,
+              "time_in_period": "14:02",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020479/ev238.json",
+              "highlight_url": "https://nhl.com/video/edm-chi-nazar-scores-goal-against-devon-levi-6409362155112",
+              "source": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026",
+              "observed_at": "2026-12-08T08:15:56Z",
+              "official_deflection": "tip-in",
+              "published_at": "2026-12-08T08:16:01Z",
+              "finishingAction": "deflection",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020479/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8483493/landing",
+              "shooterHandednessPublishedAt": "2026-12-08T08:16:30Z"
+            }
+          ],
+          "goalie_goals": [],
+          "defense_goals": [],
+          "creation_goals": []
+        },
+        {
+          "action": "deflection",
+          "target": "glove_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "opponent_breakdowns": [],
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": false,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": true,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "PP:PP2",
+          "source": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8477987"
+          ],
+          "finishing_player_ids": [
+            "8483493"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020479",
+              "eventId": 238,
+              "date": "2026-12-06",
+              "shooterId": 8483493,
+              "ownerTeamId": 16,
+              "scorer_last_name": "Nazar",
+              "againstTeamId": "EDM",
+              "againstOfficialTeamId": 22,
+              "goalieId": 8482221,
+              "emptyNet": false,
+              "assist1PlayerId": 8481568,
+              "assist2PlayerId": 8477987,
+              "assistIds": [
+                8481568,
+                8477987
+              ],
+              "officialShotType": "tip-in",
+              "shot_origin_xy": [
+                -76,
+                -1
+              ],
+              "period": 1,
+              "time_in_period": "14:02",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020479/ev238.json",
+              "highlight_url": "https://nhl.com/video/edm-chi-nazar-scores-goal-against-devon-levi-6409362155112",
+              "source": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026",
+              "observed_at": "2026-12-08T08:15:56Z",
+              "official_deflection": "tip-in",
+              "published_at": "2026-12-08T08:16:01Z",
+              "finishingAction": "deflection",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020479/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8483493/landing",
+              "shooterHandednessPublishedAt": "2026-12-08T08:16:30Z"
+            }
+          ],
+          "goalie_goals": [],
+          "defense_goals": [],
+          "creation_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020479",
+              "eventId": 238,
+              "date": "2026-12-06",
+              "shooterId": 8483493,
+              "ownerTeamId": 16,
+              "scorer_last_name": "Nazar",
+              "againstTeamId": "EDM",
+              "againstOfficialTeamId": 22,
+              "goalieId": 8482221,
+              "emptyNet": false,
+              "assist1PlayerId": 8481568,
+              "assist2PlayerId": 8477987,
+              "assistIds": [
+                8481568,
+                8477987
+              ],
+              "officialShotType": "tip-in",
+              "shot_origin_xy": [
+                -76,
+                -1
+              ],
+              "period": 1,
+              "time_in_period": "14:02",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020479/ev238.json",
+              "highlight_url": "https://nhl.com/video/edm-chi-nazar-scores-goal-against-devon-levi-6409362155112",
+              "source": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026",
+              "observed_at": "2026-12-08T08:15:56Z",
+              "official_deflection": "tip-in",
+              "published_at": "2026-12-08T08:16:01Z",
+              "finishingAction": "deflection",
+              "goalieTarget": "glove_side",
+              "annotation_source": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020479/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8483493/landing",
+              "shooterHandednessPublishedAt": "2026-12-08T08:16:30Z"
+            }
+          ]
+        }
+      ],
+      "opponent": "PIT",
+      "start_utc": "2026-12-09T00:30:00Z",
+      "pool_complete": true
+    },
+    {
+      "game_id": "2026020487",
+      "team": "OTT",
+      "player_id": "8481528",
+      "player": "Dylan Cozens",
+      "goalie": "8480843",
+      "shoots": "R",
+      "mode": "projected",
+      "confirmed": false,
+      "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "published_at": "2026-12-08T08:16:15Z",
+      "identity_source": "https://api-web.nhle.com/v1/roster/OTT/current",
+      "identity_published_at": "2026-12-08T08:16:15Z",
+      "projected_units": [
+        "PP:PP1"
+      ],
+      "projected_unit": "PP:PP1",
+      "unit_source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "unit_published_at": "2026-12-08T08:16:15Z",
+      "unit_source_by_unit": {
+        "PP:PP1": "https://www.rotowire.com/hockey/nhl-lineups.php"
+      },
+      "unit_published_at_by_unit": {
+        "PP:PP1": "2026-12-08T08:16:15Z"
+      },
+      "availability": "UNVERIFIED",
+      "availability_source": null,
+      "availability_published_at": null,
+      "shoots_source": "https://api-web.nhle.com/v1/player/8481528/landing",
+      "shoots_published_at": "2026-12-08T08:16:27Z",
+      "shoots_source_type": "NHL_PLAYER_LANDING",
+      "routes": [
+        {
+          "action": "wrist",
+          "target": "blocker_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "opponent_breakdowns": [],
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": false,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": true,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "PP:PP1",
+          "source": "https://www.nhl.com/news/tampa-bay-lightning-ottawa-senators-game-recap-december-5-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8482116"
+          ],
+          "finishing_player_ids": [
+            "8481528"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020469",
+              "eventId": 467,
+              "date": "2026-12-05",
+              "shooterId": 8481528,
+              "ownerTeamId": 9,
+              "scorer_last_name": "Cozens",
+              "againstTeamId": "TBL",
+              "againstOfficialTeamId": 14,
+              "goalieId": 8476883,
+              "emptyNet": false,
+              "assist1PlayerId": 8482116,
+              "assist2PlayerId": 8478469,
+              "assistIds": [
+                8482116,
+                8478469
+              ],
+              "officialShotType": "wrist",
+              "shot_origin_xy": [
+                -53,
+                5
+              ],
+              "period": 2,
+              "time_in_period": "01:33",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020469/ev467.json",
+              "highlight_url": "https://nhl.com/video/tbl-ott-cozens-scores-goal-against-andrei-vasilevskiy-6409331614112",
+              "source": "https://www.nhl.com/news/tampa-bay-lightning-ottawa-senators-game-recap-december-5-2026",
+              "observed_at": "2026-12-08T08:15:57Z",
+              "published_at": "2026-12-08T08:16:01Z",
+              "finishingAction": "wrist",
+              "goalieTarget": "blocker_side",
+              "annotation_source": "https://www.nhl.com/news/tampa-bay-lightning-ottawa-senators-game-recap-december-5-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020469/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481528/landing",
+              "shooterHandednessPublishedAt": "2026-12-08T08:16:27Z"
+            }
+          ],
+          "goalie_goals": [],
+          "defense_goals": [],
+          "creation_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020469",
+              "eventId": 467,
+              "date": "2026-12-05",
+              "shooterId": 8481528,
+              "ownerTeamId": 9,
+              "scorer_last_name": "Cozens",
+              "againstTeamId": "TBL",
+              "againstOfficialTeamId": 14,
+              "goalieId": 8476883,
+              "emptyNet": false,
+              "assist1PlayerId": 8482116,
+              "assist2PlayerId": 8478469,
+              "assistIds": [
+                8482116,
+                8478469
+              ],
+              "officialShotType": "wrist",
+              "shot_origin_xy": [
+                -53,
+                5
+              ],
+              "period": 2,
+              "time_in_period": "01:33",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020469/ev467.json",
+              "highlight_url": "https://nhl.com/video/tbl-ott-cozens-scores-goal-against-andrei-vasilevskiy-6409331614112",
+              "source": "https://www.nhl.com/news/tampa-bay-lightning-ottawa-senators-game-recap-december-5-2026",
+              "observed_at": "2026-12-08T08:15:57Z",
+              "published_at": "2026-12-08T08:16:01Z",
+              "finishingAction": "wrist",
+              "goalieTarget": "blocker_side",
+              "annotation_source": "https://www.nhl.com/news/tampa-bay-lightning-ottawa-senators-game-recap-december-5-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020469/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481528/landing",
+              "shooterHandednessPublishedAt": "2026-12-08T08:16:27Z"
+            }
+          ]
+        },
+        {
+          "action": "deflection",
+          "target": "blocker_side",
+          "creation": "",
+          "origin": "",
+          "breakdown": "",
+          "opponent_breakdowns": [],
+          "facts": {
+            "finisher_history": true,
+            "goalie_concession": false,
+            "shooting_orientation": true,
+            "defense": false,
+            "puck_creation": true,
+            "deployment": true,
+            "independent_recipient": false
+          },
+          "status": "projected_candidate",
+          "unit": "PP:PP1",
+          "source": "https://www.nhl.com/news/ottawa-senators-florida-panthers-game-recap-november-25-2026",
+          "setup_status": "setup_identified",
+          "setup_player_ids": [
+            "8482105"
+          ],
+          "finishing_player_ids": [
+            "8481528"
+          ],
+          "scorer_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020389",
+              "eventId": 502,
+              "date": "2026-11-25",
+              "shooterId": 8481528,
+              "ownerTeamId": 9,
+              "scorer_last_name": "Cozens",
+              "againstTeamId": "FLA",
+              "againstOfficialTeamId": 13,
+              "goalieId": 8474593,
+              "emptyNet": false,
+              "assist1PlayerId": 8482245,
+              "assist2PlayerId": 8482105,
+              "assistIds": [
+                8482245,
+                8482105
+              ],
+              "officialShotType": "tip-in",
+              "shot_origin_xy": [
+                -79,
+                9
+              ],
+              "period": 2,
+              "time_in_period": "01:12",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020389/ev502.json",
+              "highlight_url": "https://nhl.com/video/ott-fla-cozens-scores-goal-against-jacob-markstrom-6408897371112",
+              "source": "https://www.nhl.com/news/ottawa-senators-florida-panthers-game-recap-november-25-2026",
+              "observed_at": "2026-12-08T08:15:59Z",
+              "official_deflection": "tip-in",
+              "published_at": "2026-12-08T08:16:13Z",
+              "finishingAction": "deflection",
+              "goalieTarget": "blocker_side",
+              "annotation_source": "https://www.nhl.com/news/ottawa-senators-florida-panthers-game-recap-november-25-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020389/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481528/landing",
+              "shooterHandednessPublishedAt": "2026-12-08T08:16:27Z"
+            }
+          ],
+          "goalie_goals": [],
+          "defense_goals": [],
+          "creation_goals": [
+            {
+              "type": "goal",
+              "credited": true,
+              "gameId": "2026020389",
+              "eventId": 502,
+              "date": "2026-11-25",
+              "shooterId": 8481528,
+              "ownerTeamId": 9,
+              "scorer_last_name": "Cozens",
+              "againstTeamId": "FLA",
+              "againstOfficialTeamId": 13,
+              "goalieId": 8474593,
+              "emptyNet": false,
+              "assist1PlayerId": 8482245,
+              "assist2PlayerId": 8482105,
+              "assistIds": [
+                8482245,
+                8482105
+              ],
+              "officialShotType": "tip-in",
+              "shot_origin_xy": [
+                -79,
+                9
+              ],
+              "period": 2,
+              "time_in_period": "01:12",
+              "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020389/ev502.json",
+              "highlight_url": "https://nhl.com/video/ott-fla-cozens-scores-goal-against-jacob-markstrom-6408897371112",
+              "source": "https://www.nhl.com/news/ottawa-senators-florida-panthers-game-recap-november-25-2026",
+              "observed_at": "2026-12-08T08:15:59Z",
+              "official_deflection": "tip-in",
+              "published_at": "2026-12-08T08:16:13Z",
+              "finishingAction": "deflection",
+              "goalieTarget": "blocker_side",
+              "annotation_source": "https://www.nhl.com/news/ottawa-senators-florida-panthers-game-recap-november-25-2026",
+              "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020389/play-by-play",
+              "shooterHandedness": "R",
+              "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481528/landing",
+              "shooterHandednessPublishedAt": "2026-12-08T08:16:27Z"
+            }
+          ]
+        }
+      ],
+      "opponent": "ANA",
+      "start_utc": "2026-12-09T00:00:00Z",
+      "pool_complete": true
+    }
+  ],
+  "survivors": [
+    {
+      "game_id": "2026020487",
+      "player_id": "8481528",
+      "player": "Dylan Cozens",
+      "team": "OTT",
+      "opponent": "ANA",
+      "status": "MATCHUP SURVIVOR"
+    },
+    {
+      "game_id": "2026020488",
+      "player_id": "8478401",
+      "player": "Pavel Zacha",
+      "team": "BOS",
+      "opponent": "FLA",
+      "status": "MATCHUP SURVIVOR"
+    },
+    {
+      "game_id": "2026020489",
+      "player_id": "8483493",
+      "player": "Frank Nazar",
+      "team": "CHI",
+      "opponent": "PIT",
+      "status": "MATCHUP SURVIVOR"
+    },
+    {
+      "game_id": "2026020493",
+      "player_id": "8482145",
+      "player": "Mavrik Bourque",
+      "team": "NSH",
+      "opponent": "CGY",
+      "status": "MATCHUP SURVIVOR"
+    },
+    {
+      "game_id": "2026020494",
+      "player_id": "8477934",
+      "player": "Leon Draisaitl",
+      "team": "EDM",
+      "opponent": "MIN",
+      "status": "MATCHUP SURVIVOR"
+    }
+  ],
   "pregame": true,
-  "candidate_pool": [],
-  "evaluated_players": 0,
-  "publishedAt": "2026-12-08T05:27:16.848707+00:00",
-  "as_of": "2026-12-08T05:26:59Z",
-  "run_id": "2026-12-08.projected.099d72651f2429a1b9860ac1",
-  "source_commit": "cdd2e1cf8bd00ae138fe918ef0bf72b04544e558",
-  "source_workflow_run_id": "47994245167",
+  "candidate_pool": [
+    {
+      "game_id": "2026020486",
+      "player_id": "8484803",
+      "player": "Trevor Connelly",
+      "team": "VGK",
+      "opponent": "MTL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020486",
+      "player_id": "8478403",
+      "player": "Jack Eichel",
+      "team": "VGK",
+      "opponent": "MTL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020486",
+      "player_id": "8476448",
+      "player": "William Karlsson",
+      "team": "VGK",
+      "opponent": "MTL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020486",
+      "player_id": "8477447",
+      "player": "Shea Theodore",
+      "team": "VGK",
+      "opponent": "MTL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020487",
+      "player_id": "8481528",
+      "player": "Dylan Cozens",
+      "team": "OTT",
+      "opponent": "ANA",
+      "status": "G9 SELECTED"
+    },
+    {
+      "game_id": "2026020487",
+      "player_id": "8482092",
+      "player": "Ridly Greig",
+      "team": "OTT",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020487",
+      "player_id": "8481596",
+      "player": "Shane Pinto",
+      "team": "OTT",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020487",
+      "player_id": "8482105",
+      "player": "Jake Sanderson",
+      "team": "OTT",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020488",
+      "player_id": "8479987",
+      "player": "Morgan Geekie",
+      "team": "BOS",
+      "opponent": "FLA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020488",
+      "player_id": "8478401",
+      "player": "Pavel Zacha",
+      "team": "BOS",
+      "opponent": "FLA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020492",
+      "player_id": "8482159",
+      "player": "Tyson Foerster",
+      "team": "PHI",
+      "opponent": "WPG",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020492",
+      "player_id": "8484387",
+      "player": "Matvei Michkov",
+      "team": "PHI",
+      "opponent": "WPG",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020492",
+      "player_id": "8480015",
+      "player": "Owen Tippett",
+      "team": "PHI",
+      "opponent": "WPG",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020489",
+      "player_id": "8483493",
+      "player": "Frank Nazar",
+      "team": "CHI",
+      "opponent": "PIT",
+      "status": "G9 SELECTED"
+    },
+    {
+      "game_id": "2026020491",
+      "player_id": "8475172",
+      "player": "Nazem Kadri",
+      "team": "COL",
+      "opponent": "STL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020491",
+      "player_id": "8477476",
+      "player": "Artturi Lehkonen",
+      "team": "COL",
+      "opponent": "STL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020491",
+      "player_id": "8480039",
+      "player": "Martin Necas",
+      "team": "COL",
+      "opponent": "STL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020491",
+      "player_id": "8475754",
+      "player": "Brock Nelson",
+      "team": "COL",
+      "opponent": "STL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020491",
+      "player_id": "8475768",
+      "player": "Jaden Schwartz",
+      "team": "COL",
+      "opponent": "STL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020491",
+      "player_id": "8478038",
+      "player": "Devon Toews",
+      "team": "COL",
+      "opponent": "STL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020493",
+      "player_id": "8482145",
+      "player": "Mavrik Bourque",
+      "team": "NSH",
+      "opponent": "CGY",
+      "status": "G9 SELECTED"
+    },
+    {
+      "game_id": "2026020493",
+      "player_id": "8476887",
+      "player": "Filip Forsberg",
+      "team": "NSH",
+      "opponent": "CGY",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020493",
+      "player_id": "8481535",
+      "player": "Nils Hoglander",
+      "team": "NSH",
+      "opponent": "CGY",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020494",
+      "player_id": "8482703",
+      "player": "Colton Dach",
+      "team": "EDM",
+      "opponent": "MIN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020494",
+      "player_id": "8477934",
+      "player": "Leon Draisaitl",
+      "team": "EDM",
+      "opponent": "MIN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020495",
+      "player_id": "8482665",
+      "player": "Matty Beniers",
+      "team": "SEA",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020495",
+      "player_id": "8482751",
+      "player": "Ryan Winterton",
+      "team": "SEA",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020495",
+      "player_id": "8484241",
+      "player": "Matthew Wood",
+      "team": "SEA",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020495",
+      "player_id": "8477986",
+      "player": "Brandon Montour",
+      "team": "SEA",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
+    }
+  ],
+  "evaluated_players": 209,
+  "publishedAt": "2026-12-08T08:16:54.960764+00:00",
+  "as_of": "2026-12-08T08:16:31Z",
+  "run_id": "2026-12-08.projected.dd96bf0017c0b8ed2760ae2f",
+  "source_commit": "3498ad47df35d09df15f196cbb208f9ad7a76922",
+  "source_workflow_run_id": "48017881311",
   "trigger_event": "schedule",
-  "games_covered": 0,
+  "games_covered": 10,
   "games_scheduled": 10
 }
