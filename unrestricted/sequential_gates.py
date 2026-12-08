@@ -128,7 +128,11 @@ def _selection_basis(vulnerability, profiles, selected):
         az = len({target for _, target in away if target})
         if hz != az:
             return "target goalie has more distinct credited-goal concession zones"
-    return "target goalie has more actual credited goals conceded in the shared evidence window"
+    hv = vulnerability.get("home", {}).get("goalie_goals_conceded", 0)
+    av = vulnerability.get("away", {}).get("goalie_goals_conceded", 0)
+    if hv != av:
+        return "target goalie has more actual credited goals conceded in the shared evidence window"
+    return "target goalie has more distinct credited finishing-action/net-entry concession routes"
 
 
 def _resolve_collectively_no_recency(choices, established, record):
@@ -309,14 +313,25 @@ def run_sequential(ledger, roster, slate_date):
             selection_basis = _selection_basis(vulnerability, goalie_profiles, selected_side)
             target_goalie = (game.get("away_goalie" if selected_side == "home" else "home_goalie")
                              if selected_side else None)
+            goalie_only_vulnerability = {
+                side: {
+                    "target_goalie_id": values.get("target_goalie_id"),
+                    "goalie_goals_conceded": values.get("goalie_goals_conceded"),
+                    "goalie_goal_event_ids": values.get("goalie_goal_event_ids", []),
+                    "edge_profile_available": values.get("edge_profile_available", False),
+                    "edge_goal_profile": values.get("edge_goal_profile"),
+                }
+                for side, values in vulnerability.items()
+            }
             record(0, game_id=gid,
                    attacking_sides=[selected_side] if selected_side else [],
                    attacking_side=selected_side, target_goalie=target_goalie,
                    selection_basis=selection_basis,
                    route_tie_is_terminal=False,
-                   opponent_vulnerability=vulnerability,
+                   goalie_only_vulnerability=goalie_only_vulnerability,
                    goalie_profiles={side: sorted(profile) for side, profile in goalie_profiles.items()},
                    goal_area_source="NHL EDGE credited goalie goals-against by rink area",
+                   no_team_defense_comparison_at_G0=True,
                    no_shots_or_saves_used=True)
             if selected_side is None:
                 issue(0, "G0 could not establish a source-backed weaker attack side after NHL EDGE credited-goal areas and official goalie/defense concessions",
