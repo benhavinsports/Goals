@@ -389,7 +389,7 @@ def run(ledger, roster, date):
                    source=game["source"],
                    goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
             if selected_side is None:
-                issue(0, "additional source-backed goalie/defense comparison required after route, zone, goalie-goal and defensive-breakdown review",
+                issue(0, "additional source-backed goalie-only weakness comparison required after credited-goal and concession-route review",
                       game_id=gid)
             for selected in ((selected_side,) if selected_side else ()):
                 other = "home" if selected == "away" else "away"
@@ -821,8 +821,20 @@ def run(ledger, roster, date):
     core = selected if resolved else []
     record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),
            exact_G9_decisions_preserved=True)
+    gate_progression = {
+        f"G{i}": {
+            "entered": len(trace[f"G{i}"]["records"]),
+            "passed": sum(row.get("advanced") is True for row in trace[f"G{i}"]["records"]),
+            "eliminated": sum(row.get("decision") == "ELIMINATED" for row in trace[f"G{i}"]["records"]),
+            "pending": sum(row.get("decision") == "PENDING" for row in trace[f"G{i}"]["records"]),
+        }
+        for i in range(2, 9)
+    }
     return {"date": date, "slate_date": date, "as_of": ledger.get("as_of"),
             "stage": mode, "mode": mode, "core": core,
+            "gate_progression": gate_progression,
+            "eligible_player_count": sum(len(r.get("eligible_player_ids", [])) for r in trace["G1"]["records"]),
+            "g8_survivor_count": len(contenders),
             "matchup_survivors": matchup_survivors, "collective_frontier": collective_frontier,
             "evaluation_window": "whole_slate" if ledger.get("whole_slate") else "pregame",
             "pregame": bool(as_of and games and all(utc_instant(x.get("start_utc")) and as_of < utc_instant(x["start_utc"]) for x in games)),
