@@ -279,20 +279,28 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
             conceded = route["goalie_goals"]  # target goalie + action + target
             if own and conceded:
                 latest = max((str(e.get("date") or "") for e in own + conceded), default="")
-                route_witnesses[pid].append((True, True, latest))
+                route_witnesses[pid].append({
+                    "category": (True, True, latest),
+                    "scorer_history_goalie_ids": sorted({eid(e.get("goalieId")) for e in own}),
+                    "target_goalie_id": eid(conceded[0].get("goalieId")),
+                    "scorer_history_targets": sorted({route_value(e, "goalieTarget") for e in own}),
+                    "target_goalie_weakness_target": route["target"],
+                    "latest_route_witness_date": latest,
+                })
         for pid in matchup_winners:
             witnesses = route_witnesses[pid]
             if not witnesses:
                 continue
-            category = max(witnesses)
+            best = max(witnesses, key=lambda x: x["category"])
+            category = best["category"]
             tiers[category].append(pid)
             record(9, core_candidate=list(pid), direct_capability_vulnerability_alignment=True,
                    scorer_action_capability=True, target_goalie_concession=True,
-                   scorer_history_goalie_ids=sorted({eid(e.get("goalieId")) for e in route["scorer_goals"]}),
-                   target_goalie_id=eid(route["goalie_goals"][0].get("goalieId")),
-                   scorer_history_targets=sorted({route_value(e, "goalieTarget") for e in route["scorer_goals"]}),
-                   target_goalie_weakness_target=route["target"],
-                   latest_route_witness_date=category[2])
+                   scorer_history_goalie_ids=best["scorer_history_goalie_ids"],
+                   target_goalie_id=best["target_goalie_id"],
+                   scorer_history_targets=best["scorer_history_targets"],
+                   target_goalie_weakness_target=best["target_goalie_weakness_target"],
+                   latest_route_witness_date=best["latest_route_witness_date"])
         selected = []
         for category in sorted(tiers, reverse=True):
             frontier = sorted(tiers[category])
