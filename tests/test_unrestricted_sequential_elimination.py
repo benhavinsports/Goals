@@ -74,6 +74,7 @@ def fixture():
         goal("goalie-ag", 1, "opponent1", "AG", action="put_back", target="low_glove"),
         goal("goalie-ag", 2, "opponent2", "AG", action="put_back", target="low_glove",
              against="AWAY", origin="recovery", breakdown="lost_mark"),
+        goal("goalie-ag", 3, "opponent5", "AG", action="put_back", target="low_glove"),
         # The other goalie conceded only one goal, so G0 must select HOME.
         goal("goalie-hg", 1, "opponent3", "HG", action="one_timer", target="high_blocker",
              against="HOME", origin="rush", breakdown="missed_clear"),
@@ -81,7 +82,7 @@ def fixture():
 
     for i, pid in enumerate(players):
         action = "wrist" if pid == "p2" else "put_back"
-        delivery = "pass" if pid == "p5" else "own_rebound"
+        delivery = "own_rebound"
         own = goal(f"own-{pid}", 100+i, pid, "UNRELATED_GOALIE",
                    action=action, target="five_hole", delivery=delivery,
                    assist="p6" if pid == "p0" else None)
@@ -182,7 +183,7 @@ class SequentialEliminationTests(unittest.TestCase):
         g0 = result["gate_trace"]["G0"]["records"][0]
         self.assertEqual(g0["attacking_side"], "home")
         self.assertEqual(g0["target_goalie"], "AG")
-        self.assertEqual(g0["opponent_vulnerability"]["home"]["goalie_goals_conceded"], 2)
+        self.assertEqual(g0["opponent_vulnerability"]["home"]["goalie_goals_conceded"], 3)
         self.assertNotIn("team_goals_conceded", g0["opponent_vulnerability"]["home"])
         self.assertTrue(g0.get("no_team_defense_comparison_at_G0", True))
 
