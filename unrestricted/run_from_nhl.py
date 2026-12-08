@@ -542,21 +542,18 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         derived_opportunities, derived_deployments = derive_projected_route_inputs(ledger, roster)
         ledger["opportunities"].extend(derived_opportunities)
         ledger["deployments"].extend(derived_deployments)
-    runner = Path(__file__).with_name("run_g0_g10.py")
-    with TemporaryDirectory(prefix="blender-inputs-") as tmp:
-        path = Path(tmp)
-        ledger_path, roster_path = path / "ledger.json", path / "roster.json"
-        ledger_path.write_text(json.dumps(ledger), encoding="utf-8")
-        roster_path.write_text(json.dumps(roster), encoding="utf-8")
-        if input_snapshot_dir is not None:
-            input_snapshot_dir.mkdir(parents=True, exist_ok=True)
-            (input_snapshot_dir / "ledger.json").write_bytes(ledger_path.read_bytes())
-            (input_snapshot_dir / "roster.json").write_bytes(roster_path.read_bytes())
-        completed = subprocess.run(
-            [sys.executable, str(runner), str(ledger_path), str(roster_path), capture["date"]],
-            capture_output=True, text=True, check=True,
+    if input_snapshot_dir is not None:
+        input_snapshot_dir.mkdir(parents=True, exist_ok=True)
+        (input_snapshot_dir / "ledger.json").write_text(
+            json.dumps(ledger, indent=2) + "\n", encoding="utf-8"
         )
-        result = json.loads(completed.stdout)
+        (input_snapshot_dir / "roster.json").write_text(
+            json.dumps(roster, indent=2) + "\n", encoding="utf-8"
+        )
+    # Execute the imported production runner directly. This guarantees the live
+    # adapter uses the package's sequential G0-G10 path rather than a second
+    # script import that could resolve the legacy module name.
+    result = run_unrestricted(ledger, roster, capture["date"])
     canonical = json.dumps([ledger, roster], sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     fingerprint = sha256(canonical.encode("utf-8")).hexdigest()
     result["engine"] = "unrestricted-g0-g10"
