@@ -30,13 +30,25 @@ class JoinTest(unittest.TestCase):
             ("11", "finisher"), ("12", "finisher"), ("12", "setup"), ("13", "setup"))]
         roster = [dict(base, player_id=player) for player in ("11", "12", "13")]
         routes = current_routes(dict(as_of=NOW, opportunities=actions, deployments=roles), roster, DATE)
-        for finisher, creator, event in (("11", "12", "8"), ("12", "13", "9")):
-            route, = routes[("33", "MTL", finisher)]
-            self.assertEqual(route["play"]["historical_goal_reference"]["eventId"], event)
-            self.assertEqual(route["status"], "projected_candidate")
-            self.assertEqual(route["finishing_player_ids"], [finisher])
-            self.assertEqual(route["setup_player_ids"], [creator])
-        self.assertFalse(routes[("33", "MTL", "13")])
+        p11, = routes[("33", "MTL", "11")]
+        self.assertEqual(p11["play"]["historical_goal_reference"]["eventId"], "8")
+        self.assertEqual(p11["candidate_role"], "finisher")
+        self.assertEqual(p11["status"], "projected_candidate")
+        self.assertEqual(p11["finishing_player_ids"], ["11"])
+        self.assertEqual(p11["setup_player_ids"], ["12"])
+
+        p12_routes = routes[("33", "MTL", "12")]
+        by_event = {r["play"]["historical_goal_reference"]["eventId"]: r for r in p12_routes}
+        self.assertEqual(set(by_event), {"8", "9"})
+        self.assertEqual(by_event["8"]["candidate_role"], "setup")
+        self.assertEqual(by_event["8"]["setup_player_ids"], ["12"])
+        self.assertEqual(by_event["9"]["candidate_role"], "finisher")
+        self.assertEqual(by_event["9"]["finishing_player_ids"], ["12"])
+
+        p13, = routes[("33", "MTL", "13")]
+        self.assertEqual(p13["play"]["historical_goal_reference"]["eventId"], "9")
+        self.assertEqual(p13["candidate_role"], "setup")
+        self.assertEqual(p13["finishing_player_ids"], ["12"])
 
     def test_no_roster_or_route_is_fabricated(self):
         ledger, roster = build_ledger(CAP, {}, "projected")

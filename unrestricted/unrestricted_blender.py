@@ -150,22 +150,26 @@ def current_routes(ledger, roster, slate_date):
             credited_finisher = str(goal.get("scorerId") or "")
             finishers = finishers & {credited_finisher} if credited_finisher else set()
             setup = setup & {str(p) for p in (play.get("setup_player_ids") or [])}
-        for pid in finishers:
-            # Setup evidence and finishing ownership are separate facts.
-            # Missing a documented facilitator must never erase a known
-            # finisher or convert a shared finishing assignment into unknown.
-            setup_ids = sorted(setup - {pid})
+        # Preserve both current finishers and credited setup players through G7.
+        # G8, not deployment or creation, makes the final finisher/assister decision.
+        for pid in sorted(finishers | setup):
+            is_finisher = pid in finishers
+            setup_ids = sorted(setup if not is_finisher else setup - {pid})
             setup_status = (
                 "setup_identified" if setup_ids else "setup_unresolved"
             ) if play.get("setup_role") else "not_required"
-            if len(finishers) > 1:
+            if not is_finisher:
+                status = "setup_candidate"
+            elif len(finishers) > 1:
                 status = "shared_finishing_role"
             elif historical_projection:
                 status = "projected_candidate"
             else:
                 status = "recipient_identified"
             result[(str(play["game_id"]), str(play["team"]), pid)].append({
-                "play": play, "status": status, "setup_status": setup_status,
+                "play": play, "status": status,
+                "candidate_role": "finisher" if is_finisher else "setup",
+                "setup_status": setup_status,
                 "setup_player_ids": setup_ids,
                 "finishing_player_ids": sorted(finishers)})
     return result

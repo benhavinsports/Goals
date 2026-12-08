@@ -23,7 +23,14 @@ def receipt(obj, as_of):
 
 
 def signature(goal):
-    return (route_value(goal, "finishingAction"), route_value(goal, "goalieTarget"))
+    action = route_value(goal, "finishingAction")
+    if not action:
+        action = {
+            "wrist": "wrist", "snap": "snap", "slap": "slap",
+            "backhand": "backhand", "tip-in": "deflection",
+            "deflected": "deflection",
+        }.get(route_value(goal, "officialShotType"), "")
+    return (action, route_value(goal, "goalieTarget"))
 
 
 def valid_goals(ledger, as_of, date):
@@ -59,96 +66,70 @@ def goal_id(goal):
 
 
 def opponent_vulnerability_by_attack_side(game, goals):
-    """Compare the full opposing goalie + team-defense concession profile."""
+    """G0 compares the two opposing goalies only; team defense is reserved for G6."""
     profiles = {}
     for side, other in (("home", "away"), ("away", "home")):
         goalie = eid(game.get(f"{other}_goalie"))
-        opponent_team = eid(game.get(f"{other}_team"))
         goalie_goals = [e for e in goals if goalie and goalie == eid(e.get("goalieId"))]
-        team_goals = [e for e in goals
-                      if opponent_team and opponent_team == eid(e.get("againstTeamId"))]
-        breakdown_goals = [e for e in team_goals if route_value(e, "defensiveBreakdown")]
         profiles[side] = {
             "target_goalie_id": goalie,
-            "opponent_team": opponent_team,
             "goalie_goals_conceded": len({goal_id(e) for e in goalie_goals}),
-            "team_goals_conceded": len({goal_id(e) for e in team_goals}),
-            "defensive_breakdown_events": len({goal_id(e) for e in breakdown_goals}),
-            "defensive_breakdown_types": sorted({
-                str(route_value(e, "defensiveBreakdown")) for e in breakdown_goals
-            }),
             "goalie_goal_event_ids": [list(goal_id(e)) for e in goalie_goals],
-            "defensive_breakdown_goal_event_ids": [list(goal_id(e)) for e in breakdown_goals],
+            "goalie_goal_routes": sorted({
+                (signature(e)[0], signature(e)[1])
+                for e in goalie_goals if all(signature(e))
+            }),
+            "goalie_goal_targets": sorted({
+                signature(e)[1] for e in goalie_goals if signature(e)[1]
+            }),
         }
     return profiles
 
 
-def select_attack_side(profiles, opponent_vulnerability=None):
-    """G0 always compares the full opponent; a route/zone tie is not a stop.
+def select_attack_side(profiles, goalie_vulnerability=None):
+    """Choose the attacking side facing the weaker goalie.
 
-    Route breadth and target-zone breadth are compared when BOTH goalie
-    branches have documented routes. An empty route profile is not treated as
-    proof of zero weakness: it falls through to actual credited goals allowed.
-    If route evidence ties or is not comparable, compare goalie goals conceded,
-    then documented team defensive breakdowns and team goals conceded.
+    Actual credited goals conceded are the primary weakness signal. If totals
+    tie, use the breadth of documented finishing-action/net-entry concessions
+    and then distinct conceded target areas. G0 never compares team defense.
     """
-    home, away = profiles.get("home", set()), profiles.get("away", set())
-    if home and away:
-        if len(home) != len(away):
-            return "home" if len(home) > len(away) else "away"
-        home_zones = len({target for _, target in home if target})
-        away_zones = len({target for _, target in away if target})
-        if home_zones != away_zones:
-            return "home" if home_zones > away_zones else "away"
-
-    vulnerability = opponent_vulnerability or {}
+    vulnerability = goalie_vulnerability or {}
     home_v = vulnerability.get("home", {})
     away_v = vulnerability.get("away", {})
-    home_goalie_goals = home_v.get("goalie_goals_conceded", 0)
-    away_goalie_goals = away_v.get("goalie_goals_conceded", 0)
-    if home_goalie_goals != away_goalie_goals:
-        return "home" if home_goalie_goals > away_goalie_goals else "away"
+    home_goals = home_v.get("goalie_goals_conceded")
+    away_goals = away_v.get("goalie_goals_conceded")
+    if home_goals is not None and away_goals is not None and home_goals != away_goals:
+        return "home" if home_goals > away_goals else "away"
 
-    def defensive_profile(value):
-        return (
-            value.get("defensive_breakdown_events", 0),
-            len(value.get("defensive_breakdown_types", [])),
-            value.get("team_goals_conceded", 0),
-        )
+    home, away = profiles.get("home", set()), profiles.get("away", set())
+    if len(home) != len(away):
+        return "home" if len(home) > len(away) else "away"
 
-    home_defense = defensive_profile(home_v)
-    away_defense = defensive_profile(away_v)
-    if home_defense != away_defense:
-        return "home" if home_defense > away_defense else "away"
+    home_targets = len(home_v.get("goalie_goal_targets", []))
+    away_targets = len(away_v.get("goalie_goal_targets", []))
+    if home_targets != away_targets:
+        return "home" if home_targets > away_targets else "away"
+
+    home_routes = len(home_v.get("goalie_goal_routes", []))
+    away_routes = len(away_v.get("goalie_goal_routes", []))
+    if home_routes != away_routes:
+        return "home" if home_routes > away_routes else "away"
     return None
 
 
-def attack_side_selection_basis(profiles, opponent_vulnerability, selected_side):
+def attack_side_selection_basis(profiles, goalie_vulnerability, selected_side):
     if selected_side is None:
-        return "additional source-backed goalie/defense comparison required; route/zone equality is not terminal"
+        return "goalie concession evidence is tied; continue goalie-only weakness research"
+    home_v = goalie_vulnerability.get("home", {})
+    away_v = goalie_vulnerability.get("away", {})
+    if home_v.get("goalie_goals_conceded") != away_v.get("goalie_goals_conceded"):
+        return "target goalie has allowed more actual credited goals"
     home, away = profiles.get("home", set()), profiles.get("away", set())
-    if home and away:
-        if len(home) != len(away):
-            return "more distinct credited finishing-action/net-entry concession routes"
-        home_zones = len({target for _, target in home if target})
-        away_zones = len({target for _, target in away if target})
-        if home_zones != away_zones:
-            return "more distinct net-entry target zones"
-    home_v = opponent_vulnerability.get("home", {})
-    away_v = opponent_vulnerability.get("away", {})
-    if home_v.get("goalie_goals_conceded", 0) != away_v.get("goalie_goals_conceded", 0):
-        return "more actual credited goals conceded by the target goalie"
-    home_defense = (
-        home_v.get("defensive_breakdown_events", 0),
-        len(home_v.get("defensive_breakdown_types", [])),
-        home_v.get("team_goals_conceded", 0),
-    )
-    away_defense = (
-        away_v.get("defensive_breakdown_events", 0),
-        len(away_v.get("defensive_breakdown_types", [])),
-        away_v.get("team_goals_conceded", 0),
-    )
-    return "weaker documented team-defense concession profile" if home_defense != away_defense else "source-backed opponent vulnerability comparison"
+    if len(home) != len(away):
+        return "target goalie has conceded more distinct finishing-action/net-entry routes"
+    if len(home_v.get("goalie_goal_targets", [])) != len(away_v.get("goalie_goal_targets", [])):
+        return "target goalie has conceded goals across more distinct net-entry targets"
+    return "target goalie has conceded more distinct finishing-action/net-entry routes"
 
 
 def evidence_axes(route):
@@ -405,10 +386,11 @@ def run(ledger, roster, date):
                    selection_basis=selection_basis,
                    route_tie_is_terminal=False,
                    opponent_vulnerability=opponent_vulnerability,
+                   no_team_defense_comparison_at_G0=True,
                    source=game["source"],
                    goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
             if selected_side is None:
-                issue(0, "additional source-backed goalie/defense comparison required after route, zone, goalie-goal and defensive-breakdown review",
+                issue(0, "additional source-backed goalie-only weakness comparison required after credited-goal and concession-route review",
                       game_id=gid)
             for selected in ((selected_side,) if selected_side else ()):
                 other = "home" if selected == "away" else "away"
@@ -442,20 +424,46 @@ def run(ledger, roster, date):
                 projections = current_routes(filtered, eligible, date)
                 conceded = [e for e in goal_events if eid(e.get("goalieId")) == goalie]
                 defense = [e for e in goal_events if eid(e.get("againstTeamId")) == opponent]
+                event_by_id = {goal_id(e): e for e in goal_events}
+
+                def sourced_goal_hand(event):
+                    raw = str(event.get("shooterHandedness") or "").strip().lower()
+                    value = {"l": "left", "r": "right"}.get(raw, raw)
+                    if value not in {"left", "right"} or not receipt(
+                        {"source": event.get("shooterHandednessSource"),
+                         "published_at": event.get("shooterHandednessPublishedAt")}, as_of
+                    ):
+                        return None
+                    return value
+
                 for p in eligible:
                     pid = p["player_id"]
                     identity = dict(game_id=gid, player_id=pid)
                     own = [e for e in goal_events if eid(e.get("shooterId")) == pid]
-                    record(2, **identity, shooter_archetype={
+
+                    # G2 — the player's own shooter archetype. This is independent
+                    # of tonight's goalie; opponent matching belongs to G4.
+                    own_actions = sorted({signature(e)[0] for e in own if signature(e)[0]})
+                    archetype = {
                         "credited_goal_ids": [list(goal_id(e)) for e in own],
-                        "finishing_actions": sorted({signature(e)[0] for e in own if signature(e)[0]}),
+                        "finishing_actions": own_actions,
                         "net_entry_targets": sorted({signature(e)[1] for e in own if signature(e)[1]}),
                         "creation_deliveries": sorted({route_value(e, "delivery") for e in own
                                                        if route_value(e, "delivery")}),
                         "goal_zones": sorted({route_value(e, "goalZone") for e in own
                                               if route_value(e, "goalZone")}),
-                        "status": "documented" if own else "unknown",
-                    })
+                        "status": "documented" if own_actions else "no_documented_shooter_archetype",
+                    }
+                    g2_pass = bool(own_actions)
+                    record(2, **identity, decision="PASS" if g2_pass else "ELIMINATED",
+                           advanced=g2_pass, shooter_archetype=archetype,
+                           independent_of_target_goalie=True)
+                    if not g2_pass:
+                        continue
+
+                    # G3 — handedness is compared with shooters who actually scored
+                    # on the G0 target goalie. The candidate is never compared with
+                    # their own handedness receipt.
                     hand_source = p.get("shoots_source") or p.get("source")
                     hand_published_at = p.get("shoots_published_at") or p.get("published_at")
                     raw_hand = str(route_value(p, "shoots") or "").strip().lower()
@@ -464,96 +472,230 @@ def run(ledger, roster, date):
                         {"source": hand_source, "published_at": hand_published_at}, as_of
                     )
                     if not hand_receipt or handedness not in {"left", "right"}:
-                        handedness = None
-
-                    def sourced_goal_hand(event):
-                        raw = str(event.get("shooterHandedness") or "").strip().lower()
-                        value = {"l": "left", "r": "right"}.get(raw, raw)
-                        if value not in {"left", "right"} or not receipt(
-                            {"source": event.get("shooterHandednessSource"),
-                             "published_at": event.get("shooterHandednessPublishedAt")}, as_of
-                        ):
-                            return None
-                        return value
-
-                    own_handedness = sorted({h for e in own if (h := sourced_goal_hand(e))})
+                        record(3, **identity, decision="PENDING", advanced=False,
+                               reason="candidate shooting-hand receipt missing")
+                        issue(3, "candidate shooting-hand source must be collected", player_id=pid, game_id=gid)
+                        continue
                     conceded_handedness = sorted({h for e in conceded if (h := sourced_goal_hand(e))})
-                    handedness_supported = bool(handedness and handedness in conceded_handedness)
-                    record(3, **identity, shoots=handedness, source=hand_source,
-                           published_at=hand_published_at,
-                           player_goal_handedness=own_handedness,
+                    if not conceded_handedness:
+                        record(3, **identity, decision="PENDING", advanced=False,
+                               shoots=handedness, reason="target-goalie concession handedness sample missing")
+                        issue(3, "target-goalie credited-goal handedness sample must be collected",
+                              player_id=pid, game_id=gid, goalie_id=goalie)
+                        continue
+                    handedness_supported = handedness in conceded_handedness
+                    record(3, **identity,
+                           decision="PASS" if handedness_supported else "ELIMINATED",
+                           advanced=handedness_supported, shoots=handedness,
+                           source=hand_source, published_at=hand_published_at,
+                           player_goal_handedness=sorted({h for e in own if (h := sourced_goal_hand(e))}),
                            opposing_goalie_concession_handedness=conceded_handedness,
-                           hand_matches_target_goalie_concession=handedness_supported,
-                           interpretation="candidate hand must match a handedness on a credited goal conceded by the target goalie; no shot-attempt proxy or self-comparison")
-                    plays = []
-                    for route in projections[(gid, team, pid)]:
+                           hand_matches_target_goalie_concession=handedness_supported)
+                    if not handedness_supported:
+                        continue
+
+                    # G4 — match the player's independent action capability to the
+                    # target goalie's independently documented action + net-entry
+                    # concessions. No skater-vs-same-goalie history is required.
+                    goalie_routes = sorted({
+                        signature(e) for e in conceded if all(signature(e))
+                    })
+                    aligned_mechanisms = [
+                        {"action": action, "target": target,
+                         "goalie_goal_ids": [list(goal_id(e)) for e in conceded
+                                             if signature(e) == (action, target)],
+                         "scorer_goal_ids": [list(goal_id(e)) for e in own
+                                             if signature(e)[0] == action]}
+                        for action, target in goalie_routes if action in own_actions
+                    ]
+                    if not goalie_routes:
+                        record(4, **identity, decision="PENDING", advanced=False,
+                               reason="target-goalie finishing-action/net-entry concessions not documented")
+                        issue(4, "target-goalie finishing-mechanism evidence must be collected",
+                              player_id=pid, game_id=gid, goalie_id=goalie)
+                        continue
+                    g4_pass = bool(aligned_mechanisms)
+                    record(4, **identity, decision="PASS" if g4_pass else "ELIMINATED",
+                           advanced=g4_pass, player_actions=own_actions,
+                           target_goalie_concessions=[
+                               {"action": action, "target": target}
+                               for action, target in goalie_routes
+                           ],
+                           aligned_mechanisms=aligned_mechanisms,
+                           no_head_to_head_requirement=True)
+                    if not g4_pass:
+                        continue
+                    aligned_keys = {(x["action"], x["target"]) for x in aligned_mechanisms}
+
+                    # G5 — today's RotoWire deployment must put the candidate into
+                    # a unit carrying one of the aligned scoring situations.
+                    player_routes = projections[(gid, team, pid)]
+                    access_routes = []
+                    for route in player_routes:
                         play = route["play"]
-                        action, target = route_value(play, "action"), route_value(play, "goalie_target")
-                        own_fit = [e for e in own if action and signature(e)[0] == action]
-                        goalie_fit = [
-                            e for e in conceded if action and target and signature(e) == (action, target)]
+                        key = (route_value(play, "action"), route_value(play, "goalie_target"))
+                        if key in aligned_keys and play.get("unit"):
+                            access_routes.append(route)
+                    g5_pass = bool(access_routes)
+                    record(5, **identity, decision="PASS" if g5_pass else "ELIMINATED",
+                           advanced=g5_pass, entering_routes=len(player_routes),
+                           advancing_routes=len(access_routes),
+                           current_access=[{
+                               "unit": route["play"].get("unit"),
+                               "candidate_role": route.get("candidate_role"),
+                               "action": route_value(route["play"], "action"),
+                               "target": route_value(route["play"], "goalie_target"),
+                               "source": route["play"].get("source"),
+                               "published_at": route["play"].get("published_at"),
+                           } for route in access_routes])
+                    if not g5_pass:
+                        continue
+
+                    # G6 — the opponent must have conceded the same documented
+                    # defensive interaction on the route's scoring origin.
+                    defense_routes = []
+                    for route in access_routes:
+                        play = route["play"]
                         origin = route_value(play, "opportunity_origin")
                         breakdown = route_value(play, "defensive_breakdown")
-                        creation = route_value(play, "creation")
-                        # Own route origin and opponent failure are separate evidence.
-                        # Require a documented breakdown by tonight's opponent on
-                        # the same origin. Do not require the scorer's past opponent
-                        # to have made that exact mistake; do respect an explicitly
-                        # stated defensive interaction on the projected route.
                         defense_fit = [e for e in defense if origin
                                        and route_value(e, "opportunityOrigin") == origin
                                        and route_value(e, "defensiveBreakdown")
                                        and (not breakdown or route_value(e, "defensiveBreakdown") == breakdown)]
-                        opponent_breakdowns = sorted({route_value(e, "defensiveBreakdown")
-                                                       for e in defense_fit})
-                        setup = route["setup_player_ids"]
-                        setup_ids = {eid(x) for x in setup}
+                        if defense_fit:
+                            defense_routes.append((route, defense_fit))
+                    g6_pass = bool(defense_routes)
+                    record(6, **identity, decision="PASS" if g6_pass else "ELIMINATED",
+                           advanced=g6_pass, entering_routes=len(access_routes),
+                           advancing_routes=len(defense_routes),
+                           defensive_support=[{
+                               "origin": route_value(route["play"], "opportunity_origin"),
+                               "breakdown": route_value(route["play"], "defensive_breakdown"),
+                               "opponent_breakdowns": sorted({
+                                   route_value(e, "defensiveBreakdown") for e in witnesses
+                               }),
+                               "goal_event_ids": [list(goal_id(e)) for e in witnesses],
+                           } for route, witnesses in defense_routes])
+                    if not g6_pass:
+                        continue
+
+                    # G7 — trace the exact setup-to-finisher event. A credited
+                    # assist from a current setup teammate is direct evidence;
+                    # self-created/rebound routes require their own event receipt.
+                    creation_routes = []
+                    for route, defense_fit in defense_routes:
+                        play = route["play"]
+                        setup_ids = {eid(x) for x in route.get("setup_player_ids", [])}
                         goal_ref = play.get("historical_goal_reference") or {}
                         goal_ref_key = (eid(goal_ref.get("gameId")), eid(goal_ref.get("eventId")))
-                        def setup_credited_on_finish(event):
-                            assists = {eid(event.get("assist1PlayerId")), eid(event.get("assist2PlayerId"))}
-                            same_event = not all(goal_ref_key) or goal_id(event) == goal_ref_key
-                            return bool(setup_ids & assists) and same_event
-                        # G7 traces the actual setup-to-finisher chain. A credited
-                        # assist from a current projected setup teammate is direct
-                        # evidence even when the recap did not label a delivery type.
-                        creation_fit = [
-                            e for e in own
-                            if (creation and route_value(e, "delivery") == creation)
-                            or setup_credited_on_finish(e)
-                        ]
-                        setup_supported = bool(setup) if play.get("setup_role") else (
-                            creation in {"self_created", "self_recovery", "own_rebound"})
-                        hand_supported = handedness_supported
-                        facts = {
-                            "finisher_history": bool(own_fit), "goalie_concession": bool(goalie_fit),
-                            "shooting_orientation": hand_supported, "defense": bool(defense_fit),
-                            "puck_creation": bool(creation_fit and setup_supported),
-                            "deployment": bool(play.get("unit")) and
-                                pid in {eid(x) for x in route["finishing_player_ids"]},
-                            "independent_recipient": route["status"] == "recipient_identified",
-                        }
-                        entry = dict(action=action, target=target, creation=creation,
-                                     origin=origin, breakdown=breakdown,
-                                     opponent_breakdowns=opponent_breakdowns, facts=facts, status=route["status"],
-                                     unit=play["unit"], source=play["source"],
-                                     setup_status=route["setup_status"],
-                                     setup_player_ids=setup,
-                                     finishing_player_ids=route["finishing_player_ids"],
-                                     scorer_goals=own_fit, goalie_goals=goalie_fit, defense_goals=defense_fit,
-                                     creation_goals=creation_fit)
-                        plays.append(entry)
-                    ix = ((4, "mechanism", ("action", "target", "scorer_goals", "goalie_goals")),
-                          (5, "current_access", ("unit", "source", "status", "finishing_player_ids")),
-                          (6, "defense", ("origin", "breakdown", "opponent_breakdowns", "defense_goals")),
-                          (7, "creation", ("creation", "setup_status", "setup_player_ids", "creation_goals")),
-                          (8, "recipient", ("target", "status", "setup_player_ids",
-                                            "finishing_player_ids", "facts")))
-                    for gate, key, fields in ix:
-                        record(gate, **identity, **{key: [{f: route[f] for f in fields} for route in plays]})
-                    row = dict(p, routes=plays, opponent=opponent, start_utc=game["start_utc"],
-                               pool_complete=complete, confirmed=mode == "confirmed" and p.get("confirmed") is True)
+                        goal_event = event_by_id.get(goal_ref_key)
+                        assists = {
+                            eid(goal_event.get("assist1PlayerId")),
+                            eid(goal_event.get("assist2PlayerId")),
+                        } if goal_event else set()
+                        candidate_role = route.get("candidate_role")
+                        creation = route_value(play, "creation")
+                        origin = route_value(play, "opportunity_origin")
+                        if candidate_role == "setup":
+                            creation_fit = ([goal_event] if goal_event and pid in setup_ids and pid in assists else [])
+                        elif setup_ids:
+                            creation_fit = ([goal_event] if goal_event and bool(setup_ids & assists) else [])
+                        else:
+                            creation_fit = [
+                                e for e in own
+                                if (not all(goal_ref_key) or goal_id(e) == goal_ref_key)
+                                and (
+                                    (creation and route_value(e, "delivery") == creation)
+                                    or (origin and route_value(e, "opportunityOrigin") == origin
+                                        and creation in {"self_created", "self_recovery", "own_rebound"})
+                                    or e.get("selfCreated") is True
+                                )
+                            ]
+                        if creation_fit:
+                            creation_routes.append((route, defense_fit, creation_fit))
+                    g7_pass = bool(creation_routes)
+                    record(7, **identity, decision="PASS" if g7_pass else "ELIMINATED",
+                           advanced=g7_pass, entering_routes=len(defense_routes),
+                           advancing_routes=len(creation_routes),
+                           creation=[{
+                               "candidate_role": route.get("candidate_role"),
+                               "creation": route_value(route["play"], "creation"),
+                               "setup_status": route.get("setup_status"),
+                               "setup_player_ids": route.get("setup_player_ids", []),
+                               "goal_event_ids": [list(goal_id(e)) for e in creation_fit],
+                           } for route, _, creation_fit in creation_routes])
+                    if not g7_pass:
+                        continue
+
+                    # G8 — credited finisher ownership. Setup/assist-only candidates
+                    # can pass G7's creation chain but are eliminated here.
+                    finishing_routes = []
+                    g8_rows = []
+                    for route, defense_fit, creation_fit in creation_routes:
+                        play = route["play"]
+                        goal_ref = play.get("historical_goal_reference") or {}
+                        credited_finisher = eid(goal_ref.get("scorerId"))
+                        finishing_ids = {eid(x) for x in route.get("finishing_player_ids", [])}
+                        is_finisher = (
+                            route.get("candidate_role") == "finisher"
+                            and pid in finishing_ids
+                            and (not credited_finisher or credited_finisher == pid)
+                            and route.get("status") in (
+                                "recipient_identified", "shared_finishing_role", "projected_candidate"
+                            )
+                        )
+                        g8_rows.append({
+                            "candidate_role": route.get("candidate_role"),
+                            "credited_finisher_id": credited_finisher or None,
+                            "finishing_player_ids": sorted(finishing_ids),
+                            "setup_player_ids": route.get("setup_player_ids", []),
+                            "decision": "PASS" if is_finisher else "ELIMINATED",
+                        })
+                        if is_finisher:
+                            play_action = route_value(play, "action")
+                            play_target = route_value(play, "goalie_target")
+                            own_fit = [e for e in own if signature(e)[0] == play_action]
+                            goalie_fit = [e for e in conceded
+                                          if signature(e) == (play_action, play_target)]
+                            origin = route_value(play, "opportunity_origin")
+                            breakdown = route_value(play, "defensive_breakdown")
+                            facts = {
+                                "finisher_history": bool(own_fit),
+                                "goalie_concession": bool(goalie_fit),
+                                "shooting_orientation": handedness_supported,
+                                "defense": bool(defense_fit),
+                                "puck_creation": bool(creation_fit),
+                                "deployment": bool(play.get("unit")),
+                                "independent_recipient": route.get("status") == "recipient_identified",
+                            }
+                            finishing_routes.append(dict(
+                                action=play_action, target=play_target,
+                                creation=route_value(play, "creation"), origin=origin,
+                                breakdown=breakdown,
+                                opponent_breakdowns=sorted({
+                                    route_value(e, "defensiveBreakdown") for e in defense_fit
+                                }),
+                                facts=facts, status=route.get("status"),
+                                unit=play.get("unit"), source=play.get("source"),
+                                setup_status=route.get("setup_status"),
+                                setup_player_ids=route.get("setup_player_ids", []),
+                                finishing_player_ids=sorted(finishing_ids),
+                                scorer_goals=own_fit, goalie_goals=goalie_fit,
+                                defense_goals=defense_fit, creation_goals=creation_fit,
+                            ))
+                    g8_pass = bool(finishing_routes)
+                    record(8, **identity, decision="PASS" if g8_pass else "ELIMINATED",
+                           advanced=g8_pass, entering_routes=len(creation_routes),
+                           advancing_routes=len(finishing_routes), ownership=g8_rows)
+                    if not g8_pass:
+                        continue
+
+                    row = dict(p, routes=finishing_routes, opponent=opponent,
+                               start_utc=game["start_utc"], pool_complete=complete,
+                               confirmed=mode == "confirmed" and p.get("confirmed") is True)
                     contenders.append(row)
+                if complete:
+                    complete_game_ids.add(gid)
                 if complete:
                     complete_game_ids.add(gid)
 
@@ -680,8 +822,20 @@ def run(ledger, roster, date):
     core = selected if resolved else []
     record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),
            exact_G9_decisions_preserved=True)
+    gate_progression = {
+        f"G{i}": {
+            "entered": len(trace[f"G{i}"]["records"]),
+            "passed": sum(row.get("advanced") is True for row in trace[f"G{i}"]["records"]),
+            "eliminated": sum(row.get("decision") == "ELIMINATED" for row in trace[f"G{i}"]["records"]),
+            "pending": sum(row.get("decision") == "PENDING" for row in trace[f"G{i}"]["records"]),
+        }
+        for i in range(2, 9)
+    }
     return {"date": date, "slate_date": date, "as_of": ledger.get("as_of"),
             "stage": mode, "mode": mode, "core": core,
+            "gate_progression": gate_progression,
+            "eligible_player_count": sum(len(r.get("eligible_player_ids", [])) for r in trace["G1"]["records"]),
+            "g8_survivor_count": len(contenders),
             "matchup_survivors": matchup_survivors, "collective_frontier": collective_frontier,
             "evaluation_window": "whole_slate" if ledger.get("whole_slate") else "pregame",
             "pregame": bool(as_of and games and all(utc_instant(x.get("start_utc")) and as_of < utc_instant(x["start_utc"]) for x in games)),
