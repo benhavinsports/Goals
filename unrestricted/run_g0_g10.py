@@ -476,20 +476,29 @@ def run(ledger, roster, date):
                                reason="candidate shooting-hand receipt missing")
                         issue(3, "candidate shooting-hand source must be collected", player_id=pid, game_id=gid)
                         continue
-                    conceded_handedness = sorted({h for e in conceded if (h := sourced_goal_hand(e))})
+                    concession_hand_counts = Counter(h for e in conceded if (h := sourced_goal_hand(e)))
+                    conceded_handedness = sorted(concession_hand_counts)
+                    # Compare actual credited goal concessions by shooting hand.
+                    # Presence of both hands is not an alignment decision.
+                    # Equal counts retain both hands; never fabricate a difference.
+                    preferred_hands = sorted(h for h, n in concession_hand_counts.items()
+                                             if n == max(concession_hand_counts.values(), default=0))
                     if not conceded_handedness:
                         record(3, **identity, decision="PENDING", advanced=False,
                                shoots=handedness, reason="target-goalie concession handedness sample missing")
                         issue(3, "target-goalie credited-goal handedness sample must be collected",
                               player_id=pid, game_id=gid, goalie_id=goalie)
                         continue
-                    handedness_supported = handedness in conceded_handedness
+                    handedness_supported = handedness in preferred_hands
                     record(3, **identity,
                            decision="PASS" if handedness_supported else "ELIMINATED",
                            advanced=handedness_supported, shoots=handedness,
                            source=hand_source, published_at=hand_published_at,
                            player_goal_handedness=sorted({h for e in own if (h := sourced_goal_hand(e))}),
                            opposing_goalie_concession_handedness=conceded_handedness,
+                           target_goalie_credited_goals_by_hand=dict(concession_hand_counts),
+                           target_goalie_preferred_attack_hands=preferred_hands,
+                           handedness_decision_basis="compare actual credited goals conceded by each shooting hand; retain equal counts",
                            hand_matches_target_goalie_concession=handedness_supported)
                     if not handedness_supported:
                         continue
