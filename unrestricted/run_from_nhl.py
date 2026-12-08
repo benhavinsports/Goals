@@ -366,124 +366,129 @@ def evidence_from_source_snapshot(snapshot, capture, mode):
 
 
 def derive_projected_route_inputs(ledger, roster):
-    """Project historical scorer/assist roles only onto a sourced current line unit.
+    """Join credited goal events to today's projected units without requiring a recap.
 
-    This is candidate evidence, not confirmation of tonight's finisher. A route
-    exists only when an official credited goal has a dated recap annotation and
-    the scorer is independently joined to a current projected unit.
+    NHL official PBP shot type is used only when the event itself is a credited
+    goal. It is not a shot-attempt or volume input. Recap annotations add the
+    independent origin/defensive context when available.
     """
-    slate_day=ledger["slate"]["date"]
-    as_of=instant(ledger["as_of"])
-    games={str(g["game_id"]):g for g in ledger["games"] if not g.get("schedule_only")}
-    current={}
+    slate_day = ledger["slate"]["date"]
+    as_of = instant(ledger["as_of"])
+    games = {str(g["game_id"]): g for g in ledger["games"] if not g.get("schedule_only")}
+    current = {}
     for row in roster:
-        gid=str(row.get("game_id") or "")
-        pid=str(row.get("player_id") or "")
-        units=row.get("projected_units") or ([row.get("projected_unit")] if row.get("projected_unit") else [])
+        gid = str(row.get("game_id") or "")
+        pid = str(row.get("player_id") or "")
+        units = row.get("projected_units") or ([row.get("projected_unit")] if row.get("projected_unit") else [])
         if gid and pid and units:
-            current.setdefault((gid,pid),[]).append(row)
-    opportunities=[]
-    deployments=[]
-    deployment_keys=set()
-    opportunity_keys=set()
+            current.setdefault((gid, pid), []).append(row)
+
+    opportunities = []
+    deployments = []
+    deployment_keys = set()
+    opportunity_keys = set()
 
     def add_role(gid, team, unit, player_id, role, source, published_at, goal_ref, role_source):
-        key=(gid,team,unit,str(player_id),role)
+        key = (gid, team, unit, str(player_id), role)
         if key in deployment_keys:
             return
         deployment_keys.add(key)
         deployments.append({
-            "game_id":gid,"team":team,"unit":unit,"player_id":str(player_id),
-            "role":role,"date":slate_day,"mode":"projected","confirmed":False,
-            "source":source,"published_at":published_at,
-            "role_projection_method":"HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT",
-            "role_evidence_source":role_source,"role_evidence_goal":goal_ref,
-            "not_current_role_confirmation":True,
+            "game_id": gid, "team": team, "unit": unit, "player_id": str(player_id),
+            "role": role, "date": slate_day, "mode": "projected", "confirmed": False,
+            "source": source, "published_at": published_at,
+            "role_projection_method": "HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT",
+            "role_evidence_source": role_source, "role_evidence_goal": goal_ref,
+            "not_current_role_confirmation": True,
         })
 
-    for goal in ledger.get("historicalOfficialPbpEvents",[]):
-        if (goal.get("type")!="goal" or goal.get("credited") is not True
-                or goal.get("emptyNet") is True or not goal.get("goalieId")
-                or not goal.get("finishingAction") or not goal.get("goalieTarget")):
+    for goal in ledger.get("historicalOfficialPbpEvents", []):
+        if (goal.get("type") != "goal" or goal.get("credited") is not True
+                or goal.get("emptyNet") is True or not goal.get("goalieId")):
             continue
-        scorer_id=str(goal.get("shooterId") or "")
-        if not scorer_id:
+        scorer_id = str(goal.get("shooterId") or "")
+        action = str(goal.get("finishingAction") or goal.get("officialShotType") or "").strip()
+        if not scorer_id or not action:
             continue
-        annotation_source=goal.get("annotation_source") or goal.get("source")
-        annotation_at=goal.get("published_at")
-        if not annotation_source or not annotation_at:
+        goal_source = goal.get("source") or goal.get("official_source")
+        goal_at = goal.get("published_at") or goal.get("observed_at")
+        if not goal_source or not goal_at:
             continue
-        goal_ref={"gameId":str(goal.get("gameId")),"eventId":str(goal.get("eventId")),
-                  "date":goal.get("date"),"scorerId":scorer_id}
-        for (gid,pid),scorer_rows in current.items():
-            if pid!=scorer_id or gid not in games:
+        goal_ref = {
+            "gameId": str(goal.get("gameId")), "eventId": str(goal.get("eventId")),
+            "date": goal.get("date"), "scorerId": scorer_id,
+        }
+        for (gid, pid), scorer_rows in current.items():
+            if pid != scorer_id or gid not in games:
                 continue
-            game=games[gid]
-            start=instant(game["start_utc"])
+            game = games[gid]
+            start = instant(game["start_utc"])
             for scorer in scorer_rows:
-                team=str(scorer["team"])
-                units=scorer.get("projected_units") or ([scorer.get("projected_unit")] if scorer.get("projected_unit") else [])
+                team = str(scorer["team"])
+                units = scorer.get("projected_units") or ([scorer.get("projected_unit")] if scorer.get("projected_unit") else [])
                 for unit in units:
-                    unit=str(unit)
-                    unit_source=(
+                    unit = str(unit)
+                    unit_source = (
                         (scorer.get("unit_source_by_unit") or {}).get(unit)
                         or scorer.get("unit_source") or scorer.get("source")
                     )
-                    unit_at=(
+                    unit_at = (
                         (scorer.get("unit_published_at_by_unit") or {}).get(unit)
                         or scorer.get("unit_published_at") or scorer.get("published_at")
                     )
                     if not unit_source or not unit_at:
                         continue
-                    published=max(instant(annotation_at),instant(unit_at))
-                    if published>as_of or (not ledger.get("whole_slate") and published>=start):
+                    published = max(instant(goal_at), instant(unit_at))
+                    if published > as_of or (not ledger.get("whole_slate") and published >= start):
                         continue
-                    add_role(gid,team,unit,pid,"finisher",unit_source,unit_at,goal_ref,annotation_source)
-                    setup_ids=[]
-                    for assist_id in (goal.get("assist1PlayerId"),goal.get("assist2PlayerId")):
+                    role_source = goal.get("annotation_source") or goal_source
+                    add_role(gid, team, unit, pid, "finisher", unit_source, unit_at, goal_ref, role_source)
+                    setup_ids = []
+                    for assist_id in (goal.get("assist1PlayerId"), goal.get("assist2PlayerId")):
                         if not assist_id:
                             continue
-                        for assist in current.get((gid,str(assist_id)),[]):
-                            assist_units=assist.get("projected_units") or ([assist.get("projected_unit")] if assist.get("projected_unit") else [])
-                            if str(assist.get("team"))==team and unit in [str(x) for x in assist_units]:
-                                assist_source=(
+                        for assist in current.get((gid, str(assist_id)), []):
+                            assist_units = assist.get("projected_units") or (
+                                [assist.get("projected_unit")] if assist.get("projected_unit") else [])
+                            if str(assist.get("team")) == team and unit in [str(x) for x in assist_units]:
+                                assist_source = (
                                     (assist.get("unit_source_by_unit") or {}).get(unit)
                                     or assist.get("unit_source") or assist.get("source")
                                 )
-                                assist_at=(
+                                assist_at = (
                                     (assist.get("unit_published_at_by_unit") or {}).get(unit)
                                     or assist.get("unit_published_at") or assist.get("published_at")
                                 )
-                                add_role(gid,team,unit,assist_id,"setup",
-                                         assist_source,assist_at,
-                                         goal_ref,annotation_source)
+                                add_role(gid, team, unit, assist_id, "setup",
+                                         assist_source, assist_at, goal_ref, role_source)
                                 setup_ids.append(str(assist_id))
-                    key=(gid,team,pid,goal_ref["gameId"],goal_ref["eventId"],unit)
+
+                    key = (gid, team, pid, goal_ref["gameId"], goal_ref["eventId"], unit)
                     if key in opportunity_keys:
                         continue
                     opportunity_keys.add(key)
                     opportunities.append({
-                        "game_id":gid,"team":team,"unit":unit,
-                        "start_utc":game["start_utc"],"date":slate_day,
-                        "mode":"projected","confirmed":False,
-                        "finishing_role":"finisher","action":goal["finishingAction"],
-                        "goalie_target":goal["goalieTarget"],
-                        "shooting_orientation":None,
-                        "creation":goal.get("delivery"),
-                        "opportunity_origin":goal.get("opportunityOrigin"),
-                        "defensive_breakdown":goal.get("defensiveBreakdown"),
-                        "source":annotation_source,"published_at":published.isoformat(),
-                        "deployment_source":unit_source,
-                        "historical_goal_reference":goal_ref,
-                        "historical_goalie_id":str(goal.get("goalieId") or ""),
-                        "setup_role":"setup" if setup_ids else None,
-                        "setup_player_ids":sorted(set(setup_ids)),
-                        "unit_kind":"PP" if unit.startswith("PP:") else "EV",
-                        "role_projection_method":"HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT",
-                        "not_current_role_confirmation":True,
+                        "game_id": gid, "team": team, "unit": unit,
+                        "start_utc": game["start_utc"], "date": slate_day,
+                        "mode": "projected", "confirmed": False,
+                        "finishing_role": "finisher", "action": action,
+                        "goalie_target": goal.get("goalieTarget"),
+                        "shooting_orientation": None,
+                        "creation": goal.get("delivery"),
+                        "opportunity_origin": goal.get("opportunityOrigin"),
+                        "defensive_breakdown": goal.get("defensiveBreakdown"),
+                        "source": goal_source, "published_at": published.isoformat(),
+                        "annotation_source": goal.get("annotation_source"),
+                        "deployment_source": unit_source,
+                        "historical_goal_reference": goal_ref,
+                        "historical_goalie_id": str(goal.get("goalieId") or ""),
+                        "setup_role": "setup" if setup_ids else None,
+                        "setup_player_ids": sorted(set(setup_ids)),
+                        "unit_kind": "PP" if unit.startswith("PP:") else "EV",
+                        "role_projection_method": "HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT",
+                        "not_current_role_confirmation": True,
                     })
-    return opportunities,deployments
-
+    return opportunities, deployments
 
 def execute(capture, evidence, mode, input_snapshot_dir=None):
     ledger, roster = build_ledger(capture, evidence, mode)
