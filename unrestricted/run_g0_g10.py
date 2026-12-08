@@ -386,6 +386,7 @@ def run(ledger, roster, date):
                    selection_basis=selection_basis,
                    route_tie_is_terminal=False,
                    opponent_vulnerability=opponent_vulnerability,
+                   no_team_defense_comparison_at_G0=True,
                    source=game["source"],
                    goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
             if selected_side is None:
