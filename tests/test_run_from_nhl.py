@@ -188,6 +188,45 @@ class JoinTest(unittest.TestCase):
         self.assertTrue(all(r["status"]=="projected_candidate"
                             for r in routes[("33","TOR","11")]))
 
+    def test_official_credited_goal_without_recap_annotation_still_builds_current_finisher_route(self):
+        game = {"game_id":"33","date":DATE,"home_team":"MTL","away_team":"TOR",
+                "start_utc":"2026-12-04T00:00:00Z","source":"https://nhl.com/game",
+                "published_at":NOW,"mode":"projected"}
+        ledger = {
+            "as_of": NOW, "mode": "projected", "slate": {"date": DATE},
+            "games": [game],
+            "historicalOfficialPbpEvents": [{
+                "type":"goal","credited":True,"emptyNet":False,
+                "gameId":"32","eventId":"88","date":"2026-12-01",
+                "shooterId":"11","goalieId":"12","assist1PlayerId":"13",
+                "officialShotType":"backhand",
+                "source":"https://api-web.nhle.com/v1/gamecenter/32/play-by-play",
+                "published_at":NOW,"observed_at":NOW,
+            }],
+            "opportunities": [], "deployments": [],
+        }
+        roster = [
+            {"game_id":"33","team":"TOR","player_id":"11","player":"Scorer",
+             "projected_units":["EV:F1"],"projected_unit":"EV:F1",
+             "unit_source":"https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
+             "unit_published_at":NOW,"source":"https://www.rotowire.com/hockey/nhl-lineups.php",
+             "published_at":NOW,"unit_source_by_unit":{"EV:F1":"https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"},
+             "unit_published_at_by_unit":{"EV:F1":NOW},"mode":"projected"},
+            {"game_id":"33","team":"TOR","player_id":"13","player":"Setup",
+             "projected_units":["EV:F1"],"projected_unit":"EV:F1",
+             "unit_source":"https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
+             "unit_published_at":NOW,"source":"https://www.rotowire.com/hockey/nhl-lineups.php",
+             "published_at":NOW,"unit_source_by_unit":{"EV:F1":"https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"},
+             "unit_published_at_by_unit":{"EV:F1":NOW},"mode":"projected"},
+        ]
+        plays, roles = derive_projected_route_inputs(ledger, roster)
+        self.assertEqual(len(plays), 1)
+        self.assertEqual(plays[0]["action"], "backhand")
+        self.assertIsNone(plays[0]["goalie_target"])
+        self.assertEqual(plays[0]["setup_player_ids"], ["13"])
+        self.assertEqual(plays[0]["source"], ledger["historicalOfficialPbpEvents"][0]["source"])
+        self.assertEqual(len(roles), 2)
+
     def test_handedness_uses_batch_bios_then_player_landing_for_missing_ids(self):
         roster = [
             {"player_id":"11","shoots":None,"source":"https://nhl.com/roster",
