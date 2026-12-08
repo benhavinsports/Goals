@@ -111,7 +111,7 @@ class GateRunnerTests(unittest.TestCase):
         self.assertEqual(out["core"], [])
         alignments = [x for x in out["gate_trace"]["G9"]["records"]
                       if x.get("direct_capability_vulnerability_alignment")]
-        self.assertEqual({tuple(x["player"]) for x in alignments}, {("2", "p2")})
+        self.assertEqual({tuple(x["core_candidate"]) for x in alignments}, {("2", "p2")})
         self.assertTrue(any(x["gate"] == "G9" and
                             "fewer than three recipients" in x["reason"]
                             for x in out["missing_evidence"]))
