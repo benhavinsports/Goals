@@ -560,7 +560,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("slate_date")
     parser.add_argument("--mode", type=str.lower, choices=["projected", "confirmed"], default="projected")
-    parser.add_argument("--lookback", type=int, default=75)
+    parser.add_argument("--lookback", type=int, default=60)
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--source-snapshot", type=Path)
     parser.add_argument("--output", type=Path)
