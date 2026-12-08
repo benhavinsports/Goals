@@ -38,6 +38,6 @@ The file unrestricted/gate_collectors.py defines separate source ownership for G
 
 ## Production command
 
-    python -m unrestricted.run_from_nhl YYYY-MM-DD --mode projected --lookback 75
+    python -m unrestricted.run_from_nhl YYYY-MM-DD --mode projected --lookback 60
 
 The final output must contain the dated source snapshot, complete G0/G1 census, sequential G2–G8 traces, G9 comparison, exact G10 assembly, and gate progression counts. A Core is not certified when any required gate is pending, when any downstream gate contains a player who did not pass the previous gate, or when G9 does not resolve three or four recipients. Postgame facts are for grading and audit only; they never change the frozen pregame selection.
