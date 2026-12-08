@@ -6,7 +6,7 @@ nor the evidence file can designate a Core. The selection runner alone does.
 from __future__ import annotations
 
 import argparse
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -375,6 +375,7 @@ def derive_projected_route_inputs(ledger, roster):
     slate_day=ledger["slate"]["date"]
     as_of=instant(ledger["as_of"])
     games={str(g["game_id"]):g for g in ledger["games"] if not g.get("schedule_only")}
+    recent_finisher_cutoff=(date.fromisoformat(slate_day)-timedelta(days=14)).isoformat()
     current={}
     for row in roster:
         gid=str(row.get("game_id") or "")
@@ -402,6 +403,11 @@ def derive_projected_route_inputs(ledger, roster):
         })
 
     for goal in ledger.get("historicalOfficialPbpEvents",[]):
+        # G2-G4 and G0 use the season-to-date event ledger. Only G5-G8's
+        # current finisher/setup route projection is restricted to the recent
+        # 14-day confirmation window.
+        if str(goal.get("date") or "") < recent_finisher_cutoff:
+            continue
         if (goal.get("type")!="goal" or goal.get("credited") is not True
                 or goal.get("emptyNet") is True or not goal.get("goalieId")
                 or not goal.get("finishingAction") or not goal.get("goalieTarget")):
@@ -554,7 +560,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("slate_date")
     parser.add_argument("--mode", type=str.lower, choices=["projected", "confirmed"], default="projected")
-    parser.add_argument("--lookback", type=int, default=14)
+    parser.add_argument("--lookback", type=int, default=75)
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--source-snapshot", type=Path)
     parser.add_argument("--output", type=Path)
