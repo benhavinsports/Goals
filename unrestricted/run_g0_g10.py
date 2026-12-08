@@ -23,7 +23,14 @@ def receipt(obj, as_of):
 
 
 def signature(goal):
-    return (route_value(goal, "finishingAction"), route_value(goal, "goalieTarget"))
+    action = route_value(goal, "finishingAction")
+    if not action:
+        action = {
+            "wrist": "wrist", "snap": "snap", "slap": "slap",
+            "backhand": "backhand", "tip-in": "deflection",
+            "deflected": "deflection",
+        }.get(route_value(goal, "officialShotType"), "")
+    return (action, route_value(goal, "goalieTarget"))
 
 
 def valid_goals(ledger, as_of, date):
