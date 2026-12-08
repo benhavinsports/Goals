@@ -1,31 +1,49 @@
-# Unrestricted Blender G0–G10 contract
+# Unrestricted Blender G0-G10 production contract
 
-This is the current methodology, not a claim of live implementation. The November 24 experiment in `GATES.md` and the frozen three-gate work in `v3/` are archival and are not selection authorities. Preserve issued cards and grade them as issued.
+This is the live Unrestricted engine, separate from Original G0-G18 and the archived November 24 experiment. Preserve issued cards and grade them as issued.
 
-| Gate | Exclusive responsibility |
-| --- | --- |
-| G0 Target selection | Compare both opposing goalies and both team defenses. Use distinct credited finishing-action/net-entry concession routes and target-zone breadth when both goalie branches have documented route coverage. A route/zone tie, or an empty route profile, is not terminal: compare actual credited goals conceded by each target goalie, then documented defensive-breakdown events/types and team goals conceded over the same evidence window. Select exactly one attacking side facing the weaker overall opponent. If comparable evidence is still missing, continue independent source collection; never mark a matchup unresolved merely because route counts or zones tie. No shot-attempt, shots-on-goal, odds, or carrying both sides. |
-| G1 Eligible population | Enumerate every available skater on the single G0-selected attacking side only; distinguish projected from confirmed and retain the complete pool, including depth skaters and defensemen. |
-| G2 Shooter archetype | Develop each skater's finishing profile from actual credited goals in the matchup's context. |
-| G3 Handedness | Compare the candidate's independently sourced left/right hand with handedness on credited goals conceded by the G0 target goalie. No self-comparison to the candidate's own route field and no shot-attempt proxy. |
-| G4 Finishing mechanism | Relate the skater's finishing action to how the opposing goalie was actually beaten. |
-| G5 Deployment | Determine whether today's documented assignments give the player access to that action. PP1 or top-line status alone is not finishing ownership. |
-| G6 Defensive interaction | Connect the opponent's coverage and breakdowns to that route, separately from goalie exposure. |
-| G7 Puck creation | Trace setup-to-finisher credit from the exact credited goal event and current projected unit; a sourced assist from a current setup teammate is direct creation evidence even when the recap does not label a delivery type. Do not invent future plays. |
-| G8 Finishing ownership | Compare who can finish each route, who facilitates, and what competing or independent routes remain. |
-| G9 Collective resolution | Consider all G0–G8 candidates together and identify three or four recipients with comparative reasoning. Compare corroboration collectively across all G4 finishing-mechanism identities (action plus net-entry target). Keep G6 defensive interaction and G7 puck creation as independent evidence axes; neither changes G4 route identity. A different action or net-entry target remains a different scoring route. |
-| G10 Core assembly | Assemble G9's exact decisions once, without re-ranking or filling vacant slots. |
+## Gate order and exclusive responsibility
 
-Carry one cumulative, revisable conclusion per player through G0–G8. Treat missing evidence as unknown, not a negative finding or an automatic player veto. Do not add per-gate pass/fail filters, numeric weights, odds, star bias, a requirement to have scored an identical goal before, or mandatory teammate exclusivity. Actual credited finishing actions and actual goalie concessions are the evidence; attempts, saves, and shot-origin zones cannot establish net-entry exposure. Freeze before puck drop; use postgame facts only for grading and audit.
+| Gate | Responsibility | Decision |
+|---|---|---|
+| G0 Target selection | Compare the two opposing goalies. Use NHL EDGE actual credited goals-against by rink area and official goalie-concession events. G0 is goalie-only; team defense belongs to G6. | Select exactly one goalie to attack and one attacking side. Never carry both sides. |
+| G1 Eligible population | Census every available skater on the G0-selected attacking side using official NHL roster identity joined to RotoWire lineup inputs. | Only the complete selected-side pool enters G2. |
+| G2 Shooter archetype | Establish each skater's own archetype from NHL EDGE credited skater goals by rink area. Use `goals` only. | A source-complete zero-goal profile is eliminated. Missing/invalid profiles are pending, not negative. |
+| G3 Handedness | Compare the candidate's independently sourced shooting hand with handedness on credited goals conceded by the G0 target goalie. | A documented mismatch against a complete concession-hand sample is eliminated. Incomplete evidence is pending. Never self-compare. |
+| G4 Finishing mechanism | Match the player's actual credited-goal areas to the target goalie's actual credited-goals-against areas. This is scorer capability versus opponent vulnerability, not head-to-head history. | A shared credited-goal area passes. Complete non-overlapping profiles are eliminated. Missing profiles are pending. |
+| G5 Deployment | Verify current EV/PP access from dated RotoWire unit assignments. A unit is access, not finishing ownership. | A sourced current unit passes. A complete RotoWire census with no unit is eliminated. Missing deployment source is pending. |
+| G6 Defensive interaction | Match the candidate's documented scoring origin to an actual credited-goal defensive breakdown conceded by tonight's opponent. Separate from G0 goalie selection. | A matching sourced breakdown passes. Missing/incomplete breakdown evidence is pending. |
+| G7 Puck creation | Trace the exact credited setup-to-finisher chain and today's projected unit. A current setup teammate's credited assist is direct evidence; a documented self-created/rebound route is also valid. | A supported current creation route passes. Missing evidence is pending. |
+| G8 Finishing ownership | Distinguish the credited goal scorer from setup/assist-only players. Use recent credited goals to confirm current finishing ownership. | A recent credited finisher with a current projected route passes. Explicit setup-only status is eliminated; missing recent confirmation is pending. |
+| G9 Collective resolution | Compare only G0-G8 passers across the slate. Preserve incomparable alternatives; multiple players from one game are allowed. | Select three or four only when evidence resolves the cutoff. No recency, volume, odds, star, or arbitrary tie-break. |
+| G10 Core assembly | Assemble G9's exact identities once. | No reranking, substitution, or filling vacant slots. |
 
-A pregame replacement must document the new pregame observation, affected gate conclusion, comparison to the outgoing skater's independent routes, and why the collective conclusion changed. Do not rewrite or backdate an issued card.
+## Sequential execution rules
 
-## Snapshot runner
+- Every gate is a real sequential eliminator. Only G0/G1 survivors enter G2; only G2 PASS records enter G3; and so on through G8. A downstream gate must never record a player who did not pass the preceding gate.
+- Each gate records entered, passed, eliminated, and pending counts, plus the evidence and reason for each decision.
+- **PASS** advances. **ELIMINATED** removes only a documented mismatch. **PENDING** is neither pass nor elimination: the player stays in the research queue and does not advance until the missing source is resolved.
+- Missing evidence is never converted into a negative. Do not require a skater to have scored against tonight's exact goalie or to have reproduced the exact target area. Match scoring capability to the target goalie's independently observed vulnerability.
+- The live adapter collects NHL EDGE goalie profiles first, executes G0/G1 to identify the selected-side pool, then collects NHL EDGE skater profiles only for those skaters. The final persisted result is one sequential G0-G10 execution.
+- NHL EDGE `goals` and `goalsAgainst` are credited-goal counts by rink shot-origin area. Do not use SOG, shots against, saves, save percentage, percentiles, or shot-attempt volume as selection evidence. These areas are not goal-mouth impact coordinates; never relabel them glove, blocker, or five-hole placement.
+- G2/G4 use current-season credited-goal area profiles. G3/G6/G7 use independently receipted official credited-goal events and annotations. G5 uses RotoWire deployment receipts. G8 uses a 14-day credited-goal confirmation window.
+- G0 compares goalies only. Team defensive interaction is reserved for G6 and must not be folded into G0.
+- G9 is slate-wide, has no one-player-per-game quota, and has a maximum Core size of four. A different action or area does not prevent comparison; incomparable evidence is not resolved by date or volume shortcuts.
 
-`python unrestricted/run_g0_g10.py ledger.json roster.json YYYY-MM-DD` evaluates the supplied evidence and emits all 11 gate traces, unresolved evidence, and either one three- or four-player Core or no Core. The legacy `unrestricted_blender.py` CLI remains diagnostic. The runner is separate from the Official NHL acquisition adapter and from freeze/publication, which must independently verify provenance.
+## Snapshot and source requirements
 
-The ledger includes `as_of`, `mode` (`projected` or `confirmed`), sourced `slate` (date and complete `game_ids`), and sourced `games` (game_id, date, start_utc, home_team, away_team, home_goalie, away_goalie, home_skater_ids, away_skater_ids, mode). Each sourced record has `source` and timezone-aware `published_at`. Confirmed mode requires explicit `confirmed: true` on game and skater records. The roster contains sourced game_id, team, player_id, player, goalie, shoots, and mode. Handedness has its own source and timestamp; historical goal shooters likewise carry independently sourced handedness receipts. Keep the two modes' snapshots separate.
+The timestamped snapshot includes the slate/game census, official projected or confirmed roster identities, both goalie identities, handedness receipts, official credited-goal events, current RotoWire units, NHL EDGE goalie/skater credited-goal-area profiles, and setup/defensive annotations where available. Projected and confirmed inputs remain separate.
 
-History includes explicitly credited dated events with gameId/eventId, shooterId and goalieId, and, where documented, finishingAction, goalieTarget, delivery, againstTeamId, opportunityOrigin and defensiveBreakdown. Coordinates, generic shot types, saves, and uncredited events do not establish those fields. Today's sourced opportunities tie a current finishing role to a team, unit, game, exact action and relevant target, plus separately evidenced creation and defensive context. G3 compares the candidate's sourced hand with sourced handedness on credited goals against the target goalie, not with a route field copied from that same candidate. Today's sourced deployments identify the skaters occupying those roles. Assistant-inferred role assignments or postgame observations are not records of deployment.
+NHL EDGE maps are keyed by stable NHL player ID:
+- `edge_goalie_profiles[id]`: source, observation time, and `goals_against` by area.
+- `edge_skater_profiles[id]`: source, observation time, and `goals` by area.
 
-G0 compares the full opponent on both sides of every matchup: the target goalie and the defending team. Distinct credited finishing-action/net-entry routes and distinct target zones are useful evidence when both goalie branches have documented route coverage, but neither a route-count tie nor a target-zone tie ends the comparison. An empty route profile is not proof that a goalie has conceded no goals. G0 falls through to actual credited goals conceded by each target goalie, then to documented defensive-breakdown events/types and total credited goals conceded by each defending team over the same evidence window. It selects exactly one attacking side facing the weaker overall opponent; it never carries both sides. If the available comparison evidence is still incomplete, source acquisition continues for additional independent goalie/defense evidence rather than declaring the matchup unresolved because two route counts match. G1 then enumerates the full available skater pool on that selected attacking side only. A supported route need not be an exact recreation of the player's past goal. G2–G8 are independent evidence responsibilities, not repeated pass/fail filters: archetype, handedness, finishing mechanism, deployment, defensive interaction, puck creation, and finishing ownership each retain their own sourced observations and unknowns. G7 may use a credited assist from a current setup teammate on the same goal event as direct setup-to-finisher evidence even when the recap omits a delivery label. G9 compares all eligible player records and does not resolve missing challenger evidence, an unsupported cardinality or a shared assignment by choosing a name arbitrarily. Its collective comparison spans different G4 finishing mechanisms: action and net-entry target need not match before corroboration axes can be compared. G6 defensive interaction and G7 puck creation remain separate axes; their origin, breakdown or assist details do not redefine the G4 route identity. A different action or net-entry target does not prevent comparison or resolution of a challenger. The runner's certification is explicitly scoped to the supplied snapshot, not verification that a live source was acquired or prediction performance. Missing live sources must be resolved before issuing any live Core, not hidden by a rewrite or by substituting an archived card.
+Every source value needs a URL and timestamp no later than run `as_of`. Missing profiles remain pending, never fabricated zeros.
+
+Production command:
+
+```bash
+python -m unrestricted.run_from_nhl YYYY-MM-DD --mode projected --lookback 60
+```
+
+The output contains the sequential gate trace, per-gate progression, pending research, G9 decisions, and exact G10 assembly. Certification requires no unresolved G0-G8 pending records, a resolved three- or four-player G9 Core, and complete scheduled-slate and selected-side censuses.
