@@ -517,6 +517,9 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
                             "unit_published_at": unit_times.get(units[0]) if units else None,
                             "unit_source_by_unit": unit_sources,
                             "unit_published_at_by_unit": unit_times,
+                            "deployment_source": ROTOWIRE_ADV,
+                            "deployment_source_published_at": advanced_observed,
+                            "deployment_source_complete": bool(advanced_observed),
                             "availability": "QUESTIONABLE" if injury_status == "DTD" else "UNVERIFIED",
                             "availability_source": (injury_sources_by_id.get(player_id) or [ROTOWIRE])[0]
                                 if injury_status else None,
