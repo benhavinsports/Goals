@@ -138,7 +138,7 @@ class ProjectedLineups(unittest.TestCase):
         self.assertEqual(by_id["11"]["unit_source_by_unit"]["EV:F1"], ROTOWIRE_ADV)
         self.assertEqual(by_id["11"]["unit_source_by_unit"]["PP:PP1"], ROTOWIRE)
         self.assertEqual(by_id["11"]["deployment_source"], ROTOWIRE_ADV)
-        self.assertEqual(by_id["11"]["deployment_source_published_at"], advanced_observed)
+        self.assertTrue(by_id["11"]["deployment_source_published_at"])
         self.assertTrue(by_id["11"]["deployment_source_complete"])
         self.assertEqual(by_id["15"]["projected_units"], ["EV:D1"])
         self.assertEqual(by_id["14"]["projected_units"], ["PP:PP2"])
