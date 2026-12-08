@@ -18,9 +18,13 @@ from concurrent.futures import ThreadPoolExecutor
 if __package__:
     from .nhl_official_inputs import NHL, collect, utc_now, official_json
     from .nhl_projected_lineups import projected_games
+    from .nhl_edge_goal_zones import collect_edge_profiles
+    from .run_g0_g10 import run as run_unrestricted
 else:
     from nhl_official_inputs import NHL, collect, utc_now, official_json
     from nhl_projected_lineups import projected_games
+    from nhl_edge_goal_zones import collect_edge_profiles
+    from run_g0_g10 import run as run_unrestricted
 
 ANNOTATIONS = {
     "finishingAction", "goalieTarget", "opportunityOrigin", "defensiveBreakdown", "delivery",
@@ -498,6 +502,41 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     if handedness_coverage.get("observed_at"):
         capture["observed_at"] = handedness_coverage["observed_at"]
         ledger["as_of"] = handedness_coverage["observed_at"]
+
+    # G0 gets official NHL EDGE credited-goal-against profiles for both goalies.
+    goalie_ids = sorted({
+        str(g.get(key)) for g in ledger.get("games", [])
+        for key in ("home_goalie", "away_goalie") if g.get(key)
+    })
+    edge_goalie_profiles, goalie_edge_errors = collect_edge_profiles(goalie_ids, "goalie")
+    ledger["edge_goalie_profiles"] = edge_goalie_profiles
+
+    def advance_as_of(profiles):
+        stamps = [p.get("published_at") for p in profiles.values() if p.get("published_at")]
+        if stamps:
+            latest = max(stamps, key=instant)
+            if not ledger.get("as_of") or instant(latest) > instant(ledger["as_of"]):
+                ledger["as_of"] = latest
+                capture["observed_at"] = latest
+
+    advance_as_of(edge_goalie_profiles)
+
+    # Run only far enough to obtain the G0-selected G1 attacking-side census.
+    # The final persisted execution below is the sole G0-G10 decision run.
+    g0_g1 = run_unrestricted(ledger, roster, capture["date"])
+    selected_skater_ids = sorted({
+        str(pid)
+        for row in g0_g1.get("gate_trace", {}).get("G1", {}).get("records", [])
+        for pid in row.get("eligible_player_ids", [])
+    })
+    edge_skater_profiles, skater_edge_errors = collect_edge_profiles(
+        selected_skater_ids, "skater"
+    )
+    ledger["edge_skater_profiles"] = edge_skater_profiles
+    advance_as_of(edge_skater_profiles)
+    edge_profile_errors = goalie_edge_errors + skater_edge_errors
+    ledger["edge_profile_errors"] = edge_profile_errors
+
     derived_opportunities, derived_deployments = ([], [])
     if mode == "projected":
         derived_opportunities, derived_deployments = derive_projected_route_inputs(ledger, roster)
@@ -532,6 +571,12 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         "scheduled_game_ids": capture["scheduled_game_ids"],
         "credited_goal_count": len(capture["historicalOfficialPbpEvents"]),
         "handedness_coverage": handedness_coverage,
+        "edge_goalie_profile_count": len(edge_goalie_profiles),
+        "edge_skater_profile_count": len(edge_skater_profiles),
+        "edge_profile_errors": edge_profile_errors,
+        "edge_selection_fields": ["skater credited goals by area", "goalie credited goals against by area"],
+        "edge_excluded_fields": ["SOG", "shots against", "saves", "save percentage", "percentiles"],
+        "recent_finisher_confirmation_window_days": 14,
         "annotated_goal_count": sum(1 for g in ledger["historicalOfficialPbpEvents"] if g.get("annotation_source")),
         "recap_errors": capture.get("recap_errors", []),
         "projected_lineup_errors": capture.get("projected_lineup_errors", []),
@@ -559,7 +604,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("slate_date")
     parser.add_argument("--mode", type=str.lower, choices=["projected", "confirmed"], default="projected")
-    parser.add_argument("--lookback", type=int, default=14)
+    parser.add_argument("--lookback", type=int, default=60)
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--source-snapshot", type=Path)
     parser.add_argument("--output", type=Path)
