@@ -147,13 +147,9 @@ def evidence_axes(route):
 
     witness("same_net_entry_finish", [
         e for e in own_goals if route_value(e, "goalieTarget") == route["target"]])
-    # G6 is independent of G4. A documented defensive failure on
-    # this origin can inform G9 without being the same goal as the
-    # target-goalie's exact finishing/entry concession.
-    witness("opponent_defensive_breakdown_on_same_origin", defense_goals)
-    defense_ids = {goal_id(e) for e in defense_goals}
-    witness("opponent_goalie_and_defense_same_play", [
-        e for e in goalie_goals if goal_id(e) in defense_ids])
+    # G6 compares the opposing defense's credited concessions to the
+    # shooter profile. It does not need to reuse G4's goalie event.
+    witness("opponent_defense_concedes_to_matching_shooter_profile", defense_goals)
     witness("goalie_beaten_on_same_creation_route", [
         e for e in goalie_goals
         if route["creation"] and route["origin"]
@@ -560,30 +556,45 @@ def run(ledger, roster, date):
                     if not g5_pass:
                         continue
 
-                    # G6 — the opponent must have conceded the same documented
-                    # defensive interaction on the route's scoring origin.
+                    # G6 owns team defense. Check who this defense
+                    # concedes to, not how an old play began. G3/G4 already
+                    # established shooting hand and goalie fit; preserve the
+                    # surviving route and look for a defense-side witness.
+                    defense_rows = [
+                        (e, signature(e)[0], sourced_goal_hand(e)) for e in defense
+                    ]
                     defense_routes = []
+                    incomplete_routes = []
                     for route in access_routes:
-                        play = route["play"]
-                        origin = route_value(play, "opportunity_origin")
-                        breakdown = route_value(play, "defensive_breakdown")
-                        defense_fit = [e for e in defense if origin
-                                       and route_value(e, "opportunityOrigin") == origin
-                                       and route_value(e, "defensiveBreakdown")
-                                       and (not breakdown or route_value(e, "defensiveBreakdown") == breakdown)]
+                        action = route_value(route["play"], "action")
+                        defense_fit = [
+                            e for e, event_action, event_hand in defense_rows
+                            if event_action == action and event_hand == handedness
+                        ]
                         if defense_fit:
                             defense_routes.append((route, defense_fit))
+                            continue
+                        # An event already known to differ on either field
+                        # cannot support this alignment. Other unclassified
+                        # events are unknown, not negative comparisons.
+                        if not defense_rows or any(
+                            event_action in ("", action) and event_hand in (None, handedness)
+                            and (not event_action or not event_hand)
+                            for _, event_action, event_hand in defense_rows
+                        ):
+                            incomplete_routes.append(action)
                     g6_pass = bool(defense_routes)
-                    record(6, **identity, decision="PASS" if g6_pass else "ELIMINATED",
+                    g6_decision = ("PASS" if g6_pass else
+                                   "PENDING" if incomplete_routes else "ELIMINATED")
+                    record(6, **identity, decision=g6_decision,
                            advanced=g6_pass, entering_routes=len(access_routes),
                            advancing_routes=len(defense_routes),
+                           opponent=opponent, pending_actions=sorted(set(incomplete_routes)),
                            defensive_support=[{
-                               "origin": route_value(route["play"], "opportunity_origin"),
-                               "breakdown": route_value(route["play"], "defensive_breakdown"),
-                               "opponent_breakdowns": sorted({
-                                   route_value(e, "defensiveBreakdown") for e in witnesses
-                               }),
+                               "archetype_action": route_value(route["play"], "action"),
+                               "shooter_hand": handedness,
                                "goal_event_ids": [list(goal_id(e)) for e in witnesses],
+                               "sources": sorted({e["source"] for e in witnesses}),
                            } for route, witnesses in defense_routes])
                     if not g6_pass:
                         continue

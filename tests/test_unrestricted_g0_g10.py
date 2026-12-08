@@ -164,7 +164,7 @@ class GateRunnerTests(unittest.TestCase):
         axes = evidence_axes(dict(scorer_goals=[], goalie_goals=[goalie], defense_goals=[defense],
                                   setup_player_ids=[], target="blocker", creation="", origin="rush",
                                   facts={}))
-        self.assertEqual(axes["opponent_defensive_breakdown_on_same_origin"], [("101", "5")])
+        self.assertEqual(axes["opponent_defense_concedes_to_matching_shooter_profile"], [("101", "5")])
         self.assertNotIn("opponent_goalie_and_defense_same_play", axes)
 
     def test_g0_selects_one_side_and_g1_censuses_only_that_full_pool(self):

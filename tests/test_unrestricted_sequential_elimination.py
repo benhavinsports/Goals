@@ -72,8 +72,9 @@ def fixture():
     events = [
         # The target goalie AG conceded two goals on the same put-back route.
         goal("goalie-ag", 1, "opponent1", "AG", action="put_back", target="low_glove"),
-        goal("goalie-ag", 2, "opponent2", "AG", action="put_back", target="low_glove",
-             against="AWAY", origin="recovery", breakdown="lost_mark"),
+        goal("goalie-ag", 2, "opponent2", "AG", action="put_back", target="low_glove"),
+        goal("team-defense", 1, "unrelated-finisher", "BACKUP", action="put_back",
+             target="high_blocker", against="AWAY"),
         goal("goalie-ag", 3, "opponent5", "AG", action="put_back", target="low_glove"),
         # The other goalie conceded only one goal, so G0 must select HOME.
         goal("goalie-hg", 1, "opponent3", "HG", action="one_timer", target="high_blocker",
@@ -143,13 +144,37 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(len(trace["G4"]["records"]), 6)  # p1 failed handedness
         self.assertEqual(len(trace["G5"]["records"]), 5)  # p2 failed mechanism
         self.assertEqual(len(trace["G6"]["records"]), 4)  # p3 had no deployment
-        self.assertEqual(len(trace["G7"]["records"]), 3)  # p4 had no defensive support
-        self.assertEqual(len(trace["G8"]["records"]), 2)  # p5 had no creation chain
-        self.assertEqual([r["player_id"] for r in result["evaluated"]], ["p0"])
+        self.assertEqual(len(trace["G7"]["records"]), 4)  # p4's different origin does not matter
+        self.assertEqual(len(trace["G8"]["records"]), 3)  # p5 had no creation chain
+        self.assertEqual([r["player_id"] for r in result["evaluated"]], ["p0", "p4"])
         self.assertEqual(result["gate_progression"]["G8"]["eliminated"], 1)
         g8 = next(r for r in trace["G8"]["records"] if r["player_id"] == "p6")
         self.assertEqual(g8["ownership"][0]["decision"], "ELIMINATED")
         self.assertEqual(g8["ownership"][0]["candidate_role"], "setup")
+
+    def test_g6_uses_defense_archetype_and_hand_not_origin_goalie_or_target(self):
+        ledger, roster = fixture()
+        for plan in ledger["opportunities"]:
+            plan.pop("opportunity_origin", None)
+            plan.pop("defensive_breakdown", None)
+        result = run(ledger, roster, DAY)
+        rows = result["gate_trace"]["G6"]["records"]
+        self.assertEqual(len(rows), 4)
+        for row in rows:
+            self.assertEqual(row["decision"], "PASS")
+            self.assertEqual(row["defensive_support"][0]["goal_event_ids"], [["team-defense", "1"]])
+
+    def test_g6_distinguishes_an_opposite_hand_from_missing_hand(self):
+        for value, expected in (("right", "ELIMINATED"), (None, "PENDING")):
+            ledger, roster = fixture()
+            event = next(e for e in ledger["historicalOfficialPbpEvents"]
+                         if e["gameId"] == "team-defense")
+            event["shooterHandedness"] = value
+            result = run(ledger, roster, DAY)
+            rows = result["gate_trace"]["G6"]["records"]
+            self.assertEqual(len(rows), 4)
+            self.assertTrue(all(r["decision"] == expected and not r["advanced"] for r in rows))
+            self.assertFalse(result["gate_trace"]["G7"]["records"])
 
     def test_g2_archetype_is_independent_of_target_goalie(self):
         ledger, roster = fixture()
