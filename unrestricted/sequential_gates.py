@@ -12,7 +12,10 @@ from datetime import date as Date, timedelta
 try:
     from . import run_g0_g10 as base
 except ImportError:
-    import run_g0_g10 as base
+    import sys
+    base = sys.modules.get("__main__")
+    if base is None or not hasattr(base, "GATES"):
+        import run_g0_g10 as base
 
 
 def _edge_zone_map(profile, kind, as_of):
