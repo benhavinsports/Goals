@@ -76,6 +76,33 @@ class GateRunnerTests(unittest.TestCase):
                 self.assertNotEqual(own["goalieTarget"], concession["goalieTarget"])
                 self.assertNotEqual(own["goalieId"], concession["goalieId"])
 
+    def test_whole_slate_keeps_multiple_independent_same_game_frontier_candidates(self):
+        ledger, roster = fixture(3)
+        ledger["whole_slate"] = True
+        extra = dict(roster[0], player_id="extra", player="Extra")
+        roster.append(extra)
+        ledger["games"][0]["home_skater_ids"].append("extra")
+        ledger["opportunities"].append(dict(
+            ledger["opportunities"][0], unit="EV2"
+        ))
+        ledger["deployments"].append(dict(
+            ledger["deployments"][0], player_id="extra", unit="EV2"
+        ))
+        own = dict(ledger["historicalOfficialPbpEvents"][3],
+                   eventId=5, shooterId="extra", goalieId="unrelated",
+                   goalieTarget="five_hole")
+        ledger["historicalOfficialPbpEvents"].append(own)
+        out = invoke(ledger, roster)
+        self.assertTrue(out["certified"], out["missing_evidence"])
+        self.assertEqual(len(out["core"]), 4)
+        self.assertEqual({p["player_id"] for p in out["core"]},
+                         {"p0", "extra", "p1", "p2"})
+        matchup = next(x for x in out["gate_trace"]["G9"]["records"]
+                       if x.get("matchup_game_id") == "0")
+        self.assertEqual({tuple(x) for x in matchup["matchup_frontier"]},
+                         {("0", "p0"), ("0", "extra")})
+        self.assertIsNone(matchup["matchup_survivor"])
+
     def test_whole_slate_matches_independent_scorer_capability_to_goalie_weakness(self):
         ledger, roster = fixture(3)
         ledger["whole_slate"] = True
