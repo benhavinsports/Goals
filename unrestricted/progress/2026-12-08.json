@@ -1818,7 +1818,23 @@
       "player": "Cole Perfetti",
       "team": "WPG",
       "opponent": "PHI",
-      "status": "MATCHUP SURVIVOR"
+      "status": "G9 SELECTED"
+    },
+    {
+      "game_id": "2026020491",
+      "player_id": "8475172",
+      "player": "Nazem Kadri",
+      "team": "COL",
+      "opponent": "STL",
+      "status": "G9 SELECTED"
+    },
+    {
+      "game_id": "2026020491",
+      "player_id": "8478038",
+      "player": "Devon Toews",
+      "team": "COL",
+      "opponent": "STL",
+      "status": "G8 SURVIVOR · G9 SUPPORTED"
     },
     {
       "game_id": "2026020495",
@@ -1826,7 +1842,7 @@
       "player": "Matty Beniers",
       "team": "SEA",
       "opponent": "SJS",
-      "status": "MATCHUP SURVIVOR"
+      "status": "G9 SELECTED"
     }
   ],
   "pregame": false,
