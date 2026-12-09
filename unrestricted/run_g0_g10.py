@@ -600,7 +600,7 @@ def run(ledger, roster, date):
                         continue
 
                     # G7 — trace the exact setup-to-finisher event. A credited
-                    # assist from a current setup teammate is direct evidence;
+                    # assist is evidence of creation, not a current-teammate requirement;
                     # self-created/rebound routes require their own event receipt.
                     creation_routes = []
                     for route, defense_fit in defense_routes:
@@ -618,9 +618,10 @@ def run(ledger, roster, date):
                         origin = route_value(play, "opportunity_origin")
                         if candidate_role == "setup":
                             creation_fit = ([goal_event] if goal_event and pid in setup_ids and pid in assists else [])
-                        elif setup_ids:
-                            creation_fit = ([goal_event] if goal_event and bool(setup_ids & assists) else [])
                         else:
+                            # Creation belongs to the aligned scoring route, not
+                            # to whether a particular historical assister is on
+                            # today's unit. G5 already owns current deployment.
                             creation_fit = [
                                 e for e in own
                                 if (not all(goal_ref_key) or goal_id(e) == goal_ref_key)
@@ -631,6 +632,10 @@ def run(ledger, roster, date):
                                     or e.get("selfCreated") is True
                                 )
                             ]
+                            if (goal_event and eid(goal_event.get("shooterId")) == pid
+                                    and (setup_ids or play.get("setup_role"))
+                                    and any(assists) and goal_event not in creation_fit):
+                                creation_fit.append(goal_event)
                         if creation_fit:
                             creation_routes.append((route, defense_fit, creation_fit))
                     g7_pass = bool(creation_routes)
