@@ -14,26 +14,26 @@
       "mode": "projected",
       "confirmed": false,
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2026-12-09T17:23:15Z",
+      "published_at": "2026-12-09T22:31:13Z",
       "identity_source": "https://api-web.nhle.com/v1/roster/DAL/current",
-      "identity_published_at": "2026-12-09T17:23:15Z",
+      "identity_published_at": "2026-12-09T22:31:13Z",
       "projected_units": [
         "PP:PP1"
       ],
       "projected_unit": "PP:PP1",
       "unit_source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "unit_published_at": "2026-12-09T17:23:15Z",
+      "unit_published_at": "2026-12-09T22:31:13Z",
       "unit_source_by_unit": {
         "PP:PP1": "https://www.rotowire.com/hockey/nhl-lineups.php"
       },
       "unit_published_at_by_unit": {
-        "PP:PP1": "2026-12-09T17:23:15Z"
+        "PP:PP1": "2026-12-09T22:31:13Z"
       },
       "availability": "UNVERIFIED",
       "availability_source": null,
       "availability_published_at": null,
       "shoots_source": "https://api-web.nhle.com/v1/player/8478420/landing",
-      "shoots_published_at": "2026-12-09T17:23:21Z",
+      "shoots_published_at": "2026-12-09T22:31:16Z",
       "shoots_source_type": "NHL_PLAYER_LANDING",
       "routes": [
         {
@@ -94,15 +94,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020475/ev794.json",
               "highlight_url": "https://nhl.com/video/dal-van-rantanen-scores-goal-against-kevin-lankinen-6409338239112",
               "source": "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:19Z",
-              "finishingAction": "backhand",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:21Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "backhand",
               "annotation_source": "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020475/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -133,11 +133,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020147/ev993.json",
               "highlight_url": "https://nhl.com/video/bos-dal-rantanen-scores-ppg-against-jeremy-swayman-6407163548112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020147/play-by-play",
-              "observed_at": "2026-12-09T17:22:13Z",
-              "published_at": "2026-12-09T17:22:13Z",
+              "observed_at": "2026-12-09T22:30:16Z",
+              "published_at": "2026-12-09T22:30:16Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             }
           ],
           "goalie_goals": [
@@ -169,15 +169,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020202/ev78.json",
               "highlight_url": "https://nhl.com/video/tor-sea-catton-scores-goal-against-sergei-bobrovsky-6407569415112",
               "source": "https://www.nhl.com/news/toronto-maple-leafs-seattle-kraken-game-recap-october-28-2026",
-              "observed_at": "2026-12-09T17:22:11Z",
-              "published_at": "2026-12-09T17:22:58Z",
-              "finishingAction": "backhand",
+              "observed_at": "2026-12-09T22:30:15Z",
+              "published_at": "2026-12-09T22:30:55Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "backhand",
               "annotation_source": "https://www.nhl.com/news/toronto-maple-leafs-seattle-kraken-game-recap-october-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020202/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8484800/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:27Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:21Z"
             },
             {
               "type": "goal",
@@ -207,15 +207,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020125/ev154.json",
               "highlight_url": "https://nhl.com/video/nyi-tor-duclair-scores-goal-against-sergei-bobrovsky-6407028547112",
               "source": "https://www.nhl.com/news/new-york-islanders-toronto-maple-leafs-game-recap-october-17-2026",
-              "observed_at": "2026-12-09T17:22:14Z",
-              "published_at": "2026-12-09T17:23:07Z",
-              "finishingAction": "backhand",
+              "observed_at": "2026-12-09T22:30:16Z",
+              "published_at": "2026-12-09T22:31:05Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "backhand",
               "annotation_source": "https://www.nhl.com/news/new-york-islanders-toronto-maple-leafs-game-recap-october-17-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020125/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477407/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:19Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             }
           ],
           "defense_goals": [
@@ -245,11 +245,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020448/ev72.json",
               "highlight_url": "https://nhl.com/video/fla-tor-marchand-scores-goal-against-sergei-bobrovsky-6409237995112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020448/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8473419/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:18Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:15Z"
             },
             {
               "type": "goal",
@@ -279,11 +279,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020364/ev1016.json",
               "highlight_url": "https://nhl.com/video/cbj-tor-werenski-scores-goal-against-anthony-stolarz-6408722338112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020364/play-by-play",
-              "observed_at": "2026-12-09T17:22:06Z",
-              "published_at": "2026-12-09T17:22:06Z",
+              "observed_at": "2026-12-09T22:30:11Z",
+              "published_at": "2026-12-09T22:30:11Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478460/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -314,14 +314,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020338/ev939.json",
               "highlight_url": "https://nhl.com/video/tor-chi-moore-scores-goal-against-sergei-bobrovsky-6408529388112",
               "source": "https://www.nhl.com/news/toronto-maple-leafs-chicago-blackhawks-game-recap-november-17-2026",
-              "observed_at": "2026-12-09T17:22:07Z",
-              "published_at": "2026-12-09T17:22:37Z",
+              "observed_at": "2026-12-09T22:30:12Z",
+              "published_at": "2026-12-09T22:30:38Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/toronto-maple-leafs-chicago-blackhawks-game-recap-november-17-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020338/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8484197/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:27Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:21Z"
             },
             {
               "type": "goal",
@@ -352,11 +352,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020286/ev451.json",
               "highlight_url": "https://nhl.com/video/col-tor-landeskog-scores-goal-against-sergei-bobrovsky-6408209102112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020286/play-by-play",
-              "observed_at": "2026-12-09T17:22:08Z",
-              "published_at": "2026-12-09T17:22:08Z",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:13Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:17Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:14Z"
             },
             {
               "type": "goal",
@@ -386,15 +386,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020202/ev78.json",
               "highlight_url": "https://nhl.com/video/tor-sea-catton-scores-goal-against-sergei-bobrovsky-6407569415112",
               "source": "https://www.nhl.com/news/toronto-maple-leafs-seattle-kraken-game-recap-october-28-2026",
-              "observed_at": "2026-12-09T17:22:11Z",
-              "published_at": "2026-12-09T17:22:58Z",
-              "finishingAction": "backhand",
+              "observed_at": "2026-12-09T22:30:15Z",
+              "published_at": "2026-12-09T22:30:55Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "backhand",
               "annotation_source": "https://www.nhl.com/news/toronto-maple-leafs-seattle-kraken-game-recap-october-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020202/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8484800/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:27Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:21Z"
             },
             {
               "type": "goal",
@@ -424,11 +424,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020139/ev330.json",
               "highlight_url": "https://nhl.com/video/sjs-tor-marchment-scores-goal-against-sergei-bobrovsky-6407108358112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020139/play-by-play",
-              "observed_at": "2026-12-09T17:22:13Z",
-              "published_at": "2026-12-09T17:22:13Z",
+              "observed_at": "2026-12-09T22:30:16Z",
+              "published_at": "2026-12-09T22:30:16Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478975/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -458,15 +458,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020125/ev154.json",
               "highlight_url": "https://nhl.com/video/nyi-tor-duclair-scores-goal-against-sergei-bobrovsky-6407028547112",
               "source": "https://www.nhl.com/news/new-york-islanders-toronto-maple-leafs-game-recap-october-17-2026",
-              "observed_at": "2026-12-09T17:22:14Z",
-              "published_at": "2026-12-09T17:23:07Z",
-              "finishingAction": "backhand",
+              "observed_at": "2026-12-09T22:30:16Z",
+              "published_at": "2026-12-09T22:31:05Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "backhand",
               "annotation_source": "https://www.nhl.com/news/new-york-islanders-toronto-maple-leafs-game-recap-october-17-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020125/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477407/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:19Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             }
           ],
           "creation_goals": [
@@ -499,15 +499,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020475/ev794.json",
               "highlight_url": "https://nhl.com/video/dal-van-rantanen-scores-goal-against-kevin-lankinen-6409338239112",
               "source": "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:19Z",
-              "finishingAction": "backhand",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:21Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "backhand",
               "annotation_source": "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020475/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             }
           ]
         },
@@ -570,14 +570,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020475/ev609.json",
               "highlight_url": "https://nhl.com/video/dal-van-rantanen-scores-goal-against-kevin-lankinen-6409337063112",
               "source": "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:19Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:21Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020475/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -608,15 +608,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020424/ev556.json",
               "highlight_url": "https://nhl.com/video/uta-dal-rantanen-scores-ppg-against-sebastian-cossa-6408995767112",
               "source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-recap-november-28-2026",
-              "observed_at": "2026-12-09T17:22:05Z",
-              "published_at": "2026-12-09T17:22:26Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:27Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-recap-november-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020424/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -647,11 +647,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020424/ev715.json",
               "highlight_url": "https://nhl.com/video/uta-dal-rantanen-scores-ppg-against-sebastian-cossa-6408996866112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020424/play-by-play",
-              "observed_at": "2026-12-09T17:22:05Z",
-              "published_at": "2026-12-09T17:22:05Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -682,11 +682,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020243/ev599.json",
               "highlight_url": "https://nhl.com/video/dal-wsh-rantanen-scores-goal-against-charlie-lindgren-6407873854112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020243/play-by-play",
-              "observed_at": "2026-12-09T17:22:10Z",
-              "published_at": "2026-12-09T17:22:10Z",
+              "observed_at": "2026-12-09T22:30:14Z",
+              "published_at": "2026-12-09T22:30:14Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -717,11 +717,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020225/ev92.json",
               "highlight_url": "https://nhl.com/video/cbj-dal-rantanen-scores-ppg-against-jet-greaves-6407731097112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020225/play-by-play",
-              "observed_at": "2026-12-09T17:22:10Z",
-              "published_at": "2026-12-09T17:22:10Z",
+              "observed_at": "2026-12-09T22:30:14Z",
+              "published_at": "2026-12-09T22:30:14Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -752,11 +752,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020147/ev879.json",
               "highlight_url": "https://nhl.com/video/bos-dal-rantanen-scores-goal-against-jeremy-swayman-6407163888112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020147/play-by-play",
-              "observed_at": "2026-12-09T17:22:13Z",
-              "published_at": "2026-12-09T17:22:13Z",
+              "observed_at": "2026-12-09T22:30:16Z",
+              "published_at": "2026-12-09T22:30:16Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             }
           ],
           "goalie_goals": [
@@ -789,15 +789,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020286/ev532.json",
               "highlight_url": "https://nhl.com/video/col-tor-toews-scores-goal-against-sergei-bobrovsky-6408210223112",
               "source": "https://www.nhl.com/news/colorado-avalanche-toronto-maple-leafs-game-recap-november-10-2026",
-              "observed_at": "2026-12-09T17:22:08Z",
-              "published_at": "2026-12-09T17:22:43Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:43Z",
               "goalieTarget": "blocker_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/colorado-avalanche-toronto-maple-leafs-game-recap-november-10-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020286/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478038/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:20Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             }
           ],
           "defense_goals": [
@@ -830,11 +830,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020471/ev195.json",
               "highlight_url": "https://nhl.com/video/tor-car-hall-scores-ppg-against-anthony-stolarz-6409330300112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020471/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475791/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:18Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:15Z"
             },
             {
               "type": "goal",
@@ -865,11 +865,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020471/ev1039.json",
               "highlight_url": "https://nhl.com/video/tor-car-gostisbehere-scores-ppg-against-anthony-stolarz-6409335041112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020471/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8476906/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:19Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -900,15 +900,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020381/ev93.json",
               "highlight_url": "https://nhl.com/video/tor-nyi-duclair-scores-goal-against-anthony-stolarz-6408791703112",
               "source": "https://www.nhl.com/news/toronto-maple-leafs-new-york-islanders-game-recap-november-23-2026",
-              "observed_at": "2026-12-09T17:22:06Z",
-              "published_at": "2026-12-09T17:22:32Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:11Z",
+              "published_at": "2026-12-09T22:30:32Z",
               "goalieTarget": "blocker_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/toronto-maple-leafs-new-york-islanders-game-recap-november-23-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020381/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477407/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:19Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -938,11 +938,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020300/ev395.json",
               "highlight_url": "https://nhl.com/video/min-tor-boldy-scores-goal-against-anthony-stolarz-6408313555112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020300/play-by-play",
-              "observed_at": "2026-12-09T17:22:08Z",
-              "published_at": "2026-12-09T17:22:08Z",
+              "observed_at": "2026-12-09T22:30:12Z",
+              "published_at": "2026-12-09T22:30:12Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:17Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:14Z"
             },
             {
               "type": "goal",
@@ -973,15 +973,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020286/ev532.json",
               "highlight_url": "https://nhl.com/video/col-tor-toews-scores-goal-against-sergei-bobrovsky-6408210223112",
               "source": "https://www.nhl.com/news/colorado-avalanche-toronto-maple-leafs-game-recap-november-10-2026",
-              "observed_at": "2026-12-09T17:22:08Z",
-              "published_at": "2026-12-09T17:22:43Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:43Z",
               "goalieTarget": "blocker_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/colorado-avalanche-toronto-maple-leafs-game-recap-november-10-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020286/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478038/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:20Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -1012,11 +1012,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020279/ev586.json",
               "highlight_url": "https://nhl.com/video/njd-tor-meier-scores-goal-against-anthony-stolarz-6408116630112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020279/play-by-play",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:09Z",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:13Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478414/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -1047,14 +1047,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020279/ev880.json",
               "highlight_url": "https://nhl.com/video/njd-tor-hischier-scores-ppg-against-anthony-stolarz-6408117374112",
               "source": "https://www.nhl.com/news/new-jersey-devils-toronto-maple-leafs-game-recap-november-8-2026",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:45Z",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:44Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/new-jersey-devils-toronto-maple-leafs-game-recap-november-8-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020279/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480002/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:22Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -1085,11 +1085,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020176/ev1169.json",
               "highlight_url": "https://nhl.com/video/tor-edm-draisaitl-scores-ppg-against-anthony-stolarz-6407361199112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020176/play-by-play",
-              "observed_at": "2026-12-09T17:22:12Z",
-              "published_at": "2026-12-09T17:22:12Z",
+              "observed_at": "2026-12-09T22:30:15Z",
+              "published_at": "2026-12-09T22:30:15Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477934/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:20Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -1120,11 +1120,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020145/ev78.json",
               "highlight_url": "https://nhl.com/video/tor-cbj-christiansen-scores-goal-against-anthony-stolarz-6407153857112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020145/play-by-play",
-              "observed_at": "2026-12-09T17:22:13Z",
-              "published_at": "2026-12-09T17:22:13Z",
+              "observed_at": "2026-12-09T22:30:16Z",
+              "published_at": "2026-12-09T22:30:16Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481161/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:24Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:18Z"
             },
             {
               "type": "goal",
@@ -1155,15 +1155,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020108/ev930.json",
               "highlight_url": "https://nhl.com/video/buf-tor-gilbert-scores-goal-against-sergei-bobrovsky-6406939592112",
               "source": "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
-              "observed_at": "2026-12-09T17:22:14Z",
-              "published_at": "2026-12-09T17:23:08Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:31:07Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020108/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478502/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -1194,11 +1194,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020108/ev1108.json",
               "highlight_url": "https://nhl.com/video/buf-tor-power-scores-goal-against-sergei-bobrovsky-6406942694112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020108/play-by-play",
-              "observed_at": "2026-12-09T17:22:14Z",
-              "published_at": "2026-12-09T17:22:14Z",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:30:17Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482671/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:19Z"
             },
             {
               "type": "goal",
@@ -1226,14 +1226,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020080/ev647.json",
               "highlight_url": "https://nhl.com/video/tor-col-nelson-scores-goal-against-sergei-bobrovsky-6406624377112",
               "source": "https://www.nhl.com/news/toronto-maple-leafs-colorado-avalanche-game-recap-october-10-2026",
-              "observed_at": "2026-12-09T17:22:16Z",
-              "published_at": "2026-12-09T17:23:13Z",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:31:12Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/toronto-maple-leafs-colorado-avalanche-game-recap-october-10-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020080/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475754/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:18Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:15Z"
             }
           ],
           "creation_goals": [
@@ -1266,15 +1266,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020424/ev556.json",
               "highlight_url": "https://nhl.com/video/uta-dal-rantanen-scores-ppg-against-sebastian-cossa-6408995767112",
               "source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-recap-november-28-2026",
-              "observed_at": "2026-12-09T17:22:05Z",
-              "published_at": "2026-12-09T17:22:26Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:27Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-recap-november-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020424/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             }
           ]
         },
@@ -1337,14 +1337,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020475/ev609.json",
               "highlight_url": "https://nhl.com/video/dal-van-rantanen-scores-goal-against-kevin-lankinen-6409337063112",
               "source": "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:19Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:21Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020475/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -1375,15 +1375,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020424/ev556.json",
               "highlight_url": "https://nhl.com/video/uta-dal-rantanen-scores-ppg-against-sebastian-cossa-6408995767112",
               "source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-recap-november-28-2026",
-              "observed_at": "2026-12-09T17:22:05Z",
-              "published_at": "2026-12-09T17:22:26Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:27Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-recap-november-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020424/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -1414,11 +1414,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020424/ev715.json",
               "highlight_url": "https://nhl.com/video/uta-dal-rantanen-scores-ppg-against-sebastian-cossa-6408996866112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020424/play-by-play",
-              "observed_at": "2026-12-09T17:22:05Z",
-              "published_at": "2026-12-09T17:22:05Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -1449,11 +1449,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020243/ev599.json",
               "highlight_url": "https://nhl.com/video/dal-wsh-rantanen-scores-goal-against-charlie-lindgren-6407873854112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020243/play-by-play",
-              "observed_at": "2026-12-09T17:22:10Z",
-              "published_at": "2026-12-09T17:22:10Z",
+              "observed_at": "2026-12-09T22:30:14Z",
+              "published_at": "2026-12-09T22:30:14Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -1484,11 +1484,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020225/ev92.json",
               "highlight_url": "https://nhl.com/video/cbj-dal-rantanen-scores-ppg-against-jet-greaves-6407731097112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020225/play-by-play",
-              "observed_at": "2026-12-09T17:22:10Z",
-              "published_at": "2026-12-09T17:22:10Z",
+              "observed_at": "2026-12-09T22:30:14Z",
+              "published_at": "2026-12-09T22:30:14Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -1519,11 +1519,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020147/ev879.json",
               "highlight_url": "https://nhl.com/video/bos-dal-rantanen-scores-goal-against-jeremy-swayman-6407163888112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020147/play-by-play",
-              "observed_at": "2026-12-09T17:22:13Z",
-              "published_at": "2026-12-09T17:22:13Z",
+              "observed_at": "2026-12-09T22:30:16Z",
+              "published_at": "2026-12-09T22:30:16Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             }
           ],
           "goalie_goals": [
@@ -1556,15 +1556,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020108/ev930.json",
               "highlight_url": "https://nhl.com/video/buf-tor-gilbert-scores-goal-against-sergei-bobrovsky-6406939592112",
               "source": "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
-              "observed_at": "2026-12-09T17:22:14Z",
-              "published_at": "2026-12-09T17:23:08Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:31:07Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020108/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478502/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             }
           ],
           "defense_goals": [
@@ -1597,11 +1597,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020471/ev195.json",
               "highlight_url": "https://nhl.com/video/tor-car-hall-scores-ppg-against-anthony-stolarz-6409330300112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020471/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475791/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:18Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:15Z"
             },
             {
               "type": "goal",
@@ -1632,11 +1632,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020471/ev1039.json",
               "highlight_url": "https://nhl.com/video/tor-car-gostisbehere-scores-ppg-against-anthony-stolarz-6409335041112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020471/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8476906/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:19Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -1667,15 +1667,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020381/ev93.json",
               "highlight_url": "https://nhl.com/video/tor-nyi-duclair-scores-goal-against-anthony-stolarz-6408791703112",
               "source": "https://www.nhl.com/news/toronto-maple-leafs-new-york-islanders-game-recap-november-23-2026",
-              "observed_at": "2026-12-09T17:22:06Z",
-              "published_at": "2026-12-09T17:22:32Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:11Z",
+              "published_at": "2026-12-09T22:30:32Z",
               "goalieTarget": "blocker_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/toronto-maple-leafs-new-york-islanders-game-recap-november-23-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020381/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477407/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:19Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -1705,11 +1705,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020300/ev395.json",
               "highlight_url": "https://nhl.com/video/min-tor-boldy-scores-goal-against-anthony-stolarz-6408313555112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020300/play-by-play",
-              "observed_at": "2026-12-09T17:22:08Z",
-              "published_at": "2026-12-09T17:22:08Z",
+              "observed_at": "2026-12-09T22:30:12Z",
+              "published_at": "2026-12-09T22:30:12Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:17Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:14Z"
             },
             {
               "type": "goal",
@@ -1740,15 +1740,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020286/ev532.json",
               "highlight_url": "https://nhl.com/video/col-tor-toews-scores-goal-against-sergei-bobrovsky-6408210223112",
               "source": "https://www.nhl.com/news/colorado-avalanche-toronto-maple-leafs-game-recap-november-10-2026",
-              "observed_at": "2026-12-09T17:22:08Z",
-              "published_at": "2026-12-09T17:22:43Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:43Z",
               "goalieTarget": "blocker_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/colorado-avalanche-toronto-maple-leafs-game-recap-november-10-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020286/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478038/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:20Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -1779,11 +1779,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020279/ev586.json",
               "highlight_url": "https://nhl.com/video/njd-tor-meier-scores-goal-against-anthony-stolarz-6408116630112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020279/play-by-play",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:09Z",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:13Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478414/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -1814,14 +1814,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020279/ev880.json",
               "highlight_url": "https://nhl.com/video/njd-tor-hischier-scores-ppg-against-anthony-stolarz-6408117374112",
               "source": "https://www.nhl.com/news/new-jersey-devils-toronto-maple-leafs-game-recap-november-8-2026",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:45Z",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:44Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/new-jersey-devils-toronto-maple-leafs-game-recap-november-8-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020279/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480002/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:22Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -1852,11 +1852,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020176/ev1169.json",
               "highlight_url": "https://nhl.com/video/tor-edm-draisaitl-scores-ppg-against-anthony-stolarz-6407361199112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020176/play-by-play",
-              "observed_at": "2026-12-09T17:22:12Z",
-              "published_at": "2026-12-09T17:22:12Z",
+              "observed_at": "2026-12-09T22:30:15Z",
+              "published_at": "2026-12-09T22:30:15Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477934/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:20Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -1887,11 +1887,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020145/ev78.json",
               "highlight_url": "https://nhl.com/video/tor-cbj-christiansen-scores-goal-against-anthony-stolarz-6407153857112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020145/play-by-play",
-              "observed_at": "2026-12-09T17:22:13Z",
-              "published_at": "2026-12-09T17:22:13Z",
+              "observed_at": "2026-12-09T22:30:16Z",
+              "published_at": "2026-12-09T22:30:16Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481161/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:24Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:18Z"
             },
             {
               "type": "goal",
@@ -1922,15 +1922,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020108/ev930.json",
               "highlight_url": "https://nhl.com/video/buf-tor-gilbert-scores-goal-against-sergei-bobrovsky-6406939592112",
               "source": "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
-              "observed_at": "2026-12-09T17:22:14Z",
-              "published_at": "2026-12-09T17:23:08Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:31:07Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020108/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478502/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -1961,11 +1961,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020108/ev1108.json",
               "highlight_url": "https://nhl.com/video/buf-tor-power-scores-goal-against-sergei-bobrovsky-6406942694112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020108/play-by-play",
-              "observed_at": "2026-12-09T17:22:14Z",
-              "published_at": "2026-12-09T17:22:14Z",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:30:17Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482671/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:19Z"
             },
             {
               "type": "goal",
@@ -1993,14 +1993,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020080/ev647.json",
               "highlight_url": "https://nhl.com/video/tor-col-nelson-scores-goal-against-sergei-bobrovsky-6406624377112",
               "source": "https://www.nhl.com/news/toronto-maple-leafs-colorado-avalanche-game-recap-october-10-2026",
-              "observed_at": "2026-12-09T17:22:16Z",
-              "published_at": "2026-12-09T17:23:13Z",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:31:12Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/toronto-maple-leafs-colorado-avalanche-game-recap-october-10-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020080/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475754/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:18Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:15Z"
             }
           ],
           "creation_goals": [
@@ -2033,15 +2033,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020424/ev556.json",
               "highlight_url": "https://nhl.com/video/uta-dal-rantanen-scores-ppg-against-sebastian-cossa-6408995767112",
               "source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-recap-november-28-2026",
-              "observed_at": "2026-12-09T17:22:05Z",
-              "published_at": "2026-12-09T17:22:26Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:27Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-recap-november-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020424/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478420/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             }
           ]
         }
@@ -2060,29 +2060,29 @@
       "mode": "projected",
       "confirmed": false,
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2026-12-09T17:23:15Z",
+      "published_at": "2026-12-09T22:31:13Z",
       "identity_source": "https://api-web.nhle.com/v1/roster/DAL/current",
-      "identity_published_at": "2026-12-09T17:23:15Z",
+      "identity_published_at": "2026-12-09T22:31:13Z",
       "projected_units": [
         "EV:F1",
         "PP:PP1"
       ],
       "projected_unit": "EV:F1",
       "unit_source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-      "unit_published_at": "2026-12-09T17:23:15Z",
+      "unit_published_at": "2026-12-09T22:31:14Z",
       "unit_source_by_unit": {
         "PP:PP1": "https://www.rotowire.com/hockey/nhl-lineups.php",
         "EV:F1": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
       },
       "unit_published_at_by_unit": {
-        "PP:PP1": "2026-12-09T17:23:15Z",
-        "EV:F1": "2026-12-09T17:23:15Z"
+        "PP:PP1": "2026-12-09T22:31:13Z",
+        "EV:F1": "2026-12-09T22:31:14Z"
       },
       "availability": "UNVERIFIED",
       "availability_source": null,
       "availability_published_at": null,
       "shoots_source": "https://api-web.nhle.com/v1/player/8480027/landing",
-      "shoots_published_at": "2026-12-09T17:23:23Z",
+      "shoots_published_at": "2026-12-09T22:31:17Z",
       "shoots_source_type": "NHL_PLAYER_LANDING",
       "routes": [
         {
@@ -2143,11 +2143,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020424/ev681.json",
               "highlight_url": "https://nhl.com/video/uta-dal-robertson-scores-goal-against-sebastian-cossa-6408996753112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020424/play-by-play",
-              "observed_at": "2026-12-09T17:22:05Z",
-              "published_at": "2026-12-09T17:22:05Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -2178,15 +2178,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020424/ev1028.json",
               "highlight_url": "https://nhl.com/video/uta-dal-robertson-scores-goal-against-sebastian-cossa-6408999154112",
               "source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-recap-november-28-2026",
-              "observed_at": "2026-12-09T17:22:05Z",
-              "published_at": "2026-12-09T17:22:26Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:27Z",
               "goalieTarget": "five_hole",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-recap-november-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020424/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -2217,11 +2217,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020403/ev801.json",
               "highlight_url": "https://nhl.com/video/dal-stl-robertson-scores-ppg-against-joel-hofer-6408962422112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020403/play-by-play",
-              "observed_at": "2026-12-09T17:22:05Z",
-              "published_at": "2026-12-09T17:22:05Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -2252,15 +2252,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020272/ev398.json",
               "highlight_url": "https://nhl.com/video/sjs-dal-robertson-scores-ppg-against-alex-nedeljkovic-6408084422112",
               "source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:47Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:46Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020272/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -2291,11 +2291,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020243/ev362.json",
               "highlight_url": "https://nhl.com/video/dal-wsh-robertson-scores-ppg-against-logan-thompson-6407872149112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020243/play-by-play",
-              "observed_at": "2026-12-09T17:22:10Z",
-              "published_at": "2026-12-09T17:22:10Z",
+              "observed_at": "2026-12-09T22:30:14Z",
+              "published_at": "2026-12-09T22:30:14Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -2326,15 +2326,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020243/ev401.json",
               "highlight_url": "https://nhl.com/video/dal-wsh-robertson-scores-goal-against-logan-thompson-6407873125112",
               "source": "https://www.nhl.com/news/dallas-stars-washington-capitals-game-recap-november-3-2026",
-              "observed_at": "2026-12-09T17:22:10Z",
-              "published_at": "2026-12-09T17:22:52Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:14Z",
+              "published_at": "2026-12-09T22:30:49Z",
               "goalieTarget": "blocker_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/dallas-stars-washington-capitals-game-recap-november-3-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020243/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -2365,11 +2365,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020243/ev438.json",
               "highlight_url": "https://nhl.com/video/dal-wsh-robertson-scores-goal-against-logan-thompson-6407874017112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020243/play-by-play",
-              "observed_at": "2026-12-09T17:22:10Z",
-              "published_at": "2026-12-09T17:22:10Z",
+              "observed_at": "2026-12-09T22:30:14Z",
+              "published_at": "2026-12-09T22:30:14Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -2400,14 +2400,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020181/ev1034.json",
               "highlight_url": "https://nhl.com/video/nyi-dal-robertson-scores-goal-against-ilya-sorokin-6407399340112",
               "source": "https://www.nhl.com/news/new-york-islanders-dallas-stars-game-recap-october-25-2026",
-              "observed_at": "2026-12-09T17:22:12Z",
-              "published_at": "2026-12-09T17:23:00Z",
+              "observed_at": "2026-12-09T22:30:15Z",
+              "published_at": "2026-12-09T22:30:57Z",
               "opportunityOrigin": "stretch_pass",
               "annotation_source": "https://www.nhl.com/news/new-york-islanders-dallas-stars-game-recap-october-25-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020181/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             }
           ],
           "goalie_goals": [
@@ -2440,15 +2440,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020286/ev532.json",
               "highlight_url": "https://nhl.com/video/col-tor-toews-scores-goal-against-sergei-bobrovsky-6408210223112",
               "source": "https://www.nhl.com/news/colorado-avalanche-toronto-maple-leafs-game-recap-november-10-2026",
-              "observed_at": "2026-12-09T17:22:08Z",
-              "published_at": "2026-12-09T17:22:43Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:43Z",
               "goalieTarget": "blocker_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/colorado-avalanche-toronto-maple-leafs-game-recap-november-10-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020286/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478038/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:20Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             }
           ],
           "defense_goals": [
@@ -2481,11 +2481,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020471/ev195.json",
               "highlight_url": "https://nhl.com/video/tor-car-hall-scores-ppg-against-anthony-stolarz-6409330300112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020471/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475791/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:18Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:15Z"
             },
             {
               "type": "goal",
@@ -2516,11 +2516,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020471/ev1039.json",
               "highlight_url": "https://nhl.com/video/tor-car-gostisbehere-scores-ppg-against-anthony-stolarz-6409335041112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020471/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8476906/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:19Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -2551,15 +2551,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020381/ev93.json",
               "highlight_url": "https://nhl.com/video/tor-nyi-duclair-scores-goal-against-anthony-stolarz-6408791703112",
               "source": "https://www.nhl.com/news/toronto-maple-leafs-new-york-islanders-game-recap-november-23-2026",
-              "observed_at": "2026-12-09T17:22:06Z",
-              "published_at": "2026-12-09T17:22:32Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:11Z",
+              "published_at": "2026-12-09T22:30:32Z",
               "goalieTarget": "blocker_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/toronto-maple-leafs-new-york-islanders-game-recap-november-23-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020381/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477407/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:19Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -2589,11 +2589,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020300/ev395.json",
               "highlight_url": "https://nhl.com/video/min-tor-boldy-scores-goal-against-anthony-stolarz-6408313555112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020300/play-by-play",
-              "observed_at": "2026-12-09T17:22:08Z",
-              "published_at": "2026-12-09T17:22:08Z",
+              "observed_at": "2026-12-09T22:30:12Z",
+              "published_at": "2026-12-09T22:30:12Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:17Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:14Z"
             },
             {
               "type": "goal",
@@ -2624,15 +2624,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020286/ev532.json",
               "highlight_url": "https://nhl.com/video/col-tor-toews-scores-goal-against-sergei-bobrovsky-6408210223112",
               "source": "https://www.nhl.com/news/colorado-avalanche-toronto-maple-leafs-game-recap-november-10-2026",
-              "observed_at": "2026-12-09T17:22:08Z",
-              "published_at": "2026-12-09T17:22:43Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:43Z",
               "goalieTarget": "blocker_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/colorado-avalanche-toronto-maple-leafs-game-recap-november-10-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020286/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478038/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:20Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -2663,11 +2663,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020279/ev586.json",
               "highlight_url": "https://nhl.com/video/njd-tor-meier-scores-goal-against-anthony-stolarz-6408116630112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020279/play-by-play",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:09Z",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:13Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478414/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -2698,14 +2698,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020279/ev880.json",
               "highlight_url": "https://nhl.com/video/njd-tor-hischier-scores-ppg-against-anthony-stolarz-6408117374112",
               "source": "https://www.nhl.com/news/new-jersey-devils-toronto-maple-leafs-game-recap-november-8-2026",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:45Z",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:44Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/new-jersey-devils-toronto-maple-leafs-game-recap-november-8-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020279/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480002/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:22Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -2736,11 +2736,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020176/ev1169.json",
               "highlight_url": "https://nhl.com/video/tor-edm-draisaitl-scores-ppg-against-anthony-stolarz-6407361199112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020176/play-by-play",
-              "observed_at": "2026-12-09T17:22:12Z",
-              "published_at": "2026-12-09T17:22:12Z",
+              "observed_at": "2026-12-09T22:30:15Z",
+              "published_at": "2026-12-09T22:30:15Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477934/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:20Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -2771,11 +2771,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020145/ev78.json",
               "highlight_url": "https://nhl.com/video/tor-cbj-christiansen-scores-goal-against-anthony-stolarz-6407153857112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020145/play-by-play",
-              "observed_at": "2026-12-09T17:22:13Z",
-              "published_at": "2026-12-09T17:22:13Z",
+              "observed_at": "2026-12-09T22:30:16Z",
+              "published_at": "2026-12-09T22:30:16Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481161/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:24Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:18Z"
             },
             {
               "type": "goal",
@@ -2806,15 +2806,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020108/ev930.json",
               "highlight_url": "https://nhl.com/video/buf-tor-gilbert-scores-goal-against-sergei-bobrovsky-6406939592112",
               "source": "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
-              "observed_at": "2026-12-09T17:22:14Z",
-              "published_at": "2026-12-09T17:23:08Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:31:07Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020108/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478502/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -2845,11 +2845,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020108/ev1108.json",
               "highlight_url": "https://nhl.com/video/buf-tor-power-scores-goal-against-sergei-bobrovsky-6406942694112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020108/play-by-play",
-              "observed_at": "2026-12-09T17:22:14Z",
-              "published_at": "2026-12-09T17:22:14Z",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:30:17Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482671/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:19Z"
             },
             {
               "type": "goal",
@@ -2877,14 +2877,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020080/ev647.json",
               "highlight_url": "https://nhl.com/video/tor-col-nelson-scores-goal-against-sergei-bobrovsky-6406624377112",
               "source": "https://www.nhl.com/news/toronto-maple-leafs-colorado-avalanche-game-recap-october-10-2026",
-              "observed_at": "2026-12-09T17:22:16Z",
-              "published_at": "2026-12-09T17:23:13Z",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:31:12Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/toronto-maple-leafs-colorado-avalanche-game-recap-october-10-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020080/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475754/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:18Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:15Z"
             }
           ],
           "creation_goals": [
@@ -2917,15 +2917,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020272/ev398.json",
               "highlight_url": "https://nhl.com/video/sjs-dal-robertson-scores-ppg-against-alex-nedeljkovic-6408084422112",
               "source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:47Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:46Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020272/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             }
           ]
         },
@@ -2987,11 +2987,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020424/ev681.json",
               "highlight_url": "https://nhl.com/video/uta-dal-robertson-scores-goal-against-sebastian-cossa-6408996753112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020424/play-by-play",
-              "observed_at": "2026-12-09T17:22:05Z",
-              "published_at": "2026-12-09T17:22:05Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -3022,15 +3022,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020424/ev1028.json",
               "highlight_url": "https://nhl.com/video/uta-dal-robertson-scores-goal-against-sebastian-cossa-6408999154112",
               "source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-recap-november-28-2026",
-              "observed_at": "2026-12-09T17:22:05Z",
-              "published_at": "2026-12-09T17:22:26Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:27Z",
               "goalieTarget": "five_hole",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/utah-mammoth-dallas-stars-game-recap-november-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020424/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -3061,11 +3061,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020403/ev801.json",
               "highlight_url": "https://nhl.com/video/dal-stl-robertson-scores-ppg-against-joel-hofer-6408962422112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020403/play-by-play",
-              "observed_at": "2026-12-09T17:22:05Z",
-              "published_at": "2026-12-09T17:22:05Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -3096,15 +3096,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020272/ev398.json",
               "highlight_url": "https://nhl.com/video/sjs-dal-robertson-scores-ppg-against-alex-nedeljkovic-6408084422112",
               "source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:47Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:46Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020272/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -3135,11 +3135,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020243/ev362.json",
               "highlight_url": "https://nhl.com/video/dal-wsh-robertson-scores-ppg-against-logan-thompson-6407872149112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020243/play-by-play",
-              "observed_at": "2026-12-09T17:22:10Z",
-              "published_at": "2026-12-09T17:22:10Z",
+              "observed_at": "2026-12-09T22:30:14Z",
+              "published_at": "2026-12-09T22:30:14Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -3170,15 +3170,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020243/ev401.json",
               "highlight_url": "https://nhl.com/video/dal-wsh-robertson-scores-goal-against-logan-thompson-6407873125112",
               "source": "https://www.nhl.com/news/dallas-stars-washington-capitals-game-recap-november-3-2026",
-              "observed_at": "2026-12-09T17:22:10Z",
-              "published_at": "2026-12-09T17:22:52Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:14Z",
+              "published_at": "2026-12-09T22:30:49Z",
               "goalieTarget": "blocker_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/dallas-stars-washington-capitals-game-recap-november-3-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020243/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -3209,11 +3209,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020243/ev438.json",
               "highlight_url": "https://nhl.com/video/dal-wsh-robertson-scores-goal-against-logan-thompson-6407874017112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020243/play-by-play",
-              "observed_at": "2026-12-09T17:22:10Z",
-              "published_at": "2026-12-09T17:22:10Z",
+              "observed_at": "2026-12-09T22:30:14Z",
+              "published_at": "2026-12-09T22:30:14Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -3244,14 +3244,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020181/ev1034.json",
               "highlight_url": "https://nhl.com/video/nyi-dal-robertson-scores-goal-against-ilya-sorokin-6407399340112",
               "source": "https://www.nhl.com/news/new-york-islanders-dallas-stars-game-recap-october-25-2026",
-              "observed_at": "2026-12-09T17:22:12Z",
-              "published_at": "2026-12-09T17:23:00Z",
+              "observed_at": "2026-12-09T22:30:15Z",
+              "published_at": "2026-12-09T22:30:57Z",
               "opportunityOrigin": "stretch_pass",
               "annotation_source": "https://www.nhl.com/news/new-york-islanders-dallas-stars-game-recap-october-25-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020181/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             }
           ],
           "goalie_goals": [
@@ -3284,15 +3284,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020108/ev930.json",
               "highlight_url": "https://nhl.com/video/buf-tor-gilbert-scores-goal-against-sergei-bobrovsky-6406939592112",
               "source": "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
-              "observed_at": "2026-12-09T17:22:14Z",
-              "published_at": "2026-12-09T17:23:08Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:31:07Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020108/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478502/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             }
           ],
           "defense_goals": [
@@ -3325,11 +3325,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020471/ev195.json",
               "highlight_url": "https://nhl.com/video/tor-car-hall-scores-ppg-against-anthony-stolarz-6409330300112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020471/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475791/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:18Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:15Z"
             },
             {
               "type": "goal",
@@ -3360,11 +3360,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020471/ev1039.json",
               "highlight_url": "https://nhl.com/video/tor-car-gostisbehere-scores-ppg-against-anthony-stolarz-6409335041112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020471/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8476906/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:19Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -3395,15 +3395,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020381/ev93.json",
               "highlight_url": "https://nhl.com/video/tor-nyi-duclair-scores-goal-against-anthony-stolarz-6408791703112",
               "source": "https://www.nhl.com/news/toronto-maple-leafs-new-york-islanders-game-recap-november-23-2026",
-              "observed_at": "2026-12-09T17:22:06Z",
-              "published_at": "2026-12-09T17:22:32Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:11Z",
+              "published_at": "2026-12-09T22:30:32Z",
               "goalieTarget": "blocker_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/toronto-maple-leafs-new-york-islanders-game-recap-november-23-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020381/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477407/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:19Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -3433,11 +3433,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020300/ev395.json",
               "highlight_url": "https://nhl.com/video/min-tor-boldy-scores-goal-against-anthony-stolarz-6408313555112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020300/play-by-play",
-              "observed_at": "2026-12-09T17:22:08Z",
-              "published_at": "2026-12-09T17:22:08Z",
+              "observed_at": "2026-12-09T22:30:12Z",
+              "published_at": "2026-12-09T22:30:12Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:17Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:14Z"
             },
             {
               "type": "goal",
@@ -3468,15 +3468,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020286/ev532.json",
               "highlight_url": "https://nhl.com/video/col-tor-toews-scores-goal-against-sergei-bobrovsky-6408210223112",
               "source": "https://www.nhl.com/news/colorado-avalanche-toronto-maple-leafs-game-recap-november-10-2026",
-              "observed_at": "2026-12-09T17:22:08Z",
-              "published_at": "2026-12-09T17:22:43Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:43Z",
               "goalieTarget": "blocker_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/colorado-avalanche-toronto-maple-leafs-game-recap-november-10-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020286/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478038/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:20Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -3507,11 +3507,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020279/ev586.json",
               "highlight_url": "https://nhl.com/video/njd-tor-meier-scores-goal-against-anthony-stolarz-6408116630112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020279/play-by-play",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:09Z",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:13Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478414/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -3542,14 +3542,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020279/ev880.json",
               "highlight_url": "https://nhl.com/video/njd-tor-hischier-scores-ppg-against-anthony-stolarz-6408117374112",
               "source": "https://www.nhl.com/news/new-jersey-devils-toronto-maple-leafs-game-recap-november-8-2026",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:45Z",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:44Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/new-jersey-devils-toronto-maple-leafs-game-recap-november-8-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020279/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480002/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:22Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -3580,11 +3580,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020176/ev1169.json",
               "highlight_url": "https://nhl.com/video/tor-edm-draisaitl-scores-ppg-against-anthony-stolarz-6407361199112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020176/play-by-play",
-              "observed_at": "2026-12-09T17:22:12Z",
-              "published_at": "2026-12-09T17:22:12Z",
+              "observed_at": "2026-12-09T22:30:15Z",
+              "published_at": "2026-12-09T22:30:15Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477934/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:20Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -3615,11 +3615,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020145/ev78.json",
               "highlight_url": "https://nhl.com/video/tor-cbj-christiansen-scores-goal-against-anthony-stolarz-6407153857112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020145/play-by-play",
-              "observed_at": "2026-12-09T17:22:13Z",
-              "published_at": "2026-12-09T17:22:13Z",
+              "observed_at": "2026-12-09T22:30:16Z",
+              "published_at": "2026-12-09T22:30:16Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481161/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:24Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:18Z"
             },
             {
               "type": "goal",
@@ -3650,15 +3650,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020108/ev930.json",
               "highlight_url": "https://nhl.com/video/buf-tor-gilbert-scores-goal-against-sergei-bobrovsky-6406939592112",
               "source": "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
-              "observed_at": "2026-12-09T17:22:14Z",
-              "published_at": "2026-12-09T17:23:08Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:31:07Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020108/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478502/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -3689,11 +3689,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020108/ev1108.json",
               "highlight_url": "https://nhl.com/video/buf-tor-power-scores-goal-against-sergei-bobrovsky-6406942694112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020108/play-by-play",
-              "observed_at": "2026-12-09T17:22:14Z",
-              "published_at": "2026-12-09T17:22:14Z",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:30:17Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482671/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:19Z"
             },
             {
               "type": "goal",
@@ -3721,14 +3721,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020080/ev647.json",
               "highlight_url": "https://nhl.com/video/tor-col-nelson-scores-goal-against-sergei-bobrovsky-6406624377112",
               "source": "https://www.nhl.com/news/toronto-maple-leafs-colorado-avalanche-game-recap-october-10-2026",
-              "observed_at": "2026-12-09T17:22:16Z",
-              "published_at": "2026-12-09T17:23:13Z",
+              "observed_at": "2026-12-09T22:30:17Z",
+              "published_at": "2026-12-09T22:31:12Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/toronto-maple-leafs-colorado-avalanche-game-recap-october-10-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020080/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475754/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:18Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:15Z"
             }
           ],
           "creation_goals": [
@@ -3761,15 +3761,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020272/ev398.json",
               "highlight_url": "https://nhl.com/video/sjs-dal-robertson-scores-ppg-against-alex-nedeljkovic-6408084422112",
               "source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:47Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:46Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020272/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             }
           ]
         }
@@ -3788,26 +3788,26 @@
       "mode": "projected",
       "confirmed": false,
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2026-12-09T17:23:15Z",
+      "published_at": "2026-12-09T22:31:13Z",
       "identity_source": "https://api-web.nhle.com/v1/roster/LAK/current",
-      "identity_published_at": "2026-12-09T17:23:15Z",
+      "identity_published_at": "2026-12-09T22:31:13Z",
       "projected_units": [
         "EV:F3"
       ],
       "projected_unit": "EV:F3",
       "unit_source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-      "unit_published_at": "2026-12-09T17:23:15Z",
+      "unit_published_at": "2026-12-09T22:31:14Z",
       "unit_source_by_unit": {
         "EV:F3": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
       },
       "unit_published_at_by_unit": {
-        "EV:F3": "2026-12-09T17:23:15Z"
+        "EV:F3": "2026-12-09T22:31:14Z"
       },
       "availability": "UNVERIFIED",
       "availability_source": null,
       "availability_published_at": null,
       "shoots_source": "https://api-web.nhle.com/v1/player/8479675/landing",
-      "shoots_published_at": "2026-12-09T17:23:22Z",
+      "shoots_published_at": "2026-12-09T22:31:17Z",
       "shoots_source_type": "NHL_PLAYER_LANDING",
       "routes": [
         {
@@ -3869,11 +3869,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020474/ev62.json",
               "highlight_url": "https://nhl.com/video/uta-lak-moore-scores-goal-against-karel-vejmelka-6409336198112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020474/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8479675/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:22Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -3903,11 +3903,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020459/ev613.json",
               "highlight_url": "https://nhl.com/video/trevor-moore-with-a-goal-vs-minnesota-wild-6409250191112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020459/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8479675/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:22Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -3938,15 +3938,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020379/ev737.json",
               "highlight_url": "https://nhl.com/video/lak-mtl-moore-scores-goal-against-jakub-dobes-6408794332112",
               "source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
-              "observed_at": "2026-12-09T17:22:06Z",
-              "published_at": "2026-12-09T17:22:31Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:11Z",
+              "published_at": "2026-12-09T22:30:31Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020379/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8479675/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:22Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             }
           ],
           "goalie_goals": [
@@ -3978,17 +3978,17 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020425/ev360.json",
               "highlight_url": "https://nhl.com/video/sjs-col-nelson-scores-goal-against-alex-nedeljkovic-6408997626112",
               "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-recap-november-28-2026",
-              "observed_at": "2026-12-09T17:22:04Z",
-              "published_at": "2026-12-09T17:22:27Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:28Z",
+              "goalieTarget": "glove_side",
               "defensiveBreakdown": "intercepted_pass",
               "finishingAction": "snap",
               "opportunityOrigin": "turnover",
-              "goalieTarget": "glove_side",
               "annotation_source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-recap-november-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020425/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475754/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:18Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:15Z"
             },
             {
               "type": "goal",
@@ -4019,15 +4019,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020272/ev398.json",
               "highlight_url": "https://nhl.com/video/sjs-dal-robertson-scores-ppg-against-alex-nedeljkovic-6408084422112",
               "source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:47Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:46Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020272/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             }
           ],
           "defense_goals": [
@@ -4060,11 +4060,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020451/ev111.json",
               "highlight_url": "https://nhl.com/video/sjs-nyr-miller-scores-goal-against-alex-nedeljkovic-6409239982112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020451/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8476468/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:19Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:15Z"
             },
             {
               "type": "goal",
@@ -4095,11 +4095,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020451/ev545.json",
               "highlight_url": "https://nhl.com/video/sjs-nyr-lafreniere-scores-ppg-against-alex-nedeljkovic-6409242337112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020451/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482109/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:19Z"
             },
             {
               "type": "goal",
@@ -4130,11 +4130,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020451/ev762.json",
               "highlight_url": "https://nhl.com/video/sjs-nyr-cuylle-scores-goal-against-alex-nedeljkovic-6409244413112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020451/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482157/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:19Z"
             },
             {
               "type": "goal",
@@ -4164,11 +4164,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020451/ev773.json",
               "highlight_url": "https://nhl.com/video/william-cuylle-with-a-goal-vs-san-jose-sharks-6409243147112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020451/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482157/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:19Z"
             },
             {
               "type": "goal",
@@ -4198,11 +4198,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020451/ev799.json",
               "highlight_url": "https://nhl.com/video/sjs-nyr-miller-scores-goal-against-yaroslav-askarov-6409243650112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020451/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8476468/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:19Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:15Z"
             },
             {
               "type": "goal",
@@ -4233,11 +4233,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020451/ev909.json",
               "highlight_url": "https://nhl.com/video/sjs-nyr-kartye-scores-ppg-against-yaroslav-askarov-6409246410112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020451/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481789/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:24Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:19Z"
             },
             {
               "type": "goal",
@@ -4268,11 +4268,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020451/ev925.json",
               "highlight_url": "https://nhl.com/video/sjs-nyr-sasson-scores-goal-against-yaroslav-askarov-6409245340112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020451/play-by-play",
-              "observed_at": "2026-12-09T17:22:03Z",
-              "published_at": "2026-12-09T17:22:03Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8484136/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:27Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:21Z"
             },
             {
               "type": "goal",
@@ -4303,11 +4303,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020437/ev672.json",
               "highlight_url": "https://nhl.com/video/sjs-njd-hischier-scores-ppg-against-yaroslav-askarov-6409124565112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020437/play-by-play",
-              "observed_at": "2026-12-09T17:22:04Z",
-              "published_at": "2026-12-09T17:22:04Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:10Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480002/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:22Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -4337,17 +4337,17 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020425/ev360.json",
               "highlight_url": "https://nhl.com/video/sjs-col-nelson-scores-goal-against-alex-nedeljkovic-6408997626112",
               "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-recap-november-28-2026",
-              "observed_at": "2026-12-09T17:22:04Z",
-              "published_at": "2026-12-09T17:22:27Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:28Z",
+              "goalieTarget": "glove_side",
               "defensiveBreakdown": "intercepted_pass",
               "finishingAction": "snap",
               "opportunityOrigin": "turnover",
-              "goalieTarget": "glove_side",
               "annotation_source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-recap-november-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020425/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475754/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:18Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:15Z"
             },
             {
               "type": "goal",
@@ -4378,14 +4378,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020425/ev109.json",
               "highlight_url": "https://nhl.com/video/sjs-col-kelly-scores-goal-against-alex-nedeljkovic-6408999281112",
               "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-recap-november-28-2026",
-              "observed_at": "2026-12-09T17:22:04Z",
-              "published_at": "2026-12-09T17:22:27Z",
+              "observed_at": "2026-12-09T22:30:10Z",
+              "published_at": "2026-12-09T22:30:28Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-recap-november-28-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020425/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480448/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:18Z"
             },
             {
               "type": "goal",
@@ -4416,11 +4416,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020398/ev326.json",
               "highlight_url": "https://nhl.com/video/sjs-ana-gauthier-scores-ppg-against-alex-nedeljkovic-6408905745112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020398/play-by-play",
-              "observed_at": "2026-12-09T17:22:06Z",
-              "published_at": "2026-12-09T17:22:06Z",
+              "observed_at": "2026-12-09T22:30:11Z",
+              "published_at": "2026-12-09T22:30:11Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8483445/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:26Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:20Z"
             },
             {
               "type": "goal",
@@ -4451,11 +4451,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020398/ev986.json",
               "highlight_url": "https://nhl.com/video/sjs-ana-killorn-scores-goal-against-alex-nedeljkovic-6408909655112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020398/play-by-play",
-              "observed_at": "2026-12-09T17:22:06Z",
-              "published_at": "2026-12-09T17:22:06Z",
+              "observed_at": "2026-12-09T22:30:11Z",
+              "published_at": "2026-12-09T22:30:11Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:17Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:14Z"
             },
             {
               "type": "goal",
@@ -4485,11 +4485,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020323/ev723.json",
               "highlight_url": "https://nhl.com/video/sjs-uta-mcbain-scores-goal-against-yaroslav-askarov-6408401792112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020323/play-by-play",
-              "observed_at": "2026-12-09T17:22:08Z",
-              "published_at": "2026-12-09T17:22:08Z",
+              "observed_at": "2026-12-09T22:30:12Z",
+              "published_at": "2026-12-09T22:30:12Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480855/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:18Z"
             },
             {
               "type": "goal",
@@ -4520,14 +4520,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020272/ev152.json",
               "highlight_url": "https://nhl.com/video/sjs-dal-hintz-scores-ppg-against-alex-nedeljkovic-6408083529112",
               "source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:47Z",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:46Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020272/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478449/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:21Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -4557,11 +4557,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020272/ev368.json",
               "highlight_url": "https://nhl.com/video/sjs-dal-benn-scores-goal-against-alex-nedeljkovic-6408084229112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020272/play-by-play",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:09Z",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:13Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:17Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:14Z"
             },
             {
               "type": "goal",
@@ -4592,15 +4592,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020272/ev398.json",
               "highlight_url": "https://nhl.com/video/sjs-dal-robertson-scores-ppg-against-alex-nedeljkovic-6408084422112",
               "source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
-              "observed_at": "2026-12-09T17:22:09Z",
-              "published_at": "2026-12-09T17:22:47Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:13Z",
+              "published_at": "2026-12-09T22:30:46Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-november-7-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020272/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480027/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:23Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             },
             {
               "type": "goal",
@@ -4631,11 +4631,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020249/ev118.json",
               "highlight_url": "https://nhl.com/video/sjs-lak-kempe-scores-goal-against-yaroslav-askarov-6407935879112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020249/play-by-play",
-              "observed_at": "2026-12-09T17:22:10Z",
-              "published_at": "2026-12-09T17:22:10Z",
+              "observed_at": "2026-12-09T22:30:14Z",
+              "published_at": "2026-12-09T22:30:14Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477960/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:20Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -4666,11 +4666,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020249/ev455.json",
               "highlight_url": "https://nhl.com/video/sjs-lak-byfield-scores-ppg-against-yaroslav-askarov-6407938258112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020249/play-by-play",
-              "observed_at": "2026-12-09T17:22:10Z",
-              "published_at": "2026-12-09T17:22:10Z",
+              "observed_at": "2026-12-09T22:30:14Z",
+              "published_at": "2026-12-09T22:30:14Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482124/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:19Z"
             },
             {
               "type": "goal",
@@ -4701,11 +4701,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020249/ev684.json",
               "highlight_url": "https://nhl.com/video/sjs-lak-kempe-scores-ppg-against-yaroslav-askarov-6407939970112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020249/play-by-play",
-              "observed_at": "2026-12-09T17:22:10Z",
-              "published_at": "2026-12-09T17:22:10Z",
+              "observed_at": "2026-12-09T22:30:14Z",
+              "published_at": "2026-12-09T22:30:14Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477960/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:20Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:16Z"
             },
             {
               "type": "goal",
@@ -4736,11 +4736,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020198/ev503.json",
               "highlight_url": "https://nhl.com/video/buf-sjs-zellweger-scores-goal-against-yaroslav-askarov-6407512229112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020198/play-by-play",
-              "observed_at": "2026-12-09T17:22:11Z",
-              "published_at": "2026-12-09T17:22:11Z",
+              "observed_at": "2026-12-09T22:30:15Z",
+              "published_at": "2026-12-09T22:30:15Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482803/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:26Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:20Z"
             },
             {
               "type": "goal",
@@ -4770,11 +4770,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020141/ev495.json",
               "highlight_url": "https://nhl.com/video/sjs-mtl-slafkovsky-scores-goal-against-alex-nedeljkovic-6407158326112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020141/play-by-play",
-              "observed_at": "2026-12-09T17:22:13Z",
-              "published_at": "2026-12-09T17:22:13Z",
+              "observed_at": "2026-12-09T22:30:16Z",
+              "published_at": "2026-12-09T22:30:16Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8483515/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:26Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:20Z"
             }
           ],
           "creation_goals": [
@@ -4807,15 +4807,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020379/ev737.json",
               "highlight_url": "https://nhl.com/video/lak-mtl-moore-scores-goal-against-jakub-dobes-6408794332112",
               "source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
-              "observed_at": "2026-12-09T17:22:06Z",
-              "published_at": "2026-12-09T17:22:31Z",
-              "finishingAction": "snap",
+              "observed_at": "2026-12-09T22:30:11Z",
+              "published_at": "2026-12-09T22:30:31Z",
               "goalieTarget": "glove_side",
+              "finishingAction": "snap",
               "annotation_source": "https://www.nhl.com/news/los-angeles-kings-montreal-canadiens-game-recap-november-23-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020379/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8479675/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T17:23:22Z"
+              "shooterHandednessPublishedAt": "2026-12-09T22:31:17Z"
             }
           ]
         }
@@ -4895,11 +4895,11 @@
     }
   ],
   "evaluated_players": 4,
-  "publishedAt": "2026-12-09T17:23:52.298594+00:00",
-  "as_of": "2026-12-09T17:23:28Z",
-  "run_id": "2026-12-09.projected.faa34d2cca15f95ec6c3fdc2",
-  "source_commit": "0d27b24f4828858ac105a3fb46ad772b89597870",
-  "source_workflow_run_id": "48360627867",
+  "publishedAt": "2026-12-09T22:31:40.661538+00:00",
+  "as_of": "2026-12-09T22:31:22Z",
+  "run_id": "2026-12-09.projected.65847c6866d43876a4651727",
+  "source_commit": "e0a2cde0288d6538a052c029cfba818216608389",
+  "source_workflow_run_id": "48420805056",
   "trigger_event": "schedule",
   "games_covered": 3,
   "games_scheduled": 3
