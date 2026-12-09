@@ -14,29 +14,29 @@
       "mode": "projected",
       "confirmed": false,
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2026-12-09T00:17:22Z",
+      "published_at": "2026-12-09T02:57:12Z",
       "identity_source": "https://api-web.nhle.com/v1/roster/COL/current",
-      "identity_published_at": "2026-12-09T00:17:22Z",
+      "identity_published_at": "2026-12-09T02:57:12Z",
       "projected_units": [
         "EV:F2",
         "PP:PP2"
       ],
       "projected_unit": "EV:F2",
       "unit_source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-      "unit_published_at": "2026-12-09T00:17:22Z",
+      "unit_published_at": "2026-12-09T02:57:13Z",
       "unit_source_by_unit": {
         "PP:PP2": "https://www.rotowire.com/hockey/nhl-lineups.php",
         "EV:F2": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
       },
       "unit_published_at_by_unit": {
-        "PP:PP2": "2026-12-09T00:17:22Z",
-        "EV:F2": "2026-12-09T00:17:22Z"
+        "PP:PP2": "2026-12-09T02:57:12Z",
+        "EV:F2": "2026-12-09T02:57:13Z"
       },
       "availability": "UNVERIFIED",
       "availability_source": null,
       "availability_published_at": null,
       "shoots_source": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-      "shoots_published_at": "2026-12-09T00:17:25Z",
+      "shoots_published_at": "2026-12-09T02:57:17Z",
       "shoots_source_type": "NHL_STATS_REST_SKATER_BIOS",
       "routes": [
         {
@@ -98,15 +98,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020482/ev447.json",
               "highlight_url": "https://nhl.com/video/col-nyi-kadri-scores-goal-against-ilya-sorokin-6409392469112",
               "source": "https://www.nhl.com/news/colorado-avalanche-new-york-islanders-game-recap-december-7-2026",
-              "observed_at": "2026-12-09T00:15:59Z",
-              "published_at": "2026-12-09T00:16:18Z",
-              "goalieTarget": "blocker_side",
+              "observed_at": "2026-12-09T02:55:52Z",
+              "published_at": "2026-12-09T02:56:08Z",
               "finishingAction": "wrist",
+              "goalieTarget": "blocker_side",
               "annotation_source": "https://www.nhl.com/news/colorado-avalanche-new-york-islanders-game-recap-december-7-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020482/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:17Z"
             },
             {
               "type": "goal",
@@ -134,11 +134,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020470/ev1243.json",
               "highlight_url": "https://nhl.com/video/col-nyr-kadri-scores-goal-against-joonas-korpisalo-6409335885112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020470/play-by-play",
-              "observed_at": "2026-12-09T00:15:59Z",
-              "published_at": "2026-12-09T00:15:59Z",
+              "observed_at": "2026-12-09T02:55:53Z",
+              "published_at": "2026-12-09T02:55:53Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:17Z"
             },
             {
               "type": "goal",
@@ -169,11 +169,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020450/ev516.json",
               "highlight_url": "https://nhl.com/video/col-det-kadri-scores-goal-against-daniil-tarasov-6409242778112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020450/play-by-play",
-              "observed_at": "2026-12-09T00:16:00Z",
-              "published_at": "2026-12-09T00:16:00Z",
+              "observed_at": "2026-12-09T02:55:53Z",
+              "published_at": "2026-12-09T02:55:53Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:17Z"
             }
           ],
           "goalie_goals": [
@@ -203,15 +203,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020218/ev524.json",
               "highlight_url": "https://nhl.com/video/stl-det-raymond-scores-goal-against-joel-hofer-6407716031112",
               "source": "https://www.nhl.com/news/st-louis-blues-detroit-red-wings-game-recap-october-31-2026",
-              "observed_at": "2026-12-09T00:16:11Z",
-              "published_at": "2026-12-09T00:16:58Z",
-              "goalieTarget": "blocker_side",
+              "observed_at": "2026-12-09T02:56:00Z",
+              "published_at": "2026-12-09T02:56:47Z",
               "finishingAction": "wrist",
+              "goalieTarget": "blocker_side",
               "annotation_source": "https://www.nhl.com/news/st-louis-blues-detroit-red-wings-game-recap-october-31-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020218/play-by-play",
               "shooterHandedness": "R",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482078/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:31Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:24Z"
             },
             {
               "type": "goal",
@@ -242,15 +242,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020096/ev755.json",
               "highlight_url": "https://nhl.com/video/stl-ott-giroux-scores-goal-against-joel-hofer-6406809659112",
               "source": "https://www.nhl.com/news/st-louis-blues-ottawa-senators-game-recap-october-13-2026",
-              "observed_at": "2026-12-09T00:16:16Z",
-              "published_at": "2026-12-09T00:17:17Z",
-              "goalieTarget": "blocker_side",
+              "observed_at": "2026-12-09T02:56:06Z",
+              "published_at": "2026-12-09T02:57:07Z",
               "finishingAction": "wrist",
+              "goalieTarget": "blocker_side",
               "annotation_source": "https://www.nhl.com/news/st-louis-blues-ottawa-senators-game-recap-october-13-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020096/play-by-play",
               "shooterHandedness": "R",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8473512/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:17Z"
             }
           ],
           "defense_goals": [
@@ -282,11 +282,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020477/ev344.json",
               "highlight_url": "https://nhl.com/video/nsh-stl-josi-scores-ppg-against-jordan-binnington-6409358746112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020477/play-by-play",
-              "observed_at": "2026-12-09T00:15:59Z",
-              "published_at": "2026-12-09T00:15:59Z",
+              "observed_at": "2026-12-09T02:55:52Z",
+              "published_at": "2026-12-09T02:55:52Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8474600/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:17Z"
             },
             {
               "type": "goal",
@@ -317,11 +317,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020477/ev1093.json",
               "highlight_url": "https://nhl.com/video/nsh-stl-josi-scores-goal-against-jordan-binnington-6409363289112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020477/play-by-play",
-              "observed_at": "2026-12-09T00:15:59Z",
-              "published_at": "2026-12-09T00:15:59Z",
+              "observed_at": "2026-12-09T02:55:52Z",
+              "published_at": "2026-12-09T02:55:52Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8474600/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:17Z"
             },
             {
               "type": "goal",
@@ -352,16 +352,16 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020446/ev392.json",
               "highlight_url": "https://nhl.com/video/spencer-stastney-with-a-goal-vs-st-louis-blues-6409186704112",
               "source": "https://www.nhl.com/news/pittsburgh-penguins-st-louis-blues-game-recap-december-2-2026",
-              "observed_at": "2026-12-09T00:16:01Z",
-              "published_at": "2026-12-09T00:16:24Z",
-              "opportunityOrigin": "rush",
-              "defensiveBreakdown": "screen",
+              "observed_at": "2026-12-09T02:55:53Z",
+              "published_at": "2026-12-09T02:56:14Z",
               "finishingAction": "wrist",
+              "defensiveBreakdown": "screen",
+              "opportunityOrigin": "rush",
               "annotation_source": "https://www.nhl.com/news/pittsburgh-penguins-st-louis-blues-game-recap-december-2-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020446/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481056/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:30Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:23Z"
             },
             {
               "type": "goal",
@@ -392,11 +392,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020422/ev58.json",
               "highlight_url": "https://nhl.com/video/wsh-stl-protas-scores-goal-against-jordan-binnington-6408992996112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020422/play-by-play",
-              "observed_at": "2026-12-09T00:16:02Z",
-              "published_at": "2026-12-09T00:16:02Z",
+              "observed_at": "2026-12-09T02:55:54Z",
+              "published_at": "2026-12-09T02:55:54Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8484999/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:35Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:27Z"
             },
             {
               "type": "goal",
@@ -426,11 +426,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020422/ev675.json",
               "highlight_url": "https://nhl.com/video/wsh-stl-beauvillier-scores-goal-against-jordan-binnington-6408994915112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020422/play-by-play",
-              "observed_at": "2026-12-09T00:16:02Z",
-              "published_at": "2026-12-09T00:16:02Z",
+              "observed_at": "2026-12-09T02:55:54Z",
+              "published_at": "2026-12-09T02:55:54Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478463/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:28Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:20Z"
             },
             {
               "type": "goal",
@@ -461,15 +461,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020375/ev636.json",
               "highlight_url": "https://nhl.com/video/edm-stl-draisaitl-scores-goal-against-joel-hofer-6408748084112",
               "source": "https://www.nhl.com/news/edmonton-oilers-st-louis-blues-game-recap-november-22-2026",
-              "observed_at": "2026-12-09T00:16:04Z",
-              "published_at": "2026-12-09T00:16:36Z",
-              "goalieTarget": "glove_side",
+              "observed_at": "2026-12-09T02:55:55Z",
+              "published_at": "2026-12-09T02:56:25Z",
               "finishingAction": "wrist",
+              "goalieTarget": "glove_side",
               "annotation_source": "https://www.nhl.com/news/edmonton-oilers-st-louis-blues-game-recap-november-22-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020375/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477934/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:27Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:19Z"
             },
             {
               "type": "goal",
@@ -500,11 +500,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020375/ev760.json",
               "highlight_url": "https://nhl.com/video/edm-stl-hallander-scores-goal-against-joel-hofer-6408748490112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020375/play-by-play",
-              "observed_at": "2026-12-09T00:16:04Z",
-              "published_at": "2026-12-09T00:16:04Z",
+              "observed_at": "2026-12-09T02:55:55Z",
+              "published_at": "2026-12-09T02:55:55Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480842/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:30Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:22Z"
             },
             {
               "type": "goal",
@@ -535,11 +535,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020368/ev376.json",
               "highlight_url": "https://nhl.com/video/njd-stl-meier-scores-goal-against-jordan-binnington-6408717282112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020368/play-by-play",
-              "observed_at": "2026-12-09T00:16:05Z",
-              "published_at": "2026-12-09T00:16:05Z",
+              "observed_at": "2026-12-09T02:55:56Z",
+              "published_at": "2026-12-09T02:55:56Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8478414/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:28Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:20Z"
             },
             {
               "type": "goal",
@@ -569,15 +569,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020339/ev254.json",
               "highlight_url": "https://nhl.com/video/ana-stl-killorn-scores-goal-against-jordan-binnington-6408524116112",
               "source": "https://www.nhl.com/news/anaheim-ducks-st-louis-blues-game-recap-november-17-2026",
-              "observed_at": "2026-12-09T00:16:06Z",
-              "published_at": "2026-12-09T00:16:42Z",
-              "opportunityOrigin": "turnover",
+              "observed_at": "2026-12-09T02:55:56Z",
+              "published_at": "2026-12-09T02:56:31Z",
               "finishingAction": "wrist",
+              "opportunityOrigin": "turnover",
               "annotation_source": "https://www.nhl.com/news/anaheim-ducks-st-louis-blues-game-recap-november-17-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020339/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:17Z"
             },
             {
               "type": "goal",
@@ -608,11 +608,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020339/ev1035.json",
               "highlight_url": "https://nhl.com/video/ana-stl-gauthier-scores-goal-against-jordan-binnington-6408530053112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020339/play-by-play",
-              "observed_at": "2026-12-09T00:16:06Z",
-              "published_at": "2026-12-09T00:16:06Z",
+              "observed_at": "2026-12-09T02:55:56Z",
+              "published_at": "2026-12-09T02:55:56Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8483445/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:33Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:25Z"
             },
             {
               "type": "goal",
@@ -643,11 +643,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020254/ev145.json",
               "highlight_url": "https://nhl.com/video/stl-njd-hughes-scores-goal-against-jordan-binnington-6407989061112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020254/play-by-play",
-              "observed_at": "2026-12-09T00:16:10Z",
-              "published_at": "2026-12-09T00:16:10Z",
+              "observed_at": "2026-12-09T02:55:58Z",
+              "published_at": "2026-12-09T02:55:58Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482684/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:32Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:25Z"
             },
             {
               "type": "goal",
@@ -678,15 +678,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020254/ev681.json",
               "highlight_url": "https://nhl.com/video/stl-njd-mantha-scores-goal-against-jordan-binnington-6407991146112",
               "source": "https://www.nhl.com/news/st-louis-blues-new-jersey-devils-game-recap-november-5-2026",
-              "observed_at": "2026-12-09T00:16:10Z",
-              "published_at": "2026-12-09T00:16:54Z",
-              "opportunityOrigin": "give_and_go",
+              "observed_at": "2026-12-09T02:55:58Z",
+              "published_at": "2026-12-09T02:56:42Z",
               "finishingAction": "wrist",
+              "opportunityOrigin": "give_and_go",
               "annotation_source": "https://www.nhl.com/news/st-louis-blues-new-jersey-devils-game-recap-november-5-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020254/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477511/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:27Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:19Z"
             },
             {
               "type": "goal",
@@ -717,11 +717,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020254/ev761.json",
               "highlight_url": "https://nhl.com/video/stl-njd-boqvist-scores-goal-against-jordan-binnington-6407993240112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020254/play-by-play",
-              "observed_at": "2026-12-09T00:16:10Z",
-              "published_at": "2026-12-09T00:16:10Z",
+              "observed_at": "2026-12-09T02:55:58Z",
+              "published_at": "2026-12-09T02:55:58Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480003/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:29Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:21Z"
             },
             {
               "type": "goal",
@@ -751,11 +751,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020254/ev1123.json",
               "highlight_url": "https://nhl.com/video/stl-njd-bratt-scores-goal-against-jordan-binnington-6407998530112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020254/play-by-play",
-              "observed_at": "2026-12-09T00:16:10Z",
-              "published_at": "2026-12-09T00:16:10Z",
+              "observed_at": "2026-12-09T02:55:58Z",
+              "published_at": "2026-12-09T02:55:58Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8479407/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:29Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:21Z"
             },
             {
               "type": "goal",
@@ -786,11 +786,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020218/ev785.json",
               "highlight_url": "https://nhl.com/video/stl-det-finnie-scores-ppg-against-joel-hofer-6407718907112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020218/play-by-play",
-              "observed_at": "2026-12-09T00:16:11Z",
-              "published_at": "2026-12-09T00:16:11Z",
+              "observed_at": "2026-12-09T02:56:00Z",
+              "published_at": "2026-12-09T02:56:00Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8484471/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:34Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:26Z"
             },
             {
               "type": "goal",
@@ -821,14 +821,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020175/ev573.json",
               "highlight_url": "https://nhl.com/video/car-stl-kotkaniemi-scores-goal-against-joel-hofer-6407359828112",
               "source": "https://www.nhl.com/news/carolina-hurricanes-st-louis-blues-game-recap-october-24-2026",
-              "observed_at": "2026-12-09T00:16:13Z",
-              "published_at": "2026-12-09T00:17:06Z",
+              "observed_at": "2026-12-09T02:56:03Z",
+              "published_at": "2026-12-09T02:56:54Z",
               "opportunityOrigin": "give_and_go",
               "annotation_source": "https://www.nhl.com/news/carolina-hurricanes-st-louis-blues-game-recap-october-24-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020175/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8480829/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:30Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:22Z"
             },
             {
               "type": "goal",
@@ -859,11 +859,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020175/ev825.json",
               "highlight_url": "https://nhl.com/video/car-stl-ehlers-scores-ppg-against-joel-hofer-6407358997112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020175/play-by-play",
-              "observed_at": "2026-12-09T00:16:13Z",
-              "published_at": "2026-12-09T00:16:13Z",
+              "observed_at": "2026-12-09T02:56:03Z",
+              "published_at": "2026-12-09T02:56:03Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477940/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:27Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:19Z"
             },
             {
               "type": "goal",
@@ -894,14 +894,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020160/ev520.json",
               "highlight_url": "https://nhl.com/video/vgk-stl-howden-scores-goal-against-joel-hofer-6407266888112",
               "source": "https://www.nhl.com/news/vegas-golden-knights-st-louis-blues-game-recap-october-22-2026",
-              "observed_at": "2026-12-09T00:16:14Z",
-              "published_at": "2026-12-09T00:17:08Z",
+              "observed_at": "2026-12-09T02:56:04Z",
+              "published_at": "2026-12-09T02:56:56Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/vegas-golden-knights-st-louis-blues-game-recap-october-22-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020160/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8479353/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:29Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:21Z"
             },
             {
               "type": "goal",
@@ -932,14 +932,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020116/ev277.json",
               "highlight_url": "https://nhl.com/video/stl-min-yurov-scores-goal-against-joel-hofer-6406934269112",
               "source": "https://www.nhl.com/news/st-louis-blues-minnesota-wild-game-recap-october-15-2026",
-              "observed_at": "2026-12-09T00:16:16Z",
-              "published_at": "2026-12-09T00:17:15Z",
+              "observed_at": "2026-12-09T02:56:06Z",
+              "published_at": "2026-12-09T02:57:04Z",
               "opportunityOrigin": "rush",
               "annotation_source": "https://www.nhl.com/news/st-louis-blues-minnesota-wild-game-recap-october-15-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020116/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8483525/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:33Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:26Z"
             },
             {
               "type": "goal",
@@ -970,11 +970,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020116/ev751.json",
               "highlight_url": "https://nhl.com/video/stl-min-boldy-scores-goal-against-joel-hofer-6406941602112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020116/play-by-play",
-              "observed_at": "2026-12-09T00:16:16Z",
-              "published_at": "2026-12-09T00:16:16Z",
+              "observed_at": "2026-12-09T02:56:06Z",
+              "published_at": "2026-12-09T02:56:06Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:17Z"
             },
             {
               "type": "goal",
@@ -1005,11 +1005,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020079/ev435.json",
               "highlight_url": "https://nhl.com/video/cbj-stl-johnson-scores-goal-against-jordan-binnington-6406623416112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020079/play-by-play",
-              "observed_at": "2026-12-09T00:16:17Z",
-              "published_at": "2026-12-09T00:16:17Z",
+              "observed_at": "2026-12-09T02:56:07Z",
+              "published_at": "2026-12-09T02:56:07Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482660/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:32Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:24Z"
             },
             {
               "type": "goal",
@@ -1040,14 +1040,14 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020079/ev939.json",
               "highlight_url": "https://nhl.com/video/cbj-stl-sillinger-scores-goal-against-jordan-binnington-6406625989112",
               "source": "https://www.nhl.com/news/columbus-blue-jackets-st-louis-blues-game-recap-october-10-2026",
-              "observed_at": "2026-12-09T00:16:17Z",
-              "published_at": "2026-12-09T00:17:20Z",
+              "observed_at": "2026-12-09T02:56:07Z",
+              "published_at": "2026-12-09T02:57:10Z",
               "opportunityOrigin": "rebound",
               "annotation_source": "https://www.nhl.com/news/columbus-blue-jackets-st-louis-blues-game-recap-october-10-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020079/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482705/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:32Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:25Z"
             }
           ],
           "creation_goals": [
@@ -1080,15 +1080,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020482/ev447.json",
               "highlight_url": "https://nhl.com/video/col-nyi-kadri-scores-goal-against-ilya-sorokin-6409392469112",
               "source": "https://www.nhl.com/news/colorado-avalanche-new-york-islanders-game-recap-december-7-2026",
-              "observed_at": "2026-12-09T00:15:59Z",
-              "published_at": "2026-12-09T00:16:18Z",
-              "goalieTarget": "blocker_side",
+              "observed_at": "2026-12-09T02:55:52Z",
+              "published_at": "2026-12-09T02:56:08Z",
               "finishingAction": "wrist",
+              "goalieTarget": "blocker_side",
               "annotation_source": "https://www.nhl.com/news/colorado-avalanche-new-york-islanders-game-recap-december-7-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020482/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api.nhle.com/stats/rest/en/skater/bios?cayenneExp=seasonId=20262027&limit=-1&start=0",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:17Z"
             }
           ]
         }
@@ -1107,29 +1107,29 @@
       "mode": "projected",
       "confirmed": false,
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2026-12-09T00:17:22Z",
+      "published_at": "2026-12-09T02:57:12Z",
       "identity_source": "https://api-web.nhle.com/v1/roster/WPG/current",
-      "identity_published_at": "2026-12-09T00:17:22Z",
+      "identity_published_at": "2026-12-09T02:57:12Z",
       "projected_units": [
         "EV:F2",
         "PP:PP1"
       ],
       "projected_unit": "EV:F2",
       "unit_source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-      "unit_published_at": "2026-12-09T00:17:22Z",
+      "unit_published_at": "2026-12-09T02:57:13Z",
       "unit_source_by_unit": {
         "PP:PP1": "https://www.rotowire.com/hockey/nhl-lineups.php",
         "EV:F2": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
       },
       "unit_published_at_by_unit": {
-        "PP:PP1": "2026-12-09T00:17:22Z",
-        "EV:F2": "2026-12-09T00:17:22Z"
+        "PP:PP1": "2026-12-09T02:57:12Z",
+        "EV:F2": "2026-12-09T02:57:13Z"
       },
       "availability": "UNVERIFIED",
       "availability_source": null,
       "availability_published_at": null,
       "shoots_source": "https://api-web.nhle.com/v1/player/8482149/landing",
-      "shoots_published_at": "2026-12-09T00:17:32Z",
+      "shoots_published_at": "2026-12-09T02:57:24Z",
       "shoots_source_type": "NHL_PLAYER_LANDING",
       "routes": [
         {
@@ -1190,15 +1190,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020480/ev409.json",
               "highlight_url": "https://nhl.com/video/wpg-ana-perfetti-scores-ppg-against-lukas-dostal-6409363236112",
               "source": "https://www.nhl.com/news/winnipeg-jets-anaheim-ducks-game-recap-december-6-2026",
-              "observed_at": "2026-12-09T00:15:59Z",
-              "published_at": "2026-12-09T00:16:18Z",
-              "goalieTarget": "glove_side",
+              "observed_at": "2026-12-09T02:55:52Z",
+              "published_at": "2026-12-09T02:56:08Z",
               "finishingAction": "one_timer",
+              "goalieTarget": "glove_side",
               "annotation_source": "https://www.nhl.com/news/winnipeg-jets-anaheim-ducks-game-recap-december-6-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020480/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482149/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:32Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:24Z"
             }
           ],
           "goalie_goals": [
@@ -1230,15 +1230,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020337/ev796.json",
               "highlight_url": "https://nhl.com/video/buf-phi-kulich-scores-goal-against-joseph-woll-6408524530112",
               "source": "https://www.nhl.com/news/buffalo-sabres-philadelphia-flyers-game-recap-november-17-2026",
-              "observed_at": "2026-12-09T00:16:06Z",
-              "published_at": "2026-12-09T00:16:41Z",
-              "goalieTarget": "glove_side",
+              "observed_at": "2026-12-09T02:55:56Z",
+              "published_at": "2026-12-09T02:56:31Z",
               "finishingAction": "one_timer",
+              "goalieTarget": "glove_side",
               "annotation_source": "https://www.nhl.com/news/buffalo-sabres-philadelphia-flyers-game-recap-november-17-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020337/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8483468/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:33Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:25Z"
             }
           ],
           "defense_goals": [
@@ -1270,15 +1270,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020337/ev796.json",
               "highlight_url": "https://nhl.com/video/buf-phi-kulich-scores-goal-against-joseph-woll-6408524530112",
               "source": "https://www.nhl.com/news/buffalo-sabres-philadelphia-flyers-game-recap-november-17-2026",
-              "observed_at": "2026-12-09T00:16:06Z",
-              "published_at": "2026-12-09T00:16:41Z",
-              "goalieTarget": "glove_side",
+              "observed_at": "2026-12-09T02:55:56Z",
+              "published_at": "2026-12-09T02:56:31Z",
               "finishingAction": "one_timer",
+              "goalieTarget": "glove_side",
               "annotation_source": "https://www.nhl.com/news/buffalo-sabres-philadelphia-flyers-game-recap-november-17-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020337/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8483468/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:33Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:25Z"
             }
           ],
           "creation_goals": [
@@ -1311,15 +1311,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020480/ev409.json",
               "highlight_url": "https://nhl.com/video/wpg-ana-perfetti-scores-ppg-against-lukas-dostal-6409363236112",
               "source": "https://www.nhl.com/news/winnipeg-jets-anaheim-ducks-game-recap-december-6-2026",
-              "observed_at": "2026-12-09T00:15:59Z",
-              "published_at": "2026-12-09T00:16:18Z",
-              "goalieTarget": "glove_side",
+              "observed_at": "2026-12-09T02:55:52Z",
+              "published_at": "2026-12-09T02:56:08Z",
               "finishingAction": "one_timer",
+              "goalieTarget": "glove_side",
               "annotation_source": "https://www.nhl.com/news/winnipeg-jets-anaheim-ducks-game-recap-december-6-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020480/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482149/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:32Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:24Z"
             }
           ]
         }
@@ -1338,29 +1338,29 @@
       "mode": "projected",
       "confirmed": false,
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2026-12-09T00:17:22Z",
+      "published_at": "2026-12-09T02:57:12Z",
       "identity_source": "https://api-web.nhle.com/v1/roster/SEA/current",
-      "identity_published_at": "2026-12-09T00:17:22Z",
+      "identity_published_at": "2026-12-09T02:57:12Z",
       "projected_units": [
         "EV:F1",
         "PP:PP1"
       ],
       "projected_unit": "EV:F1",
       "unit_source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-      "unit_published_at": "2026-12-09T00:17:22Z",
+      "unit_published_at": "2026-12-09T02:57:13Z",
       "unit_source_by_unit": {
         "PP:PP1": "https://www.rotowire.com/hockey/nhl-lineups.php",
         "EV:F1": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
       },
       "unit_published_at_by_unit": {
-        "PP:PP1": "2026-12-09T00:17:22Z",
-        "EV:F1": "2026-12-09T00:17:22Z"
+        "PP:PP1": "2026-12-09T02:57:12Z",
+        "EV:F1": "2026-12-09T02:57:13Z"
       },
       "availability": "UNVERIFIED",
       "availability_source": null,
       "availability_published_at": null,
       "shoots_source": "https://api-web.nhle.com/v1/player/8482665/landing",
-      "shoots_published_at": "2026-12-09T00:17:32Z",
+      "shoots_published_at": "2026-12-09T02:57:24Z",
       "shoots_source_type": "NHL_PLAYER_LANDING",
       "routes": [
         {
@@ -1421,15 +1421,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020481/ev158.json",
               "highlight_url": "https://nhl.com/video/buf-sea-beniers-scores-goal-against-ukko-pekka-luukkonen-6409362307112",
               "source": "https://www.nhl.com/news/buffalo-sabres-seattle-kraken-game-recap-december-6-2026",
-              "observed_at": "2026-12-09T00:15:59Z",
-              "published_at": "2026-12-09T00:16:19Z",
-              "goalieTarget": "glove_side",
+              "observed_at": "2026-12-09T02:55:52Z",
+              "published_at": "2026-12-09T02:56:09Z",
               "finishingAction": "slap",
+              "goalieTarget": "glove_side",
               "annotation_source": "https://www.nhl.com/news/buffalo-sabres-seattle-kraken-game-recap-december-6-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020481/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482665/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:32Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:24Z"
             },
             {
               "type": "goal",
@@ -1460,11 +1460,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020321/ev2340272.json",
               "highlight_url": "https://nhl.com/video/sea-car-beniers-scores-goal-against-pyotr-kochetkov-6408383932112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020321/play-by-play",
-              "observed_at": "2026-12-09T00:16:06Z",
-              "published_at": "2026-12-09T00:16:06Z",
+              "observed_at": "2026-12-09T02:55:57Z",
+              "published_at": "2026-12-09T02:55:57Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482665/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:32Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:24Z"
             }
           ],
           "goalie_goals": [
@@ -1497,15 +1497,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020072/ev284.json",
               "highlight_url": "https://nhl.com/video/edm-sjs-ekholm-scores-goal-against-yaroslav-askarov-6406614679112",
               "source": "https://www.nhl.com/news/edmonton-oilers-san-jose-sharks-game-recap-october-10-2026",
-              "observed_at": "2026-12-09T00:16:17Z",
-              "published_at": "2026-12-09T00:17:19Z",
-              "goalieTarget": "glove_side",
+              "observed_at": "2026-12-09T02:56:07Z",
+              "published_at": "2026-12-09T02:57:09Z",
               "finishingAction": "slap",
+              "goalieTarget": "glove_side",
               "annotation_source": "https://www.nhl.com/news/edmonton-oilers-san-jose-sharks-game-recap-october-10-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020072/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475218/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:17Z"
             }
           ],
           "defense_goals": [
@@ -1538,11 +1538,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020451/ev233.json",
               "highlight_url": "https://nhl.com/video/sjs-nyr-pettersson-scores-goal-against-alex-nedeljkovic-6409241756112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020451/play-by-play",
-              "observed_at": "2026-12-09T00:16:00Z",
-              "published_at": "2026-12-09T00:16:00Z",
+              "observed_at": "2026-12-09T02:55:53Z",
+              "published_at": "2026-12-09T02:55:53Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477969/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:28Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:19Z"
             },
             {
               "type": "goal",
@@ -1573,16 +1573,16 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020372/ev130.json",
               "highlight_url": "https://nhl.com/video/sea-sjs-kakko-scores-ppg-against-alex-nedeljkovic-6408724128112",
               "source": "https://www.nhl.com/news/seattle-kraken-san-jose-sharks-game-recap-november-21-2026",
-              "observed_at": "2026-12-09T00:16:05Z",
-              "published_at": "2026-12-09T00:16:39Z",
+              "observed_at": "2026-12-09T02:55:56Z",
+              "published_at": "2026-12-09T02:56:28Z",
+              "finishingAction": "slap",
               "goalieTarget": "blocker_side",
               "opportunityOrigin": "rebound",
-              "finishingAction": "slap",
               "annotation_source": "https://www.nhl.com/news/seattle-kraken-san-jose-sharks-game-recap-november-21-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020372/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482858/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:33Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:25Z"
             },
             {
               "type": "goal",
@@ -1612,11 +1612,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020323/ev335.json",
               "highlight_url": "https://nhl.com/video/sjs-uta-jones-scores-goal-against-yaroslav-askarov-6408400349112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020323/play-by-play",
-              "observed_at": "2026-12-09T00:16:07Z",
-              "published_at": "2026-12-09T00:16:07Z",
+              "observed_at": "2026-12-09T02:55:57Z",
+              "published_at": "2026-12-09T02:55:57Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481708/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:31Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:23Z"
             },
             {
               "type": "goal",
@@ -1647,11 +1647,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020298/ev221.json",
               "highlight_url": "https://nhl.com/video/pit-sjs-girard-scores-goal-against-yaroslav-askarov-6408266340112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020298/play-by-play",
-              "observed_at": "2026-12-09T00:16:08Z",
-              "published_at": "2026-12-09T00:16:08Z",
+              "observed_at": "2026-12-09T02:55:57Z",
+              "published_at": "2026-12-09T02:55:57Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8479398/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:29Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:21Z"
             },
             {
               "type": "goal",
@@ -1682,11 +1682,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020272/ev711.json",
               "highlight_url": "https://nhl.com/video/sjs-dal-harley-scores-ppg-against-alex-nedeljkovic-6408087327112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020272/play-by-play",
-              "observed_at": "2026-12-09T00:16:09Z",
-              "published_at": "2026-12-09T00:16:09Z",
+              "observed_at": "2026-12-09T02:55:58Z",
+              "published_at": "2026-12-09T02:55:58Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8481581/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:31Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:23Z"
             },
             {
               "type": "goal",
@@ -1717,11 +1717,11 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020249/ev414.json",
               "highlight_url": "https://nhl.com/video/sjs-lak-kempe-scores-goal-against-yaroslav-askarov-6407937454112",
               "source": "https://api-web.nhle.com/v1/gamecenter/2026020249/play-by-play",
-              "observed_at": "2026-12-09T00:16:10Z",
-              "published_at": "2026-12-09T00:16:10Z",
+              "observed_at": "2026-12-09T02:55:59Z",
+              "published_at": "2026-12-09T02:55:59Z",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8477960/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:27Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:19Z"
             },
             {
               "type": "goal",
@@ -1752,15 +1752,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020072/ev284.json",
               "highlight_url": "https://nhl.com/video/edm-sjs-ekholm-scores-goal-against-yaroslav-askarov-6406614679112",
               "source": "https://www.nhl.com/news/edmonton-oilers-san-jose-sharks-game-recap-october-10-2026",
-              "observed_at": "2026-12-09T00:16:17Z",
-              "published_at": "2026-12-09T00:17:19Z",
-              "goalieTarget": "glove_side",
+              "observed_at": "2026-12-09T02:56:07Z",
+              "published_at": "2026-12-09T02:57:09Z",
               "finishingAction": "slap",
+              "goalieTarget": "glove_side",
               "annotation_source": "https://www.nhl.com/news/edmonton-oilers-san-jose-sharks-game-recap-october-10-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020072/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8475218/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:25Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:17Z"
             }
           ],
           "creation_goals": [
@@ -1793,15 +1793,15 @@
               "replay_url": "https://wsr.nhle.com/sprites/20262027/2026020481/ev158.json",
               "highlight_url": "https://nhl.com/video/buf-sea-beniers-scores-goal-against-ukko-pekka-luukkonen-6409362307112",
               "source": "https://www.nhl.com/news/buffalo-sabres-seattle-kraken-game-recap-december-6-2026",
-              "observed_at": "2026-12-09T00:15:59Z",
-              "published_at": "2026-12-09T00:16:19Z",
-              "goalieTarget": "glove_side",
+              "observed_at": "2026-12-09T02:55:52Z",
+              "published_at": "2026-12-09T02:56:09Z",
               "finishingAction": "slap",
+              "goalieTarget": "glove_side",
               "annotation_source": "https://www.nhl.com/news/buffalo-sabres-seattle-kraken-game-recap-december-6-2026",
               "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020481/play-by-play",
               "shooterHandedness": "L",
               "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8482665/landing",
-              "shooterHandednessPublishedAt": "2026-12-09T00:17:32Z"
+              "shooterHandednessPublishedAt": "2026-12-09T02:57:24Z"
             }
           ]
         }
@@ -1834,7 +1834,7 @@
       "player": "Devon Toews",
       "team": "COL",
       "opponent": "STL",
-      "status": "G8 SURVIVOR · G9 SUPPORTED"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020495",
@@ -1881,12 +1881,12 @@
     }
   ],
   "evaluated_players": 4,
-  "publishedAt": "2026-12-09T00:17:57.957458+00:00",
-  "as_of": "2026-12-09T00:17:35Z",
-  "run_id": "2026-12-08.projected.05c9672de4d1ba72e27aea73",
-  "source_commit": "e65c3717efbdec12de9e240621068b61b8115691",
-  "source_workflow_run_id": "48194323485",
-  "trigger_event": "push",
+  "publishedAt": "2026-12-09T02:57:50.663376+00:00",
+  "as_of": "2026-12-09T02:57:27Z",
+  "run_id": "2026-12-08.projected.e304374f67fabbe692e47e47",
+  "source_commit": "cfd57d416ab7ed07a4387abd725464bf39550a9f",
+  "source_workflow_run_id": "48216865851",
+  "trigger_event": "schedule",
   "games_covered": 10,
   "games_scheduled": 10
 }
