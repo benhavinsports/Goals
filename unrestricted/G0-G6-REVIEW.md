@@ -1,6 +1,6 @@
 # Unrestricted: G0–G6 evidence review
 
-A pregame review entry point on the test branch. It deliberately stops at G6, emits an empty Core, and is never certified for publication. It does not change the live runner's default, G7/G8/G9/G10, Original, workflows, Pages, or frozen decisions.
+The regular Unrestricted NHL ingestion command on this branch now uses these gates by default and then hands evidence to the unchanged G7–G10. The optional review flag stops at G6 and never issues a Core. Original, workflows, Pages, and saved decisions are outside this change.
 
 1. **G0:** Compare the two named opposing goalies using sourced NHL EDGE saves/shots/goals by shot-origin zone and league percentile. Carry one attacking team and one weakness. This mode does not use raw total goals allowed as a fallback. Behind-net and neutral-zone data remain in the receipt but do not compete as direct shooting lanes. Ties in percentile use sample support, not team strength or scorer popularity.
 2. **G1:** Check the full selected-side roster, projected availability and unique identities. Use official position codes (or official roster group when absent); recognize explicit scratch statuses. A supplemental dated projected roster can be supplied for a recalled skater absent from the general roster feed. Lack of a visible line label is not a cut.
@@ -21,9 +21,7 @@ Run the NHL input collector against a dated official source snapshot and indepen
 Use source-backed historical goal annotations (shooterArchetype, shotOriginZone,
 finishingAction, goalieTarget, zoneBoundary, conditionalGoalieState) only where
 known. The annotation must resolve to a credited NHL game/event, scorer, goalie
-and date, and have a source URL and observation timestamp. Generic play-by-play
-does not publish all these labels; missing qualitative details are visible, not
-inferred from XY or a box-score shot label. A saved ledger with these annotations
+and date, and have a source URL and observation timestamp. The normal collector extracts explicitly documented scoring lanes, finishing behaviors and actions from official NHL recaps when independently matched to a credited goal. Generic play-by-play does not provide all those details; unknowns and conflicting observations are visible, not promoted from coordinates or a box-score shot label. A saved ledger with these annotations
 and observed EDGE receipts can be replayed using:
 
     python unrestricted/run_g0_g10.py ledger.json roster.json YYYY-MM-DD

@@ -47,6 +47,49 @@ BREAKDOWNS = [
     ("beaten_to_net", r"\b(?:beat|beating) (?:(?:one|two|three|[1-3]) )?defenders? to the net\b"),
     ("unpressured", r"\bfailed to pressure\b"),
 ]
+# Only a documented release location is a lane observation. A pass out of a
+# lane, an earlier rebound shot, or a coordinate by itself does not label it.
+LANES = [
+    ("high_slot", r"\b(?:from|in) (?:the )?(?:high slot|top of the slot|upper slot)\b"),
+    ("low_slot", r"\b(?:from|in) (?:the )?(?:low slot|bottom of the slot)\b"),
+    ("r_point", r"\bfrom (?:the )?right point\b"),
+    ("l_point", r"\bfrom (?:the )?left point\b"),
+    ("center_point", r"\bfrom (?:the )?(?:center|middle) (?:of the blue line|point)\b"),
+    ("r_circle", r"\bfrom (?:the )?(?:(?:top|bottom|edge) of (?:the )?)?right (?:face[- ]off )?circle\b"),
+    ("l_circle", r"\bfrom (?:the )?(?:(?:top|bottom|edge) of (?:the )?)?left (?:face[- ]off )?circle\b"),
+    ("crease", r"\b(?:from|in|at) (?:the )?(?:crease|top of the crease|blue paint)\b"),
+    ("r_net_side", r"\b(?:from|at) (?:the )?right (?:side of the net|post)\b"),
+    ("l_net_side", r"\b(?:from|at) (?:the )?left (?:side of the net|post)\b"),
+]
+FINISH_START = re.compile(
+    r"\b(?:one[- ]timed|snapped|wristed|lifted|fired|rifled|wired|ripped|"
+    r"shot|blasted|backhanded|beat|scored|grabbed a rebound and|"
+    r"(?:wrist|snap|slap|backhand) shot|one[- ]timer|tip[- ]in)\b")
+
+
+def reviewed_style(paragraph, action, goal):
+    """Recognize documented behaviors, never an archetype from a release label."""
+    p = paragraph
+    pos = str(goal.get("shooterPosition") or "").upper()
+    if re.search(r"\b(?:rebounded|got to|pounced on|buried|knocked in|put (?:in|home)|collected)\b.{0,35}\brebound\b", p):
+        return "rebound_finisher"
+    if action == "deflection" and pos in {"C", "L", "R", "LW", "RW", "F"} and re.search(r"\b(?:in front|crease|net[- ]front)\b", p):
+        return "net_front_redirector"
+    # Don't give the scorer movement attributed to a named passer in a
+    # subordinate setup clause. Conservative missing labels are reviewable.
+    scorer_action = re.split(r"\b(?:after|following|off a pass from|off a feed from)\b", p, maxsplit=1)[0]
+    carrying = re.search(r"\b(?:carried|skated|drove|cut|stepped|walked|moved|pinched)\b.{0,45}\b(?:into|to|through|between|inside|down from)\b", scorer_action)
+    if carrying:
+        return "mobile_defenseman_stepping_inside" if pos == "D" else "puck_carrying_middle_lane_finisher"
+    if action == "one_timer" and pos == "D" and re.search(r"\b(?:off a pass|off a feed|return pass|one[- ]tim(?:ed|er) a pass)\b", p):
+        return "defenseman_one_timing_return_feed"
+    if re.search(r"\b(?:catch[- ]and[- ]release|scored on the rush with|one[- ]tim(?:ed|er)\b.{0,32}\bon the rush)\b", p):
+        return "rush_catch_and_release_finisher"
+    if re.search(r"\b(?:off a pass|off a feed|following a pass|after taking a pass|one[- ]timed a pass)\b", p) and re.search(r"\b(?:slot|between the dots)\b",p):
+        return "interior_receiver"
+    return None
+
+
 PERIODS = {1:r"(?:of|in) the first(?: period)?\b",
            2:r"(?:of|in) the second(?: period)?\b",
            3:r"(?:of|in) the third(?: period)?\b",
@@ -153,11 +196,30 @@ def extract(html, goals, source, observed_at):
                            "tip-in":"deflection", "deflected":"deflection"}.get(goal.get("officialShotType"))
         if "goalieTarget" in out and not out.get("finishingAction") and official_action:
             out["finishingAction"] = official_action
+        release_clauses = [piece for piece in re.split(r"[.;]|\band (?:then|was)\b", p)
+                           if FINISH_START.search(piece)]
+        lane_hits = {tag for tag, pattern in LANES for piece in release_clauses
+                     if re.search(pattern, piece)}
+        if len(lane_hits) == 1:
+            out["shotOriginZone"] = lane_hits.pop()
+            # Preserve, rather than resolve, a stark origin contradiction:
+            # a nominal high-slot description with coordinates by the crease.
+            xy = goal.get("shot_origin_xy") or []
+            if (out["shotOriginZone"] == "high_slot" and len(xy) == 2
+                    and all(isinstance(v, (int, float)) for v in xy)
+                    and abs(xy[0]) >= 80 and abs(xy[1]) <= 10):
+                out["zoneBoundary"] = True
+        if re.search(r"\b(?:wide[- ]open net|open net after|goalie (?:was )?down|collided with (?:the goalie|[a-z'-]+))\b", p):
+            out["conditionalGoalieState"] = "documented_nonstandard_goalie_position"
+        label = reviewed_style(p, out.get("finishingAction"), goal)
+        if label:
+            out["shooterArchetype"] = label
         # G6/G7 observations don't depend on a G4 goal-mouth description.
         # Retain the explicitly observed event context without guessing a zone
         # or treating an action by itself as a goalie concession route.
         if (("goalieTarget" in out and "finishingAction" in out)
-                or "opportunityOrigin" in out or "defensiveBreakdown" in out):
+                or "opportunityOrigin" in out or "defensiveBreakdown" in out
+                or "shotOriginZone" in out or "shooterArchetype" in out):
             output.append(out)
     return output
 
@@ -193,3 +255,4 @@ def collect_annotations(games, goals, fetch=official_recap, workers=5):
             if error:
                 errors.append(error)
     return annotations, errors
+

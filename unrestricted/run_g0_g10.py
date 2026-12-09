@@ -708,6 +708,8 @@ def run(ledger, roster, date):
                            defense_sample_game_count=(len(set(covered_games)) if covered_games is not None
                                                       else len({eid(e.get("gameId")) for e in defense if e.get("goalieId")})),
                            defense_sample_final_game_ids=covered_games,
+                           defense_sample_lane_annotated=sum(bool(ag.zone(e)) for e in defense if e.get("goalieId")),
+                           defense_sample_action_annotated=sum(bool(ag.route_action(e)) for e in defense if e.get("goalieId")),
                            defensive_support=[{
                                "archetype_action": route_value(route["play"], "action"),
                                "shooter_hand": handedness, "shooter_position_group": pos,

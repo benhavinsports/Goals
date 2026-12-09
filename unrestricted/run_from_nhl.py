@@ -534,6 +534,9 @@ def collect_edge_goalie_zones(games, slate_day, fetch=official_json, observed_at
 
 
 def execute(capture, evidence, mode, input_snapshot_dir=None):
+    # The normal pregame entry point uses the approved G0–G6 alignment.
+    # The optional review flag only changes where the run stops.
+    evidence = dict(evidence, g0_g6_alignment=ag.VERSION)
     ledger, roster = build_ledger(capture, evidence, mode)
     handedness_coverage = collect_handedness(
         roster, ledger["historicalOfficialPbpEvents"], capture["date"]
@@ -583,6 +586,11 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         "credited_goal_count": len(capture["historicalOfficialPbpEvents"]),
         "handedness_coverage": handedness_coverage,
         "annotated_goal_count": sum(1 for g in ledger["historicalOfficialPbpEvents"] if g.get("annotation_source")),
+        "g0_g6_alignment": ledger["g0_g6_alignment"],
+        "dated_goalie_zone_sources": {k: v["source"] for k, v in ledger.get("edge_goalie_zones", {}).items()},
+        "goalie_zone_source_errors": ledger.get("edge_goalie_source_errors", {}),
+        "shot_origin_annotated_goals": sum(bool(ag.zone(g)) for g in ledger["historicalOfficialPbpEvents"]),
+        "archetype_annotated_goals": sum(bool(g.get("shooterArchetype")) for g in ledger["historicalOfficialPbpEvents"]),
         "recap_errors": capture.get("recap_errors", []),
         "projected_lineup_errors": capture.get("projected_lineup_errors", []),
         "sourced_game_lineups": sum(not g.get("schedule_only") for g in ledger["games"]),
@@ -632,11 +640,14 @@ def main():
         capture["projected_lineup_errors"]=evidence.get("source_snapshot_issues",[])
         capture["projected_lineup_source"]="ORIGINAL_FROZEN_OFFICIAL_SOURCE_SNAPSHOT"
         capture["observed_at"]=utc_now()
-    elif args.mode == "projected" and not args.evidence:
+    elif args.mode == "projected" and not (evidence.get("games") and evidence.get("roster")):
+        if evidence and (evidence.get("date") != args.slate_date or evidence.get("mode") != args.mode):
+            raise ValueError("supplemental annotations must match the requested date and stage")
         games, roster, issues = projected_games(capture, whole_slate=True)
         capture["projected_lineup_errors"] = issues
         capture["observed_at"] = utc_now()
-        evidence = {"date":args.slate_date,"mode":args.mode,"games":games,"roster":roster,"whole_slate":True}
+        evidence = dict(evidence, date=args.slate_date, mode=args.mode, games=games, roster=roster,
+                        whole_slate=True)
     if args.review_g0_g6:
         evidence["g0_g6_alignment"] = ag.VERSION
         evidence["stop_after_g6"] = True
