@@ -4,8 +4,10 @@ from collections import Counter, defaultdict
 import json
 
 try:
+    from . import alignment_g0_g6 as ag
     from .unrestricted_blender import current_routes, route_value, utc_instant
 except ImportError:  # direct CLI
+    import alignment_g0_g6 as ag
     from unrestricted_blender import current_routes, route_value, utc_instant
 
 GATES = ("Target selection", "Eligible population", "Shooter archetype", "Handedness",
@@ -310,6 +312,7 @@ def run(ledger, roster, date):
     as_of = utc_instant(ledger.get("as_of"))
     games = ledger.get("games", [])
     mode = ledger.get("mode")
+    aligned_walkthrough = ledger.get("g0_g6_alignment") == ag.VERSION
     contenders = []
     expected_games = []
     complete_game_ids = set()
@@ -350,23 +353,38 @@ def run(ledger, roster, date):
                 continue
             profiles = goalie_profiles_by_attack_side(game, goal_events)
             opponent_vulnerability = opponent_vulnerability_by_attack_side(game, goal_events)
-            selected_side = select_attack_side(profiles, opponent_vulnerability)
-            selection_basis = attack_side_selection_basis(
-                profiles, opponent_vulnerability, selected_side
-            )
+            chosen_zone = None
+            edge = {}
+            if aligned_walkthrough:
+                goalie_rows = ledger.get("edge_goalie_zones", {})
+                for side, other in (("home", "away"), ("away", "home")):
+                    goalie_id = eid(game[f"{other}_goalie"])
+                    data = goalie_rows.get(goalie_id, {})
+                    if receipt(data, as_of) and utc_instant(data["published_at"]) < cutoff:
+                        edge[side] = data
+                selected_side, chosen_zone = ag.select_edge_zone(edge)
+                selection_basis = "NHL EDGE save percentages by shot-origin zone and tracked samples"
+            else:
+                selected_side = select_attack_side(profiles, opponent_vulnerability)
+                selection_basis = attack_side_selection_basis(
+                    profiles, opponent_vulnerability, selected_side
+                )
             record(0, game_id=gid,
                    attacking_sides=[selected_side] if selected_side else [],
                    attacking_side=selected_side,
                    target_goalie=game.get("away_goalie" if selected_side == "home" else "home_goalie")
                        if selected_side else None,
-                   selection_basis=selection_basis,
+                   selection_basis=selection_basis, selected_shot_origin_zone=chosen_zone,
+                   goalie_zone_receipts=edge,
                    route_tie_is_terminal=False,
                    opponent_vulnerability=opponent_vulnerability,
                    no_team_defense_comparison_at_G0=True,
                    source=game["source"],
                    goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
             if selected_side is None:
-                issue(0, "additional source-backed goalie-only weakness comparison required after credited-goal and concession-route review",
+                issue(0, ("dated NHL EDGE goalie-zone receipts or separation still needed"
+                          if aligned_walkthrough else
+                          "additional source-backed goalie-only weakness comparison required after credited-goal and concession-route review"),
                       game_id=gid)
             for selected in ((selected_side,) if selected_side else ()):
                 other = "home" if selected == "away" else "away"
@@ -379,13 +397,17 @@ def run(ledger, roster, date):
                 roster_ids = {eid(p.get("player_id")) for p in roster_for_side}
                 verified_roster = [p for p in roster_for_side if eid(p.get("player_id"))
                                    and p.get("player") and p.get("mode") == mode
+                                   and (not aligned_walkthrough or ag.group(p.get("position")) is not None)
                                    and (mode != "confirmed" or p.get("confirmed") is True)
                                    and receipt(p, as_of) and eid(p.get("goalie")) == goalie
                                    and roster_keys[(gid, team, eid(p["player_id"]))] == 1]
                 observed = {eid(p["player_id"]) for p in verified_roster}
                 complete = bool(expected) and len(set(expected)) == len(expected) and (
                     set(expected) == observed == roster_ids)
-                record(1, game_id=gid, team=team, eligible_player_ids=sorted(observed), complete=complete)
+                record(1, game_id=gid, team=team, eligible_player_ids=sorted(observed),
+                       eligible_players=[{"id": eid(p["player_id"]), "name": p["player"],
+                                          "position": p.get("position")} for p in verified_roster],
+                       complete=complete)
                 if not complete:
                     issue(1, "eligible skater census mismatch; the full G0-selected attacking pool is incomplete", game_id=gid)
                 # Compare every verified skater on the G0-selected attacking side,
@@ -398,7 +420,8 @@ def run(ledger, roster, date):
                     and a.get("mode") == mode and utc_instant(a.get("start_utc")) == cutoff],
                     deployments=[a for a in ledger.get("deployments", []) if a.get("mode") == mode])
                 projections = current_routes(filtered, eligible, date)
-                conceded = [e for e in goal_events if eid(e.get("goalieId")) == goalie]
+                conceded = [e for e in goal_events if eid(e.get("goalieId")) == goalie
+                            and (not aligned_walkthrough or ag.zone(e) == chosen_zone)]
                 defense = [e for e in goal_events if eid(e.get("againstTeamId")) == opponent]
                 event_by_id = {goal_id(e): e for e in goal_events}
 
@@ -415,11 +438,16 @@ def run(ledger, roster, date):
                 for p in eligible:
                     pid = p["player_id"]
                     identity = dict(game_id=gid, player_id=pid)
+                    pos = ag.group(p.get("position"))
                     own = [e for e in goal_events if eid(e.get("shooterId")) == pid]
 
                     # G2 — the player's own shooter archetype. This is independent
                     # of tonight's goalie; opponent matching belongs to G4.
-                    own_actions = sorted({signature(e)[0] for e in own if signature(e)[0]})
+                    tagged, in_lane = (ag.player_archetype_events(own, chosen_zone)
+                                       if aligned_walkthrough else ([], []))
+                    own_actions = (sorted({ag.route_action(e) for e in in_lane if ag.route_action(e)})
+                                   if aligned_walkthrough else
+                                   sorted({signature(e)[0] for e in own if signature(e)[0]}))
                     archetype = {
                         "credited_goal_ids": [list(goal_id(e)) for e in own],
                         "finishing_actions": own_actions,
@@ -430,8 +458,18 @@ def run(ledger, roster, date):
                                               if route_value(e, "goalZone")}),
                         "status": "documented" if own_actions else "no_documented_shooter_archetype",
                     }
-                    g2_pass = bool(own_actions)
-                    record(2, **identity, decision="PASS" if g2_pass else "ELIMINATED",
+                    g2_pass = bool(in_lane) if aligned_walkthrough else bool(own_actions)
+                    g2_decision = "PASS" if g2_pass else "ELIMINATED"
+                    if aligned_walkthrough:
+                        g2_decision = ("PASS" if g2_pass else
+                                       "ELIMINATED" if tagged and all(ag.zone(e) for e in tagged)
+                                       else "PENDING")
+                        archetype.update(status="documented" if tagged else "no_documented_shooter_archetype",
+                                         labels=sorted({ag.norm(e["shooterArchetype"]) for e in tagged}),
+                                         tagged_goal_ids=[list(goal_id(e)) for e in tagged],
+                                         qualifying_lane_goal_ids=[list(goal_id(e)) for e in in_lane],
+                                         target_shot_origin_zone=chosen_zone)
+                    record(2, **identity, decision=g2_decision,
                            advanced=g2_pass, shooter_archetype=archetype,
                            independent_of_target_goalie=True)
                     if not g2_pass:
@@ -455,9 +493,17 @@ def run(ledger, roster, date):
                     concession_hands = [(e, sourced_goal_hand(e)) for e in conceded]
                     concession_hand_counts = Counter(h for _, h in concession_hands if h)
                     conceded_handedness = sorted(concession_hand_counts)
-                    hand_matches = [e for e, hand in concession_hands if hand == handedness]
+                    hand_matches = [e for e, hand in concession_hands if hand == handedness
+                                    and (not aligned_walkthrough or ag.group(e.get("shooterPosition")) == pos)]
                     handedness_supported = bool(hand_matches)
-                    incomplete_hand_sample = not conceded or any(h is None for _, h in concession_hands)
+                    hand_profiles, unclassified = (ag.profile_counts(conceded, sourced_goal_hand)
+                                                   if aligned_walkthrough else ({}, []))
+                    official_zone_goals = (edge.get(selected, {}).get("zones", {}).get(chosen_zone, {})
+                                           .get("goals")) if aligned_walkthrough else None
+                    incomplete_hand_sample = (not conceded or any(h is None for _, h in concession_hands)
+                                              or bool(unclassified)
+                                              or (official_zone_goals is not None
+                                                  and len({goal_id(e) for e in conceded}) < official_zone_goals))
                     hand_decision = ("PASS" if handedness_supported else
                                      "PENDING" if incomplete_hand_sample else "ELIMINATED")
                     record(3, **identity, decision=hand_decision,
@@ -466,6 +512,10 @@ def run(ledger, roster, date):
                            player_goal_handedness=sorted({h for e in own if (h := sourced_goal_hand(e))}),
                            opposing_goalie_concession_handedness=conceded_handedness,
                            target_goalie_credited_goals_by_hand=dict(concession_hand_counts),
+                           target_goalie_credited_goals_by_hand_and_position=hand_profiles,
+                           shooter_position_group=pos, unclassified_event_ids=unclassified,
+                           boundary_event_ids=[list(goal_id(e)) for e in conceded if e.get("zoneBoundary")],
+                           edge_credited_goals_in_selected_zone=official_zone_goals,
                            matching_concession_event_ids=[list(goal_id(e)) for e in hand_matches],
                            handedness_decision_basis="independent goalie concession from the shooter's hand; no count veto",
                            hand_matches_target_goalie_concession=handedness_supported)
@@ -489,20 +539,60 @@ def run(ledger, roster, date):
                                              if signature(e)[0] == action]}
                         for action, target in goalie_routes if action in own_actions
                     ]
-                    if not goalie_routes:
+                    g4_flags = []
+                    if aligned_walkthrough:
+                        clean = [e for e in hand_matches if not e.get("zoneBoundary")
+                                 and not e.get("conditionalGoalieState")]
+                        qualified = [(ag.route_action(e), ag.target(e)) for e in clean]
+                        goalie_routes = sorted({(a, t) for a, t in qualified if a and t})
+                        aligned_mechanisms = []
+                        for action, target in goalie_routes:
+                            exact_scorer = [e for e in in_lane if ag.route_action(e) == action
+                                            and ag.target(e) == target]
+                            if exact_scorer:
+                                aligned_mechanisms.append({
+                                    "action":action, "target":target, "alignment":"exact_action_and_target",
+                                    "goalie_goal_ids":[list(goal_id(e)) for e in clean
+                                                       if (ag.route_action(e), ag.target(e)) == (action, target)],
+                                    "scorer_goal_ids":[list(goal_id(e)) for e in exact_scorer],
+                                })
+                        for e in in_lane:
+                            action = ag.route_action(e)
+                            similar = [x for x in hand_matches if action and ag.route_action(x) == action]
+                            if similar and not any(m["action"] == action for m in aligned_mechanisms):
+                                flag = {"action":action, "scorer_goal_id":list(goal_id(e)),
+                                        "candidate_target":ag.target(e) or None,
+                                        "clean_goalie_event_ids":[list(goal_id(x)) for x in similar if x in clean],
+                                        "conditional_goalie_event_ids":[list(goal_id(x)) for x in similar if x not in clean]}
+                                if flag not in g4_flags:
+                                    g4_flags.append(flag)
+                        boundary_own = [e for e in tagged if ag.zone(e) == chosen_zone and e.get("zoneBoundary")
+                                        and any(ag.route_action(x) == ag.route_action(e)
+                                                for x in hand_matches if ag.route_action(x))]
+                        if not aligned_mechanisms and not g4_flags and (not goalie_routes or boundary_own):
+                            record(4, **identity, decision="PENDING", advanced=False, player_actions=own_actions,
+                                   target_goalie_concessions=goalie_routes,
+                                   disputed_own_event_ids=[list(goal_id(e)) for e in boundary_own],
+                                   reason="document the selected lane's finishing actions and net-entry evidence")
+                            issue(4, "direct goalie action and net-entry match not yet documented", blocking=False,
+                                  player_id=pid, game_id=gid)
+                            continue
+                    if not goalie_routes and not aligned_walkthrough:
                         record(4, **identity, decision="PENDING", advanced=False,
                                reason="target-goalie finishing-action/net-entry concessions not documented")
                         issue(4, "target-goalie finishing-mechanism evidence must be collected",
                               player_id=pid, game_id=gid, goalie_id=goalie)
                         continue
-                    g4_pass = bool(aligned_mechanisms)
-                    record(4, **identity, decision="PASS" if g4_pass else "ELIMINATED",
+                    g4_pass = bool(aligned_mechanisms or g4_flags)
+                    g4_status = ("PASS" if aligned_mechanisms else
+                                 "CARRY_FLAGGED" if g4_flags else "ELIMINATED")
+                    record(4, **identity, decision=g4_status,
                            advanced=g4_pass, player_actions=own_actions,
                            target_goalie_concessions=[
                                {"action": action, "target": target}
                                for action, target in goalie_routes
                            ],
-                           aligned_mechanisms=aligned_mechanisms,
+                           aligned_mechanisms=aligned_mechanisms, route_flags=g4_flags,
                            no_head_to_head_requirement=True)
                     if not g4_pass:
                         continue
@@ -518,6 +608,23 @@ def run(ledger, roster, date):
                         target = route_value(play, "goalie_target")
                         if not play.get("unit"):
                             continue
+                        if aligned_walkthrough:
+                            source_ref = play.get("historical_goal_reference") or {}
+                            event = event_by_id.get((eid(source_ref.get("gameId")), eid(source_ref.get("eventId"))))
+                            if ag.norm(play.get("shot_origin_zone")) != chosen_zone or not event:
+                                continue
+                            if eid(event.get("shooterId")) != pid or goal_id(event) not in {goal_id(e) for e in in_lane}:
+                                continue
+                            if ag.strength(event.get("strength")) != play.get("unit_kind"):
+                                continue
+                            aligned_targets = sorted(t for a, t in aligned_keys if a == action)
+                            for aligned_target in aligned_targets:
+                                access_routes.append(dict(route, play=dict(play,
+                                    historical_net_entry_target=target or None, goalie_target=aligned_target),
+                                    walkthrough_direct_match=True))
+                            if not aligned_targets and any(f["action"] == action for f in g4_flags):
+                                access_routes.append(dict(route, walkthrough_direct_match=False))
+                            continue
                         if play.get("role_projection_method") == (
                             "HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT"
                         ):
@@ -532,7 +639,10 @@ def run(ledger, roster, date):
                         elif (action, target) in aligned_keys:
                             access_routes.append(route)
                     g5_pass = bool(access_routes)
-                    record(5, **identity, decision="PASS" if g5_pass else "ELIMINATED",
+                    g5_status = ("CARRY_FLAGGED" if aligned_walkthrough and g5_pass
+                                 and not any(r.get("walkthrough_direct_match") for r in access_routes)
+                                 else "PASS" if g5_pass else "ELIMINATED")
+                    record(5, **identity, decision=g5_status,
                            advanced=g5_pass, entering_routes=len(player_routes),
                            advancing_routes=len(access_routes),
                            current_access=[{
@@ -559,10 +669,19 @@ def run(ledger, roster, date):
                     incomplete_routes = []
                     for route in access_routes:
                         action = route_value(route["play"], "action")
-                        defense_fit = [
-                            e for e, event_action, event_hand in defense_rows
-                            if event_action == action and event_hand == handedness
-                        ]
+                        if aligned_walkthrough:
+                            matches = ag.exact_defense_rows(
+                                defense, selected_zone=chosen_zone, action=action,
+                                hand=handedness, pos=pos, sourced_hand=sourced_goal_hand)
+                            route = dict(route, walkthrough_defense=ag.defense_summary(matches))
+                            defense_fit = [e for e in matches if not e.get("zoneBoundary")]
+                            if not defense_fit:
+                                incomplete_routes.append(action)
+                        else:
+                            defense_fit = [
+                                e for e, event_action, event_hand in defense_rows
+                                if event_action == action and event_hand == handedness
+                            ]
                         if defense_fit:
                             defense_routes.append((route, defense_fit))
                             continue
@@ -576,20 +695,38 @@ def run(ledger, roster, date):
                         ):
                             incomplete_routes.append(action)
                     g6_pass = bool(defense_routes)
-                    g6_decision = ("PASS" if g6_pass else
+                    g6_decision = ("CARRY_FLAGGED" if aligned_walkthrough and g6_pass
+                                   and not any(r.get("walkthrough_direct_match") for r, _ in defense_routes)
+                                   else "PASS" if g6_pass else
                                    "PENDING" if incomplete_routes else "ELIMINATED")
+                    covered_games = (ledger.get("historical_coverage") or {}).get(opponent)
                     record(6, **identity, decision=g6_decision,
                            advanced=g6_pass, entering_routes=len(access_routes),
                            advancing_routes=len(defense_routes),
                            opponent=opponent, pending_actions=sorted(set(incomplete_routes)),
+                           defense_sample_goal_count=len({goal_id(e) for e in defense if e.get("goalieId")}),
+                           defense_sample_game_count=(len(set(covered_games)) if covered_games is not None
+                                                      else len({eid(e.get("gameId")) for e in defense if e.get("goalieId")})),
+                           defense_sample_final_game_ids=covered_games,
                            defensive_support=[{
                                "archetype_action": route_value(route["play"], "action"),
-                               "shooter_hand": handedness,
+                               "shooter_hand": handedness, "shooter_position_group": pos,
+                               "shot_origin_zone": chosen_zone,
+                               "credited_concession_counts": route.get("walkthrough_defense"),
+                               "direct_goalie_match": route.get("walkthrough_direct_match"),
+                               "current_unit":route["play"].get("unit"),
                                "goal_event_ids": [list(goal_id(e)) for e in witnesses],
                                "sources": sorted({e["source"] for e in witnesses}),
                            } for route, witnesses in defense_routes])
-                    if not g6_pass:
+                    if not g6_pass or ledger.get("stop_after_g6") is True:
                         continue
+                    if aligned_walkthrough:
+                        # Keep conditional G4 routes visible in G5/G6 without
+                        # promoting them into unchanged downstream selection.
+                        defense_routes = [(r, e) for r, e in defense_routes
+                                          if r.get("walkthrough_direct_match")]
+                        if not defense_routes:
+                            continue
 
                     # G7 — trace the exact setup-to-finisher event. A credited
                     # assist is evidence of creation, not a current-teammate requirement;
@@ -715,6 +852,26 @@ def run(ledger, roster, date):
                     complete_game_ids.add(gid)
                 if complete:
                     complete_game_ids.add(gid)
+
+    if ledger.get("stop_after_g6") is True:
+        progression = {
+            f"G{i}": {
+                "entered": len(trace[f"G{i}"]["records"]),
+                "passed": sum(r.get("decision") == "PASS" for r in trace[f"G{i}"]["records"]),
+                "carried_with_flags": sum(r.get("decision") == "CARRY_FLAGGED" for r in trace[f"G{i}"]["records"]),
+                "eliminated": sum(r.get("decision") == "ELIMINATED" for r in trace[f"G{i}"]["records"]),
+                "pending": sum(r.get("decision") == "PENDING" for r in trace[f"G{i}"]["records"]),
+            } for i in range(2, 7)
+        }
+        return {
+            "date": date, "slate_date": date, "mode": mode, "stage": mode,
+            "engine": "unrestricted-g0-g6-review", "as_of": ledger.get("as_of"),
+            "gate_trace": {k: trace[k] for k in ("G0", "G1", "G2", "G3", "G4", "G5", "G6")},
+            "gate_progression": progression, "core": [], "certified": False,
+            "selection_status": "review_stopped_at_g6",
+            "evidence_gaps": missing, "blocking_errors": blocking_errors,
+            "edge_goalie_source_errors": ledger.get("edge_goalie_source_errors", {}),
+        }
 
     # G9 is one collective interpretation of the complete, eligible candidate pool.
     # Evidence dimensions remain separate: an unknown handedness, defensive route,
@@ -879,3 +1036,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

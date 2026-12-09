@@ -77,6 +77,8 @@ def normalize_goals(payload, game_id, game_day, observed, source):
     results = []
     player_names = {r.get("playerId"): (r.get("lastName") or {}).get("default")
                     for r in payload.get("rosterSpots", [])}
+    player_positions = {r.get("playerId"): r.get("positionCode")
+                        for r in payload.get("rosterSpots", [])}
     seen = set()
     for play in payload["plays"]:
         period = play.get("periodDescriptor", {})
@@ -94,10 +96,17 @@ def normalize_goals(payload, game_id, game_day, observed, source):
         # Never infer an empty net merely because an event has no goalie ID.
         opposing_goalie_digit = situation[-1 if team == away["id"] else 0] if len(situation) == 4 else ""
         empty = opposing_goalie_digit == "0" or d.get("emptyNet") is True
+        strength = None
+        if isinstance(situation,str) and len(situation) == 4 and situation.isascii() and situation.isdigit():
+            attacking, defending = ((int(situation[1]), int(situation[2])) if team == away["id"]
+                                    else (int(situation[2]), int(situation[1])))
+            strength = ("EV" if attacking == defending else "PP" if attacking > defending else "SH")
         row = {
             "type": "goal", "credited": True, "gameId": str(game_id), "eventId": event_id,
             "date": game_day, "shooterId": scorer, "ownerTeamId": team,
             "scorer_last_name": player_names.get(scorer),
+            "shooterPosition": player_positions.get(scorer),
+            "strength": strength, "situation_code": situation,
             "againstTeamId": opponent[team]["abbrev"], "againstOfficialTeamId": opponent[team]["id"],
             "goalieId": None if empty else goalie, "emptyNet": empty if (empty or goalie) else None,
             "assist1PlayerId": d.get("assist1PlayerId"), "assist2PlayerId": d.get("assist2PlayerId"),
@@ -171,6 +180,7 @@ def collect(slate_day, lookback, workers=5, fetch=official_json, recaps=False):
         "historical_goal_annotations": annotations, "recap_errors": recap_errors,
         "scheduled_game_ids": [g["game_id"] for g in today],
         "historicalOfficialPbpEvents": goals,
+        "historicalFinalSchedule": final,
         "lookback_days": lookback, "final_games_requested": len(final), "collection_errors": failures,
         "missing_from_source": ["confirmed/projected active skaters", "starting-goalie verification",
                                 "current deployment", "creation and defensive annotations", "net-entry evidence"],
@@ -195,4 +205,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

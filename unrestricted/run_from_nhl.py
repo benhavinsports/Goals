@@ -18,12 +18,15 @@ from concurrent.futures import ThreadPoolExecutor
 if __package__:
     from .nhl_official_inputs import NHL, collect, utc_now, official_json
     from .nhl_projected_lineups import projected_games
+    from . import alignment_g0_g6 as ag
 else:
     from nhl_official_inputs import NHL, collect, utc_now, official_json
     from nhl_projected_lineups import projected_games
+    import alignment_g0_g6 as ag
 
 ANNOTATIONS = {
     "finishingAction", "goalieTarget", "opportunityOrigin", "defensiveBreakdown", "delivery",
+    "shooterArchetype", "shotOriginZone", "zoneBoundary", "conditionalGoalieState",
 }
 
 
@@ -91,9 +94,20 @@ def build_ledger(capture, evidence, mode):
             # Use the latest time when BOTH inputs were available to this runner.
             goal["published_at"] = max((raw["observed_at"], annotation["published_at"]), key=instant)
         goals.append(goal)
+    failed_ids = {str(x.get("game_id")) for x in capture.get("collection_errors", [])
+                  if x.get("kind") == "play_by_play"}
+    history_by_team = {}
+    for game in capture.get("historicalFinalSchedule", []):
+        if str(game.get("game_id")) not in failed_ids:
+            for team in (game.get("home_team"), game.get("away_team")):
+                if team:
+                    history_by_team.setdefault(team, []).append(str(game["game_id"]))
     ledger = {
         "as_of": capture["observed_at"], "mode": mode,
         "whole_slate": evidence.get("whole_slate") is True,
+        "g0_g6_alignment": evidence.get("g0_g6_alignment"),
+        "stop_after_g6": evidence.get("stop_after_g6") is True,
+        "historical_coverage": history_by_team,
         "slate": {"game_ids": list(games_by_id), "date": slate_day,
                   "source": f"{NHL}/score/{slate_day}", "published_at": capture["observed_at"]},
         "games": [supported_games.get(k, dict(v, mode=mode, published_at=v["observed_at"],
@@ -409,7 +423,8 @@ def derive_projected_route_inputs(ledger, roster):
             continue
         if (goal.get("type")!="goal" or goal.get("credited") is not True
                 or goal.get("emptyNet") is True or not goal.get("goalieId")
-                or not goal.get("finishingAction") or not goal.get("goalieTarget")):
+                 or not goal.get("finishingAction")
+                 or (not goal.get("goalieTarget") and ledger.get("g0_g6_alignment") != ag.VERSION)):
             continue
         scorer_id=str(goal.get("shooterId") or "")
         if not scorer_id:
@@ -472,7 +487,8 @@ def derive_projected_route_inputs(ledger, roster):
                         "start_utc":game["start_utc"],"date":slate_day,
                         "mode":"projected","confirmed":False,
                         "finishing_role":"finisher","action":goal["finishingAction"],
-                        "goalie_target":goal["goalieTarget"],
+                        "goalie_target":goal.get("goalieTarget"),
+                        "shot_origin_zone":ag.zone(goal),
                         "shooting_orientation":None,
                         "creation":goal.get("delivery"),
                         "opportunity_origin":goal.get("opportunityOrigin"),
@@ -483,11 +499,38 @@ def derive_projected_route_inputs(ledger, roster):
                         "historical_goalie_id":str(goal.get("goalieId") or ""),
                         "setup_role":"setup" if setup_ids else None,
                         "setup_player_ids":sorted(set(setup_ids)),
-                        "unit_kind":"PP" if unit.startswith("PP:") else "EV",
+                        "unit_kind":("PP" if unit.startswith("PP:") else
+                                     "SH" if unit.startswith("PK:") else "EV"),
                         "role_projection_method":"HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT",
                         "not_current_role_confirmation":True,
                     })
     return opportunities,deployments
+
+
+def collect_edge_goalie_zones(games, slate_day, fetch=official_json, observed_at=utc_now):
+    day = date.fromisoformat(slate_day)
+    season_start = day.year if day.month >= 9 else day.year - 1
+    season = str(season_start) + str(season_start + 1)
+    ids = sorted({str(g[k]) for g in games for k in ("home_goalie", "away_goalie")
+                  if g.get(k) and str(g[k]).isdigit()})
+    rows, failures = {}, {}
+    def load(gid):
+        url = f"{NHL}/edge/goalie-shot-location-detail/{gid}/{season}/2"
+        try:
+            zones = ag.source_area_rows(fetch(url))
+            if not zones:
+                raise ValueError("no complete shot-origin zone measurements")
+            return gid, {"zones": zones, "source": url, "published_at": observed_at()}, None
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            return gid, None, str(e)
+
+    with ThreadPoolExecutor(max_workers=max(1, min(len(ids), 6))) as pool:
+        for gid, row, error in pool.map(load, ids):
+            if row:
+                rows[gid] = row
+            else:
+                failures[gid] = error
+    return rows, failures
 
 
 def execute(capture, evidence, mode, input_snapshot_dir=None):
@@ -498,6 +541,13 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     if handedness_coverage.get("observed_at"):
         capture["observed_at"] = handedness_coverage["observed_at"]
         ledger["as_of"] = handedness_coverage["observed_at"]
+    if ledger.get("g0_g6_alignment") == ag.VERSION:
+        rows, failures = collect_edge_goalie_zones(ledger["games"], capture["date"])
+        ledger["edge_goalie_zones"] = rows
+        ledger["edge_goalie_source_errors"] = failures
+        if rows:
+            ledger["as_of"] = max([ledger["as_of"], *(x["published_at"] for x in rows.values())],
+                                  key=instant)
     derived_opportunities, derived_deployments = ([], [])
     if mode == "projected":
         derived_opportunities, derived_deployments = derive_projected_route_inputs(ledger, roster)
@@ -520,7 +570,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         result = json.loads(completed.stdout)
     canonical = json.dumps([ledger, roster], sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     fingerprint = sha256(canonical.encode("utf-8")).hexdigest()
-    result["engine"] = "unrestricted-g0-g10"
+    result["engine"] = "unrestricted-g0-g6-review" if ledger.get("stop_after_g6") else "unrestricted-g0-g10"
     result["run_id"] = f'{capture["date"]}.{mode}.{fingerprint[:24]}'
     result["input_sha256"] = fingerprint
     result["official_input_capture"] = {
@@ -564,12 +614,21 @@ def main():
     parser.add_argument("--source-snapshot", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--input-snapshot-dir", type=Path)
+    parser.add_argument("--review-g0-g6", action="store_true",
+                        help="Run the separate G0–G6 evidence walkthrough; never build a Core")
     args = parser.parse_args()
     capture = collect(args.slate_date, args.lookback, recaps=True)
     evidence = json.loads(args.evidence.read_text(encoding="utf-8")) if args.evidence else {}
     if args.mode == "projected" and args.source_snapshot:
         snapshot=json.loads(args.source_snapshot.read_text(encoding="utf-8"))
+        supplemental = evidence
         evidence=evidence_from_source_snapshot(snapshot,capture,args.mode)
+        if supplemental:
+            if supplemental.get("date") != args.slate_date or supplemental.get("mode") != args.mode:
+                raise ValueError("supplemental annotations must match the official snapshot date and stage")
+            for key in ("historical_goal_annotations", "opportunities", "deployments"):
+                if key in supplemental:
+                    evidence[key] = supplemental[key]
         capture["projected_lineup_errors"]=evidence.get("source_snapshot_issues",[])
         capture["projected_lineup_source"]="ORIGINAL_FROZEN_OFFICIAL_SOURCE_SNAPSHOT"
         capture["observed_at"]=utc_now()
@@ -578,6 +637,9 @@ def main():
         capture["projected_lineup_errors"] = issues
         capture["observed_at"] = utc_now()
         evidence = {"date":args.slate_date,"mode":args.mode,"games":games,"roster":roster,"whole_slate":True}
+    if args.review_g0_g6:
+        evidence["g0_g6_alignment"] = ag.VERSION
+        evidence["stop_after_g6"] = True
     result = execute(capture, evidence, args.mode, args.input_snapshot_dir)
     encoded = json.dumps(result, indent=2) + "\n"
     if args.output:
@@ -589,4 +651,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

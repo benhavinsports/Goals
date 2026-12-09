@@ -58,8 +58,8 @@ class _RotoWireText(HTMLParser):
             self.parts.append(data)
 
 
-ROSTER_UNAVAILABLE = {"OUT", "IR", "IR-LT", "IR-NR"}
-INJURY_STATUSES = {"DTD", "DAY", "OUT", "IR", "IR-LT", "IR-NR"}
+ROSTER_UNAVAILABLE = {"OUT", "IR", "IR-LT", "IR-NR", "SCR", "SCRATCH", "SCRATCHED"}
+INJURY_STATUSES = {"DTD", "DAY"} | ROSTER_UNAVAILABLE
 POSITIONS = {"C", "LW", "RW", "LD", "RD"}
 
 
@@ -226,7 +226,7 @@ def _team_header_index(lines, team):
 
 def _split_injury_status(value):
     value = re.sub(r"\s+", " ", str(value or "")).strip()
-    match = re.match(r"^(.*?)\s+(DTD|DAY|OUT|IR(?:-LT|-NR)?)$", value, re.I)
+    match = re.match(r"^(.*?)\s+(DTD|DAY|OUT|SCR(?:ATCH(?:ED)?)?|IR(?:-LT|-NR)?)$", value, re.I)
     if match:
         status = match.group(2).upper()
         return match.group(1).strip(), ("DTD" if status == "DAY" else status)
@@ -503,6 +503,7 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
                             "team": team,
                             "player_id": player_id,
                             "player": native_name(player),
+                            "position": player.get("positionCode") or ("F" if kind == "forwards" else "D"),
                             "goalie": goalie_ids[other],
                             "shoots": player.get("shootsCatches"),
                             "mode": "projected",
@@ -550,3 +551,4 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
         except Exception as exc:
             issues.append({"game_id": gid, "source": ROTOWIRE, "reason": str(exc)})
     return games, roster, issues
+
