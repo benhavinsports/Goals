@@ -176,6 +176,16 @@ class SequentialEliminationTests(unittest.TestCase):
             self.assertTrue(all(r["decision"] == expected and not r["advanced"] for r in rows))
             self.assertFalse(result["gate_trace"]["G7"]["records"])
 
+    def test_g7_does_not_require_historical_assister_on_current_unit(self):
+        ledger, roster = fixture()
+        event = next(e for e in ledger["historicalOfficialPbpEvents"]
+                     if e["gameId"] == "own-p0")
+        event["assist1PlayerId"] = "former-teammate"
+        result = run(ledger, roster, DAY)
+        row = next(r for r in result["gate_trace"]["G7"]["records"]
+                   if r["player_id"] == "p0")
+        self.assertEqual(row["decision"], "PASS")
+
     def test_g2_archetype_is_independent_of_target_goalie(self):
         ledger, roster = fixture()
         result = run(ledger, roster, DAY)
