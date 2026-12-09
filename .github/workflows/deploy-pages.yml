@@ -99,12 +99,12 @@ jobs:
                   for p in result['evaluated']
                   if (str(p['game_id']),str(p['player_id'])) in supported
               ]
-              # Use the solver's own distinct matchup decisions, not Core membership.
-              matchup_ids = {tuple(map(str, key)) for key in result.get('matchup_survivors', [])}
+              # Display every G8 survivor, with its native G9 outcome.
+              # Unrestricted permits multiple survivors from a single matchup.
               result['survivors'] = [
-                  dict(p, status='MATCHUP SURVIVOR')
+                  dict(p, status=('G9 SELECTED' if (str(p['game_id']),str(p['player_id'])) in selected
+                                  else 'G8 SURVIVOR · ' + p['status']))
                   for p in result['candidate_pool']
-                  if (str(p['game_id']),str(p['player_id'])) in matchup_ids
               ]
               # Persist observed research separately from any issued Core.
               if (result.get('engine') == 'unrestricted-g0-g10'
@@ -172,7 +172,13 @@ jobs:
           for p in Path('unrestricted/progress').glob('????-??-??.json'):
               r = json.loads(p.read_text())
               if r.get('trigger_event') in ('schedule','push','workflow_dispatch'):
-                  entries.setdefault(r['date'], display(r))
+                  # The current execution view follows the newest complete
+                  # native solver result, not the immutable first issued card.
+                  # Preserve historical cards in their separate archive.
+                  if r.get('core') and r.get('games_covered') == r.get('games_scheduled') and r.get('games_covered', 0) > 0:
+                      entries[r['date']] = display(r)
+                  else:
+                      entries.setdefault(r['date'], display(r))
           latest = entries[max(entries)] if entries else {}
           (out/'unrestricted-core.json').write_text(json.dumps(latest, indent=2)+'\n')
           (out/'unrestricted-history.json').write_text(json.dumps([display(r) for r in cards], indent=2)+'\n')
