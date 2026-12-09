@@ -270,7 +270,7 @@ function renderHeader(){
       recent?.eligibleSkaterRows):"—");
  const notice=$("slate-notice");
  notice.replaceChildren();
- if(saved?.unrestricted){notice.appendChild(pill(saved.verified?"UNRESTRICTED · VERIFIED":"UNRESTRICTED · LOCK UNVERIFIED",saved.verified?"":"warning"));}else if(!s.today&&saved){
+ if(saved?.unrestricted){notice.appendChild(pill(saved.verified?"UNRESTRICTED · VERIFIED":"UNRESTRICTED · SOLVER OUTPUT (NOT PREGAME LOCKED)",saved.verified?"":"warning"));}else if(!s.today&&saved){
    notice.appendChild(pill("ARCHIVED · "+date,"warning"));
    notice.appendChild(el("p","","This is a previously locked slate, not a new pick for today. Select a different date to inspect another card."));
  }else if(saved){
@@ -493,19 +493,24 @@ function renderPool(){
    const note=el("div","notice");
    note.appendChild(el("p","","Saved solver research · "+report.gamesCovered+" / "+report.gamesScheduled+" games covered"));
    if(report.observedAt)note.appendChild(el("p","","Input cutoff: "+report.observedAt));
-   if(report.verified!==true)note.appendChild(el("p","","Research only; no issued Core."));
+   if(report.verified!==true)note.appendChild(el("p","","Native solver output; not a pregame-issued card."));
    if(report.sourceRun){const a=el("a","","Source workflow run "+report.sourceRun);a.href="https://github.com/benhavinsports/Goals/actions/runs/"+encodeURIComponent(report.sourceRun);note.appendChild(a);}
    holder.appendChild(note);
  }
  const rows=report?.survivors||[];
  if(!groups.size && !rows.length){holder.appendChild(el("p","empty-state","No game survivor decision published."));return;}
- const byGame=new Map(rows.map(r=>[String(r.game_id??r.gameId),r]));
+ const byGame=new Map();
+ for(const r of rows){
+   const key=String(r.game_id??r.gameId);
+   if(!byGame.has(key))byGame.set(key,[]);
+   byGame.get(key).push(r);
+ }
  for(const r of rows){const key=String(r.game_id??r.gameId);if(!groups.has(key))groups.set(key,[r]);}
  for(const [key,group] of groups){
-   const p=el("div","notice"), first=group[0], winner=byGame.get(key);
+   const p=el("div","notice"), first=group[0], winners=byGame.get(key)||[];
    p.appendChild(el("strong","",first.team&&first.opponent?first.team+" vs "+first.opponent:first.matchup||"Game "+key));
-   if(winner){p.appendChild(el("p","",winner.player));p.appendChild(el("p","","G9 matchup survivor"+(report.verified?"":" · research only")));}
-   else{p.appendChild(el("p","","No unique game survivor recorded."));}
+   if(winners.length){for(const winner of winners){p.appendChild(el("p","",winner.player+" · "+(winner.status||"Survivor")));}}
+   else{p.appendChild(el("p","","No survivor recorded."));}
    const detail=document.createElement("details");detail.appendChild(el("summary","",group.length+" G9 research candidate"+(group.length===1?"":"s")));
    for(const r of group){detail.appendChild(el("p","",(r.player||r.name||"Unnamed player")+" · "+(r.status||"G9 supported")));}
    p.appendChild(detail);holder.appendChild(p);
