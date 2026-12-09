@@ -6,7 +6,7 @@ nor the evidence file can designate a Core. The selection runner alone does.
 from __future__ import annotations
 
 import argparse
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -375,7 +375,6 @@ def derive_projected_route_inputs(ledger, roster):
     slate_day=ledger["slate"]["date"]
     as_of=instant(ledger["as_of"])
     games={str(g["game_id"]):g for g in ledger["games"] if not g.get("schedule_only")}
-    recent_finisher_cutoff=(date.fromisoformat(slate_day)-timedelta(days=14)).isoformat()
     current={}
     for row in roster:
         gid=str(row.get("game_id") or "")
@@ -403,10 +402,10 @@ def derive_projected_route_inputs(ledger, roster):
         })
 
     for goal in ledger.get("historicalOfficialPbpEvents",[]):
-        # G2-G4 and G0 use the season-to-date event ledger. Only G5-G8's
-        # current finisher/setup route projection is restricted to the recent
-        # 14-day confirmation window.
-        if str(goal.get("date") or "") < recent_finisher_cutoff:
+        # A dated pregame finish supports a mechanism, not a recency
+        # ranking. Today's independently sourced unit supplies deployment.
+        goal_day = goal.get("date")
+        if not isinstance(goal_day, str) or not goal_day or goal_day >= slate_day:
             continue
         if (goal.get("type")!="goal" or goal.get("credited") is not True
                 or goal.get("emptyNet") is True or not goal.get("goalieId")

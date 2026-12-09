@@ -242,58 +242,38 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
         # contains more than one candidate.
         matchup_frontier_candidates.extend(frontier)
     if whole_slate:
-        # Cross-game comparison is a new decision, not an elimination of
-        # matchup ownership. Compare documented finishing mechanisms and
-        # their target goalie's concession, then the latest exact route
-        # witness when the direct evidence category is equal.
-        tiers = defaultdict(list)
-        route_witnesses = defaultdict(list)
-        for p, route, conclusion in established:
-            pid = key(p)
-            # The skater's own history establishes action capability; it does
-            # NOT need the same goalie or net-entry target as tonight's route.
-            # The target goalie's independent concession history establishes
-            # vulnerability for the current action + target. G9 requires both
-            # sides of this cross-profile alignment before Core consideration.
-            own = route["scorer_goals"]  # already matched to this action in G4
-            conceded = route["goalie_goals"]  # target goalie + action + target
-            if own and conceded:
-                latest = max((str(e.get("date") or "") for e in own + conceded), default="")
-                route_witnesses[pid].append({
-                    "category": (True, True, latest),
-                    "scorer_history_goalie_ids": sorted({eid(e.get("goalieId")) for e in own}),
-                    "target_goalie_id": eid(conceded[0].get("goalieId")),
-                    "scorer_history_targets": sorted({route_value(e, "goalieTarget") for e in own}),
-                    "target_goalie_weakness_target": route["target"],
-                    "latest_route_witness_date": latest,
-                })
+        # Only compare matchup frontier members with both sides of the
+        # action-to-vulnerability match documented. Calendar dates establish
+        # pregame provenance, not relative scoring alignment.
+        supported = set()
         for pid in matchup_frontier_candidates:
-            witnesses = route_witnesses[pid]
-            if not witnesses:
-                continue
-            best = max(witnesses, key=lambda x: x["category"])
-            category = best["category"]
-            tiers[category].append(pid)
-            record(9, core_candidate=list(pid), direct_capability_vulnerability_alignment=True,
-                   scorer_action_capability=True, target_goalie_concession=True,
-                   scorer_history_goalie_ids=best["scorer_history_goalie_ids"],
-                   target_goalie_id=best["target_goalie_id"],
-                   scorer_history_targets=best["scorer_history_targets"],
-                   target_goalie_weakness_target=best["target_goalie_weakness_target"],
-                   latest_route_witness_date=best["latest_route_witness_date"])
+            matched = False
+            for player, route, _ in established:
+                if key(player) != pid or not route["scorer_goals"] or not route["goalie_goals"]:
+                    continue
+                matched = True
+                record(9, core_candidate=list(pid), direct_capability_vulnerability_alignment=True,
+                       scorer_action_capability=True, target_goalie_concession=True,
+                       action=route["action"], target_goalie_weakness_target=route["target"],
+                       scorer_goal_events=[list(goal_id(e)) for e in route["scorer_goals"]],
+                       goalie_concession_events=[list(goal_id(e)) for e in route["goalie_goals"]])
+            if matched:
+                supported.add(pid)
         selected = []
-        for category in sorted(tiers, reverse=True):
-            frontier = sorted(tiers[category])
-            if len(selected)+len(frontier)>4:
+        while supported:
+            frontier = sorted(pid for pid in supported if not (rivals[pid] & supported))
+            if not frontier or len(selected) + len(frontier) > 4:
                 record(9, unresolved_boundary=[list(pid) for pid in frontier],
                        already_selected=[list(pid) for pid in selected])
                 break
             selected.extend(frontier)
             record(9, selected_frontier=[list(pid) for pid in frontier],
-                   reason="matchup survivor comparison: independent scorer action capability aligned to target-goalie concession route")
-            if len(selected)>=3:
+                   reason="compare direct finishing-route evidence without date or volume ranking")
+            if len(selected) >= 3:
                 break
-        return [by_id[pid] for pid in selected] if 3<=len(selected)<=4 else []
+            winners = set(frontier)
+            supported.difference_update(winners | {pid for pid in supported if rivals[pid] & winners})
+        return [by_id[pid] for pid in selected] if 3 <= len(selected) <= 4 else []
     remaining = set(rivals)
     selected = []
     while remaining:
@@ -472,30 +452,26 @@ def run(ledger, roster, date):
                                reason="candidate shooting-hand receipt missing")
                         issue(3, "candidate shooting-hand source must be collected", player_id=pid, game_id=gid)
                         continue
-                    concession_hand_counts = Counter(h for e in conceded if (h := sourced_goal_hand(e)))
+                    concession_hands = [(e, sourced_goal_hand(e)) for e in conceded]
+                    concession_hand_counts = Counter(h for _, h in concession_hands if h)
                     conceded_handedness = sorted(concession_hand_counts)
-                    # Compare actual credited goal concessions by shooting hand.
-                    # Presence of both hands is not an alignment decision.
-                    # Equal counts retain both hands; never fabricate a difference.
-                    preferred_hands = sorted(h for h, n in concession_hand_counts.items()
-                                             if n == max(concession_hand_counts.values(), default=0))
-                    if not conceded_handedness:
-                        record(3, **identity, decision="PENDING", advanced=False,
-                               shoots=handedness, reason="target-goalie concession handedness sample missing")
-                        issue(3, "target-goalie credited-goal handedness sample must be collected",
-                              player_id=pid, game_id=gid, goalie_id=goalie)
-                        continue
-                    handedness_supported = handedness in preferred_hands
-                    record(3, **identity,
-                           decision="PASS" if handedness_supported else "ELIMINATED",
+                    hand_matches = [e for e, hand in concession_hands if hand == handedness]
+                    handedness_supported = bool(hand_matches)
+                    incomplete_hand_sample = not conceded or any(h is None for _, h in concession_hands)
+                    hand_decision = ("PASS" if handedness_supported else
+                                     "PENDING" if incomplete_hand_sample else "ELIMINATED")
+                    record(3, **identity, decision=hand_decision,
                            advanced=handedness_supported, shoots=handedness,
                            source=hand_source, published_at=hand_published_at,
                            player_goal_handedness=sorted({h for e in own if (h := sourced_goal_hand(e))}),
                            opposing_goalie_concession_handedness=conceded_handedness,
                            target_goalie_credited_goals_by_hand=dict(concession_hand_counts),
-                           target_goalie_preferred_attack_hands=preferred_hands,
-                           handedness_decision_basis="compare actual credited goals conceded by each shooting hand; retain equal counts",
+                           matching_concession_event_ids=[list(goal_id(e)) for e in hand_matches],
+                           handedness_decision_basis="independent goalie concession from the shooter's hand; no count veto",
                            hand_matches_target_goalie_concession=handedness_supported)
+                    if hand_decision == "PENDING":
+                        issue(3, "target-goalie credited-goal handedness sample must be collected",
+                              player_id=pid, game_id=gid, goalie_id=goalie)
                     if not handedness_supported:
                         continue
 
@@ -503,7 +479,7 @@ def run(ledger, roster, date):
                     # target goalie's independently documented action + net-entry
                     # concessions. No skater-vs-same-goalie history is required.
                     goalie_routes = sorted({
-                        signature(e) for e in conceded if all(signature(e))
+                        signature(e) for e in hand_matches if all(signature(e))
                     })
                     aligned_mechanisms = [
                         {"action": action, "target": target,
@@ -538,8 +514,22 @@ def run(ledger, roster, date):
                     access_routes = []
                     for route in player_routes:
                         play = route["play"]
-                        key = (route_value(play, "action"), route_value(play, "goalie_target"))
-                        if key in aligned_keys and play.get("unit"):
+                        action = route_value(play, "action")
+                        target = route_value(play, "goalie_target")
+                        if not play.get("unit"):
+                            continue
+                        if play.get("role_projection_method") == (
+                            "HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT"
+                        ):
+                            # The old goal proves the action and role, not where
+                            # tonight's goalie is beaten. Carry G4's independently
+                            # evidenced target into the current deployment route.
+                            for aligned_action, aligned_target in sorted(aligned_keys):
+                                if aligned_action == action:
+                                    access_routes.append(dict(route, play=dict(
+                                        play, historical_net_entry_target=target,
+                                        goalie_target=aligned_target)))
+                        elif (action, target) in aligned_keys:
                             access_routes.append(route)
                     g5_pass = bool(access_routes)
                     record(5, **identity, decision="PASS" if g5_pass else "ELIMINATED",
@@ -550,6 +540,8 @@ def run(ledger, roster, date):
                                "candidate_role": route.get("candidate_role"),
                                "action": route_value(route["play"], "action"),
                                "target": route_value(route["play"], "goalie_target"),
+                               "historical_net_entry_target": route["play"].get("historical_net_entry_target"),
+                               "deployment_source": route["play"].get("deployment_source"),
                                "source": route["play"].get("source"),
                                "published_at": route["play"].get("published_at"),
                            } for route in access_routes])
@@ -680,7 +672,7 @@ def run(ledger, roster, date):
                             play_action = route_value(play, "action")
                             play_target = route_value(play, "goalie_target")
                             own_fit = [e for e in own if signature(e)[0] == play_action]
-                            goalie_fit = [e for e in conceded
+                            goalie_fit = [e for e in hand_matches
                                           if signature(e) == (play_action, play_target)]
                             origin = route_value(play, "opportunity_origin")
                             breakdown = route_value(play, "defensive_breakdown")

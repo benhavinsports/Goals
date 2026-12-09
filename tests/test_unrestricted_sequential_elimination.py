@@ -1,6 +1,7 @@
 import unittest
 
-from unrestricted.run_g0_g10 import run
+from unrestricted.run_g0_g10 import run, resolve_collectively
+from unrestricted.run_from_nhl import derive_projected_route_inputs
 
 
 DAY = "2026-12-08"
@@ -132,6 +133,51 @@ def fixture():
 
 
 class SequentialEliminationTests(unittest.TestCase):
+    def test_minority_hand_passes_and_cannot_borrow_opposite_hand_weakness(self):
+        ledger, roster = fixture()
+        ledger["historicalOfficialPbpEvents"].append(
+            goal("goalie-ag", 4, "right-finisher", "AG", hand="right",
+                 action="put_back", target="high_glove"))
+        out = run(ledger, roster, DAY)
+        row3, = [r for r in out["gate_trace"]["G3"]["records"] if r["player_id"] == "p1"]
+        self.assertEqual(row3["target_goalie_credited_goals_by_hand"], {"left": 3, "right": 1})
+        self.assertEqual(row3["decision"], "PASS")
+        row4, = [r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == "p1"]
+        self.assertEqual([r["target"] for r in row4["aligned_mechanisms"]], ["high_glove"])
+        row5, = [r for r in out["gate_trace"]["G5"]["records"] if r["player_id"] == "p1"]
+        self.assertEqual(row5["current_access"][0]["target"], "high_glove")
+
+    def test_g5_keeps_documented_action_with_current_unit_not_old_goal_date_or_target(self):
+        ledger, roster = fixture()
+        event = next(g for g in ledger["historicalOfficialPbpEvents"] if g["shooterId"] == "p0")
+        event["date"] = "2026-11-01"
+        ledger["opportunities"], ledger["deployments"] = derive_projected_route_inputs(ledger, roster)
+        out = run(ledger, roster, DAY)
+        row, = [r for r in out["gate_trace"]["G5"]["records"] if r["player_id"] == "p0"]
+        self.assertEqual(row["decision"], "PASS")
+        self.assertEqual(row["current_access"][0]["historical_net_entry_target"], "five_hole")
+        self.assertEqual(row["current_access"][0]["target"], "low_glove")
+
+    def test_g9_keeps_four_equally_aligned_recipients_when_dates_change(self):
+        players = [{"game_id": str(i), "player_id": str(i)} for i in range(4)]
+        def decisions(days):
+            established = []
+            for i, player in enumerate(players):
+                witness = {"gameId": str(i), "eventId": "1", "date": days[i]}
+                route = dict(action="wrist", target="low_glove", unit="EV:F1",
+                             creation="", origin="", setup_player_ids=[], defense_goals=[],
+                             scorer_goals=[witness], goalie_goals=[witness],
+                             facts=dict(shooting_orientation=True, deployment=True,
+                                        independent_recipient=False))
+                conclusion = dict(scorer_owned_goal_events=[[str(i), "1"]],
+                                  goalie_concession_events=[[str(i), "1"]])
+                established.append((player, route, conclusion))
+            return [p["player_id"] for p in resolve_collectively(
+                players, established, lambda *a, **kw: None, whole_slate=True)]
+        dates = ["2026-11-01", "2026-12-03", "2026-12-04", "2026-12-05"]
+        self.assertEqual(decisions(dates), ["0", "1", "2", "3"])
+        self.assertEqual(decisions(dates[::-1]), decisions(dates))
+
     def test_only_prior_gate_passers_enter_the_next_gate(self):
         ledger, roster = fixture()
         result = run(ledger, roster, DAY)
