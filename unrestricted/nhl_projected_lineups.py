@@ -505,6 +505,7 @@ def projected_games(capture, fetch_html=official_recap, fetch_roster=official_js
                             "player": native_name(player),
                             "goalie": goalie_ids[other],
                             "shoots": player.get("shootsCatches"),
+                            "position": "F" if kind == "forwards" else "D",
                             "mode": "projected",
                             "confirmed": False,
                             "source": ROTOWIRE,
