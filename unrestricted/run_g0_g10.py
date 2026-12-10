@@ -355,6 +355,7 @@ def run(ledger, roster, date):
                     or game.get("home_goalie") == game.get("away_goalie")):
                 issue(0, "unverified scheduled game evidence", game_id=gid)
                 continue
+            master = ledger.get("master_profiles", {})
             permanent = ledger.get("permanent_g0_g2") is True
             selected_lane = None
             if permanent:
@@ -370,19 +371,20 @@ def run(ledger, roster, date):
                        selected_edge_evidence=target, edge_comparisons=comparisons,
                        goalie_edge_profiles={pid: edge.get(pid) for pid in
                            (eid(game["home_goalie"]), eid(game["away_goalie"]))},
+                       master_profile_receipts={pid: master.get("goalies", {}).get(pid) for pid in
+                           (eid(game["home_goalie"]), eid(game["away_goalie"]))},
                        selection_basis="NHL EDGE zone-specific goalie comparison")
             else:
                 profiles = goalie_profiles_by_attack_side(game, goal_events)
                 opponent_vulnerability = opponent_vulnerability_by_attack_side(game, goal_events)
-                master = ledger.get("master_profiles", {})
-            for side, vulnerability in opponent_vulnerability.items():
-                profile = master.get("goalies", {}).get(vulnerability["target_goalie_id"])
-                if profile:
-                    vulnerability["master_profile_receipt"] = {
-                        "source": master.get("source"), "observed_at": master.get("observed_at"),
-                        "scope": master.get("scope"), "profile": profile,
-                    }
-            selected_side = select_attack_side(profiles, opponent_vulnerability)
+                for side, vulnerability in opponent_vulnerability.items():
+                    profile = master.get("goalies", {}).get(vulnerability["target_goalie_id"])
+                    if profile:
+                        vulnerability["master_profile_receipt"] = {
+                            "source": master.get("source"), "observed_at": master.get("observed_at"),
+                            "scope": master.get("scope"), "profile": profile,
+                        }
+                selected_side = select_attack_side(profiles, opponent_vulnerability)
                 selection_basis = attack_side_selection_basis(
                     profiles, opponent_vulnerability, selected_side
                 )
