@@ -164,11 +164,19 @@ def extract(html, goals, source, observed_at):
 
 
 def official_recap(url):
+    try:
+        from . import evidence_cache as cache
+    except ImportError:
+        import evidence_cache as cache
+    old=cache.read("dated-recap",url,7)
+    if isinstance(old,str): return old
     q = Request(url, headers={"User-Agent":"Blender/1.0", "Accept":"text/html"})
     with open_public(q, timeout=12) as r:
         if r.geturl().split("?")[0].rstrip("/") != url:
             raise ValueError("recap redirected away from the dated matchup")
-        return r.read(2_500_000).decode("utf-8", "replace")
+        html=r.read(2_500_000).decode("utf-8", "replace")
+    if html.strip(): cache.write("dated-recap",url,html)
+    return html
 
 
 def collect_annotations(games, goals, fetch=official_recap, workers=5):
