@@ -8,6 +8,13 @@ try:
 except ImportError:  # direct CLI
     from unrestricted_blender import current_routes, route_value, utc_instant
 
+try:
+    from .permanent_gate_evidence import target_lane
+    from .g2_archetype import evaluate_population
+except ImportError:
+    from permanent_gate_evidence import target_lane
+    from g2_archetype import evaluate_population
+
 GATES = ("Target selection", "Eligible population", "Shooter archetype", "Handedness",
          "Finishing mechanism", "Deployment", "Defensive interaction", "Puck creation",
          "Finishing ownership", "Collective resolution", "Core assembly")
@@ -348,26 +355,45 @@ def run(ledger, roster, date):
                     or game.get("home_goalie") == game.get("away_goalie")):
                 issue(0, "unverified scheduled game evidence", game_id=gid)
                 continue
-            profiles = goalie_profiles_by_attack_side(game, goal_events)
-            opponent_vulnerability = opponent_vulnerability_by_attack_side(game, goal_events)
-            selected_side = select_attack_side(profiles, opponent_vulnerability)
-            selection_basis = attack_side_selection_basis(
-                profiles, opponent_vulnerability, selected_side
-            )
-            record(0, game_id=gid,
-                   attacking_sides=[selected_side] if selected_side else [],
-                   attacking_side=selected_side,
-                   target_goalie=game.get("away_goalie" if selected_side == "home" else "home_goalie")
-                       if selected_side else None,
-                   selection_basis=selection_basis,
-                   route_tie_is_terminal=False,
-                   opponent_vulnerability=opponent_vulnerability,
-                   no_team_defense_comparison_at_G0=True,
-                   source=game["source"],
-                   goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
-            if selected_side is None:
-                issue(0, "additional source-backed goalie-only weakness comparison required after credited-goal and concession-route review",
-                      game_id=gid)
+            permanent = ledger.get("permanent_g0_g2") is True
+            selected_lane = None
+            if permanent:
+                edge = {pid: profile for pid, profile in ledger.get("goalie_edge_profiles", {}).items()
+                        if receipt(profile, as_of)}
+                target, comparisons = target_lane(game, edge)
+                selected_side = target["side"] if target else None
+                selected_lane = target["lane"] if target else None
+                record(0, game_id=gid, attacking_side=selected_side,
+                       attacking_sides=[selected_side] if selected_side else [],
+                       target_goalie=target["goalie"] if target else None,
+                       target_shot_origin_zone=selected_lane,
+                       selected_edge_evidence=target, edge_comparisons=comparisons,
+                       goalie_edge_profiles={pid: edge.get(pid) for pid in
+                           (eid(game["home_goalie"]), eid(game["away_goalie"]))},
+                       selection_basis="NHL EDGE zone-specific goalie comparison")
+            else:
+                profiles = goalie_profiles_by_attack_side(game, goal_events)
+                opponent_vulnerability = opponent_vulnerability_by_attack_side(game, goal_events)
+                selected_side = select_attack_side(profiles, opponent_vulnerability)
+                selection_basis = attack_side_selection_basis(
+                    profiles, opponent_vulnerability, selected_side
+                )
+                record(0, game_id=gid,
+                       attacking_sides=[selected_side] if selected_side else [],
+                       attacking_side=selected_side,
+                       target_goalie=game.get("away_goalie" if selected_side == "home" else "home_goalie")
+                           if selected_side else None,
+                       selection_basis=selection_basis,
+                       route_tie_is_terminal=False,
+                       opponent_vulnerability=opponent_vulnerability,
+                       no_team_defense_comparison_at_G0=True,
+                       source=game["source"],
+                       goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
+                if selected_side is None:
+                    issue(0, "additional source-backed goalie-only weakness comparison required after credited-goal and concession-route review",
+                          game_id=gid)
+            if permanent and selected_side is None:
+                issue(0, "EDGE lane comparison requires further sourced goalie evidence", game_id=gid)
             for selected in ((selected_side,) if selected_side else ()):
                 other = "home" if selected == "away" else "away"
                 team = eid(game[f"{selected}_team"])
@@ -414,6 +440,7 @@ def run(ledger, roster, date):
 
                 # Finish the independent G2 census before any G3 comparison.
                 g2_candidates = []
+                g2_profiles = evaluate_population(eligible, goal_events, selected_lane) if permanent else {}
                 for p in eligible:
                     pid = p["player_id"]
                     identity = dict(game_id=gid, player_id=pid)
@@ -452,7 +479,14 @@ def run(ledger, roster, date):
                     }
                     # No missing-data elimination: an evidence gap must be
                     # explicit and must not be reported as a documented mismatch.
-                    g2_pass = bool(contextual)
+                    if permanent:
+                        profile = g2_profiles[pid]
+                        archetype.update(profile)
+                        aligned_ids = {tuple(row["goal_id"]) for rows in profile["aligned_profiles"].values() for row in rows if row["lane"] == selected_lane}
+                        own_actions = sorted({signature(e)[0] for e in own if goal_id(e) in aligned_ids and signature(e)[0]})
+                        g2_pass = profile["decision"] == "PASS" and bool(own_actions)
+                    else:
+                        g2_pass = bool(contextual)
                     record(2, **identity, decision="PASS" if g2_pass else "RESEARCH_INCOMPLETE",
                            advanced=g2_pass, shooter_archetype=archetype,
                            independent_of_target_goalie=True)
