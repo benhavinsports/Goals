@@ -24,6 +24,7 @@ else:
 
 ANNOTATIONS = {
     "finishingAction", "goalieTarget", "opportunityOrigin", "defensiveBreakdown", "delivery",
+    "edgeArea", "edgeAreaSource", "shooterArchetype", "shooterArchetypeSource",
 }
 
 
@@ -546,6 +547,10 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     if handedness_coverage.get("observed_at"):
         capture["observed_at"] = handedness_coverage["observed_at"]
         ledger["as_of"] = handedness_coverage["observed_at"]
+    scouting_coverage = {}
+    if input_snapshot_dir is not None:
+        from nhl_true_blender_engine.scouting_ledger import save as save_scouting
+        scouting_coverage = save_scouting(ledger, roster, input_snapshot_dir / "scouting-ledger.json")
     derived_opportunities, derived_deployments = ([], [])
     if mode == "projected":
         derived_opportunities, derived_deployments = derive_projected_route_inputs(ledger, roster)
@@ -580,6 +585,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         "scheduled_game_ids": capture["scheduled_game_ids"],
         "credited_goal_count": len(capture["historicalOfficialPbpEvents"]),
         "handedness_coverage": handedness_coverage,
+        "scouting_ledger_coverage": scouting_coverage,
         "g2_research_coverage": g2_coverage,
         "master_ledger_coverage": {k:len(ledger.get("master_profiles",{}).get(k,{})) for k in ("goalies","skaters")},
         "annotated_goal_count": sum(1 for g in ledger["historicalOfficialPbpEvents"] if g.get("annotation_source")),
