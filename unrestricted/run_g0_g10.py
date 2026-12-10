@@ -374,7 +374,15 @@ def run(ledger, roster, date):
             else:
                 profiles = goalie_profiles_by_attack_side(game, goal_events)
                 opponent_vulnerability = opponent_vulnerability_by_attack_side(game, goal_events)
-                selected_side = select_attack_side(profiles, opponent_vulnerability)
+                master = ledger.get("master_profiles", {})
+            for side, vulnerability in opponent_vulnerability.items():
+                profile = master.get("goalies", {}).get(vulnerability["target_goalie_id"])
+                if profile:
+                    vulnerability["master_profile_receipt"] = {
+                        "source": master.get("source"), "observed_at": master.get("observed_at"),
+                        "scope": master.get("scope"), "profile": profile,
+                    }
+            selected_side = select_attack_side(profiles, opponent_vulnerability)
                 selection_basis = attack_side_selection_basis(
                     profiles, opponent_vulnerability, selected_side
                 )
@@ -475,6 +483,7 @@ def run(ledger, roster, date):
                                               if route_value(e, "goalZone")}),
                         "contextual_finishes": contextual,
                         "research_receipt": research,
+                        "master_profile_receipt": {"source": master.get("source"), "observed_at": master.get("observed_at"), "scope": master.get("scope"), "profile": master["skaters"][pid]} if pid in master.get("skaters", {}) else None,
                         "status": "documented_finishing_context" if contextual else "research_incomplete",
                     }
                     # No missing-data elimination: an evidence gap must be
