@@ -1,0 +1,39 @@
+import unittest
+from unrestricted.g2_expanded_research import expand
+from unrestricted.g2_archetype import classify
+
+def goal(pid, event, lane=None, style=None):
+    row={"gameId":"old"+str(event),"eventId":str(event),"shooterId":pid,
+         "goalieId":"g","credited":True,"emptyNet":False,"date":"2026-10-01","source":"https://example.org/pbp"}
+    if style:
+        row.update(shooterArchetype=style,shooterArchetypeSource="https://example.org/recap")
+    if lane:
+        row.update(edgeArea=lane,edgeAreaSource="https://example.org/recap")
+    return row
+
+class G2Expansion(unittest.TestCase):
+    def test_all_unresolved_players_researched_not_only_first(self):
+        capture={"date":"2026-12-10","historicalOfficialPbpEvents":[goal("a",1,"high_slot","receiver"),goal("a",2,"high_slot","receiver")],"historical_goal_annotations":[]}
+        roster=[{"player_id":p,"game_id":"g"} for p in ("a","b","c")]
+        seen=[]
+        def collect(rows,events,day,season_offset):
+            seen.extend(p["player_id"] for p in rows)
+            self.assertEqual(season_offset,1)
+            return [goal("b",3,"high_slot","carrier"),goal("b",4,"high_slot","carrier")],[],{}
+        result=expand(capture,roster,{"g":"high_slot"},collect=collect)
+        self.assertEqual(seen,["b","c"])
+        self.assertEqual(result["resolved_ids"],["a","b"])
+        self.assertEqual(result["unresolved_ids"],["c"])
+        self.assertEqual(result["evaluated_ids"],["a","b","c"])
+
+    def test_bare_action_not_archetype(self):
+        e=goal("a",1)
+        e["officialShotType"]="wrist"
+        self.assertEqual(classify([e],"high_slot")["decision"],"RESEARCH_REQUIRED")
+
+    def test_other_lane_does_not_pass(self):
+        e=[goal("a",1,"crease","redirector"),goal("a",2,"crease","redirector")]
+        self.assertNotEqual(classify(e,"high_slot")["decision"],"PASS")
+
+if __name__=="__main__":
+    unittest.main()
