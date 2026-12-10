@@ -18,11 +18,20 @@ jobs:
   execute-unrestricted-engine:
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    env:
+      BLENDER_EVIDENCE_CACHE: .blender-evidence-cache
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Restore reusable historical evidence
+        uses: actions/cache@v4
+        with:
+          path: .blender-evidence-cache
+          key: blender-evidence-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            blender-evidence-v1-
       - name: Read requested slate
         id: request
         run: |
