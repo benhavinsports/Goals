@@ -186,6 +186,33 @@ jobs:
           node --check site/app.js
       - name: Build shared MoneyPuck ledger for dashboard
         run: python -m nhl_true_blender_engine.master_ledger --download
+      - name: Locate scouting ledger artifact
+        id: scouting
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[] | select(.expired == false and (.name | startswith("nhl-blender-inputs-"))) | .name')
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'workflow_run' && steps.scouting.outputs.name != ''
+        with:
+          name: ${{ steps.scouting.outputs.name }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: scouting-inputs
+      - name: Publish only the native scouting ledger
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          candidates=list(Path('scouting-inputs').rglob('scouting-ledger.json'))
+          if len(candidates)==1:
+              data=json.loads(candidates[0].read_text())
+              if data.get('schema_version')==1:
+                  Path('site/data/scouting-ledger.json').write_text(json.dumps(data,separators=(',',':')))
+          PY
       - uses: actions/configure-pages@v5
         with:
           enablement: true
