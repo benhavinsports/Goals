@@ -184,6 +184,8 @@ jobs:
           (out/'unrestricted-history.json').write_text(json.dumps([display(r) for r in cards], indent=2)+'\n')
           PY
           node --check site/app.js
+      - name: Build shared MoneyPuck ledger for dashboard
+        run: python -m nhl_true_blender_engine.master_ledger --download
       - uses: actions/configure-pages@v5
         with:
           enablement: true
