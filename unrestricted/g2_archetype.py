@@ -4,8 +4,10 @@ Do not infer a natural archetype from a shot label, a coordinate alone,
 a deployment assignment, or a player's name. A goal-mouth target is not a lane.
 """
 from collections import defaultdict
+from .permanent_gate_evidence import normalize_lane
 
 def classify(goals, selected_lane):
+    selected_lane = normalize_lane(selected_lane)
     profiles = defaultdict(list)
     unclassified = []
     for event in goals:
@@ -13,13 +15,13 @@ def classify(goals, selected_lane):
         if not all(key) or not event.get("source"):
             continue
         style = event.get("shooterArchetype")
-        lane = event.get("edgeArea")
-        if not style or not event.get("shooterArchetypeSource") or not lane or not event.get("edgeAreaSource"):
+        lane = normalize_lane(event.get("edgeArea")) if event.get("edgeAreaSource") else None
+        if not style or not event.get("shooterArchetypeSource"):
             unclassified.append(key)
             continue
         profiles[style].append({"goal_id":key,"lane":lane,
                                 "style_source":event["shooterArchetypeSource"],
-                                "lane_source":event["edgeAreaSource"]})
+                                "lane_source":event.get("edgeAreaSource")})
     # A repeatable style requires corroboration, not merely a single occurrence.
     documented = {style: rows for style, rows in profiles.items()
                   if len({r["goal_id"] for r in rows}) > 1}
