@@ -519,6 +519,24 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     capture["observed_at"] = utc_now()
     ledger, roster = build_ledger(capture, evidence, mode)
     ledger["g2_research_coverage"] = g2_coverage
+    # Attach independently sourced aggregate profiles by stable NHL identity.
+    # These are context receipts only, not gate weights or substitute routes.
+    master_path = Path("data/master-ledger.json")
+    if master_path.exists():
+        from nhl_true_blender_engine.master_ledger import load as load_master
+        try:
+            master = load_master(master_path, capture["date"])
+            if instant(master["observed_at"]) <= instant(ledger["as_of"]):
+                ids = {str(p["player_id"]) for p in roster if p.get("player_id")}
+                goalies = {str(g.get(k)) for g in ledger["games"] for k in ("home_goalie","away_goalie")}
+                ledger["master_profiles"] = {
+                    "source": master["source"], "observed_at": master["observed_at"],
+                    "scope": master["scope"],
+                    "goalies": {pid:p for pid,p in master["goalies"]["players"].items() if pid in goalies},
+                    "skaters": {pid:p for pid,p in master["skaters"]["players"].items() if pid in ids},
+                }
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     ledger["goalie_edge_profiles"] = edge_profiles
     ledger["goalie_edge_errors"] = edge_errors
     ledger["permanent_g0_g2"] = True
@@ -563,6 +581,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         "credited_goal_count": len(capture["historicalOfficialPbpEvents"]),
         "handedness_coverage": handedness_coverage,
         "g2_research_coverage": g2_coverage,
+        "master_ledger_coverage": {k:len(ledger.get("master_profiles",{}).get(k,{})) for k in ("goalies","skaters")},
         "annotated_goal_count": sum(1 for g in ledger["historicalOfficialPbpEvents"] if g.get("annotation_source")),
         "recap_errors": capture.get("recap_errors", []),
         "projected_lineup_errors": capture.get("projected_lineup_errors", []),
