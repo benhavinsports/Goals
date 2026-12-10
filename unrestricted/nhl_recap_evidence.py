@@ -138,6 +138,27 @@ def extract(html, goals, source, observed_at):
         out = {"gameId":goal["gameId"], "eventId":goal["eventId"], "date":goal["date"],
                "shooterId":goal["shooterId"], "goalieId":goal["goalieId"], "source":source,
                "published_at":observed_at, "annotation_method":"NHL recap matched to credited scorer and goal clock"}
+        # Only explicit scoring descriptions from the matched scorer paragraph.
+        lanes = [tag for tag, pattern in (
+            ("high_slot", r"\b(?:from|in|at|into) the high slot\b"),
+            ("low_slot", r"\b(?:from|in|at|into) the low slot\b"),
+            ("crease", r"\b(?:from|in|at) the (?:top of the )?crease\b"),
+            ("l_point", r"\bfrom the left point\b"),
+            ("r_point", r"\bfrom the right point\b"),
+        ) if re.search(pattern,p)]
+        styles = [tag for tag, pattern in (
+            ("puck_carrying_middle_lane_finisher", r"\b(?:skated|carried|cut|drove|stickhandled)\b[^.]{0,65}\b(?:slot|middle)\b"),
+            ("interior_receiver", r"\b(?:one[- ]tim(?:er|ed)|redirected|converted)\b[^.]{0,65}\b(?:pass|feed)\b"),
+            ("net_front_redirector", r"\b(?:tipped|redirected|deflected)\b[^.]{0,65}\b(?:crease|in front|net.front)\b"),
+            ("point_shooter_through_traffic", r"\b(?:from the (?:left |right )?point|from the blue line)\b[^.]{0,65}\b(?:traffic|screen)\b"),
+            ("rebound_finisher", r"\b(?:scored|buried|knocked|put)\b[^.]{0,45}\brebound\b"),
+        ) if re.search(pattern,p)]
+        if len(lanes) == 1:
+            out["edgeArea"] = lanes[0]
+            out["edgeAreaSource"] = source
+        if len(styles) == 1:
+            out["shooterArchetype"] = styles[0]
+            out["shooterArchetypeSource"] = source
         if len(targets) == 1:
             out["goalieTarget"] = targets[0]
         for key, patterns in (("finishingAction", ACTIONS), ("opportunityOrigin", ORIGINS),
@@ -158,7 +179,7 @@ def extract(html, goals, source, observed_at):
         # or treating an action by itself as a goalie concession route.
         if (("goalieTarget" in out and "finishingAction" in out)
                 or "opportunityOrigin" in out or "defensiveBreakdown" in out
-                or "finishingAction" in out):
+                or "finishingAction" in out or "shooterArchetype" in out or "edgeArea" in out):
             output.append(out)
     return output
 
