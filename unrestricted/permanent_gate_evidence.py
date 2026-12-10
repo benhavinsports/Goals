@@ -6,6 +6,16 @@ historical head-to-head condition or inferred goal-mouth target.
 from collections import Counter
 from datetime import date
 
+def normalize_lane(value):
+    if not isinstance(value, str):
+        return None
+    lane = "_".join(value.strip().lower().replace("-", " ").replace("_", " ").split())
+    aliases = {"left_circle":"l_circle","right_circle":"r_circle",
+               "left_point":"l_point","right_point":"r_point",
+               "left_net_side":"l_net_side","right_net_side":"r_net_side",
+               "outside_left":"outside_l","outside_right":"outside_r"}
+    return aliases.get(lane,lane) or None
+
 def edge_rows(payload):
     data = payload.get("data", payload)
     result = {}
@@ -21,7 +31,7 @@ def edge_rows(payload):
         pct = row.get("savePctg", saves / shots)
         if not isinstance(pct, (int, float)) or not 0 <= pct <= 1:
             continue
-        result[area] = {"saves": saves, "goalsAgainst": goals, "shotsAgainst": shots, "savePctg": pct, "leaguePercentile": row.get("savePctgPercentile")}
+        result[normalize_lane(area)] = {"saves": saves, "goalsAgainst": goals, "shotsAgainst": shots, "savePctg": pct, "leaguePercentile": row.get("savePctgPercentile")}
     return result
 
 def collect_goalie_edge(games, slate_day, fetch, observed_at):
@@ -54,7 +64,7 @@ def target_lane(game, profiles):
         profile = profiles.get(pid, {})
         for area, row in profile.get("areas", {}).items():
             if row["goalsAgainst"] > 0:
-                candidates.append({"side":side,"goalie":pid,"lane":area,**row,
+                candidates.append({"side":side,"goalie":pid,"lane":normalize_lane(area),**row,
                                    "source":profile.get("source"),"published_at":profile.get("published_at")})
     if not all(profiles.get(str(game.get(k)), {}).get("areas") for k in ("home_goalie","away_goalie")) or not candidates:
         return None, candidates
