@@ -24,9 +24,28 @@ def utc_now():
 
 
 def official_json(url):
+    # Only final, reconciled historical PBP is cached. Live schedule and roster
+    # requests always remain fresh.
+    try:
+        from . import evidence_cache as cache
+    except ImportError:
+        import evidence_cache as cache
+    historical = url.startswith(NHL+"/gamecenter/") and url.endswith("/play-by-play")
+    if historical:
+        old=cache.read("final-pbp",url,30)
+        if old is not None:
+            try:
+                normalize_goals(old, url.split("/")[-2], old["gameDate"], utc_now(), url)
+                return old
+            except (ValueError, KeyError, TypeError):
+                pass
     req = Request(url, headers={"User-Agent": "Blender/1.0", "Accept": "application/json"})
     with open_public(req, timeout=12) as response:
-        return json.load(response)
+        payload = json.load(response)
+    if historical and payload.get("gameState") in FINAL_STATES:
+        normalize_goals(payload, url.split("/")[-2], payload["gameDate"], utc_now(), url)
+        cache.write("final-pbp",url,payload)
+    return payload
 
 
 def open_public(request, timeout):
