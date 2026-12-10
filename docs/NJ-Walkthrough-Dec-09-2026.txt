@@ -1,0 +1,70 @@
+NHL BLENDER • UNRESTRICTED G0–G6
+Saved reference and execution trace | Detroit at New Jersey | Dec. 9, 2026 | Pregame walkthrough
+Scope: The gates as worked and reviewed in chat, not a code patch, certified production run, or slate Core. Do not apply to the separate Original engine. G7 and G8 are under review and are not locked in by this file.
+
+ALIGNMENT IN ORDER
+One target goalie and shot-origin weakness → entire attacking-side pool → natural shooter archetype → handedness by position → exact finish vs. goalie → access tonight → opponent defense's concessions to that same profile.
+Each gate has a separate job and inherits the earlier alignment. Show who entered, who advances or carries a flag, and why. Do not substitute generic averages, season scoring totals, shot volume, odds, or name/line rank. Keep projected and confirmed inputs separate.
+
+G0 — TARGET SELECTION (also called the first goalie check in the walkthrough)
+Compare each goalie using documented save percentages by specific zone and their underlying saves, goals and samples. Pick one goalie, one attacking side, one weakness to carry forward. Do not compare team strength or carry both sides.
+Game 1: Detroit's Daniil Tarasov, high slot: 32 saves / 42, 10 goals allowed, 76.2% (10.9th league percentile). New Jersey's Connor Hellebuyck: 20 / 24, 4 allowed, 83.3%. Counterevidence: low slot Tarasov 54 / 61 (88.5%) vs. Hellebuyck 72 / 85 (84.7%); crease 13 / 15 (86.7%) vs. 8 / 13 (61.5%). The selected direction is New Jersey attacking Tarasov's high slot. EDGE's zone is shot origin, not where the puck crossed the goal line.
+Sources: https://api-web.nhle.com/v1/edge/goalie-shot-location-detail/8480193/20262027/2
+https://api-web.nhle.com/v1/edge/goalie-shot-location-detail/8476945/20262027/2
+
+G1 — ELIGIBLE POPULATION
+Build the full dated pool from the one attacking side. Include eligible depth forwards, defensemen and special teamers. RotoWire for deployment and projected availability; official NHL records for identity and transactions.
+18 projected NJ skaters: Jesper Boqvist, Connor Brown, Luke Evangelista, Arseny Gritsyuk, Lenni Hämeenaho, Nico Hischier, Jack Hughes, Timo Meier, Marc McLaughlin, Stefan Noesen, Ben Steeves, Riley Tufte, Declan Chisholm, Brenden Dillon, Dougie Hamilton, Luke Hughes, Jonas Siegenthaler, Anton Silayev.
+Cody Glass and Evan Rodrigues out; Jesper Bratt, Johnathan Kovacevic, Lombardi, Anthony Mantha, Brett Pesce on injury lists; Ethan Edwards projected scratch. No goalies or Detroit skaters in the pool.
+Sources: https://www.rotowire.com/hockey/nhl-lineups.php
+https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php
+https://api-web.nhle.com/v1/roster/NJD/20262027
+
+G2 — SHOOTER ARCHETYPE
+Identify each player's own repeatable finishing style independently of this goalie before deciding whether that style can attack the selected weakness. A shot label, one occurrence in the zone, or a deployment label is not a shooter archetype.
+18 → 6 high-slot archetype fits: Jack Hughes, puck-carrying middle-lane finisher (VGK Oct. 30 and PIT Dec. 5); Arseny Gritsyuk, rush catch-and-release finisher (WPG Nov. 28 and OTT Oct. 12); Nico Hischier, interior receiver/quick finisher (SJS Dec. 1 and VAN); Timo Meier, power winger who cuts inside and can finish off a feed (TOR and VAN examples); Luke Hughes, mobile defenseman who steps into the middle (PHI Oct. 1 and CGY Mar. 12); Dougie Hamilton, defenseman stepping off the blue line to one-time a return feed (NYI Nov. 7 and STL Feb. 28).
+The other 12 did not advance on this high-slot route: Boqvist, Brown, Evangelista, Hämeenaho, McLaughlin, Noesen, Steeves, Tufte, Chisholm, Dillon, Siegenthaler and Silayev. This does not say they cannot score via other routes.
+Evidence examples:
+https://www.nhl.com/news/new-jersey-devils-pittsburgh-penguins-game-recap-december-5-2026
+https://www.nhl.com/jets/news/jets-comeback-attempt-comes-up-short
+https://www.nhl.com/devils/news/game-story-2025020807
+https://www.nhl.com/devils/news/devils-at-canucks-10-30-24-game-story
+https://www.nhl.com/devils/news/live-updates-2026020009
+https://www.nhl.com/video/njd-stl-hamilton-scores-ppg-against-jordan-binnington-6390176937112
+
+G3 — HANDEDNESS BY SHOOTER POSITION
+Show actual credited concessions in the selected lane for right-shot F, left-shot F, right-shot D, and left-shot D. Do not collapse forward and defense or advance only the top bucket. Unequal supporting counts stay unequal; a supported profile is not vetoed just because another profile leads or is unfilled.
+Tarasov's 10 high-slot concessions reconstructed from PBP and NHL player identities: right-shot F 4 (Samoskevich, Reinhart, Pastrnak, Logan O'Connor); left-shot D 3 (Evans, Middleton, Dunn); right-shot D 2 including circle/slot-boundary Montour (Whitecloud, Montour); left-shot F 1 (Cotter). EDGE provides the total; this is a reconstruction, not a handedness table published by EDGE.
+6 → 6: Jack, Gritsyuk, Hischier and Meier left-shot F; Luke left-shot D; Hamilton right-shot D. No right-shot forward was inserted from outside the G2 pool.
+
+G4 — FINISHING MECHANISM
+Connect the skater's actual finishing action and net-entry target to how the selected goalie was beaten, within the selected shot-origin lane. Separate direct matches, approximate matches, counterevidence and missing net-entry details. A goalmouth location cannot be inferred from shot origin.
+Jack, Gritsyuk, Hischier and Meier own high-slot one-timers; Cotter's credited high-slot one-timer against Tarasov proved the forward concession route. Do not assume all four had identical net-entry targets. Luke owns a high-slot wrist shot; Tarasov conceded that mechanism to L-D Evans and Middleton. Hamilton owns a high-slot one-timer, but Montour was at the circle/slot boundary and Whitecloud shot with Tarasov down after a collision. Five direct action/lane matches; Hamilton carried with a goalie-mechanism flag, not a clean match.
+https://www.nhl.com/video/van-det-cotter-scores-goal-against-daniil-tarasov-6408901663112
+https://www.nhl.com/news/new-jersey-devils-colorado-avalanche-game-recap-february-26
+https://www.nhl.com/sabres/news/postgame-report-buffalo-sabres-new-jersey-devils-recap-highlights
+https://www.nhl.com/news/calgary-flames-san-jose-sharks-game-recap-338977370
+https://www.nhl.com/news/detroit-red-wings-seattle-kraken-game-recap-october-20-2026
+https://www.nhl.com/news/calgary-flames-detroit-red-wings-game-recap-december-1-2026
+
+G5 — DEPLOYMENT
+Check whether today's EV, PP1, PP2 or PK assignments actually give each candidate access to that finish. A line or unit label alone is not proof of finishing access or superior alignment.
+Carried Jack Hughes and Meier at EV on line 1 (both also projected PP1); Gritsyuk at EV on line 2 (also PP2); Hischier on PP1 (EV line 2); Luke Hughes on PP1; Hamilton on PP2 with G4 flag unchanged. Projected PP1: Jack Hughes, Meier, Brown, Hischier, Luke Hughes. Projected PP2: Noesen, Gritsyuk, Evangelista, Chisholm, Hamilton.
+https://www.rotowire.com/hockey/nhl-lineups.php
+https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php
+
+G6 — DEFENSIVE INTERACTION
+Count credited goals THIS DEFENSE conceded to each still-eligible combination of shooter archetype, handedness/position and finish in the goalie-aligned lane. Same sample for each profile. Show comparable counts and EV/PP distinctions; separate boundary/ambiguous examples. Count events once per profile, not once per candidate. Do not count shots or how a play started. Do not treat profiles as equal unless the evidence shows it, and do not use rank alone to erase a supported route.
+Detroit sample: 29 completed regular-season games (Oct. 2–Dec. 5), 81 credited goals with a Detroit goalie in net; no shootouts or empty nets. Official PBP plus recaps/video for lane and action.
+• Left-shot F, high-slot one-timer: 2 direct EV (Cotter, Celebrini); a separate PP boundary example (Gridin), not the same as those two. Jack, Meier and Gritsyuk carry EV support. Hischier's projected PP route is not equally supported by these observations.
+• Left-shot D, high-slot wrist: 3 direct (Middleton and Lohrei EV, Evans PP). Luke carries this profile.
+• Right-shot D, high-slot one-timer: 3 direct defense-side (Barron and Whitecloud EV, Durzi PP); Montour separately on the circle edge. Whitecloud counts as a defense concession but not a clean goalie-beating example for G4. Hamilton carries the G4 flag forward.
+https://api-web.nhle.com/v1/club-schedule-season/DET/20262027
+https://www.nhl.com/video/sjs-det-celebrini-scores-goal-against-john-gibson-6407029807112
+https://www.nhl.com/video/det-cgy-gridin-scores-ppg-against-john-gibson-6407365337112
+https://www.nhl.com/news/detroit-red-wings-boston-bruins-game-recap-december-5-2026
+https://www.nhl.com/news/st-louis-blues-detroit-red-wings-game-recap-october-31-2026
+
+OPEN REVIEW — NOT A RULE CHANGE
+G7 (Puck Creation) and G8 (Finishing Ownership) are not approved as run. Revisit whether either adds a new piece of matchup alignment instead of repeating deployment, credited finish or the later comparison. Do not turn a named passer, play-start detail, or lack of an identical old setup into a veto.
+

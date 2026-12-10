@@ -549,12 +549,19 @@ def run(ledger, roster, date):
                         for action, target in goalie_routes:
                             exact_scorer = [e for e in in_lane if ag.route_action(e) == action
                                             and ag.target(e) == target]
-                            if exact_scorer:
+                            # NJ walkthrough basis: known same action and lane may
+                            # advance with missing shooter net-entry evidence. A
+                            # known conflicting shooter target is not this case.
+                            unknown_target_scorer = [e for e in in_lane if ag.route_action(e) == action
+                                                     and not ag.target(e)]
+                            if exact_scorer or unknown_target_scorer:
                                 aligned_mechanisms.append({
-                                    "action":action, "target":target, "alignment":"exact_action_and_target",
+                                    "action":action, "target":target, "alignment":("exact_action_and_target" if exact_scorer else "action_and_lane_match_net_entry_unverified"),
+                                    "scorer_net_entry_verified":bool(exact_scorer),
+                                    "unverified_scorer_event_ids":[list(goal_id(e)) for e in unknown_target_scorer],
                                     "goalie_goal_ids":[list(goal_id(e)) for e in clean
                                                        if (ag.route_action(e), ag.target(e)) == (action, target)],
-                                    "scorer_goal_ids":[list(goal_id(e)) for e in exact_scorer],
+                                    "scorer_goal_ids":[list(goal_id(e)) for e in (exact_scorer or unknown_target_scorer)],
                                 })
                         for e in in_lane:
                             action = ag.route_action(e)
@@ -584,7 +591,7 @@ def run(ledger, roster, date):
                               player_id=pid, game_id=gid, goalie_id=goalie)
                         continue
                     g4_pass = bool(aligned_mechanisms or g4_flags)
-                    g4_status = ("PASS" if aligned_mechanisms else
+                    g4_status = (("PASS" if not aligned_walkthrough or any(m.get("scorer_net_entry_verified") for m in aligned_mechanisms) else "CARRY_FLAGGED") if aligned_mechanisms else
                                  "CARRY_FLAGGED" if g4_flags else "ELIMINATED")
                     record(4, **identity, decision=g4_status,
                            advanced=g4_pass, player_actions=own_actions,
