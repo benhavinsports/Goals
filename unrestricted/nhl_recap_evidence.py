@@ -151,13 +151,14 @@ def extract(html, goals, source, observed_at):
         # the separate recap net-entry description, and never as a route by itself.
         official_action = {"wrist":"wrist", "snap":"snap", "slap":"slap", "backhand":"backhand",
                            "tip-in":"deflection", "deflected":"deflection"}.get(goal.get("officialShotType"))
-        if "goalieTarget" in out and not out.get("finishingAction") and official_action:
+        if not out.get("finishingAction") and official_action:
             out["finishingAction"] = official_action
         # G6/G7 observations don't depend on a G4 goal-mouth description.
         # Retain the explicitly observed event context without guessing a zone
         # or treating an action by itself as a goalie concession route.
         if (("goalieTarget" in out and "finishingAction" in out)
-                or "opportunityOrigin" in out or "defensiveBreakdown" in out):
+                or "opportunityOrigin" in out or "defensiveBreakdown" in out
+                or "finishingAction" in out):
             output.append(out)
     return output
 
