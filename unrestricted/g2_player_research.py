@@ -9,10 +9,10 @@ from datetime import date
 from .nhl_official_inputs import NHL, normalize_goals, utc_now, official_json
 from .nhl_recap_evidence import collect_annotations
 
-def collect_player_goals(roster, goals, slate_day, fetch=official_json, workers=8):
+def collect_player_goals(roster, goals, slate_day, fetch=official_json, workers=8, season_offset=0):
     ids = sorted({str(p["player_id"]) for p in roster if p.get("player_id")})
     day = date.fromisoformat(slate_day)
-    year = day.year - (day.month < 9)
+    year = day.year - (day.month < 9) - season_offset
     season = f"{year}{year+1}"
     known = {(str(g["gameId"]), str(g["eventId"])): g for g in goals}
     existing = defaultdict(set)
@@ -69,4 +69,4 @@ def collect_player_goals(roster, goals, slate_day, fetch=official_json, workers=
         row["unresolved_goal_games"] = sorted(set(row["expected_goal_games"])-existing[pid])
         row["collection_complete"] = row["log_retrieved"] and not row["unresolved_goal_games"]
     return new_goals, fetched_games, {"players":receipts,"game_errors":errors,"eligible_ids":ids,
-                                      "published_at":utc_now()}
+                                      "published_at":utc_now(),"season":season}
