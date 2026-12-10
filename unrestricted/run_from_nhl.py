@@ -23,6 +23,7 @@ else:
     from nhl_projected_lineups import projected_games
 
 ANNOTATIONS = {
+    "shooterArchetype", "shooterArchetypeSource", "edgeArea", "edgeAreaSource",
     "finishingAction", "goalieTarget", "opportunityOrigin", "defensiveBreakdown", "delivery",
     "edgeArea", "edgeAreaSource", "shooterArchetype", "shooterArchetypeSource",
 }
