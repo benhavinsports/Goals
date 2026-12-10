@@ -77,6 +77,7 @@ def normalize_goals(payload, game_id, game_day, observed, source):
     results = []
     player_names = {r.get("playerId"): (r.get("lastName") or {}).get("default")
                     for r in payload.get("rosterSpots", [])}
+    positions = {r.get("playerId"): r.get("positionCode") for r in payload.get("rosterSpots", [])}
     seen = set()
     for play in payload["plays"]:
         period = play.get("periodDescriptor", {})
@@ -98,6 +99,9 @@ def normalize_goals(payload, game_id, game_day, observed, source):
             "type": "goal", "credited": True, "gameId": str(game_id), "eventId": event_id,
             "date": game_day, "shooterId": scorer, "ownerTeamId": team,
             "scorer_last_name": player_names.get(scorer),
+            "shooterPosition": positions.get(scorer),
+            "situationCode": situation,
+            "shooterIsHome": team == home["id"],
             "againstTeamId": opponent[team]["abbrev"], "againstOfficialTeamId": opponent[team]["id"],
             "goalieId": None if empty else goalie, "emptyNet": empty if (empty or goalie) else None,
             "assist1PlayerId": d.get("assist1PlayerId"), "assist2PlayerId": d.get("assist2PlayerId"),
