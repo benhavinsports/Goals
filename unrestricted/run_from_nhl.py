@@ -505,9 +505,11 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     else:
         edge_profiles = evidence.get("goalie_edge_profiles", {})
     attacking_roster = []
+    target_lanes = {}
     for game in evidence.get("games", []):
         target, _ = target_lane(game, edge_profiles)
         if target:
+            target_lanes[str(game["game_id"])] = target["lane"]
             attacking_roster.extend(p for p in evidence.get("roster", [])
                 if str(p.get("game_id")) == str(game["game_id"]) and p.get("team") == game.get(target["side"] + "_team"))
     new_goals, extra_games, g2_coverage = collect_player_goals(
@@ -518,6 +520,11 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         annotations, errors = collect_annotations(extra_games, new_goals)
         capture["historical_goal_annotations"].extend(annotations)
         capture.setdefault("recap_errors", []).extend(errors)
+    capture["observed_at"] = utc_now()
+    from unrestricted.g2_expanded_research import expand
+    import os
+    scouting_path = Path(os.environ.get("BLENDER_EVIDENCE_CACHE", ".blender-evidence-cache")) / "g2-scouting-ledger.json"
+    g2_coverage["expanded_research"] = expand(capture, attacking_roster, target_lanes, reuse_path=scouting_path)
     capture["observed_at"] = utc_now()
     ledger, roster = build_ledger(capture, evidence, mode)
     ledger["g2_research_coverage"] = g2_coverage
@@ -548,10 +555,10 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     if handedness_coverage.get("observed_at"):
         capture["observed_at"] = handedness_coverage["observed_at"]
         ledger["as_of"] = handedness_coverage["observed_at"]
-    scouting_coverage = {}
+    from nhl_true_blender_engine.scouting_ledger import save as save_scouting
+    scouting_coverage = save_scouting(ledger, roster, scouting_path)
     if input_snapshot_dir is not None:
-        from nhl_true_blender_engine.scouting_ledger import save as save_scouting
-        scouting_coverage = save_scouting(ledger, roster, input_snapshot_dir / "scouting-ledger.json")
+        save_scouting(ledger, roster, input_snapshot_dir / "scouting-ledger.json")
     derived_opportunities, derived_deployments = ([], [])
     if mode == "projected":
         derived_opportunities, derived_deployments = derive_projected_route_inputs(ledger, roster)
