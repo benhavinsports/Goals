@@ -179,7 +179,7 @@ def extract(html, goals, source, observed_at):
         # or treating an action by itself as a goalie concession route.
         if (("goalieTarget" in out and "finishingAction" in out)
                 or "opportunityOrigin" in out or "defensiveBreakdown" in out
-                or "finishingAction" in out or "shooterArchetype" in out or "edgeArea" in out):
+                or "shooterArchetype" in out or "edgeArea" in out):
             output.append(out)
     return output
 
