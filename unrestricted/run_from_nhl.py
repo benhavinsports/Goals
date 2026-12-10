@@ -494,8 +494,22 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     # Research the complete eligible roster before any G2 decision.
     from unrestricted.g2_player_research import collect_player_goals
     from unrestricted.nhl_recap_evidence import collect_annotations
+    from unrestricted.permanent_gate_evidence import collect_goalie_edge, target_lane
+    from datetime import timezone
+    # Current EDGE data must never be imported into a historical replay.
+    edge_profiles, edge_errors = ({}, [])
+    if capture["date"] >= datetime.now(timezone.utc).date().isoformat():
+        edge_profiles, edge_errors = collect_goalie_edge(evidence.get("games", []), capture["date"], official_json, utc_now)
+    else:
+        edge_profiles = evidence.get("goalie_edge_profiles", {})
+    attacking_roster = []
+    for game in evidence.get("games", []):
+        target, _ = target_lane(game, edge_profiles)
+        if target:
+            attacking_roster.extend(p for p in evidence.get("roster", [])
+                if str(p.get("game_id")) == str(game["game_id"]) and p.get("team") == game.get(target["side"] + "_team"))
     new_goals, extra_games, g2_coverage = collect_player_goals(
-        evidence.get("roster", []), capture["historicalOfficialPbpEvents"], capture["date"]
+        attacking_roster, capture["historicalOfficialPbpEvents"], capture["date"]
     )
     capture["historicalOfficialPbpEvents"].extend(new_goals)
     if extra_games:
@@ -505,6 +519,9 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     capture["observed_at"] = utc_now()
     ledger, roster = build_ledger(capture, evidence, mode)
     ledger["g2_research_coverage"] = g2_coverage
+    ledger["goalie_edge_profiles"] = edge_profiles
+    ledger["goalie_edge_errors"] = edge_errors
+    ledger["permanent_g0_g2"] = True
     handedness_coverage = collect_handedness(
         roster, ledger["historicalOfficialPbpEvents"], capture["date"]
     )
