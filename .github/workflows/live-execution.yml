@@ -45,6 +45,9 @@ jobs:
         run: |
           python -m pip install -r requirements.txt
           python -m pip install -r nhl_true_blender_engine/requirements.txt
+      - name: Prepare shared master ledger evidence
+        continue-on-error: true
+        run: python -m nhl_true_blender_engine.master_ledger --download --output data/master-ledger.json
       - name: Execute unrestricted G0-G10 independently
         if: ${{ !cancelled() && steps.request.outcome == 'success' && steps.source_dependencies.outcome == 'success' }}
         run: |
