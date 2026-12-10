@@ -491,7 +491,20 @@ def derive_projected_route_inputs(ledger, roster):
 
 
 def execute(capture, evidence, mode, input_snapshot_dir=None):
+    # Research the complete eligible roster before any G2 decision.
+    from unrestricted.g2_player_research import collect_player_goals
+    from unrestricted.nhl_recap_evidence import collect_annotations
+    new_goals, extra_games, g2_coverage = collect_player_goals(
+        evidence.get("roster", []), capture["historicalOfficialPbpEvents"], capture["date"]
+    )
+    capture["historicalOfficialPbpEvents"].extend(new_goals)
+    if extra_games:
+        annotations, errors = collect_annotations(extra_games, new_goals)
+        capture["historical_goal_annotations"].extend(annotations)
+        capture.setdefault("recap_errors", []).extend(errors)
+    capture["observed_at"] = utc_now()
     ledger, roster = build_ledger(capture, evidence, mode)
+    ledger["g2_research_coverage"] = g2_coverage
     handedness_coverage = collect_handedness(
         roster, ledger["historicalOfficialPbpEvents"], capture["date"]
     )
@@ -532,6 +545,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         "scheduled_game_ids": capture["scheduled_game_ids"],
         "credited_goal_count": len(capture["historicalOfficialPbpEvents"]),
         "handedness_coverage": handedness_coverage,
+        "g2_research_coverage": g2_coverage,
         "annotated_goal_count": sum(1 for g in ledger["historicalOfficialPbpEvents"] if g.get("annotation_source")),
         "recap_errors": capture.get("recap_errors", []),
         "projected_lineup_errors": capture.get("projected_lineup_errors", []),
