@@ -412,14 +412,32 @@ def run(ledger, roster, date):
                         return None
                     return value
 
+                # Finish the independent G2 census before any G3 comparison.
+                g2_candidates = []
                 for p in eligible:
                     pid = p["player_id"]
                     identity = dict(game_id=gid, player_id=pid)
                     own = [e for e in goal_events if eid(e.get("shooterId")) == pid]
-
-                    # G2 — the player's own shooter archetype. This is independent
-                    # of tonight's goalie; opponent matching belongs to G4.
                     own_actions = sorted({signature(e)[0] for e in own if signature(e)[0]})
+                    # An action by itself is not a natural scoring archetype.
+                    # Preserve sourced context and shot origin for each credited goal.
+                    contextual = []
+                    for e in own:
+                        action = signature(e)[0]
+                        origin = e.get("shot_origin_xy")
+                        creation = route_value(e, "opportunityOrigin")
+                        delivery = route_value(e, "delivery")
+                        spatial = (isinstance(origin, (list, tuple)) and len(origin) == 2
+                                   and all(isinstance(v, (int, float)) for v in origin))
+                        if action and (spatial or creation or delivery or route_value(e, "goalZone")):
+                            contextual.append({
+                                "goal_id": list(goal_id(e)), "action": action,
+                                "shot_origin_xy": origin if spatial else None,
+                                "creation": creation, "delivery": delivery,
+                                "goal_zone": route_value(e, "goalZone"),
+                                "source": e.get("source"),
+                            })
+                    research = ledger.get("g2_research_coverage", {}).get("players", {}).get(pid, {})
                     archetype = {
                         "credited_goal_ids": [list(goal_id(e)) for e in own],
                         "finishing_actions": own_actions,
@@ -428,14 +446,24 @@ def run(ledger, roster, date):
                                                        if route_value(e, "delivery")}),
                         "goal_zones": sorted({route_value(e, "goalZone") for e in own
                                               if route_value(e, "goalZone")}),
-                        "status": "documented" if own_actions else "no_documented_shooter_archetype",
+                        "contextual_finishes": contextual,
+                        "research_receipt": research,
+                        "status": "documented_finishing_context" if contextual else "research_incomplete",
                     }
-                    g2_pass = bool(own_actions)
-                    record(2, **identity, decision="PASS" if g2_pass else "ELIMINATED",
+                    # No missing-data elimination: an evidence gap must be
+                    # explicit and must not be reported as a documented mismatch.
+                    g2_pass = bool(contextual)
+                    record(2, **identity, decision="PASS" if g2_pass else "RESEARCH_INCOMPLETE",
                            advanced=g2_pass, shooter_archetype=archetype,
                            independent_of_target_goalie=True)
-                    if not g2_pass:
-                        continue
+                    if g2_pass:
+                        g2_candidates.append((p, own, own_actions))
+                    else:
+                        issue(2, "independent shooter archetype research incomplete; no mismatch established",
+                              player_id=pid, game_id=gid, blocking=False)
+                for p, own, own_actions in g2_candidates:
+                    pid = p["player_id"]
+                    identity = dict(game_id=gid, player_id=pid)
 
                     # G3 — handedness is compared with shooters who actually scored
                     # on the G0 target goalie. The candidate is never compared with
