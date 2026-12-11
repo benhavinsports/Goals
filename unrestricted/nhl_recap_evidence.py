@@ -193,7 +193,7 @@ def official_recap(url):
     if isinstance(old,str): return old
     q = Request(url, headers={"User-Agent":"Blender/1.0", "Accept":"text/html"})
     with open_public(q, timeout=12) as r:
-        if r.geturl().split("?")[0].rstrip("/") != url:
+        if r.geturl().split("?")[0].rstrip("/") != url.split("?")[0].rstrip("/"):
             raise ValueError("recap redirected away from the dated matchup")
         html=r.read(2_500_000).decode("utf-8", "replace")
     if html.strip(): cache.write("dated-recap",url,html)
