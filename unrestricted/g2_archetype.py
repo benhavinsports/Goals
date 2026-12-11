@@ -1,18 +1,20 @@
-"""G2: independent, evidence-tagged scoring styles, then selected-lane fit.
+"""G2: independent shooter scoring archetype matched to the G0 weakness lane.
 
-Do not infer a natural archetype from a shot label, a coordinate alone,
-a deployment assignment, or a player's name. A goal-mouth target is not a lane.
+Primary evidence is each skater's own NHL EDGE credited goals by rink-origin
+area. Recap labels are optional corroboration, never a required input. No
+same-goalie head-to-head requirement and no shot-volume ranking.
 """
-from collections import defaultdict
+from collections import defaultdict, Counter
 try:
     from .permanent_gate_evidence import normalize_lane
 except ImportError:
     from permanent_gate_evidence import normalize_lane
 
-def classify(goals, selected_lane):
+def classify(goals, selected_lane, edge_profile=None):
     selected_lane = normalize_lane(selected_lane)
     profiles = defaultdict(list)
     unclassified = []
+    actions = Counter()
     for event in goals:
         key = (str(event.get("gameId","")),str(event.get("eventId","")))
         if not all(key) or not event.get("source"):
@@ -20,30 +22,62 @@ def classify(goals, selected_lane):
         style = event.get("shooterArchetype")
         lane = normalize_lane(event.get("edgeArea")) if event.get("edgeAreaSource") else None
         lane_source = event.get("edgeAreaSource")
-        approximate = False
-        if not lane and event.get("providerOriginSource"):
-            lane = normalize_lane(event.get("providerOriginZone"))
-            lane_source = event["providerOriginSource"]
-            approximate = bool(lane)
         if not style or not event.get("shooterArchetypeSource"):
             unclassified.append(key)
-            continue
-        profiles[style].append({"goal_id":key,"lane":lane,
-                                "style_source":event["shooterArchetypeSource"],
-                                "lane_source":lane_source,"lane_approximate":approximate})
-    # A repeatable style requires corroboration, not merely a single occurrence.
+        else:
+            profiles[style].append({"goal_id":key,"lane":lane,
+                                    "style_source":event["shooterArchetypeSource"],
+                                    "lane_source":lane_source})
+        action = event.get("finishingAction") or {
+            "wrist":"wrist","snap":"snap","slap":"slap",
+            "backhand":"backhand","tip-in":"deflection","deflected":"deflection",
+        }.get(str(event.get("officialShotType") or "").lower())
+        if action:
+            actions[str(action)] += 1
     documented = {style: rows for style, rows in profiles.items()
                   if len({r["goal_id"] for r in rows}) > 1}
-    aligned = {style: rows for style, rows in documented.items()
-               if selected_lane and any(r["lane"] == selected_lane for r in rows)}
-    return {"profiles": dict(profiles), "documented_profiles": documented,
-            "aligned_profiles": aligned, "selected_lane": selected_lane,
-            "unclassified_goal_ids": unclassified,
-            "decision": "PASS" if aligned else "RESEARCH_REQUIRED"}
+    legacy_aligned = {style: rows for style, rows in documented.items()
+                      if selected_lane and any(r["lane"] == selected_lane for r in rows)}
+    edge = edge_profile or {}
+    areas = edge.get("areas") if isinstance(edge.get("areas"),dict) else {}
+    selected = areas.get(selected_lane) if selected_lane else None
+    if isinstance(selected,dict) and type(selected.get("goals")) is int:
+        own_goals = selected["goals"]
+        aligned = {"OBSERVED_OWN_GOAL_ORIGIN": [{
+            "lane": selected_lane,
+            "goals": own_goals,
+            "sog_context_only": selected.get("sog"),
+            "source": selected.get("source") or edge.get("source"),
+        }]} if own_goals > 0 else {}
+        decision = "PASS" if own_goals > 0 else "ELIMINATED"
+        basis = "NHL_EDGE skater's own credited goals from G0-selected rink-origin area"
+    else:
+        aligned = legacy_aligned
+        decision = "PASS" if aligned else "RESEARCH_REQUIRED"
+        basis = "sourced repeatable recap archetype and lane annotation" if aligned else "skater EDGE lane evidence unavailable"
+        own_goals = None
+    return {
+        "profiles": dict(profiles),
+        "documented_profiles": documented,
+        "aligned_profiles": aligned,
+        "selected_lane": selected_lane,
+        "own_goal_origin_count": own_goals,
+        "own_goal_origin_profile": edge,
+        "observed_finishing_actions": dict(actions),
+        "unclassified_goal_ids": unclassified,
+        "decision": decision,
+        "decision_basis": basis,
+    }
 
-def evaluate_population(eligible, goals, lane):
+def evaluate_population(eligible, goals, lane, edge_profiles=None):
     by_player = defaultdict(list)
     for e in goals:
         by_player[str(e.get("shooterId"))].append(e)
-    return {str(p["player_id"]): classify(by_player[str(p["player_id"])], lane)
-            for p in eligible}
+    edge_profiles = edge_profiles or {}
+    return {
+        str(p["player_id"]): classify(
+            by_player[str(p["player_id"])], lane,
+            edge_profiles.get(str(p["player_id"]))
+        )
+        for p in eligible
+    }
