@@ -11,8 +11,8 @@ except ImportError:
     from nhl_official_inputs import NHL, official_json, utc_now
     from nhl_recap_evidence import SLUGS, official_recap
 
-ROTOWIRE = "https://www.rotowire.com/hockey/nhl-lineups.php"
-ROTOWIRE_ADV = "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
+ROTOWIRE = "https://www.rotowire.com/hockey/nhl-lineups.php?date=tomorrow"
+ROTOWIRE_ADV = "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php?date=tomorrow"
 
 
 def norm(value):
