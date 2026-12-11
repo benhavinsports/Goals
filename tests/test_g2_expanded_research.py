@@ -31,6 +31,19 @@ class G2Expansion(unittest.TestCase):
         e["officialShotType"]="wrist"
         self.assertEqual(classify([e],"high_slot")["decision"],"RESEARCH_REQUIRED")
 
+    def test_edge_goal_origin_passes_without_recap_tag(self):
+        profile={"source":"https://api-web.nhle.com/v1/edge/skater-shot-location-detail/a/now","areas":{"high_slot":{"goals":2,"sog":7,"source":"https://api-web.nhle.com/v1/edge/skater-shot-location-detail/a/now"}}}
+        result=classify([goal("a",1)],"High Slot",profile)
+        self.assertEqual(result["decision"],"PASS")
+        self.assertEqual(result["own_goal_origin_count"],2)
+
+    def test_complete_edge_profile_with_no_goal_in_target_lane_eliminates(self):
+        profile={"source":"https://api-web.nhle.com/v1/edge/skater-shot-location-detail/a/now","areas":{"high_slot":{"goals":0,"sog":4}}}
+        self.assertEqual(classify([goal("a",1)],"high_slot",profile)["decision"],"ELIMINATED")
+
+    def test_missing_edge_profile_remains_research_required(self):
+        self.assertEqual(classify([goal("a",1)],"high_slot",None)["decision"],"RESEARCH_REQUIRED")
+
     def test_other_lane_does_not_pass(self):
         e=[goal("a",1,"crease","redirector"),goal("a",2,"crease","redirector")]
         self.assertNotEqual(classify(e,"high_slot")["decision"],"PASS")
