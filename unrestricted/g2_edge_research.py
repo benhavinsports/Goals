@@ -5,25 +5,41 @@ opponent-goalie weakness lane selected at G0. It does not require same-goalie
 history, recap wording, shot-volume ranking, or goal-mouth anatomy.
 """
 from concurrent.futures import ThreadPoolExecutor
-from nhl_true_blender_engine.edge_live import parse_edge
+from datetime import date
 from .nhl_official_inputs import NHL, official_json, utc_now
 from .permanent_gate_evidence import normalize_lane
 
 def collect(roster, fetch=official_json, observed_at=utc_now, workers=8):
     players = sorted({str(p["player_id"]) for p in roster if p.get("player_id")})
+    slate_day = next((p.get("slate_date") for p in roster if p.get("slate_date")), None)
+    if not slate_day:
+        slate_day = date.today().isoformat()
+    day = date.fromisoformat(slate_day)
+    season_start = day.year if day.month >= 9 else day.year - 1
+    season = f"{season_start}{season_start + 1}"
     profiles, errors = {}, {}
     def one(pid):
-        url = f"{NHL}/edge/skater-shot-location-detail/{pid}/now"
+        url = f"{NHL}/edge/skater-shot-location-detail/{pid}/{season}/2"
         try:
-            parsed = parse_edge(fetch(url), "skater", pid)
+            payload = fetch(url)
+            data = payload.get("data", payload) if isinstance(payload, dict) else None
+            if not isinstance(data, dict):
+                raise ValueError("NHL EDGE skater response not a statistics object")
+            player = data.get("player")
+            if isinstance(player, dict) and player.get("id") is not None and str(player["id"]) != pid:
+                raise ValueError("NHL EDGE skater result player ID mismatch")
+            rows = data.get("shotLocationDetails")
+            if not isinstance(rows, list):
+                raise ValueError("NHL EDGE skater response has no shotLocationDetails")
             areas = {}
-            for row in parsed["rinkZoneRows"]:
-                zone = normalize_lane(row.get("area"))
-                if not zone:
+            for row in rows:
+                zone = normalize_lane(row.get("area")) if isinstance(row, dict) else None
+                goals, sog = row.get("goals"), row.get("sog") if isinstance(row, dict) else (None, None)
+                if not zone or type(goals) is not int or type(sog) is not int or goals < 0 or sog < 0 or goals > sog:
                     continue
                 areas[zone] = {
-                    "goals": row["goals"],
-                    "sog": row["sog"],
+                    "goals": goals,
+                    "sog": sog,
                     "source": url,
                 }
             if not areas:
@@ -34,7 +50,7 @@ def collect(roster, fetch=official_json, observed_at=utc_now, workers=8):
                 "published_at": observed_at(),
                 "scope": "NHL_EDGE_SKATER_OWN_GOALS_BY_RINK_ORIGIN",
                 "areas": areas,
-                "sourceType": parsed["sourceType"],
+                "sourceType": "NHL_EDGE_OFFICIAL_SKATER_GOAL_ORIGIN",
             }, None
         except Exception as exc:
             return pid, None, f"{type(exc).__name__}: {exc}"
@@ -48,7 +64,7 @@ def collect(roster, fetch=official_json, observed_at=utc_now, workers=8):
         "requested": len(players),
         "collected": len(profiles),
         "failed": errors,
-        "source": "https://api-web.nhle.com/v1/edge/skater-shot-location-detail/{playerId}/now",
+        "source": "https://api-web.nhle.com/v1/edge/skater-shot-location-detail/{playerId}/${season}/2",
     }
 
 def merge_scouting_events(ledger, roster):
