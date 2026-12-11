@@ -9,11 +9,9 @@ from datetime import date
 from .nhl_official_inputs import NHL, official_json, utc_now
 from .permanent_gate_evidence import normalize_lane
 
-def collect(roster, fetch=official_json, observed_at=utc_now, workers=8):
+def collect(roster, slate_day=None, fetch=official_json, observed_at=utc_now, workers=8):
     players = sorted({str(p["player_id"]) for p in roster if p.get("player_id")})
-    slate_day = next((p.get("slate_date") for p in roster if p.get("slate_date")), None)
-    if not slate_day:
-        slate_day = date.today().isoformat()
+    slate_day = slate_day or next((p.get("slate_date") for p in roster if p.get("slate_date")), None) or date.today().isoformat()
     day = date.fromisoformat(slate_day)
     season_start = day.year if day.month >= 9 else day.year - 1
     season = f"{season_start}{season_start + 1}"
@@ -33,8 +31,10 @@ def collect(roster, fetch=official_json, observed_at=utc_now, workers=8):
                 raise ValueError("NHL EDGE skater response has no shotLocationDetails")
             areas = {}
             for row in rows:
-                zone = normalize_lane(row.get("area")) if isinstance(row, dict) else None
-                goals, sog = row.get("goals"), row.get("sog") if isinstance(row, dict) else (None, None)
+                if not isinstance(row, dict):
+                    continue
+                zone = normalize_lane(row.get("area"))
+                goals, sog = row.get("goals"), row.get("sog")
                 if not zone or type(goals) is not int or type(sog) is not int or goals < 0 or sog < 0 or goals > sog:
                     continue
                 areas[zone] = {
@@ -64,7 +64,7 @@ def collect(roster, fetch=official_json, observed_at=utc_now, workers=8):
         "requested": len(players),
         "collected": len(profiles),
         "failed": errors,
-        "source": "https://api-web.nhle.com/v1/edge/skater-shot-location-detail/{playerId}/${season}/2",
+        "source": "https://api-web.nhle.com/v1/edge/skater-shot-location-detail/{playerId}/" + season + "/2",
     }
 
 def merge_scouting_events(ledger, roster):
