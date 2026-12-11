@@ -19,6 +19,6 @@ jobs:
         run: python -m compileall -q unrestricted
       - name: Run production Unrestricted and source regression tests
         run: |
-          for suite in test_g2_expanded_research test_nhl_official_inputs test_nhl_projected_lineups test_nhl_recap_evidence test_run_from_nhl test_unrestricted_g0_g10 test_unrestricted_gate_collectors test_unrestricted_sequential_elimination; do
+          for suite in test_g2_edge_research test_g2_expanded_research test_nhl_official_inputs test_nhl_projected_lineups test_nhl_recap_evidence test_run_from_nhl test_unrestricted_g0_g10 test_unrestricted_gate_collectors test_unrestricted_sequential_elimination; do
             python -m unittest discover -s tests -p "$suite.py" -v
           done
