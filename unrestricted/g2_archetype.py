@@ -10,7 +10,7 @@ try:
 except ImportError:
     from permanent_gate_evidence import normalize_lane
 
-def classify(goals, selected_lane, edge_profile=None):
+def classify(goals, selected_lane, edge_profile=None, research_receipt=None):
     selected_lane = normalize_lane(selected_lane)
     profiles = defaultdict(list)
     unclassified = []
@@ -53,8 +53,15 @@ def classify(goals, selected_lane, edge_profile=None):
         basis = "NHL_EDGE skater's own credited goals from G0-selected rink-origin area"
     else:
         aligned = legacy_aligned
-        decision = "PASS" if aligned else "RESEARCH_REQUIRED"
-        basis = "sourced repeatable recap archetype and lane annotation" if aligned else "skater EDGE lane evidence unavailable"
+        receipt = research_receipt or {}
+        complete_zero_goal_history = (not goals and receipt.get("collection_complete") is True
+                                      and not receipt.get("expected_goal_games"))
+        if aligned:
+            decision, basis = "PASS", "sourced repeatable recap archetype and lane annotation"
+        elif complete_zero_goal_history:
+            decision, basis = "ELIMINATED", "complete official game-log and scouting ledger contain no credited goal events to establish a shooter archetype"
+        else:
+            decision, basis = "RESEARCH_REQUIRED", "skater EDGE lane evidence unavailable"
         own_goals = None
     return {
         "profiles": dict(profiles),
@@ -67,17 +74,20 @@ def classify(goals, selected_lane, edge_profile=None):
         "unclassified_goal_ids": unclassified,
         "decision": decision,
         "decision_basis": basis,
+        "research_receipt": research_receipt or {},
     }
 
-def evaluate_population(eligible, goals, lane, edge_profiles=None):
+def evaluate_population(eligible, goals, lane, edge_profiles=None, research_receipts=None):
     by_player = defaultdict(list)
     for e in goals:
         by_player[str(e.get("shooterId"))].append(e)
     edge_profiles = edge_profiles or {}
+    research_receipts = research_receipts or {}
     return {
         str(p["player_id"]): classify(
             by_player[str(p["player_id"])], lane,
-            edge_profiles.get(str(p["player_id"]))
+            edge_profiles.get(str(p["player_id"])),
+            research_receipts.get(str(p["player_id"]))
         )
         for p in eligible
     }
