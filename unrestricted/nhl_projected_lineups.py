@@ -1,15 +1,16 @@
 """RotoWire projected lineup intake joined to official NHL player identities."""
 from datetime import date, datetime
 from html.parser import HTMLParser
+from urllib.request import Request
 import re
 import unicodedata
 
 try:
-    from .nhl_official_inputs import NHL, official_json, utc_now
-    from .nhl_recap_evidence import SLUGS, official_recap
+    from .nhl_official_inputs import NHL, official_json, utc_now, open_public
+    from .nhl_recap_evidence import SLUGS
 except ImportError:
-    from nhl_official_inputs import NHL, official_json, utc_now
-    from nhl_recap_evidence import SLUGS, official_recap
+    from nhl_official_inputs import NHL, official_json, utc_now, open_public
+    from nhl_recap_evidence import SLUGS
 
 ROTOWIRE = "https://www.rotowire.com/hockey/nhl-lineups.php?date=tomorrow"
 ROTOWIRE_ADV = "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php?date=tomorrow"
@@ -56,6 +57,19 @@ class _RotoWireText(HTMLParser):
     def handle_data(self, data):
         if not self.skip:
             self.parts.append(data)
+
+
+def fetch_rotowire(url):
+    """Fetch the provider page live; do not reuse the seven-day NHL-recap cache."""
+    request = Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; NHL-True-Blender/1.0)",
+        "Accept": "text/html",
+    })
+    with open_public(request, timeout=20) as response:
+        final = response.geturl()
+        if final.split("?")[0].rstrip("/") != url.split("?")[0].rstrip("/"):
+            raise ValueError("RotoWire redirected away from the lineup endpoint")
+        return response.read(2_500_000).decode("utf-8", "replace")
 
 
 ROSTER_UNAVAILABLE = {"OUT", "IR", "IR-LT", "IR-NR"}
@@ -338,7 +352,7 @@ def _game_lines(lines, game):
     return lines[start + 2:end]
 
 
-def projected_games(capture, fetch_html=official_recap, fetch_roster=official_json, observed_at=utc_now, *, whole_slate=False):
+def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_json, observed_at=utc_now, *, whole_slate=False):
     """Build projected NHL player pools from RotoWire; NHL feeds supply identity only."""
     slate_day = capture["date"]
     now = datetime.fromisoformat(observed_at().replace("Z", "+00:00"))
