@@ -450,7 +450,7 @@ def run(ledger, roster, date):
 
                 # Finish the independent G2 census before any G3 comparison.
                 g2_candidates = []
-                g2_profiles = evaluate_population(eligible, goal_events, selected_lane, ledger.get("skater_edge_profiles", {})) if permanent else {}
+                g2_profiles = evaluate_population(eligible, goal_events, selected_lane, ledger.get("skater_edge_profiles", {}), ledger.get("g2_research_coverage", {}).get("players", {})) if permanent else {}
                 for p in eligible:
                     pid = p["player_id"]
                     identity = dict(game_id=gid, player_id=pid)
