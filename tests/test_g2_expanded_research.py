@@ -44,6 +44,14 @@ class G2Expansion(unittest.TestCase):
     def test_missing_edge_profile_remains_research_required(self):
         self.assertEqual(classify([goal("a",1)],"high_slot",None)["decision"],"RESEARCH_REQUIRED")
 
+    def test_complete_zero_goal_history_eliminates_not_pending(self):
+        receipt={"collection_complete":True,"expected_goal_games":{}}
+        self.assertEqual(classify([],"high_slot",None,receipt)["decision"],"ELIMINATED")
+
+    def test_incomplete_zero_goal_history_remains_research_required(self):
+        receipt={"collection_complete":False,"expected_goal_games":{}}
+        self.assertEqual(classify([],"high_slot",None,receipt)["decision"],"RESEARCH_REQUIRED")
+
     def test_other_lane_does_not_pass(self):
         e=[goal("a",1,"crease","redirector"),goal("a",2,"crease","redirector")]
         self.assertNotEqual(classify(e,"high_slot")["decision"],"PASS")
