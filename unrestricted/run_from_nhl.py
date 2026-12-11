@@ -533,7 +533,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     ledger["g2_research_coverage"] = g2_coverage
     from unrestricted.g2_edge_research import collect as collect_skater_edge, merge_scouting_events
     ledger["g2_scouting_join"] = merge_scouting_events(ledger, roster)
-    ledger["skater_edge_profiles"], ledger["skater_edge_coverage"] = collect_skater_edge(attacking_roster)
+    ledger["skater_edge_profiles"], ledger["skater_edge_coverage"] = collect_skater_edge(attacking_roster, capture["date"])
     ledger["g2_research_coverage"]["skater_edge"] = ledger["skater_edge_coverage"]
     # Attach independently sourced aggregate profiles by stable NHL identity.
     # These are context receipts only, not gate weights or substitute routes.
