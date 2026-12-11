@@ -4,16 +4,34 @@
   "stage": "projected",
   "verified": false,
   "core": [],
-  "survivors": [],
+  "survivors": [
+    {
+      "game_id": "2026020511",
+      "player_id": "8483495",
+      "player": "Simon Nemec",
+      "team": "CGY",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    }
+  ],
   "pregame": true,
-  "candidate_pool": [],
-  "evaluated_players": 0,
-  "publishedAt": "2026-12-11T16:03:31.366025+00:00",
-  "as_of": "2026-12-11T16:03:13Z",
-  "run_id": "2026-12-11.projected.6b899fff67edbe923362f8c2",
-  "source_commit": "09a40f4f694ed50010614624451216353e165f15",
-  "source_workflow_run_id": "48820366570",
+  "candidate_pool": [
+    {
+      "game_id": "2026020511",
+      "player_id": "8483495",
+      "player": "Simon Nemec",
+      "team": "CGY",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    }
+  ],
+  "evaluated_players": 1,
+  "publishedAt": "2026-12-11T16:07:53.583042+00:00",
+  "as_of": "2026-12-11T16:07:34Z",
+  "run_id": "2026-12-11.projected.7aabd3ce9ecd016216272889",
+  "source_commit": "6743cf974be09594528b7d9d3504076057b6e60c",
+  "source_workflow_run_id": "48821073867",
   "trigger_event": "push",
-  "games_covered": 0,
+  "games_covered": 4,
   "games_scheduled": 4
 }
