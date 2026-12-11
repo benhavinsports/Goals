@@ -450,7 +450,7 @@ def run(ledger, roster, date):
 
                 # Finish the independent G2 census before any G3 comparison.
                 g2_candidates = []
-                g2_profiles = evaluate_population(eligible, goal_events, selected_lane) if permanent else {}
+                g2_profiles = evaluate_population(eligible, goal_events, selected_lane, ledger.get("skater_edge_profiles", {})) if permanent else {}
                 for p in eligible:
                     pid = p["player_id"]
                     identity = dict(game_id=gid, player_id=pid)
@@ -493,18 +493,24 @@ def run(ledger, roster, date):
                     if permanent:
                         profile = g2_profiles[pid]
                         archetype.update(profile)
-                        aligned_ids = {tuple(row["goal_id"]) for rows in profile["aligned_profiles"].values() for row in rows if row["lane"] == selected_lane}
-                        own_actions = sorted({signature(e)[0] for e in own if goal_id(e) in aligned_ids and signature(e)[0]})
-                        g2_pass = profile["decision"] == "PASS" and bool(own_actions)
+                        # G2 uses the player's own NHL EDGE credited-goal
+                        # origins against G0's selected goalie weakness lane.
+                        # Event actions remain available to G4; recap labels
+                        # are corroboration, never a mandatory G2 input.
+                        own_actions = sorted({signature(e)[0] for e in own if signature(e)[0]})
+                        g2_pass = profile["decision"] == "PASS"
+                        g2_decision = ("PASS" if g2_pass else
+                                       "ELIMINATED" if profile["decision"] == "ELIMINATED" else "PENDING")
                     else:
                         g2_pass = bool(contextual)
-                    record(2, **identity, decision="PASS" if g2_pass else "RESEARCH_INCOMPLETE",
+                        g2_decision = "PASS" if g2_pass else "PENDING"
+                    record(2, **identity, decision=g2_decision,
                            advanced=g2_pass, shooter_archetype=archetype,
                            independent_of_target_goalie=True)
                     if g2_pass:
                         g2_candidates.append((p, own, own_actions))
-                    else:
-                        issue(2, "independent shooter archetype research incomplete; no mismatch established",
+                    elif g2_decision == "PENDING":
+                        issue(2, "NHL EDGE skater goal-origin lane evidence must be collected",
                               player_id=pid, game_id=gid, blocking=False)
                 for p, own, own_actions in g2_candidates:
                     pid = p["player_id"]
