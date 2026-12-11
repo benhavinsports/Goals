@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-11",
+  "engine": "unrestricted-g0-g10",
+  "stage": "projected",
+  "verified": false,
+  "core": [],
+  "survivors": [],
+  "pregame": true,
+  "candidate_pool": [],
+  "evaluated_players": 0,
+  "publishedAt": "2026-12-11T05:56:04.126946+00:00",
+  "as_of": "2026-12-11T05:55:46Z",
+  "run_id": "2026-12-11.projected.df17d3ee7b829a4072ba9c60",
+  "source_commit": "ba39784e6672f4982f9e2583a0477829710f34c0",
+  "source_workflow_run_id": "48724261637",
+  "trigger_event": "schedule",
+  "games_covered": 0,
+  "games_scheduled": 4
+}
