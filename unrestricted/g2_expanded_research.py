@@ -6,7 +6,7 @@ from .g2_archetype import classify
 from .g2_player_research import collect_player_goals
 from .nhl_recap_evidence import collect_annotations
 
-FIELDS = ("shooterArchetype","shooterArchetypeSource","edgeArea","edgeAreaSource",
+FIELDS = ("providerOriginZone","providerOriginSource","providerOriginRecordId","providerOriginApproximate","shooterArchetype","shooterArchetypeSource","edgeArea","edgeAreaSource",
           "finishingAction","goalieTarget","opportunityOrigin","delivery")
 def key(e):
     return str(e["gameId"]),str(e["eventId"])
