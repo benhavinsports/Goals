@@ -23,6 +23,7 @@ else:
     from nhl_projected_lineups import projected_games
 
 ANNOTATIONS = {
+    "providerOriginZone", "providerOriginSource", "providerOriginRecordId", "providerOriginApproximate",
     "shooterArchetype", "shooterArchetypeSource", "edgeArea", "edgeAreaSource",
     "finishingAction", "goalieTarget", "opportunityOrigin", "defensiveBreakdown", "delivery",
     "edgeArea", "edgeAreaSource", "shooterArchetype", "shooterArchetypeSource",
@@ -497,10 +498,10 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     from unrestricted.g2_player_research import collect_player_goals
     from unrestricted.nhl_recap_evidence import collect_annotations
     from unrestricted.permanent_gate_evidence import collect_goalie_edge, target_lane
-    from datetime import timezone
+    from zoneinfo import ZoneInfo
     # Current EDGE data must never be imported into a historical replay.
     edge_profiles, edge_errors = ({}, [])
-    if capture["date"] >= datetime.now(timezone.utc).date().isoformat():
+    if capture["date"] >= datetime.now(ZoneInfo("America/New_York")).date().isoformat():
         edge_profiles, edge_errors = collect_goalie_edge(evidence.get("games", []), capture["date"], official_json, utc_now)
     else:
         edge_profiles = evidence.get("goalie_edge_profiles", {})
@@ -525,6 +526,8 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     import os
     scouting_path = Path(os.environ.get("BLENDER_EVIDENCE_CACHE", ".blender-evidence-cache")) / "g2-scouting-ledger.json"
     g2_coverage["expanded_research"] = expand(capture, attacking_roster, target_lanes, reuse_path=scouting_path)
+    from unrestricted.g2_moneypuck import collect_and_join
+    g2_coverage["moneypuck_goal_events"] = collect_and_join(capture, attacking_roster, utc_now)
     capture["observed_at"] = utc_now()
     ledger, roster = build_ledger(capture, evidence, mode)
     ledger["g2_research_coverage"] = g2_coverage
