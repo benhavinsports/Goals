@@ -2,8 +2,12 @@ import unittest
 
 from unrestricted.run_g0_g10 import (
     run, resolve_collectively, scorer_goal_zone_alignment, evidence_axes,
+    g9_goal_zone_profile, g9_select_core,
 )
-from unrestricted.run_from_nhl import derive_projected_route_inputs
+from unrestricted.run_from_nhl import (
+    derive_projected_route_inputs, attach_scouting_fallback_profiles,
+)
+from unrestricted.g2_archetype import classify as classify_g2
 from unrestricted.unrestricted_blender import goal_zone
 
 
@@ -183,6 +187,96 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(decisions(dates[::-1]), decisions(dates))
 
     # G9 zone checks are based on credited scorer/goalie goals, never shots.
+    def test_g9_zone_profile_selects_three_when_fourth_is_tied(self):
+        profiles = {
+            ("g1", "stamkos"): {"aligned": True, "selection_key": [3, -1, 4]},
+            ("g2", "connor"): {"aligned": True, "selection_key": [2, -1, 2]},
+            ("g3", "bennett"): {"aligned": True, "selection_key": [2, -3, 3]},
+            ("g4", "matthew"): {"aligned": True, "selection_key": [2, -3, 2]},
+            ("g5", "mckenna"): {"aligned": True, "selection_key": [2, -3, 2]},
+            ("g6", "matthews"): {"aligned": True, "selection_key": [2, -3, 2]},
+            ("g7", "thompson"): {"aligned": True, "selection_key": [2, -3, 2]},
+        }
+        selected, ranked, boundary = g9_select_core(profiles)
+        self.assertEqual(selected, [("g1", "stamkos"), ("g2", "connor"), ("g3", "bennett")])
+        self.assertEqual(len(ranked), 7)
+        self.assertEqual(set(boundary), {
+            ("g4", "matthew"), ("g5", "mckenna"),
+            ("g6", "matthews"), ("g7", "thompson"),
+        })
+
+    def test_g9_does_not_break_a_tie_larger_than_four(self):
+        profiles = {
+            (f"g{i}", f"p{i}"): {"aligned": True, "selection_key": [2, -1, 2]}
+            for i in range(5)
+        }
+        selected, ranked, boundary = g9_select_core(profiles)
+        self.assertEqual(selected, [])
+        self.assertEqual(len(boundary), 5)
+
+    def test_g2_reuses_saved_permanent_shooter_profile_before_research(self):
+        event = {
+            "gameId": "old-game", "eventId": "goal-1", "date": "2026-12-07",
+            "shooterId": "p1", "goalieId": "old-goalie",
+            "finishingAction": "wrist", "source": NHL, "published_at": AS_OF,
+            "shooterArchetype": "interior_finisher",
+            "shooterArchetypeSource": RECAP,
+        }
+        permanent = {
+            "profile_origin": "PERMANENT_PLAYER_LEDGER",
+            "derived_scoring_archetype": {"statistical_archetype": "interior_or_slot_danger_scorer"},
+            "documented_archetype_labels": ["interior_finisher"],
+            "observed_finishing_actions": {"wrist": 1},
+            "goal_events": [event],
+        }
+        scouting = {
+            "goals": [event],
+            "finishing_actions": {"wrist": 1},
+            "edge": {
+                "source": "https://edge.nhl.com/skaters",
+                "published_at": AS_OF,
+                "areas": {"high_slot": {"goals": 2, "source": "https://edge.nhl.com/skaters",
+                                        "published_at": AS_OF}},
+            },
+        }
+        result = classify_g2([], "high_slot", None, {}, permanent, scouting)
+        self.assertEqual(result["decision"], "PASS")
+        self.assertTrue(result["permanent_profile_consumed"])
+        self.assertTrue(result["scouting_profile_reused"])
+        self.assertEqual(result["permanent_derived_scoring_archetype"]["statistical_archetype"],
+                         "interior_or_slot_danger_scorer")
+        self.assertEqual(result["decision_basis"].split(";")[0],
+                         "saved NHL EDGE skater goal-origin profile matched to G0 lane")
+
+    def test_g1_attaches_existing_scouting_profile_for_missing_roster_identity(self):
+        permanent = {"skaters": {}, "goalies": {}, "coverage": {}}
+        scouting = {
+            "skaters": {
+                "p1": {
+                    "name": "Player One", "team": "HOME", "position": "D",
+                    "position_group": "defense", "position_source": BIOS,
+                    "position_published_at": AS_OF,
+                    "hands": [{"hand": "L", "source": BIOS, "published_at": AS_OF}],
+                    "goals": [{"gameId": "g", "eventId": "1", "source": NHL,
+                               "published_at": AS_OF, "officialShotType": "wrist"}],
+                    "documented_archetypes": {"point_shooter": []},
+                    "finishing_actions": {"wrist": 1},
+                    "edge": {"areas": {"high_slot": {"goals": 1}}},
+                }
+            }
+        }
+        coverage = attach_scouting_fallback_profiles(
+            permanent, scouting,
+            [{"player_id": "p1", "player": "Player One", "team": "HOME",
+              "position": "D", "position_source": BIOS}],
+        )
+        profile = permanent["skaters"]["p1"]
+        self.assertEqual(coverage["attached_count"], 1)
+        self.assertEqual(profile["position_group"], "defense")
+        self.assertEqual(profile["shooting_hand"], "L")
+        self.assertEqual(profile["profile_origin"], "SCOUTING_LEDGER_FALLBACK")
+        self.assertEqual(profile["observed_finishing_actions"], {"wrist": 1})
+
     def test_goal_zone_reads_pbp_shot_origin_xy(self):
         self.assertEqual(goal_zone({"shot_origin_xy": [87, 2]}), "crease")
         self.assertEqual(goal_zone({"shot_origin_xy": [70, 10]}), "inner_slot")
@@ -282,15 +376,16 @@ class SequentialEliminationTests(unittest.TestCase):
             players, established, lambda gate, **row: records.append(row),
             whole_slate=True,
         )
-        # Candidate 0 covers candidate 1's exact inner-slot evidence.
-        # Candidate 2's crease route is distinct and remains incomparable.
-        self.assertEqual(selected, [])
-        self.assertTrue(any(r.get("better_supported") == ["0", "0"]
-                            and r.get("challenger") == ["1", "1"]
-                            for r in records))
-        self.assertFalse(any(r.get("better_supported") == ["0", "0"]
-                             and r.get("challenger") == ["2", "2"]
-                             for r in records))
+        # All three have exact credited-goal zone alignment. Candidate 0
+        # has two matched zones; candidates 1 and 2 remain distinct one-zone
+        # profiles. Three candidates fit the Core without an arbitrary cutoff.
+        self.assertEqual([p["player_id"] for p in selected], ["0", "1", "2"])
+        profiles = {tuple(r["g9_candidate_profile"]): r for r in records
+                    if "g9_candidate_profile" in r}
+        self.assertEqual(profiles[("0", "0")]["matched_zone_count"], 2)
+        self.assertEqual(profiles[("1", "1")]["matched_zone_count"], 1)
+        self.assertEqual(profiles[("2", "2")]["matched_zone_count"], 1)
+        self.assertFalse(any("better_supported" in r for r in records))
 
     def test_g9_known_zone_mismatch_is_not_core_eligible(self):
         players = [{"game_id": str(i), "player_id": str(i)} for i in range(3)]
