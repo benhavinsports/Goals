@@ -787,37 +787,153 @@ def run(ledger, roster, date):
                         if not handedness_supported:
                             continue
 
-                    # G4 — match the player's independent action capability to the
-                    # target goalie's independently documented action + net-entry
-                    # concessions. No skater-vs-same-goalie history is required.
-                    goalie_routes = sorted({
-                        signature(e) for e in hand_matches if all(signature(e))
-                    })
-                    aligned_mechanisms = [
-                        {"action": action, "target": target,
-                         "goalie_goal_ids": [list(goal_id(e)) for e in conceded
-                                             if signature(e) == (action, target)],
-                         "scorer_goal_ids": [list(goal_id(e)) for e in own
-                                             if signature(e)[0] == action]}
-                        for action, target in goalie_routes if action in own_actions
-                    ]
-                    if not goalie_routes:
+                    # G4 — use the saved goalie concession ledger, not only the
+                    # narrow G3 hand-match event subset. G3 already owns hand/F-D
+                    # compatibility; G4 independently checks exact G0 lane,
+                    # finishing action, and net-entry target. Unknown net entry is
+                    # carried with an explicit flag, never guessed.
+                    permanent_goalie = permanent_goalie_profiles.get(goalie, {})
+                    permanent_skater = permanent_skater_profiles.get(pid, {})
+                    scouting_skater = ledger.get("scouting_ledger", {}).get("skaters", {}).get(pid, {})
+                    scouting_goalie = ledger.get("scouting_ledger", {}).get("goalies", {}).get(goalie, {})
+                    own_actions = set(own_actions)
+                    for action_map in (
+                        permanent_skater.get("observed_finishing_actions") or {},
+                        scouting_skater.get("finishing_actions") or {},
+                    ):
+                        own_actions.update(str(action) for action, count in action_map.items() if action and count)
+                    own_actions = sorted(own_actions)
+                    own_targets_by_action = defaultdict(set)
+                    for event in own:
+                        action, target = signature(event)
+                        if action and target:
+                            own_targets_by_action[action].add(target)
+
+                    goalie_event_map = {goal_id(e): dict(e) for e in conceded if all(goal_id(e))}
+                    for event in scouting_goalie.get("concessions", []):
+                        key = goal_id(event)
+                        if not all(key) or not event.get("source") or not event.get("published_at"):
+                            continue
+                        merged = goalie_event_map.setdefault(key, {})
+                        for field, value in event.items():
+                            if merged.get(field) in (None, "", [], {}) and value not in (None, "", [], {}):
+                                merged[field] = value
+                        merged.setdefault("goalieId", goalie)
+                    for event in permanent_goalie.get("hand_position_concession_events", []):
+                        if not str(event.get("evidence_status") or "").lower().startswith("verified"):
+                            continue
+                        lane_value = event.get("target_lane")
+                        lane_source = event.get("target_profile_source") or event.get("source")
+                        lane_stamp = event.get("target_profile_published_at") or event.get("published_at") or event.get("as_of")
+                        if not lane_value or not lane_source or not receipt(
+                            {"source": lane_source, "published_at": lane_stamp}, as_of
+                        ):
+                            continue
+                        key = goal_id(event)
+                        if not all(key):
+                            continue
+                        merged = goalie_event_map.setdefault(key, {
+                            "gameId": key[0], "eventId": key[1], "goalieId": goalie,
+                            "shooterId": event.get("shooter_id") or event.get("shooterId"),
+                            "date": event.get("date"), "source": lane_source,
+                            "published_at": lane_stamp,
+                        })
+                        merged.setdefault("edgeArea", lane_value)
+                        merged.setdefault("edgeAreaSource", lane_source)
+                        merged.setdefault("finishingAction", event.get("finishing_action"))
+                        merged.setdefault("officialShotType", event.get("shot_type"))
+                        if event.get("goalieTarget") or event.get("goalie_target"):
+                            merged.setdefault("goalieTarget", event.get("goalieTarget") or event.get("goalie_target"))
+
+                    def exact_g0_lane(event):
+                        lane_value = event.get("edgeArea")
+                        lane_source = event.get("edgeAreaSource")
+                        lane_stamp = event.get("edgeAreaPublishedAt") or event.get("published_at")
+                        if not lane_value:
+                            lane_value = event.get("target_lane")
+                            lane_source = event.get("target_profile_source") or event.get("source")
+                            lane_stamp = event.get("target_profile_published_at") or event.get("published_at") or event.get("as_of")
+                        if not lane_value or not lane_source or not receipt(
+                            {"source": lane_source, "published_at": lane_stamp}, as_of
+                        ):
+                            return None
+                        return route_value({"edgeArea": lane_value}, "edgeArea")
+
+                    g4_goalie_events = []
+                    exact_lane_events = []
+                    approximate_lane_events = []
+                    for event in goalie_event_map.values():
+                        lane = exact_g0_lane(event)
+                        if lane == selected_lane:
+                            exact_lane_events.append(event)
+                            action, target = signature(event)
+                            if action:
+                                g4_goalie_events.append((action, target or None, event))
+                        elif route_value(event, "providerOriginZone") == selected_lane:
+                            approximate_lane_events.append(event)
+
+                    g4_events_by_key = defaultdict(list)
+                    for action, target, event in g4_goalie_events:
+                        g4_events_by_key[(action, target)].append(event)
+                    goalie_routes = sorted(g4_events_by_key, key=lambda x: (x[0], x[1] or ""))
+                    aligned_mechanisms = []
+                    for action, target in goalie_routes:
+                        if action not in own_actions:
+                            continue
+                        scorer_targets = sorted(own_targets_by_action.get(action, set()))
+                        if target and scorer_targets and target not in scorer_targets:
+                            continue
+                        if target and target in scorer_targets:
+                            status = "DIRECT"
+                            flags = []
+                        elif target:
+                            status = "FLAGGED_SCORER_NET_ENTRY_UNKNOWN"
+                            flags = ["SCORER_NET_ENTRY_UNKNOWN"]
+                        else:
+                            status = "FLAGGED_NET_ENTRY_UNKNOWN"
+                            flags = ["GOALIE_NET_ENTRY_UNKNOWN"]
+                        aligned_mechanisms.append({
+                            "action": action, "target": target, "status": status,
+                            "flags": flags, "shot_origin_lane": selected_lane,
+                            "scorer_net_entry_targets": scorer_targets,
+                            "goalie_goal_ids": [list(goal_id(e)) for e in g4_events_by_key[(action, target)]],
+                            "scorer_goal_ids": [list(goal_id(e)) for e in own if signature(e)[0] == action],
+                        })
+                    if not exact_lane_events:
                         record(4, **identity, decision="PENDING", advanced=False,
-                               reason="target-goalie finishing-action/net-entry concessions not documented")
-                        issue(4, "target-goalie finishing-mechanism evidence must be collected",
-                              player_id=pid, game_id=gid, goalie_id=goalie)
+                               player_actions=own_actions, selected_goalie_lane=selected_lane,
+                               exact_lane_concession_event_count=0,
+                               approximate_lane_concession_event_count=len(approximate_lane_events),
+                               reason="saved goalie concession ledger has no source-verified event in the G0-selected lane")
+                        issue(4, "exact G0-lane finishing-mechanism evidence is not present in the saved goalie ledger",
+                              blocking=False, player_id=pid, game_id=gid, goalie_id=goalie)
                         continue
-                    g4_pass = bool(aligned_mechanisms)
-                    record(4, **identity, decision="PASS" if g4_pass else "ELIMINATED",
-                           advanced=g4_pass, player_actions=own_actions,
+                    if not aligned_mechanisms:
+                        action_events = [e for e in exact_lane_events if signature(e)[0]]
+                        decision = "ELIMINATED" if action_events and own_actions else "PENDING"
+                        record(4, **identity, decision=decision, advanced=False,
+                               player_actions=own_actions, selected_goalie_lane=selected_lane,
+                               target_goalie_lane_actions=sorted({signature(e)[0] for e in action_events}),
+                               exact_lane_concession_event_count=len(exact_lane_events),
+                               reason=("verified G0-lane finishing actions do not match the player's documented action capability"
+                                       if decision == "ELIMINATED" else "G0-lane event action evidence is incomplete"))
+                        if decision == "PENDING":
+                            issue(4, "G0-lane finishing-action evidence remains incomplete",
+                                  blocking=False, player_id=pid, game_id=gid, goalie_id=goalie)
+                        continue
+                    g4_pass = True
+                    record(4, **identity, decision="PASS", advanced=True,
+                           player_actions=own_actions, selected_goalie_lane=selected_lane,
+                           exact_lane_concession_event_count=len(exact_lane_events),
+                           approximate_lane_concession_event_count=len(approximate_lane_events),
                            target_goalie_concessions=[
                                {"action": action, "target": target}
                                for action, target in goalie_routes
                            ],
                            aligned_mechanisms=aligned_mechanisms,
-                           no_head_to_head_requirement=True)
-                    if not g4_pass:
-                        continue
+                           g4_flags=sorted({flag for item in aligned_mechanisms for flag in item["flags"]}),
+                           no_head_to_head_requirement=True,
+                           evidence_source="saved scouting-ledger goalie concessions + verified permanent goalie event receipts")
                     aligned_keys = {(x["action"], x["target"]) for x in aligned_mechanisms}
 
                     # G5 — today's RotoWire deployment must put the candidate into
