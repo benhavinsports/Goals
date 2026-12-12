@@ -24,7 +24,15 @@ def build(ledger, roster):
         if not r.get("player_id"): continue
         p=player(r["player_id"])
         p["name"]=r.get("player")
-        if r.get("position"): p["position"]=r["position"]
+        if r.get("position"):
+            p["position"]=r["position"]
+            p["position_source"]=r.get("position_source") or r.get("source")
+            p["position_published_at"]=r.get("position_published_at") or r.get("published_at")
+            code=str(r["position"]).strip().upper()
+            p["position_group"]=("defense" if code in {"D","DEFENSE","DEFENSEMAN"}
+                                 else "goalie" if code in {"G","GOALIE"}
+                                 else "forward" if code in {"C","L","R","LW","RW","F","FORWARD"}
+                                 else None)
         h=r.get("shoots")
         if h in ("L","R") and valid(r.get("shoots_source"),r.get("shoots_published_at")):
             p["hands"].append({"hand":h,"source":r["shoots_source"],"published_at":r["shoots_published_at"]})
