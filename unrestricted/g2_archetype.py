@@ -64,10 +64,10 @@ def classify(goals, selected_lane, edge_profile=None, research_receipt=None,
     scouting_actions = scouting_profile.get("finishing_actions") or {}
     for action, count in permanent_actions.items():
         if action and count:
-            actions[str(action)] += int(count)
+            actions[str(action)] = max(actions[str(action)], int(count))
     for action, count in scouting_actions.items():
         if action and count:
-            actions[str(action)] += int(count)
+            actions[str(action)] = max(actions[str(action)], int(count))
     documented_labels = sorted(set(
         permanent_profile.get("documented_archetype_labels", [])
     ) | set((scouting_profile.get("documented_archetypes") or {}).keys()))
