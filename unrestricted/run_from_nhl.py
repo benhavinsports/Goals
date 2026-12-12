@@ -150,7 +150,7 @@ def choose_projected_goalie(rows, as_of, start_utc):
     return chosen,[x for x in valid if x["id"]==chosen]
 
 
-def collect_handedness(roster, goals, slate_day, fetch=official_json, observed_at=utc_now, workers=12):
+def collect_handedness(roster, goals, slate_day, fetch=official_json, observed_at=utc_now, workers=12, saved_hands=None):
     """Join NHL Stats bios handedness to every current skater and credited goal shooter.
 
     The batch bios report is preferred. Missing/ambiguous IDs are resolved from
@@ -168,18 +168,19 @@ def collect_handedness(roster, goals, slate_day, fetch=official_json, observed_a
     } | {
         str(goal.get("shooterId")) for goal in goals if goal.get("shooterId")
     }
-    by_id = {}
+    by_id = {pid: value for pid,value in (saved_hands or {}).items() if pid in required}
+    cached_ids = set(by_id)
     ambiguous = set()
     batch_error = None
     try:
-        payload = fetch(bios_url)
+        payload = fetch(bios_url) if required - cached_ids else {'data': []}
         rows = payload.get("data") if isinstance(payload, dict) else None
         if not isinstance(rows, list):
             raise ValueError("NHL Stats skater bios response has no data list")
         for row in rows:
             pid = str(row.get("playerId") or "")
             hand = str(row.get("shootsCatches") or "").strip().upper()
-            if pid not in required or hand not in {"L", "R"}:
+            if pid not in required or pid in cached_ids or hand not in {"L", "R"}:
                 continue
             if pid in by_id and by_id[pid][0] != hand:
                 ambiguous.add(pid)
@@ -189,12 +190,12 @@ def collect_handedness(roster, goals, slate_day, fetch=official_json, observed_a
             by_id.pop(pid, None)
         batch_at = observed_at()
         by_id = {
-            pid: (hand, source, batch_at)
-            for pid, (hand, source, _) in by_id.items()
+            pid: (hand, source, old_at or batch_at)
+            for pid, (hand, source, old_at) in by_id.items()
         }
     except (OSError, ValueError, KeyError, TypeError) as error:
         batch_error = str(error)
-        by_id = {}
+        by_id = {pid: value for pid,value in (saved_hands or {}).items() if pid in required}
 
     missing = sorted(required - set(by_id))
     def landing(pid):
@@ -499,10 +500,23 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     from unrestricted.nhl_recap_evidence import collect_annotations
     from unrestricted.permanent_gate_evidence import collect_goalie_edge, target_lane
     from zoneinfo import ZoneInfo
+    import os
+    from nhl_true_blender_engine.scouting_ledger import load as load_scouting
+    scouting_path = Path(os.environ.get("BLENDER_EVIDENCE_CACHE", ".blender-evidence-cache")) / "g2-scouting-ledger.json"
+    saved = load_scouting(scouting_path, capture["observed_at"], capture["date"])
+    saved_hands = {}
+    for pid, profile in saved.get("skaters",{}).items():
+        hands = [h for h in profile.get("hands",[]) if h.get("hand") in ("L","R") and h.get("source") and h.get("published_at") and instant(h["published_at"]) <= instant(capture["observed_at"])]
+        if hands and len({h["hand"] for h in hands}) == 1:
+            h = max(hands, key=lambda h: instant(h["published_at"]))
+            saved_hands[pid] = (h["hand"],h["source"],h["published_at"])
     # Current EDGE data must never be imported into a historical replay.
     edge_profiles, edge_errors = ({}, [])
     if capture["date"] >= datetime.now(ZoneInfo("America/New_York")).date().isoformat():
-        edge_profiles, edge_errors = collect_goalie_edge(evidence.get("games", []), capture["date"], official_json, utc_now)
+        edge_profiles = {pid:p["edge"] for pid,p in saved.get("goalies",{}).items() if p.get("edge",{}).get("areas")}
+        missing_games = [{**g, **{k: None for k in ("home_goalie","away_goalie") if str(g.get(k)) in edge_profiles}} for g in evidence.get("games",[])]
+        fresh, edge_errors = collect_goalie_edge(missing_games, capture["date"], official_json, utc_now)
+        edge_profiles.update(fresh)
     else:
         edge_profiles = evidence.get("goalie_edge_profiles", {})
     attacking_roster = []
@@ -523,8 +537,6 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         capture.setdefault("recap_errors", []).extend(errors)
     capture["observed_at"] = utc_now()
     from unrestricted.g2_expanded_research import expand
-    import os
-    scouting_path = Path(os.environ.get("BLENDER_EVIDENCE_CACHE", ".blender-evidence-cache")) / "g2-scouting-ledger.json"
     g2_coverage["expanded_research"] = expand(capture, attacking_roster, target_lanes, reuse_path=scouting_path)
     from unrestricted.g2_moneypuck import collect_and_join
     g2_coverage["moneypuck_goal_events"] = collect_and_join(capture, attacking_roster, utc_now)
@@ -533,7 +545,11 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     ledger["g2_research_coverage"] = g2_coverage
     from unrestricted.g2_edge_research import collect as collect_skater_edge, merge_scouting_events
     ledger["g2_scouting_join"] = merge_scouting_events(ledger, roster)
-    ledger["skater_edge_profiles"], ledger["skater_edge_coverage"] = collect_skater_edge(attacking_roster, capture["date"])
+    cached_edge = {pid:p["edge"] for pid,p in saved.get("skaters",{}).items() if p.get("edge",{}).get("areas")}
+    needed = [p for p in attacking_roster if str(p["player_id"]) not in cached_edge]
+    fresh_edge, ledger["skater_edge_coverage"] = collect_skater_edge(needed, capture["date"])
+    ledger["skater_edge_profiles"] = {**cached_edge, **fresh_edge}
+    ledger["skater_edge_coverage"]["reused"] = len({str(p["player_id"]) for p in attacking_roster} & set(cached_edge))
     ledger["g2_research_coverage"]["skater_edge"] = ledger["skater_edge_coverage"]
     # Attach independently sourced aggregate profiles by stable NHL identity.
     # These are context receipts only, not gate weights or substitute routes.
@@ -557,11 +573,11 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     ledger["goalie_edge_errors"] = edge_errors
     ledger["permanent_g0_g2"] = True
     handedness_coverage = collect_handedness(
-        roster, ledger["historicalOfficialPbpEvents"], capture["date"]
+        roster, ledger["historicalOfficialPbpEvents"], capture["date"], saved_hands=saved_hands
     )
     if handedness_coverage.get("observed_at"):
-        capture["observed_at"] = handedness_coverage["observed_at"]
-        ledger["as_of"] = handedness_coverage["observed_at"]
+        capture["observed_at"] = max(capture["observed_at"], handedness_coverage["observed_at"], key=instant)
+        ledger["as_of"] = capture["observed_at"]
     from nhl_true_blender_engine.scouting_ledger import save as save_scouting
     scouting_coverage = save_scouting(ledger, roster, scouting_path)
     if input_snapshot_dir is not None:
