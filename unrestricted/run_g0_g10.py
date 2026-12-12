@@ -139,21 +139,77 @@ def attack_side_selection_basis(profiles, goalie_vulnerability, selected_side):
     return "target goalie has conceded more distinct finishing-action/net-entry routes"
 
 
-def scorer_goal_zone_alignment(route):
-    """Compare actual scorer-owned credited-goal zones with the target goalie's
-    actual credited goals-against zones on this action/net-entry route.
+def edge_goal_zones(profile, metric):
+    """Return zones containing at least one credited goal, never shot totals."""
+    areas = profile.get("areas") if isinstance(profile, dict) else None
+    if not isinstance(areas, dict):
+        return None
+    return sorted(
+        zone for zone, values in areas.items()
+        if isinstance(values, dict) and int(values.get(metric, 0) or 0) > 0
+    )
 
-    The route's creation origin is a separate G7 dimension and may be unknown;
-    G9 zone comparison reads the goal events' own goalZone or PBP coordinates.
+
+def attach_goal_zone_profiles(route, player, ledger):
+    """Attach matching NHL EDGE scorer-goal and goalie-goals-against zones.
+
+    Both official profiles must be present to compare EDGE zone labels.
+    Otherwise G9 falls back to credited-goal PBP coordinates for both sides,
+    avoiding a mixed taxonomy.
     """
-    scorer_zones = sorted({
-        zone for event in route.get("scorer_goals", [])
-        if (zone := goal_zone(event))
-    })
-    goalie_zones = sorted({
-        zone for event in route.get("goalie_goals", [])
-        if (zone := goal_zone(event))
-    })
+    skater_id = eid(player.get("player_id"))
+    goalie_id = eid(player.get("goalie") or player.get("goalie_id"))
+    skater_profile = ledger.get("skater_edge_profiles", {}).get(skater_id)
+    goalie_profile = ledger.get("goalie_edge_profiles", {}).get(goalie_id)
+    scorer_zones = edge_goal_zones(skater_profile, "goals")
+    goalie_zones = edge_goal_zones(goalie_profile, "goalsAgainst")
+    if scorer_zones is not None and goalie_zones is not None:
+        route["scorer_goal_zones"] = scorer_zones
+        route["goalie_conceded_goal_zones"] = goalie_zones
+        route["goal_zone_sources"] = {
+            "method": "NHL_EDGE_GOAL_ZONES",
+            "scorer": skater_profile.get("source"),
+            "goalie": goalie_profile.get("source"),
+        }
+    else:
+        route["scorer_goal_zones"] = None
+        route["goalie_conceded_goal_zones"] = None
+        route["goal_zone_sources"] = {
+            "method": "PBP_CREDITED_GOAL_COORDINATE_FALLBACK",
+            "scorer_edge_profile_available": scorer_zones is not None,
+            "goalie_edge_profile_available": goalie_zones is not None,
+        }
+    return route
+
+
+def scorer_goal_zone_alignment(route):
+    """Compare scorer goals with target-goalie goals against on this route.
+
+    Prefer official NHL EDGE goal-bearing zones from the permanent ledger.
+    When either EDGE profile is unavailable, use PBP credited-goal zones for
+    both sides. The route's creation origin remains a separate G7 dimension.
+    """
+    sources = route.get("goal_zone_sources") or {}
+    if (route.get("scorer_goal_zones") is not None
+            and route.get("goalie_conceded_goal_zones") is not None):
+        scorer_zones = sorted(set(route["scorer_goal_zones"]))
+        goalie_zones = sorted(set(route["goalie_conceded_goal_zones"]))
+        scorer_event_ids = []
+        goalie_event_ids = []
+    else:
+        scorer_zones = sorted({
+            zone for event in route.get("scorer_goals", [])
+            if (zone := goal_zone(event))
+        })
+        goalie_zones = sorted({
+            zone for event in route.get("goalie_goals", [])
+            if (zone := goal_zone(event))
+        })
+        scorer_event_ids = [list(goal_id(e)) for e in route.get("scorer_goals", [])
+                            if goal_zone(e)]
+        goalie_event_ids = [list(goal_id(e)) for e in route.get("goalie_goals", [])
+                            if goal_zone(e)]
+        sources = sources or {"method": "PBP_CREDITED_GOAL_COORDINATE_FALLBACK"}
     matched = sorted(set(scorer_zones) & set(goalie_zones))
     status = ("ALIGNED" if matched else
               "CONTRADICTED" if scorer_zones and goalie_zones else "UNKNOWN")
@@ -162,10 +218,9 @@ def scorer_goal_zone_alignment(route):
         "scorer_goal_zones": scorer_zones,
         "target_goalie_conceded_goal_zones": goalie_zones,
         "matched_goal_zones": matched,
-        "scorer_goal_event_ids": [list(goal_id(e)) for e in route.get("scorer_goals", [])
-                                  if goal_zone(e)],
-        "goalie_concession_event_ids": [list(goal_id(e)) for e in route.get("goalie_goals", [])
-                                        if goal_zone(e)],
+        "sources": sources,
+        "scorer_goal_event_ids": scorer_event_ids,
+        "goalie_concession_event_ids": goalie_event_ids,
     }
 
 
@@ -1035,6 +1090,8 @@ def run(ledger, roster, date):
     choices_by_identity = {}
     collective_profiles = []
     for p in contenders:
+        for route in p["routes"]:
+            attach_goal_zone_profiles(route, p, ledger)
         player_key = (str(p["game_id"]), str(p["player_id"]))
         route_rows = []
         for route in p["routes"]:
@@ -1140,7 +1197,7 @@ def run(ledger, roster, date):
            matchup_survivors=matchup_survivors, collective_frontier=collective_frontier,
            selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
            resolved=resolved,
-           selection_policy=("matchup survivors; exact scorer credited-goal zones compared with target-goalie credited goals-against zones on aligned action/net-entry routes; no shot-volume, date, or goal-count ranking; retain ties within four" if ledger.get("whole_slate") else "collective cumulative conclusions; unknown dimensions remain unknown; shared finishing roles retained; no weights, arbitrary rank cutoff, or game quota"))
+           selection_policy=("matchup survivors; exact NHL EDGE scorer-goal zones compared with target-goalie goals-against zones on aligned action/net-entry routes; PBP credited-goal coordinates fallback only when an EDGE profile is absent; no shot-volume, date, or goal-count ranking; retain ties within four" if ledger.get("whole_slate") else "collective cumulative conclusions; unknown dimensions remain unknown; shared finishing roles retained; no weights, arbitrary rank cutoff, or game quota"))
     trace["G9"]["records"].extend(comparison_records)
     core = selected if resolved else []
     record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),
