@@ -1,6 +1,8 @@
 name: G9 goal-zone repair tests
 
 on:
+  push:
+    branches: [repair/g9-goal-zone-20261212]
   pull_request:
     branches: [main]
     paths:
