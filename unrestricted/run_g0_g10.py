@@ -407,54 +407,6 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
         # comparison; never discard an entire game merely because its frontier
         # contains more than one candidate.
         matchup_frontier_candidates.extend(frontier)
-    if whole_slate:
-        # Core eligibility requires both independent action capability and
-        # target-goalie concession evidence, plus a match between the scorer's
-        # actual credited-goal zone and the target goalie's actual conceded-goal
-        # zone. Puck-creation origin is a separate G7 field and is not a zone.
-        supported = set()
-        for pid in matchup_frontier_candidates:
-            matched = False
-            for player, route, _ in established:
-                if key(player) != pid:
-                    continue
-                own = route["scorer_goals"]
-                conceded = route["goalie_goals"]
-                zone_alignment = scorer_goal_zone_alignment(route)
-                direct_alignment = bool(own and conceded)
-                core_eligible = direct_alignment and zone_alignment["status"] == "ALIGNED"
-                if core_eligible:
-                    matched = True
-                if zone_alignment["status"] == "CONTRADICTED":
-                    reason = "scorer credited-goal zone differs from target-goalie credited goals-against zones"
-                elif zone_alignment["status"] == "UNKNOWN":
-                    reason = "scorer or target-goalie credited-goal zone is not documented"
-                else:
-                    reason = "scorer credited-goal zone matches target-goalie credited goals-against zone"
-                record(9, core_candidate=list(pid), direct_capability_vulnerability_alignment=direct_alignment,
-                       scorer_action_capability=bool(own), target_goalie_concession=bool(conceded),
-                       action=route["action"], target_goalie_weakness_target=route["target"],
-                       scorer_goal_events=[list(goal_id(e)) for e in own],
-                       goalie_concession_events=[list(goal_id(e)) for e in conceded],
-                       goal_zone_alignment=zone_alignment, core_eligible=core_eligible,
-                       core_eligibility_reason=reason)
-            if matched:
-                supported.add(pid)
-        selected = []
-        while supported:
-            frontier = sorted(pid for pid in supported if not (rivals[pid] & supported))
-            if not frontier or len(selected) + len(frontier) > 4:
-                record(9, unresolved_boundary=[list(pid) for pid in frontier],
-                       already_selected=[list(pid) for pid in selected])
-                break
-            selected.extend(frontier)
-            record(9, selected_frontier=[list(pid) for pid in frontier],
-                   reason="compare direct finishing-route evidence without date or volume ranking")
-            if len(selected) >= 3:
-                break
-            winners = set(frontier)
-            supported.difference_update(winners | {pid for pid in supported if rivals[pid] & winners})
-        return [by_id[pid] for pid in selected] if 3 <= len(selected) <= 4 else []
     remaining = set(rivals)
     selected = []
     while remaining:
