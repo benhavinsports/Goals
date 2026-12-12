@@ -86,7 +86,7 @@
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     }
   ],
-  "pregame": true,
+  "pregame": false,
   "candidate_pool": [
     {
       "game_id": "2026020510",
@@ -170,11 +170,11 @@
     }
   ],
   "evaluated_players": 10,
-  "publishedAt": "2026-12-11T23:54:18.738884+00:00",
-  "as_of": "2026-12-11T23:53:54Z",
-  "run_id": "2026-12-11.projected.6ceae03e84f8926701b2d920",
-  "source_commit": "4360177f073db942b680344e6aede1c6820a84b3",
-  "source_workflow_run_id": "48901494971",
+  "publishedAt": "2026-12-12T00:12:56.149503+00:00",
+  "as_of": "2026-12-12T00:12:33Z",
+  "run_id": "2026-12-11.projected.c0bd98bcd6159f0b74d30283",
+  "source_commit": "8164d4bd73cd5f35fe8cd801977ab02dc11a5a0f",
+  "source_workflow_run_id": "48903836314",
   "trigger_event": "push",
   "games_covered": 4,
   "games_scheduled": 4
