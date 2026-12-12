@@ -12,14 +12,15 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from urllib.request import Request
 from tempfile import TemporaryDirectory
 from concurrent.futures import ThreadPoolExecutor
 
 if __package__:
-    from .nhl_official_inputs import NHL, collect, utc_now, official_json
+    from .nhl_official_inputs import NHL, collect, utc_now, official_json, open_public
     from .nhl_projected_lineups import projected_games
 else:
-    from nhl_official_inputs import NHL, collect, utc_now, official_json
+    from nhl_official_inputs import NHL, collect, utc_now, official_json, open_public
     from nhl_projected_lineups import projected_games
 
 ANNOTATIONS = {
@@ -504,7 +505,28 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     import os
     from nhl_true_blender_engine.scouting_ledger import load as load_scouting
     scouting_path = Path(os.environ.get("BLENDER_EVIDENCE_CACHE", ".blender-evidence-cache")) / "g2-scouting-ledger.json"
-    saved = load_scouting(scouting_path, capture["observed_at"], capture["date"])
+    published_scouting_path = Path("data/scouting-ledger.json")
+    local_saved = load_scouting(scouting_path, capture["observed_at"], capture["date"])
+    published_saved = load_scouting(published_scouting_path, capture["observed_at"], capture["date"])
+    if capture["date"] == datetime.now(ZoneInfo("America/New_York")).date().isoformat():
+        try:
+            url = "https://benhavinsports.github.io/Goals/data/scouting-ledger.json"
+            with open_public(Request(url, headers={"Accept":"application/json"}), timeout=18) as stream:
+                raw = stream.read(32_000_001)
+                if stream.geturl() != url or len(raw) > 32_000_000:
+                    raise ValueError("Unexpected scouting ledger location or size")
+            with TemporaryDirectory(prefix="published-scouting-") as folder:
+                local = Path(folder) / "scouting.json"
+                local.write_bytes(raw)
+                observed = load_scouting(local, capture["observed_at"], capture["date"])
+            if observed and (not published_saved or
+                    instant(observed["as_of"]) >= instant(published_saved["as_of"])):
+                published_saved = observed
+        except (OSError, TypeError, ValueError):
+            pass
+    saved = (published_saved if published_saved and (
+        not local_saved or instant(published_saved["as_of"]) >= instant(local_saved["as_of"]))
+        else local_saved)
     permanent_profiles = {}
     permanent_path = Path(__file__).resolve().parents[1] / "data" / "permanent-player-profiles-g0-g3.json"
     if permanent_path.exists():
@@ -528,7 +550,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     else:
         edge_profiles = evidence.get("goalie_edge_profiles", {})
     # Live EDGE aggregates can supplement G9, not select G0's target.
-    g0_zones = saved_goalie_zones(permanent_profiles, instant(capture["observed_at"]))
+    g0_zones = saved_goalie_zones(permanent_profiles, instant(capture["observed_at"]), saved)
 
     attacking_roster = []
     target_lanes = {}
@@ -554,6 +576,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     capture["observed_at"] = utc_now()
     ledger, roster = build_ledger(capture, evidence, mode)
     ledger["permanent_player_profiles"] = permanent_profiles
+    ledger["scouting_ledger"] = saved
     ledger["g2_research_coverage"] = g2_coverage
     from unrestricted.g2_edge_research import collect as collect_skater_edge, merge_scouting_events
     ledger["g2_scouting_join"] = merge_scouting_events(ledger, roster)

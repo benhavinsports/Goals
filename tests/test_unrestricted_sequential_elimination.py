@@ -2,7 +2,6 @@ import unittest
 
 from unrestricted.run_g0_g10 import (
     run, resolve_collectively, scorer_goal_zone_alignment, evidence_axes,
-    attach_goal_zone_profiles,
 )
 from unrestricted.run_from_nhl import derive_projected_route_inputs
 from unrestricted.unrestricted_blender import goal_zone
@@ -133,6 +132,25 @@ def fixture():
         "games": games, "historicalOfficialPbpEvents": events,
         "opportunities": opportunities, "deployments": deployments,
     }
+    snap = lambda saves, pct: {"as_of":AS_OF, "source":NHL, "zones":{"high_slot":{
+        "shots":10, "saves":saves, "goals":10-saves, "save_pct":saves/10,
+        "league_percentile":pct}}}
+    ledger["scouting_ledger"] = {"goalies": {
+        "HG":{"edge":{"source":NHL, "published_at":AS_OF, "areas":{"high_slot":{
+            "shotsAgainst":10, "saves":9, "goalsAgainst":1, "savePctg":.9, "leaguePercentile":.8}}}},
+        "AG":{"edge":{"source":NHL, "published_at":AS_OF, "areas":{"high_slot":{
+            "shotsAgainst":10, "saves":5, "goalsAgainst":5, "savePctg":.5, "leaguePercentile":.1}}},
+            "concessions":[{**events[0], "edgeArea":"high_slot", "edgeAreaSource":NHL,
+                            "shooterArchetype":"rebound_finisher", "shooterArchetypeSource":NHL}]}}}
+    ids = [*players, "opponent1","opponent2","opponent5","opponent3","opponent4","right-finisher","unrelated-finisher"]
+    profiles = {pid: {"position":"C", "position_group":"forward", "shooting_hand":"R" if pid=="p1" else "L",
+                      "documented_archetype_labels":["rebound_finisher"]}
+                for pid in ids}
+    for p in roster:
+        p["position"] = "C"
+    ledger["permanent_player_profiles"]={"as_of": AS_OF, "skaters":profiles,
+       "goalies":{"HG":{"latest_goalie_edge_zone_profile":snap(9,.8)},
+                  "AG":{"latest_goalie_edge_zone_profile":snap(5,.1)}}}
     return ledger, roster
 
 
@@ -168,7 +186,7 @@ class SequentialEliminationTests(unittest.TestCase):
             established = []
             for i, player in enumerate(players):
                 witness = {"gameId": str(i), "eventId": "1", "date": days[i],
-                           "goalZone": "inner_slot"}
+                           "goalZone": "inner_slot", "finishingAction":"wrist", "goalieTarget":"low_glove"}
                 route = dict(action="wrist", target="low_glove", unit="EV:F1",
                              creation="", origin="", setup_player_ids=[], defense_goals=[],
                              scorer_goals=[witness], goalie_goals=[witness],
@@ -196,7 +214,7 @@ class SequentialEliminationTests(unittest.TestCase):
         for i, player in enumerate(players):
             own = {
                 "gameId": f"own-{i}", "eventId": "own-goal",
-                "goalieId": "unrelated-goalie", "goalieTarget": "five_hole",
+                "goalieId": "unrelated-goalie", "goalieTarget": "low_glove",
                 "finishingAction": "wrist", "shot_origin_xy": [70, 10],
             }
             conceded = {
@@ -236,12 +254,12 @@ class SequentialEliminationTests(unittest.TestCase):
             creation="", origin="", setup_player_ids=[], defense_goals=[],
             creation_goals=[],
             scorer_goals=[
-                {"gameId": "own", "eventId": "1", "goalZone": "inner_slot"},
-                {"gameId": "own", "eventId": "2", "goalZone": "outer_slot"},
+                {"gameId": "own", "eventId": "1", "goalZone": "inner_slot", "finishingAction":"wrist", "goalieTarget":"low_glove"},
+                {"gameId": "own", "eventId": "2", "goalZone": "outer_slot", "finishingAction":"wrist", "goalieTarget":"low_glove"},
             ],
             goalie_goals=[
-                {"gameId": "against", "eventId": "1", "goalZone": "inner_slot"},
-                {"gameId": "against", "eventId": "2", "goalZone": "outer_slot"},
+                {"gameId": "against", "eventId": "1", "goalZone": "inner_slot", "finishingAction":"wrist", "goalieTarget":"low_glove"},
+                {"gameId": "against", "eventId": "2", "goalZone": "outer_slot", "finishingAction":"wrist", "goalieTarget":"low_glove"},
             ],
             facts=dict(shooting_orientation=True, deployment=True,
                        independent_recipient=False),
@@ -261,9 +279,9 @@ class SequentialEliminationTests(unittest.TestCase):
         established = []
         for i, (player, zones) in enumerate(zip(players, zone_sets)):
             own = [{"gameId": f"own-{i}", "eventId": str(j),
-                    "goalZone": zone} for j, zone in enumerate(zones)]
+                    "goalZone": zone, "finishingAction":"wrist", "goalieTarget":"low_glove"} for j, zone in enumerate(zones)]
             conceded = [{"gameId": f"against-{i}", "eventId": str(j),
-                         "goalZone": zone, "goalieTarget": "low_glove"}
+                         "goalZone": zone, "finishingAction":"wrist", "goalieTarget": "low_glove"}
                         for j, zone in enumerate(zones)]
             route = dict(
                 action="wrist", target="low_glove", unit="EV:F1",
@@ -299,7 +317,7 @@ class SequentialEliminationTests(unittest.TestCase):
         for i, player in enumerate(players):
             scorer_xy = [70, 10] if i < 2 else [30, 0]
             own = {"gameId": f"own-{i}", "eventId": "own-goal",
-                   "finishingAction": "wrist", "shot_origin_xy": scorer_xy}
+                   "finishingAction": "wrist", "goalieTarget":"low_glove", "shot_origin_xy": scorer_xy}
             conceded = {"gameId": f"against-{i}", "eventId": "goal-against",
                         "finishingAction": "wrist", "goalieTarget": "low_glove",
                         "shot_origin_xy": [72, -12]}
@@ -327,63 +345,6 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertTrue(mismatch)
         self.assertEqual(mismatch[0]["goal_zone_alignment"]["status"], "CONTRADICTED")
         self.assertFalse(mismatch[0]["core_eligible"])
-
-    def test_g9_prefers_nhl_edge_goal_zones_and_ignores_shot_counts(self):
-        ledger = {
-            "skater_edge_profiles": {
-                "10": {
-                    "source": "skater-edge-source",
-                    "areas": {
-                        "high_slot": {"goals": 2, "sog": 8},
-                        "low_slot": {"goals": 0, "sog": 900},
-                    },
-                },
-            },
-            "goalie_edge_profiles": {
-                "20": {
-                    "source": "goalie-edge-source",
-                    "areas": {
-                        "high_slot": {"goalsAgainst": 1, "shotsAgainst": 2},
-                        "low_slot": {"goalsAgainst": 0, "shotsAgainst": 800},
-                    },
-                },
-            },
-        }
-        route = {
-            # Deliberately conflicting PBP labels: official EDGE profiles win.
-            "scorer_goals": [{"gameId": "own", "eventId": "1", "goalZone": "low_slot"}],
-            "goalie_goals": [{"gameId": "against", "eventId": "2", "goalZone": "low_slot"}],
-        }
-        attach_goal_zone_profiles(
-            route, {"player_id": "10", "goalie": "20"}, ledger
-        )
-        alignment = scorer_goal_zone_alignment(route)
-        self.assertEqual(alignment["status"], "ALIGNED")
-        self.assertEqual(alignment["scorer_goal_zones"], ["high_slot"])
-        self.assertEqual(alignment["target_goalie_conceded_goal_zones"], ["high_slot"])
-        self.assertEqual(alignment["matched_goal_zones"], ["high_slot"])
-        self.assertEqual(alignment["sources"]["method"], "NHL_EDGE_GOAL_ZONES")
-        self.assertEqual(alignment["sources"]["scorer"], "skater-edge-source")
-        self.assertEqual(alignment["sources"]["goalie"], "goalie-edge-source")
-
-    def test_g9_uses_pbp_goal_zone_fallback_only_when_edge_profile_missing(self):
-        route = {
-            "scorer_goals": [{"gameId": "own", "eventId": "1",
-                              "shot_origin_xy": [70, 10]}],
-            "goalie_goals": [{"gameId": "against", "eventId": "2",
-                              "shot_origin_xy": [72, -12]}],
-        }
-        attach_goal_zone_profiles(
-            route, {"player_id": "10", "goalie": "20"},
-            {"skater_edge_profiles": {}, "goalie_edge_profiles": {}},
-        )
-        alignment = scorer_goal_zone_alignment(route)
-        self.assertEqual(alignment["status"], "ALIGNED")
-        self.assertEqual(alignment["matched_goal_zones"], ["inner_slot"])
-        self.assertEqual(
-            alignment["sources"]["method"],
-            "PBP_CREDITED_GOAL_COORDINATE_FALLBACK",
-        )
 
     def test_g9_missing_goal_zone_remains_unknown_not_contradicted(self):
         route = dict(
@@ -449,18 +410,17 @@ class SequentialEliminationTests(unittest.TestCase):
                    if r["player_id"] == "p0")
         self.assertEqual(row["decision"], "PASS")
 
-    def test_g2_archetype_is_independent_of_target_goalie(self):
+    def test_g2_uses_existing_ledger_tag_not_a_new_archetype_guess(self):
         ledger, roster = fixture()
-        result = run(ledger, roster, DAY)
-        g2 = next(r for r in result["gate_trace"]["G2"]["records"] if r["player_id"] == "p2")
-        self.assertEqual(g2["decision"], "PASS")
-        self.assertEqual(g2["shooter_archetype"]["finishing_actions"], ["wrist"])
-        g4 = next(r for r in result["gate_trace"]["G4"]["records"] if r["player_id"] == "p2")
-        self.assertEqual(g4["decision"], "ELIMINATED")
-        self.assertTrue(g2["independent_of_target_goalie"])
+        ledger["permanent_player_profiles"]["skaters"]["p2"]["documented_archetype_labels"] = ["interior_receiver"]
+        trace = run(ledger, roster, DAY)["gate_trace"]
+        g2 = next(r for r in trace["G2"]["records"] if r["player_id"] == "p2")
+        self.assertEqual(g2["decision"], "ELIMINATED")
+        self.assertFalse(any(r["player_id"]=="p2" for r in trace["G3"]["records"]))
 
     def test_g3_joins_official_goal_events_to_permanent_scorer_positions(self):
         ledger, roster = fixture()
+        prior = ledger["permanent_player_profiles"]
         ledger["permanent_player_profiles"] = {
             "goalies": {
                 "AG": {
@@ -485,6 +445,10 @@ class SequentialEliminationTests(unittest.TestCase):
                 "opponent5": {"position": "C", "position_group": "forward"},
             },
         }
+        added = ledger["permanent_player_profiles"]
+        added["as_of"] = prior["as_of"]
+        for pid, row in added["skaters"].items():
+            row.update(documented_archetype_labels=["rebound_finisher"])
         out = run(ledger, roster, DAY)
         rows = {r["player_id"]: r for r in out["gate_trace"]["G3"]["records"]}
         self.assertEqual(rows["p0"]["hand_position_bucket"], "L-D")
@@ -495,6 +459,7 @@ class SequentialEliminationTests(unittest.TestCase):
 
     def test_g3_does_not_fall_back_to_hand_only_when_permanent_goalie_profile_has_no_position_events(self):
         ledger, roster = fixture()
+        prior = ledger["permanent_player_profiles"]
         ledger["permanent_player_profiles"] = {
             "goalies": {
                 "AG": {
@@ -515,6 +480,10 @@ class SequentialEliminationTests(unittest.TestCase):
                 },
             },
         }
+        added = ledger["permanent_player_profiles"]
+        added["as_of"] = prior["as_of"]
+        for pid, row in added["skaters"].items():
+            row.update(documented_archetype_labels=["rebound_finisher"])
         out = run(ledger, roster, DAY)
         row = next(r for r in out["gate_trace"]["G3"]["records"] if r["player_id"] == "p0")
         self.assertEqual(row["hand_position_bucket"], "L-F")
@@ -532,7 +501,7 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(g4["aligned_mechanisms"][0]["action"], "put_back")
         self.assertEqual(g4["aligned_mechanisms"][0]["target"], "low_glove")
 
-    def test_g0_uses_goals_conceded_before_route_breadth_and_never_team_defense(self):
+    def test_g0_uses_saved_ledger_weakness_not_raw_event_totals(self):
         ledger, roster = fixture()
         # Give the other goalie a second distinct concession route but fewer total goals.
         ledger["historicalOfficialPbpEvents"].append(
@@ -543,8 +512,8 @@ class SequentialEliminationTests(unittest.TestCase):
         g0 = result["gate_trace"]["G0"]["records"][0]
         self.assertEqual(g0["attacking_side"], "home")
         self.assertEqual(g0["target_goalie"], "AG")
-        self.assertEqual(g0["opponent_vulnerability"]["home"]["goalie_goals_conceded"], 3)
-        self.assertNotIn("team_goals_conceded", g0["opponent_vulnerability"]["home"])
+        self.assertEqual(g0["selected_edge_evidence"]["goalsAgainst"], 5)
+        self.assertEqual(g0["selected_edge_evidence"]["lane"], "high_slot")
         self.assertTrue(g0.get("no_team_defense_comparison_at_G0", True))
 
 

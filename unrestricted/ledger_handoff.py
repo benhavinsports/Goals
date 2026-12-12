@@ -95,7 +95,7 @@ def archetype_decision(known, target):
             "decision_basis": "documented ledger shooter labels; no skater goal-zone cutoff"}
 
 
-def saved_goalie_zones(profiles, as_of):
+def saved_goalie_zones(profiles, as_of, scouting=None):
     """Expose only the official zone receipts already stored in the Ledger."""
     out = {}
     for pid, p in profiles.get("goalies", {}).items():
@@ -120,6 +120,23 @@ def saved_goalie_zones(profiles, as_of):
             out[str(pid)] = {"areas": areas, "source": snap["source"],
                              "published_at": snap["as_of"],
                              "permanent_ledger_version": profiles.get("version")}
+    for pid, goalie in (scouting or {}).get("goalies", {}).items():
+        row = goalie.get("edge") or {}
+        if not row.get("source") or not current(row, as_of):
+            continue
+        previous = out.get(str(pid), {})
+        if previous and utc_instant(previous["published_at"]) >= utc_instant(row["published_at"]):
+            continue
+        areas = {}
+        for lane, evidence in (row.get("areas") or {}).items():
+            shots, saves, goals = (evidence.get(k) for k in ("shotsAgainst", "saves", "goalsAgainst"))
+            rate = evidence.get("savePctg")
+            if (all(type(n) is int and n >= 0 for n in (shots, saves, goals))
+                    and shots and shots == saves + goals and isinstance(rate, (int, float))
+                    and 0 <= rate <= 1):
+                areas[normalize_lane(lane)] = evidence
+        if areas:
+            out[str(pid)] = {**row, "areas": areas, "scouting_ledger_as_of": scouting.get("as_of")}
     return out
 
 

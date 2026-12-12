@@ -9,11 +9,13 @@ except ImportError:  # direct CLI
     from unrestricted_blender import current_routes, goal_zone, route_value, utc_instant
 
 try:
-    from .permanent_gate_evidence import target_lane
+    from .permanent_gate_evidence import normalize_lane, target_lane
     from .ledger_handoff import archetype_decision, concession_styles, profile_labels, saved_goalie_zones
+    from .ledger_handoff import connect_goal_events, ledgers_by_id
 except ImportError:
-    from permanent_gate_evidence import target_lane
+    from permanent_gate_evidence import normalize_lane, target_lane
     from ledger_handoff import archetype_decision, concession_styles, profile_labels, saved_goalie_zones
+    from ledger_handoff import connect_goal_events, ledgers_by_id
 
 GATES = ("Target selection", "Eligible population", "Shooter archetype", "Handedness",
          "Finishing mechanism", "Deployment", "Defensive interaction", "Puck creation",
@@ -61,88 +63,46 @@ def goal_id(goal):
     return (eid(goal.get("gameId")), eid(goal.get("eventId")))
 
 
-def edge_goal_zones(profile, metric):
-    """Return zones containing at least one credited goal, never shot totals."""
-    areas = profile.get("areas") if isinstance(profile, dict) else None
-    if not isinstance(areas, dict):
-        return None
-    return sorted(
-        zone for zone, values in areas.items()
-        if isinstance(values, dict) and int(values.get(metric, 0) or 0) > 0
-    )
-
-
-def attach_goal_zone_profiles(route, player, ledger):
-    """Attach matching NHL EDGE scorer-goal and goalie-goals-against zones.
-
-    Both official profiles must be present to compare EDGE zone labels.
-    Otherwise G9 falls back to credited-goal PBP coordinates for both sides,
-    avoiding a mixed taxonomy.
-    """
-    skater_id = eid(player.get("player_id"))
-    goalie_id = eid(player.get("goalie") or player.get("goalie_id"))
-    skater_profile = ledger.get("skater_edge_profiles", {}).get(skater_id)
-    goalie_profile = ledger.get("goalie_edge_profiles", {}).get(goalie_id)
-    scorer_zones = edge_goal_zones(skater_profile, "goals")
-    goalie_zones = edge_goal_zones(goalie_profile, "goalsAgainst")
-    if scorer_zones is not None and goalie_zones is not None:
-        route["scorer_goal_zones"] = scorer_zones
-        route["goalie_conceded_goal_zones"] = goalie_zones
-        route["goal_zone_sources"] = {
-            "method": "NHL_EDGE_GOAL_ZONES",
-            "scorer": skater_profile.get("source"),
-            "goalie": goalie_profile.get("source"),
-        }
-    else:
-        route["scorer_goal_zones"] = None
-        route["goalie_conceded_goal_zones"] = None
-        route["goal_zone_sources"] = {
-            "method": "PBP_CREDITED_GOAL_COORDINATE_FALLBACK",
-            "scorer_edge_profile_available": scorer_zones is not None,
-            "goalie_edge_profile_available": goalie_zones is not None,
-        }
-    return route
-
-
 def scorer_goal_zone_alignment(route):
-    """Compare scorer goals with target-goalie goals against on this route.
+    """Use only credited goal events on the same action + net-entry route."""
+    mechanism = (route.get("action"), route.get("target"))
+    own = [e for e in route.get("scorer_goals", [])
+           if all(mechanism) and signature(e) == mechanism and all(goal_id(e))]
+    conceded = [e for e in route.get("goalie_goals", [])
+                if all(mechanism) and signature(e) == mechanism and all(goal_id(e))]
+    # A shared taxonomy is required. For any pair, compare explicit event zones
+    # or compare both PBP coordinates; never substitute aggregate skater splits.
+    def zone_map(events):
+        by_basis = defaultdict(lambda: defaultdict(set))
+        for e in events:
+            if e.get("edgeArea") and e.get("edgeAreaSource"):
+                by_basis["tracked_event"][normalize_lane(e["edgeArea"])].add(goal_id(e))
+            if e.get("goalZone"):
+                by_basis["credited_event_zone"][goal_zone(e)].add(goal_id(e))
+            if e.get("shot_origin_xy") or e.get("shotOriginXY"):
+                raw = {k: v for k, v in e.items() if k not in ("goalZone", "edgeArea")}
+                zone = goal_zone(raw)
+                if zone:
+                    by_basis["pbp_goal_origin"][zone].add(goal_id(e))
+        return by_basis
 
-    Prefer official NHL EDGE goal-bearing zones from the permanent ledger.
-    When either EDGE profile is unavailable, use PBP credited-goal zones for
-    both sides. The route's creation origin remains a separate G7 dimension.
-    """
-    sources = route.get("goal_zone_sources") or {}
-    if (route.get("scorer_goal_zones") is not None
-            and route.get("goalie_conceded_goal_zones") is not None):
-        scorer_zones = sorted(set(route["scorer_goal_zones"]))
-        goalie_zones = sorted(set(route["goalie_conceded_goal_zones"]))
-        scorer_event_ids = []
-        goalie_event_ids = []
-    else:
-        scorer_zones = sorted({
-            zone for event in route.get("scorer_goals", [])
-            if (zone := goal_zone(event))
-        })
-        goalie_zones = sorted({
-            zone for event in route.get("goalie_goals", [])
-            if (zone := goal_zone(event))
-        })
-        scorer_event_ids = [list(goal_id(e)) for e in route.get("scorer_goals", [])
-                            if goal_zone(e)]
-        goalie_event_ids = [list(goal_id(e)) for e in route.get("goalie_goals", [])
-                            if goal_zone(e)]
-        sources = sources or {"method": "PBP_CREDITED_GOAL_COORDINATE_FALLBACK"}
-    matched = sorted(set(scorer_zones) & set(goalie_zones))
-    status = ("ALIGNED" if matched else
-              "CONTRADICTED" if scorer_zones and goalie_zones else "UNKNOWN")
+    scorer, goalie = zone_map(own), zone_map(conceded)
+    comparisons = {basis: sorted(set(scorer[basis]) & set(goalie[basis]))
+                   for basis in sorted(set(scorer) & set(goalie))}
+    matched = sorted({zone for zones in comparisons.values() for zone in zones})
+    pairs = [{"basis": basis, "zone": zone,
+              "scorer_events": sorted(scorer[basis][zone]),
+              "concession_events": sorted(goalie[basis][zone])}
+             for basis, zones in comparisons.items() for zone in zones]
     return {
-        "status": status,
-        "scorer_goal_zones": scorer_zones,
-        "target_goalie_conceded_goal_zones": goalie_zones,
+        "status": "ALIGNED" if matched else "CONTRADICTED" if comparisons else "UNKNOWN",
+        "scorer_goal_zones": sorted({z for rows in scorer.values() for z in rows}),
+        "target_goalie_conceded_goal_zones": sorted({z for rows in goalie.values() for z in rows}),
         "matched_goal_zones": matched,
-        "sources": sources,
-        "scorer_goal_event_ids": scorer_event_ids,
-        "goalie_concession_event_ids": goalie_event_ids,
+        "sources": {"method": "CREDITED_GOALS_SAME_ACTION_NET_ENTRY_AND_ZONE"},
+        "matched_zone_receipts": pairs,
+        "scorer_goal_event_ids": sorted({goal_id(e) for e in own}),
+        "goalie_concession_event_ids": sorted({goal_id(e) for e in conceded}),
     }
 
 
@@ -225,11 +185,12 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
                corroboration=axes)
 
     def covers(a, b):
-        # Compare independent corroboration across the entire attacking pool.
-        # G4 route identity describes the mechanism, not eligibility for comparison.
+        # Different finishing mechanisms remain independent. Only the same
+        # G4 action and net-entry identity can defeat a challenger here.
         return bool(a and b) and all(
-            any(challenger_axes <= winner_axes for _, winner_axes in a)
-            for _, challenger_axes in b
+            any(challenger_identity == winner_identity and challenger_axes <= winner_axes
+                for winner_identity, winner_axes in a)
+            for challenger_identity, challenger_axes in b
         )
 
     rivals = {key(p): set() for p in choices}
@@ -259,69 +220,52 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
         # comparison; never discard an entire game merely because its frontier
         # contains more than one candidate.
         matchup_frontier_candidates.extend(frontier)
-    if whole_slate:
-        # Core eligibility requires both independent action capability and
-        # target-goalie concession evidence, plus a match between the scorer's
-        # actual credited-goal zone and the target goalie's actual conceded-goal
-        # zone. Puck-creation origin is a separate G7 field and is not a zone.
-        supported = set()
-        for pid in matchup_frontier_candidates:
-            matched = False
-            for player, route, _ in established:
-                if key(player) != pid:
-                    continue
-                own = route["scorer_goals"]
-                conceded = route["goalie_goals"]
-                zone_alignment = scorer_goal_zone_alignment(route)
-                direct_alignment = bool(own and conceded)
-                core_eligible = direct_alignment and zone_alignment["status"] == "ALIGNED"
-                if core_eligible:
-                    matched = True
-                if zone_alignment["status"] == "CONTRADICTED":
-                    reason = "scorer credited-goal zone differs from target-goalie credited goals-against zones"
-                elif zone_alignment["status"] == "UNKNOWN":
-                    reason = "scorer or target-goalie credited-goal zone is not documented"
-                else:
-                    reason = "scorer credited-goal zone matches target-goalie credited goals-against zone"
-                record(9, core_candidate=list(pid), direct_capability_vulnerability_alignment=direct_alignment,
-                       scorer_action_capability=bool(own), target_goalie_concession=bool(conceded),
-                       action=route["action"], target_goalie_weakness_target=route["target"],
-                       scorer_goal_events=[list(goal_id(e)) for e in own],
-                       goalie_concession_events=[list(goal_id(e)) for e in conceded],
-                       goal_zone_alignment=zone_alignment, core_eligible=core_eligible,
-                       core_eligibility_reason=reason)
-            if matched:
-                supported.add(pid)
-        selected = []
-        while supported:
-            frontier = sorted(pid for pid in supported if not (rivals[pid] & supported))
-            if not frontier or len(selected) + len(frontier) > 4:
-                record(9, unresolved_boundary=[list(pid) for pid in frontier],
-                       already_selected=[list(pid) for pid in selected])
-                break
-            selected.extend(frontier)
-            record(9, selected_frontier=[list(pid) for pid in frontier],
-                   reason="compare direct finishing-route evidence without date or volume ranking")
-            if len(selected) >= 3:
-                break
-            winners = set(frontier)
-            supported.difference_update(winners | {pid for pid in supported if rivals[pid] & winners})
-        return [by_id[pid] for pid in selected] if 3 <= len(selected) <= 4 else []
-    remaining = set(rivals)
+    # Core eligibility requires both independent action capability and
+    # target-goalie concession evidence, plus a match between the scorer's
+    # actual credited-goal zone and the target goalie's actual conceded-goal
+    # zone. Puck-creation origin is a separate G7 field and is not a zone.
+    supported = set()
+    for pid in matchup_frontier_candidates:
+        matched = False
+        for player, route, _ in established:
+            if key(player) != pid:
+                continue
+            own = route["scorer_goals"]
+            conceded = route["goalie_goals"]
+            zone_alignment = scorer_goal_zone_alignment(route)
+            direct_alignment = bool(zone_alignment["scorer_goal_event_ids"] and zone_alignment["goalie_concession_event_ids"])
+            core_eligible = direct_alignment and zone_alignment["status"] == "ALIGNED"
+            if core_eligible:
+                matched = True
+            if zone_alignment["status"] == "CONTRADICTED":
+                reason = "scorer credited-goal zone differs from target-goalie credited goals-against zones"
+            elif zone_alignment["status"] == "UNKNOWN":
+                reason = "no comparable credited-goal zone on this exact finishing action and net-entry target"
+            else:
+                reason = "scorer credited-goal zone matches target-goalie credited goals-against zone"
+            record(9, core_candidate=list(pid), direct_capability_vulnerability_alignment=direct_alignment,
+                   scorer_action_capability=bool(own), target_goalie_concession=bool(conceded),
+                   action=route["action"], target_goalie_weakness_target=route["target"],
+                   scorer_goal_events=[list(goal_id(e)) for e in own],
+                   goalie_concession_events=[list(goal_id(e)) for e in conceded],
+                   goal_zone_alignment=zone_alignment, core_eligible=core_eligible,
+                   core_eligibility_reason=reason)
+        if matched:
+            supported.add(pid)
     selected = []
-    while remaining:
-        frontier = sorted(pid for pid in remaining if not (rivals[pid] & remaining))
+    while supported:
+        frontier = sorted(pid for pid in supported if not (rivals[pid] & supported))
         if not frontier or len(selected) + len(frontier) > 4:
             record(9, unresolved_boundary=[list(pid) for pid in frontier],
                    already_selected=[list(pid) for pid in selected])
-            return []
-        winners = set(frontier)
+            break
         selected.extend(frontier)
-        defeated = {pid for pid in remaining - winners if rivals[pid] & winners}
         record(9, selected_frontier=[list(pid) for pid in frontier],
-               defeated_challengers=[list(pid) for pid in sorted(defeated)],
-               reason="remove only candidates directly dominated by a selected, better-supported route")
-        remaining.difference_update(winners | defeated)
+               reason="compare direct finishing-route evidence without date or volume ranking")
+        if len(selected) >= 3:
+            break
+        winners = set(frontier)
+        supported.difference_update(winners | {pid for pid in supported if rivals[pid] & winners})
     return [by_id[pid] for pid in selected] if 3 <= len(selected) <= 4 else []
 
 
@@ -368,11 +312,13 @@ def run(ledger, roster, date):
         goal_events, contradictions = valid_goals(ledger, as_of, date)
         if contradictions:
             issue(2, "conflicting credited goal records excluded from evidence", blocking=False, goal_ids=contradictions)
+        goal_events = connect_goal_events(goal_events, ledgers_by_id(
+            permanent_profiles, ledger.get("scouting_ledger") or {}, as_of))
         ids = Counter(eid(g.get("game_id")) for g in games)
         roster_keys = Counter((eid(p.get("game_id")), eid(p.get("team")), eid(p.get("player_id")))
                               for p in roster)
-        edge = saved_goalie_zones(permanent_profiles, as_of)
         saved_scouting = ledger.get("scouting_ledger") or {}
+        edge = saved_goalie_zones(permanent_profiles, as_of, saved_scouting)
         for game in games:
             gid = eid(game.get("game_id"))
             cutoff = utc_instant(game.get("start_utc"))
@@ -956,8 +902,6 @@ def run(ledger, roster, date):
     choices_by_identity = {}
     collective_profiles = []
     for p in contenders:
-        for route in p["routes"]:
-            attach_goal_zone_profiles(route, p, ledger)
         player_key = (str(p["game_id"]), str(p["player_id"]))
         route_rows = []
         for route in p["routes"]:
@@ -1037,7 +981,7 @@ def run(ledger, roster, date):
     def compare_record(_gate, **row):
         comparison_records.append(row)
     # Compare all available evidence; report slate coverage independently.
-    # G10 assembles G9 exactly without a time or coverage veto.
+    # G10 assembles exactly the names G9 selected.
     full_slate = bool(expected_games) and set(expected_games) == complete_game_ids
     full_slate = full_slate and not any(x['gate'] in ('G0', 'G1') for x in blocking_errors)
     selected = (resolve_collectively(choices, candidate_routes, compare_record, whole_slate=ledger.get('whole_slate') is True)
@@ -1063,7 +1007,7 @@ def run(ledger, roster, date):
            matchup_survivors=matchup_survivors, collective_frontier=collective_frontier,
            selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
            resolved=resolved,
-           selection_policy=("matchup survivors; exact NHL EDGE scorer-goal zones compared with target-goalie goals-against zones on aligned action/net-entry routes; PBP credited-goal coordinates fallback only when an EDGE profile is absent; no shot-volume, date, or goal-count ranking; retain ties within four" if ledger.get("whole_slate") else "collective cumulative conclusions; unknown dimensions remain unknown; shared finishing roles retained; no weights, arbitrary rank cutoff, or game quota"))
+           selection_policy="Compare credited goal events on the same finishing action, net-entry target, and goal-origin zone. No aggregate-zone fallback or manual fill.")
     trace["G9"]["records"].extend(comparison_records)
     core = selected if resolved else []
     record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),
