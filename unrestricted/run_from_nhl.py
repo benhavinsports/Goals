@@ -504,6 +504,13 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     from nhl_true_blender_engine.scouting_ledger import load as load_scouting
     scouting_path = Path(os.environ.get("BLENDER_EVIDENCE_CACHE", ".blender-evidence-cache")) / "g2-scouting-ledger.json"
     saved = load_scouting(scouting_path, capture["observed_at"], capture["date"])
+    permanent_profiles = {}
+    permanent_path = Path(__file__).resolve().parents[1] / "data" / "permanent-player-profiles-g0-g3.json"
+    if permanent_path.exists():
+        try:
+            permanent_profiles = json.loads(permanent_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            permanent_profiles = {}
     saved_hands = {}
     for pid, profile in saved.get("skaters",{}).items():
         hands = [h for h in profile.get("hands",[]) if h.get("hand") in ("L","R") and h.get("source") and h.get("published_at") and instant(h["published_at"]) <= instant(capture["observed_at"])]
@@ -519,6 +526,45 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         edge_profiles.update(fresh)
     else:
         edge_profiles = evidence.get("goalie_edge_profiles", {})
+    # Reuse the permanent player ledger for saved goalie-zone profiles.
+    # Prefer a newer live EDGE receipt; use the permanent receipt where the
+    # current cache has no profile or only an older one.
+    for pid, profile in permanent_profiles.get("goalies", {}).items():
+        latest = profile.get("latest_goalie_edge_zone_profile") or {}
+        zones = latest.get("zones") or {}
+        areas = {}
+        for area, row in zones.items():
+            if not isinstance(row, dict):
+                continue
+            areas[area] = {
+                "shotsAgainst": int(row.get("shots") or 0),
+                "saves": int(row.get("saves") or 0),
+                "goalsAgainst": int(row.get("goals") or 0),
+                "savePctg": row.get("save_pct") if row.get("save_pct") is not None else 1,
+                "leaguePercentile": row.get("league_percentile") if row.get("league_percentile") is not None else 1,
+            }
+        if not areas:
+            continue
+        candidate = {
+            "areas": areas,
+            "source": latest.get("source"),
+            "published_at": latest.get("as_of"),
+            "permanent_ledger_version": permanent_profiles.get("version"),
+        }
+        current = edge_profiles.get(str(pid))
+        try:
+            current_time = instant(current.get("published_at")) if current else None
+        except (TypeError, ValueError):
+            current_time = None
+        try:
+            candidate_time = instant(candidate.get("published_at"))
+        except (TypeError, ValueError):
+            candidate_time = None
+        if not current or not current.get("areas") or (
+            candidate_time and (not current_time or candidate_time > current_time)
+        ):
+            edge_profiles[str(pid)] = candidate
+
     attacking_roster = []
     target_lanes = {}
     for game in evidence.get("games", []):
@@ -542,6 +588,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     g2_coverage["moneypuck_goal_events"] = collect_and_join(capture, attacking_roster, utc_now)
     capture["observed_at"] = utc_now()
     ledger, roster = build_ledger(capture, evidence, mode)
+    ledger["permanent_player_profiles"] = permanent_profiles
     ledger["g2_research_coverage"] = g2_coverage
     from unrestricted.g2_edge_research import collect as collect_skater_edge, merge_scouting_events
     ledger["g2_scouting_join"] = merge_scouting_events(ledger, roster)
@@ -617,6 +664,15 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         "credited_goal_count": len(capture["historicalOfficialPbpEvents"]),
         "handedness_coverage": handedness_coverage,
         "scouting_ledger_coverage": scouting_coverage,
+        "permanent_player_ledger_coverage": {
+            "version": permanent_profiles.get("version"),
+            "as_of": permanent_profiles.get("as_of"),
+            "goalies": len(permanent_profiles.get("goalies", {})),
+            "skaters": len(permanent_profiles.get("skaters", {})),
+            "goalies_with_saved_edge_zone_profiles": permanent_profiles.get("coverage", {}).get("goalies_with_saved_edge_zone_profiles", 0),
+            "goalies_with_hand_position_event_evidence": permanent_profiles.get("coverage", {}).get("goalies_with_hand_position_event_evidence", 0),
+            "skaters_with_direct_handedness_evidence": permanent_profiles.get("coverage", {}).get("skaters_with_direct_handedness_evidence", 0),
+        },
         "g2_research_coverage": g2_coverage,
         "master_ledger_coverage": {k:len(ledger.get("master_profiles",{}).get(k,{})) for k in ("goalies","skaters")},
         "annotated_goal_count": sum(1 for g in ledger["historicalOfficialPbpEvents"] if g.get("annotation_source")),
