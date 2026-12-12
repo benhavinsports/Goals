@@ -370,7 +370,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
         else:
             record(9, unresolved_boundary=[list(pid) for pid in unresolved_boundary],
                    reason="fewer than three aligned candidates or the 3-4 player cutoff contains an unresolved tie")
-        return [by_id[pid] for pid in selected_keys], record.records
+        return [by_id[pid] for pid in selected_keys]
 
     def covers(a, b):
         # Compare independent corroboration across the entire attacking pool.
