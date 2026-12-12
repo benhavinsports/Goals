@@ -1409,7 +1409,7 @@ def run(ledger, roster, date):
            matchup_survivors=matchup_survivors, collective_frontier=collective_frontier,
            selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
            resolved=resolved,
-           selection_policy=("matchup survivors; exact scorer credited-goal zones compared with target-goalie credited goals-against zones on aligned action/net-entry routes; no shot-volume, date, or goal-count ranking; retain ties within four" if ledger.get("whole_slate") else "collective cumulative conclusions; unknown dimensions remain unknown; shared finishing roles retained; no weights, arbitrary rank cutoff, or game quota"))
+           selection_policy=("all G8 candidates; lexicographic exact credited-goal-zone overlap breadth, fewer unmatched scorer zones, then distinct aligned action/net-entry routes; no weights, shot-volume, goal-count, date, odds, or arbitrary tie-breaks; retain ties within four" if ledger.get("whole_slate") else "collective cumulative conclusions; unknown dimensions remain unknown; shared finishing roles retained; no weights, arbitrary rank cutoff, or game quota"))
     trace["G9"]["records"].extend(comparison_records)
     core = selected if resolved else []
     record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),
