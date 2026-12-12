@@ -495,10 +495,11 @@ def derive_projected_route_inputs(ledger, roster):
 
 
 def execute(capture, evidence, mode, input_snapshot_dir=None):
-    # Research the complete eligible roster before any G2 decision.
+    # Use the permanent ledger for G0–G3; gather supplemental events for G4–G9.
     from unrestricted.g2_player_research import collect_player_goals
     from unrestricted.nhl_recap_evidence import collect_annotations
     from unrestricted.permanent_gate_evidence import collect_goalie_edge, target_lane
+    from unrestricted.ledger_handoff import saved_goalie_zones
     from zoneinfo import ZoneInfo
     import os
     from nhl_true_blender_engine.scouting_ledger import load as load_scouting
@@ -526,49 +527,13 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         edge_profiles.update(fresh)
     else:
         edge_profiles = evidence.get("goalie_edge_profiles", {})
-    # Reuse the permanent player ledger for saved goalie-zone profiles.
-    # Prefer a newer live EDGE receipt; use the permanent receipt where the
-    # current cache has no profile or only an older one.
-    for pid, profile in permanent_profiles.get("goalies", {}).items():
-        latest = profile.get("latest_goalie_edge_zone_profile") or {}
-        zones = latest.get("zones") or {}
-        areas = {}
-        for area, row in zones.items():
-            if not isinstance(row, dict):
-                continue
-            areas[area] = {
-                "shotsAgainst": int(row.get("shots") or 0),
-                "saves": int(row.get("saves") or 0),
-                "goalsAgainst": int(row.get("goals") or 0),
-                "savePctg": row.get("save_pct") if row.get("save_pct") is not None else 1,
-                "leaguePercentile": row.get("league_percentile") if row.get("league_percentile") is not None else 1,
-            }
-        if not areas:
-            continue
-        candidate = {
-            "areas": areas,
-            "source": latest.get("source"),
-            "published_at": latest.get("as_of"),
-            "permanent_ledger_version": permanent_profiles.get("version"),
-        }
-        current = edge_profiles.get(str(pid))
-        try:
-            current_time = instant(current.get("published_at")) if current else None
-        except (TypeError, ValueError):
-            current_time = None
-        try:
-            candidate_time = instant(candidate.get("published_at"))
-        except (TypeError, ValueError):
-            candidate_time = None
-        if not current or not current.get("areas") or (
-            candidate_time and (not current_time or candidate_time > current_time)
-        ):
-            edge_profiles[str(pid)] = candidate
+    # Live EDGE aggregates can supplement G9, not select G0's target.
+    g0_zones = saved_goalie_zones(permanent_profiles, instant(capture["observed_at"]))
 
     attacking_roster = []
     target_lanes = {}
     for game in evidence.get("games", []):
-        target, _ = target_lane(game, edge_profiles)
+        target, _ = target_lane(game, g0_zones)
         if target:
             target_lanes[str(game["game_id"])] = target["lane"]
             attacking_roster.extend(p for p in evidence.get("roster", [])
@@ -618,7 +583,6 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
             pass
     ledger["goalie_edge_profiles"] = edge_profiles
     ledger["goalie_edge_errors"] = edge_errors
-    ledger["permanent_g0_g2"] = True
     handedness_coverage = collect_handedness(
         roster, ledger["historicalOfficialPbpEvents"], capture["date"], saved_hands=saved_hands
     )

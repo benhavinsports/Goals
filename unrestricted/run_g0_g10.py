@@ -10,10 +10,10 @@ except ImportError:  # direct CLI
 
 try:
     from .permanent_gate_evidence import target_lane
-    from .g2_archetype import evaluate_population
+    from .ledger_handoff import archetype_decision, concession_styles, profile_labels, saved_goalie_zones
 except ImportError:
     from permanent_gate_evidence import target_lane
-    from g2_archetype import evaluate_population
+    from ledger_handoff import archetype_decision, concession_styles, profile_labels, saved_goalie_zones
 
 GATES = ("Target selection", "Eligible population", "Shooter archetype", "Handedness",
          "Finishing mechanism", "Deployment", "Defensive interaction", "Puck creation",
@@ -57,86 +57,8 @@ def valid_goals(ledger, as_of, date):
     return [g for key, g in valid.items() if key not in contradictory], sorted(contradictory)
 
 
-def goalie_profiles_by_attack_side(game, goals):
-    """Compare each opposing goalie's distinct credited finish/concession routes."""
-    profiles = {}
-    for side, other in (("home", "away"), ("away", "home")):
-        goalie = eid(game.get(f"{other}_goalie"))
-        observed = [e for e in goals if goalie and goalie == eid(e.get("goalieId"))
-                    and all(signature(e))]
-        profiles[side] = {signature(e) for e in observed}
-    return profiles
-
-
 def goal_id(goal):
     return (eid(goal.get("gameId")), eid(goal.get("eventId")))
-
-
-def opponent_vulnerability_by_attack_side(game, goals):
-    """G0 compares the two opposing goalies only; team defense is reserved for G6."""
-    profiles = {}
-    for side, other in (("home", "away"), ("away", "home")):
-        goalie = eid(game.get(f"{other}_goalie"))
-        goalie_goals = [e for e in goals if goalie and goalie == eid(e.get("goalieId"))]
-        profiles[side] = {
-            "target_goalie_id": goalie,
-            "goalie_goals_conceded": len({goal_id(e) for e in goalie_goals}),
-            "goalie_goal_event_ids": [list(goal_id(e)) for e in goalie_goals],
-            "goalie_goal_routes": sorted({
-                (signature(e)[0], signature(e)[1])
-                for e in goalie_goals if all(signature(e))
-            }),
-            "goalie_goal_targets": sorted({
-                signature(e)[1] for e in goalie_goals if signature(e)[1]
-            }),
-        }
-    return profiles
-
-
-def select_attack_side(profiles, goalie_vulnerability=None):
-    """Choose the attacking side facing the weaker goalie.
-
-    Actual credited goals conceded are the primary weakness signal. If totals
-    tie, use the breadth of documented finishing-action/net-entry concessions
-    and then distinct conceded target areas. G0 never compares team defense.
-    """
-    vulnerability = goalie_vulnerability or {}
-    home_v = vulnerability.get("home", {})
-    away_v = vulnerability.get("away", {})
-    home_goals = home_v.get("goalie_goals_conceded")
-    away_goals = away_v.get("goalie_goals_conceded")
-    if home_goals is not None and away_goals is not None and home_goals != away_goals:
-        return "home" if home_goals > away_goals else "away"
-
-    home, away = profiles.get("home", set()), profiles.get("away", set())
-    if len(home) != len(away):
-        return "home" if len(home) > len(away) else "away"
-
-    home_targets = len(home_v.get("goalie_goal_targets", []))
-    away_targets = len(away_v.get("goalie_goal_targets", []))
-    if home_targets != away_targets:
-        return "home" if home_targets > away_targets else "away"
-
-    home_routes = len(home_v.get("goalie_goal_routes", []))
-    away_routes = len(away_v.get("goalie_goal_routes", []))
-    if home_routes != away_routes:
-        return "home" if home_routes > away_routes else "away"
-    return None
-
-
-def attack_side_selection_basis(profiles, goalie_vulnerability, selected_side):
-    if selected_side is None:
-        return "goalie concession evidence is tied; continue goalie-only weakness research"
-    home_v = goalie_vulnerability.get("home", {})
-    away_v = goalie_vulnerability.get("away", {})
-    if home_v.get("goalie_goals_conceded") != away_v.get("goalie_goals_conceded"):
-        return "target goalie has allowed more actual credited goals"
-    home, away = profiles.get("home", set()), profiles.get("away", set())
-    if len(home) != len(away):
-        return "target goalie has conceded more distinct finishing-action/net-entry routes"
-    if len(home_v.get("goalie_goal_targets", [])) != len(away_v.get("goalie_goal_targets", [])):
-        return "target goalie has conceded goals across more distinct net-entry targets"
-    return "target goalie has conceded more distinct finishing-action/net-entry routes"
 
 
 def edge_goal_zones(profile, metric):
@@ -449,6 +371,8 @@ def run(ledger, roster, date):
         ids = Counter(eid(g.get("game_id")) for g in games)
         roster_keys = Counter((eid(p.get("game_id")), eid(p.get("team")), eid(p.get("player_id")))
                               for p in roster)
+        edge = saved_goalie_zones(permanent_profiles, as_of)
+        saved_scouting = ledger.get("scouting_ledger") or {}
         for game in games:
             gid = eid(game.get("game_id"))
             cutoff = utc_instant(game.get("start_utc"))
@@ -463,67 +387,38 @@ def run(ledger, roster, date):
                 issue(0, "unverified scheduled game evidence", game_id=gid)
                 continue
             master = ledger.get("master_profiles", {})
-            permanent = ledger.get("permanent_g0_g2") is True
-            selected_lane = None
-            if permanent:
-                edge = {pid: profile for pid, profile in ledger.get("goalie_edge_profiles", {}).items()
-                        if receipt(profile, as_of)}
-                target, comparisons = target_lane(game, edge)
-                selected_side = target["side"] if target else None
-                selected_lane = target["lane"] if target else None
-                record(0, game_id=gid, attacking_side=selected_side,
-                       attacking_sides=[selected_side] if selected_side else [],
-                       target_goalie=target["goalie"] if target else None,
-                       target_shot_origin_zone=selected_lane,
-                       selected_edge_evidence=target, edge_comparisons=comparisons,
-                       goalie_edge_profiles={pid: edge.get(pid) for pid in
-                           (eid(game["home_goalie"]), eid(game["away_goalie"]))},
-                       master_profile_receipts={pid: master.get("goalies", {}).get(pid) for pid in
-                           (eid(game["home_goalie"]), eid(game["away_goalie"]))},
-                       permanent_goalie_profile_receipts={
-                           pid: {
-                               "name": permanent_goalie_profiles[pid].get("name"),
-                               "primary_danger_band_vulnerability": permanent_goalie_profiles[pid].get("primary_danger_band_vulnerability"),
-                               "ranked_danger_band_excess": permanent_goalie_profiles[pid].get("ranked_danger_band_excess"),
-                               "verified_concessions_by_shooter_hand_position": permanent_goalie_profiles[pid].get("verified_concessions_by_shooter_hand_position"),
-                               "hand_position_concession_event_count": permanent_goalie_profiles[pid].get("hand_position_concession_event_count"),
-                               "zone_profile_as_of": (permanent_goalie_profiles[pid].get("latest_goalie_edge_zone_profile") or {}).get("as_of"),
-                               "profile_sources": permanent_goalie_profiles[pid].get("profile_sources"),
-                           }
-                           for pid in (eid(game["home_goalie"]), eid(game["away_goalie"]))
-                           if pid in permanent_goalie_profiles
-                       },
-                       selection_basis="NHL EDGE zone-specific goalie comparison, with permanent player-ledger profile receipts")
-            else:
-                profiles = goalie_profiles_by_attack_side(game, goal_events)
-                opponent_vulnerability = opponent_vulnerability_by_attack_side(game, goal_events)
-                for side, vulnerability in opponent_vulnerability.items():
-                    profile = master.get("goalies", {}).get(vulnerability["target_goalie_id"])
-                    if profile:
-                        vulnerability["master_profile_receipt"] = {
-                            "source": master.get("source"), "observed_at": master.get("observed_at"),
-                            "scope": master.get("scope"), "profile": profile,
-                        }
-                selected_side = select_attack_side(profiles, opponent_vulnerability)
-                selection_basis = attack_side_selection_basis(
-                    profiles, opponent_vulnerability, selected_side
-                )
-                record(0, game_id=gid,
-                       attacking_sides=[selected_side] if selected_side else [],
-                       attacking_side=selected_side,
-                       target_goalie=game.get("away_goalie" if selected_side == "home" else "home_goalie")
-                           if selected_side else None,
-                       selection_basis=selection_basis,
-                       route_tie_is_terminal=False,
-                       opponent_vulnerability=opponent_vulnerability,
-                       no_team_defense_comparison_at_G0=True,
-                       source=game["source"],
-                       goalie_profiles={side: sorted(profile) for side, profile in profiles.items()})
-                if selected_side is None:
-                    issue(0, "additional source-backed goalie-only weakness comparison required after credited-goal and concession-route review",
-                          game_id=gid)
-            if permanent and selected_side is None:
-                issue(0, "EDGE lane comparison requires further sourced goalie evidence", game_id=gid)
+            target, comparisons = target_lane(game, edge)
+            selected_side = target["side"] if target else None
+            selected_lane = target["lane"] if target else None
+            target_style_receipts = concession_styles(
+                permanent_goalie_profiles.get(target["goalie"], {}), permanent_profiles,
+                saved_scouting, target["goalie"], selected_lane, as_of,
+            ) if target else []
+            record(0, target_archetype_receipts=target_style_receipts, game_id=gid, attacking_side=selected_side,
+                   attacking_sides=[selected_side] if selected_side else [],
+                   target_goalie=target["goalie"] if target else None,
+                   target_shot_origin_zone=selected_lane,
+                   selected_edge_evidence=target, edge_comparisons=comparisons,
+                   goalie_edge_profiles={pid: edge.get(pid) for pid in
+                       (eid(game["home_goalie"]), eid(game["away_goalie"]))},
+                   master_profile_receipts={pid: master.get("goalies", {}).get(pid) for pid in
+                       (eid(game["home_goalie"]), eid(game["away_goalie"]))},
+                   permanent_goalie_profile_receipts={
+                       pid: {
+                           "name": permanent_goalie_profiles[pid].get("name"),
+                           "primary_danger_band_vulnerability": permanent_goalie_profiles[pid].get("primary_danger_band_vulnerability"),
+                           "ranked_danger_band_excess": permanent_goalie_profiles[pid].get("ranked_danger_band_excess"),
+                           "verified_concessions_by_shooter_hand_position": permanent_goalie_profiles[pid].get("verified_concessions_by_shooter_hand_position"),
+                           "hand_position_concession_event_count": permanent_goalie_profiles[pid].get("hand_position_concession_event_count"),
+                           "zone_profile_as_of": (permanent_goalie_profiles[pid].get("latest_goalie_edge_zone_profile") or {}).get("as_of"),
+                           "profile_sources": permanent_goalie_profiles[pid].get("profile_sources"),
+                       }
+                       for pid in (eid(game["home_goalie"]), eid(game["away_goalie"]))
+                       if pid in permanent_goalie_profiles
+                   },
+                   selection_basis="saved Master Ledger goalie-zone weakness; no live source override")
+            if selected_side is None:
+                issue(0, "Master Ledger decision has no sourced goalie weakness comparison", game_id=gid)
             for selected in ((selected_side,) if selected_side else ()):
                 other = "home" if selected == "away" else "away"
                 team = eid(game[f"{selected}_team"])
@@ -591,7 +486,6 @@ def run(ledger, roster, date):
 
                 # Finish the independent G2 census before any G3 comparison.
                 g2_candidates = []
-                g2_profiles = evaluate_population(eligible, goal_events, selected_lane, ledger.get("skater_edge_profiles", {}), ledger.get("g2_research_coverage", {}).get("players", {})) if permanent else {}
                 for p in eligible:
                     pid = p["player_id"]
                     identity = dict(game_id=gid, player_id=pid)
@@ -651,208 +545,162 @@ def run(ledger, roster, date):
                         }
                     # No missing-data elimination: an evidence gap must be
                     # explicit and must not be reported as a documented mismatch.
-                    if permanent:
-                        profile = g2_profiles[pid]
-                        archetype.update(profile)
-                        # G2 uses the player's own NHL EDGE credited-goal
-                        # origins against G0's selected goalie weakness lane.
-                        # Event actions remain available to G4; recap labels
-                        # are corroboration, never a mandatory G2 input.
-                        own_actions = sorted({signature(e)[0] for e in own if signature(e)[0]})
-                        g2_pass = profile["decision"] == "PASS"
-                        g2_decision = ("PASS" if g2_pass else
-                                       "ELIMINATED" if profile["decision"] == "ELIMINATED" else "PENDING")
-                    else:
-                        g2_pass = bool(contextual)
-                        g2_decision = "PASS" if g2_pass else "PENDING"
+                    known = profile_labels(
+                        {**(permanent_skater or {}), "as_of": permanent_profiles.get("as_of")},
+                        saved_scouting.get("skaters", {}).get(pid, {}), as_of,
+                    )
+                    lookup = archetype_decision(known, target_style_receipts)
+                    archetype.update(lookup)
+                    g2_decision = lookup["decision"]
+                    g2_pass = g2_decision == "PASS"
                     record(2, **identity, decision=g2_decision,
                            advanced=g2_pass, shooter_archetype=archetype,
                            independent_of_target_goalie=True)
                     if g2_pass:
                         g2_candidates.append((p, own, own_actions))
                     elif g2_decision == "PENDING":
-                        issue(2, "NHL EDGE skater goal-origin lane evidence must be collected",
+                        issue(2, "saved shooter archetype is not connected to the target goalie concession profile",
                               player_id=pid, game_id=gid, blocking=False)
                 for p, own, own_actions in g2_candidates:
                     pid = p["player_id"]
                     identity = dict(game_id=gid, player_id=pid)
 
-                    if not permanent_profiles:
-                        # Backward-compatible path for older offline unit fixtures
-                        # that do not include the permanent player-profile ledger.
-                        hand_source = p.get("shoots_source") or p.get("source")
-                        hand_published_at = p.get("shoots_published_at") or p.get("published_at")
-                        raw_hand = str(route_value(p, "shoots") or "").strip().lower()
-                        handedness = {"l": "left", "r": "right"}.get(raw_hand, raw_hand)
-                        hand_receipt = receipt(
-                            {"source": hand_source, "published_at": hand_published_at}, as_of
+                    # G3 — use the permanent ledger's exact shooter hand + F/D
+                    # concession buckets for the G0 target goalie. A hand-only match
+                    # is not sufficient to pass this gate.
+                    permanent_skater = permanent_skater_profiles.get(pid, {})
+                    permanent_goalie = permanent_goalie_profiles.get(goalie, {})
+                    raw_hand = str(permanent_skater.get("shooting_hand") or "").strip().upper()
+                    handedness = {"L": "left", "R": "right"}.get(raw_hand, "")
+                    ledger_hand_evidence = permanent_skater.get("handedness_evidence", [])
+                    ledger_hand_row = next((row for row in ledger_hand_evidence
+                                            if str(row.get("hand") or "").upper() == raw_hand and row.get("source")
+                                            and receipt(dict(row, published_at=row.get("published_at") or permanent_profiles.get("as_of")), as_of)), {})
+                    hand_source = ledger_hand_row.get("source")
+                    hand_published_at = ledger_hand_row.get("published_at") or permanent_profiles.get("as_of")
+                    if not hand_source and raw_hand and str(route_value(p, "shoots") or "").upper() == raw_hand:
+                        hand_source = p.get("shoots_source")
+                        hand_published_at = p.get("shoots_published_at")
+                    hand_receipt = bool(handedness and receipt(
+                        {"source": hand_source, "published_at": hand_published_at}, as_of
+                    ))
+                    raw_position = str(permanent_skater.get("position") or "").upper()
+                    raw_group = str(permanent_skater.get("position_group") or "").lower()
+                    position_code = (
+                        "D" if raw_group in {"defense", "d"} or raw_position in {"D", "DEFENSE", "DEFENSEMAN"}
+                        else "F" if raw_group in {"forward", "f"} or raw_position in {"C", "L", "R", "LW", "RW", "F", "FORWARD"}
+                        else None
+                    )
+                    hand_code = "L" if handedness == "left" else "R" if handedness == "right" else None
+                    bucket = f"{hand_code}-{position_code}" if hand_code and position_code else None
+                    saved_target_counts = permanent_goalie.get("verified_concessions_by_shooter_hand_position", {})
+                    target_raw_event_count = int(permanent_goalie.get("hand_position_concession_event_count") or 0)
+                    ledger_events = permanent_goalie.get("hand_position_concession_events", [])
+
+                    def event_position_code(event):
+                        raw_group = str(event.get("position_group") or "").lower()
+                        value = str(event.get("position") or "").upper()
+                        if raw_group in {"defense", "d"} or value in {"D", "DEFENSE", "DEFENSEMAN"}:
+                            return "D"
+                        if raw_group in {"forward", "f"} or value in {"C", "L", "R", "LW", "RW", "F", "FORWARD"}:
+                            return "F"
+                        return None
+
+                    # Build the target-goalie concession matrix from the complete
+                    # official credited-goal event set, joining scorer IDs to the
+                    # permanent player ledger for F/D identity. This expands the
+                    # curated saved trace without inventing position from shot type.
+                    concession_hands = [(e, sourced_goal_hand(e)) for e in conceded]
+                    concession_hand_counts = Counter(h for _, h in concession_hands if h)
+                    derived_counts = Counter()
+                    derived_events_by_bucket = defaultdict(list)
+                    unclassified_position_events = []
+                    for event, event_hand in concession_hands:
+                        scorer_id = eid(event.get("shooterId"))
+                        scorer_profile = (
+                            permanent_skater_profiles.get(scorer_id)
+                            or master.get("skaters", {}).get(scorer_id, {})
                         )
-                        if not hand_receipt or handedness not in {"left", "right"}:
-                            record(3, **identity, decision="PENDING", advanced=False,
-                                   reason="candidate shooting-hand receipt missing")
-                            issue(3, "candidate shooting-hand source must be collected", player_id=pid, game_id=gid)
-                            continue
-                        concession_hands = [(e, sourced_goal_hand(e)) for e in conceded]
-                        concession_hand_counts = Counter(h for _, h in concession_hands if h)
-                        conceded_handedness = sorted(concession_hand_counts)
-                        hand_matches = [e for e, hand in concession_hands if hand == handedness]
-                        handedness_supported = bool(hand_matches)
-                        incomplete_hand_sample = not conceded or any(h is None for _, h in concession_hands)
-                        hand_decision = ("PASS" if handedness_supported else
-                                         "PENDING" if incomplete_hand_sample else "ELIMINATED")
-                        record(3, **identity, decision=hand_decision,
-                               advanced=handedness_supported, shoots=handedness,
-                               source=hand_source, published_at=hand_published_at,
-                               player_goal_handedness=sorted({h for e in own if (h := sourced_goal_hand(e))}),
-                               opposing_goalie_concession_handedness=conceded_handedness,
-                               target_goalie_credited_goals_by_hand=dict(concession_hand_counts),
-                               matching_concession_event_ids=[list(goal_id(e)) for e in hand_matches],
-                               handedness_decision_basis="legacy hand-only receipt; permanent ledger not supplied",
-                               hand_matches_target_goalie_concession=handedness_supported)
-                        if hand_decision == "PENDING":
-                            issue(3, "target-goalie credited-goal handedness sample must be collected",
-                                  player_id=pid, game_id=gid, goalie_id=goalie)
-                        if not handedness_supported:
-                            continue
-                    else:
-                        # G3 — use the permanent ledger's exact shooter hand + F/D
-                        # concession buckets for the G0 target goalie. A hand-only match
-                        # is not sufficient to pass this gate.
-                        permanent_skater = permanent_skater_profiles.get(pid, {})
-                        permanent_goalie = permanent_goalie_profiles.get(goalie, {})
-                        hand_source = p.get("shoots_source") or p.get("source")
-                        hand_published_at = p.get("shoots_published_at") or p.get("published_at")
-                        raw_hand = str(route_value(p, "shoots") or permanent_skater.get("shooting_hand") or "").strip().upper()
-                        handedness = {"L": "left", "R": "right"}.get(raw_hand, "")
-                        ledger_hand_evidence = permanent_skater.get("handedness_evidence", [])
-                        hand_receipt = receipt(
-                            {"source": hand_source, "published_at": hand_published_at}, as_of
-                        ) or (handedness in {"left", "right"} and bool(ledger_hand_evidence))
-                        raw_position = str(permanent_skater.get("position") or "").upper()
-                        raw_group = str(permanent_skater.get("position_group") or "").lower()
-                        position_code = (
-                            "D" if raw_group in {"defense", "d"} or raw_position in {"D", "DEFENSE", "DEFENSEMAN"}
-                            else "F" if raw_group in {"forward", "f"} or raw_position in {"C", "L", "R", "LW", "RW", "F", "FORWARD"}
-                            else None
-                        )
-                        hand_code = "L" if handedness == "left" else "R" if handedness == "right" else None
-                        bucket = f"{hand_code}-{position_code}" if hand_code and position_code else None
-                        saved_target_counts = permanent_goalie.get("verified_concessions_by_shooter_hand_position", {})
-                        target_raw_event_count = int(permanent_goalie.get("hand_position_concession_event_count") or 0)
-                        ledger_events = permanent_goalie.get("hand_position_concession_events", [])
-
-                        def event_position_code(event):
-                            raw_group = str(event.get("position_group") or "").lower()
-                            value = str(event.get("position") or "").upper()
-                            if raw_group in {"defense", "d"} or value in {"D", "DEFENSE", "DEFENSEMAN"}:
-                                return "D"
-                            if raw_group in {"forward", "f"} or value in {"C", "L", "R", "LW", "RW", "F", "FORWARD"}:
-                                return "F"
-                            return None
-
-                        # Build the target-goalie concession matrix from the complete
-                        # official credited-goal event set, joining scorer IDs to the
-                        # permanent player ledger for F/D identity. This expands the
-                        # curated saved trace without inventing position from shot type.
-                        concession_hands = [(e, sourced_goal_hand(e)) for e in conceded]
-                        concession_hand_counts = Counter(h for _, h in concession_hands if h)
-                        derived_counts = Counter()
-                        derived_events_by_bucket = defaultdict(list)
-                        unclassified_position_events = []
-                        for event, event_hand in concession_hands:
-                            scorer_id = eid(event.get("shooterId"))
-                            scorer_profile = (
-                                permanent_skater_profiles.get(scorer_id)
-                                or master.get("skaters", {}).get(scorer_id, {})
-                            )
-                            event_code = event_position_code(scorer_profile)
-                            if not event_code:
-                                event_position = (
-                                    event.get("shooterPosition") or event.get("shooter_position")
-                                    or event.get("position")
-                                )
-                                event_code = event_position_code({"position": event_position})
-                            if event_hand and event_code:
-                                event_hand_code = "L" if event_hand == "left" else "R"
-                                event_bucket = f"{event_hand_code}-{event_code}"
-                                derived_counts[event_bucket] += 1
-                                derived_events_by_bucket[event_bucket].append(event)
-                            else:
-                                unclassified_position_events.append(event)
-
-                        # Prefer the current official PBP + ledger-position join;
-                        # retain the saved verified bucket counts as an independent
-                        # cross-check/fallback when the event join has no coverage.
-                        target_counts = dict(derived_counts) if derived_counts else dict(saved_target_counts)
-                        target_verified_event_count = sum(int(value or 0) for value in target_counts.values())
-                        ledger_verified_events = [
-                            event for event in ledger_events
-                            if str(event.get("evidence_status") or "").lower().startswith("verified")
-                            and str(event.get("hand") or "").upper() == hand_code
-                            and event_position_code(event) == position_code
-                        ]
-                        matching_events = derived_events_by_bucket.get(bucket, [])
-                        if not matching_events:
-                            matching_events = ledger_verified_events
-                        matching_ledger_ids = {goal_id(event) for event in matching_events}
-                        concession_hand_position_counts = dict(target_counts)
-
-                        if not hand_receipt or not position_code or not bucket:
-                            hand_decision = "PENDING"
-                            hand_matches = []
-                            reason = "candidate hand or forward/defense identity is not documented in the permanent ledger or current official roster"
-                        elif int(target_counts.get(bucket, 0) or 0) > 0:
-                            hand_decision = "PASS"
-                            hand_matches = list(derived_events_by_bucket.get(bucket, []))
-                            if not hand_matches:
-                                hand_matches = [
-                                    event for event, event_hand in concession_hands
-                                    if event_hand == handedness and (
-                                        not matching_ledger_ids or goal_id(event) in matching_ledger_ids
-                                    )
-                                ]
-                            if not hand_matches:
-                                hand_matches = [event for event, event_hand in concession_hands if event_hand == handedness]
-                            reason = "official credited-goal events joined to permanent scorer profiles document the same shooter hand + F/D bucket"
-                        elif target_verified_event_count > 0 and not unclassified_position_events:
-                            hand_decision = "ELIMINATED"
-                            hand_matches = []
-                            reason = "complete classified target-goalie credited-goal sample has no concession in this candidate's hand + F/D bucket"
-                        elif target_verified_event_count > 0 or target_raw_event_count > 0 or unclassified_position_events:
-                            hand_decision = "PENDING"
-                            hand_matches = []
-                            reason = "target-goalie sample contains unclassified scorer-position events; this bucket cannot be ruled out yet"
+                        event_code = event_position_code(scorer_profile)
+                        if event_hand and event_code:
+                            event_hand_code = "L" if event_hand == "left" else "R"
+                            event_bucket = f"{event_hand_code}-{event_code}"
+                            derived_counts[event_bucket] += 1
+                            derived_events_by_bucket[event_bucket].append(event)
                         else:
-                            hand_decision = "PENDING"
-                            hand_matches = []
-                            reason = "target-goalie hand/position concession evidence is not yet recorded"
+                            unclassified_position_events.append(event)
 
-                        handedness_supported = hand_decision == "PASS"
-                        record(3, **identity, decision=hand_decision,
-                               advanced=handedness_supported, shoots=handedness,
-                               position_group=position_code, hand_position_bucket=bucket,
-                               source=hand_source or (ledger_hand_evidence[0].get("source") if ledger_hand_evidence else None),
-                               published_at=hand_published_at,
-                               player_goal_handedness=sorted({h for e in own if (h := sourced_goal_hand(e))}),
-                               opposing_goalie_concession_handedness=sorted(concession_hand_counts),
-                               target_goalie_credited_goals_by_hand=dict(concession_hand_counts),
-                               target_goalie_credited_goals_by_hand_position=concession_hand_position_counts,
-                               saved_permanent_ledger_hand_position_counts=saved_target_counts,
-                               target_goalie_hand_position_event_count=target_verified_event_count,
-                               target_goalie_raw_hand_position_event_count=target_raw_event_count,
-                               target_goalie_unclassified_position_event_count=len(unclassified_position_events),
-                               matching_concession_event_ids=[list(goal_id(e)) for e in hand_matches],
-                               matching_permanent_ledger_event_ids=sorted([list(x) for x in matching_ledger_ids]),
-                               permanent_goalie_profile_source=permanent_goalie.get("profile_sources"),
-                               permanent_skater_profile_source=permanent_skater.get("profile_sources"),
-                               handedness_decision_basis="permanent player ledger: target-goalie concessions split by shooter hand and forward/defense; hand-only match cannot pass",
-                               hand_matches_target_goalie_concession=handedness_supported,
-                               reason=reason)
-                        if hand_decision == "PENDING":
-                            issue(3, "target-goalie hand/position concession evidence must be collected",
-                                  blocking=False, player_id=pid, game_id=gid, goalie_id=goalie)
-                        if not handedness_supported:
-                            continue
+                    # Prefer the current official PBP + ledger-position join;
+                    # retain the saved verified bucket counts as an independent
+                    # cross-check/fallback when the event join has no coverage.
+                    target_counts = dict(derived_counts) if derived_counts else dict(saved_target_counts)
+                    target_verified_event_count = sum(int(value or 0) for value in target_counts.values())
+                    ledger_verified_events = [
+                        event for event in ledger_events
+                        if str(event.get("evidence_status") or "").lower().startswith("verified")
+                        and str(event.get("hand") or "").upper() == hand_code
+                        and event_position_code(event) == position_code
+                    ]
+                    matching_events = derived_events_by_bucket.get(bucket, [])
+                    if not matching_events:
+                        matching_events = ledger_verified_events
+                    matching_ledger_ids = {goal_id(event) for event in matching_events}
+                    concession_hand_position_counts = dict(target_counts)
+
+                    if not hand_receipt or not position_code or not bucket:
+                        hand_decision = "PENDING"
+                        hand_matches = []
+                        reason = "candidate hand or forward/defense identity is not documented in the permanent ledger or current official roster"
+                    elif int(target_counts.get(bucket, 0) or 0) > 0:
+                        hand_decision = "PASS"
+                        hand_matches = list(derived_events_by_bucket.get(bucket, []))
+                        if not hand_matches:
+                            hand_matches = [
+                                event for event, event_hand in concession_hands
+                                if event_hand == handedness and (
+                                    goal_id(event) in matching_ledger_ids
+                                )
+                            ]
+                        reason = "official credited-goal events joined to permanent scorer profiles document the same shooter hand + F/D bucket"
+                    elif target_verified_event_count > 0 and not unclassified_position_events:
+                        hand_decision = "ELIMINATED"
+                        hand_matches = []
+                        reason = "complete classified target-goalie credited-goal sample has no concession in this candidate's hand + F/D bucket"
+                    elif target_verified_event_count > 0 or target_raw_event_count > 0 or unclassified_position_events:
+                        hand_decision = "PENDING"
+                        hand_matches = []
+                        reason = "target-goalie sample contains unclassified scorer-position events; this bucket cannot be ruled out yet"
+                    else:
+                        hand_decision = "PENDING"
+                        hand_matches = []
+                        reason = "target-goalie hand/position concession evidence is not yet recorded"
+
+                    handedness_supported = hand_decision == "PASS"
+                    record(3, **identity, decision=hand_decision,
+                           advanced=handedness_supported, shoots=handedness,
+                           position_group=position_code, hand_position_bucket=bucket,
+                           source=hand_source or (ledger_hand_evidence[0].get("source") if ledger_hand_evidence else None),
+                           published_at=hand_published_at,
+                           player_goal_handedness=sorted({h for e in own if (h := sourced_goal_hand(e))}),
+                           opposing_goalie_concession_handedness=sorted(concession_hand_counts),
+                           target_goalie_credited_goals_by_hand=dict(concession_hand_counts),
+                           target_goalie_credited_goals_by_hand_position=concession_hand_position_counts,
+                           saved_permanent_ledger_hand_position_counts=saved_target_counts,
+                           target_goalie_hand_position_event_count=target_verified_event_count,
+                           target_goalie_raw_hand_position_event_count=target_raw_event_count,
+                           target_goalie_unclassified_position_event_count=len(unclassified_position_events),
+                           matching_concession_event_ids=[list(goal_id(e)) for e in hand_matches],
+                           matching_permanent_ledger_event_ids=sorted([list(x) for x in matching_ledger_ids]),
+                           permanent_goalie_profile_source=permanent_goalie.get("profile_sources"),
+                           permanent_skater_profile_source=permanent_skater.get("profile_sources"),
+                           handedness_decision_basis="permanent player ledger: target-goalie concessions split by shooter hand and forward/defense; hand-only match cannot pass",
+                           hand_matches_target_goalie_concession=handedness_supported,
+                           reason=reason)
+                    if hand_decision == "PENDING":
+                        issue(3, "target-goalie hand/position concession evidence must be collected",
+                              blocking=False, player_id=pid, game_id=gid, goalie_id=goalie)
+                    if not handedness_supported:
+                        continue
 
                     # G4 — match the player's independent action capability to the
                     # target goalie's independently documented action + net-entry
