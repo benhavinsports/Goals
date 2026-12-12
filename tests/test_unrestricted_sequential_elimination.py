@@ -242,20 +242,16 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(g4["decision"], "ELIMINATED")
         self.assertTrue(g2["independent_of_target_goalie"])
 
-    def test_g3_uses_permanent_ledger_hand_and_forward_defense_bucket(self):
+    def test_g3_joins_official_goal_events_to_permanent_scorer_positions(self):
         ledger, roster = fixture()
         ledger["permanent_player_profiles"] = {
             "goalies": {
                 "AG": {
                     "verified_concessions_by_shooter_hand_position": {
-                        "L-F": 0, "R-F": 0, "L-D": 2, "R-D": 1,
+                        "L-F": 0, "R-F": 0, "L-D": 0, "R-D": 0,
                     },
-                    "hand_position_concession_event_count": 3,
-                    "hand_position_concession_events": [
-                        {"gameId": "goalie-ag", "eventId": "1", "hand": "L", "position": "D"},
-                        {"gameId": "goalie-ag", "eventId": "2", "hand": "L", "position": "D"},
-                        {"gameId": "goalie-ag", "eventId": "3", "hand": "R", "position": "D"},
-                    ],
+                    "hand_position_concession_event_count": 0,
+                    "hand_position_concession_events": [],
                 }
             },
             "skaters": {
@@ -267,11 +263,15 @@ class SequentialEliminationTests(unittest.TestCase):
                     "shooting_hand": "R", "position": "C", "position_group": "forward",
                     "handedness_evidence": [{"hand": "R", "source": BIOS}],
                 },
+                "opponent1": {"position": "D", "position_group": "defense"},
+                "opponent2": {"position": "D", "position_group": "defense"},
+                "opponent5": {"position": "C", "position_group": "forward"},
             },
         }
         out = run(ledger, roster, DAY)
         rows = {r["player_id"]: r for r in out["gate_trace"]["G3"]["records"]}
         self.assertEqual(rows["p0"]["hand_position_bucket"], "L-D")
+        self.assertEqual(rows["p0"]["target_goalie_credited_goals_by_hand_position"]["L-D"], 2)
         self.assertEqual(rows["p0"]["decision"], "PASS")
         self.assertEqual(rows["p1"]["hand_position_bucket"], "R-F")
         self.assertEqual(rows["p1"]["decision"], "ELIMINATED")
