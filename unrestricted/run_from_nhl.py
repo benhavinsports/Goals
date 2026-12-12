@@ -534,6 +534,66 @@ def derive_projected_route_inputs(ledger, roster):
     return opportunities,deployments
 
 
+def attach_scouting_fallback_profiles(permanent_profiles, scouting, attacking_roster):
+    """Attach already-sourced scouting profiles where the static G0-G3 file lacks an ID."""
+    from collections import Counter
+    skaters = permanent_profiles.setdefault("skaters", {})
+    attached = []
+    for player in attacking_roster:
+        pid = str(player.get("player_id") or "")
+        if not pid or pid in skaters:
+            continue
+        profile = (scouting.get("skaters") or {}).get(pid)
+        if not profile:
+            continue
+        hands = [h for h in profile.get("hands", [])
+                 if h.get("hand") in ("L", "R") and h.get("source") and h.get("published_at")]
+        hand_values = {h["hand"] for h in hands}
+        position = player.get("position") or profile.get("position")
+        position_code = str(position or "").strip().upper()
+        position_group = profile.get("position_group") or (
+            "defense" if position_code in {"D", "DEFENSE", "DEFENSEMAN"}
+            else "forward" if position_code in {"C", "L", "R", "LW", "RW", "F", "FORWARD"}
+            else "goalie" if position_code in {"G", "GOALIE"} else None
+        )
+        goals = profile.get("goals", [])
+        labels = sorted((profile.get("documented_archetypes") or {}).keys())
+        skaters[pid] = {
+            "player_id": pid, "name": player.get("player") or profile.get("name"),
+            "team": player.get("team") or profile.get("team"),
+            "position": position or None, "position_group": position_group,
+            "position_source": player.get("position_source") or profile.get("position_source"),
+            "position_published_at": player.get("position_published_at") or profile.get("position_published_at"),
+            "shooting_hand": next(iter(hand_values)) if len(hand_values) == 1 else None,
+            "handedness_evidence": hands,
+            "documented_archetype_labels": labels,
+            "documented_archetype_evidence": [
+                {"gameId": e.get("gameId"), "eventId": e.get("eventId"),
+                 "label": e.get("shooterArchetype"), "source": e.get("shooterArchetypeSource"),
+                 "edgeArea": e.get("edgeArea"), "edgeAreaSource": e.get("edgeAreaSource")}
+                for e in goals if e.get("shooterArchetype") and e.get("shooterArchetypeSource")
+            ],
+            "observed_finishing_actions": profile.get("finishing_actions", {}),
+            "observed_shot_types": dict(Counter(
+                e.get("officialShotType") for e in goals if e.get("officialShotType")
+            )),
+            "goal_events": goals, "scouting_edge_profile": profile.get("edge"),
+            "profile_sources": {
+                "scouting": "persistent NHL official credited-goal/PBP scouting ledger",
+                "handedness": sorted({h.get("source") for h in hands if h.get("source")}),
+                "position": player.get("position_source") or profile.get("position_source"),
+                "edge": (profile.get("edge") or {}).get("source"),
+            },
+            "profile_origin": "SCOUTING_LEDGER_FALLBACK",
+        }
+        attached.append(pid)
+    return {
+        "attached_player_ids": sorted(attached), "attached_count": len(attached),
+        "permanent_profile_count_before_fallback": len(skaters) - len(attached),
+        "permanent_profile_count_after_fallback": len(skaters),
+    }
+
+
 def execute(capture, evidence, mode, input_snapshot_dir=None):
     # Research the complete eligible roster before any G2 decision.
     from unrestricted.g2_player_research import collect_player_goals
@@ -551,6 +611,10 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
             permanent_profiles = json.loads(permanent_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             permanent_profiles = {}
+    permanent_as_of = str(permanent_profiles.get("as_of") or "")
+    if permanent_as_of and capture["date"] < permanent_as_of:
+        permanent_profiles = {"version": permanent_profiles.get("version"),
+                              "as_of": permanent_as_of, "goalies": {}, "skaters": {}}
     saved_hands = {}
     for pid, profile in saved.get("skaters",{}).items():
         hands = [h for h in profile.get("hands",[]) if h.get("hand") in ("L","R") and h.get("source") and h.get("published_at") and instant(h["published_at"]) <= instant(capture["observed_at"])]
@@ -613,28 +677,57 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
             target_lanes[str(game["game_id"])] = target["lane"]
             attacking_roster.extend(p for p in evidence.get("roster", [])
                 if str(p.get("game_id")) == str(game["game_id"]) and p.get("team") == game.get(target["side"] + "_team"))
-    new_goals, extra_games, g2_coverage = collect_player_goals(
-        attacking_roster, capture["historicalOfficialPbpEvents"], capture["date"]
-    )
-    capture["historicalOfficialPbpEvents"].extend(new_goals)
-    if extra_games:
-        annotations, errors = collect_annotations(extra_games, new_goals)
-        capture["historical_goal_annotations"].extend(annotations)
-        capture.setdefault("recap_errors", []).extend(errors)
+    cached_edge = {
+        pid: p["edge"] for pid, p in saved.get("skaters", {}).items()
+        if p.get("edge", {}).get("areas")
+    }
+    research_roster = [p for p in attacking_roster if str(p["player_id"]) not in cached_edge]
+    if research_roster:
+        new_goals, extra_games, g2_coverage = collect_player_goals(
+            research_roster, capture["historicalOfficialPbpEvents"], capture["date"]
+        )
+        capture["historicalOfficialPbpEvents"].extend(new_goals)
+        if extra_games:
+            annotations, errors = collect_annotations(extra_games, new_goals)
+            capture["historical_goal_annotations"].extend(annotations)
+            capture.setdefault("recap_errors", []).extend(errors)
+    else:
+        new_goals, extra_games = [], []
+        g2_coverage = {"requested_player_count": 0, "players": {},
+                       "saved_profile_reuse_count": len(attacking_roster)}
     capture["observed_at"] = utc_now()
     from unrestricted.g2_expanded_research import expand
-    g2_coverage["expanded_research"] = expand(capture, attacking_roster, target_lanes, reuse_path=scouting_path)
+    g2_coverage["expanded_research"] = (
+        expand(capture, research_roster, target_lanes, reuse_path=scouting_path)
+        if research_roster else {
+            "evaluated_ids": [], "resolved_ids": [], "unresolved_ids": [],
+            "initial_unresolved": [], "passes": [], "reused_events": 0,
+        }
+    )
     from unrestricted.g2_moneypuck import collect_and_join
-    g2_coverage["moneypuck_goal_events"] = collect_and_join(capture, attacking_roster, utc_now)
+    g2_coverage["moneypuck_goal_events"] = (
+        collect_and_join(capture, research_roster, utc_now)
+        if research_roster else {"requested_player_count": 0, "saved_profile_reuse_count": len(attacking_roster)}
+    )
+    g2_coverage["permanent_profile_reuse"] = {
+        "attacking_roster_count": len(attacking_roster),
+        "saved_edge_profiles_reused": len(attacking_roster) - len(research_roster),
+        "players_researched": [str(p["player_id"]) for p in research_roster],
+        "repeat_research_skipped_for_saved_profiles": True,
+    }
     capture["observed_at"] = utc_now()
     ledger, roster = build_ledger(capture, evidence, mode)
-    ledger["permanent_player_profiles"] = permanent_profiles
     ledger["g2_research_coverage"] = g2_coverage
     from unrestricted.g2_edge_research import collect as collect_skater_edge, merge_scouting_events
     ledger["g2_scouting_join"] = merge_scouting_events(ledger, roster)
-    cached_edge = {pid:p["edge"] for pid,p in saved.get("skaters",{}).items() if p.get("edge",{}).get("areas")}
-    needed = [p for p in attacking_roster if str(p["player_id"]) not in cached_edge]
-    fresh_edge, ledger["skater_edge_coverage"] = collect_skater_edge(needed, capture["date"])
+    needed = research_roster
+    if needed:
+        fresh_edge, ledger["skater_edge_coverage"] = collect_skater_edge(needed, capture["date"])
+    else:
+        fresh_edge, ledger["skater_edge_coverage"] = {}, {
+            "requested_player_count": 0, "reused": len(attacking_roster),
+            "source": "saved scouting ledger NHL EDGE profiles",
+        }
     ledger["skater_edge_profiles"] = {**cached_edge, **fresh_edge}
     ledger["skater_edge_coverage"]["reused"] = len({str(p["player_id"]) for p in attacking_roster} & set(cached_edge))
     ledger["g2_research_coverage"]["skater_edge"] = ledger["skater_edge_coverage"]
@@ -658,7 +751,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
             pass
     ledger["goalie_edge_profiles"] = edge_profiles
     ledger["goalie_edge_errors"] = edge_errors
-    ledger["permanent_g0_g2"] = True
+    ledger["permanent_g0_g2"] = bool(permanent_profiles.get("skaters") or permanent_profiles.get("goalies"))
     handedness_coverage = collect_handedness(
         roster, ledger["historicalOfficialPbpEvents"], capture["date"], saved_hands=saved_hands
     )
@@ -667,8 +760,24 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         ledger["as_of"] = capture["observed_at"]
     from nhl_true_blender_engine.scouting_ledger import save as save_scouting
     scouting_coverage = save_scouting(ledger, roster, scouting_path)
+    try:
+        full_scouting_ledger = json.loads(scouting_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        full_scouting_ledger = saved
+    ledger["scouting_ledger"] = full_scouting_ledger
+    fallback_coverage = attach_scouting_fallback_profiles(
+        permanent_profiles, full_scouting_ledger, attacking_roster
+    )
+    ledger["permanent_player_profiles"] = permanent_profiles
+    ledger["permanent_g0_g2"] = bool(permanent_profiles.get("skaters") or permanent_profiles.get("goalies"))
+    ledger["permanent_player_profile_attachment"] = fallback_coverage
+    ledger["scouting_ledger_coverage"] = scouting_coverage
     if input_snapshot_dir is not None:
-        save_scouting(ledger, roster, input_snapshot_dir / "scouting-ledger.json")
+        snapshot_scouting = input_snapshot_dir / "scouting-ledger.json"
+        snapshot_scouting.parent.mkdir(parents=True, exist_ok=True)
+        snapshot_scouting.write_text(
+            json.dumps(full_scouting_ledger, separators=(",", ":")), encoding="utf-8"
+        )
     derived_opportunities, derived_deployments = ([], [])
     if mode == "projected":
         derived_opportunities, derived_deployments = derive_projected_route_inputs(ledger, roster)
