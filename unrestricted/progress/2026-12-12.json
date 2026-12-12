@@ -314,11 +314,11 @@
     }
   ],
   "evaluated_players": 19,
-  "publishedAt": "2026-12-12T13:04:26.985764+00:00",
-  "as_of": "2026-12-12T13:04:04Z",
-  "run_id": "2026-12-12.projected.4063d5b64301e68a78aaf7dd",
-  "source_commit": "cacb73f84981a61e13124f26015c428459a54904",
-  "source_workflow_run_id": "48977463334",
+  "publishedAt": "2026-12-12T13:54:53.132518+00:00",
+  "as_of": "2026-12-12T13:54:27Z",
+  "run_id": "2026-12-12.projected.a4616306b55909ee9a7dfa48",
+  "source_commit": "20b40fae6859341fcccae3c1e27480828c494d89",
+  "source_workflow_run_id": "48982177787",
   "trigger_event": "push",
   "games_covered": 13,
   "games_scheduled": 13
