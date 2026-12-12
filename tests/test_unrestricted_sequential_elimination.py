@@ -2,6 +2,7 @@ import unittest
 
 from unrestricted.run_g0_g10 import (
     run, resolve_collectively, scorer_goal_zone_alignment, evidence_axes,
+    attach_goal_zone_profiles,
 )
 from unrestricted.run_from_nhl import derive_projected_route_inputs
 from unrestricted.unrestricted_blender import goal_zone
@@ -326,6 +327,63 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertTrue(mismatch)
         self.assertEqual(mismatch[0]["goal_zone_alignment"]["status"], "CONTRADICTED")
         self.assertFalse(mismatch[0]["core_eligible"])
+
+    def test_g9_prefers_nhl_edge_goal_zones_and_ignores_shot_counts(self):
+        ledger = {
+            "skater_edge_profiles": {
+                "10": {
+                    "source": "skater-edge-source",
+                    "areas": {
+                        "high_slot": {"goals": 2, "sog": 8},
+                        "low_slot": {"goals": 0, "sog": 900},
+                    },
+                },
+            },
+            "goalie_edge_profiles": {
+                "20": {
+                    "source": "goalie-edge-source",
+                    "areas": {
+                        "high_slot": {"goalsAgainst": 1, "shotsAgainst": 2},
+                        "low_slot": {"goalsAgainst": 0, "shotsAgainst": 800},
+                    },
+                },
+            },
+        }
+        route = {
+            # Deliberately conflicting PBP labels: official EDGE profiles win.
+            "scorer_goals": [{"gameId": "own", "eventId": "1", "goalZone": "low_slot"}],
+            "goalie_goals": [{"gameId": "against", "eventId": "2", "goalZone": "low_slot"}],
+        }
+        attach_goal_zone_profiles(
+            route, {"player_id": "10", "goalie": "20"}, ledger
+        )
+        alignment = scorer_goal_zone_alignment(route)
+        self.assertEqual(alignment["status"], "ALIGNED")
+        self.assertEqual(alignment["scorer_goal_zones"], ["high_slot"])
+        self.assertEqual(alignment["target_goalie_conceded_goal_zones"], ["high_slot"])
+        self.assertEqual(alignment["matched_goal_zones"], ["high_slot"])
+        self.assertEqual(alignment["sources"]["method"], "NHL_EDGE_GOAL_ZONES")
+        self.assertEqual(alignment["sources"]["scorer"], "skater-edge-source")
+        self.assertEqual(alignment["sources"]["goalie"], "goalie-edge-source")
+
+    def test_g9_uses_pbp_goal_zone_fallback_only_when_edge_profile_missing(self):
+        route = {
+            "scorer_goals": [{"gameId": "own", "eventId": "1",
+                              "shot_origin_xy": [70, 10]}],
+            "goalie_goals": [{"gameId": "against", "eventId": "2",
+                              "shot_origin_xy": [72, -12]}],
+        }
+        attach_goal_zone_profiles(
+            route, {"player_id": "10", "goalie": "20"},
+            {"skater_edge_profiles": {}, "goalie_edge_profiles": {}},
+        )
+        alignment = scorer_goal_zone_alignment(route)
+        self.assertEqual(alignment["status"], "ALIGNED")
+        self.assertEqual(alignment["matched_goal_zones"], ["inner_slot"])
+        self.assertEqual(
+            alignment["sources"]["method"],
+            "PBP_CREDITED_GOAL_COORDINATE_FALLBACK",
+        )
 
     def test_g9_missing_goal_zone_remains_unknown_not_contradicted(self):
         route = dict(
