@@ -170,22 +170,35 @@ def collect_handedness(roster, goals, slate_day, fetch=official_json, observed_a
     }
     by_id = {pid: value for pid,value in (saved_hands or {}).items() if pid in required}
     cached_ids = set(by_id)
+    position_required = {
+        str(row.get("player_id")) for row in roster
+        if row.get("player_id") and not row.get("position")
+    }
+    position_by_id = {}
     ambiguous = set()
     batch_error = None
+    valid_positions = {"C", "L", "R", "LW", "RW", "D", "G"}
     try:
-        payload = fetch(bios_url) if required - cached_ids else {'data': []}
+        # Fetch bios when either handedness or official position is missing.
+        # Position is needed to join the permanent goalie concession ledger to
+        # forward/defense identity; cached hand values must not suppress that join.
+        payload = fetch(bios_url) if (required - cached_ids or position_required) else {'data': []}
         rows = payload.get("data") if isinstance(payload, dict) else None
         if not isinstance(rows, list):
             raise ValueError("NHL Stats skater bios response has no data list")
         for row in rows:
             pid = str(row.get("playerId") or "")
             hand = str(row.get("shootsCatches") or "").strip().upper()
-            if pid not in required or pid in cached_ids or hand not in {"L", "R"}:
-                continue
-            if pid in by_id and by_id[pid][0] != hand:
-                ambiguous.add(pid)
-            else:
-                by_id[pid] = (hand, bios_url, None)
+            position = str(row.get("positionCode") or row.get("position") or "").strip().upper()
+            if isinstance(row.get("position"), dict):
+                position = str(row["position"].get("code") or position).strip().upper()
+            if pid in required and pid not in cached_ids and hand in {"L", "R"}:
+                if pid in by_id and by_id[pid][0] != hand:
+                    ambiguous.add(pid)
+                else:
+                    by_id[pid] = (hand, bios_url, None)
+            if pid in position_required and position in valid_positions:
+                position_by_id[pid] = (position, bios_url, None)
         for pid in ambiguous:
             by_id.pop(pid, None)
         batch_at = observed_at()
@@ -193,19 +206,29 @@ def collect_handedness(roster, goals, slate_day, fetch=official_json, observed_a
             pid: (hand, source, old_at or batch_at)
             for pid, (hand, source, old_at) in by_id.items()
         }
+        position_by_id = {
+            pid: (position, source, old_at or batch_at)
+            for pid, (position, source, old_at) in position_by_id.items()
+        }
     except (OSError, ValueError, KeyError, TypeError) as error:
         batch_error = str(error)
         by_id = {pid: value for pid,value in (saved_hands or {}).items() if pid in required}
+        position_by_id = {}
 
-    missing = sorted(required - set(by_id))
+    missing = sorted((required - set(by_id)) | (position_required - set(position_by_id)))
     def landing(pid):
         url = f"{NHL}/player/{pid}/landing"
         try:
-            payload = fetch(url)
-            hand = str((payload or {}).get("shootsCatches") or "").strip().upper()
-            if hand not in {"L", "R"}:
-                raise ValueError("player landing has no L/R shootsCatches value")
-            return pid, (hand, url, observed_at()), None
+            payload = fetch(url) or {}
+            hand = str(payload.get("shootsCatches") or "").strip().upper()
+            position = payload.get("positionCode") or payload.get("position")
+            if isinstance(position, dict):
+                position = position.get("code")
+            position = str(position or "").strip().upper()
+            if hand not in {"L", "R"} and position not in valid_positions:
+                raise ValueError("player landing has neither an L/R hand nor an official position")
+            return pid, (hand if hand in {"L", "R"} else None, url, observed_at(),
+                         position if position in valid_positions else None), None
         except (OSError, ValueError, KeyError, TypeError) as error:
             return pid, None, str(error)
 
@@ -214,7 +237,11 @@ def collect_handedness(roster, goals, slate_day, fetch=official_json, observed_a
         with ThreadPoolExecutor(max_workers=max(1, min(workers, len(missing)))) as pool:
             for pid, result, error in pool.map(landing, missing):
                 if result:
-                    by_id[pid] = result
+                    hand, source, stamp, position = result
+                    if hand:
+                        by_id[pid] = (hand, source, stamp)
+                    if position:
+                        position_by_id[pid] = (position, source, stamp)
                 elif error:
                     fallback_errors[pid] = error
 
@@ -240,6 +267,18 @@ def collect_handedness(roster, goals, slate_day, fetch=official_json, observed_a
             row["shoots_source"] = None
             row["shoots_published_at"] = None
             row["shoots_source_type"] = None
+        if pid in position_by_id:
+            position, source, stamp = position_by_id[pid]
+            row["position"] = position
+            row["position_source"] = source
+            row["position_published_at"] = stamp
+            row["position_source_type"] = (
+                "NHL_STATS_REST_SKATER_BIOS" if source == bios_url else "NHL_PLAYER_LANDING"
+            )
+        elif row.get("position"):
+            row["position_source"] = row.get("position_source") or row.get("source")
+            row["position_published_at"] = row.get("position_published_at") or row.get("published_at")
+            row["position_source_type"] = row.get("position_source_type") or "OFFICIAL_ROSTER_FIELD"
 
     for goal in goals:
         pid = str(goal.get("shooterId") or "")
@@ -259,6 +298,9 @@ def collect_handedness(roster, goals, slate_day, fetch=official_json, observed_a
         "matched_player_count": len(by_id),
         "required_player_count": len(required),
         "missing_player_ids": sorted(required - set(by_id)),
+        "position_matched_count": len(position_by_id),
+        "position_required_count": len(position_required),
+        "missing_position_player_ids": sorted(position_required - set(position_by_id)),
         "ambiguous_bios_player_ids": sorted(ambiguous),
         "fallback_errors": fallback_errors,
         "observed_at": max(latest, key=instant) if latest else observed_at(),
