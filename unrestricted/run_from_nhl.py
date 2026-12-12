@@ -635,8 +635,15 @@ def main():
     parser.add_argument("--source-snapshot", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--input-snapshot-dir", type=Path)
+    parser.add_argument("--game-id", help="Optionally isolate one official scheduled game ID for a standalone G0-G10 run")
     args = parser.parse_args()
     capture = collect(args.slate_date, args.lookback, recaps=True)
+    if args.game_id:
+        selected = [g for g in capture["official_schedule"] if str(g["game_id"]) == str(args.game_id)]
+        if len(selected) != 1:
+            raise ValueError(f"requested game ID {args.game_id} is not uniquely present on the official {args.slate_date} schedule")
+        capture["official_schedule"] = selected
+        capture["scheduled_game_ids"] = [str(selected[0]["game_id"])]
     evidence = json.loads(args.evidence.read_text(encoding="utf-8")) if args.evidence else {}
     if args.mode == "projected" and args.source_snapshot:
         snapshot=json.loads(args.source_snapshot.read_text(encoding="utf-8"))
