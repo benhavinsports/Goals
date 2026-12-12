@@ -43,11 +43,15 @@ jobs:
               p={'date': datetime.now(ZoneInfo('America/New_York')).date().isoformat(), 'mode': 'projected'}
           else:
               p=json.load(open('.github/live-execution-request.json'))
-          if set(p)-{'date','mode','requestId'} or p.get('mode')!='projected':
+          if set(p)-{'date','mode','requestId','gameId'} or p.get('mode')!='projected':
               raise SystemExit('Only an explicitly dated projected run is permitted')
           date.fromisoformat(p['date'])
+          game_id=str(p.get('gameId') or '')
+          if game_id and not game_id.isdigit():
+              raise SystemExit('gameId must be a numeric official NHL game ID')
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               print('date='+p['date'], file=f)
+              print('game_id='+game_id, file=f)
           PY
       - name: Install source collection dependencies
         id: source_dependencies
@@ -62,7 +66,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p isolated-results
-          python -m unrestricted.run_from_nhl "${{ steps.request.outputs.date }}" --mode projected --lookback 60 --input-snapshot-dir input-snapshots --output "isolated-results/unrestricted-${{ steps.request.outputs.date }}-projected.json" 2>&1 | tee unrestricted-engine.log
+          python -m unrestricted.run_from_nhl "${{ steps.request.outputs.date }}" --mode projected --lookback 60 --game-id "${{ steps.request.outputs.game_id }}" --input-snapshot-dir input-snapshots --output "isolated-results/unrestricted-${{ steps.request.outputs.date }}-projected.json" 2>&1 | tee unrestricted-engine.log
       - name: Preserve unrestricted execution output without publishing or changing saved cards
         if: always()
         uses: actions/upload-artifact@v4
@@ -73,6 +77,14 @@ jobs:
             isolated-results/
           if-no-files-found: warn
           retention-days: 30
+      - name: Preserve isolated single-game result
+        if: always() && steps.request.outputs.game_id != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-blender-game-${{ steps.request.outputs.date }}-${{ steps.request.outputs.game_id }}-${{ github.run_id }}
+          path: isolated-results/
+          if-no-files-found: warn
+          retention-days: 90
       - name: Preserve exact solver inputs
         if: always()
         uses: actions/upload-artifact@v4
@@ -100,7 +112,7 @@ jobs:
               print("full_slate=" + str(full).lower(), file=f)
           PY
       - name: Retain full-slate output independently of later partial runs
-        if: steps.coverage.outputs.full_slate == 'true'
+        if: steps.coverage.outputs.full_slate == 'true' && steps.request.outputs.game_id == ''
         uses: actions/upload-artifact@v4
         with:
           name: nhl-blender-full-slate-${{ steps.request.outputs.date }}-${{ github.run_id }}
