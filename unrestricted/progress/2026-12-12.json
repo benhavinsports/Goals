@@ -1,0 +1,373 @@
+{
+  "date": "2026-12-12",
+  "engine": "unrestricted-g0-g10",
+  "stage": "projected",
+  "verified": false,
+  "core": [],
+  "survivors": [
+    {
+      "game_id": "2026020514",
+      "player_id": "8477015",
+      "player": "Connor Brown",
+      "team": "NJD",
+      "opponent": "BOS",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020514",
+      "player_id": "8481721",
+      "player": "Arseny Gritsyuk",
+      "team": "NJD",
+      "opponent": "BOS",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020517",
+      "player_id": "8478398",
+      "player": "Kyle Connor",
+      "team": "WPG",
+      "opponent": "MIN",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020518",
+      "player_id": "8482097",
+      "player": "Jack Quinn",
+      "team": "BUF",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020518",
+      "player_id": "8479420",
+      "player": "Tage Thompson",
+      "team": "BUF",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020518",
+      "player_id": "8480839",
+      "player": "Rasmus Dahlin",
+      "team": "BUF",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020519",
+      "player_id": "8479520",
+      "player": "Brandon Duhaime",
+      "team": "TOR",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020519",
+      "player_id": "8479318",
+      "player": "Auston Matthews",
+      "team": "TOR",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020519",
+      "player_id": "8486067",
+      "player": "Gavin McKenna",
+      "team": "TOR",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020519",
+      "player_id": "8477939",
+      "player": "William Nylander",
+      "team": "TOR",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020519",
+      "player_id": "8475166",
+      "player": "John Tavares",
+      "team": "TOR",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020521",
+      "player_id": "8477935",
+      "player": "Sam Bennett",
+      "team": "FLA",
+      "opponent": "DET",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020521",
+      "player_id": "8480801",
+      "player": "Brady Tkachuk",
+      "team": "FLA",
+      "opponent": "DET",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020521",
+      "player_id": "8479314",
+      "player": "Matthew Tkachuk",
+      "team": "FLA",
+      "opponent": "DET",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020521",
+      "player_id": "8477409",
+      "player": "Carter Verhaeghe",
+      "team": "FLA",
+      "opponent": "DET",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020521",
+      "player_id": "8477495",
+      "player": "Seth Jones",
+      "team": "FLA",
+      "opponent": "DET",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020522",
+      "player_id": "8483431",
+      "player": "Logan Cooley",
+      "team": "UTA",
+      "opponent": "CHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020522",
+      "player_id": "8479343",
+      "player": "Clayton Keller",
+      "team": "UTA",
+      "opponent": "CHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020522",
+      "player_id": "8476389",
+      "player": "Vincent Trocheck",
+      "team": "UTA",
+      "opponent": "CHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020523",
+      "player_id": "8480023",
+      "player": "Robert Thomas",
+      "team": "STL",
+      "opponent": "DAL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020524",
+      "player_id": "8484186",
+      "player": "Ryan Leonard",
+      "team": "WSH",
+      "opponent": "COL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020526",
+      "player_id": "8474564",
+      "player": "Steven Stamkos",
+      "team": "NSH",
+      "opponent": "SEA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    }
+  ],
+  "pregame": true,
+  "candidate_pool": [
+    {
+      "game_id": "2026020514",
+      "player_id": "8477015",
+      "player": "Connor Brown",
+      "team": "NJD",
+      "opponent": "BOS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020514",
+      "player_id": "8481721",
+      "player": "Arseny Gritsyuk",
+      "team": "NJD",
+      "opponent": "BOS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020517",
+      "player_id": "8478398",
+      "player": "Kyle Connor",
+      "team": "WPG",
+      "opponent": "MIN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020518",
+      "player_id": "8482097",
+      "player": "Jack Quinn",
+      "team": "BUF",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020518",
+      "player_id": "8479420",
+      "player": "Tage Thompson",
+      "team": "BUF",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020518",
+      "player_id": "8480839",
+      "player": "Rasmus Dahlin",
+      "team": "BUF",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020519",
+      "player_id": "8479520",
+      "player": "Brandon Duhaime",
+      "team": "TOR",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020519",
+      "player_id": "8479318",
+      "player": "Auston Matthews",
+      "team": "TOR",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020519",
+      "player_id": "8486067",
+      "player": "Gavin McKenna",
+      "team": "TOR",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020519",
+      "player_id": "8477939",
+      "player": "William Nylander",
+      "team": "TOR",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020519",
+      "player_id": "8475166",
+      "player": "John Tavares",
+      "team": "TOR",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020521",
+      "player_id": "8477935",
+      "player": "Sam Bennett",
+      "team": "FLA",
+      "opponent": "DET",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020521",
+      "player_id": "8480801",
+      "player": "Brady Tkachuk",
+      "team": "FLA",
+      "opponent": "DET",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020521",
+      "player_id": "8479314",
+      "player": "Matthew Tkachuk",
+      "team": "FLA",
+      "opponent": "DET",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020521",
+      "player_id": "8477409",
+      "player": "Carter Verhaeghe",
+      "team": "FLA",
+      "opponent": "DET",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020521",
+      "player_id": "8477495",
+      "player": "Seth Jones",
+      "team": "FLA",
+      "opponent": "DET",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020522",
+      "player_id": "8483431",
+      "player": "Logan Cooley",
+      "team": "UTA",
+      "opponent": "CHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020522",
+      "player_id": "8479343",
+      "player": "Clayton Keller",
+      "team": "UTA",
+      "opponent": "CHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020522",
+      "player_id": "8476389",
+      "player": "Vincent Trocheck",
+      "team": "UTA",
+      "opponent": "CHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020523",
+      "player_id": "8480023",
+      "player": "Robert Thomas",
+      "team": "STL",
+      "opponent": "DAL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020524",
+      "player_id": "8484186",
+      "player": "Ryan Leonard",
+      "team": "WSH",
+      "opponent": "COL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020526",
+      "player_id": "8474564",
+      "player": "Steven Stamkos",
+      "team": "NSH",
+      "opponent": "SEA",
+      "status": "G9 SUPPORTED"
+    }
+  ],
+  "evaluated_players": 22,
+  "publishedAt": "2026-12-12T08:28:46.731973+00:00",
+  "as_of": "2026-12-12T08:28:27Z",
+  "run_id": "2026-12-12.projected.0040bd7ee69b25614429c829",
+  "source_commit": "86e6dddd946c712e89794791aa6243e39583da0c",
+  "source_workflow_run_id": "48952267141",
+  "trigger_event": "schedule",
+  "games_covered": 13,
+  "games_scheduled": 13
+}
