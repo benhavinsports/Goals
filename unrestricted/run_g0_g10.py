@@ -616,7 +616,8 @@ def run(ledger, roster, date):
                         hand_code = "L" if handedness == "left" else "R" if handedness == "right" else None
                         bucket = f"{hand_code}-{position_code}" if hand_code and position_code else None
                         target_counts = permanent_goalie.get("verified_concessions_by_shooter_hand_position", {})
-                        target_event_count = int(permanent_goalie.get("hand_position_concession_event_count") or 0)
+                        target_raw_event_count = int(permanent_goalie.get("hand_position_concession_event_count") or 0)
+                        target_verified_event_count = sum(int(value or 0) for value in target_counts.values())
                         ledger_events = permanent_goalie.get("hand_position_concession_events", [])
 
                         def event_position_code(event):
@@ -629,7 +630,8 @@ def run(ledger, roster, date):
 
                         matching_ledger_events = [
                             event for event in ledger_events
-                            if str(event.get("hand") or "").upper() == hand_code
+                            if str(event.get("evidence_status") or "").lower().startswith("verified")
+                            and str(event.get("hand") or "").upper() == hand_code
                             and event_position_code(event) == position_code
                         ]
                         matching_ledger_ids = {
@@ -656,8 +658,8 @@ def run(ledger, roster, date):
                             hand_decision = "PENDING"
                             hand_matches = []
                             reason = "candidate hand or forward/defense identity is not documented in the permanent ledger or current official roster"
-                        elif target_event_count > 0:
-                            if int(target_counts.get(bucket, 0) or 0) > 0 or matching_ledger_events:
+                        elif target_verified_event_count > 0:
+                            if int(target_counts.get(bucket, 0) or 0) > 0:
                                 hand_decision = "PASS"
                                 hand_matches = [
                                     event for event, event_hand in concession_hands
@@ -671,7 +673,7 @@ def run(ledger, roster, date):
                             else:
                                 hand_decision = "ELIMINATED"
                                 hand_matches = []
-                                reason = "permanent ledger records target-goalie hand/position concessions, but not in this candidate's bucket"
+                                reason = "permanent ledger records verified target-goalie hand/position concessions, but not in this candidate's bucket"
                         elif fallback_position_matches:
                             hand_decision = "PASS"
                             hand_matches = fallback_position_matches
@@ -683,7 +685,11 @@ def run(ledger, roster, date):
                         else:
                             hand_decision = "PENDING"
                             hand_matches = []
-                            reason = "target-goalie hand/position concession evidence is not yet recorded"
+                            reason = (
+                                "target-goalie has raw hand/position event records but no verified bucket counts"
+                                if target_raw_event_count > 0
+                                else "target-goalie hand/position concession evidence is not yet recorded"
+                            )
 
                         handedness_supported = hand_decision == "PASS"
                         record(3, **identity, decision=hand_decision,
@@ -695,7 +701,8 @@ def run(ledger, roster, date):
                                opposing_goalie_concession_handedness=sorted(concession_hand_counts),
                                target_goalie_credited_goals_by_hand=dict(concession_hand_counts),
                                target_goalie_credited_goals_by_hand_position=concession_hand_position_counts,
-                               target_goalie_hand_position_event_count=target_event_count,
+                               target_goalie_hand_position_event_count=target_verified_event_count,
+                               target_goalie_raw_hand_position_event_count=target_raw_event_count,
                                matching_concession_event_ids=[list(goal_id(e)) for e in hand_matches],
                                matching_permanent_ledger_event_ids=sorted([list(x) for x in matching_ledger_ids]),
                                permanent_goalie_profile_source=permanent_goalie.get("profile_sources"),
