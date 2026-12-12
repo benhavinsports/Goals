@@ -182,6 +182,7 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(decisions(dates), ["0", "1", "2", "3"])
         self.assertEqual(decisions(dates[::-1]), decisions(dates))
 
+    # G9 zone checks are based on credited scorer/goalie goals, never shots.
     def test_goal_zone_reads_pbp_shot_origin_xy(self):
         self.assertEqual(goal_zone({"shot_origin_xy": [87, 2]}), "crease")
         self.assertEqual(goal_zone({"shot_origin_xy": [70, 10]}), "inner_slot")
