@@ -935,15 +935,27 @@ def run(ledger, roster, date):
                            no_head_to_head_requirement=True,
                            evidence_source="saved scouting-ledger goalie concessions + verified permanent goalie event receipts")
                     aligned_keys = {(x["action"], x["target"]) for x in aligned_mechanisms}
+                    g4_status_by_key = {
+                        (x["action"], x["target"]): (x["status"], x["flags"])
+                        for x in aligned_mechanisms
+                    }
+
+                    def attach_g4_evidence(route, play, action, target):
+                        status, flags = g4_status_by_key[(action, target)]
+                        return dict(
+                            route, play=play, g4_status=status, g4_flags=list(flags),
+                            g4_goalie_events=list(g4_events_by_key.get((action, target), [])),
+                        )
 
                     # G5 — today's RotoWire deployment must put the candidate into
-                    # a unit carrying one of the aligned scoring situations.
+                    # a unit carrying one of the aligned scoring situations. G4
+                    # net-entry uncertainty is carried forward explicitly.
                     player_routes = projections[(gid, team, pid)]
                     access_routes = []
                     for route in player_routes:
                         play = route["play"]
                         action = route_value(play, "action")
-                        target = route_value(play, "goalie_target")
+                        target = route_value(play, "goalie_target") or None
                         if not play.get("unit"):
                             continue
                         if play.get("role_projection_method") == (
@@ -952,13 +964,18 @@ def run(ledger, roster, date):
                             # The old goal proves the action and role, not where
                             # tonight's goalie is beaten. Carry G4's independently
                             # evidenced target into the current deployment route.
-                            for aligned_action, aligned_target in sorted(aligned_keys):
+                            for aligned_action, aligned_target in sorted(
+                                aligned_keys, key=lambda x: (x[0], x[1] or "")
+                            ):
                                 if aligned_action == action:
-                                    access_routes.append(dict(route, play=dict(
-                                        play, historical_net_entry_target=target,
-                                        goalie_target=aligned_target)))
+                                    access_routes.append(attach_g4_evidence(
+                                        route,
+                                        dict(play, historical_net_entry_target=target,
+                                             goalie_target=aligned_target),
+                                        action, aligned_target,
+                                    ))
                         elif (action, target) in aligned_keys:
-                            access_routes.append(route)
+                            access_routes.append(attach_g4_evidence(route, play, action, target))
                     g5_pass = bool(access_routes)
                     record(5, **identity, decision="PASS" if g5_pass else "ELIMINATED",
                            advanced=g5_pass, entering_routes=len(player_routes),
@@ -969,6 +986,8 @@ def run(ledger, roster, date):
                                "action": route_value(route["play"], "action"),
                                "target": route_value(route["play"], "goalie_target"),
                                "historical_net_entry_target": route["play"].get("historical_net_entry_target"),
+                               "g4_status": route.get("g4_status"),
+                               "g4_flags": route.get("g4_flags", []),
                                "deployment_source": route["play"].get("deployment_source"),
                                "source": route["play"].get("source"),
                                "published_at": route["play"].get("published_at"),
@@ -1100,8 +1119,9 @@ def run(ledger, roster, date):
                             play_action = route_value(play, "action")
                             play_target = route_value(play, "goalie_target")
                             own_fit = [e for e in own if signature(e)[0] == play_action]
-                            goalie_fit = [e for e in hand_matches
-                                          if signature(e) == (play_action, play_target)]
+                            goalie_fit = list(route.get("g4_goalie_events") or [
+                                e for e in hand_matches if signature(e) == (play_action, play_target)
+                            ])
                             origin = route_value(play, "opportunity_origin")
                             breakdown = route_value(play, "defensive_breakdown")
                             facts = {
@@ -1115,6 +1135,8 @@ def run(ledger, roster, date):
                             }
                             finishing_routes.append(dict(
                                 action=play_action, target=play_target,
+                                g4_status=route.get("g4_status"),
+                                g4_flags=route.get("g4_flags", []),
                                 creation=route_value(play, "creation"), origin=origin,
                                 breakdown=breakdown,
                                 opponent_breakdowns=sorted({
