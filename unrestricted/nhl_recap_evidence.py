@@ -132,6 +132,12 @@ def extract(html, goals, source, observed_at):
         targets = [tag for tag, pattern in TARGETS if re.search(pattern,p)]
         # Blocker/glove observations are more specific than relative far/short side.
         specific = [tag for tag in targets if tag not in {"far_side", "short_side"}]
+        # NHL recaps distinguish a goal that goes in off the blocker from
+        # a preceding shot saved by the blocker before someone scores.
+        if "blocker_side" not in specific and re.search(
+            r"\b(?:scored|went in) off (?:the |his )blocker\b", p
+        ):
+            specific.append("blocker_side")
         # A relative far/short side alone is NOT a repeatable goalie-body
         # concession because it depends on where the scorer shot from.
         targets = specific
@@ -143,6 +149,8 @@ def extract(html, goals, source, observed_at):
             ("high_slot", r"\b(?:from|in|at|into) the high slot\b"),
             ("low_slot", r"\b(?:from|in|at|into) the low slot\b"),
             ("crease", r"\b(?:from|in|at) the (?:top of the )?crease\b"),
+            ("l_circle", r"\b(?:from|at) the (?:(?:top|bottom|inside edge|inner edge) of the )?left (?:face.off )?circle\b"),
+            ("r_circle", r"\b(?:from|at) the (?:(?:top|bottom|inside edge|inner edge) of the )?right (?:face.off )?circle\b"),
             ("l_point", r"\bfrom the left point\b"),
             ("r_point", r"\bfrom the right point\b"),
         ) if re.search(pattern,p)]
