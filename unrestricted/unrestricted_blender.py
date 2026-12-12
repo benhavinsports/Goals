@@ -7,10 +7,36 @@ import collections as c
 import json
 
 def goal_zone(e):
-    if e.get("goalZone"): return e["goalZone"].lower().replace(" ","_")
-    if e.get("x") is None or e.get("y") is None: return None
-    x,y=abs(float(e["x"])),abs(float(e["y"]))
-    return "crease" if x>=82 and y<=9 else "inner_slot" if x>=65 and y<=15 else "outer_slot" if x>=45 and y<=23 else "wide" if x>=45 else "high"
+    """Return an explicit or broad coordinate-derived zone for a credited goal.
+
+    PBP snapshots store rink coordinates in shot_origin_xy. These broad
+    bands are derived goal-origin zones, not proprietary NHL EDGE polygons or
+    inferred glove/blocker/five-hole locations.
+    """
+    explicit = e.get("goalZone")
+    if isinstance(explicit, str) and explicit.strip():
+        return explicit.strip().lower().replace(" ", "_")
+
+    xy = e.get("shot_origin_xy") or e.get("shotOriginXY")
+    if isinstance(xy, (list, tuple)) and len(xy) >= 2:
+        x, y = xy[0], xy[1]
+    else:
+        x, y = e.get("x"), e.get("y")
+    if x is not None and y is not None:
+        try:
+            x, y = abs(float(x)), abs(float(y))
+        except (TypeError, ValueError):
+            x = y = None
+        if x is not None and y is not None:
+            return ("crease" if x >= 82 and y <= 9 else
+                    "inner_slot" if x >= 65 and y <= 15 else
+                    "outer_slot" if x >= 45 and y <= 23 else
+                    "wide" if x >= 45 else "high")
+
+    edge_area = e.get("edgeArea")
+    if isinstance(edge_area, str) and edge_area.strip() and e.get("edgeAreaSource"):
+        return edge_area.strip().lower().replace(" ", "_")
+    return None
 
 def historical_evidence(ledger, slate_date):
     own,goalies,defenses=(c.defaultdict(list) for _ in range(3))
