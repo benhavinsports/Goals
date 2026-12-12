@@ -242,6 +242,65 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(g4["decision"], "ELIMINATED")
         self.assertTrue(g2["independent_of_target_goalie"])
 
+    def test_g3_uses_permanent_ledger_hand_and_forward_defense_bucket(self):
+        ledger, roster = fixture()
+        ledger["permanent_player_profiles"] = {
+            "goalies": {
+                "AG": {
+                    "verified_concessions_by_shooter_hand_position": {
+                        "L-F": 0, "R-F": 0, "L-D": 2, "R-D": 1,
+                    },
+                    "hand_position_concession_event_count": 3,
+                    "hand_position_concession_events": [
+                        {"gameId": "goalie-ag", "eventId": "1", "hand": "L", "position": "D"},
+                        {"gameId": "goalie-ag", "eventId": "2", "hand": "L", "position": "D"},
+                        {"gameId": "goalie-ag", "eventId": "3", "hand": "R", "position": "D"},
+                    ],
+                }
+            },
+            "skaters": {
+                "p0": {
+                    "shooting_hand": "L", "position": "D", "position_group": "defense",
+                    "handedness_evidence": [{"hand": "L", "source": BIOS}],
+                },
+                "p1": {
+                    "shooting_hand": "R", "position": "C", "position_group": "forward",
+                    "handedness_evidence": [{"hand": "R", "source": BIOS}],
+                },
+            },
+        }
+        out = run(ledger, roster, DAY)
+        rows = {r["player_id"]: r for r in out["gate_trace"]["G3"]["records"]}
+        self.assertEqual(rows["p0"]["hand_position_bucket"], "L-D")
+        self.assertEqual(rows["p0"]["decision"], "PASS")
+        self.assertEqual(rows["p1"]["hand_position_bucket"], "R-F")
+        self.assertEqual(rows["p1"]["decision"], "ELIMINATED")
+
+    def test_g3_does_not_fall_back_to_hand_only_when_permanent_goalie_profile_has_no_position_events(self):
+        ledger, roster = fixture()
+        ledger["permanent_player_profiles"] = {
+            "goalies": {
+                "AG": {
+                    "verified_concessions_by_shooter_hand_position": {
+                        "L-F": 0, "R-F": 0, "L-D": 0, "R-D": 0,
+                    },
+                    "hand_position_concession_event_count": 0,
+                    "hand_position_concession_events": [],
+                }
+            },
+            "skaters": {
+                "p0": {
+                    "shooting_hand": "L", "position": "C", "position_group": "forward",
+                    "handedness_evidence": [{"hand": "L", "source": BIOS}],
+                },
+            },
+        }
+        out = run(ledger, roster, DAY)
+        row = next(r for r in out["gate_trace"]["G3"]["records"] if r["player_id"] == "p0")
+        self.assertEqual(row["hand_position_bucket"], "L-F")
+        self.assertEqual(row["decision"], "PENDING")
+        self.assertFalse(row["advanced"])
+
     def test_g4_matches_independent_capability_to_target_goalie_vulnerability(self):
         ledger, roster = fixture()
         result = run(ledger, roster, DAY)
