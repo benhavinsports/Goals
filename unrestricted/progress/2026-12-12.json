@@ -150,6 +150,14 @@
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
+      "game_id": "2026020525",
+      "player_id": "8482055",
+      "player": "Drew O'Connor",
+      "team": "VAN",
+      "opponent": "LAK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020526",
       "player_id": "8474564",
       "player": "Steven Stamkos",
@@ -305,6 +313,14 @@
       "status": "G9 SUPPORTED"
     },
     {
+      "game_id": "2026020525",
+      "player_id": "8482055",
+      "player": "Drew O'Connor",
+      "team": "VAN",
+      "opponent": "LAK",
+      "status": "G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020526",
       "player_id": "8474564",
       "player": "Steven Stamkos",
@@ -313,12 +329,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 19,
-  "publishedAt": "2026-12-12T13:54:53.132518+00:00",
-  "as_of": "2026-12-12T13:54:27Z",
-  "run_id": "2026-12-12.projected.a4616306b55909ee9a7dfa48",
-  "source_commit": "20b40fae6859341fcccae3c1e27480828c494d89",
-  "source_workflow_run_id": "48982177787",
+  "evaluated_players": 20,
+  "publishedAt": "2026-12-12T13:57:58.987968+00:00",
+  "as_of": "2026-12-12T13:57:39Z",
+  "run_id": "2026-12-12.projected.bde95c60600689eb2956e54e",
+  "source_commit": "275ae627b7f87c888ac632753e23429b1b4182cf",
+  "source_workflow_run_id": "48982491463",
   "trigger_event": "push",
   "games_covered": 13,
   "games_scheduled": 13
