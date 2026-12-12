@@ -1,7 +1,10 @@
 import unittest
 
-from unrestricted.run_g0_g10 import run, resolve_collectively
+from unrestricted.run_g0_g10 import (
+    run, resolve_collectively, scorer_goal_zone_alignment,
+)
 from unrestricted.run_from_nhl import derive_projected_route_inputs
+from unrestricted.unrestricted_blender import goal_zone
 
 
 DAY = "2026-12-08"
@@ -163,7 +166,8 @@ class SequentialEliminationTests(unittest.TestCase):
         def decisions(days):
             established = []
             for i, player in enumerate(players):
-                witness = {"gameId": str(i), "eventId": "1", "date": days[i]}
+                witness = {"gameId": str(i), "eventId": "1", "date": days[i],
+                           "goalZone": "inner_slot"}
                 route = dict(action="wrist", target="low_glove", unit="EV:F1",
                              creation="", origin="", setup_player_ids=[], defense_goals=[],
                              scorer_goals=[witness], goalie_goals=[witness],
@@ -177,6 +181,97 @@ class SequentialEliminationTests(unittest.TestCase):
         dates = ["2026-11-01", "2026-12-03", "2026-12-04", "2026-12-05"]
         self.assertEqual(decisions(dates), ["0", "1", "2", "3"])
         self.assertEqual(decisions(dates[::-1]), decisions(dates))
+
+    def test_goal_zone_reads_pbp_shot_origin_xy(self):
+        self.assertEqual(goal_zone({"shot_origin_xy": [87, 2]}), "crease")
+        self.assertEqual(goal_zone({"shot_origin_xy": [70, 10]}), "inner_slot")
+        self.assertEqual(goal_zone({"shot_origin_xy": [50, 20]}), "outer_slot")
+        self.assertEqual(goal_zone({"x": 30, "y": 0}), "high")
+
+    def test_g9_matches_scorer_and_goalie_goal_zones_without_creation_origin(self):
+        players = [{"game_id": str(i), "player_id": str(i)} for i in range(3)]
+        established = []
+        for i, player in enumerate(players):
+            own = {
+                "gameId": f"own-{i}", "eventId": "own-goal",
+                "goalieId": "unrelated-goalie", "goalieTarget": "five_hole",
+                "finishingAction": "wrist", "shot_origin_xy": [70, 10],
+            }
+            conceded = {
+                "gameId": f"against-{i}", "eventId": "goal-against",
+                "goalieId": f"target-goalie-{i}", "goalieTarget": "low_glove",
+                "finishingAction": "wrist", "shot_origin_xy": [72, -12],
+            }
+            route = dict(
+                action="wrist", target="low_glove", unit="EV:F1",
+                creation="", origin="", setup_player_ids=[], defense_goals=[],
+                creation_goals=[], scorer_goals=[own], goalie_goals=[conceded],
+                facts=dict(shooting_orientation=True, deployment=True,
+                           independent_recipient=False),
+            )
+            conclusion = dict(
+                scorer_owned_goal_events=[[own["gameId"], own["eventId"]]],
+                goalie_concession_events=[[conceded["gameId"], conceded["eventId"]]],
+            )
+            established.append((player, route, conclusion))
+
+        records = []
+        selected = resolve_collectively(
+            players, established, lambda gate, **row: records.append(row),
+            whole_slate=True,
+        )
+        self.assertEqual([p["player_id"] for p in selected], ["0", "1", "2"])
+        eligible = [r for r in records if r.get("core_eligible")]
+        self.assertEqual(len(eligible), 3)
+        self.assertTrue(all(r["goal_zone_alignment"]["status"] == "ALIGNED"
+                            for r in eligible))
+        self.assertTrue(all(r["goal_zone_alignment"]["matched_goal_zones"] == ["inner_slot"]
+                            for r in eligible))
+
+    def test_g9_known_zone_mismatch_is_not_core_eligible(self):
+        players = [{"game_id": str(i), "player_id": str(i)} for i in range(3)]
+        established = []
+        for i, player in enumerate(players):
+            scorer_xy = [70, 10] if i < 2 else [30, 0]
+            own = {"gameId": f"own-{i}", "eventId": "own-goal",
+                   "finishingAction": "wrist", "shot_origin_xy": scorer_xy}
+            conceded = {"gameId": f"against-{i}", "eventId": "goal-against",
+                        "finishingAction": "wrist", "goalieTarget": "low_glove",
+                        "shot_origin_xy": [72, -12]}
+            route = dict(
+                action="wrist", target="low_glove", unit="EV:F1",
+                creation="", origin="", setup_player_ids=[], defense_goals=[],
+                creation_goals=[], scorer_goals=[own], goalie_goals=[conceded],
+                facts=dict(shooting_orientation=True, deployment=True,
+                           independent_recipient=False),
+            )
+            conclusion = dict(
+                scorer_owned_goal_events=[[own["gameId"], own["eventId"]]],
+                goalie_concession_events=[[conceded["gameId"], conceded["eventId"]]],
+            )
+            established.append((player, route, conclusion))
+
+        records = []
+        selected = resolve_collectively(
+            players, established, lambda gate, **row: records.append(row),
+            whole_slate=True,
+        )
+        self.assertEqual(selected, [])
+        mismatch = [r for r in records
+                    if r.get("core_candidate") == ["2", "2"]]
+        self.assertTrue(mismatch)
+        self.assertEqual(mismatch[0]["goal_zone_alignment"]["status"], "CONTRADICTED")
+        self.assertFalse(mismatch[0]["core_eligible"])
+
+    def test_g9_missing_goal_zone_remains_unknown_not_contradicted(self):
+        route = dict(
+            scorer_goals=[{"gameId": "own", "eventId": "1"}],
+            goalie_goals=[{"gameId": "against", "eventId": "2"}],
+        )
+        alignment = scorer_goal_zone_alignment(route)
+        self.assertEqual(alignment["status"], "UNKNOWN")
+        self.assertEqual(alignment["scorer_goal_zones"], [])
+        self.assertEqual(alignment["target_goalie_conceded_goal_zones"], [])
 
     def test_only_prior_gate_passers_enter_the_next_gate(self):
         ledger, roster = fixture()
