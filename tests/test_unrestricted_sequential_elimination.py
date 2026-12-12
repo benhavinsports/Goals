@@ -284,8 +284,11 @@ class SequentialEliminationTests(unittest.TestCase):
                     "verified_concessions_by_shooter_hand_position": {
                         "L-F": 0, "R-F": 0, "L-D": 0, "R-D": 0,
                     },
-                    "hand_position_concession_event_count": 0,
-                    "hand_position_concession_events": [],
+                    "hand_position_concession_event_count": 1,
+                    "hand_position_concession_events": [
+                        {"gameId": "goalie-ag", "eventId": "unverified-1", "hand": "L", "position": "C",
+                         "evidence_status": "unverified"},
+                    ],
                 }
             },
             "skaters": {
