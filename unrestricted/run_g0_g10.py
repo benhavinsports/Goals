@@ -199,8 +199,9 @@ def evidence_axes(route):
             return {eid(x) for x in (*ids, e.get("assist1PlayerId"), e.get("assist2PlayerId"))}
         witness("current_creator_credited_on_same_finish", [
             e for e in route["creation_goals"] if credited_creators(e) & setup_ids])
-    if scorer_goal_zone_alignment(route)["status"] == "ALIGNED":
-        axes["scorer_goal_zone_matches_target_goalie_goal_zone"] = True
+    zone_alignment = scorer_goal_zone_alignment(route)
+    for zone in zone_alignment["matched_goal_zones"]:
+        axes[f"scorer_goal_zone_match:{zone}"] = True
     if route["facts"].get("shooting_orientation"):
         axes["same_handedness_as_target_goalie_concession"] = True
     return axes
@@ -1139,7 +1140,7 @@ def run(ledger, roster, date):
            matchup_survivors=matchup_survivors, collective_frontier=collective_frontier,
            selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
            resolved=resolved,
-           selection_policy=("matchup survivors; scorer credited-goal zone matched to target-goalie credited goals-against zone on an aligned action/net-entry route; no shot-volume or date ranking; retain ties within four" if ledger.get("whole_slate") else "collective cumulative conclusions; unknown dimensions remain unknown; shared finishing roles retained; no weights, arbitrary rank cutoff, or game quota"))
+           selection_policy=("matchup survivors; exact scorer credited-goal zones compared with target-goalie credited goals-against zones on aligned action/net-entry routes; no shot-volume, date, or goal-count ranking; retain ties within four" if ledger.get("whole_slate") else "collective cumulative conclusions; unknown dimensions remain unknown; shared finishing roles retained; no weights, arbitrary rank cutoff, or game quota"))
     trace["G9"]["records"].extend(comparison_records)
     core = selected if resolved else []
     record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),
