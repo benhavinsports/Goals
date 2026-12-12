@@ -542,9 +542,27 @@ def run(ledger, roster, date):
                 complete = bool(expected) and len(set(expected)) == len(expected) and (
                     set(expected) == observed == roster_ids)
                 ledger_profiled_ids = sorted(observed & set(permanent_skater_profiles))
+                scouting_players = (ledger.get("scouting_ledger") or {}).get("skaters", {})
+                scouting_fallback = {}
+                for player_id in sorted(observed - set(ledger_profiled_ids)):
+                    saved_player = scouting_players.get(player_id)
+                    if not isinstance(saved_player, dict) or not saved_player.get("name"):
+                        continue
+                    scouting_fallback[player_id] = {
+                        "player_id": player_id,
+                        "name": saved_player["name"],
+                        "sourced_hand_records": [r for r in saved_player.get("hands", [])
+                                                 if receipt(r, as_of)],
+                        "sourced_goal_ids": sorted({goal_id(r) for r in saved_player.get("goals", [])
+                                                    if all(goal_id(r)) and receipt(r, as_of)}),
+                        "profile_kind": "saved scouting record, not a permanent archetype",
+                    }
                 record(1, game_id=gid, team=team, eligible_player_ids=sorted(observed), complete=complete,
                        permanent_ledger_profile_count=len(ledger_profiled_ids),
-                       permanent_ledger_profiled_player_ids=ledger_profiled_ids)
+                       permanent_ledger_profiled_player_ids=ledger_profiled_ids,
+                       saved_scouting_profile_attachments=scouting_fallback,
+                       unattached_profile_player_ids=sorted(
+                           observed - set(ledger_profiled_ids) - set(scouting_fallback)))
                 if not complete:
                     issue(1, "eligible skater census mismatch; the full G0-selected attacking pool is incomplete", game_id=gid)
                 # Compare every verified skater on the G0-selected attacking side,
