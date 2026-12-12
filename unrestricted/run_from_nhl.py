@@ -626,6 +626,11 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
             permanent_profiles = json.loads(permanent_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             permanent_profiles = {}
+    # A current-day permanent aggregate must never leak into an earlier replay.
+    permanent_as_of = str(permanent_profiles.get("as_of") or "")
+    if permanent_as_of and capture["date"] < permanent_as_of:
+        permanent_profiles = {"version": permanent_profiles.get("version"),
+                              "as_of": permanent_as_of, "goalies": {}, "skaters": {}}
     saved_hands = {}
     for pid, profile in saved.get("skaters",{}).items():
         hands = [h for h in profile.get("hands",[]) if h.get("hand") in ("L","R") and h.get("source") and h.get("published_at") and instant(h["published_at"]) <= instant(capture["observed_at"])]
@@ -766,7 +771,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
             pass
     ledger["goalie_edge_profiles"] = edge_profiles
     ledger["goalie_edge_errors"] = edge_errors
-    ledger["permanent_g0_g2"] = True
+    ledger["permanent_g0_g2"] = bool(permanent_profiles.get("skaters") or permanent_profiles.get("goalies"))
     handedness_coverage = collect_handedness(
         roster, ledger["historicalOfficialPbpEvents"], capture["date"], saved_hands=saved_hands
     )
