@@ -207,6 +207,77 @@ def evidence_axes(route):
     return axes
 
 
+def g9_goal_zone_profile(routes):
+    """Summarize exact credited-goal-zone fit without using shot or goal volume.
+
+    The comparison is lexicographic and unweighted:
+      1) more distinct scorer/goalie goal zones in common,
+      2) fewer scorer goal zones not conceded by that goalie on the route,
+      3) more distinct aligned finishing-action/net-entry routes.
+    """
+    matched_zones = set()
+    unmatched_scorer_zones = set()
+    aligned_routes = set()
+    route_evidence = []
+    for route in routes:
+        alignment = scorer_goal_zone_alignment(route)
+        if alignment.get("status") != "ALIGNED":
+            continue
+        scorer_zones = set(alignment.get("scorer_goal_zones") or [])
+        goalie_zones = set(alignment.get("target_goalie_conceded_goal_zones") or [])
+        matched = set(alignment.get("matched_goal_zones") or [])
+        if not matched:
+            continue
+        matched_zones.update(matched)
+        unmatched_scorer_zones.update(scorer_zones - goalie_zones)
+        aligned_routes.add((route.get("action"), route.get("target")))
+        route_evidence.append({
+            "action": route.get("action"),
+            "net_entry_target": route.get("target"),
+            "matched_goal_zones": sorted(matched),
+            "scorer_goal_zones": sorted(scorer_zones),
+            "target_goalie_conceded_goal_zones": sorted(goalie_zones),
+            "scorer_goal_event_ids": [list(goal_id(e)) for e in route.get("scorer_goals", [])],
+            "goalie_concession_event_ids": [list(goal_id(e)) for e in route.get("goalie_goals", [])],
+        })
+    score = (len(matched_zones), -len(unmatched_scorer_zones), len(aligned_routes))
+    return {
+        "aligned": bool(matched_zones),
+        "matched_goal_zones": sorted(matched_zones),
+        "unmatched_scorer_goal_zones": sorted(unmatched_scorer_zones),
+        "aligned_action_net_entry_routes": [
+            {"action": action, "target": target}
+            for action, target in sorted(aligned_routes, key=lambda x: (x[0] or "", x[1] or ""))
+        ],
+        "matched_zone_count": len(matched_zones),
+        "unmatched_scorer_zone_count": len(unmatched_scorer_zones),
+        "aligned_route_count": len(aligned_routes),
+        "selection_key": list(score),
+        "route_evidence": route_evidence,
+    }
+
+
+def g9_select_core(profiles):
+    """Select 3-4 candidates by the G9 zone-fit profile, retaining boundary ties."""
+    ranked = sorted(
+        ((key, profile) for key, profile in profiles.items() if profile.get("aligned")),
+        key=lambda item: tuple(item[1].get("selection_key") or (0, 0, 0)),
+        reverse=True,
+    )
+    if len(ranked) < 3:
+        return [], ranked, [key for key, _ in ranked]
+    if len(ranked) <= 4:
+        return [key for key, _ in ranked], ranked, []
+    scores = [tuple(profile.get("selection_key") or (0, 0, 0)) for _, profile in ranked]
+    if scores[3] != scores[4]:
+        return [key for key, _ in ranked[:4]], ranked, []
+    if scores[2] != scores[3]:
+        return [key for key, _ in ranked[:3]], ranked, []
+    boundary_score = scores[2]
+    boundary = [key for key, profile in ranked if tuple(profile.get("selection_key") or ()) == boundary_score]
+    return [], ranked, boundary
+
+
 def resolve_collectively(choices, established, record, *, whole_slate=False):
     """Choose a complete evidence frontier, never half of an unresolved boundary.
 
@@ -246,6 +317,60 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
                "defensive_breakdown": route.get("breakdown")},
                goal_zone_alignment=scorer_goal_zone_alignment(route),
                corroboration=axes)
+
+    if whole_slate:
+        # Evaluate every G8 candidate, not only the old pairwise/local frontier.
+        # Event IDs are witnesses, not comparable axes: one player's event IDs
+        # cannot be expected to contain another player's. G9 compares the shared
+        # scorer-goal/goalie-concession zones and distinct aligned finish routes.
+        by_id = {key(player): player for player in choices}
+        routes_by_id = defaultdict(list)
+        for player, route, conclusion in established:
+            routes_by_id[key(player)].append(route)
+
+        zone_profiles = {}
+        for pid in sorted(by_id):
+            routes = routes_by_id.get(pid, [])
+            profile = g9_goal_zone_profile(routes)
+            zone_profiles[pid] = profile
+            for route in routes:
+                alignment = scorer_goal_zone_alignment(route)
+                direct_alignment = bool(route.get("scorer_goals") and route.get("goalie_goals"))
+                core_eligible = direct_alignment and alignment.get("status") == "ALIGNED"
+                if alignment.get("status") == "CONTRADICTED":
+                    reason = "scorer credited-goal zone differs from target-goalie credited goals-against zones"
+                elif alignment.get("status") == "UNKNOWN":
+                    reason = "scorer or target-goalie credited-goal zone is not documented"
+                else:
+                    reason = "scorer credited-goal zone matches target-goalie credited-goal zone"
+                record(9, core_candidate=list(pid),
+                       action=route.get("action"), target_goalie_weakness_target=route.get("target"),
+                       direct_capability_vulnerability_alignment=direct_alignment,
+                       scorer_action_capability=bool(route.get("scorer_goals")),
+                       target_goalie_concession=bool(route.get("goalie_goals")),
+                       scorer_goal_events=[list(goal_id(e)) for e in route.get("scorer_goals", [])],
+                       goalie_concession_events=[list(goal_id(e)) for e in route.get("goalie_goals", [])],
+                       goal_zone_alignment=alignment, core_eligible=core_eligible,
+                       core_eligibility_reason=reason)
+            record(9, g9_candidate_profile=list(pid), **profile)
+            if profile["aligned"]:
+                record(9, matchup_survivor=list(pid),
+                       reason="candidate has at least one exact scorer-goal/target-goalie goal-zone alignment")
+
+        selected_keys, ranked, unresolved_boundary = g9_select_core(zone_profiles)
+        for rank, (pid, profile) in enumerate(ranked, 1):
+            record(9, g9_candidate_rank=list(pid), rank=rank,
+                   selection_key=profile["selection_key"],
+                   matched_goal_zones=profile["matched_goal_zones"],
+                   unmatched_scorer_goal_zones=profile["unmatched_scorer_goal_zones"],
+                   aligned_action_net_entry_routes=profile["aligned_action_net_entry_routes"])
+        if selected_keys:
+            record(9, selected_frontier=[list(pid) for pid in selected_keys],
+                   reason="lexicographic exact goal-zone fit; all tied candidates retained within the 3-4 player Core")
+        else:
+            record(9, unresolved_boundary=[list(pid) for pid in unresolved_boundary],
+                   reason="fewer than three aligned candidates or the 3-4 player cutoff contains an unresolved tie")
+        return [by_id[pid] for pid in selected_keys], record.records
 
     def covers(a, b):
         # Compare independent corroboration across the entire attacking pool.
