@@ -789,6 +789,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         permanent_profiles, full_scouting_ledger, attacking_roster
     )
     ledger["permanent_player_profiles"] = permanent_profiles
+    ledger["permanent_g0_g2"] = bool(permanent_profiles.get("skaters") or permanent_profiles.get("goalies"))
     ledger["permanent_player_profile_attachment"] = fallback_coverage
     ledger["scouting_ledger_coverage"] = scouting_coverage
     if input_snapshot_dir is not None:
