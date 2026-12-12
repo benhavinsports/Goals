@@ -316,7 +316,8 @@ def _parse_rotowire_team(section, team):
 
 
 def _resolve_roster_player(name, entries):
-    target = norm(name)
+    raw = str(name or "").strip()
+    target = norm(raw)
     exact = [p for p in entries if norm(native_name(p)) == target]
     if len(exact) == 1:
         return exact[0]
@@ -332,7 +333,21 @@ def _resolve_roster_player(name, entries):
         parts = norm(native_name(player)).split()
         if len(parts) >= 2 and parts[-1] == last_name and parts[0].startswith(first_initial):
             candidates.append(player)
-    return candidates[0] if len(candidates) == 1 else None
+    if len(candidates) == 1:
+        return candidates[0]
+    # RotoWire advanced-line tables sometimes visibly truncate a long surname
+    # with an ellipsis (e.g. "Alex Lafe..."). Only use prefix matching when
+    # that truncation marker is explicit, and require one unique official ID.
+    if raw.endswith(("...", "…")):
+        prefix_matches = []
+        for player in entries:
+            parts = norm(native_name(player)).split()
+            if (len(parts) >= 2 and parts[0].startswith(tokens[0])
+                    and parts[-1].startswith(last_name)):
+                prefix_matches.append(player)
+        if len(prefix_matches) == 1:
+            return prefix_matches[0]
+    return None
 
 
 def _game_lines(lines, game):
