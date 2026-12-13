@@ -1,7 +1,8 @@
 """Guard the sole production selector against the retired G9 path."""
 from pathlib import Path
+from datetime import datetime, timezone
 import unittest
-from unrestricted.run_g0_g10 import scorer_goal_zone_alignment, resolve_collectively
+from unrestricted.run_g0_g10 import scorer_goal_zone_alignment, resolve_collectively, saved_player_hand
 from unrestricted.unrestricted_blender import grade_core
 
 
@@ -48,3 +49,28 @@ class NoRetiredSelector(unittest.TestCase):
         card = [{"player_id":str(i), "player":f"Player {i}"} for i in range(3)]
         self.assertEqual(grade_core(card, ["0","1","2"])["grade"], "WIN")
         self.assertEqual(grade_core(card, ["0","1"])["grade"], "LOSS")
+
+class SavedHandTests(unittest.TestCase):
+    def test_lundell_scouting_receipt_fills_empty_permanent_hand(self):
+        as_of = datetime(2026, 12, 12, 19, 29, 48, tzinfo=timezone.utc)
+        source = "https://api.nhle.com/stats/rest/en/skater/bios"
+        scouting = {"hands": [{"hand": "L", "source": source,
+                              "published_at": "2026-12-12T08:28:18Z"}]}
+        hand, proof = saved_player_hand({"position":"C"}, None, scouting, {}, as_of)
+        self.assertEqual(hand, "L")
+        self.assertEqual(proof["origin"], "saved_scouting_ledger")
+        self.assertEqual(proof["source"], source)
+
+    def test_future_unsourced_and_conflicting_rows_cannot_set_hand(self):
+        as_of = datetime(2026, 12, 12, 19, 29, 48, tzinfo=timezone.utc)
+        left = dict(hand="L", source="https://api.nhle.com/", published_at="2026-12-12T08:00:00Z")
+        right = dict(left, hand="R")
+        future = dict(left, published_at="2026-12-13T00:00:00Z")
+        for rows in ([future, dict(left, source=None)], [left, right]):
+            self.assertEqual(saved_player_hand({}, None, {"hands":rows}, {}, as_of), ("", {}))
+
+    def test_same_hand_preserves_permanent_source_priority(self):
+        as_of = datetime(2026, 12, 12, 19, 29, 48, tzinfo=timezone.utc)
+        proof = dict(hand="R", source="https://api.nhle.com/", published_at="2026-12-12T08:00:00Z")
+        hand, row = saved_player_hand({"handedness_evidence":[proof]}, None, {"hands":[proof]}, {}, as_of)
+        self.assertEqual((hand, row["origin"]), ("R", "permanent_player_ledger"))

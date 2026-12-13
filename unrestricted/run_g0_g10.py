@@ -31,6 +31,31 @@ def receipt(obj, as_of):
     return isinstance(obj.get("source"), str) and bool(obj["source"].strip()) and stamp and stamp <= as_of
 
 
+def saved_player_hand(permanent, permanent_stamp, scouting, roster, as_of):
+    """Recover sourced identity by player ID without borrowing hand from goal events."""
+    rows = []
+    for origin, evidence in (
+        ("permanent_player_ledger", permanent.get("handedness_evidence") or []),
+        ("saved_scouting_ledger", scouting.get("hands") or []),
+        ("official_roster", [{
+            "hand": roster.get("shoots"),
+            "source": roster.get("shoots_source"),
+            "published_at": roster.get("shoots_published_at"),
+        }]),
+    ):
+        for row in evidence:
+            hand = str(row.get("hand") or "").strip().upper()
+            stamp = row.get("published_at")
+            if origin == "permanent_player_ledger":
+                stamp = stamp or permanent_stamp
+            proof = dict(source=row.get("source"), published_at=stamp, origin=origin)
+            if hand in {"L", "R"} and receipt(proof, as_of):
+                rows.append((hand, proof))
+    if not rows or len({hand for hand, _ in rows}) != 1:
+        return "", {}
+    return rows[0]
+
+
 def signature(goal):
     action = route_value(goal, "finishingAction")
     if not action:
@@ -516,20 +541,14 @@ def run(ledger, roster, date):
                     # is not sufficient to pass this gate.
                     permanent_skater = permanent_skater_profiles.get(pid, {})
                     permanent_goalie = permanent_goalie_profiles.get(goalie, {})
-                    raw_hand = str(permanent_skater.get("shooting_hand") or "").strip().upper()
+                    raw_hand, hand_row = saved_player_hand(
+                        permanent_skater, permanent_profiles.get("as_of"),
+                        saved_scouting.get("skaters", {}).get(pid, {}), p, as_of,
+                    )
                     handedness = {"L": "left", "R": "right"}.get(raw_hand, "")
-                    ledger_hand_evidence = permanent_skater.get("handedness_evidence", [])
-                    ledger_hand_row = next((row for row in ledger_hand_evidence
-                                            if str(row.get("hand") or "").upper() == raw_hand and row.get("source")
-                                            and receipt(dict(row, published_at=row.get("published_at") or permanent_profiles.get("as_of")), as_of)), {})
-                    hand_source = ledger_hand_row.get("source")
-                    hand_published_at = ledger_hand_row.get("published_at") or permanent_profiles.get("as_of")
-                    if not hand_source and raw_hand and str(route_value(p, "shoots") or "").upper() == raw_hand:
-                        hand_source = p.get("shoots_source")
-                        hand_published_at = p.get("shoots_published_at")
-                    hand_receipt = bool(handedness and receipt(
-                        {"source": hand_source, "published_at": hand_published_at}, as_of
-                    ))
+                    hand_source = hand_row.get("source")
+                    hand_published_at = hand_row.get("published_at")
+                    hand_receipt = bool(handedness and hand_source)
                     raw_position = str(permanent_skater.get("position") or "").upper()
                     raw_group = str(permanent_skater.get("position_group") or "").lower()
                     position_code = (
@@ -625,7 +644,8 @@ def run(ledger, roster, date):
                     record(3, **identity, decision=hand_decision,
                            advanced=handedness_supported, shoots=handedness,
                            position_group=position_code, hand_position_bucket=bucket,
-                           source=hand_source or (ledger_hand_evidence[0].get("source") if ledger_hand_evidence else None),
+                           source=hand_source,
+                           hand_evidence_origin=hand_row.get("origin"),
                            published_at=hand_published_at,
                            player_goal_handedness=sorted({h for e in own if (h := sourced_goal_hand(e))}),
                            opposing_goalie_concession_handedness=sorted(concession_hand_counts),
