@@ -556,7 +556,8 @@ def run(ledger, roster, date):
                     # official credited-goal event set, joining scorer IDs to the
                     # permanent player ledger for F/D identity. This expands the
                     # curated saved trace without inventing position from shot type.
-                    concession_hands = [(e, sourced_goal_hand(e)) for e in conceded]
+                    concession_hands = [(e, sourced_goal_hand(e)) for e in conceded
+                                        if route_value(e, "goalZone") == selected_lane]
                     concession_hand_counts = Counter(h for _, h in concession_hands if h)
                     derived_counts = Counter()
                     derived_events_by_bucket = defaultdict(list)
@@ -579,10 +580,19 @@ def run(ledger, roster, date):
                     # Prefer the current official PBP + ledger-position join;
                     # retain the saved verified bucket counts as an independent
                     # cross-check/fallback when the event join has no coverage.
-                    target_counts = dict(derived_counts) if derived_counts else dict(saved_target_counts)
+                    lane_ledger_events = [e for e in ledger_events
+                                          if e.get("target_lane") == selected_lane]
+                    lane_saved_counts = Counter()
+                    for event in lane_ledger_events:
+                        h = str(event.get("hand") or "").upper()
+                        pos = event_position_code(event)
+                        if h in {"L", "R"} and pos:
+                            lane_saved_counts[f"{h}-{pos}"] += 1
+                    target_counts = {k: max(derived_counts.get(k, 0), lane_saved_counts.get(k, 0))
+                                     for k in set(derived_counts) | set(lane_saved_counts)}
                     target_verified_event_count = sum(int(value or 0) for value in target_counts.values())
                     ledger_verified_events = [
-                        event for event in ledger_events
+                        event for event in lane_ledger_events
                         if str(event.get("evidence_status") or "").lower().startswith("verified")
                         and str(event.get("hand") or "").upper() == hand_code
                         and event_position_code(event) == position_code
@@ -608,7 +618,7 @@ def run(ledger, roster, date):
                                 )
                             ]
                         reason = "official credited-goal events joined to permanent scorer profiles document the same shooter hand + F/D bucket"
-                    elif target_verified_event_count > 0 and not unclassified_position_events:
+                    elif target_verified_event_count > 0 and not unclassified_position_events and len(concession_hands) == target_verified_event_count and bool(concession_hands):
                         hand_decision = "ELIMINATED"
                         hand_matches = []
                         reason = "complete classified target-goalie credited-goal sample has no concession in this candidate's hand + F/D bucket"
@@ -798,8 +808,11 @@ def run(ledger, roster, date):
                                 )
                             ]
                             if (goal_event and eid(goal_event.get("shooterId")) == pid
-                                    and (setup_ids or play.get("setup_role"))
                                     and any(assists) and goal_event not in creation_fit):
+                                creation_fit.append(goal_event)
+                            if (goal_event and eid(goal_event.get("shooterId")) == pid
+                                    and goal_event.get("selfCreated") is True
+                                    and goal_event not in creation_fit):
                                 creation_fit.append(goal_event)
                         if creation_fit:
                             creation_routes.append((route, defense_fit, creation_fit))
@@ -884,8 +897,6 @@ def run(ledger, roster, date):
                                start_utc=game["start_utc"], pool_complete=complete,
                                confirmed=mode == "confirmed" and p.get("confirmed") is True)
                     contenders.append(row)
-                if complete:
-                    complete_game_ids.add(gid)
                 if complete:
                     complete_game_ids.add(gid)
 
