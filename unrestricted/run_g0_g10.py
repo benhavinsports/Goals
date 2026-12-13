@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 import json
+import math
 
 try:
     from .unrestricted_blender import current_routes, goal_zone, route_value, utc_instant
@@ -29,6 +30,62 @@ def eid(value):
 def receipt(obj, as_of):
     stamp = utc_instant(obj.get("published_at"))
     return isinstance(obj.get("source"), str) and bool(obj["source"].strip()) and stamp and stamp <= as_of
+
+
+def merge_current_goalie_edge_profiles(saved_profiles, collected_profiles, as_of):
+    """Merge dated current-slate NHL EDGE goalie profiles into the G0 lookup.
+
+    The permanent ledger remains the saved fallback. A newer, source-backed
+    current-slate profile takes precedence for the same goalie. Invalid,
+    incomplete, or post-cutoff rows are ignored.
+    """
+    merged = dict(saved_profiles or {})
+    for goalie_id, profile in (collected_profiles or {}).items():
+        if not isinstance(profile, dict) or not receipt(profile, as_of):
+            continue
+        source = profile.get("source")
+        if not isinstance(source, str) or not source.startswith("https://"):
+            continue
+        published = utc_instant(profile.get("published_at"))
+        areas = {}
+        for raw_lane, row in (profile.get("areas") or {}).items():
+            if not isinstance(row, dict):
+                continue
+            lane = normalize_lane(raw_lane)
+            shots = row.get("shotsAgainst")
+            saves = row.get("saves")
+            goals = row.get("goalsAgainst")
+            rate = row.get("savePctg", row.get("save_pct"))
+            percentile = row.get("leaguePercentile", row.get("league_percentile"))
+            if (not lane or any(type(v) is not int or v < 0 for v in (shots, saves, goals))
+                    or shots <= 0 or shots != saves + goals
+                    or isinstance(rate, bool) or not isinstance(rate, (int, float))
+                    or not math.isfinite(rate) or not 0 <= rate <= 1):
+                continue
+            if (percentile is not None and
+                    (isinstance(percentile, bool) or not isinstance(percentile, (int, float))
+                     or not math.isfinite(percentile) or not 0 <= percentile <= 1)):
+                percentile = None
+            areas[lane] = {
+                "shotsAgainst": shots,
+                "saves": saves,
+                "goalsAgainst": goals,
+                "savePctg": rate,
+                "leaguePercentile": percentile,
+            }
+        if not areas:
+            continue
+        old = merged.get(str(goalie_id)) or {}
+        old_stamp = utc_instant(old.get("published_at"))
+        if old_stamp and published and old_stamp >= published:
+            continue
+        merged[str(goalie_id)] = {
+            "areas": areas,
+            "source": source,
+            "published_at": profile.get("published_at"),
+            "origin": "current_slate_goalie_edge",
+        }
+    return merged
 
 
 def saved_player_hand(permanent, permanent_stamp, scouting, roster, as_of):
@@ -339,7 +396,10 @@ def run(ledger, roster, date):
         roster_keys = Counter((eid(p.get("game_id")), eid(p.get("team")), eid(p.get("player_id")))
                               for p in roster)
         saved_scouting = ledger.get("scouting_ledger") or {}
-        edge = saved_goalie_zones(permanent_profiles, as_of, saved_scouting)
+        edge = merge_current_goalie_edge_profiles(
+            saved_goalie_zones(permanent_profiles, as_of, saved_scouting),
+            ledger.get("goalie_edge_profiles") or {}, as_of,
+        )
         for game in games:
             gid = eid(game.get("game_id"))
             cutoff = utc_instant(game.get("start_utc"))
