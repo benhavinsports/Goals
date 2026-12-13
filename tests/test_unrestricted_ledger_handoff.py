@@ -30,6 +30,18 @@ class LedgerHandoff(unittest.TestCase):
         self.assertFalse(target_archetypes([joined], "r_circle"))
         self.assertEqual(profile_labels({"as_of":"2026-12-11", "documented_archetype_labels":["rebound finisher"]}, {"goals":[saved]}, cutoff), ["rebound_finisher"])
 
+    def test_permanent_snake_case_event_ids_join_to_official_goal(self):
+        cutoff = datetime(2026, 12, 13, 16, 50, tzinfo=timezone.utc)
+        goal = {"gameId":"2026020225","eventId":"433","shooterId":"8481581","goalieId":"8482982"}
+        saved = {"game_id":"2026020225","event_id":"433","shooter_id":"8481581","goalie_id":"8482982",
+                 "published_at":"2026-12-13T16:40:00Z","source":"https://www.nhl.com/game",
+                 "shooter_archetype":"rebound_finisher","shooter_archetype_source":"https://www.nhl.com/game",
+                 "edge_area":"outside_l","edge_area_source":"https://www.nhl.com/game"}
+        index = ledgers_by_id({"verified_goal_event_ledger":[saved]}, {}, cutoff)
+        joined, = connect_goal_events([goal], index)
+        self.assertEqual(joined["shooterArchetype"],"rebound_finisher")
+        self.assertEqual(joined["edgeArea"],"outside_l")
+
     def test_conflicting_targets_do_not_create_false_evidence(self):
         g = {"gameId":"g", "eventId":1, "shooterId":123, "goalieId":456}
         rows = [{"source":"https://www.nhl.com/game", "goalieTarget":t}
