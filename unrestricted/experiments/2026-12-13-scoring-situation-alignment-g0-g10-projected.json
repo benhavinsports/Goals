@@ -1,0 +1,264 @@
+{
+  "experiment_id": "2026-12-13-scoring-situation-alignment-g0-g10",
+  "date": "2026-12-13",
+  "stage": "PROJECTED",
+  "status": "COMPLETED_ISOLATED_EXPERIMENT",
+  "production_engine_modified": false,
+  "permanent_ledger_modified": false,
+  "legacy_logic_used": false,
+  "gates": {
+    "G0": "Four target goalies and one attacking side per game were already selected in the frozen projected trace.",
+    "G1": "Use the saved attacking-side eligible pool only.",
+    "G2": "Consume the permanent shooter archetype profiles.",
+    "G3": "Preserve shooter handedness and forward/defense category matching.",
+    "G4": "Preserve each player's own finishing mechanisms and the target goalie's conceded mechanisms.",
+    "G5": "Use current RotoWire projected deployment.",
+    "G6": "Use the opposing defense's matching action/hand concessions.",
+    "G7": "Reconnect creation patterns already present in contextual_finishes and the current PP/line structure. The previous UNKNOWN records were not proof that no creation evidence existed.",
+    "G8": "Keep credited finisher ownership distinct from setup/creation roles.",
+    "G9": "Compare complete scoring situations and connected creator-to-finisher chains across the slate.",
+    "G10": "Assemble exactly three scorers from three different games; do not re-rank or substitute after assembly."
+  },
+  "source_snapshot": {
+    "pregame_as_of": "2026-12-13T15:56:54Z",
+    "input_trace": "Dec13-Restored-Projected-Trace.json",
+    "master_ledger": "Blender_Master_Player_Profiles_FULL_2026-12-12.json",
+    "roster_source": "RotoWire projected lineups",
+    "goalie_zone_source": "NHL EDGE goalie shot-location detail",
+    "notes": "The archived trace has 174 official roster identity records and 83 G1 eligible attackers. Do not describe that as an 80-player RotoWire-only pool. The exact RotoWire units are attached to the roster entries."
+  },
+  "objective": "Test the user's six-part scoring-situation framework inside the existing G0-G10 sequence. Evaluate each candidate's own complete route and any connected creator-to-finisher chain. Do not require different players to share the same action, net-entry target, or scoring-origin zone.",
+  "corrected_g9_interpretation": {
+    "rule": "Collectively compare complete scoring situations, not identical route signatures across players.",
+    "factors": [
+      "goalie vulnerability and location",
+      "defensive exposure",
+      "offensive structure and opportunity creation",
+      "current scoring deployment",
+      "shooter archetype, handedness, location and finishing mechanism",
+      "finishing ownership"
+    ],
+    "preserve": [
+      "Unknown dimensions remain unknown and are not automatically vetoes.",
+      "Different valid routes remain distinct.",
+      "Creator and finisher may be different players; retain the connection.",
+      "No weights, numeric scores, arbitrary rank cutoffs, odds, recent goal streaks, or historical head-to-head requirement."
+    ],
+    "correction": "The previous G9 rule incorrectly required the same finishing action, net-entry target, and goal-origin zone across candidates. That forced a same-game cluster and did not test complete goal situations."
+  },
+  "g0_targets": [
+    {
+      "game_id": "2026020527",
+      "attack": "CAR",
+      "target_goalie": "Michael DiPietro",
+      "target_team": "BOS",
+      "weak_zone": "r_circle",
+      "goals_against": 3,
+      "shots_against": 15,
+      "save_pct": 0.8,
+      "league_percentile": 0.0179
+    },
+    {
+      "game_id": "2026020528",
+      "attack": "NYR",
+      "target_goalie": "Jet Greaves",
+      "target_team": "CBJ",
+      "weak_zone": "outside_l",
+      "goals_against": 3,
+      "shots_against": 20,
+      "save_pct": 0.85,
+      "league_percentile": 0.0357
+    },
+    {
+      "game_id": "2026020529",
+      "attack": "ANA",
+      "target_goalie": "Sergei Bobrovsky",
+      "target_team": "TOR",
+      "weak_zone": "r_point",
+      "goals_against": 3,
+      "shots_against": 28,
+      "save_pct": 0.892857,
+      "league_percentile": 0.0179
+    },
+    {
+      "game_id": "2026020530",
+      "attack": "TBL",
+      "target_goalie": "Jordan Binnington",
+      "target_team": "STL",
+      "weak_zone": "low_slot",
+      "goals_against": 18,
+      "shots_against": 63,
+      "save_pct": 0.714286,
+      "league_percentile": 0.0179
+    }
+  ],
+  "g8_survivors": [
+    {
+      "game_id": "2026020527",
+      "players": [
+        "Andrei Svechnikov"
+      ]
+    },
+    {
+      "game_id": "2026020528",
+      "players": [
+        "Will Cuylle",
+        "Taylor Raddysh",
+        "Max Sasson"
+      ]
+    },
+    {
+      "game_id": "2026020529",
+      "players": [
+        "Leo Carlsson",
+        "Cutter Gauthier",
+        "Mikael Granlund",
+        "A.J. Greer",
+        "Alex Killorn",
+        "Ryan Poehling",
+        "Beckett Sennecke",
+        "Jackson LaCombe"
+      ]
+    },
+    {
+      "game_id": "2026020530",
+      "players": [
+        "Zemgus Girgensons",
+        "Jake Guentzel",
+        "Ilya Mikheyev"
+      ]
+    }
+  ],
+  "g9_resolution": [
+    {
+      "game_id": "2026020527",
+      "candidate": "Andrei Svechnikov",
+      "player_id": "8480830",
+      "attack": "CAR",
+      "route": {
+        "goalie_vulnerability": "DiPietro's selected NHL EDGE weakness is r_circle; Svechnikov has documented credited finishes from the right circle.",
+        "archetype_and_finish": "Interior receiver / puck-carrying middle-lane finisher / rebound finisher; one-timer route.",
+        "handedness": "Left-shot forward; G3 L-F match.",
+        "goalie_concession": "G4 retains one-timer concessions to five-hole and glove side.",
+        "defense": "G6 has matching one-timer, left-shot-forward concessions against BOS.",
+        "deployment": "RotoWire projected PP1.",
+        "creation": "Permanent contextual finishes include rush, rebound and stretch-pass-created goals; CAR PP1 structure includes Aho, Blake, Ehlers and Gostisbehere with Svechnikov.",
+        "ownership": "G8 records Svechnikov as the credited finisher."
+      },
+      "resolution": "ADVANCE_TO_CORE"
+    },
+    {
+      "game_id": "2026020528",
+      "candidates": [
+        {
+          "player": "Will Cuylle",
+          "player_id": "8482157",
+          "route": "Rebound finisher; wrist/glove-side outer-slot route; EV F2 and PP2; G6 wrist/L-F defensive exposure; contextual finishes include rush and rebound."
+        },
+        {
+          "player": "Taylor Raddysh",
+          "player_id": "8479390",
+          "route": "Interior receiver; wrist/five-hole route; PP2; G6 support is narrower; no scored-goal sample in the current ledger snapshot."
+        },
+        {
+          "player": "Max Sasson",
+          "player_id": "8484136",
+          "route": "Interior receiver/balanced scorer; wrist/glove-side and snap/five-hole routes; EV F3; contextual finishes include rebound, rush and give-and-go."
+        }
+      ],
+      "resolution": "NOT_SELECTED_FOR_CORE",
+      "reason": "The candidates remain legitimate G8 survivors, but their documented finishing locations/routes do not connect to Greaves's selected outside-left weakness as directly as the three selected complete situations. Cuylle is the closest challenger; no player was eliminated merely for having an unknown creation field."
+    },
+    {
+      "game_id": "2026020529",
+      "candidate": "Cutter Gauthier",
+      "player_id": "8483445",
+      "attack": "ANA",
+      "route": {
+        "goalie_vulnerability": "Bobrovsky's selected NHL EDGE weakness is r_point.",
+        "offensive_structure": "Anaheim's projected PP1 includes Jackson LaCombe, a left-shot defenseman with the documented point-shooter-through-traffic profile, alongside Gauthier.",
+        "finisher_profile": "Gauthier's documented archetypes include interior receiver, net-front redirector, puck-carrying middle-lane finisher and rebound finisher.",
+        "handedness": "Left-shot forward; G3 L-F match.",
+        "finishing_mechanism": "G4 preserves snap/five-hole and related finishing routes against Bobrovsky's conceded mechanisms.",
+        "defense": "G6 has matching left-shot finishing-action concessions against TOR.",
+        "deployment": "RotoWire projected PP1.",
+        "creation": "The PP1 point-shooter-to-net-front route connects LaCombe's point-shot role to Gauthier's redirect/rebound finishing role. Gauthier's contextual goal ledger also contains a rush-created finish.",
+        "ownership": "G8 identifies Gauthier as the credited finisher, not the setup player."
+      },
+      "supporting_creator": {
+        "player": "Jackson LaCombe",
+        "player_id": "8481605",
+        "role": "PP1 point-shot creator / defenseman; not substituted for the projected finisher."
+      },
+      "resolution": "ADVANCE_TO_CORE"
+    },
+    {
+      "game_id": "2026020530",
+      "candidate": "Jake Guentzel",
+      "player_id": "8477404",
+      "attack": "TBL",
+      "route": {
+        "goalie_vulnerability": "Binnington's selected NHL EDGE weakness is low_slot.",
+        "offensive_structure": "Tampa's projected PP1 includes John Carlson as a point-shot source and Guentzel as a forward finisher.",
+        "finisher_profile": "Interior receiver, net-front redirector, puck-carrying middle-lane finisher and rebound finisher.",
+        "handedness": "Left-shot forward; G3 L-F match.",
+        "finishing_mechanism": "G4 preserves snap/blocker-side route against Binnington concessions.",
+        "defense": "G6 has matching snap/left-shot-forward concessions against STL.",
+        "deployment": "RotoWire projected EV F1 and PP1.",
+        "creation": "Guentzel's contextual finishes include rebound, one-timer and deflection-created goals; PP1 point-shot structure supplies the delivery route.",
+        "ownership": "G8 identifies Guentzel as the credited finisher."
+      },
+      "supporting_creator": {
+        "player": "John Carlson",
+        "player_id": "8474590",
+        "role": "PP1 defenseman / point-shot creator; not substituted for the projected finisher."
+      },
+      "resolution": "ADVANCE_TO_CORE"
+    }
+  ],
+  "g10_core": [
+    {
+      "player": "Andrei Svechnikov",
+      "player_id": "8480830",
+      "team": "CAR",
+      "game_id": "2026020527",
+      "opponent_goalie": "Michael DiPietro"
+    },
+    {
+      "player": "Cutter Gauthier",
+      "player_id": "8483445",
+      "team": "ANA",
+      "game_id": "2026020529",
+      "opponent_goalie": "Sergei Bobrovsky"
+    },
+    {
+      "player": "Jake Guentzel",
+      "player_id": "8477404",
+      "team": "TBL",
+      "game_id": "2026020530",
+      "opponent_goalie": "Jordan Binnington"
+    }
+  ],
+  "core_validation": {
+    "size": 3,
+    "distinct_game_ids": true,
+    "game_ids": [
+      "2026020527",
+      "2026020529",
+      "2026020530"
+    ],
+    "same_game_duplicates": 0,
+    "legacy_labels_used": false,
+    "manual_substitution": false
+  },
+  "grading": {
+    "status": "PENDING_POSTGAME_GRADE",
+    "rule": "Grade each selection only against the official credited goal scorer. Freeze this projected card; no substitutions or post-puck edits.",
+    "note": "This is an isolated projected experiment, not a verified accuracy improvement. It must be graded against the Dec 13 official results."
+  },
+  "limitations": [
+    "The saved G7 gate records were UNKNOWN because the collector did not attach creation annotations already present in contextual_finishes. This record reconnects the available ledger evidence; it does not claim every route has a fully annotated live setup sequence.",
+    "The archived RotoWire roster snapshot contains 174 official identity entries and 83 G1 eligible attackers; do not relabel that as an 80-player-only population.",
+    "No production code, published card, or permanent ledger was changed."
+  ]
+}
