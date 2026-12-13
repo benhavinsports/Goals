@@ -741,7 +741,7 @@ def run(ledger, roster, date):
                         record(4, **identity, decision="PENDING", advanced=False,
                                reason="target-goalie finishing-action/net-entry concessions not documented")
                         issue(4, "target-goalie finishing-mechanism evidence must be collected",
-                              player_id=pid, game_id=gid, goalie_id=goalie)
+                              blocking=False, player_id=pid, game_id=gid, goalie_id=goalie)
                         continue
                     g4_pass = bool(aligned_mechanisms)
                     record(4, **identity, decision="PASS" if g4_pass else "ELIMINATED",
