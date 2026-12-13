@@ -421,7 +421,12 @@ def run(ledger, roster, date):
                 permanent_goalie_profiles.get(target["goalie"], {}), permanent_profiles,
                 saved_scouting, target["goalie"], selected_lane, as_of,
             ) if target else []
-            record(0, target_archetype_receipts=target_style_receipts, game_id=gid, attacking_side=selected_side,
+            record(0, target_archetype_receipts=target_style_receipts,
+                   target_archetype_exact_labels=sorted({r["archetype"] for r in target_style_receipts
+                                                         if r.get("lane_status", "EXACT") == "EXACT" and r.get("archetype")}),
+                   target_archetype_pending=[r for r in target_style_receipts
+                                             if r.get("lane_status") != "EXACT" or not r.get("archetype")],
+                   game_id=gid, attacking_side=selected_side,
                    attacking_sides=[selected_side] if selected_side else [],
                    target_goalie=target["goalie"] if target else None,
                    target_shot_origin_zone=selected_lane,
@@ -536,7 +541,29 @@ def run(ledger, roster, date):
                                 "source": e.get("source"),
                             })
                     research = ledger.get("g2_research_coverage", {}).get("players", {}).get(pid, {})
+                    edge_profile = (ledger.get("skater_edge_profiles") or {}).get(pid) or {}
+                    edge_areas = edge_profile.get("areas") if isinstance(edge_profile.get("areas"), dict) else {}
+                    selected_edge_area = edge_areas.get(selected_lane) if selected_lane else None
+                    edge_profile_status = edge_profile.get("status") or (
+                        "AVAILABLE" if edge_areas else "MISSING_PENDING"
+                    )
+                    edge_profile_receipt = {
+                        "status": edge_profile_status,
+                        "source": edge_profile.get("source"),
+                        "published_at": edge_profile.get("published_at"),
+                        "scope": edge_profile.get("scope"),
+                        "selected_g0_lane": selected_lane,
+                        "selected_lane_own_goal_count": selected_edge_area.get("goals") if selected_edge_area else None,
+                        "positive_goal_origin_areas": {
+                            area: {"goals": row.get("goals"), "sog": row.get("sog")}
+                            for area, row in edge_areas.items()
+                            if isinstance(row, dict) and int(row.get("goals") or 0) > 0
+                        },
+                        "reason": edge_profile.get("reason"),
+                        "verification_source": edge_profile.get("verification_source"),
+                    }
                     archetype = {
+                        "edge_goal_origin_profile": edge_profile_receipt,
                         "credited_goal_ids": [list(goal_id(e)) for e in own],
                         "finishing_actions": own_actions,
                         "net_entry_targets": sorted({signature(e)[1] for e in own if signature(e)[1]}),
@@ -581,11 +608,12 @@ def run(ledger, roster, date):
                     g2_pass = g2_decision == "PASS"
                     record(2, **identity, decision=g2_decision,
                            advanced=g2_pass, shooter_archetype=archetype,
+                           edge_profile_status=edge_profile_status,
                            independent_of_target_goalie=True)
                     if g2_pass:
                         g2_candidates.append((p, own, own_actions))
                     elif g2_decision == "PENDING":
-                        issue(2, "saved shooter archetype is not connected to the target goalie concession profile",
+                        issue(2, "candidate scorer archetype or exact target-goalie concession annotation is unresolved",
                               player_id=pid, game_id=gid, blocking=False)
                 for p, own, own_actions in g2_candidates:
                     pid = p["player_id"]

@@ -513,6 +513,14 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
             permanent_profiles = json.loads(permanent_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             permanent_profiles = {}
+    annotation_path = Path(__file__).resolve().parents[1] / "data" / "scorer-archetype-annotations-2026-12-13.json"
+    if annotation_path.exists():
+        try:
+            annotation_doc = json.loads(annotation_path.read_text(encoding="utf-8"))
+            permanent_profiles["scorer_archetype_annotations"] = annotation_doc.get("annotations", [])
+            permanent_profiles["scorer_archetype_annotations_as_of"] = annotation_doc.get("as_of")
+        except (OSError, json.JSONDecodeError):
+            permanent_profiles["scorer_archetype_annotations"] = []
     saved_hands = {}
     for pid, profile in saved.get("skaters",{}).items():
         hands = [h for h in profile.get("hands",[]) if h.get("hand") in ("L","R") and h.get("source") and h.get("published_at") and instant(h["published_at"]) <= instant(capture["observed_at"])]
@@ -559,9 +567,20 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     ledger["g2_research_coverage"] = g2_coverage
     from unrestricted.g2_edge_research import collect as collect_skater_edge, merge_scouting_events
     ledger["g2_scouting_join"] = merge_scouting_events(ledger, roster)
-    cached_edge = {pid:p["edge"] for pid,p in saved.get("skaters",{}).items() if p.get("edge",{}).get("areas")}
+    cached_edge = {pid:p["edge"] for pid,p in saved.get("skaters",{}).items()
+                   if p.get("edge",{}).get("areas") or
+                   p.get("edge",{}).get("status") == "NO_CURRENT_SEASON_TRACKING_DATA"}
     needed = [p for p in attacking_roster if str(p["player_id"]) not in cached_edge]
     fresh_edge, ledger["skater_edge_coverage"] = collect_skater_edge(needed, capture["date"])
+    # Persist an explicit no-current-season-tracking status after the official
+    # NHL game-log check, so the same absent profile is not fetched repeatedly.
+    roster_by_id = {str(p.get("player_id")): p for p in attacking_roster}
+    for pid, profile in fresh_edge.items():
+        if profile.get("status") == "NO_CURRENT_SEASON_TRACKING_DATA":
+            saved.setdefault("skaters", {}).setdefault(pid, {
+                "player_id": pid,
+                "name": roster_by_id.get(pid, {}).get("player"),
+            })["edge"] = profile
     ledger["skater_edge_profiles"] = {**cached_edge, **fresh_edge}
     ledger["skater_edge_coverage"]["reused"] = len({str(p["player_id"]) for p in attacking_roster} & set(cached_edge))
     ledger["g2_research_coverage"]["skater_edge"] = ledger["skater_edge_coverage"]

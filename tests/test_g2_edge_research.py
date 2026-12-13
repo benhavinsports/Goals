@@ -23,5 +23,29 @@ class G2EdgeResearch(unittest.TestCase):
         self.assertNotIn("p1",profiles)
         self.assertIn("player ID mismatch",receipt["failed"]["p1"])
 
+    def test_edge_404_with_empty_official_game_log_is_explicit_no_tracking_not_zero_goals(self):
+        seen=[]
+        def fetch(url):
+            seen.append(url)
+            if "/edge/" in url:
+                raise RuntimeError("HTTP 404: not found")
+            return {"data":{"gameLog":[]}}
+        profiles, receipt=collect([{"player_id":"8481743"}],"2026-12-13",
+                                  fetch=fetch,observed_at=lambda:"2026-12-13T16:40:00Z")
+        self.assertEqual(profiles["8481743"]["status"],"NO_CURRENT_SEASON_TRACKING_DATA")
+        self.assertEqual(profiles["8481743"]["areas"],{})
+        self.assertIn("8481743",receipt["no_current_season_tracking"])
+        self.assertNotIn("8481743",receipt["failed"])
+        self.assertEqual(len(seen),2)
+
+    def test_edge_404_with_current_season_games_remains_unresolved_failure(self):
+        def fetch(url):
+            if "/edge/" in url:
+                raise RuntimeError("HTTP 404: not found")
+            return {"data":{"gameLog":[{"gameId":"2026020500"}]}}
+        profiles, receipt=collect([{"player_id":"p1"}],"2026-12-11",fetch=fetch)
+        self.assertNotIn("p1",profiles)
+        self.assertIn("p1",receipt["failed"])
+
 if __name__=="__main__":
     unittest.main()

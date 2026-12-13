@@ -13,6 +13,9 @@ class LedgerHandoff(unittest.TestCase):
         self.assertEqual(archetype_decision(["interior_receiver"], target)["decision"], "ELIMINATED")
         self.assertEqual(archetype_decision([], target)["decision"], "PENDING")
         self.assertEqual(archetype_decision(["rebound_finisher"], [])["decision"], "PENDING")
+        self.assertEqual(archetype_decision(["interior_receiver"], [
+            {"lane_status":"PENDING","archetype":"rebound_finisher"}
+        ])["decision"], "PENDING")
 
     def test_saved_tags_and_events_are_dated_and_joined_by_exact_ids(self):
         cutoff = datetime(2026, 12, 12, 12, tzinfo=timezone.utc)
@@ -29,6 +32,18 @@ class LedgerHandoff(unittest.TestCase):
         self.assertEqual(target_archetypes([joined], "l_circle")[0]["archetype"], "rebound_finisher")
         self.assertFalse(target_archetypes([joined], "r_circle"))
         self.assertEqual(profile_labels({"as_of":"2026-12-11", "documented_archetype_labels":["rebound finisher"]}, {"goals":[saved]}, cutoff), ["rebound_finisher"])
+
+    def test_permanent_snake_case_event_ids_join_to_official_goal(self):
+        cutoff = datetime(2026, 12, 13, 16, 50, tzinfo=timezone.utc)
+        goal = {"gameId":"2026020225","eventId":"433","shooterId":"8481581","goalieId":"8482982"}
+        saved = {"game_id":"2026020225","event_id":"433","shooter_id":"8481581","goalie_id":"8482982",
+                 "published_at":"2026-12-13T16:40:00Z","source":"https://www.nhl.com/game",
+                 "shooter_archetype":"rebound_finisher","shooter_archetype_source":"https://www.nhl.com/game",
+                 "edge_area":"outside_l","edge_area_source":"https://www.nhl.com/game"}
+        index = ledgers_by_id({"verified_goal_event_ledger":[saved]}, {}, cutoff)
+        joined, = connect_goal_events([goal], index)
+        self.assertEqual(joined["shooterArchetype"],"rebound_finisher")
+        self.assertEqual(joined["edgeArea"],"outside_l")
 
     def test_conflicting_targets_do_not_create_false_evidence(self):
         g = {"gameId":"g", "eventId":1, "shooterId":123, "goalieId":456}
@@ -73,6 +88,79 @@ class LedgerHandoff(unittest.TestCase):
         self.assertEqual(concession_styles(profile, ledger, {}, "3", "high_slot", as_of), [])
         self.assertEqual(concession_styles(profile, ledger, {}, "2", "crease", as_of), [])
 
+    def test_event_annotation_connects_scorer_profile_and_exact_g0_lane(self):
+        from unrestricted.ledger_handoff import concession_styles
+        as_of = datetime(2026, 12, 13, 16, 50, tzinfo=timezone.utc)
+        profile = {"hand_position_concession_events": [{
+            "gameId":"2026020225","eventId":"433","goalie_id":"8482982",
+            "shooter_id":"8481581","date":"2026-10-31","target_lane":"outside_l",
+            "source":"https://www.nhl.com/scores/htmlreports/20262027/GS020225.HTM"
+        }]}
+        ledger = {
+            "as_of":"2026-12-13T16:40:00Z",
+            "skaters":{"8481581":{"name":"Thomas Harley","documented_archetype_labels":[]}},
+            "scorer_archetype_annotations":[{
+                "gameId":"2026020225","eventId":"433","shooterId":"8481581",
+                "goalieId":"8482982","shooterArchetype":"rebound_finisher",
+                "source":"https://www.edgehalla.com/nhl/goals/replay/2026020225-433-thomas-harley",
+                "published_at":"2026-12-13T16:40:00Z"
+            }]
+        }
+        rows = concession_styles(profile, ledger, {}, "8482982", "outside_l", as_of)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["archetype"],"rebound_finisher")
+        self.assertEqual(rows[0]["lane_status"],"EXACT")
+        self.assertEqual(rows[0]["scorer_profile_receipt"]["name"],"Thomas Harley")
+        self.assertEqual(rows[0]["scorer_profile_receipt"]["profile_link_status"],"LINKED")
+
+    def test_approximate_provider_lane_is_pending_and_cannot_define_target_archetype(self):
+        from unrestricted.ledger_handoff import concession_styles
+        as_of = datetime(2026, 12, 13, 16, 50, tzinfo=timezone.utc)
+        profile = {"hand_position_concession_events":[{
+            "gameId":"2026020339","eventId":"254","goalie_id":"8476412",
+            "shooter_id":"8473986","date":"2026-11-17","edgeArea":"l_circle",
+            "edgeAreaSource":"https://www.nhl.com/news/anaheim-ducks-st-louis-blues-game-recap-november-17-2026",
+            "providerOriginZone":"low_slot","providerOriginApproximate":True,
+            "source":"https://www.nhl.com/news/anaheim-ducks-st-louis-blues-game-recap-november-17-2026"
+        }]}
+        ledger = {"as_of":"2026-12-13T16:40:00Z","skaters":{"8473986":{
+            "name":"Alex Killorn","documented_archetype_labels":["rebound_finisher"]}}}
+        rows = concession_styles(profile,ledger,{},"8476412","low_slot",as_of)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["lane_status"],"PENDING")
+        self.assertEqual(rows[0]["archetype"],"rebound_finisher")
+        self.assertEqual(archetype_decision(["rebound_finisher"],rows)["decision"],"PENDING")
+
+    def test_unannotated_exact_concession_is_visible_pending_not_silently_dropped(self):
+        from unrestricted.ledger_handoff import concession_styles
+        as_of = datetime(2026, 12, 13, 16, 50, tzinfo=timezone.utc)
+        profile = {"hand_position_concession_events":[{
+            "gameId":"2026020299","eventId":"631","goalie_id":"8480022",
+            "shooter_id":"8476479","date":"2026-11-12","target_lane":"r_circle",
+            "source":"https://www.nhl.com/news/montreal-canadiens-boston-bruins-game-recap-november-12-2026"
+        }]}
+        ledger = {"as_of":"2026-12-13T16:40:00Z","skaters":{"8476479":{
+            "name":"Phillip Danault","documented_archetype_labels":[]}}}
+        rows = concession_styles(profile,ledger,{},"8480022","r_circle",as_of)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["lane_status"],"EXACT")
+        self.assertEqual(rows[0]["decision"],"PENDING")
+        self.assertIsNone(rows[0]["archetype"])
+        self.assertEqual(rows[0]["scorer_profile_receipt"]["name"],"Phillip Danault")
+        self.assertEqual(archetype_decision(["interior_receiver"],rows)["decision"],"PENDING")
+
+    def test_previous_season_concessions_do_not_define_current_season_g2(self):
+        from unrestricted.ledger_handoff import concession_styles
+        as_of = datetime(2026, 12, 13, 16, 50, tzinfo=timezone.utc)
+        profile = {"hand_position_concession_events":[{
+            "gameId":"2025020750","eventId":"772","goalie_id":"8475683",
+            "shooter_id":"8482100","date":"2026-01-16","target_lane":"r_point",
+            "source":"https://www.nhl.com/news/florida-panthers-carolina-hurricanes-game-recap-january-16-2026"
+        }]}
+        ledger = {"as_of":"2026-12-13T16:40:00Z","skaters":{"8482100":{
+            "name":"Alexander Nikishin","documented_archetype_labels":["interior_receiver"]}}}
+        self.assertEqual(concession_styles(profile,ledger,{},"8475683","r_point",as_of),[])
+
     def test_zone_snapshot_is_permanent_and_as_of(self):
         from unrestricted.ledger_handoff import saved_goalie_zones
         as_of = datetime(2026, 12, 12, 12, tzinfo=timezone.utc)
@@ -111,5 +199,9 @@ class LedgerHandoff(unittest.TestCase):
         self.assertEqual(rows["p0"], "PASS")
         self.assertEqual(rows["p2"], "ELIMINATED")
         self.assertEqual(rows["p1"], "PENDING")
+        g2_by_id = {p["player_id"]: p for p in out["G2"]["records"]}
+        self.assertEqual(g2_by_id["p2"]["edge_profile_status"], "AVAILABLE")
+        self.assertEqual(g2_by_id["p2"]["shooter_archetype"]["edge_goal_origin_profile"]["selected_lane_own_goal_count"], 4)
+        self.assertEqual(g2_by_id["p0"]["edge_profile_status"], "MISSING_PENDING")
         self.assertEqual(out["G3"]["records"][0]["hand_position_bucket"], "L-F")
         self.assertTrue(out["G3"]["records"][0]["advanced"])

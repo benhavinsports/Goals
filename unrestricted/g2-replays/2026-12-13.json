@@ -1,0 +1,549 @@
+{
+  "date": "2026-12-13",
+  "mode": "projected",
+  "execution_type": "G2_ONLY_FROZEN_INPUT_REPLAY",
+  "as_of": "2026-12-13T17:39:00Z",
+  "input_snapshot_as_of": "2026-12-13T16:01:04Z",
+  "scope": "Re-execute G2 across the four G0-selected attacking teams only. G3 and later gates were not run; no Core was assembled.",
+  "method": {
+    "candidate_pool": "All 83 G0-selected attacking skaters from CAR, NYR, ANA and TBL.",
+    "edge_profiles": "Reuse the 82 existing current-slate NHL EDGE skater profiles. No rebuild or recollection of those 82 profiles.",
+    "decision": "Match each candidate's documented scorer archetype, established independently from their own credited goals, against scorer archetypes annotated on exact current-season G0 target-goalie concession events.",
+    "edge_usage": "Attach the existing EDGE own-goal-origin profile as supporting context. A zero in the selected lane is not an automatic veto.",
+    "missing_evidence": "Unresolved candidate profiles, missing scorer annotations, and approximate/conflicting lane evidence remain PENDING; they are not converted to eliminations.",
+    "season_scope": "Current 2026-27 season for target-goalie concession events."
+  },
+  "games": [
+    {
+      "game_id": "2026020527",
+      "matchup": "BOS @ CAR",
+      "attacking_team": "CAR",
+      "target_goalie": {
+        "player_id": "8480022",
+        "name": "Michael DiPietro",
+        "team": "BOS"
+      },
+      "target_lane": "r_circle",
+      "target_archetypes": [
+        "interior_receiver"
+      ],
+      "exact_concession_events": [
+        {
+          "game_id": "2026020299",
+          "event_id": "631",
+          "scorer": "Phillip Danault",
+          "scorer_id": "8476479",
+          "archetype": "interior_receiver",
+          "source": "https://www.edgehalla.com/nhl/goals/replay/2026020299-631-phillip-danault"
+        },
+        {
+          "game_id": "2026020217",
+          "event_id": "140",
+          "scorer": "Anton Frondell",
+          "scorer_id": "8485391",
+          "archetype": "interior_receiver",
+          "source": "https://www.edgehalla.com/nhl/goals/replay/2026020217-140-anton-frondell"
+        }
+      ],
+      "edge_profile_coverage": {
+        "available": 21,
+        "eligible": 21
+      },
+      "pass": [
+        {
+          "name": "Nikolaj Ehlers",
+          "player_id": "8477940"
+        },
+        {
+          "name": "Taylor Hall",
+          "player_id": "8475791"
+        },
+        {
+          "name": "Jesperi Kotkaniemi",
+          "player_id": "8480829"
+        },
+        {
+          "name": "Jordan Staal",
+          "player_id": "8473533"
+        },
+        {
+          "name": "Logan Stankoven",
+          "player_id": "8482702"
+        },
+        {
+          "name": "Andrei Svechnikov",
+          "player_id": "8480830"
+        },
+        {
+          "name": "Shayne Gostisbehere",
+          "player_id": "8476906"
+        },
+        {
+          "name": "Alexander Nikishin",
+          "player_id": "8482100"
+        },
+        {
+          "name": "Sean Walker",
+          "player_id": "8480336"
+        }
+      ],
+      "eliminated": [
+        {
+          "name": "Sebastian Aho",
+          "player_id": "8478427"
+        },
+        {
+          "name": "Jackson Blake",
+          "player_id": "8482809"
+        },
+        {
+          "name": "Mark Jankowski",
+          "player_id": "8476873"
+        },
+        {
+          "name": "Seth Jarvis",
+          "player_id": "8482093"
+        },
+        {
+          "name": "Jordan Martinook",
+          "player_id": "8476921"
+        },
+        {
+          "name": "K'Andre Miller",
+          "player_id": "8480817"
+        }
+      ],
+      "pending": [
+        {
+          "name": "William Carrier",
+          "player_id": "8477478"
+        },
+        {
+          "name": "Nicolas Deslauriers",
+          "player_id": "8475235"
+        },
+        {
+          "name": "Eric Robinson",
+          "player_id": "8480762"
+        },
+        {
+          "name": "Jalen Chatfield",
+          "player_id": "8478970"
+        },
+        {
+          "name": "Jaccob Slavin",
+          "player_id": "8476958"
+        },
+        {
+          "name": "Juuso Välimäki",
+          "player_id": "8479976"
+        }
+      ]
+    },
+    {
+      "game_id": "2026020528",
+      "matchup": "CBJ @ NYR",
+      "attacking_team": "NYR",
+      "target_goalie": {
+        "player_id": "8482982",
+        "name": "Jet Greaves",
+        "team": "CBJ"
+      },
+      "target_lane": "outside_l",
+      "target_archetypes": [
+        "interior_receiver",
+        "rebound_finisher"
+      ],
+      "exact_concession_events": [
+        {
+          "game_id": "2026020407",
+          "event_id": "800",
+          "scorer": "Alex DeBrincat",
+          "scorer_id": "8479337",
+          "archetype": "interior_receiver",
+          "source": "https://www.edgehalla.com/nhl/goals/replay/2026020407-800-alex-debrincat"
+        },
+        {
+          "game_id": "2026020225",
+          "event_id": "433",
+          "scorer": "Thomas Harley",
+          "scorer_id": "8481581",
+          "archetype": "rebound_finisher",
+          "source": "https://www.edgehalla.com/nhl/goals/replay/2026020225-433-thomas-harley"
+        },
+        {
+          "game_id": "2026020027",
+          "event_id": "458",
+          "scorer": "Nick Schmaltz",
+          "scorer_id": "8477951",
+          "archetype": "interior_receiver",
+          "source": "https://www.nhl.com/news/utah-mammoth-columbus-blue-jackets-game-recap-october-3-2026"
+        }
+      ],
+      "edge_profile_coverage": {
+        "available": 21,
+        "eligible": 22
+      },
+      "missing_edge_profile": {
+        "player": "Marc Del Gaizo",
+        "player_id": "8481743",
+        "status": "PENDING_NO_CURRENT_SEASON_NHL_EDGE_PROFILE",
+        "reason": "The EDGE endpoint returned 404. The 2026-27 NHL stats sheet shows no NHL games played; do not substitute prior-season or AHL data.",
+        "verification_sources": [
+          "https://www.nhl.com/scores/htmlreports/20262027/GS020530.HTM",
+          "https://edgeup.gg/nhl/players/marc-del-gaizo-8481743"
+        ]
+      },
+      "pass": [
+        {
+          "name": "Will Cuylle",
+          "player_id": "8482157"
+        },
+        {
+          "name": "J.T. Miller",
+          "player_id": "8476468"
+        },
+        {
+          "name": "Taylor Raddysh",
+          "player_id": "8479390"
+        },
+        {
+          "name": "Max Sasson",
+          "player_id": "8484136"
+        },
+        {
+          "name": "Mika Zibanejad",
+          "player_id": "8476459"
+        }
+      ],
+      "eliminated": [
+        {
+          "name": "Glenn Gawdin",
+          "player_id": "8478446"
+        },
+        {
+          "name": "Tye Kartye",
+          "player_id": "8481789"
+        },
+        {
+          "name": "Vladislav Gavrikov",
+          "player_id": "8478882"
+        },
+        {
+          "name": "Scott Morrow",
+          "player_id": "8482666"
+        }
+      ],
+      "pending": [
+        {
+          "name": "Anton Blidh",
+          "player_id": "8477320"
+        },
+        {
+          "name": "Jaroslav Chmelar",
+          "player_id": "8482877"
+        },
+        {
+          "name": "Noah Laba",
+          "player_id": "8483690"
+        },
+        {
+          "name": "Alexis Lafrenière",
+          "player_id": "8482109"
+        },
+        {
+          "name": "Ryan McLeod",
+          "player_id": "8480802"
+        },
+        {
+          "name": "Matt Rempe",
+          "player_id": "8482460"
+        },
+        {
+          "name": "Vladimir Tarasenko",
+          "player_id": "8475765"
+        },
+        {
+          "name": "Marc Del Gaizo",
+          "player_id": "8481743"
+        },
+        {
+          "name": "Sean Durzi",
+          "player_id": "8480434"
+        },
+        {
+          "name": "Adam Fox",
+          "player_id": "8479323"
+        },
+        {
+          "name": "Marcus Pettersson",
+          "player_id": "8477969"
+        },
+        {
+          "name": "Matthew Robertson",
+          "player_id": "8481525"
+        },
+        {
+          "name": "Alberts Smits",
+          "player_id": "8485957"
+        }
+      ]
+    },
+    {
+      "game_id": "2026020529",
+      "matchup": "ANA @ TOR",
+      "attacking_team": "ANA",
+      "target_goalie": {
+        "player_id": "8475683",
+        "name": "Sergei Bobrovsky",
+        "team": "TOR"
+      },
+      "target_lane": "r_point",
+      "target_archetypes": [
+        "net_front_redirector"
+      ],
+      "exact_concession_events": [
+        {
+          "game_id": "2026020338",
+          "event_id": "907",
+          "scorer": "Tyler Bertuzzi",
+          "scorer_id": "8477479",
+          "archetype": "net_front_redirector",
+          "source": "https://www.nhl.com/news/toronto-maple-leafs-chicago-blackhawks-game-recap-november-17-2026"
+        }
+      ],
+      "edge_profile_coverage": {
+        "available": 20,
+        "eligible": 20
+      },
+      "pass": [
+        {
+          "name": "Cutter Gauthier",
+          "player_id": "8483445"
+        },
+        {
+          "name": "Ian Moore",
+          "player_id": "8482178"
+        }
+      ],
+      "eliminated": [
+        {
+          "name": "Leo Carlsson",
+          "player_id": "8484153"
+        },
+        {
+          "name": "Mikael Granlund",
+          "player_id": "8475798"
+        },
+        {
+          "name": "A.J. Greer",
+          "player_id": "8478421"
+        },
+        {
+          "name": "Alex Killorn",
+          "player_id": "8473986"
+        },
+        {
+          "name": "Nikita Nesterenko",
+          "player_id": "8481754"
+        },
+        {
+          "name": "Ryan Poehling",
+          "player_id": "8480068"
+        },
+        {
+          "name": "Beckett Sennecke",
+          "player_id": "8484762"
+        },
+        {
+          "name": "Drew Helleson",
+          "player_id": "8481563"
+        },
+        {
+          "name": "Jackson LaCombe",
+          "player_id": "8481605"
+        },
+        {
+          "name": "Pavel Mintyukov",
+          "player_id": "8483490"
+        }
+      ],
+      "pending": [
+        {
+          "name": "Judd Caulfield",
+          "player_id": "8481538"
+        },
+        {
+          "name": "Sam Colangelo",
+          "player_id": "8482118"
+        },
+        {
+          "name": "Jeff Malott",
+          "player_id": "8482408"
+        },
+        {
+          "name": "Frank Vatrano",
+          "player_id": "8478366"
+        },
+        {
+          "name": "Anton Wahlberg",
+          "player_id": "8484238"
+        },
+        {
+          "name": "Tyson Hinds",
+          "player_id": "8482731"
+        },
+        {
+          "name": "Tristan Luneau",
+          "player_id": "8483482"
+        },
+        {
+          "name": "Stian Solberg",
+          "player_id": "8484859"
+        }
+      ]
+    },
+    {
+      "game_id": "2026020530",
+      "matchup": "TBL @ STL",
+      "attacking_team": "TBL",
+      "target_goalie": {
+        "player_id": "8476412",
+        "name": "Jordan Binnington",
+        "team": "STL"
+      },
+      "target_lane": "low_slot",
+      "target_archetypes": [],
+      "exact_concession_events": [],
+      "pending_concession_events": [
+        {
+          "game_id": "2026020339",
+          "event_id": "254",
+          "scorer": "Alex Killorn",
+          "scorer_id": "8473986",
+          "exact_recap_lane": "l_circle",
+          "provider_origin_zone": "low_slot",
+          "provider_origin_approximate": true,
+          "scorer_profile_labels": [
+            "puck_carrying_middle_lane_finisher",
+            "rebound_finisher"
+          ],
+          "reason": "Approximate provider zone conflicts with the separately recorded exact lane."
+        },
+        {
+          "game_id": "2026020339",
+          "event_id": "1026",
+          "scorer": "Mikael Granlund",
+          "scorer_id": "8475798",
+          "exact_recap_lane": "l_circle",
+          "provider_origin_zone": "low_slot",
+          "provider_origin_approximate": true,
+          "scorer_profile_labels": [
+            "interior_receiver",
+            "puck_carrying_middle_lane_finisher"
+          ],
+          "reason": "Approximate provider zone conflicts with the separately recorded exact lane."
+        }
+      ],
+      "edge_profile_coverage": {
+        "available": 20,
+        "eligible": 20
+      },
+      "pass": [],
+      "eliminated": [],
+      "pending": [
+        {
+          "name": "Zemgus Girgensons",
+          "player_id": "8476878"
+        },
+        {
+          "name": "Gage Goncalves",
+          "player_id": "8482201"
+        },
+        {
+          "name": "Yanni Gourde",
+          "player_id": "8476826"
+        },
+        {
+          "name": "Jake Guentzel",
+          "player_id": "8477404"
+        },
+        {
+          "name": "Jansen Harkins",
+          "player_id": "8478424"
+        },
+        {
+          "name": "Dominic James",
+          "player_id": "8483752"
+        },
+        {
+          "name": "Lucas Mercuri",
+          "player_id": "8482518"
+        },
+        {
+          "name": "Ilya Mikheyev",
+          "player_id": "8481624"
+        },
+        {
+          "name": "Jakob Pelletier",
+          "player_id": "8481592"
+        },
+        {
+          "name": "Brayden Point",
+          "player_id": "8478010"
+        },
+        {
+          "name": "Scott Sabourin",
+          "player_id": "8477149"
+        },
+        {
+          "name": "Jeffrey Viel",
+          "player_id": "8479705"
+        },
+        {
+          "name": "John Carlson",
+          "player_id": "8474590"
+        },
+        {
+          "name": "Erik Cernak",
+          "player_id": "8478416"
+        },
+        {
+          "name": "Max Crozier",
+          "player_id": "8481719"
+        },
+        {
+          "name": "Charle-Edouard D'Astous",
+          "player_id": "8480426"
+        },
+        {
+          "name": "Victor Hedman",
+          "player_id": "8475167"
+        },
+        {
+          "name": "Emil Lilleberg",
+          "player_id": "8482929"
+        },
+        {
+          "name": "Ryan McDonagh",
+          "player_id": "8474151"
+        },
+        {
+          "name": "J.J. Moser",
+          "player_id": "8482655"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "eligible_players": 83,
+    "existing_edge_profiles_reused": 82,
+    "edge_profiles_missing": 1,
+    "pass": 16,
+    "eliminated": 20,
+    "pending": 47
+  },
+  "result": "G2_ONLY_REPLAY_COMPLETE",
+  "next_gate": "NOT_RUN",
+  "core_assembled": false
+}
