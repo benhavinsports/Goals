@@ -371,7 +371,7 @@ def evidence_from_source_snapshot(snapshot, capture, mode):
 
 
 def derive_projected_route_inputs(ledger, roster):
-    """Project historical scorer/assist roles only onto a sourced current line unit.
+    """Project historical scorer roles only onto a sourced current line unit.
 
     This is candidate evidence, not confirmation of tonight's finisher. A route
     exists only when an official credited goal has a dated recap annotation and
@@ -449,25 +449,6 @@ def derive_projected_route_inputs(ledger, roster):
                     if published>as_of or (not ledger.get("whole_slate") and published>=start):
                         continue
                     add_role(gid,team,unit,pid,"finisher",unit_source,unit_at,goal_ref,annotation_source)
-                    setup_ids=[]
-                    for assist_id in (goal.get("assist1PlayerId"),goal.get("assist2PlayerId")):
-                        if not assist_id:
-                            continue
-                        for assist in current.get((gid,str(assist_id)),[]):
-                            assist_units=assist.get("projected_units") or ([assist.get("projected_unit")] if assist.get("projected_unit") else [])
-                            if str(assist.get("team"))==team and unit in [str(x) for x in assist_units]:
-                                assist_source=(
-                                    (assist.get("unit_source_by_unit") or {}).get(unit)
-                                    or assist.get("unit_source") or assist.get("source")
-                                )
-                                assist_at=(
-                                    (assist.get("unit_published_at_by_unit") or {}).get(unit)
-                                    or assist.get("unit_published_at") or assist.get("published_at")
-                                )
-                                add_role(gid,team,unit,assist_id,"setup",
-                                         assist_source,assist_at,
-                                         goal_ref,annotation_source)
-                                setup_ids.append(str(assist_id))
                     key=(gid,team,pid,goal_ref["gameId"],goal_ref["eventId"],unit)
                     if key in opportunity_keys:
                         continue
@@ -486,8 +467,6 @@ def derive_projected_route_inputs(ledger, roster):
                         "deployment_source":unit_source,
                         "historical_goal_reference":goal_ref,
                         "historical_goalie_id":str(goal.get("goalieId") or ""),
-                        "setup_role":"setup" if setup_ids else None,
-                        "setup_player_ids":sorted(set(setup_ids)),
                         "unit_kind":"PP" if unit.startswith("PP:") else "EV",
                         "role_projection_method":"HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT",
                         "not_current_role_confirmation":True,

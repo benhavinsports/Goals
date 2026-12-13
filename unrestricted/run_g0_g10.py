@@ -18,7 +18,7 @@ except ImportError:
     from ledger_handoff import connect_goal_events, ledgers_by_id
 
 GATES = ("Target selection", "Eligible population", "Shooter archetype", "Handedness",
-         "Finishing mechanism", "Deployment", "Defensive interaction", "Puck creation",
+         "Finishing mechanism", "Deployment", "Defensive interaction", "Shooter-owned creation (non-blocking)",
          "Finishing ownership", "Collective resolution", "Core assembly")
 
 
@@ -67,35 +67,15 @@ def signature(goal):
     return (action, route_value(goal, "goalieTarget"))
 
 
-def credited_assist_ids(goal):
-    return {eid(goal.get(field)) for field in ("assist1PlayerId", "assist2PlayerId")} - {
-        "", eid(goal.get("shooterId"))
-    } if goal else set()
-
-
-def credited_creation_goal(route, player_id, goal):
-    """Match historical creation without projecting an old assister onto today's unit."""
-    if not goal or signature(goal)[0] != route_value(route["play"], "action"):
-        return False
-    credited = credited_assist_ids(goal)
-    if route.get("candidate_role") == "setup":
-        return player_id in credited and player_id in {
-            eid(i) for i in route.get("setup_player_ids", [])
-        }
-    goal_ref = route["play"].get("historical_goal_reference") or {}
-    return (
-        route.get("candidate_role") == "finisher"
-        and eid(goal.get("shooterId")) == player_id
-        and eid(goal_ref.get("scorerId")) in {"", player_id}
-        and bool(credited)
-    )
-
-
 def valid_goals(ledger, as_of, date):
     """Credit and timestamps are validated independently of role projections."""
     valid = {}
     contradictory = set()
-    for goal in ledger.get("historicalOfficialPbpEvents", []):
+    for raw_goal in ledger.get("historicalOfficialPbpEvents", []):
+        # A feed correction to a helper's credit is not a conflicting finish.
+        goal = {k: v for k, v in raw_goal.items() if k not in {
+            "assist1PlayerId", "assist2PlayerId", "assistIds", "creatorIds",
+        }}
         key = (eid(goal.get("gameId")), eid(goal.get("eventId")))
         if (goal.get("type") != "goal" or goal.get("credited") is not True
                 or not all(key) or not eid(goal.get("shooterId"))
@@ -161,7 +141,6 @@ def evidence_axes(route):
     own_goals = route["scorer_goals"]
     goalie_goals = route["goalie_goals"]
     defense_goals = route["defense_goals"]
-    setup_ids = set(route["setup_player_ids"])
 
     def witness(axis, goals):
         ids = sorted({goal_id(e) for e in goals})
@@ -178,13 +157,6 @@ def evidence_axes(route):
         if route["creation"] and route["origin"]
         and route_value(e, "delivery") == route["creation"]
         and route_value(e, "opportunityOrigin") == route["origin"]])
-    if setup_ids:
-        def credited_creators(e):
-            source_roles = e.get("creatorIds", [])
-            ids = (source_roles if isinstance(source_roles, list) else [])
-            return {eid(x) for x in (*ids, e.get("assist1PlayerId"), e.get("assist2PlayerId"))}
-        witness("current_creator_credited_on_same_finish", [
-            e for e in route["creation_goals"] if credited_creators(e) & setup_ids])
     zone_alignment = scorer_goal_zone_alignment(route)
     for zone in zone_alignment["matched_goal_zones"]:
         axes[f"scorer_goal_zone_match:{zone}"] = True
@@ -467,7 +439,6 @@ def run(ledger, roster, date):
                 projections = current_routes(filtered, eligible, date)
                 conceded = [e for e in goal_events if eid(e.get("goalieId")) == goalie]
                 defense = [e for e in goal_events if eid(e.get("againstTeamId")) == opponent]
-                event_by_id = {goal_id(e): e for e in goal_events}
 
                 def sourced_goal_hand(event):
                     raw = str(event.get("shooterHandedness") or "").strip().lower()
@@ -808,59 +779,36 @@ def run(ledger, roster, date):
                     if not g6_pass:
                         continue
 
-                    # G7 — trace the exact setup-to-finisher event. A credited
-                    # assist is evidence of creation, not a current-teammate requirement;
-                    # self-created/rebound routes require their own event receipt.
+                    # G7 documents shooter-owned creation on the same goal.
+                    # Unknown creation never vetoes a supported finishing route.
                     creation_routes = []
                     for route, defense_fit in defense_routes:
+                        if route.get("candidate_role") != "finisher":
+                            continue
                         play = route["play"]
                         goal_ref = play.get("historical_goal_reference") or {}
-                        goal_ref_key = (eid(goal_ref.get("gameId")), eid(goal_ref.get("eventId")))
-                        goal_event = event_by_id.get(goal_ref_key)
-                        candidate_role = route.get("candidate_role")
-                        creation = route_value(play, "creation")
-                        origin = route_value(play, "opportunity_origin")
-                        if candidate_role == "setup":
-                            creation_fit = [goal_event] if credited_creation_goal(route, pid, goal_event) else []
-                        else:
-                            # Creation belongs to the aligned scoring route, not
-                            # to whether a particular historical assister is on
-                            # today's unit. G5 already owns current deployment.
-                            creation_fit = [
-                                e for e in own
-                                if (not all(goal_ref_key) or goal_id(e) == goal_ref_key)
-                                and (
-                                    (creation and route_value(e, "delivery") == creation)
-                                    or (origin and route_value(e, "opportunityOrigin") == origin
-                                        and creation in {"self_created", "self_recovery", "own_rebound"})
-                                    or e.get("selfCreated") is True
-                                )
-                            ]
-                            if (credited_creation_goal(route, pid, goal_event)
-                                    and goal_event not in creation_fit):
-                                creation_fit.append(goal_event)
-                        if creation_fit:
-                            creation_routes.append((route, defense_fit, creation_fit))
+                        key = (eid(goal_ref.get("gameId")), eid(goal_ref.get("eventId")))
+                        action = route_value(play, "action")
+                        own_creation = [
+                            e for e in own if signature(e)[0] == action
+                            and (not all(key) or goal_id(e) == key)
+                            and (e.get("selfCreated") is True
+                                 or route_value(e, "delivery") in {"self_created", "self_recovery", "own_rebound"}
+                                 or route_value(e, "opportunityOrigin") in {"self_created", "self_recovery", "own_rebound"})
+                        ]
+                        creation_routes.append((route, defense_fit, own_creation))
                     g7_pass = bool(creation_routes)
                     record(7, **identity, decision="PASS" if g7_pass else "ELIMINATED",
                            advanced=g7_pass, entering_routes=len(defense_routes),
                            advancing_routes=len(creation_routes),
                            creation=[{
-                               "candidate_role": route.get("candidate_role"),
-                               "creation": route_value(route["play"], "creation"),
-                               "setup_status": route.get("setup_status"),
-                               "setup_player_ids": route.get("setup_player_ids", []),
-                               "historical_credited_assists": [
-                                   {"goal_event_id": list(goal_id(e)), "player_ids": sorted(credited_assist_ids(e))}
-                                   for e in creation_fit if credited_assist_ids(e)
-                               ],
-                               "goal_event_ids": [list(goal_id(e)) for e in creation_fit],
-                           } for route, _, creation_fit in creation_routes])
+                               "status": "SUPPORTED" if own_creation else "UNKNOWN",
+                               "goal_event_ids": [list(goal_id(e)) for e in own_creation],
+                           } for _, _, own_creation in creation_routes])
                     if not g7_pass:
                         continue
 
-                    # G8 — credited finisher ownership. Setup/assist-only candidates
-                    # can pass G7's creation chain but are eliminated here.
+                    # G8 — credited finisher ownership.
                     finishing_routes = []
                     g8_rows = []
                     for route, defense_fit, creation_fit in creation_routes:

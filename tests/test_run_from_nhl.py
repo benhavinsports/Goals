@@ -35,20 +35,15 @@ class JoinTest(unittest.TestCase):
         self.assertEqual(p11["candidate_role"], "finisher")
         self.assertEqual(p11["status"], "projected_candidate")
         self.assertEqual(p11["finishing_player_ids"], ["11"])
-        self.assertEqual(p11["setup_player_ids"], ["12"])
+        self.assertEqual(p11["setup_player_ids"], [])
 
         p12_routes = routes[("33", "MTL", "12")]
         by_event = {r["play"]["historical_goal_reference"]["eventId"]: r for r in p12_routes}
-        self.assertEqual(set(by_event), {"8", "9"})
-        self.assertEqual(by_event["8"]["candidate_role"], "setup")
-        self.assertEqual(by_event["8"]["setup_player_ids"], ["12"])
+        self.assertEqual(set(by_event), {"9"})
+        self.assertNotIn(("33", "MTL", "13"), routes)
         self.assertEqual(by_event["9"]["candidate_role"], "finisher")
         self.assertEqual(by_event["9"]["finishing_player_ids"], ["12"])
 
-        p13, = routes[("33", "MTL", "13")]
-        self.assertEqual(p13["play"]["historical_goal_reference"]["eventId"], "9")
-        self.assertEqual(p13["candidate_role"], "setup")
-        self.assertEqual(p13["finishing_player_ids"], ["12"])
 
     def test_no_roster_or_route_is_fabricated(self):
         ledger, roster = build_ledger(CAP, {}, "projected")
@@ -191,8 +186,7 @@ class JoinTest(unittest.TestCase):
         self.assertEqual({p["unit"] for p in plays},{"EV:F1","PP:PP1"})
         self.assertTrue(all(p["not_current_role_confirmation"] for p in plays))
         self.assertEqual({(r["player_id"],r["role"],r["unit"]) for r in roles},
-                         {("11","finisher","EV:F1"),("13","setup","EV:F1"),
-                          ("11","finisher","PP:PP1"),("13","setup","PP:PP1")})
+                         {("11","finisher","EV:F1"),("11","finisher","PP:PP1")})
         ledger["opportunities"]=plays
         ledger["deployments"]=roles
         routes=current_routes(ledger,roster,DATE)

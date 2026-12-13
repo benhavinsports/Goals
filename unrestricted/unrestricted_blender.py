@@ -82,7 +82,6 @@ def current_routes(ledger, roster, slate_date):
             if role.get("date") == slate_date and role.get("source") and observed and observed <= as_of:
                 occupants[role.get("role")].add(pid)
         finishers = occupants[play["finishing_role"]]
-        setup = occupants.get(play.get("setup_role"), set())
         historical_projection = (
             play.get("role_projection_method")
             == "HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT"
@@ -94,18 +93,8 @@ def current_routes(ledger, roster, slate_date):
             goal = play.get("historical_goal_reference") or {}
             credited_finisher = str(goal.get("scorerId") or "")
             finishers = finishers & {credited_finisher} if credited_finisher else set()
-            setup = setup & {str(p) for p in (play.get("setup_player_ids") or [])}
-        # Preserve both current finishers and credited setup players through G7.
-        # G8, not deployment or creation, makes the final finisher/assister decision.
-        for pid in sorted(finishers | setup):
-            is_finisher = pid in finishers
-            setup_ids = sorted(setup if not is_finisher else setup - {pid})
-            setup_status = (
-                "setup_identified" if setup_ids else "setup_unresolved"
-            ) if play.get("setup_role") else "not_required"
-            if not is_finisher:
-                status = "setup_candidate"
-            elif len(finishers) > 1:
+        for pid in sorted(finishers):
+            if len(finishers) > 1:
                 status = "shared_finishing_role"
             elif historical_projection:
                 status = "projected_candidate"
@@ -113,9 +102,9 @@ def current_routes(ledger, roster, slate_date):
                 status = "recipient_identified"
             result[(str(play["game_id"]), str(play["team"]), pid)].append({
                 "play": play, "status": status,
-                "candidate_role": "finisher" if is_finisher else "setup",
-                "setup_status": setup_status,
-                "setup_player_ids": setup_ids,
+                "candidate_role": "finisher",
+                "setup_status": "not_used",
+                "setup_player_ids": [],
                 "finishing_player_ids": sorted(finishers)})
     return result
 

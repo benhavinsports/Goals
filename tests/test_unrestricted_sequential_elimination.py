@@ -367,14 +367,11 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(len(trace["G3"]["records"]), 7)
         self.assertEqual(len(trace["G4"]["records"]), 6)  # p1 failed handedness
         self.assertEqual(len(trace["G5"]["records"]), 5)  # p2 failed mechanism
-        self.assertEqual(len(trace["G6"]["records"]), 4)  # p3 had no deployment
-        self.assertEqual(len(trace["G7"]["records"]), 4)  # p4's different origin does not matter
-        self.assertEqual(len(trace["G8"]["records"]), 3)  # p5 had no creation chain
-        self.assertEqual([r["player_id"] for r in result["evaluated"]], ["p0", "p4"])
-        self.assertEqual(result["gate_progression"]["G8"]["eliminated"], 1)
-        g8 = next(r for r in trace["G8"]["records"] if r["player_id"] == "p6")
-        self.assertEqual(g8["ownership"][0]["decision"], "ELIMINATED")
-        self.assertEqual(g8["ownership"][0]["candidate_role"], "setup")
+        self.assertEqual(len(trace["G6"]["records"]), 3)  # p3 had no deployment; p6 was setup-only
+        self.assertEqual(len(trace["G7"]["records"]), 3)  # p4's different origin does not matter
+        self.assertEqual(len(trace["G8"]["records"]), 3)
+        self.assertEqual([r["player_id"] for r in result["evaluated"]], ["p0", "p4", "p5"])
+        self.assertFalse(any(r["player_id"] == "p6" for r in trace["G8"]["records"]))
 
     def test_g6_uses_defense_archetype_and_hand_not_origin_goalie_or_target(self):
         ledger, roster = fixture()
@@ -383,7 +380,7 @@ class SequentialEliminationTests(unittest.TestCase):
             plan.pop("defensive_breakdown", None)
         result = run(ledger, roster, DAY)
         rows = result["gate_trace"]["G6"]["records"]
-        self.assertEqual(len(rows), 4)
+        self.assertEqual(len(rows), 3)
         for row in rows:
             self.assertEqual(row["decision"], "PASS")
             self.assertEqual(row["defensive_support"][0]["goal_event_ids"], [["team-defense", "1"]])
@@ -396,19 +393,20 @@ class SequentialEliminationTests(unittest.TestCase):
             event["shooterHandedness"] = value
             result = run(ledger, roster, DAY)
             rows = result["gate_trace"]["G6"]["records"]
-            self.assertEqual(len(rows), 4)
+            self.assertEqual(len(rows), 3)
             self.assertTrue(all(r["decision"] == expected and not r["advanced"] for r in rows))
             self.assertFalse(result["gate_trace"]["G7"]["records"])
 
-    def test_g7_does_not_require_historical_assister_on_current_unit(self):
+    def test_assist_metadata_cannot_change_the_selection_run(self):
         ledger, roster = fixture()
-        event = next(e for e in ledger["historicalOfficialPbpEvents"]
-                     if e["gameId"] == "own-p0")
-        event["assist1PlayerId"] = "former-teammate"
+        baseline = run(ledger, roster, DAY)
+        for event in ledger["historicalOfficialPbpEvents"]:
+            event["assist1PlayerId"] = "former-teammate"
+            event["assist2PlayerId"] = "p6"
+            event["creatorIds"] = ["p6"]
         result = run(ledger, roster, DAY)
-        row = next(r for r in result["gate_trace"]["G7"]["records"]
-                   if r["player_id"] == "p0")
-        self.assertEqual(row["decision"], "PASS")
+        self.assertEqual(result["gate_trace"], baseline["gate_trace"])
+        self.assertEqual(result["core"], baseline["core"])
 
     def test_g2_uses_existing_ledger_tag_not_a_new_archetype_guess(self):
         ledger, roster = fixture()

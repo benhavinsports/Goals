@@ -91,15 +91,11 @@ GATE_SPECS = (
               SourceSpec("g6_moneypuck_defense_events", "MoneyPuck event-level shot data",
                          "https://peter-tanner.com/moneypuck/downloads/shots_{season_start}.zip",
                          "Independent event context for defensive interaction"))),
-    GateSpec("G7", "Puck creation and setup-to-finisher chain",
-             ("goal_event_id", "finisher_id", "assist1_player_id", "assist2_player_id",
-              "delivery", "origin"),
-             (SourceSpec("g7_espn_game_report", "ESPN NHL game report",
-                         "https://www.espn.com/nhl/recap/_/gameId/{game_id}",
-                         "Independent narrative of creation and finishing sequence"),
-              SourceSpec("g7_nhl_play_by_play_assists", "NHL official play-by-play",
+    GateSpec("G7", "Shooter-owned creation (non-blocking)",
+             ("goal_event_id", "finisher_id", "origin"),
+             (SourceSpec("g7_nhl_goal_events", "NHL official play-by-play",
                          NHL + "/gamecenter/{game_id}/play-by-play",
-                         "Official credited assists joined to the same goal event"))),
+                         "Credited goal events; shooter-owned creation only"),)),
     GateSpec("G8", "Finishing ownership and shared/independent recipients",
              ("game_id", "player_id", "goal_event_id", "scorer_role", "shared_finisher_ids"),
              (SourceSpec("g8_nhl_boxscore", "NHL official game boxscore",
@@ -107,7 +103,7 @@ GATE_SPECS = (
                          "Dressed-player and credited scoring ownership"),
               SourceSpec("g8_nhl_player_scoring_log", "NHL player scoring log",
                          NHL + "/player/{player_id}/game-log/{season}/2",
-                         "Independent player-level goal/assist credit history"))),
+                         "Independent player-level goal credit history"))),
 )
 
 SPEC_BY_GATE = {spec.gate_id: spec for spec in GATE_SPECS}
