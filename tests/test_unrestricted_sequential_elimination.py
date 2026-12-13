@@ -163,6 +163,12 @@ class SequentialEliminationTests(unittest.TestCase):
         ledger["historicalOfficialPbpEvents"].append(
             goal("goalie-ag", 4, "right-finisher", "AG", hand="right",
                  action=None, target=None))
+        for event in ledger["historicalOfficialPbpEvents"]:
+            if event.get("gameId") == "goalie-ag":
+                event["shot_origin_xy"] = [72, 10]
+            if event.get("shooterId") in {"p0", "p4", "p5"}:
+                event["goalieTarget"] = "low_glove"
+                event["shot_origin_xy"] = [70, 10]
         out = run(ledger, roster, DAY)
         p1_g3, = [r for r in out["gate_trace"]["G3"]["records"]
                   if r["player_id"] == "p1"]
