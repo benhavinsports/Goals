@@ -67,6 +67,30 @@ def signature(goal):
     return (action, route_value(goal, "goalieTarget"))
 
 
+def credited_assist_ids(goal):
+    return {eid(goal.get(field)) for field in ("assist1PlayerId", "assist2PlayerId")} - {
+        "", eid(goal.get("shooterId"))
+    } if goal else set()
+
+
+def credited_creation_goal(route, player_id, goal):
+    """Match historical creation without projecting an old assister onto today's unit."""
+    if not goal or signature(goal)[0] != route_value(route["play"], "action"):
+        return False
+    credited = credited_assist_ids(goal)
+    if route.get("candidate_role") == "setup":
+        return player_id in credited and player_id in {
+            eid(i) for i in route.get("setup_player_ids", [])
+        }
+    goal_ref = route["play"].get("historical_goal_reference") or {}
+    return (
+        route.get("candidate_role") == "finisher"
+        and eid(goal.get("shooterId")) == player_id
+        and eid(goal_ref.get("scorerId")) in {"", player_id}
+        and bool(credited)
+    )
+
+
 def valid_goals(ledger, as_of, date):
     """Credit and timestamps are validated independently of role projections."""
     valid = {}
@@ -790,19 +814,14 @@ def run(ledger, roster, date):
                     creation_routes = []
                     for route, defense_fit in defense_routes:
                         play = route["play"]
-                        setup_ids = {eid(x) for x in route.get("setup_player_ids", [])}
                         goal_ref = play.get("historical_goal_reference") or {}
                         goal_ref_key = (eid(goal_ref.get("gameId")), eid(goal_ref.get("eventId")))
                         goal_event = event_by_id.get(goal_ref_key)
-                        assists = {
-                            eid(goal_event.get("assist1PlayerId")),
-                            eid(goal_event.get("assist2PlayerId")),
-                        } if goal_event else set()
                         candidate_role = route.get("candidate_role")
                         creation = route_value(play, "creation")
                         origin = route_value(play, "opportunity_origin")
                         if candidate_role == "setup":
-                            creation_fit = ([goal_event] if goal_event and pid in setup_ids and pid in assists else [])
+                            creation_fit = [goal_event] if credited_creation_goal(route, pid, goal_event) else []
                         else:
                             # Creation belongs to the aligned scoring route, not
                             # to whether a particular historical assister is on
@@ -817,9 +836,8 @@ def run(ledger, roster, date):
                                     or e.get("selfCreated") is True
                                 )
                             ]
-                            if (goal_event and eid(goal_event.get("shooterId")) == pid
-                                    and (setup_ids or play.get("setup_role"))
-                                    and any(assists) and goal_event not in creation_fit):
+                            if (credited_creation_goal(route, pid, goal_event)
+                                    and goal_event not in creation_fit):
                                 creation_fit.append(goal_event)
                         if creation_fit:
                             creation_routes.append((route, defense_fit, creation_fit))
@@ -832,6 +850,10 @@ def run(ledger, roster, date):
                                "creation": route_value(route["play"], "creation"),
                                "setup_status": route.get("setup_status"),
                                "setup_player_ids": route.get("setup_player_ids", []),
+                               "historical_credited_assists": [
+                                   {"goal_event_id": list(goal_id(e)), "player_ids": sorted(credited_assist_ids(e))}
+                                   for e in creation_fit if credited_assist_ids(e)
+                               ],
                                "goal_event_ids": [list(goal_id(e)) for e in creation_fit],
                            } for route, _, creation_fit in creation_routes])
                     if not g7_pass:

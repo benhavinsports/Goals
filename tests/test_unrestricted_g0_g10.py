@@ -2,7 +2,7 @@
 from pathlib import Path
 from datetime import datetime, timezone
 import unittest
-from unrestricted.run_g0_g10 import scorer_goal_zone_alignment, resolve_collectively, saved_player_hand
+from unrestricted.run_g0_g10 import scorer_goal_zone_alignment, resolve_collectively, saved_player_hand, credited_creation_goal
 from unrestricted.unrestricted_blender import grade_core
 
 
@@ -74,3 +74,27 @@ class SavedHandTests(unittest.TestCase):
         proof = dict(hand="R", source="https://api.nhle.com/", published_at="2026-12-12T08:00:00Z")
         hand, row = saved_player_hand({"handedness_evidence":[proof]}, None, {"hands":[proof]}, {}, as_of)
         self.assertEqual((hand, row["origin"]), ("R", "permanent_player_ledger"))
+
+class CreditedCreationTests(unittest.TestCase):
+    def setUp(self):
+        self.goal = dict(gameId="2026020215", eventId="470", shooterId=8482113,
+                         assist1PlayerId=8477495, finishingAction="wrist",
+                         goalieTarget="glove_side")
+        self.route = dict(candidate_role="finisher", setup_player_ids=[],
+                          play=dict(action="wrist", goalie_target="blocker_side",
+                                    historical_goal_reference={"scorerId":"8482113"}))
+
+    def test_historical_creator_does_not_need_current_unit_assignment(self):
+        self.assertTrue(credited_creation_goal(self.route, "8482113", self.goal))
+        self.assertEqual(self.route["setup_player_ids"], [])
+
+    def test_neither_missing_assist_nor_wrong_scorer_proves_creation(self):
+        self.assertFalse(credited_creation_goal(self.route, "8482113", dict(self.goal, assist1PlayerId=None)))
+        self.assertFalse(credited_creation_goal(self.route, "8482113", dict(self.goal, shooterId=10)))
+        self.assertFalse(credited_creation_goal(self.route, "8482113", dict(self.goal, finishingAction="snap")))
+
+    def test_setup_route_still_requires_assist_and_current_setup_assignment(self):
+        self.route["candidate_role"] = "setup"
+        self.assertFalse(credited_creation_goal(self.route, "8477495", self.goal))
+        self.route["setup_player_ids"] = ["8477495"]
+        self.assertTrue(credited_creation_goal(self.route, "8477495", self.goal))
