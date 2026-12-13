@@ -13,6 +13,9 @@ class LedgerHandoff(unittest.TestCase):
         self.assertEqual(archetype_decision(["interior_receiver"], target)["decision"], "ELIMINATED")
         self.assertEqual(archetype_decision([], target)["decision"], "PENDING")
         self.assertEqual(archetype_decision(["rebound_finisher"], [])["decision"], "PENDING")
+        self.assertEqual(archetype_decision(["interior_receiver"], [
+            {"lane_status":"PENDING","archetype":"rebound_finisher"}
+        ])["decision"], "PENDING")
 
     def test_saved_tags_and_events_are_dated_and_joined_by_exact_ids(self):
         cutoff = datetime(2026, 12, 12, 12, tzinfo=timezone.utc)
