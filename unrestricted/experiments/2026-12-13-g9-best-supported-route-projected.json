@@ -1,0 +1,303 @@
+{
+  "experiment_id": "2026-12-13-unrestricted-g9-best-supported-route-projected",
+  "slate_date": "2026-12-13",
+  "stage": "PROJECTED",
+  "status": "G9_EXPERIMENTAL_ROUTE_PASS_COMPLETE_DOWNSTREAM_UNRUN",
+  "engine_scope": "Current unrestricted G0-G12 only",
+  "production_unchanged": true,
+  "ledger_unchanged": true,
+  "legacy_labels_used": false,
+  "predetermined_core_slots": false,
+  "experiment_question": "Does G9 resolve the slate more accurately when each candidate is carried by their own best-supported scoring route, instead of collapsing separate route evidence into aggregate overlap?",
+  "experimental_change": {
+    "gate": "G9",
+    "treatment": "Compare each candidate's best supported individual finishing route against the selected goalie vulnerability, current projected deployment, and opponent defensive access. Keep direct credited finishing, rebounds, tips/deflections, and self-created finishes distinct. Do not use assists as scorer evidence.",
+    "unchanged": "G0-G8 remain the existing current gate logic and ledger. G10-G12 are not modified and remain downstream; no manual Core is created at G9."
+  },
+  "source_cutoff": {
+    "ledger": "Blender_Master_Player_Profiles_FULL_2026-12-12.json",
+    "ledger_as_of": "2026-12-12",
+    "lineup_source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+    "lineup_page_date": "2026-12-13",
+    "lineup_status": "All eight listed goalies were EXPECTED, not confirmed, at the projected snapshot.",
+    "defense_source": "https://www.edgehalla.com/nhl/betting/defense-vs-position",
+    "defense_as_of": "2026-12-12"
+  },
+  "input_population": {
+    "games": 4,
+    "projected_goalies": 8,
+    "projected_skaters": 80,
+    "pp_skaters_per_team": 10,
+    "attacking_sides_after_g0": [
+      "CAR",
+      "NYR",
+      "TOR",
+      "TBL"
+    ],
+    "attacking_pool_after_g0": 40,
+    "full_population": {
+      "BOS": [
+        "Pavel Zacha",
+        "Casey Mittelstadt",
+        "Morgan Geekie",
+        "JJ Peterka",
+        "Charlie McAvoy",
+        "Fraser Minten",
+        "James Hagens",
+        "Matthew Poitras",
+        "Frederic Brunet",
+        "Mason Lohrei"
+      ],
+      "CAR": [
+        "Sebastian Aho",
+        "Seth Jarvis",
+        "Andrei Svechnikov",
+        "Shayne Gostisbehere",
+        "Jackson Blake",
+        "Logan Stankoven",
+        "Taylor Hall",
+        "Mark Jankowski",
+        "Sean Walker",
+        "Alexander Nikishin"
+      ],
+      "CBJ": [
+        "Adam Fantilli",
+        "Sean Monahan",
+        "Valeri Nichushkin",
+        "Ivan Provorov",
+        "Kent Johnson",
+        "Luca Del Bel Belluz",
+        "Matthew Knies",
+        "Conor Garland",
+        "Zach Werenski",
+        "Charlie Coyle"
+      ],
+      "NYR": [
+        "Mika Zibanejad",
+        "Vladimir Tarasenko",
+        "Alexis Lafreniere",
+        "J.T. Miller",
+        "Adam Fox",
+        "Ryan McLeod",
+        "Will Cuylle",
+        "Taylor Raddysh",
+        "Vladislav Gavrikov",
+        "Scott Morrow"
+      ],
+      "ANA": [
+        "Leo Carlsson",
+        "Mikael Granlund",
+        "Cutter Gauthier",
+        "Jackson LaCombe",
+        "Beckett Sennecke",
+        "Ryan Poehling",
+        "Alex Killorn",
+        "Judd Caulfield",
+        "Stian Solberg",
+        "Tristan Luneau"
+      ],
+      "TOR": [
+        "Auston Matthews",
+        "Gavin McKenna",
+        "Kirill Marchenko",
+        "John Tavares",
+        "Darren Raddysh",
+        "Jack Roslovic",
+        "Easton Cowan",
+        "William Nylander",
+        "Morgan Rielly",
+        "Nick Blankenburg"
+      ],
+      "TBL": [
+        "Brayden Point",
+        "Jake Guentzel",
+        "Gage Goncalves",
+        "Ilya Mikheyev",
+        "John Carlson",
+        "Lucas Mercuri",
+        "Jeffrey Viel",
+        "Jakob Pelletier",
+        "Charle-Edouard D'Astous",
+        "Yanni Gourde"
+      ],
+      "STL": [
+        "Mason McTavish",
+        "Jake Neighbours",
+        "Jimmy Snuggerud",
+        "Philip Broberg",
+        "Pavel Buchnevich",
+        "Connor McMichael",
+        "Dylan Holloway",
+        "Jonatan Berggren",
+        "Justin Barron",
+        "Logan Mailloux"
+      ]
+    }
+  },
+  "g0_target_directions": [
+    {
+      "game": "BOS-CAR",
+      "target_goalie": "Michael DiPietro",
+      "attack_side": "CAR",
+      "goalie_weakness": "Low danger: 6 goals / 148 shots, 4.57 xG, +1.43 goals over expected. Overall goals 12 vs 17.06 xG, so this is a narrow weakness, not a claim of general poor goaltending.",
+      "counter_goalie": "Pyotr Kochetkov",
+      "counter_evidence": "Kochetkov was below expected in all three danger bands: low 2/257 vs 7.21 xG; medium 13/131 vs 16.32 xG; high 6/22 vs 6.38 xG.",
+      "g9_result": "NO DIRECT LOW-DANGER ROUTE ADVANCED",
+      "route_note": "CAR's mapped scorer events are mainly circle, inner-slot, crease, one-timer, or rebound routes. Broad low-danger goal totals exist for some candidates, but the mapped event ledger does not establish a matching low-danger finish route against DiPietro."
+    },
+    {
+      "game": "CBJ-NYR",
+      "target_goalie": "Jet Greaves",
+      "attack_side": "NYR",
+      "goalie_weakness": "High danger: 10 goals / 27 shots vs 7.38 xG (+2.62); low danger 10/267 vs 8.27 xG (+1.73). Rebounds 35 vs 31.21 expected.",
+      "counter_goalie": "Joonas Korpisalo",
+      "counter_evidence": "Korpisalo has a crease weakness (4/11) and left-circle weakness (3/21), but only two games in the snapshot; high-danger 3/4 is a very small sample. Overall goals 4 vs 5.15 xG.",
+      "g9_result": "JT MILLER ROUTE ADVANCED",
+      "route_note": "Miller's credited deflection goal from the crease at [-84,4] is a direct high-danger/net-front route. His ledger labels include interior receiver and net-front redirector; RotoWire projects him PP1. Natural position C, left shot."
+    },
+    {
+      "game": "ANA-TOR",
+      "target_goalie": "Lukas Dostal",
+      "attack_side": "TOR",
+      "goalie_weakness": "NHL EDGE high slot 14/52 (73.1% saves; 7.27th league percentile) and low slot 28/111 (74.8%; 12.73rd percentile). MoneyPuck low danger 15/257 vs 7.88 xG (+7.12).",
+      "counter_goalie": "Sergei Bobrovsky",
+      "counter_evidence": "Bobrovsky has a larger low-danger excess (20/372 vs 11.82 xG, +8.18) but no saved NHL EDGE spatial profile in this snapshot; medium and high danger are below expected.",
+      "g9_result": "TAVARES, COWAN, ROSLOVIC ROUTES RETAINED FOR COMPARISON",
+      "route_note": "Tavares: credited PP low-slot deflection/tip-in at [76,8]. Cowan: credited put-back from [75,-10] and separate self-created breakaway. Roslovic: inner-slot backhand at [76,0] and left-circle wrist finish. RotoWire projects Tavares PP1, Cowan PP2, Roslovic PP2."
+    },
+    {
+      "game": "TBL-STL",
+      "target_goalie": "Jordan Binnington",
+      "attack_side": "TBL",
+      "goalie_weakness": "High danger 7/10 vs 3.96 xG (+3.04); medium danger 10/62 vs 7.90 xG (+2.10). Rebounds 21 vs 15.77 expected; 5-on-5 goals 19 vs 12.20 xG.",
+      "counter_goalie": "Dennis Hildeby",
+      "counter_evidence": "Hildeby overall goals 13 vs 13.60 xG; high danger 1/10 vs 2.50 xG. His 4-on-5 goals 5 vs 2.16 xG are a special-teams branch, not the same weakness as Binnington's high/medium danger and rebound profile.",
+      "g9_result": "POINT, MIKHEYEV, CARLSON ROUTES ADVANCED; GUENTZEL RETAINED AS CHALLENGER",
+      "route_note": "Point: credited PP backhand from crease at [-84,-3], interior/slot profile and one rebound goal; projected PP1. Mikheyev: credited EV crease tip-in at [87,1], projected PP1. Carlson: own rebound finish from [84,-10], projected PP1 D. Guentzel: credited inner-slot event at [-78,-3], projected PP1; PBP coordinate is screening evidence, not exact tracked crossing."
+    }
+  ],
+  "defensive_context_goals_allowed_per_game": {
+    "source": "Edgehalla defense-vs-position, updated Dec 12",
+    "BOS": {
+      "C": 1,
+      "W": 1.4,
+      "D": 0.53
+    },
+    "CBJ": {
+      "C": 1.1,
+      "W": 1.38,
+      "D": 0.52
+    },
+    "ANA": {
+      "C": 1.15,
+      "W": 2,
+      "D": 0.67
+    },
+    "STL": {
+      "C": 1.28,
+      "W": 1.28,
+      "D": 0.5
+    }
+  },
+  "g9_route_candidates": [
+    {
+      "player": "J.T. Miller",
+      "team": "NYR",
+      "game": "CBJ-NYR",
+      "unit": "PP1",
+      "route": "crease deflection / net-front redirect",
+      "goalie_match": "Greaves high-danger concession",
+      "route_evidence": "2026-10-04, coordinate [-84,4], deflected, EV",
+      "status": "ADVANCED"
+    },
+    {
+      "player": "John Tavares",
+      "team": "TOR",
+      "game": "ANA-TOR",
+      "unit": "PP1",
+      "route": "low-slot deflection / tip-in",
+      "goalie_match": "Dostal low-slot concession",
+      "route_evidence": "2026-11-28, target_lane low_slot, coordinate [76,8], PP",
+      "status": "ADVANCED"
+    },
+    {
+      "player": "Easton Cowan",
+      "team": "TOR",
+      "game": "ANA-TOR",
+      "unit": "PP2",
+      "route": "self-created breakaway and inner-slot put-back",
+      "goalie_match": "Dostal slot vulnerability",
+      "route_evidence": "2026-10-08 coordinate [70,3] breakaway; 2026-11-17 coordinate [75,-10] put_back",
+      "status": "ADVANCED"
+    },
+    {
+      "player": "Jack Roslovic",
+      "team": "TOR",
+      "game": "ANA-TOR",
+      "unit": "PP2",
+      "route": "inner-slot backhand / circle wrist",
+      "goalie_match": "Dostal slot vulnerability",
+      "route_evidence": "2026-10-13 coordinate [76,0] backhand; 2026-11-03 l_circle wrist",
+      "status": "RETAINED_FOR_COMPARISON"
+    },
+    {
+      "player": "Brayden Point",
+      "team": "TBL",
+      "game": "TBL-STL",
+      "unit": "PP1",
+      "route": "crease backhand / interior finish",
+      "goalie_match": "Binnington high-danger concession",
+      "route_evidence": "2026-10-24 coordinate [-84,-3], PP backhand; one rebound goal in profile",
+      "status": "ADVANCED"
+    },
+    {
+      "player": "Ilya Mikheyev",
+      "team": "TBL",
+      "game": "TBL-STL",
+      "unit": "PP1",
+      "route": "crease tip-in",
+      "goalie_match": "Binnington high-danger concession",
+      "route_evidence": "2026-11-05 coordinate [87,1], tip-in, EV",
+      "status": "ADVANCED"
+    },
+    {
+      "player": "John Carlson",
+      "team": "TBL",
+      "game": "TBL-STL",
+      "unit": "PP1",
+      "route": "own rebound into open side",
+      "goalie_match": "Binnington rebound leakage / medium-high danger",
+      "route_evidence": "2026-10-20 coordinate [84,-10], wrist; review confirms own rebound",
+      "status": "ADVANCED"
+    },
+    {
+      "player": "Jake Guentzel",
+      "team": "TBL",
+      "game": "TBL-STL",
+      "unit": "PP1",
+      "route": "inner-slot finish",
+      "goalie_match": "Binnington high/medium danger concession",
+      "route_evidence": "2026-10-24 coordinate [-78,-3]; no shot type recorded and PBP coordinate is approximate",
+      "status": "CHALLENGER"
+    }
+  ],
+  "g9_non_advance_notes": [
+    "CAR attack on DiPietro: no event-mapped low-danger route found in the saved goal-event ledger; do not promote a player from broad danger-band counts alone.",
+    "Lafreniere has a strong high-danger scoring band in the profile but no event-mapped finishing route in this ledger snapshot; retain as unresolved evidence rather than inventing a finish mechanism.",
+    "Cuylle has a rebound-finisher label but no event-mapped credited goal in this snapshot; no event-specific route asserted.",
+    "No assist was used to establish who scored or who owns the finish."
+  ],
+  "downstream": {
+    "G10": "NOT EXECUTED IN THIS G9 EXPERIMENT",
+    "G11": "NOT EXECUTED IN THIS G9 EXPERIMENT",
+    "G12": "NOT EXECUTED IN THIS G9 EXPERIMENT",
+    "core_created": false,
+    "manual_selection": false,
+    "reason": "This experiment isolates G9 route resolution. The current downstream G10-G12 logic remains untouched; the G9 route pool is handed forward without assigning a forced Core or legacy labels."
+  },
+  "grading": {
+    "status": "PENDING_PUCK_DROP",
+    "rule": "Freeze projected and confirmed stages separately. After each game, grade only against the official credited goal scorer. Do not use assists or SOG as goal hits. Evaluate candidate-route hits and whether the unchanged downstream gates issue a Core.",
+    "control_validity": "The current Dec 13 repository progress record at 13:54Z has games_covered=0 and evaluated_players=0; it is not a completed baseline run and cannot be used as an accuracy comparator."
+  }
+}
