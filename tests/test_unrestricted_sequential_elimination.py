@@ -155,6 +155,25 @@ def fixture():
 
 
 class SequentialEliminationTests(unittest.TestCase):
+    def test_pending_g4_candidate_does_not_veto_three_other_complete_survivors(self):
+        ledger, roster = fixture()
+        # p1 is a documented right-shot forward, and the target goalie has a
+        # credited right-shot forward concession. The event has no documented
+        # finishing action/net-entry, so only p1 remains pending at G4.
+        ledger["historicalOfficialPbpEvents"].append(
+            goal("goalie-ag", 4, "right-finisher", "AG", hand="right",
+                 action=None, target=None))
+        out = run(ledger, roster, DAY)
+        p1_g3, = [r for r in out["gate_trace"]["G3"]["records"]
+                  if r["player_id"] == "p1"]
+        p1_g4, = [r for r in out["gate_trace"]["G4"]["records"]
+                  if r["player_id"] == "p1"]
+        self.assertEqual(p1_g3["decision"], "PASS")
+        self.assertEqual(p1_g4["decision"], "PENDING")
+        self.assertEqual([r["player_id"] for r in out["core"]], ["p0", "p4", "p5"])
+        self.assertFalse(any(row["gate"] == "G4" for row in out["blocking_errors"]))
+        self.assertTrue(out["certified"])
+
     def test_minority_hand_passes_and_cannot_borrow_opposite_hand_weakness(self):
         ledger, roster = fixture()
         ledger["historicalOfficialPbpEvents"].append(
