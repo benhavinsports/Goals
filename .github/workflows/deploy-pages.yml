@@ -87,24 +87,27 @@ jobs:
                          and all(issued < datetime.fromisoformat(g['start_utc'].replace('Z', '+00:00'))
                                  for g in result['games']))
               # Do not let the pregame timestamp gate hide a Core already issued by G0-G10.
-              supported = {tuple(map(str, key)) for key in trace['G9']['records'][0]['supported']}
+              g9_records = trace.get('G9', {}).get('records', [])
+              supported = {tuple(map(str, key)) for key in g9_records[0].get('supported', [])}
               selected = {tuple(key) for key in identities}
-              defeated = {tuple(map(str, key)) for row in trace['G9']['records']
-                          for key in row.get('defeated_challengers', [])}
-              result['candidate_pool'] = [
-                  {k: p[k] for k in ('game_id','player_id','player','team','opponent') if k in p}
-                  | {'status': 'G9 SELECTED' if (str(p['game_id']),str(p['player_id'])) in selected
-                      else 'DEFEATED IN G9' if (str(p['game_id']),str(p['player_id'])) in defeated
-                      else 'G9 SUPPORTED'}
-                  for p in result['evaluated']
-                  if (str(p['game_id']),str(p['player_id'])) in supported
-              ]
-              # Display every G8 survivor, with its native G9 outcome.
-              # Unrestricted permits multiple survivors from a single matchup.
+              defeated = {tuple(map(str, row['challenger'])) for row in g9_records
+                          if row.get('better_supported') and row.get('challenger')}
+              passed_g8 = {(str(row['game_id']), str(row['player_id']))
+                           for row in trace['G8']['records'] if row.get('advanced') is True}
+              def identity(p):
+                  return str(p['game_id']), str(p['player_id'])
+              def display_candidate(p):
+                  key = identity(p)
+                  status = ('G9 SELECTED' if key in selected else
+                            'DEFEATED IN G9' if key in defeated else
+                            'G9 SUPPORTED' if key in supported else 'NOT SELECTED AT G9')
+                  return {k: p[k] for k in ('game_id','player_id','player','team','opponent') if k in p} | {'status': status}
+              result['candidate_pool'] = [display_candidate(p) for p in result['evaluated']
+                                          if identity(p) in supported]
               result['survivors'] = [
-                  dict(p, status=('G9 SELECTED' if (str(p['game_id']),str(p['player_id'])) in selected
-                                  else 'G8 SURVIVOR · ' + p['status']))
-                  for p in result['candidate_pool']
+                  dict(p, status='G8 SURVIVOR · ' + p['status'])
+                  for p in map(display_candidate, result['evaluated'])
+                  if identity(p) in passed_g8
               ]
               # Persist observed research separately from any issued Core.
               if (result.get('engine') == 'unrestricted-g0-g10'
