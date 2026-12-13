@@ -488,7 +488,7 @@ def derive_projected_route_inputs(ledger, roster):
                         "historical_goalie_id":str(goal.get("goalieId") or ""),
                         "setup_role":"setup" if setup_ids else None,
                         "setup_player_ids":sorted(set(setup_ids)),
-                        "unit_kind":"PP" if unit.startswith("PP:") else "EV",
+                        "unit_kind":"PP" if unit.startswith("PP:") else "PK" if unit.startswith("PK:") else "EV",
                         "role_projection_method":"HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT",
                         "not_current_role_confirmation":True,
                     })
@@ -560,9 +560,17 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
             target_lanes[str(game["game_id"])] = target["lane"]
             attacking_roster.extend(p for p in evidence.get("roster", [])
                 if str(p.get("game_id")) == str(game["game_id"]) and p.get("team") == game.get(target["side"] + "_team"))
+    from unrestricted.ledger_handoff import profile_labels
+    known_ids = {str(p["player_id"]) for p in attacking_roster
+                 if profile_labels({**permanent_profiles.get("skaters", {}).get(str(p["player_id"]), {}),
+                                    "as_of": permanent_profiles.get("as_of")},
+                                   saved.get("skaters", {}).get(str(p["player_id"]), {}),
+                                   instant(capture["observed_at"]))}
+    research_roster = [p for p in attacking_roster if str(p["player_id"]) not in known_ids]
     new_goals, extra_games, g2_coverage = collect_player_goals(
-        attacking_roster, capture["historicalOfficialPbpEvents"], capture["date"]
+        research_roster, capture["historicalOfficialPbpEvents"], capture["date"]
     )
+    g2_coverage["permanent_profile_reuse_ids"] = sorted(known_ids)
     capture["historicalOfficialPbpEvents"].extend(new_goals)
     if extra_games:
         annotations, errors = collect_annotations(extra_games, new_goals)
@@ -570,7 +578,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         capture.setdefault("recap_errors", []).extend(errors)
     capture["observed_at"] = utc_now()
     from unrestricted.g2_expanded_research import expand
-    g2_coverage["expanded_research"] = expand(capture, attacking_roster, target_lanes, reuse_path=scouting_path)
+    g2_coverage["expanded_research"] = expand(capture, research_roster, target_lanes, reuse_path=scouting_path)
     from unrestricted.g2_moneypuck import collect_and_join
     g2_coverage["moneypuck_goal_events"] = collect_and_join(capture, attacking_roster, utc_now)
     capture["observed_at"] = utc_now()
