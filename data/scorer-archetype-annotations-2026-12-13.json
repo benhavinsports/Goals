@@ -1,0 +1,79 @@
+{
+  "as_of": "2026-12-13T16:40:00Z",
+  "season": "20262027",
+  "method": "Event-specific scorer archetypes annotated from credited-goal tracking or official recap descriptions. No player archetype is inferred from shots, attempts, or a same-goalie history requirement.",
+  "annotations": [
+    {
+      "gameId": "2026020299",
+      "eventId": "631",
+      "shooterId": "8476479",
+      "goalieId": "8480022",
+      "date": "2026-11-12",
+      "shooterArchetype": "interior_receiver",
+      "source": "https://www.edgehalla.com/nhl/goals/replay/2026020299-631-phillip-danault",
+      "published_at": "2026-12-13T16:40:00Z",
+      "evidence_type": "NHL_EDGE_goal_tracking_finish_one_timer",
+      "evidence_note": "NHL EDGE goal replay records a one-timer finish after two passes."
+    },
+    {
+      "gameId": "2026020217",
+      "eventId": "140",
+      "shooterId": "8485391",
+      "goalieId": "8480022",
+      "date": "2026-10-31",
+      "shooterArchetype": "interior_receiver",
+      "source": "https://www.edgehalla.com/nhl/goals/replay/2026020217-140-anton-frondell",
+      "published_at": "2026-12-13T16:40:00Z",
+      "evidence_type": "NHL_EDGE_goal_tracking_finish_one_timer",
+      "evidence_note": "NHL EDGE goal replay records a one-timer finish with four passes and a royal-road pass."
+    },
+    {
+      "gameId": "2026020407",
+      "eventId": "800",
+      "shooterId": "8479337",
+      "goalieId": "8482982",
+      "date": "2026-11-27",
+      "shooterArchetype": "interior_receiver",
+      "source": "https://www.edgehalla.com/nhl/goals/replay/2026020407-800-alex-debrincat",
+      "published_at": "2026-12-13T16:40:00Z",
+      "evidence_type": "NHL_EDGE_goal_tracking_finish_one_timer",
+      "evidence_note": "NHL EDGE goal replay records a one-timer finish with three passes and a royal-road pass."
+    },
+    {
+      "gameId": "2026020225",
+      "eventId": "433",
+      "shooterId": "8481581",
+      "goalieId": "8482982",
+      "date": "2026-10-31",
+      "shooterArchetype": "rebound_finisher",
+      "source": "https://www.edgehalla.com/nhl/goals/replay/2026020225-433-thomas-harley",
+      "published_at": "2026-12-13T16:40:00Z",
+      "evidence_type": "NHL_EDGE_goal_tracking_finish_rebound",
+      "evidence_note": "NHL EDGE goal replay identifies the play and finish as a rebound."
+    },
+    {
+      "gameId": "2026020027",
+      "eventId": "458",
+      "shooterId": "8477951",
+      "goalieId": "8482982",
+      "date": "2026-10-03",
+      "shooterArchetype": "interior_receiver",
+      "source": "https://www.nhl.com/news/utah-mammoth-columbus-blue-jackets-game-recap-october-3-2026",
+      "published_at": "2026-12-13T16:40:00Z",
+      "evidence_type": "official_recap_finish_one_timer",
+      "evidence_note": "NHL recap describes a one-timer from the left circle off a Keller pass."
+    },
+    {
+      "gameId": "2026020338",
+      "eventId": "907",
+      "shooterId": "8477479",
+      "goalieId": "8475683",
+      "date": "2026-11-17",
+      "shooterArchetype": "net_front_redirector",
+      "source": "https://www.nhl.com/news/toronto-maple-leafs-chicago-blackhawks-game-recap-november-17-2026",
+      "published_at": "2026-12-13T16:40:00Z",
+      "evidence_type": "official_recap_finish_redirect",
+      "evidence_note": "NHL recap states Bertuzzi redirected a point shot into the net."
+    }
+  ]
+}
