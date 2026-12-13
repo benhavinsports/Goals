@@ -513,6 +513,14 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
             permanent_profiles = json.loads(permanent_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             permanent_profiles = {}
+    annotation_path = Path(__file__).resolve().parents[1] / "data" / "scorer-archetype-annotations-2026-12-13.json"
+    if annotation_path.exists():
+        try:
+            annotation_doc = json.loads(annotation_path.read_text(encoding="utf-8"))
+            permanent_profiles["scorer_archetype_annotations"] = annotation_doc.get("annotations", [])
+            permanent_profiles["scorer_archetype_annotations_as_of"] = annotation_doc.get("as_of")
+        except (OSError, json.JSONDecodeError):
+            permanent_profiles["scorer_archetype_annotations"] = []
     saved_hands = {}
     for pid, profile in saved.get("skaters",{}).items():
         hands = [h for h in profile.get("hands",[]) if h.get("hand") in ("L","R") and h.get("source") and h.get("published_at") and instant(h["published_at"]) <= instant(capture["observed_at"])]
