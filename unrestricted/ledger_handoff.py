@@ -20,16 +20,23 @@ def current(row, as_of):
         return False
 
 
+def event_key(row):
+    return tuple(str(row.get(camel) or row.get(snake) or "") for camel, snake in (
+        ("gameId", "game_id"), ("eventId", "event_id"),
+        ("shooterId", "shooter_id"), ("goalieId", "goalie_id"),
+    ))
+
+
 def ledgers_by_id(permanent, scouting, as_of):
-    """Index only saved event annotations, with scorer and goalie keys intact."""
+    """Index saved event annotations across camelCase and permanent snake_case IDs."""
     out = defaultdict(list)
     rows = list(permanent.get("verified_goal_event_ledger", []))
-    for profile in scouting.get("skaters", {}).values():
+    for profile in (scouting or {}).get("skaters", {}).values():
         rows.extend(profile.get("goals", []))
-    for profile in scouting.get("goalies", {}).values():
+    for profile in (scouting or {}).get("goalies", {}).values():
         rows.extend(profile.get("concessions", []))
     for row in rows:
-        key = tuple(str(row.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId"))
+        key = event_key(row)
         if all(key) and row.get("source") and current(row, as_of):
             out[key].append(row)
     return out
@@ -39,39 +46,32 @@ def connect_goal_events(events, saved):
     """Join evidence only onto validated official credited goals, never invent a goal."""
     out = []
     for event in events:
-        key = tuple(str(event.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId"))
+        key = event_key(event)
         result = dict(event)
-        for fields in (
-            ("finishingAction",), ("goalieTarget",), ("goalZone",),
-            ("edgeArea", "edgeAreaSource"), ("shooterArchetype", "shooterArchetypeSource"),
+        for fields, aliases in (
+            (("finishingAction",), ("finishing_action",)),
+            (("goalieTarget",), ("goalie_target",)),
+            (("goalZone",), ("goal_zone",)),
+            (("edgeArea", "edgeAreaSource"), ("edge_area", "edge_area_source")),
+            (("shooterArchetype", "shooterArchetypeSource"),
+             ("shooter_archetype", "shooter_archetype_source")),
         ):
             candidates = {}
             for row in saved.get(key, ()):
                 src = row.get("annotation_source") or row.get("source")
-                if not src or not all(row.get(f) for f in fields):
+                values = tuple(row.get(field) or row.get(alias) for field, alias in zip(fields, aliases))
+                if not src or not all(values):
                     continue
                 if len(fields) == 1 and not ("nhl.com/" in src or "nhle.com/" in src):
                     continue
-                candidates[tuple(row[f] for f in fields)] = src
-            if not any(result.get(f) for f in fields) and len(candidates) == 1:
+                candidates[values] = src
+            existing = tuple(result.get(field) or result.get(alias) for field, alias in zip(fields, aliases))
+            if not any(existing) and len(candidates) == 1:
                 values, src = next(iter(candidates.items()))
                 result.update(zip(fields, values))
                 result.setdefault("saved_ledger_annotation_sources", {})[fields[0]] = src
         out.append(result)
     return out
-
-
-def target_archetypes(conceded, lane):
-    if not lane:
-        return []
-    return [
-        {"game_id": str(e["gameId"]), "event_id": str(e["eventId"]),
-         "archetype": label(e["shooterArchetype"]), "source": e["shooterArchetypeSource"],
-         "goal_zone": lane, "goal_zone_source": e["edgeAreaSource"]}
-        for e in conceded
-        if e.get("edgeAreaSource") and normalize_lane(e.get("edgeArea")) == lane
-        and e.get("shooterArchetypeSource") and label(e.get("shooterArchetype"))
-    ]
 
 
 def profile_labels(permanent, scouting, as_of):
