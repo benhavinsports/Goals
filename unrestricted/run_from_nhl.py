@@ -108,7 +108,7 @@ def build_ledger(capture, evidence, mode):
     return ledger, evidence.get("roster", [])
 
 
-def choose_projected_goalie(rows, as_of, start_utc):
+def choose_projected_goalie(rows, as_of, start_utc, *, require_confirmed=False):
     """Select only a uniquely source-supported projected/confirmed starter."""
     valid=[]
     start=instant(start_utc)
@@ -133,6 +133,10 @@ def choose_projected_goalie(rows, as_of, start_utc):
                       "preferred":preference is True,
                       "explicitly_not_preferred":preference is False,
                       "source":source,"published_at":observed})
+    if require_confirmed:
+        valid = [x for x in valid if x["status"] == "CONFIRMED"]
+        ids = {x["id"] for x in valid}
+        return (next(iter(ids)), valid) if len(ids) == 1 else (None, valid)
     preferred={x["id"] for x in valid if x["preferred"]}
     confirmed={x["id"] for x in valid if x["status"]=="CONFIRMED"}
     all_ids={x["id"] for x in valid}
@@ -296,9 +300,9 @@ def evidence_from_source_snapshot(snapshot, capture, mode):
             continue
         start=official["start_utc"]
         home_goalie,home_goalie_sources=choose_projected_goalie(
-            source_game.get("goalies",{}).get(home,[]),as_of,start)
+            source_game.get("goalies",{}).get(home,[]),as_of,start, require_confirmed=mode=="confirmed")
         away_goalie,away_goalie_sources=choose_projected_goalie(
-            source_game.get("goalies",{}).get(away,[]),as_of,start)
+            source_game.get("goalies",{}).get(away,[]),as_of,start, require_confirmed=mode=="confirmed")
         row={
             "game_id":gid,"date":slate_day,"home_team":home,"away_team":away,
             "start_utc":start,"game_state":source_game.get("gameState"),
@@ -339,11 +343,15 @@ def evidence_from_source_snapshot(snapshot, capture, mode):
                 units=[]
                 ev=dep_data.get("EV") or dep_data.get("canonicalEV")
                 pp=dep_data.get("PP") or dep_data.get("canonicalPP")
+                pk=dep_data.get("PK") or dep_data.get("canonicalPK")
                 if ev and dep_source and dep_at and dep_data.get("status","PROJECTED") in {"PROJECTED","CONFIRMED"}:
                     units.append("EV:"+str(ev))
                 if pp and dep_source and dep_at and dep_data.get("status","PROJECTED") in {"PROJECTED","CONFIRMED"}:
                     pp_value=str(pp)
                     units.append("PP:"+ (pp_value if pp_value.upper().startswith("PP") else "PP"+pp_value))
+                if pk and dep_source and dep_at and dep_data.get("status","PROJECTED") in {"PROJECTED","CONFIRMED"}:
+                    pk_value=str(pk)
+                    units.append("PK:"+ (pk_value if pk_value.upper().startswith("PK") else "PK"+pk_value))
                 player_row={
                     "game_id":gid,"team":team,"player_id":player_id,
                     "player":player.get("name"),"position":player.get("position"),
@@ -712,7 +720,7 @@ def main():
         capture["official_schedule"] = selected
         capture["scheduled_game_ids"] = [str(selected[0]["game_id"])]
     evidence = json.loads(args.evidence.read_text(encoding="utf-8")) if args.evidence else {}
-    if args.mode == "projected" and args.source_snapshot:
+    if args.source_snapshot:
         snapshot=json.loads(args.source_snapshot.read_text(encoding="utf-8"))
         evidence=evidence_from_source_snapshot(snapshot,capture,args.mode)
         capture["projected_lineup_errors"]=evidence.get("source_snapshot_issues",[])
