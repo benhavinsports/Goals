@@ -557,7 +557,7 @@ def run(ledger, roster, date):
                     # permanent player ledger for F/D identity. This expands the
                     # curated saved trace without inventing position from shot type.
                     concession_hands = [(e, sourced_goal_hand(e)) for e in conceded
-                                        if route_value(e, "goalZone") == selected_lane]
+                                        if normalize_lane(e.get("edgeArea") or goal_zone(e)) == normalize_lane(selected_lane)]
                     concession_hand_counts = Counter(h for _, h in concession_hands if h)
                     derived_counts = Counter()
                     derived_events_by_bucket = defaultdict(list)
@@ -669,8 +669,12 @@ def run(ledger, roster, date):
                          "goalie_goal_ids": [list(goal_id(e)) for e in conceded
                                              if signature(e) == (action, target)],
                          "scorer_goal_ids": [list(goal_id(e)) for e in own
-                                             if signature(e)[0] == action]}
+                                             if signature(e)[0] == action
+                                             and signature(e)[1] in ("", None, target)
+                                             and normalize_lane(e.get("edgeArea") or goal_zone(e)) == normalize_lane(selected_lane)]}
                         for action, target in goalie_routes if action in own_actions
+                        and any(signature(e)[0] == action and signature(e)[1] in ("", None, target)
+                                and normalize_lane(e.get("edgeArea") or goal_zone(e)) == normalize_lane(selected_lane) for e in own)
                     ]
                     if not goalie_routes:
                         record(4, **identity, decision="PENDING", advanced=False,
@@ -708,7 +712,7 @@ def run(ledger, roster, date):
                             # tonight's goalie is beaten. Carry G4's independently
                             # evidenced target into the current deployment route.
                             for aligned_action, aligned_target in sorted(aligned_keys):
-                                if aligned_action == action:
+                                if aligned_action == action and target in ("", None, aligned_target):
                                     access_routes.append(dict(route, play=dict(
                                         play, historical_net_entry_target=target,
                                         goalie_target=aligned_target)))
@@ -745,6 +749,9 @@ def run(ledger, roster, date):
                         defense_fit = [
                             e for e, event_action, event_hand in defense_rows
                             if event_action == action and event_hand == handedness
+                            and normalize_lane(e.get("edgeArea") or goal_zone(e)) == normalize_lane(selected_lane)
+                            and event_position_code(permanent_skater_profiles.get(eid(e.get("shooterId")), {})) == position_code
+                            and signature(e)[1] == route_value(route["play"], "goalie_target")
                         ]
                         if defense_fit:
                             defense_routes.append((route, defense_fit))
@@ -857,7 +864,9 @@ def run(ledger, roster, date):
                         if is_finisher:
                             play_action = route_value(play, "action")
                             play_target = route_value(play, "goalie_target")
-                            own_fit = [e for e in own if signature(e)[0] == play_action]
+                            own_fit = [e for e in own if signature(e)[0] == play_action
+                                       and signature(e)[1] in ("", None, play_target)
+                                       and normalize_lane(e.get("edgeArea") or goal_zone(e)) == normalize_lane(selected_lane)]
                             goalie_fit = [e for e in hand_matches
                                           if signature(e) == (play_action, play_target)]
                             origin = route_value(play, "opportunity_origin")
@@ -1018,6 +1027,10 @@ def run(ledger, roster, date):
            matchup_survivors=matchup_survivors, collective_frontier=collective_frontier,
            selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
            resolved=resolved,
+           candidate_dispositions=[{"player_id": row.get("player_id"), "game_id": row.get("game_id"),
+                                    "gate": f"G{i}", "decision": row.get("decision")}
+                                   for i in range(2, 9) for row in trace[f"G{i}"]["records"]
+                                   if row.get("decision") in ("ELIMINATED", "PENDING")],
            selection_policy="Compare credited goal events on the same finishing action, net-entry target, and goal-origin zone. No aggregate-zone fallback or manual fill.")
     trace["G9"]["records"].extend(comparison_records)
     core = selected if resolved else []
