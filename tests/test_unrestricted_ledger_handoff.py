@@ -183,5 +183,9 @@ class LedgerHandoff(unittest.TestCase):
         self.assertEqual(rows["p0"], "PASS")
         self.assertEqual(rows["p2"], "ELIMINATED")
         self.assertEqual(rows["p1"], "PENDING")
+        g2_by_id = {p["player_id"]: p for p in out["G2"]["records"]}
+        self.assertEqual(g2_by_id["p2"]["edge_profile_status"], "AVAILABLE")
+        self.assertEqual(g2_by_id["p2"]["shooter_archetype"]["edge_goal_origin_profile"]["selected_lane_own_goal_count"], 4)
+        self.assertEqual(g2_by_id["p0"]["edge_profile_status"], "MISSING_PENDING")
         self.assertEqual(out["G3"]["records"][0]["hand_position_bucket"], "L-F")
         self.assertTrue(out["G3"]["records"][0]["advanced"])
