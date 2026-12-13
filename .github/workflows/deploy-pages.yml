@@ -189,36 +189,81 @@ jobs:
           node --check site/app.js
       - name: Build shared MoneyPuck ledger for dashboard
         run: python -m nhl_true_blender_engine.master_ledger --download
-      - name: Restore latest valid native scouting ledger
+      - name: Preserve cumulative native scouting profiles and restore missing EDGE charts
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           python - <<'PY'
           import io, json, os, subprocess, zipfile
           from pathlib import Path
+          from collections import Counter
+          from datetime import datetime, timezone
+          from concurrent.futures import ThreadPoolExecutor
+          from urllib.request import Request, urlopen
+          from unrestricted.permanent_gate_evidence import collect_goalie_edge
           repo=os.environ['GITHUB_REPOSITORY']
           def api(endpoint):
               return subprocess.check_output(['gh','api',endpoint])
           artifacts=json.loads(api(f'repos/{repo}/actions/artifacts?per_page=100'))['artifacts']
           candidates=[a for a in artifacts if not a['expired'] and a['name'].startswith('nhl-blender-inputs-')]
           candidates.sort(key=lambda a:a['created_at'],reverse=True)
+          snapshots=[]
+          # Recover all available native snapshots in the recent artifact window.
           for a in candidates:
               try:
                   with zipfile.ZipFile(io.BytesIO(api(f'repos/{repo}/actions/artifacts/{a["id"]}/zip'))) as z:
                       for name in z.namelist():
                           if Path(name).name != 'scouting-ledger.json':
                               continue
-                          raw=z.read(name)
-                          d=json.loads(raw)
-                          if d.get('schema_version')!=1 or not d.get('goalies') or not d.get('skaters'):
-                              continue
-                          Path('site/data/scouting-ledger.json').write_bytes(raw)
-                          print('Restored native scouting artifact',a['id'],d.get('date'))
-                          raise SystemExit(0)
+                          d=json.loads(z.read(name))
+                          if d.get('schema_version')==1 and d.get('goalies') and d.get('skaters'):
+                              snapshots.append(d)
               except Exception as e:
                   print('Skipping unavailable artifact',a['id'],e)
-          raise SystemExit('No valid native scouting ledger; refusing to replace deployed detailed ledger')
+          if not snapshots:
+              raise SystemExit('No valid native scouting ledger; preserving prior deployment')
+          snapshots.sort(key=lambda d:d['as_of'])
+          merged={**snapshots[-1],'goalies':{},'skaters':{}}
+          for d in snapshots:
+              for group,events in [('goalies','concessions'),('skaters','goals')]:
+                  for pid,p in d[group].items():
+                      old=merged[group].get(pid,{})
+                      out={**old,**{k:v for k,v in p.items() if v not in (None,'',[],{})}}
+                      if not p.get('edge',{}).get('areas') and old.get('edge'):
+                          out['edge']=old['edge']
+                      combined={}
+                      for e in old.get(events,[])+p.get(events,[]):
+                          key=(str(e.get('gameId')),str(e.get('eventId')))
+                          if not all(e.get(k) is not None for k in ('gameId','eventId')):
+                              continue
+                          combined[key]={**combined.get(key,{}),**{k:v for k,v in e.items() if v is not None}}
+                      out[events]=list(combined.values())
+                      if group=='goalies':
+                          out['net_entry_concessions']=dict(Counter(e['goalieTarget'] for e in out[events] if e.get('goalieTarget')))
+                      else:
+                          out['hands']=list({json.dumps(h,sort_keys=True):h for h in old.get('hands',[])+p.get('hands',[])}.values())
+                          out['documented_archetypes']=dict(Counter(e['shooterArchetype'] for e in out[events] if e.get('shooterArchetype') and e.get('shooterArchetypeSource') and e.get('edgeArea') and e.get('edgeAreaSource')))
+                          out['finishing_actions']=dict(Counter(e['finishingAction'] for e in out[events] if e.get('finishingAction')))
+                      merged[group][pid]=out
+          master=json.loads(Path('site/data/master-ledger.json').read_text())
+          missing=[str(pid) for pid,p in master['goalies']['players'].items() if not merged['goalies'].get(str(p.get('player_id',pid)),{}).get('edge',{}).get('areas')]
+          missing=[str(master['goalies']['players'][pid].get('player_id',pid)) for pid in missing]
+          def now(): return datetime.now(timezone.utc).isoformat()
+          def fetch(url):
+              with urlopen(Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'}),timeout=20) as response:
+                  return json.load(response)
+          def recover(pid):
+              return collect_goalie_edge([{'home_goalie':pid}],merged['date'],fetch,now)
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              for profiles,errors in pool.map(recover,missing):
+                  for pid,edge in profiles.items():
+                      merged['goalies'].setdefault(pid,{'concessions':[],'net_entry_concessions':{}})['edge']=edge
+                  for error in errors: print('EDGE source unavailable:',error)
+          merged['as_of']=now()
+          Path('site/data/scouting-ledger.json').write_text(json.dumps(merged,separators=(',',':')))
+          print('Merged native snapshots:',len(snapshots),'goalie EDGE coverage:',sum(bool(merged['goalies'].get(str(p.get('player_id',pid)),{}).get('edge',{}).get('areas')) for pid,p in master['goalies']['players'].items()),'/',len(master['goalies']['players']))
+          for pid,p in master['goalies']['players'].items():
+              print('EDGE coverage',p.get('name'),bool(merged['goalies'].get(str(p.get('player_id',pid)),{}).get('edge',{}).get('areas')))
           PY
       - uses: actions/configure-pages@v5
         with:
