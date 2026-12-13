@@ -15,7 +15,7 @@ def collect(roster, slate_day=None, fetch=official_json, observed_at=utc_now, wo
     day = date.fromisoformat(slate_day)
     season_start = day.year if day.month >= 9 else day.year - 1
     season = f"{season_start}{season_start + 1}"
-    profiles, errors = {}, {}
+    profiles, errors, no_current_season_tracking = {}, {}, {}
     def one(pid):
         url = f"{NHL}/edge/skater-shot-location-detail/{pid}/{season}/2"
         try:
@@ -37,32 +37,49 @@ def collect(roster, slate_day=None, fetch=official_json, observed_at=utc_now, wo
                 goals, sog = row.get("goals"), row.get("sog")
                 if not zone or type(goals) is not int or type(sog) is not int or goals < 0 or sog < 0 or goals > sog:
                     continue
-                areas[zone] = {
-                    "goals": goals,
-                    "sog": sog,
-                    "source": url,
-                }
+                areas[zone] = {"goals": goals, "sog": sog, "source": url}
             if not areas:
                 raise ValueError("NHL EDGE returned no usable skater goal-origin areas")
             return pid, {
-                "playerId": pid,
-                "source": url,
-                "published_at": observed_at(),
+                "playerId": pid, "source": url, "published_at": observed_at(),
                 "scope": "NHL_EDGE_SKATER_OWN_GOALS_BY_RINK_ORIGIN",
-                "areas": areas,
-                "sourceType": "NHL_EDGE_OFFICIAL_SKATER_GOAL_ORIGIN",
-            }, None
+                "areas": areas, "sourceType": "NHL_EDGE_OFFICIAL_SKATER_GOAL_ORIGIN",
+                "status": "AVAILABLE",
+            }, None, False
         except Exception as exc:
-            return pid, None, f"{type(exc).__name__}: {exc}"
+            message = f"{type(exc).__name__}: {exc}"
+            # A 404 is not a zero-goal profile. Verify the official current-season
+            # NHL game log before recording a no-tracking placeholder.
+            if "404" in message or "not found" in message.lower():
+                game_log_url = f"{NHL}/player/{pid}/game-log/{season}/2"
+                try:
+                    log_payload = fetch(game_log_url)
+                    log_data = log_payload.get("data", log_payload) if isinstance(log_payload, dict) else None
+                    games = log_data.get("gameLog") if isinstance(log_data, dict) else None
+                    if isinstance(games, list) and not games:
+                        return pid, {
+                            "playerId": pid, "source": url, "published_at": observed_at(),
+                            "scope": "NHL_EDGE_SKATER_OWN_GOALS_BY_RINK_ORIGIN",
+                            "areas": {}, "sourceType": "NHL_EDGE_OFFICIAL_SKATER_GOAL_ORIGIN",
+                            "status": "NO_CURRENT_SEASON_TRACKING_DATA",
+                            "reason": "Official NHL current-season game log contains no NHL appearances.",
+                            "verification_source": game_log_url,
+                        }, None, True
+                except Exception:
+                    pass
+            return pid, None, message, False
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for pid, profile, error in pool.map(one, players):
+        for pid, profile, error, not_tracked in pool.map(one, players):
             if profile:
                 profiles[pid] = profile
+                if not_tracked:
+                    no_current_season_tracking[pid] = profile.get("verification_source")
             else:
                 errors[pid] = error
     return profiles, {
         "requested": len(players),
-        "collected": len(profiles),
+        "collected": sum(bool(p.get("areas")) for p in profiles.values()),
+        "no_current_season_tracking": no_current_season_tracking,
         "failed": errors,
         "source": "https://api-web.nhle.com/v1/edge/skater-shot-location-detail/{playerId}/" + season + "/2",
     }
