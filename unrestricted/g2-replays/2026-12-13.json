@@ -187,12 +187,14 @@
       "missing_edge_profile": {
         "player": "Marc Del Gaizo",
         "player_id": "8481743",
-        "status": "PENDING_NO_CURRENT_SEASON_NHL_EDGE_PROFILE",
-        "reason": "The EDGE endpoint returned 404. The 2026-27 NHL stats sheet shows no NHL games played; do not substitute prior-season or AHL data.",
+        "status": "NO_CURRENT_SEASON_NHL_EDGE_TRACKING_DATA",
+        "g2_decision": "PENDING",
+        "reason": "The 2026-27 NHL stats sheet lists no NHL regular-season games for Del Gaizo, and the current-season player record reports no NHL appearances. The NHL EDGE 2026-27 endpoint returns 404 consistently with no current-season NHL tracking record. No prior-season or AHL data is substituted.",
         "verification_sources": [
           "https://www.nhl.com/scores/htmlreports/20262027/GS020530.HTM",
           "https://edgeup.gg/nhl/players/marc-del-gaizo-8481743"
-        ]
+        ],
+        "collector_follow_up": "The production collector now checks the official NHL current-season game log after an EDGE 404 and stores an explicit NO_CURRENT_SEASON_TRACKING_DATA placeholder if the game log is empty. That live API fallback has not been executed as part of this G2-only frozen-input replay."
       },
       "pass": [
         {
