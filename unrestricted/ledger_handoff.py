@@ -74,6 +74,30 @@ def connect_goal_events(events, saved):
     return out
 
 
+def target_archetypes(conceded, lane):
+    if not lane:
+        return []
+    out = []
+    for event in conceded:
+        event_lane = normalize_lane(
+            event.get("target_lane") or
+            (event.get("edgeArea") if event.get("edgeAreaSource") else None)
+        )
+        archetype = label(event.get("shooterArchetype") or event.get("shooter_archetype"))
+        source = event.get("shooterArchetypeSource") or event.get("shooter_archetype_source")
+        if event_lane != lane or not archetype or not source:
+            continue
+        out.append({
+            "game_id": str(event.get("gameId") or event.get("game_id")),
+            "event_id": str(event.get("eventId") or event.get("event_id")),
+            "archetype": archetype,
+            "source": source,
+            "goal_zone": lane,
+            "goal_zone_source": event.get("edgeAreaSource") or event.get("edge_area_source"),
+        })
+    return out
+
+
 def profile_labels(permanent, scouting, as_of):
     saved = set()
     if current(permanent, as_of):
