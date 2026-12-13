@@ -37,20 +37,28 @@ class LedgerHandoff(unittest.TestCase):
         joined, = connect_goal_events([g], {("g","1","123","456"): rows})
         self.assertNotIn("goalieTarget", joined)
 
-    def test_g0_never_falls_back_to_current_edge_rows(self):
+    def test_g0_uses_current_dated_edge_profiles_when_permanent_profile_is_stale_or_empty(self):
         from unrestricted.run_g0_g10 import run
         as_of = "2026-12-12T12:00:00Z"
         game = {"game_id": "g", "date": "2026-12-12", "start_utc": "2026-12-12T18:00:00Z",
                 "away_team": "A", "home_team": "B", "away_goalie": "a", "home_goalie": "b",
                 "mode": "projected", "source": "roster", "published_at": as_of}
-        edge = {"source": "live EDGE", "published_at": as_of,
-                "areas": {"high_slot": {"goalsAgainst": 1, "shotsAgainst": 5, "savePctg": .8, "leaguePercentile": .05}}}
+        weak = {"source": "https://api-web.nhle.com/v1/edge/goalie-shot-location-detail/a/20262027/2",
+                "published_at": as_of,
+                "areas": {"high_slot": {"goalsAgainst": 1, "saves": 4, "shotsAgainst": 5,
+                                        "savePctg": .8, "leaguePercentile": .05}}}
+        stronger = {"source": "https://api-web.nhle.com/v1/edge/goalie-shot-location-detail/b/20262027/2",
+                    "published_at": as_of,
+                    "areas": {"high_slot": {"goalsAgainst": 1, "saves": 9, "shotsAgainst": 10,
+                                            "savePctg": .9, "leaguePercentile": .5}}}
         trace = run({"as_of": as_of, "mode":"projected", "whole_slate": True,
                      "slate": {"game_ids":["g"], "date":"2026-12-12", "source":"schedule", "published_at":as_of},
-                     "games": [game], "goalie_edge_profiles": {"a": edge, "b": edge},
+                     "games": [game], "goalie_edge_profiles": {"a": weak, "b": stronger},
+                     "permanent_player_profiles": {"goalies": {}, "skaters": {}},
                      "permanent_g0_g2": True}, [], "2026-12-12")["gate_trace"]
-        self.assertIsNone(trace["G0"]["records"][0]["target_goalie"])
-        self.assertFalse(trace["G1"]["records"])
+        self.assertEqual(trace["G0"]["records"][0]["target_goalie"], "a")
+        self.assertEqual(trace["G0"]["records"][0]["attacking_side"], "home")
+        self.assertTrue(trace["G1"]["records"])
 
     def test_goalie_concession_uses_saved_goalie_and_scorer_ids(self):
         from unrestricted.ledger_handoff import concession_styles
