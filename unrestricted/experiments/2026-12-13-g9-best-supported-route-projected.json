@@ -2,7 +2,7 @@
   "experiment_id": "2026-12-13-unrestricted-g9-best-supported-route-projected",
   "slate_date": "2026-12-13",
   "stage": "PROJECTED",
-  "status": "G9_EXPERIMENTAL_ROUTE_PASS_COMPLETE_DOWNSTREAM_UNRUN",
+  "status": "QUARANTINED_NOT_VALIDATED_AGAINST_CURRENT_G0_G12",
   "engine_scope": "Current unrestricted G0-G12 only",
   "production_unchanged": true,
   "ledger_unchanged": true,
@@ -299,5 +299,11 @@
     "status": "PENDING_PUCK_DROP",
     "rule": "Freeze projected and confirmed stages separately. After each game, grade only against the official credited goal scorer. Do not use assists or SOG as goal hits. Evaluate candidate-route hits and whether the unchanged downstream gates issue a Core.",
     "control_validity": "The current Dec 13 repository progress record at 13:54Z has games_covered=0 and evaluated_players=0; it is not a completed baseline run and cannot be used as an accuracy comparator."
+  },
+  "execution_validity": {
+    "valid_for_selection": false,
+    "valid_as_g9_result": false,
+    "reason": "The experiment was authored against the repository's older G0-G10 contract. The user's current authorized Unrestricted architecture is G0-G12 and explicitly supersedes G0-G10 and Original G0-G18. Exact current G10-G12 definitions were not present in the retrieved repo/library context. Do not advance these candidates through guessed or legacy gates, do not use this record as a completed G9 output, and do not publish a Core from it.",
+    "next_required_action": "Recover the authoritative current Unrestricted G0-G12 gate contract, then rerun the projected experiment through the correct sequence using the existing ledger and supplied projected lineup population. Keep production and the permanent ledger unchanged."
   }
 }
