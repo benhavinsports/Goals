@@ -143,7 +143,8 @@ class LedgerHandoff(unittest.TestCase):
             "name":"Phillip Danault","documented_archetype_labels":[]}}}
         rows = concession_styles(profile,ledger,{},"8480022","r_circle",as_of)
         self.assertEqual(len(rows),1)
-        self.assertEqual(rows[0]["lane_status"],"PENDING")
+        self.assertEqual(rows[0]["lane_status"],"EXACT")
+        self.assertEqual(rows[0]["decision"],"PENDING")
         self.assertIsNone(rows[0]["archetype"])
         self.assertEqual(rows[0]["scorer_profile_receipt"]["name"],"Phillip Danault")
         self.assertEqual(archetype_decision(["interior_receiver"],rows)["decision"],"PENDING")
