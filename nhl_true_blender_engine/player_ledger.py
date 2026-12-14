@@ -25,6 +25,21 @@ def read_json(path, required=True):
         return {}
 
 
+def official_player_name(player_id):
+    """Resolve a display name from the NHL public player landing endpoint."""
+    url = f"https://api-web.nhle.com/v1/player/{player_id}/landing"
+    try:
+        request = Request(url, headers={"User-Agent": "NHL-True-Blender-Player-Ledger/1.0"})
+        with urlopen(request, timeout=12) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        first, last = payload.get("firstName"), payload.get("lastName")
+        if isinstance(first, dict): first = first.get("default") or next(iter(first.values()), "")
+        if isinstance(last, dict): last = last.get("default") or next(iter(last.values()), "")
+        name = " ".join(str(part).strip() for part in (first, last) if part).strip()
+        return name or None
+    except Exception:
+        return None
+
 def build(permanent, master, scouting, annotations):
     annotation_rows = annotations.get("annotations", []) if isinstance(annotations, dict) else []
     by_shooter, by_goalie = {}, {}
@@ -35,6 +50,22 @@ def build(permanent, master, scouting, annotations):
             by_shooter.setdefault(shooter, []).append(row)
         if goalie:
             by_goalie.setdefault(goalie, []).append(row)
+
+    # Resolve names for profiles that exist only in historical scouting evidence.
+    # This enriches display identity only; it cannot change any gate evidence.
+    unresolved_ids = set()
+    for kind in ("goalies", "skaters"):
+        permanent_rows = permanent.get(kind, {}) or {}
+        master_rows = (master.get(kind, {}) or {}).get("players", {}) or {}
+        scouting_rows = scouting.get(kind, {}) or {}
+        all_ids = set(map(str, permanent_rows)) | set(map(str, master_rows)) | set(map(str, scouting_rows))
+        for pid in all_ids:
+            base, money, scout = permanent_rows.get(pid, {}), master_rows.get(pid, {}), scouting_rows.get(pid, {})
+            if not (base.get("name") or money.get("name") or scout.get("name") or KNOWN_NHL_NAMES.get(pid)):
+                unresolved_ids.add(pid)
+    unresolved_ids = sorted(unresolved_ids)
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        official_names = dict(zip(unresolved_ids, pool.map(official_player_name, unresolved_ids)))
 
     groups = {}
     for kind in ("goalies", "skaters"):
@@ -49,8 +80,8 @@ def build(permanent, master, scouting, annotations):
             money = master_rows.get(pid, {})
             scout = scouting_rows.get(pid, {})
             teams = money.get("teams") or ([base.get("team")] if base.get("team") else [])
-            display_name = base.get("name") or money.get("name") or scout.get("name") or KNOWN_NHL_NAMES.get(pid)
-            name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else "unresolved")))
+            display_name = base.get("name") or money.get("name") or scout.get("name") or official_names.get(pid) or KNOWN_NHL_NAMES.get(pid)
+            name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("nhl_official_api" if official_names.get(pid) else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else "unresolved"))))
             cards[pid] = {
                 "player_id": pid,
                 "name": display_name or ("Name not present in source · " + pid),
