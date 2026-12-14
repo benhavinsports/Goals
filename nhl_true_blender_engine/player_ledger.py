@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
+from .player_ledger_official import collect, summarize, name
 
 # Verified NHL directory name fallbacks for IDs with blank names in the permanent snapshot.
 KNOWN_NHL_NAMES = {
@@ -42,7 +43,10 @@ def official_player_name(player_id):
     except Exception:
         return None
 
-def build(permanent, master, scouting, annotations):
+def build(permanent, master, scouting, annotations, official=None):
+    official = official or {}
+    identities = official.get("players", {})
+    hands = official.get("hands", {})
     annotation_rows = annotations.get("annotations", []) if isinstance(annotations, dict) else []
     by_shooter, by_goalie = {}, {}
     for row in annotation_rows:
@@ -63,7 +67,7 @@ def build(permanent, master, scouting, annotations):
         all_ids = set(map(str, permanent_rows)) | set(map(str, master_rows)) | set(map(str, scouting_rows))
         for pid in all_ids:
             base, money, scout = permanent_rows.get(pid, {}), master_rows.get(pid, {}), scouting_rows.get(pid, {})
-            if not (base.get("name") or money.get("name") or scout.get("name") or KNOWN_NHL_NAMES.get(pid)):
+            if not (base.get("name") or money.get("name") or scout.get("name") or name(identities.get(pid, {})) or KNOWN_NHL_NAMES.get(pid)):
                 unresolved_ids.add(pid)
     unresolved_ids = sorted(unresolved_ids)
     with ThreadPoolExecutor(max_workers=12) as pool:
@@ -75,22 +79,28 @@ def build(permanent, master, scouting, annotations):
         master_group = master.get(kind, {}) or {}
         master_rows = master_group.get("players", {}) or {}
         scouting_rows = scouting.get(kind, {}) or {}
-        ids = sorted(set(map(str, permanent_rows)) | set(map(str, master_rows)) | set(map(str, scouting_rows)))
+        ids = sorted(set(map(str, permanent_rows)) | set(map(str, master_rows)) | set(map(str, scouting_rows)) | set(official.get(kind, {})) | set(by_goalie if kind == "goalies" else by_shooter))
         cards = {}
         for pid in ids:
             base = permanent_rows.get(pid, {})
             money = master_rows.get(pid, {})
             scout = scouting_rows.get(pid, {})
             teams = money.get("teams") or ([base.get("team")] if base.get("team") else [])
-            display_name = base.get("name") or money.get("name") or scout.get("name") or official_names.get(pid) or KNOWN_NHL_NAMES.get(pid)
-            name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("nhl_official_api" if official_names.get(pid) else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else "unresolved"))))
+            identity = identities.get(pid, {})
+            official_name = name(identity)
+            official_rows = official.get(kind, {}).get(pid, [])
+            display_name = base.get("name") or money.get("name") or scout.get("name") or official_name or official_names.get(pid) or KNOWN_NHL_NAMES.get(pid)
+            name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("nhl_official_api" if official_name or official_names.get(pid) else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else "unresolved"))))
             cards[pid] = {
                 "player_id": pid,
                 "name": display_name or ("Name not present in source · " + pid),
                 "name_source": name_source,
-                "team": base.get("team") or (teams[0] if teams else None),
+                "team": base.get("team") or (teams[0] if teams else identity.get("team")),
                 "teams": teams,
-                "position": base.get("position") or money.get("position") or scout.get("position"),
+                "position": base.get("position") or money.get("position") or scout.get("position") or identity.get("positionCode"),
+                "official_handedness": {"hand": hands[pid][0], "source": hands[pid][1]} if pid in hands else None,
+                "official_goal_events": official_rows,
+                "official_event_summary": summarize(official_rows),
                 "permanent": base,
                 "moneypuck": money,
                 "scouting": scout,
@@ -111,6 +121,7 @@ def build(permanent, master, scouting, annotations):
         "title": "NHL Blender Complete Player Card Ledger",
         "purpose": "Unified read-only player reference. It does not select players or change Blender gates.",
         "coverage": permanent.get("coverage", {}),
+        "official_season_coverage": official.get("coverage"),
         "source_inventory": {
             "permanent_profiles_version": permanent.get("version"),
             "permanent_profiles_as_of": permanent.get("as_of"),
@@ -139,7 +150,7 @@ def build(permanent, master, scouting, annotations):
                 for c in groups["goalies"].values()
             ),
             "skaters_with_handedness": sum(
-                bool(c["permanent"].get("shooting_hand") or c["scouting"].get("hands"))
+                bool(c["permanent"].get("shooting_hand") or c["scouting"].get("hands") or c["official_handedness"])
                 for c in groups["skaters"].values()
             ),
         },
@@ -156,11 +167,13 @@ def main():
     parser.add_argument("--annotations", default="data/scorer-archetype-annotations-2026-12-13.json")
     parser.add_argument("--output", default="site/data/player-ledger.json")
     args = parser.parse_args()
+    master = read_json(args.master)
     result = build(
         read_json(args.permanent),
-        read_json(args.master),
+        master,
         read_json(args.scouting),
         read_json(args.annotations, required=False),
+        collect(f'{master["season"]}{int(master["season"]) + 1}'),
     )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)

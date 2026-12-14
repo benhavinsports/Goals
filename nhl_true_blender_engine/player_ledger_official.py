@@ -1,0 +1,127 @@
+"""Season-to-date NHL evidence for the published ledger only, never gate input."""
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+import json
+import time
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+API = "https://api-web.nhle.com/v1"
+
+
+def get(path):
+    for retry in range(3):
+        try:
+            with urlopen(Request(API + path, headers={"User-Agent": "Mozilla/5.0"}), timeout=12) as r:
+                return json.load(r)
+        except (OSError, ValueError):
+            if retry == 2:
+                raise
+            time.sleep(retry + 1)
+
+
+def name(row):
+    return " ".join(row.get(k, {}).get("default", "") for k in ("firstName", "lastName")).strip()
+
+
+def extract(game, captured):
+    ids = {str(p["playerId"]): p for p in game.get("rosterSpots", [])}
+    rows = []
+    for play in game.get("plays", []):
+        period = play.get("periodDescriptor", {})
+        d = play.get("details", {})
+        if play.get("typeDescKey") != "goal" or period.get("periodType") == "SO" or not d.get("scoringPlayerId"):
+            continue
+        shooter = str(d["scoringPlayerId"])
+        goalie = str(d["goalieInNetId"]) if d.get("goalieInNetId") else None
+        code = play.get("situationCode")
+        own_home = d.get("eventOwnerTeamId") == game["homeTeam"]["id"]
+        strength = None
+        if isinstance(code,str) and len(code) == 4 and code.isdigit():
+            own, opp = (int(code[2]),int(code[1])) if own_home else (int(code[1]),int(code[2]))
+            strength = "EV" if own == opp else "PP" if own > opp else "PK"
+        gid = str(game["id"])
+        rows.append({
+            "gameId": gid, "eventId": play["eventId"], "date": game["gameDate"],
+            "shooterId": shooter, "goalieId": goalie, "shooterName": name(ids.get(shooter, {})),
+            "shooterPosition": ids.get(shooter, {}).get("positionCode"),
+            "officialShotType": d.get("shotType"), "shot_origin_xy": [d["xCoord"],d["yCoord"]] if "xCoord" in d and "yCoord" in d else None,
+            "strength": strength, "situationCode": code, "period": period.get("number"),
+            "timeInPeriod": play.get("timeInPeriod"), "emptyNet": not goalie,
+            "assistIds": [d[k] for k in ("assist1PlayerId","assist2PlayerId") if d.get(k)],
+            "source": f"{API}/gamecenter/{gid}/play-by-play", "clip": d.get("highlightClipSharingUrl"),
+            "trackingReplay": play.get("pptReplayUrl"), "observed_at": captured,
+        })
+    period = (game.get("periodDescriptor") or {}).get("periodType")
+    away, home = game["awayTeam"].get("score"), game["homeTeam"].get("score")
+    if game.get("gameState") not in {"OFF", "FINAL"} or type(away) is not int or type(home) is not int or len(rows) != away + home - (period == "SO"):
+        raise ValueError(f"Official scoring count did not reconcile for {game['id']}")
+    return rows, ids
+
+
+def collect(season, today=None, fetch=get):
+    today = today or datetime.now(ZoneInfo("America/New_York")).date()
+    start = date(int(season[:4]), 9, 15)
+    captured = datetime.now(timezone.utc).isoformat()
+    weeks = [(start+timedelta(days=i)).isoformat() for i in range(0,(today-start).days+1,7)]
+    games, teams = set(), set()
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        for schedule in pool.map(fetch, ["/schedule/" + week for week in weeks]):
+            for day in schedule["gameWeek"]:
+                if date.fromisoformat(day["date"]) > today:
+                    continue
+                for g in day["games"]:
+                    if str(g["season"]) != season or g["gameType"] != 2:
+                        continue
+                    teams.update(g[key]["abbrev"] for key in ("homeTeam","awayTeam"))
+                    if g["gameState"] in {"FINAL","OFF"}:
+                        games.add(g["id"])
+        if not games:
+            raise ValueError("No completed NHL regular-season games found for ledger")
+        hands, players = {}, {}
+        for team, roster in zip(sorted(teams), pool.map(fetch, [f"/roster/{t}/{season}" for t in sorted(teams)])):
+            for group in roster.values():
+                for p in group:
+                    pid = str(p["id"])
+                    if p.get("shootsCatches") in {"L","R"}:
+                        hands[pid] = (p["shootsCatches"], f"{API}/roster/{team}/{season}")
+                    players[pid] = {**p, "team": team}
+        rows = []
+        for payload in pool.map(fetch, [f"/gamecenter/{gid}/play-by-play" for gid in sorted(games)]):
+            events, identities = extract(payload,captured)
+            rows.extend(events)
+            for pid, p in identities.items():
+                players.setdefault(pid,p)
+    missing = sorted({row["shooterId"] for row in rows} - hands.keys())
+    def recover_hand(pid):
+        path = f"/player/{pid}/landing"
+        try:
+            hand = fetch(path).get("shootsCatches")
+        except (OSError, ValueError):
+            return pid, None
+        return pid, (hand, API + path) if hand in {"L","R"} else None
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        hands.update({pid: hand for pid, hand in pool.map(recover_hand, missing) if hand})
+    by_scorer, by_goalie = defaultdict(list), defaultdict(list)
+    for row in rows:
+        hand = hands.get(row["shooterId"])
+        if hand:
+            row["shooterHandedness"], row["shooterHandednessSource"] = hand
+        by_scorer[row["shooterId"]].append(row)
+        if row["goalieId"]:
+            by_goalie[row["goalieId"]].append(row)
+    return {"skaters": by_scorer, "goalies": by_goalie, "players": players, "hands": hands,
+            "coverage": {"season":season, "observed_at":captured, "final_games_reconciled":len(games),
+                         "credited_goals":len(rows), "empty_net_goals":sum(r["emptyNet"] for r in rows),
+                         "goals_with_unknown_handedness":sum(not r.get("shooterHandedness") for r in rows)}}
+
+
+def summarize(rows):
+    pockets = Counter()
+    for r in rows:
+        h,p=r.get("shooterHandedness"),r.get("shooterPosition")
+        key = h + ("-shot defense" if p == "D" else "-shot forward") if h in {"L","R"} and p in {"C","L","R","F","D","LW","RW"} else "Unclassified"
+        pockets[key] += 1
+    return {"shot_types":dict(Counter(r.get("officialShotType") or "Not recorded" for r in rows)),
+            "hand_position":dict(pockets)}
