@@ -33,3 +33,20 @@ target is not applicable only when official credit and the defending side's
 goalie flag both indicate an empty net. Existing disputes stay open. The output
 keeps the original queue intact and includes evidence receipts plus the smaller
 remaining queue. It is not a published Ledger or a change to the runner.
+
+## Recovery batch 2: conflicting descriptions of the same finish
+
+```sh
+python -m nhl_true_blender_engine.ledger_recovery_reconciliation \
+  recovery-batch.json player-ledger.json joint-scouting-receipts.json \
+  NHL_Gamecenter_Verified_2026-12-14.zip reconciliation.json
+```
+
+Supply the same joined scouting receipts used to build the queue, including any
+archived runner additions. A single goal can be both a slap shot (release) and
+a one-timer (timing), or a backhand (release) and a put-back (rebound finish).
+Only reconcile when the official event confirms the release and two separately
+sourced NHL observations are tied to the same goal, scorer, goalie, and date.
+The result preserves both original claims and receipts. Two competing release
+labels, a third competing claim, or an unverified match stays open. This records
+evidence dimensions, not a new Blender gate or a live Ledger change.

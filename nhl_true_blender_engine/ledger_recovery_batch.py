@@ -31,22 +31,18 @@ def disposition(field, facts, play, game):
     return None
 
 
-def recover(queue, ledger, archive):
+def verified_goal_plays(scope, ledger, archive, event_ids):
+    """Yield only archive-backed, identity-matched credited goals."""
     manifest = json.loads(archive.read(ROOT + "manifest.json"))
     identity = build(ledger)
     season, cutoff = identity["season"], identity["snapshot_as_of"]
     if any((q["season"], q.get("as_of", q.get("ledger_as_of"))) != (season, cutoff)
-           for q in (queue, manifest)):
+           for q in (scope, manifest)):
         raise ValueError("Queue, archive and Ledger must use the same snapshot")
-    jobs = defaultdict(dict)
-    for check in queue["event_review_queue"]:
-        if check["state"] == "not_documented" and check["field"] in ("goalieTarget", "finishingAction"):
-            jobs[check["event_id"]][check["field"]] = check
     receipts = defaultdict(list)
     for receipt in identity["receipts"]:
-        if receipt["entity_id"] in jobs:
+        if receipt["entity_id"] in event_ids:
             receipts[receipt["entity_id"]].append(receipt)
-    resolved, active = [], set()
     for gid, capture in sorted(manifest["games"].items()):
         source = f"https://api-web.nhle.com/v1/gamecenter/{gid}/play-by-play"
         path = capture["raw_payload_reference"]
@@ -61,7 +57,7 @@ def recover(queue, ledger, archive):
             if play["typeDescKey"] != "goal":
                 continue
             event = f"nhl:game:{gid}:event:{play['eventId']}"
-            if event not in jobs:
+            if event not in event_ids:
                 continue
             choices = receipts[event]
             if len({canonical(r["normalized_value"]) for r in choices}) != 1:
@@ -78,24 +74,38 @@ def recover(queue, ledger, archive):
                 or facts["period"] != play["periodDescriptor"]["number"]
                 or facts["period_time"] != play["timeInPeriod"]):
                 continue
-            for field in sorted(jobs[event]):
-                result = disposition(field, facts, play, game)
-                if not result:
-                    continue
-                row = {"event_id": event, "field": field, "status": result[0], "value": result[1],
-                       "game_date": facts["game_date"], "scorer": facts["scorer"], "goalie": facts["goalie"],
-                       "shot_type": d.get("shotType"), "situation_code": play.get("situationCode"),
-                       "source_uri": source, "captured_at": capture["retrieved_at"], "capture_id": capture["capture_id"],
-                       "raw_payload_sha256": digest, "raw_payload_reference": path,
-                       "official_evidence_id": r["evidence_id"],
-                       "affected_roles": jobs[event][field]["affected_roles"]}
-                key = (event, field)
-                if key in active:
-                    raise ValueError(f"Duplicate goal-field: {key}")
-                active.add(key)
-                resolved.append(row)
+            yield event, facts, play, game, r, capture
+
+
+def recover(queue, ledger, archive):
+    jobs = defaultdict(dict)
+    for check in queue["event_review_queue"]:
+        if check["state"] == "not_documented" and check["field"] in ("goalieTarget", "finishingAction"):
+            jobs[check["event_id"]][check["field"]] = check
+    resolved, active = [], set()
+    for event, facts, play, game, r, capture in verified_goal_plays(queue, ledger, archive, jobs):
+        d = play["details"]
+        source = capture["source_uri"]
+        digest = capture["raw_payload_sha256"]
+        path = capture["raw_payload_reference"]
+        for field in sorted(jobs[event]):
+            result = disposition(field, facts, play, game)
+            if not result:
+                continue
+            row = {"event_id": event, "field": field, "status": result[0], "value": result[1],
+                   "game_date": facts["game_date"], "scorer": facts["scorer"], "goalie": facts["goalie"],
+                   "shot_type": d.get("shotType"), "situation_code": play.get("situationCode"),
+                   "source_uri": source, "captured_at": capture["retrieved_at"], "capture_id": capture["capture_id"],
+                   "raw_payload_sha256": digest, "raw_payload_reference": path,
+                   "official_evidence_id": r["evidence_id"],
+                   "affected_roles": jobs[event][field]["affected_roles"]}
+            key = (event, field)
+            if key in active:
+                raise ValueError(f"Duplicate goal-field: {key}")
+            active.add(key)
+            resolved.append(row)
     remaining = [j for j in queue["event_review_queue"] if (j["event_id"], j["field"]) not in active]
-    return {"schema_version": 1, "as_of": cutoff, "season": season,
+    return {"schema_version": 1, "as_of": queue["as_of"], "season": queue["season"],
             "resolved": resolved, "remaining_event_review_queue": remaining,
             "profile_recovery_queue": queue["profile_recovery_queue"],
             "coverage": {"before": len(queue["event_review_queue"]), "after": len(remaining),
