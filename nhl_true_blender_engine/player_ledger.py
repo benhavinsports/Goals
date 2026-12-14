@@ -1,0 +1,129 @@
+"""Build a single read-only player-card ledger from the established profile sources.
+
+This module joins records by stable NHL player ID. It does not infer missing fields,
+rank players, select a Core, or alter any Blender gate.
+"""
+import argparse
+import json
+from pathlib import Path
+from datetime import datetime, timezone
+
+
+def read_json(path, required=True):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        if required:
+            raise
+        return {}
+
+
+def build(permanent, master, scouting, annotations):
+    annotation_rows = annotations.get("annotations", []) if isinstance(annotations, dict) else []
+    by_shooter, by_goalie = {}, {}
+    for row in annotation_rows:
+        shooter = str(row.get("shooterId") or "")
+        goalie = str(row.get("goalieId") or "")
+        if shooter:
+            by_shooter.setdefault(shooter, []).append(row)
+        if goalie:
+            by_goalie.setdefault(goalie, []).append(row)
+
+    groups = {}
+    for kind in ("goalies", "skaters"):
+        permanent_rows = permanent.get(kind, {}) or {}
+        master_group = master.get(kind, {}) or {}
+        master_rows = master_group.get("players", {}) or {}
+        scouting_rows = scouting.get(kind, {}) or {}
+        ids = sorted(set(map(str, permanent_rows)) | set(map(str, master_rows)) | set(map(str, scouting_rows)))
+        cards = {}
+        for pid in ids:
+            base = permanent_rows.get(pid, {})
+            money = master_rows.get(pid, {})
+            scout = scouting_rows.get(pid, {})
+            teams = money.get("teams") or ([base.get("team")] if base.get("team") else [])
+            cards[pid] = {
+                "player_id": pid,
+                "name": base.get("name") or money.get("name") or scout.get("name"),
+                "team": base.get("team") or (teams[0] if teams else None),
+                "teams": teams,
+                "position": base.get("position") or money.get("position") or scout.get("position"),
+                "permanent": base,
+                "moneypuck": money,
+                "scouting": scout,
+                "scorer_archetype_annotations": by_shooter.get(pid, []) if kind == "skaters" else [],
+                "scorer_annotations_against": by_goalie.get(pid, []) if kind == "goalies" else [],
+            }
+        groups[kind] = cards
+
+    generated = datetime.now(timezone.utc).isoformat()
+    stamps = [str(x) for x in (
+        permanent.get("as_of"), master.get("observed_at"), scouting.get("as_of"), annotations.get("as_of")
+    ) if x]
+    return {
+        "schema_version": 1,
+        "generated_at": generated,
+        "as_of": max(stamps) if stamps else generated,
+        "date": scouting.get("date") or permanent.get("as_of"),
+        "title": "NHL Blender Complete Player Card Ledger",
+        "purpose": "Unified read-only player reference. It does not select players or change Blender gates.",
+        "coverage": permanent.get("coverage", {}),
+        "source_inventory": {
+            "permanent_profiles_version": permanent.get("version"),
+            "permanent_profiles_as_of": permanent.get("as_of"),
+            "moneypuck_observed_at": master.get("observed_at"),
+            "moneypuck_source": master.get("source"),
+            "moneypuck_sha256": {
+                kind: (master.get(kind, {}) or {}).get("sha256") for kind in ("goalies", "skaters")
+            },
+            "moneypuck_columns": {
+                kind: (master.get(kind, {}) or {}).get("source_columns", []) for kind in ("goalies", "skaters")
+            },
+            "scouting_as_of": scouting.get("as_of"),
+            "scouting_date": scouting.get("date"),
+            "scorer_annotations_as_of": annotations.get("as_of"),
+            "scorer_annotations_method": annotations.get("method"),
+        },
+        "counts": {
+            "goalies": len(groups["goalies"]),
+            "skaters": len(groups["skaters"]),
+            "scorer_archetype_annotations": len(annotation_rows),
+            "goalies_with_edge_profiles": sum(
+                bool(c["permanent"].get("latest_goalie_edge_zone_profile") or c["scouting"].get("edge", {}).get("areas"))
+                for c in groups["goalies"].values()
+            ),
+            "skaters_with_handedness": sum(
+                bool(c["permanent"].get("shooting_hand") or c["scouting"].get("hands"))
+                for c in groups["skaters"].values()
+            ),
+        },
+        "goalies": groups["goalies"],
+        "skaters": groups["skaters"],
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--permanent", default="data/permanent-player-profiles-g0-g3.json")
+    parser.add_argument("--master", default="site/data/master-ledger.json")
+    parser.add_argument("--scouting", default="site/data/scouting-ledger.json")
+    parser.add_argument("--annotations", default="data/scorer-archetype-annotations-2026-12-13.json")
+    parser.add_argument("--output", default="site/data/player-ledger.json")
+    args = parser.parse_args()
+    result = build(
+        read_json(args.permanent),
+        read_json(args.master),
+        read_json(args.scouting),
+        read_json(args.annotations, required=False),
+    )
+    output = Path(args.output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(json.dumps({"output": str(output), "goalies": result["counts"]["goalies"],
+                      "skaters": result["counts"]["skaters"],
+                      "annotations": result["counts"]["scorer_archetype_annotations"],
+                      "as_of": result["as_of"]}))
+
+
+if __name__ == "__main__":
+    main()
