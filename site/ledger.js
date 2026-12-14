@@ -371,7 +371,7 @@
   }
   function start() {
     $("meta").textContent = "Loading the unified permanent player ledger…";
-    fetch("./data/player-ledger.json?v=20261214-named-directory", { cache: "no-store" })
+    fetch("./data/player-ledger.json?v=20261214-named-directory-v2", { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .then((data) => {
         state.data = data;
