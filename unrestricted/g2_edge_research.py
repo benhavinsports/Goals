@@ -103,14 +103,20 @@ def merge_scouting_events(ledger, roster=None):
                      ("gameId", "eventId", "shooterId", "goalieId"))
 
     def usable(row):
-        source = row.get("annotation_source") or row.get("source")
         stamp = row.get("published_at")
         try:
             observed = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
-            return bool(source and source.startswith("https://") and as_of
-                        and observed.tzinfo is not None and observed <= as_of)
+            return bool(as_of and observed.tzinfo is not None and observed <= as_of)
         except (TypeError, ValueError):
             return False
+
+    def source_for(row, field, source_field):
+        if source_field:
+            return row.get(source_field)
+        if field in ("finishingAction", "goalieTarget", "opportunityOrigin",
+                     "delivery", "defensiveBreakdown", "annotation_source"):
+            return row.get("annotation_source")
+        return row.get("official_source") or row.get("source")
 
     saved_by_event = {}
     for group, field in (("skaters", "goals"), ("goalies", "concessions")):
@@ -154,9 +160,14 @@ def merge_scouting_events(ledger, roster=None):
                 value = row.get(field)
                 if value in (None, "", [], {}):
                     continue
-                source = (row.get(source_field) if source_field else None) or row.get("annotation_source") or row.get("source")
+                source = source_for(row, field, source_field)
                 published_at = (row.get(timestamp_field) if timestamp_field else None) or row.get("published_at")
-                if not source or not source.startswith("https://") or not published_at:
+                try:
+                    observed = datetime.fromisoformat(str(published_at).replace("Z", "+00:00"))
+                except (TypeError, ValueError):
+                    continue
+                if (not source or not source.startswith("https://") or not as_of
+                        or observed.tzinfo is None or observed > as_of):
                     continue
                 value_key = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
                 candidates.setdefault(value_key, {"value": value, "receipts": []})
