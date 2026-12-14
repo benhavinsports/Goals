@@ -246,7 +246,7 @@
     if (goalie) {
       const edgeProfile = permanent.latest_goalie_edge_zone_profile ||
         ((permanent.goalie_edge_zone_profiles || []).slice(-1)[0] || {});
-      const zones = edgeProfile.zones || {};
+      const zones = edgeProfile.zones || (scouting.edge || {}).areas || {};
       const edgeRows = Object.entries(zones).map(([name, row]) => ({ label: name.replaceAll("_", " "), value: row.goals ?? row.goalsAgainst ?? 0,
         detail: "Shots " + number(row.shots ?? row.shotsAgainst) + " · saves " + number(row.saves) + " · save% " + pct(row.save_pct ?? row.savePctg) }));
       append(chartGrid, singleChart("NHL EDGE goals conceded by exact area", edgeRows));
@@ -267,6 +267,10 @@
       const shotTypes = permanent.observed_shot_types || {};
       append(chartGrid, singleChart("Observed shot types",
         Object.entries(shotTypes).map(([label, value]) => ({ label: label.replaceAll("_", " "), value }))));
+      const skaterEdge = (scouting.edge || {}).areas || {};
+      append(chartGrid, singleChart("NHL EDGE credited goal origins",
+        Object.entries(skaterEdge).map(([label, row]) => ({ label: label.replaceAll("_", " "), value: row.goals,
+          detail: "Shots on goal " + number(row.sog) }))));
     }
     append(card, chartGrid);
 
