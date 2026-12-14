@@ -18,3 +18,18 @@ handoff with #29 retained all 3,329 officially verified goals. The input scoutin
 snapshot and its archived copy matched byte for byte. Joining the dated Dec. 12
 run recovered saved scouting evidence on 327 additional current-season goals.
 The resulting audit covered all 826 active-season skaters and 81 goalies.
+
+## Recovery batch 1: previously archived NHL play-by-play
+
+```sh
+python -m nhl_true_blender_engine.ledger_recovery_batch coverage.json player-ledger.json \
+  NHL_Gamecenter_Verified_2026-12-14.zip recovery-batch.json
+```
+
+The batch checks the archived body digest and matches the credited event, scorer,
+goalie, date, period, and clock. Official tip-in/deflected goals against a goalie
+document a deflection, not a shooter archetype or net-entry target. A goalie
+target is not applicable only when official credit and the defending side's
+goalie flag both indicate an empty net. Existing disputes stay open. The output
+keeps the original queue intact and includes evidence receipts plus the smaller
+remaining queue. It is not a published Ledger or a change to the runner.
