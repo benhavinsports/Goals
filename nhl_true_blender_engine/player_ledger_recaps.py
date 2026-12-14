@@ -152,6 +152,90 @@ def enrich_reviewed_finish(row):
     return row
 
 
+# Exact adjudications where the recap describes a different touch from
+# the one that scored. The same-goal highlight and official credit agree.
+CREDITED_TOUCH_CORRECTIONS = {
+    # Anthony Duclair
+    ('2026020125', '154', '8477407', '8475683'): {
+        "date": '2026-10-17',
+        "period": 1,
+        "timeInPeriod": '08:18',
+        "officialShotType": 'wrist',
+        "prior": 'backhand',
+        "prior_source": 'https://www.nhl.com/news/new-york-islanders-toronto-maple-leafs-game-recap-october-17-2026',
+        "value": 'wrist',
+        "clip": 'https://www.nhl.com/video/nyi-tor-duclair-scores-goal-against-sergei-bobrovsky-6407028547112',
+    },
+    # Tim Washe
+    ('2026020157', '873', '8485512', '8482076'): {
+        "date": '2026-10-22',
+        "period": 3,
+        "timeInPeriod": '08:20',
+        "officialShotType": 'tip-in',
+        "prior": 'slap',
+        "prior_source": 'https://www.nhl.com/news/anaheim-ducks-new-jersey-devils-game-recap-october-22-2026',
+        "value": 'deflection',
+        "clip": 'https://www.nhl.com/video/ana-njd-washe-scores-goal-against-nicolas-daws-6407264812112',
+    },
+    # Sidney Crosby
+    ('2026020275', '770', '8471675', '8475311'): {
+        "date": '2026-11-07',
+        "period": 2,
+        "timeInPeriod": '17:13',
+        "officialShotType": 'deflected',
+        "prior": 'one_timer',
+        "prior_source": 'https://www.nhl.com/news/pittsburgh-penguins-los-angeles-kings-game-recap-november-7-2026',
+        "value": 'deflection',
+        "clip": 'https://www.nhl.com/video/pit-lak-crosby-scores-goal-against-darcy-kuemper-6408089762112',
+    },
+    # Ryan O'Reilly
+    ('2026020115', '885', '8475158', '8477968'): {
+        "date": '2026-10-15',
+        "period": 3,
+        "timeInPeriod": '09:05',
+        "officialShotType": 'backhand',
+        "prior": 'one_timer',
+        "prior_source": 'https://www.nhl.com/news/san-jose-sharks-nashville-predators-game-recap-october-15-2026',
+        "value": 'backhand',
+        "clip": 'https://www.nhl.com/video/sjs-nsh-o-reilly-scores-ppg-against-alex-nedeljkovic-6406943808112',
+    },
+    # Connor Bedard
+    ('2026020203', '252', '8484144', '8476434'): {
+        "date": '2026-10-29',
+        "period": 1,
+        "timeInPeriod": '05:59',
+        "officialShotType": 'backhand',
+        "prior": 'deflection',
+        "prior_source": 'https://www.nhl.com/news/chicago-blackhawks-detroit-red-wings-game-recap-october-29-2026',
+        "value": 'backhand',
+        "clip": 'https://www.nhl.com/video/chi-det-bedard-scores-goal-against-john-gibson-6407626657112',
+    },
+}
+
+
+def enrich_credited_touch_correction(row):
+    ref = CREDITED_TOUCH_CORRECTIONS.get(event_key(row))
+    if not ref or row.get("emptyNet") is not False:
+        return row
+    if any(row.get(k) != ref[k] for k in ("date", "period", "timeInPeriod", "officialShotType")):
+        return row
+    official = "https://api-web.nhle.com/v1/gamecenter/" + str(row["gameId"]) + "/play-by-play"
+    if (row.get("official_source") or row.get("source")) != official:
+        return row
+    if (row.get("clip") or "").replace("https://nhl.com/", "https://www.nhl.com/", 1) != ref["clip"]:
+        return row
+    if row.get("ledgerFinishSource"):
+        return row
+    previous = row.get("finishingAction")
+    if previous and previous != ref["value"]:
+        if previous != ref["prior"] or (row.get("annotation_source") or row.get("source")) != ref["prior_source"]:
+            return row
+        row["ledgerPreviousFinish"] = {"value": previous, "source": ref["prior_source"]}
+    row["finishingAction"] = ref["value"]
+    row["ledgerFinishSource"] = ref["clip"]
+    return row
+
+
 FIELDS = (
     "shooterArchetype", "shooterArchetypeSource", "edgeArea", "edgeAreaSource",
     "goalieTarget", "finishingAction",
@@ -220,6 +304,7 @@ def collect(official, collector=collect_annotations, fetch=official_recap):
 def enrich(row, by_event):
     """Only add missing fields. Never replace a curated scouting observation."""
     enrich_reviewed_finish(row)
+    enrich_credited_touch_correction(row)
     receipt = by_event.get(event_key(row))
     if not receipt or not receipt.get("source"):
         return row

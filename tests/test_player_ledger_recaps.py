@@ -1,7 +1,7 @@
 import unittest
 
 from nhl_true_blender_engine.player_ledger_recaps import (
-    GAME_0506_LEGACY_RECAP, GAME_0506_RECAP, collect, enrich,
+    CREDITED_TOUCH_CORRECTIONS, GAME_0506_LEGACY_RECAP, GAME_0506_RECAP, collect, enrich,
 )
 
 
@@ -103,6 +103,27 @@ class PlayerLedgerRecapsTest(unittest.TestCase):
                             {"goalieId": 8482123}, {"shooterId": 10}, {"emptyNet": True}):
                     self.assertEqual(compile_record({**row, **bad}), {})
                 self.assertEqual(enrich(dict(row, **{field: "curated"}), evidence)[field], "curated")
+
+
+    def test_credited_touch_corrections_only_replace_exact_legacy_parser_rows(self):
+        self.assertEqual(len(CREDITED_TOUCH_CORRECTIONS), 5)
+        for (game, event, scorer, goalie), ref in CREDITED_TOUCH_CORRECTIONS.items():
+            with self.subTest(game=game, event=event):
+                row = {k: ref[k] for k in ("date", "period", "timeInPeriod", "officialShotType")}
+                row.update(gameId=game, eventId=int(event), shooterId=int(scorer), goalieId=int(goalie),
+                           emptyNet=False, finishingAction=ref["prior"], annotation_source=ref["prior_source"],
+                           official_source=f"https://api-web.nhle.com/v1/gamecenter/{game}/play-by-play",
+                           clip=ref["clip"].replace("https://www.nhl.com/", "https://nhl.com/"))
+                result = enrich(dict(row), {})
+                self.assertEqual(result["finishingAction"], ref["value"])
+                self.assertEqual(result["ledgerFinishSource"], ref["clip"])
+                self.assertEqual(result["ledgerPreviousFinish"], {"value": ref["prior"], "source": ref["prior_source"]})
+                self.assertEqual(enrich(dict(result), {}), result)
+                self.assertFalse({"goalieTarget", "shooterArchetype", "edgeArea"} & result.keys())
+                for bad in ({"goalieId": -1}, {"timeInPeriod": "00:00"}, {"officialShotType": "other"},
+                            {"emptyNet": True}, {"clip": "other"}, {"finishingAction": "other"},
+                            {"ledgerFinishSource": "https://example.test/curated"}, {"annotation_source": "other"}):
+                    self.assertEqual(enrich({**row, **bad}, {}), {**row, **bad})
 
 if __name__ == "__main__":
     unittest.main()
