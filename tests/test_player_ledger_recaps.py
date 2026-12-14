@@ -25,5 +25,18 @@ class PlayerLedgerRecapsTest(unittest.TestCase):
         self.assertNotIn("finishingAction", disputed)
 
 
+    def test_reviewed_clip_source_is_kept_when_recap_has_other_fields(self):
+        row = {"gameId":"2026020377","eventId":720,"shooterId":"8478498","goalieId":"8482123",
+               "shooterName":"Jake DeBrusk","period":2,"timeInPeriod":"16:56",
+               "date":"2026-11-22","emptyNet":False}
+        recap = {**row,"shooterArchetype":"rebound_finisher","source":"https://www.nhl.com/news/example"}
+        annotations, _ = collect({"games":[{}], "skaters":{"8478498":[row]}},
+                                 collector=lambda *a, **k: ([recap], []))
+        result = enrich(dict(row), annotations)
+        self.assertEqual(result["finishingAction"], "put_back")
+        self.assertIn("/video/chi-van-debrusk-", result["ledgerFinishSource"])
+        self.assertEqual(result["shooterArchetypeSource"], recap["source"])
+        self.assertNotIn("goalieTarget", result)
+
 if __name__ == "__main__":
     unittest.main()

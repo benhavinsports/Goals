@@ -15,6 +15,37 @@ RECAP_ALTERNATIVES = {
 # Verified multi-sentence recap descriptions that the strict scorer-prefix
 # extractor cannot safely generalize. Keyed by all four official identities.
 RECAP_REVIEWED = {
+    # NHL event-linked clip descriptions confirm the actual credited finish.
+    # Jake DeBrusk: official clip description; no net-entry claim.
+    ("2026020377", "720", "8478498", "8482123"): {
+        "date": "2026-11-22", "period": 2, "timeInPeriod": "16:56",
+        "source": "https://www.nhl.com/video/chi-van-debrusk-scores-goal-against-drew-commesso-6408749455112",
+        "finishingAction": "put_back",
+    },
+    # Drake Batherson: official clip description; no net-entry claim.
+    ("2026020076", "1091", "8480208", "8483575"): {
+        "date": "2026-10-10", "period": 3, "timeInPeriod": "18:37",
+        "source": "https://www.nhl.com/video/nsh-ott-pinto-scores-goal-against-matt-murray-6406627326112",
+        "finishingAction": "deflection",
+    },
+    # Pius Suter: official clip description; no net-entry claim.
+    ("2026020461", "697", "8480459", "8482123"): {
+        "date": "2026-12-04", "period": 2, "timeInPeriod": "17:28",
+        "source": "https://www.nhl.com/video/chi-stl-suter-scores-ppg-against-drew-commesso-6409298740112",
+        "finishingAction": "put_back",
+    },
+    # Vasily Podkolzin: official clip description; no net-entry claim.
+    ("2026020187", "130", "8481617", "8485545"): {
+        "date": "2026-10-26", "period": 1, "timeInPeriod": "06:10",
+        "source": "https://www.nhl.com/video/det-edm-podkolzin-scores-goal-against-michal-postava-6407448833112",
+        "finishingAction": "deflection",
+    },
+    # Zeev Buium: official clip description; no net-entry claim.
+    ("2026020377", "294", "8484798", "8482123"): {
+        "date": "2026-11-22", "period": 1, "timeInPeriod": "13:27",
+        "source": "https://www.nhl.com/video/chi-van-buium-scores-goal-against-drew-commesso-6408748815112",
+        "finishingAction": "slap", "shooterArchetype": "point_shooter_through_traffic",
+    },
     # Official slow-motion replay, 00:37.6–00:38.0: far post, above
     # Martin's right-side blocker. The release origin does not prove the entry.
     ("2026020113", "751", "8482684", "8477484"): {
@@ -103,7 +134,14 @@ def collect(official, collector=collect_annotations, fetch=official_recap):
                 and all(row.get(k) == ref[k] for k in ("date", "period", "timeInPeriod"))):
             saved = enrichments.setdefault(event_key(row), {})
             for k, value in ref.items():
-                saved.setdefault(k, value)
+                if k not in saved:
+                    saved[k] = value
+                    # Keep the curated clip attached to its field even when the
+                    # same event already carries a different recap source.
+                    if k == "finishingAction":
+                        saved["ledgerFinishSource"] = ref["source"]
+                    if k == "goalieTarget":
+                        saved["ledgerTargetSource"] = ref["source"]
             if ref.get("shooterArchetype") and saved.get("shooterArchetype") == ref["shooterArchetype"]:
                 saved.setdefault("shooterArchetypeSource", ref["source"])
             if ref.get("edgeArea") and saved.get("edgeArea") == ref["edgeArea"]:
