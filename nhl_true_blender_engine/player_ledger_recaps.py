@@ -15,6 +15,13 @@ RECAP_ALTERNATIVES = {
 # Verified multi-sentence recap descriptions that the strict scorer-prefix
 # extractor cannot safely generalize. Keyed by all four official identities.
 RECAP_REVIEWED = {
+    # Official slow-motion replay, 00:37.6–00:38.0: far post, above
+    # Martin's right-side blocker. The release origin does not prove the entry.
+    ("2026020113", "751", "8482684", "8477484"): {
+        "date": "2026-10-15", "period": 2, "timeInPeriod": "16:34",
+        "source": "https://www.nhl.com/video/nyr-njd-hughes-scores-goal-against-spencer-martin-6406933962112",
+        "goalieTarget": "blocker_side", "finishingAction": "wrist",
+    },
     ("2026020035", "861", "8484471", "8479973"): {
         "date": "2026-10-04", "period": 3, "timeInPeriod": "04:56",
         "source": "https://www.nhl.com/redwings/news/recap-detroit-again-shows-pushback-but-drops-3-2-decision-to-jets",
