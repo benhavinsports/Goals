@@ -42,9 +42,12 @@ def build(permanent, master, scouting, annotations):
             money = master_rows.get(pid, {})
             scout = scouting_rows.get(pid, {})
             teams = money.get("teams") or ([base.get("team")] if base.get("team") else [])
+            display_name = base.get("name") or money.get("name") or scout.get("name")
+            name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else "unresolved"))
             cards[pid] = {
                 "player_id": pid,
-                "name": base.get("name") or money.get("name") or scout.get("name"),
+                "name": display_name or ("Name not present in source · " + pid),
+                "name_source": name_source,
                 "team": base.get("team") or (teams[0] if teams else None),
                 "teams": teams,
                 "position": base.get("position") or money.get("position") or scout.get("position"),
@@ -87,6 +90,9 @@ def build(permanent, master, scouting, annotations):
         "counts": {
             "goalies": len(groups["goalies"]),
             "skaters": len(groups["skaters"]),
+            "named_goalies": sum(c["name_source"] != "unresolved" for c in groups["goalies"].values()),
+            "named_skaters": sum(c["name_source"] != "unresolved" for c in groups["skaters"].values()),
+            "unresolved_names": sum(c["name_source"] == "unresolved" for group in groups.values() for c in group.values()),
             "scorer_archetype_annotations": len(annotation_rows),
             "goalies_with_edge_profiles": sum(
                 bool(c["permanent"].get("latest_goalie_edge_zone_profile") or c["scouting"].get("edge", {}).get("areas"))
