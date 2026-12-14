@@ -11,6 +11,7 @@ def build(directory, observed_at, season):
         path = Path(directory)/f"{kind}.csv"
         raw = path.read_bytes()
         rows = csv.DictReader(raw.decode("utf-8-sig").splitlines())
+        source_columns = rows.fieldnames or []
         by_id = {}
         prefix = "" if kind == "goalies" else "I_F_"
         for r in rows:
