@@ -128,7 +128,7 @@ jobs:
                   prior = json.loads(progress.read_text()) if progress.exists() else {}
                   if (summary['games_covered'], summary['as_of']) >= (prior.get('games_covered', -1), prior.get('as_of', '')):
                       progress.write_text(json.dumps(summary, indent=2) + '\n')
-              if valid and not target.exists():
+              if valid and pregame and not target.exists():
                   result['verified'] = True
                   result['pregame'] = pregame
                   result['publishedAt'] = issued.isoformat()
@@ -175,11 +175,10 @@ jobs:
           for p in Path('unrestricted/progress').glob('????-??-??.json'):
               r = json.loads(p.read_text())
               if r.get('trigger_event') in ('schedule','push','workflow_dispatch'):
-                  # The current execution view follows the newest complete
-                  # native solver result, not the immutable first issued card.
-                  # Preserve historical cards in their separate archive.
+                  # An issued card is authoritative. Late native output remains
+                  # available in progress, but cannot replace the issued card.
                   if r.get('core') and r.get('games_covered') == r.get('games_scheduled') and r.get('games_covered', 0) > 0:
-                      entries[r['date']] = display(r)
+                      entries.setdefault(r['date'], display(r))
                   else:
                       entries.setdefault(r['date'], display(r))
           latest = entries[max(entries)] if entries else {}
