@@ -274,16 +274,26 @@ jobs:
               profile=merged['goalies'].get(str(p.get('player_id',pid)),{})
               print('EDGE coverage',p.get('name'),bool(profile.get('edge',{}).get('areas')),'event concessions',len(profile.get('concessions',[])),'net-entry',profile.get('net_entry_concessions',{}))
           PY
+      - name: Restore dated season recap cache
+        uses: actions/cache@v4
+        with:
+          path: .ledger-recap-cache
+          key: ledger-season-recaps-v1-${{ github.run_id }}
+          restore-keys: ledger-season-recaps-v1-
       - name: Build unified full player-card ledger
+        env:
+          BLENDER_EVIDENCE_CACHE: .ledger-recap-cache
         run: |
           python -m nhl_true_blender_engine.player_ledger \
             --permanent data/permanent-player-profiles-g0-g3.json \
             --master site/data/master-ledger.json \
             --scouting site/data/scouting-ledger.json \
             --annotations data/scorer-archetype-annotations-2026-12-13.json \
+            --season-recaps \
             --output site/data/player-ledger.json
           python -m py_compile nhl_true_blender_engine/master_ledger.py nhl_true_blender_engine/player_ledger.py
           node --check site/ledger.js
+          node --test tests/ledger_categories.test.cjs
       - uses: actions/configure-pages@v5
         with:
           enablement: true

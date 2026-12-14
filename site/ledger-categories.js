@@ -77,8 +77,8 @@
           if (e.shooterArchetypeSource) add("archetype", e.shooterArchetype, {...e, categorySource: e.shooterArchetypeSource});
           if (annotationMatch && a.source) add("archetype", a.shooterArchetype, {...e, ...a, categorySource: a.source});
           const receipt = e.annotation_source || (e.source !== o.source && e.source);
-          if (receipt && e.finishingAction) add("route", e.finishingAction, {...e, categorySource: receipt});
-          if (receipt && e.goalieTarget) add("target", e.goalieTarget, {...e, categorySource: receipt});
+          if ((e.ledgerFinishSource || receipt) && e.finishingAction) add("route", e.finishingAction, {...e, categorySource: e.ledgerFinishSource || receipt});
+          if ((e.ledgerTargetSource || receipt) && e.goalieTarget) add("target", e.goalieTarget, {...e, categorySource: e.ledgerTargetSource || receipt});
           if (!goalie && e.edgeAreaSource && e.edgeArea) add("origin", e.edgeArea, {...e, categorySource: e.edgeAreaSource});
         }
         if (goalie) {

@@ -3,6 +3,7 @@
 This module joins records by stable NHL player ID. It does not infer missing fields,
 rank players, select a Core, or alter any Blender gate.
 """
+from .player_ledger_recaps import collect as collect_recaps, enrich as enrich_recap
 import argparse
 import json
 from pathlib import Path
@@ -116,6 +117,12 @@ def build(permanent, master, scouting, annotations, official=None):
                 key = (str(event.get("gameId") or ""), str(event.get("eventId") or ""))
                 if all(key):
                     event_index.setdefault(key, {}).update({k:v for k,v in event.items() if v not in (None, "", [], {})})
+            official_keys = {(str(e["gameId"]), str(e["eventId"])): e for e in official_rows}
+            for key, event in event_index.items():
+                if key in official_keys:
+                    official_row = official_keys[key]
+                    if all(str(official_row.get(k) or "") == str(event.get(k) or "") for k in ("shooterId", "goalieId")):
+                        enrich_recap(event, official.get("recap_annotations", {}))
             joined_events = list(event_index.values())
             coverage = {
                 "identity": bool(display_name),
@@ -161,6 +168,7 @@ def build(permanent, master, scouting, annotations, official=None):
         "purpose": "Unified read-only player reference. It does not select players or change Blender gates.",
         "coverage": permanent.get("coverage", {}),
         "official_season_coverage": official.get("coverage"),
+        "season_recap_coverage": official.get("recap_coverage"),
         "skater_edge_recovery_audit": edge_audit,
         "source_inventory": {
             "permanent_profiles_version": permanent.get("version"),
@@ -205,15 +213,20 @@ def main():
     parser.add_argument("--master", default="site/data/master-ledger.json")
     parser.add_argument("--scouting", default="site/data/scouting-ledger.json")
     parser.add_argument("--annotations", default="data/scorer-archetype-annotations-2026-12-13.json")
+    parser.add_argument("--season-recaps", action="store_true")
     parser.add_argument("--output", default="site/data/player-ledger.json")
     args = parser.parse_args()
     master = read_json(args.master)
+    official = collect(f'{master["season"]}{int(master["season"]) + 1}')
+    if args.season_recaps:
+        official["recap_annotations"], official["recap_coverage"] = collect_recaps(official)
+        print("OFFICIAL SEASON RECAP AUDIT", json.dumps(official["recap_coverage"]))
     result = build(
         read_json(args.permanent),
         master,
         read_json(args.scouting),
         read_json(args.annotations, required=False),
-        collect(f'{master["season"]}{int(master["season"]) + 1}'),
+        official,
     )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)

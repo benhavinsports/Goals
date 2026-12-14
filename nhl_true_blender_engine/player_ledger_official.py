@@ -45,6 +45,7 @@ def extract(game, captured):
         rows.append({
             "gameId": gid, "eventId": play["eventId"], "date": game["gameDate"],
             "shooterId": shooter, "goalieId": goalie, "shooterName": name(ids.get(shooter, {})),
+            "shooterLastName": ids.get(shooter, {}).get("lastName", {}).get("default"),
             "shooterPosition": ids.get(shooter, {}).get("positionCode"),
             "officialShotType": d.get("shotType"), "shot_origin_xy": [d["xCoord"],d["yCoord"]] if "xCoord" in d and "yCoord" in d else None,
             "strength": strength, "situationCode": code, "period": period.get("number"),
@@ -65,7 +66,7 @@ def collect(season, today=None, fetch=get):
     start = date(int(season[:4]), 9, 15)
     captured = datetime.now(timezone.utc).isoformat()
     weeks = [(start+timedelta(days=i)).isoformat() for i in range(0,(today-start).days+1,7)]
-    games, teams = set(), set()
+    games, teams = {}, set()
     with ThreadPoolExecutor(max_workers=12) as pool:
         for schedule in pool.map(fetch, ["/schedule/" + week for week in weeks]):
             for day in schedule["gameWeek"]:
@@ -76,7 +77,8 @@ def collect(season, today=None, fetch=get):
                         continue
                     teams.update(g[key]["abbrev"] for key in ("homeTeam","awayTeam"))
                     if g["gameState"] in {"FINAL","OFF"}:
-                        games.add(g["id"])
+                        games[g["id"]] = {"game_id": str(g["id"]), "date": day["date"],
+                                          "home_team": g["homeTeam"]["abbrev"], "away_team": g["awayTeam"]["abbrev"]}
         if not games:
             raise ValueError("No completed NHL regular-season games found for ledger")
         hands, players = {}, {}
@@ -111,7 +113,7 @@ def collect(season, today=None, fetch=get):
         by_scorer[row["shooterId"]].append(row)
         if row["goalieId"]:
             by_goalie[row["goalieId"]].append(row)
-    return {"skaters": by_scorer, "goalies": by_goalie, "players": players, "hands": hands,
+    return {"skaters": by_scorer, "goalies": by_goalie, "players": players, "hands": hands, "games": list(games.values()),
             "coverage": {"season":season, "observed_at":captured, "final_games_reconciled":len(games),
                          "credited_goals":len(rows), "empty_net_goals":sum(r["emptyNet"] for r in rows),
                          "goals_with_unknown_handedness":sum(not r.get("shooterHandedness") for r in rows)}}

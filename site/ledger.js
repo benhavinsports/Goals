@@ -407,6 +407,7 @@
       ["Skater cards", counts.skaters || c.skater_profiles || 0],
       ["Official season goals", (state.data.official_season_coverage || {}).credited_goals ?? c.verified_goal_event_records ?? 0],
       ["Final games reconciled", (state.data.official_season_coverage || {}).final_games_reconciled ?? "Not loaded"],
+      ...(state.data.season_recap_coverage ? [["Official recaps reviewed", state.data.season_recap_coverage.games_reviewed]] : []),
       ["Goalies with EDGE zones", counts.goalies_with_edge_profiles ?? c.goalies_with_saved_edge_zone_profiles ?? 0],
       ["Skaters with handedness", counts.skaters_with_handedness ?? c.skaters_with_direct_handedness_evidence ?? 0],
       ["Skaters with sourced archetype", counts.skaters - (state.index.skaters.categoryCounts.archetype.get("__none__") || 0)],
