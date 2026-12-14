@@ -169,14 +169,19 @@ def merge_scouting_events(ledger, roster=None):
             existing = event.get(field)
             if existing not in (None, "", [], {}):
                 existing_key = json.dumps(existing, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-                if existing_key not in candidates:
+                if existing_key not in candidates or len(candidates) > 1:
                     conflicts.append({"gameId": key[0], "eventId": key[1], "field": field,
                                       "current_value": existing,
                                       "saved_values": [item["value"] for item in candidates.values()]})
-                elif source_field and not event.get(source_field):
-                    receipts = candidates[existing_key]["receipts"]
-                    best = max(receipts, key=lambda item: item["published_at"])
-                    event[source_field] = best["source"]
+                else:
+                    receipts = sorted(candidates[existing_key]["receipts"],
+                                      key=lambda item: item["published_at"])
+                    source_receipts[field] = receipts
+                    best = receipts[-1]
+                    if source_field and not event.get(source_field):
+                        event[source_field] = best["source"]
+                    if timestamp_field and not event.get(timestamp_field):
+                        event[timestamp_field] = best["published_at"]
                 continue
 
             if len(candidates) != 1:
