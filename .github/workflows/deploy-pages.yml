@@ -273,6 +273,15 @@ jobs:
               profile=merged['goalies'].get(str(p.get('player_id',pid)),{})
               print('EDGE coverage',p.get('name'),bool(profile.get('edge',{}).get('areas')),'event concessions',len(profile.get('concessions',[])),'net-entry',profile.get('net_entry_concessions',{}))
           PY
+      - name: Build unified full player-card ledger
+        run: |
+          python -m nhl_true_blender_engine.player_ledger \
+            --permanent data/permanent-player-profiles-g0-g3.json \
+            --master site/data/master-ledger.json \
+            --scouting site/data/scouting-ledger.json \
+            --annotations data/scorer-archetype-annotations-2026-12-13.json \
+            --output site/data/player-ledger.json
+          node --check site/ledger.js
       - uses: actions/configure-pages@v5
         with:
           enablement: true
