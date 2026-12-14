@@ -5450,6 +5450,1957 @@
           ]
         }
       }
+    },
+    {
+      "gameId": "2026020026",
+      "eventId": 813,
+      "shooterId": 8480018,
+      "goalieId": 8481668,
+      "date": "2026-10-03",
+      "period": 2,
+      "timeInPeriod": "18:46",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "30248fea97f000e0b46206f3def719143d1c578ce84f6746e3223fa10b18f05b",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "over_shoulder",
+          "source": "https://www.nhl.com/video/mtl-pit-suzuki-scores-goal-against-arturs-silovs-6406190101112",
+          "source_sha256": "ff250b4513b0e32ee93e4e7b4c85cf69833c8d7ac0a54db52addb7e0f7f82a0c",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:14.800",
+            "00:20.880"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020012",
+      "eventId": 632,
+      "shooterId": "8474600",
+      "goalieId": "8482661",
+      "date": "2026-10-01",
+      "period": 2,
+      "timeInPeriod": "09:23",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "50b6242dd2280ea8929a46017a7fee0d360eb2619b8d0dc6d24caa43f19369b6",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/min-nsh-josi-scores-goal-against-jesper-wallstedt-6406079481112",
+          "source_sha256": "4286bc12aa434ae7324a5030a474c1e52a749a5aaead560c7e5accc1a2fb12c8",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:33.540",
+            "00:37.660"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020007",
+      "eventId": 444,
+      "shooterId": "8480448",
+      "goalieId": "8475311",
+      "date": "2026-09-30",
+      "period": 1,
+      "timeInPeriod": "17:58",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "1f562856d1962e81688445778ca806480be44c82dc05f8909f0ac25f942e84b3",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/lak-col-kelly-scores-goal-against-darcy-kuemper-6405998030112",
+          "source_sha256": "5a08336e33a2cf9d70351b680390283a092433b3a68632f4e4f7aca9d58a128f",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:42.580",
+            "00:48.280"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020006",
+      "eventId": 614,
+      "shooterId": "8471215",
+      "goalieId": "8478435",
+      "date": "2026-09-30",
+      "period": 2,
+      "timeInPeriod": "05:03",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "0eaf49f0e1dfcab124ffc474f53c90d9fc2773e079be7402e1671856592dc1ec",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/pit-phi-malkin-scores-ppg-against-dan-vladar-6405991049112",
+          "source_sha256": "6f1f478c5c0b16a69e8960f36feb59be02a293feeed5ea758f6c9c3bc5b43b70",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:35.060",
+            "00:38.460"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020005",
+      "eventId": 735,
+      "shooterId": "8478413",
+      "goalieId": "8479394",
+      "date": "2026-09-29",
+      "period": 2,
+      "timeInPeriod": "12:23",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "228225c9fe6ee640499274cf292e3711690cb8116761696f2470c4da2019bcd1",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/chi-vgk-greenway-scores-goal-against-carter-hart-6405940456112",
+          "source_sha256": "a4c18279f7706d612c54dd917ba5d104300c34ce3afa39a90021887cb116481a",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:29.560",
+            "00:36.400"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020004",
+      "eventId": 1164,
+      "shooterId": 8481032,
+      "goalieId": 8477465,
+      "date": "2026-09-29",
+      "period": 4,
+      "timeInPeriod": "01:59",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "f481445d421f697ff5ab9fc8a35a8bd871352b039ab7cb2dfb33fc829d5b6d7d",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/van-edm-cotter-scores-goal-against-tristan-jarry-6405941427112",
+          "source_sha256": "6833cb74924e1f386367cd2ccc7075dc8cc37ff9ce7cf64d55caece3630623ff",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:48.920",
+            "00:51.360"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020042",
+      "eventId": 554,
+      "shooterId": "8485414",
+      "goalieId": "8483532",
+      "date": "2026-10-05",
+      "period": 2,
+      "timeInPeriod": "09:27",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "3216defbb7ac08c0a360b5c7bd30a116d8d966055687b3eeb6be36189de6f4f8",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/video/wpg-pit-kindel-scores-goal-against-clay-stevenson-6406334086112",
+          "source_sha256": "065f8d5a647713fa8102ad6d4e13bd40e339973884be45da1a03ea0b812d38c0",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:54.340",
+            "00:56.660"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020038",
+      "eventId": 965,
+      "shooterId": "8474586",
+      "goalieId": "8481692",
+      "date": "2026-10-04",
+      "period": 3,
+      "timeInPeriod": "15:04",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "a84654dd1be12f62e44af53b19d7d9bf4c68e1868ed55fdce05f35647aff4a7b",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/cgy-sea-eberle-scores-goal-against-dustin-wolf-6406233310112",
+          "source_sha256": "7c767568e51381e07dd647b502ada0841003762f641e2c9ee93638ac7d08e4f4",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:43.380",
+            "00:44.520"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020035",
+      "eventId": 410,
+      "shooterId": "8478398",
+      "goalieId": "8476434",
+      "date": "2026-10-04",
+      "period": 1,
+      "timeInPeriod": "14:36",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "ce292df7df21078c1a0eb4285a4dc5c3c570c7c0866619659af327c4d5b4abb6",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/wpg-det-connor-scores-ppg-against-john-gibson-6406215762112",
+          "source_sha256": "e734fc2494a03f5eb710d4dc22bf60dfdb0ed40d1d1c79fd0e6d76d90b4add3d",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:32.119",
+            "00:37.600"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020038",
+      "eventId": 212,
+      "shooterId": "8482259",
+      "goalieId": "8481692",
+      "date": "2026-10-04",
+      "period": 1,
+      "timeInPeriod": "07:40",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "a84654dd1be12f62e44af53b19d7d9bf4c68e1868ed55fdce05f35647aff4a7b",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/cgy-sea-mcmann-scores-goal-against-dustin-wolf-6406230550112",
+          "source_sha256": "963211dd9c84a845993538e674cd067b84d2f5fc6319f821ca29bfce17bd1356",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:32.520",
+            "00:38.380"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020037",
+      "eventId": 382,
+      "shooterId": 8483445,
+      "goalieId": 8474593,
+      "date": "2026-10-04",
+      "period": 1,
+      "timeInPeriod": "16:18",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "a29bd5f81d7c1c0f9a11440ae8ace5c18aba1abc506826a048f597e4248d1d97",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/fla-ana-gauthier-scores-ppg-against-jacob-markstrom-6406229092112",
+          "source_sha256": "84463ecb304a942dce54ff6a313cb83f5f1ebe1bb3a731362d5e14017a610e90",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:19.500",
+            "00:24.740"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020079",
+      "eventId": 725,
+      "shooterId": "8483516",
+      "goalieId": "8482982",
+      "date": "2026-10-10",
+      "period": 2,
+      "timeInPeriod": "12:32",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "4e84a837906dd998caa819a2104b17147f8f984684900a46b6d75db0c72d6b24",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/cbj-stl-snuggerud-scores-goal-against-jet-greaves-6406623975112",
+          "source_sha256": "1ee12c1a4f7bcd008c0cf2826c466f20317e1d2f63bca761fbb190e82374fc91",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:43.360",
+            "00:47.500"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020070",
+      "eventId": 788,
+      "shooterId": "8485406",
+      "goalieId": "8480280",
+      "date": "2026-10-10",
+      "period": 3,
+      "timeInPeriod": "06:32",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "fa08d29f7a5f56b72774fa58c596f2440e3af60870276f4e3d9136fe1b75c9da",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/phi-bos-martone-scores-ppg-against-jeremy-swayman-6406611224112",
+          "source_sha256": "faab489bbf3a71988e251f7f23a1ea445f3dd983f929d93dd39c8e787a51ed16",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:28.840",
+            "00:32.800"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020071",
+      "eventId": 128,
+      "shooterId": 8481024,
+      "goalieId": 8474596,
+      "date": "2026-10-10",
+      "period": 1,
+      "timeInPeriod": "05:27",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "621b90ff63d5700ed39f028a342a8f58a53275095b3d28cc0e012a44e472b257",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/van-njd-karlsson-scores-ppg-against-jake-allen-6406611782112",
+          "source_sha256": "aa6de95bcfee058330da01ebab303b3a59f3c694080d9defa323b02e405bda34",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:27.920",
+            "00:30.100"
+          ]
+        },
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "one_timer",
+          "source": "https://www.nhl.com/video/van-njd-karlsson-scores-ppg-against-jake-allen-6406611782112",
+          "source_sha256": "aa6de95bcfee058330da01ebab303b3a59f3c694080d9defa323b02e405bda34",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:14.700",
+            "00:20.160"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020066",
+      "eventId": 717,
+      "shooterId": "8477919",
+      "goalieId": "8476434",
+      "date": "2026-10-09",
+      "period": 2,
+      "timeInPeriod": "07:44",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "7aba3bfe4c2776459386865149bb253d01b7f57f951c7b4b83f7641926ddfe22",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/sea-det-gaudreau-scores-goal-against-john-gibson-6406567756112",
+          "source_sha256": "cffecfc6caf23dd6f918f12f40604a6405d18f361f967f629184f0dfd444a416",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:38.160",
+            "00:41.820"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020069",
+      "eventId": 976,
+      "shooterId": "8475798",
+      "goalieId": "8483532",
+      "date": "2026-10-09",
+      "period": 3,
+      "timeInPeriod": "14:06",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "3872b83debae97200b4747a1dd862581210eaf453aa0873c244126fb34da1d69",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/ana-wpg-granlund-scores-goal-against-clay-stevenson-6406574062112",
+          "source_sha256": "313715eecd8daef11360622553f800c46327e16a86691cf24b455ce0c8b80021",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:22.980",
+            "00:25.860"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020064",
+      "eventId": 639,
+      "shooterId": "8478038",
+      "goalieId": "8482445",
+      "date": "2026-10-08",
+      "period": 2,
+      "timeInPeriod": "06:45",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "268ee124f4201de19381a1867d86830915cc5f7ee44f0f3f6fc2aa7b2e737f33",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/col-cgy-toews-scores-goal-against-devin-cooley-6406512162112",
+          "source_sha256": "e182589c9a398bd200aded5bbb7eca32f82a0c665bee6e1d36e0e753757b78e8",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:45.440",
+            "00:47.080"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020055",
+      "eventId": 788,
+      "shooterId": "8481617",
+      "goalieId": "8480843",
+      "date": "2026-10-07",
+      "period": 2,
+      "timeInPeriod": "16:49",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "3b852595924a283753cbc0dfc9e176e139ad064ee60203ebec98ea6516935b0e",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/edm-ana-podkolzin-scores-goal-against-lukas-dostal-6406454356112",
+          "source_sha256": "cc3e0252347a0849a925a1e4427ebb04855cd344ed06185a76ecf014a442d8e7",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:39.420",
+            "00:42.220"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020051",
+      "eventId": 723,
+      "shooterId": "8478403",
+      "goalieId": "8478916",
+      "date": "2026-10-06",
+      "period": 2,
+      "timeInPeriod": "19:29",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "b0040497227d38c45128aabf28ddacc9907f5c0536e62b8bf7c17e10802d9d0f",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/vgk-sea-eichel-scores-goal-against-joey-daccord-6406395073112",
+          "source_sha256": "21cc6b8fc507c8efd48e598960e3ba2cf37d2b3711260690442e7d4cc60087c2",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:31.400",
+            "00:36.640"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020048",
+      "eventId": 537,
+      "shooterId": "8482109",
+      "goalieId": "8473575",
+      "date": "2026-10-06",
+      "period": 2,
+      "timeInPeriod": "00:25",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "6810abb4a00d34d6fcf8f426e38755e5e2198814cee6e5df558ecaf89b0d48d9",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/nyi-nyr-lafreniere-scores-goal-against-semyon-varlamov-6406387637112",
+          "source_sha256": "f7aa9dc54631b71a78b4e2a52df247b11658cee1e6768c80e0cc4d27b55c2fa8",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:42.000",
+            "00:45.920"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020048",
+      "eventId": 144,
+      "shooterId": "8477416",
+      "goalieId": "8473575",
+      "date": "2026-10-06",
+      "period": 1,
+      "timeInPeriod": "06:40",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "6810abb4a00d34d6fcf8f426e38755e5e2198814cee6e5df558ecaf89b0d48d9",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "over_shoulder",
+          "source": "https://www.nhl.com/video/nyi-nyr-bjorkstrand-scores-goal-against-semyon-varlamov-6406384781112",
+          "source_sha256": "71424e91a31bb48f117596bfedfba04fdc2cef1808d91f5dde26b5aaf2e39a6e",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:08.680",
+            "00:14.480"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020050",
+      "eventId": 518,
+      "shooterId": "8483506",
+      "goalieId": "8480981",
+      "date": "2026-10-06",
+      "period": 2,
+      "timeInPeriod": "05:40",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "a96cb92bf4319267f2d2db2a353b6f879bf2a8c74c205b07d08aba163e307bda",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/stl-chi-rinzel-scores-ppg-against-joel-hofer-6406388570112",
+          "source_sha256": "12d523f1c4d1d3cf7650e046a233d33cd6ee332453c369f7d77524cbb1c7d30b",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:37.760",
+            "00:42.740"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020049",
+      "eventId": 1069,
+      "shooterId": "8482671",
+      "goalieId": "8482661",
+      "date": "2026-10-06",
+      "period": 4,
+      "timeInPeriod": "04:22",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "5e17a3852bb17b21568f52c2f22ad65e6c23dbed41ed8c1e6e4dbd5275055a26",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/min-buf-power-scores-goal-against-jesper-wallstedt-6406389659112",
+          "source_sha256": "8f12fe2bd6949e30483ff0a30daa16295904c48cfe7beef4303a8f029fc9946a",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:34.040",
+            "00:37.620"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020087",
+      "eventId": 716,
+      "shooterId": 8477933,
+      "goalieId": 8481551,
+      "date": "2026-10-12",
+      "period": 2,
+      "timeInPeriod": "06:26",
+      "officialShotType": "poke",
+      "nhl_play_by_play_sha256": "7d0f7e537f3a284651974bd5a379f8b2d3cabdbe31a46106606f46bf57ffb2f4",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "poke",
+          "source": "https://www.nhl.com/video/fla-buf-reinhart-scores-ppg-against-colten-ellis-6406710592112",
+          "source_sha256": "b2d4a23bd10b7ee8801d2bc232da56bcaddfd75d3b3a128ce3769049b429d95c",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:08.080",
+            "00:10.300"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020084",
+      "eventId": 644,
+      "shooterId": "8477919",
+      "goalieId": "8480313",
+      "date": "2026-10-11",
+      "period": 2,
+      "timeInPeriod": "13:24",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "8064f8de4480a31b420688a5ea08555de26f329ff165b0581398bd7241f97023",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "backhand",
+          "source": "https://www.nhl.com/video/sea-wsh-gaudreau-scores-goal-against-logan-thompson-6406660142112",
+          "source_sha256": "c276b39d2dd2e65923c0525375240cd25f1c95b64a8aa0a9090e36014a9592dd",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:41.900",
+            "00:47.340"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020045",
+      "eventId": 974,
+      "shooterId": 8475791,
+      "goalieId": 8482487,
+      "date": "2026-10-06",
+      "period": 3,
+      "timeInPeriod": "12:21",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "c823ed1a936fe6d2dcbc54eb794b8d41545989b8438d05328c83ad1f6b410556",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "one_timer",
+          "source": "https://www.nhl.com/video/car-mtl-hall-scores-goal-against-jakub-dobes-6406391016112",
+          "source_sha256": "4a883c89e89e76d260f53d6040d003ba9414778aa7de5be7d0f50707bf4d53f8",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:28.680",
+            "00:30.500"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020046",
+      "eventId": 99,
+      "shooterId": 8479337,
+      "goalieId": 8481035,
+      "date": "2026-10-06",
+      "period": 1,
+      "timeInPeriod": "03:16",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "7184549ad2307a8f145ebf3c5288dace3b7ccda692ad6338b10af7126c799e07",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "backhand",
+          "source": "https://www.nhl.com/video/ott-det-debrincat-scores-goal-against-samuel-ersson-6406382170112",
+          "source_sha256": "ca2e61e0fdb3402013538532ab3c884bd628d8a0e46261f84781c7f8d1c531a2",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:40.140",
+            "00:45.340"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020042",
+      "eventId": 935,
+      "shooterId": "8482149",
+      "goalieId": "8483703",
+      "date": "2026-10-05",
+      "period": 3,
+      "timeInPeriod": "09:02",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "3216defbb7ac08c0a360b5c7bd30a116d8d966055687b3eeb6be36189de6f4f8",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "one_timer",
+          "source": "https://www.nhl.com/video/wpg-pit-perfetti-scores-goal-against-sergey-murashov-6406333233112",
+          "source_sha256": "e0de108306e007de5b5e11d55972613805c5deb300926244b4940eb49d5d9ac6",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:06.580",
+            "00:12.640"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020041",
+      "eventId": 299,
+      "shooterId": 8482116,
+      "goalieId": 8480280,
+      "date": "2026-10-05",
+      "period": 1,
+      "timeInPeriod": "09:22",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "31f1f5a2aeeac311f0fc561f3b76a2341e5b5417c7cfd1d4c66004fc14e4338a",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "backhand",
+          "source": "https://www.nhl.com/video/ott-bos-stutzle-scores-goal-against-jeremy-swayman-6406332034112",
+          "source_sha256": "2041830d9329b310bf3aecb235a2cfcabfe4ac7cc87d636350b3e2e5721d60e7",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:43.640",
+            "00:47.940"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020027",
+      "eventId": 950,
+      "shooterId": 8482699,
+      "goalieId": 8482982,
+      "date": "2026-10-03",
+      "period": 3,
+      "timeInPeriod": "05:59",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "d6afb6518c08ff0a9095d73e04532d301967823e74b24c99cdde857ef219daa8",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "one_timer",
+          "source": "https://www.nhl.com/video/uta-cbj-guenther-scores-ppg-against-jet-greaves-6406192480112",
+          "source_sha256": "49570ce587923d531f7135434745e0ccc8fac0c1a74b575a72d3b16a5cc9ddd9",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:08.360",
+            "00:11.380"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020018",
+      "eventId": 451,
+      "shooterId": "8477949",
+      "goalieId": "8483548",
+      "date": "2026-10-02",
+      "period": 1,
+      "timeInPeriod": "14:23",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "9ad46887a71b306bdbecdcd75ec5ed535f5ccd319e0680a84d2365d40cb52ae3",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "wrist",
+          "source": "https://www.nhl.com/video/wsh-car-tuch-scores-goal-against-brandon-bussi-6406140818112",
+          "source_sha256": "77dba656b13824d068c08a4279ad282f4512a4bfdb2409b8302ad4d8f4f81ecb",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:07.900",
+            "00:10.740"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020014",
+      "eventId": 871,
+      "shooterId": "8482665",
+      "goalieId": "8481692",
+      "date": "2026-10-01",
+      "period": 3,
+      "timeInPeriod": "04:04",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "ebe86458fb41b3f2728e7e2a0b4137ea9fa4e53327ea2ae4963a1238874758c5",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "slap",
+          "source": "https://www.nhl.com/video/sea-cgy-beniers-scores-goal-against-dustin-wolf-6406086548112",
+          "source_sha256": "8816695e168fb2f867997c749bc9286222a8a08dec2d97110a3e6a8de05f467f",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:32.000",
+            "00:36.900"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020015",
+      "eventId": 661,
+      "shooterId": 8478402,
+      "goalieId": 8480947,
+      "date": "2026-10-01",
+      "period": 2,
+      "timeInPeriod": "07:49",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "79773c33d7b185688436671c0fab188724b7a75c888048f62afa27a62668b642",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "backhand",
+          "source": "https://www.nhl.com/video/edm-van-mcdavid-scores-shg-against-kevin-lankinen-6406086657112",
+          "source_sha256": "d8ba5fb90ea7b91f784a059993acf39709ba0216414b2c0565a03cc2d59b81ab",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:08.020",
+            "00:11.920"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020004",
+      "eventId": 980,
+      "shooterId": 8480803,
+      "goalieId": 8480947,
+      "date": "2026-09-29",
+      "period": 3,
+      "timeInPeriod": "09:20",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "f481445d421f697ff5ab9fc8a35a8bd871352b039ab7cb2dfb33fc829d5b6d7d",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "wrist",
+          "source": "https://www.nhl.com/video/van-edm-bouchard-scores-goal-against-kevin-lankinen-6405940592112",
+          "source_sha256": "10f0fe6c4e56b2cddb6abb92028eda4e22fe342194114f3bea14e775c06ccc60",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:30.040",
+            "00:32.860"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020111",
+      "eventId": 1100,
+      "shooterId": 8475167,
+      "goalieId": 8475831,
+      "date": "2026-10-15",
+      "period": 4,
+      "timeInPeriod": "02:07",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "6600eb7576e2357b046a231d11df3e4b65efbe66c95a69ad50aa03685b37affd",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/video/sea-tbl-hedman-scores-goal-against-philipp-grubauer-6406940541112",
+          "source_sha256": "e3445124360991f3598c0503f4a03a86d19dafb8db0a0e0f19298d72cec0ebde",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:35.880",
+            "00:38.500"
+          ]
+        },
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "backhand",
+          "source": "https://www.nhl.com/video/sea-tbl-hedman-scores-goal-against-philipp-grubauer-6406940541112",
+          "source_sha256": "e3445124360991f3598c0503f4a03a86d19dafb8db0a0e0f19298d72cec0ebde",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:35.880",
+            "00:38.500"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020103",
+      "eventId": 1030,
+      "shooterId": "8481028",
+      "goalieId": "8480843",
+      "date": "2026-10-13",
+      "period": 3,
+      "timeInPeriod": "15:38",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "c5b162bef802f96c6b7ddbd3188ad9966d818f51d42d5891548937891e7c820b",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/video/cgy-ana-pospisil-scores-goal-against-lukas-dostal-6406825431112",
+          "source_sha256": "581a50364a3401897eb3e558abbc2146182c5c8e398d8c12471805d1cc5956f1",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:30.260",
+            "00:36.340"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020099",
+      "eventId": 834,
+      "shooterId": "8478398",
+      "goalieId": "8475717",
+      "date": "2026-10-13",
+      "period": 3,
+      "timeInPeriod": "04:06",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "42b7f1377b30d817f3e061a12ecd80f9669b4c50978893f0586617f7b101702c",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/min-wpg-connor-scores-goal-against-calvin-pickard-6406816378112",
+          "source_sha256": "58629c7603b86c482bd7ad917f37c374ede5ad36d5cdc08b9b2d16e36c6ebc9c",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:34.680",
+            "00:40.480"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020099",
+      "eventId": 975,
+      "shooterId": "8481043",
+      "goalieId": "8475717",
+      "date": "2026-10-13",
+      "period": 3,
+      "timeInPeriod": "14:42",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "42b7f1377b30d817f3e061a12ecd80f9669b4c50978893f0586617f7b101702c",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/min-wpg-koepke-scores-goal-against-calvin-pickard-6406817708112",
+          "source_sha256": "cb69fe815a553406444f369cb62090f17dfc9b9edd1108ac29045f1ebb7927c8",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:37.240",
+            "00:40.580"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020096",
+      "eventId": 1036,
+      "shooterId": 8484790,
+      "goalieId": 8481035,
+      "date": "2026-10-13",
+      "period": 3,
+      "timeInPeriod": "16:32",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "7bba0429eb925780045873bb78177a29ebcb098c54b313afe4af2d35dbed562a",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/video/stl-ott-jiricek-scores-goal-against-samuel-ersson-6406813681112",
+          "source_sha256": "6630d5d426fbbb9d5d8ef499a72d59913bf5be59b128b8c6411fe10c50742b8f",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:37.720",
+            "00:41.380"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020096",
+      "eventId": 345,
+      "shooterId": 8480459,
+      "goalieId": 8481035,
+      "date": "2026-10-13",
+      "period": 1,
+      "timeInPeriod": "14:28",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "7bba0429eb925780045873bb78177a29ebcb098c54b313afe4af2d35dbed562a",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/stl-ott-suter-scores-shg-against-samuel-ersson-6406803040112",
+          "source_sha256": "05a98aa584f93e882afe62c625ee9114238989148e1f2f7077c23753f5947b74",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:41.600",
+            "00:44.880"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020088",
+      "eventId": 971,
+      "shooterId": 8481721,
+      "goalieId": 8476999,
+      "date": "2026-10-12",
+      "period": 3,
+      "timeInPeriod": "14:59",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "2ee7e3558fd35d8baab8c7363b0f99164e690dda990237376a1c55bdfff7c26b",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/ott-njd-gritsyuk-scores-goal-against-linus-ullmark-6406726181112",
+          "source_sha256": "0cbcd6e284eeb1ac514c596bdf62c89e4ba82fde2476048fc81db0f51b2a0563",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:39.380",
+            "00:42.080"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020089",
+      "eventId": 890,
+      "shooterId": "8476448",
+      "goalieId": "8482661",
+      "date": "2026-10-12",
+      "period": 3,
+      "timeInPeriod": "09:25",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "49c6bf5757e8ed2fc6c7783a2f13a697d2762b989d1c9cb5bb0f5ab21703e9c5",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/vgk-min-karlsson-scores-goal-against-jesper-wallstedt-6406726422112",
+          "source_sha256": "2604c247b1e522154612977d2fdc9e9fe5d431a0aa7ce672e58d028fc4e7d644",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:34.400",
+            "00:37.280"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020084",
+      "eventId": 1033,
+      "shooterId": "8482751",
+      "goalieId": "8480313",
+      "date": "2026-10-11",
+      "period": 3,
+      "timeInPeriod": "17:20",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "8064f8de4480a31b420688a5ea08555de26f329ff165b0581398bd7241f97023",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/sea-wsh-winterton-scores-goal-against-logan-thompson-6406662834112",
+          "source_sha256": "bc19203209bcc7122eef935462ed6466a402a2338eb4db9de5b135a91ba54570",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:40.520",
+            "00:41.900"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020137",
+      "eventId": 1019,
+      "shooterId": 8475324,
+      "goalieId": 8482193,
+      "date": "2026-10-19",
+      "period": 3,
+      "timeInPeriod": "18:51",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "994599c02d9eb49b800bdbe3e921d013dede46260f1784314741a3c2d0620228",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/ana-nyr-jensen-scores-goal-against-dylan-garand-6407111095112",
+          "source_sha256": "8dd058742af6ea765dfed144198183f5aed3669a6c078b4d84d6df540653c877",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:39.840",
+            "00:41.860"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020134",
+      "eventId": 630,
+      "shooterId": 8484803,
+      "goalieId": 8483703,
+      "date": "2026-10-17",
+      "period": 2,
+      "timeInPeriod": "07:05",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "a364e9811cc2519d5c02393142a090f9bd0840ea7b822fde58525e5ab0ab8851",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/trevor-connelly-with-a-goal-vs-pittsburgh-penguins-6407036164112",
+          "source_sha256": "dd2ea3ddb54d780964432051ce00182d4e881a2564de2edaaa29e06c2dcd5258",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:37.940",
+            "00:40.540"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020134",
+      "eventId": 688,
+      "shooterId": 8477447,
+      "goalieId": 8483703,
+      "date": "2026-10-17",
+      "period": 2,
+      "timeInPeriod": "11:17",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "a364e9811cc2519d5c02393142a090f9bd0840ea7b822fde58525e5ab0ab8851",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/video/pit-vgk-theodore-scores-goal-against-sergey-murashov-6407035784112",
+          "source_sha256": "89466762417e357dbe3b5d50ac18a09207fc8d26094776235d245ec9f9f70111",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:30.300",
+            "00:34.720"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020133",
+      "eventId": 313,
+      "shooterId": 8478472,
+      "goalieId": 8478872,
+      "date": "2026-10-17",
+      "period": 1,
+      "timeInPeriod": "13:53",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "1d5ab308a23b60913991307ab605fb200c1b91cdb1e76b2488cbc1ba2a42f4bc",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/edm-uta-joseph-scores-goal-against-karel-vejmelka-6407034778112",
+          "source_sha256": "9e2a66c85272a8c7a817eb70b7f887332e9206888d3dd9d767923aa0ae3e2b99",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:45.160",
+            "00:47.400"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020131",
+      "eventId": 153,
+      "shooterId": 8476539,
+      "goalieId": 8476412,
+      "date": "2026-10-17",
+      "period": 1,
+      "timeInPeriod": "08:40",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "decb149db314175f6fcbd3e2eeed599eb51223efdbae96900c4cc7322ef81cf1",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/video/stl-nsh-marchessault-scores-ppg-against-jordan-binnington-6407031468112",
+          "source_sha256": "a69837f99d376ca32df6977de13588c3d9130599fb5e826c3e1f93ffed5b1bbc",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:15.520",
+            "00:18.180"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020124",
+      "eventId": 453,
+      "shooterId": 8477409,
+      "goalieId": 8478916,
+      "date": "2026-10-17",
+      "period": 1,
+      "timeInPeriod": "17:56",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "465ace08a756a50e85e7e19eac384ea819843af3a60424a3536f6503336aa680",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/sea-fla-verhaeghe-scores-goal-against-joey-daccord-6407027640112",
+          "source_sha256": "291124b0686f99490a4e7415109c802536ba29e2fd0595280de078a34f7038cc",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:36.100",
+            "00:38.940"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020121",
+      "eventId": 489,
+      "shooterId": 8484999,
+      "goalieId": 8474596,
+      "date": "2026-10-17",
+      "period": 2,
+      "timeInPeriod": "01:16",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "7ed0f2ee91e12008367b9f14435c07f4cd47a040e7434c11a17c501aa9ddd3e4",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/njd-wsh-protas-scores-goal-against-jake-allen-6407019289112",
+          "source_sha256": "f749ea916fc9e9b3fe76594ec532ad3193d574127374fe074e6e4e7837af66cf",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:40.400",
+            "00:45.020"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020122",
+      "eventId": 603,
+      "shooterId": 8476873,
+      "goalieId": 8483532,
+      "date": "2026-10-17",
+      "period": 2,
+      "timeInPeriod": "08:19",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "32f82a70801f75c81d419828d23132c204f304bf0c7ff85307e88fd3bb0597de",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/car-wpg-jankowski-scores-ppg-against-clay-stevenson-6407024122112",
+          "source_sha256": "bb68ebd0c08c6436f47ab31ace162bd3a475d071e7256d52c239362b94e4772f",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:48.460",
+            "00:49.020"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020118",
+      "eventId": 55,
+      "shooterId": 8479353,
+      "goalieId": 8481692,
+      "date": "2026-10-15",
+      "period": 1,
+      "timeInPeriod": "00:25",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "a4a7ced70fa495736fc9f2e8c7621dc60382419994ea9568be2e58ff814b2104",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/cgy-vgk-howden-scores-goal-against-dustin-wolf-6406944396112",
+          "source_sha256": "019e458493b4002d5a4384fbb9c37e31e94d3ffc73a3012e37566248206b0a75",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:28.660",
+            "00:34.380"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020116",
+      "eventId": 83,
+      "shooterId": 8481013,
+      "goalieId": 8482661,
+      "date": "2026-10-15",
+      "period": 1,
+      "timeInPeriod": "01:45",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "8bf6a1c7fcd9d50600cef160a35fb8688b5141234941574998ae1b52868ade50",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/jonatan-berggren-with-a-powerplay-goal-vs-minnesota-wild-6406932564112",
+          "source_sha256": "1fe08ff4a97c3da238d2339f6a64b4f785eeddbaf39773677d8739df4c76fa23",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:47.840",
+            "00:48.720"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020119",
+      "eventId": 305,
+      "shooterId": 8477476,
+      "goalieId": 8481668,
+      "date": "2026-10-16",
+      "period": 2,
+      "timeInPeriod": "00:25",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "2c8a06ff2b0c4c91bf59aff266c1f8ab1dfcdb27449af5269704cdbe013cfb9b",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/video/pit-col-lehkonen-scores-goal-against-arturs-silovs-6406994109112",
+          "source_sha256": "4afa00cac8f0a77eb41ce780d6304a1712883c752bee02e45c575af2f0df3988",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:52.000",
+            "00:56.660"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020114",
+      "eventId": 559,
+      "shooterId": 8478398,
+      "goalieId": 8481519,
+      "date": "2026-10-15",
+      "period": 2,
+      "timeInPeriod": "04:44",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "4d47ac6e94f300763acb2a5c3ba9d917b274b3e30bd3205f181beb878ffa6ccb",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/video/wpg-chi-connor-scores-ppg-against-spencer-knight-6406939281112",
+          "source_sha256": "b81e3a5c07c410a579f3ecff3532ec52aebded672225607ea2748480441d92c9",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:35.020",
+            "00:40.640"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020114",
+      "eventId": 331,
+      "shooterId": 8483493,
+      "goalieId": 8479973,
+      "date": "2026-10-15",
+      "period": 1,
+      "timeInPeriod": "15:10",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "4d47ac6e94f300763acb2a5c3ba9d917b274b3e30bd3205f181beb878ffa6ccb",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/wpg-chi-nazar-scores-goal-against-stuart-skinner-6406935631112",
+          "source_sha256": "ef7d3c98cf8c35bdf63203c8570f47391fdcdd81dc145f4dc239a2c9d382da52",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:44.480",
+            "00:48.980"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020112",
+      "eventId": 340,
+      "shooterId": 8483678,
+      "goalieId": 8481033,
+      "date": "2026-10-15",
+      "period": 1,
+      "timeInPeriod": "17:06",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "f91c527814246322b1ef42c5d84ceb6229147908cf29f4dee349f0858f370492",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/van-fla-pettersson-d-scores-goal-against-akira-schmid-6406933082112",
+          "source_sha256": "348a311ca5fb0fce6e4f1fb4474f9d63f1c9d4c915b0591e3730c8e915a7980c",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:38.820",
+            "00:43.680"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020469",
+      "eventId": 408,
+      "shooterId": 8482095,
+      "goalieId": 8476883,
+      "date": "2026-12-05",
+      "period": 1,
+      "timeInPeriod": "17:28",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "5832132bfc8553a8fdcd041522da94bfb86256dc099cca8fa5061dd846f8495f",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/tbl-ott-kleven-scores-goal-against-andrei-vasilevskiy-6409330611112",
+          "source_sha256": "4be0d0b17a756c203544bf33c74dc871f3b563cf426b6c17a057e410c7ec469f",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "01:00.960",
+            "01:01.840"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020523",
+      "eventId": 122,
+      "shooterId": 8474574,
+      "goalieId": 8480981,
+      "date": "2026-12-12",
+      "period": 1,
+      "timeInPeriod": "05:55",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "99a92c947d570beb8abb98cfe91d4db92edfcf7e8237441a8105f0cc463a6b9e",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/tyler-myers-with-a-goal-vs-st-louis-blues-6409635623112",
+          "source_sha256": "f8d162ab7cdc6ddf935dec9f374ccf3483db2b1f119f43a8949ee727a873a4ef",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:49.320",
+            "00:54.580"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020199",
+      "eventId": 750,
+      "shooterId": 8481656,
+      "goalieId": 8479361,
+      "date": "2026-10-28",
+      "period": 2,
+      "timeInPeriod": "16:47",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "03de773cda12881c89ca4450b776cb843b014ff6615bc283e94042c724c70600",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "over_shoulder",
+          "source": "https://www.nhl.com/video/phi-wsh-protas-scores-goal-against-joseph-woll-6407566498112",
+          "source_sha256": "6c11324e9aa437b7b50918f5b5699f5a3af40ec85adc6ed377785f187fb31a2d",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:12.220",
+            "00:17.800"
+          ]
+        },
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "deflection",
+          "source": "https://www.nhl.com/video/phi-wsh-protas-scores-goal-against-joseph-woll-6407566498112",
+          "source_sha256": "6c11324e9aa437b7b50918f5b5699f5a3af40ec85adc6ed377785f187fb31a2d",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:12.220",
+            "00:17.800"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020196",
+      "eventId": 877,
+      "shooterId": 8481596,
+      "goalieId": 8478499,
+      "date": "2026-10-27",
+      "period": 3,
+      "timeInPeriod": "00:34",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "e4da0d9f4888640a6c3a4ee30721d363c733ab84b4fcadba1058dd4b9bb34cd8",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/shane-pinto-with-a-powerplay-goal-vs-vegas-golden-knights-6407511152112",
+          "source_sha256": "132cce2c2f1c4788ff8f0fa7833ce05a12e2771fbeb932bf2f2763dea6d343a6",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:40.200",
+            "00:44.980"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020194",
+      "eventId": 945,
+      "shooterId": 8480801,
+      "goalieId": 8483532,
+      "date": "2026-10-27",
+      "period": 3,
+      "timeInPeriod": "12:10",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "0efef3ffafdcd037b1358f5d0ef74f83327f8236b73ff159097619f0047e90ef",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/fla-wpg-tkachuk-scores-goal-against-clay-stevenson-6407506053112",
+          "source_sha256": "007974b3fc504bc9b925a632643043f798ae4c673301eb15535f9bce767ffd4e",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:35.800",
+            "00:38.460"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020193",
+      "eventId": 743,
+      "shooterId": 8482684,
+      "goalieId": 8479193,
+      "date": "2026-10-27",
+      "period": 2,
+      "timeInPeriod": "16:36",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "0058f0519f1043366f7704e194d0d415e3d09f0d18bf2760fe66a276ff09f503",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/njd-dal-hughes-scores-goal-against-casey-desmith-6407506360112",
+          "source_sha256": "f7738f9c69d2b318435bf676c7c3aac64837cb82898c8a67691bc1062c80c2c7",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:40.180",
+            "00:42.660"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020185",
+      "eventId": 1151,
+      "shooterId": 8481789,
+      "goalieId": 8475311,
+      "date": "2026-10-26",
+      "period": 3,
+      "timeInPeriod": "16:08",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "2fa88dd3df090d51a1e4a1b4079dbfdfe3dcd55d32434bef9e972a9caea70c0b",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/lak-nyr-kartye-scores-goal-against-darcy-kuemper-6407449406112",
+          "source_sha256": "317d3e6cf62fcfc57b053b0375e5b356a3d639fcbe000ff5beb7c29bf1d2b433",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:36.180",
+            "00:40.380"
+          ]
+        },
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "snap",
+          "source": "https://www.nhl.com/video/lak-nyr-kartye-scores-goal-against-darcy-kuemper-6407449406112",
+          "source_sha256": "317d3e6cf62fcfc57b053b0375e5b356a3d639fcbe000ff5beb7c29bf1d2b433",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:36.180",
+            "00:40.380"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020175",
+      "eventId": 688,
+      "shooterId": 8482702,
+      "goalieId": 8480981,
+      "date": "2026-10-24",
+      "period": 2,
+      "timeInPeriod": "13:35",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "3820cec415fc9e85e5aa566f1eda9cdb7b4d03331c4f1dc7cffa2d5e03a44a3e",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/car-stl-stankoven-scores-goal-against-joel-hofer-6407359955112",
+          "source_sha256": "469df6f6e3c5029790e51849fd5886d23c34040735d6ce698b4764dc099d4d6c",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:41.840",
+            "00:46.420"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020176",
+      "eventId": 1215,
+      "shooterId": 8479968,
+      "goalieId": 8477465,
+      "date": "2026-10-24",
+      "period": 3,
+      "timeInPeriod": "19:29",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "201fb68a81760853e572e1f90562101342599a0f1e0989f3dffa00ed46ce4099",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/video/tor-edm-lettieri-scores-goal-against-tristan-jarry-6407361306112",
+          "source_sha256": "5c5a7504888f6567ae35987f52764d769232f1643c079988303731fdc66176f2",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:27.560",
+            "00:33.960"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020175",
+      "eventId": 573,
+      "shooterId": 8480829,
+      "goalieId": 8480981,
+      "date": "2026-10-24",
+      "period": 2,
+      "timeInPeriod": "05:05",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "3820cec415fc9e85e5aa566f1eda9cdb7b4d03331c4f1dc7cffa2d5e03a44a3e",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/car-stl-kotkaniemi-scores-goal-against-joel-hofer-6407359828112",
+          "source_sha256": "a095270f8e0916f02e4bdc6068dc6b4d15777b7b0c1982e8936733928fbd7a2b",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:40.220",
+            "00:42.060"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020172",
+      "eventId": 1246,
+      "shooterId": 8482758,
+      "goalieId": 8477424,
+      "date": "2026-10-24",
+      "period": 4,
+      "timeInPeriod": "03:44",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "ae837a7f36dfd779ed1ae22db1f5ca6d11ef8def7affd019d7189fbca4f7fbc0",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/nsh-pit-koivunen-scores-goal-against-juuse-saros-6407363362112",
+          "source_sha256": "4f51bafb6bbd02fda9564eb6c65233a90a11fe383ec13da1c0b70b7e5abfab75",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:46.780",
+            "00:51.940"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020170",
+      "eventId": 651,
+      "shooterId": 8482177,
+      "goalieId": 8477968,
+      "date": "2026-10-24",
+      "period": 2,
+      "timeInPeriod": "08:20",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "328dd4b207025a94b4efdca1a502f25c1c11343745452841a38a8edcf586b737",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/sjs-bos-khusnutdinov-scores-goal-against-alex-nedeljkovic-6407358354112",
+          "source_sha256": "a916f489bf459b1881c97651c88d5e1553be95b2705ce509578972dc6c3a8912",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:13.520",
+            "00:17.620"
+          ]
+        },
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "backhand",
+          "source": "https://www.nhl.com/video/sjs-bos-khusnutdinov-scores-goal-against-alex-nedeljkovic-6407358354112",
+          "source_sha256": "a916f489bf459b1881c97651c88d5e1553be95b2705ce509578972dc6c3a8912",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:13.520",
+            "00:17.620"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020167",
+      "eventId": 199,
+      "shooterId": 8475172,
+      "goalieId": 8476883,
+      "date": "2026-10-23",
+      "period": 1,
+      "timeInPeriod": "05:52",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "b826101042a2d04a9b12703ecdaee9baa77008808d7216d6d969445b7589c4f2",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/video/tbl-col-kadri-scores-ppg-against-andrei-vasilevskiy-6407318849112",
+          "source_sha256": "1f7966c5eb53d6a7046bedcc1b09b0dcf09bd78e131edfc823b5bc5bf2a03e62",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:22.120",
+            "00:25.040"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020161",
+      "eventId": 593,
+      "shooterId": 8478398,
+      "goalieId": 8479979,
+      "date": "2026-10-22",
+      "period": 2,
+      "timeInPeriod": "12:38",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "1800ed262f78c749c93c8f466bb7b1f9d6a9c93aff6eabd81980ed12d0f51d6e",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/wpg-dal-connor-scores-goal-against-jake-oettinger-6407264937112",
+          "source_sha256": "16a9f539afed2991ea4458ae2a56fc8dd8250bd94bcadfc7c2b1cc6649a289cc",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:25.880",
+            "00:28.440"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020162",
+      "eventId": 875,
+      "shooterId": 8477446,
+      "goalieId": 8482445,
+      "date": "2026-10-22",
+      "period": 3,
+      "timeInPeriod": "04:39",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "1146058d5fe01fd894d4c3148a2cc35fc468d2674194863fba2e2a65152d9bf6",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "over_shoulder",
+          "source": "https://www.nhl.com/video/min-cgy-mccarron-scores-goal-against-devin-cooley-6407272061112",
+          "source_sha256": "3588614d47bfd07b34b4d3d941439f90f930633b2e7bafa36fa9c5df4fc86858",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:14.600",
+            "00:19.340"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020163",
+      "eventId": 1089,
+      "shooterId": 8479976,
+      "goalieId": 8482221,
+      "date": "2026-10-22",
+      "period": 3,
+      "timeInPeriod": "17:20",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "c329d00a0d29e43630d265d48e0dc2d26eb10c5519f772929f4ff642c258f6ca",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/car-edm-valimaki-scores-goal-against-devon-levi-6407272989112",
+          "source_sha256": "15f14bb8d88c2887603a1e52ab3eda9f53c34f7c4dd333dba0420894eb16930f",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:40.820",
+            "00:43.180"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020160",
+      "eventId": 248,
+      "shooterId": 8482111,
+      "goalieId": 8478499,
+      "date": "2026-10-22",
+      "period": 1,
+      "timeInPeriod": "13:49",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "a840f0842bdee3f8506695af651cdc12e0c9f381e1b78805634660f8d3797995",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/vgk-stl-barron-scores-goal-against-adin-hill-6407264463112",
+          "source_sha256": "a3c8c85671c0031f3e6d68d2233c912597e920b2614f4a742ff98fdcf89f7036",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:39.380",
+            "00:44.200"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020159",
+      "eventId": 1181,
+      "shooterId": 8482730,
+      "goalieId": 8473575,
+      "date": "2026-10-22",
+      "period": 4,
+      "timeInPeriod": "02:43",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "069ce1898710604c8dbec33651038139f603486e5f9906c2ce92a0bc09542391",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "over_shoulder",
+          "source": "https://www.nhl.com/video/lak-nyi-clarke-scores-goal-against-semyon-varlamov-6407268457112",
+          "source_sha256": "a8dd440c7b5ba77c1c212b558bebb707e13b0aef174a911c7ccc100c3f1a2997",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:10.780",
+            "00:13.640"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020156",
+      "eventId": 130,
+      "shooterId": 8482116,
+      "goalieId": 8482137,
+      "date": "2026-10-22",
+      "period": 1,
+      "timeInPeriod": "06:16",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "423ee2bf00cb16f1be2b865476877a6f5423a7eff66518d99a085932d7bfca97",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/video/sjs-ott-stutzle-scores-goal-against-yaroslav-askarov-6407259450112",
+          "source_sha256": "252f279c44fcdcc7bd0d4e1a960f78ff40bb1d51a51ac8e71dc1f3df84c02cbb",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:40.980",
+            "00:47.060"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020146",
+      "eventId": 769,
+      "shooterId": 8482149,
+      "goalieId": 8480981,
+      "date": "2026-10-20",
+      "period": 3,
+      "timeInPeriod": "00:32",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "1871c8077aea9808a60c0c81dcfa851f41111674166b1621868a2917e716cf54",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/video/wpg-stl-perfetti-scores-goal-against-joel-hofer-6407163170112",
+          "source_sha256": "614f7f1cfc622074d57b556a1189dbcecbae5c71cf9edbed107a3dcfe8ebfa86",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:34.640",
+            "00:37.040"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020149",
+      "eventId": 584,
+      "shooterId": 8482858,
+      "goalieId": 8480193,
+      "date": "2026-10-20",
+      "period": 2,
+      "timeInPeriod": "03:22",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "f43ad929827481176545dd23a228d228539445b631596aa4dd572ae50f34946d",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/det-sea-evans-scores-ppg-against-daniil-tarasov-6407164015112",
+          "source_sha256": "68294cb3212e71ae4402e5184dc8e2825ad8d2e45e1c3d0bace43462fad7ee90",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:40.940",
+            "00:46.940"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020146",
+      "eventId": 879,
+      "shooterId": 8481598,
+      "goalieId": 8479973,
+      "date": "2026-10-20",
+      "period": 3,
+      "timeInPeriod": "08:47",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "1871c8077aea9808a60c0c81dcfa851f41111674166b1621868a2917e716cf54",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/wpg-stl-broberg-scores-ppg-against-stuart-skinner-6407163969112",
+          "source_sha256": "d6504c4aea0ca3face593fa8b82165577cdd3ae9c6ab068c21db8db53cb3f6e8",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:32.500",
+            "00:35.380"
+          ]
+        }
+      }
     }
   ]
 }
