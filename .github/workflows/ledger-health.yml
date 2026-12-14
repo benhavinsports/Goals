@@ -1,0 +1,41 @@
+name: Public Ledger health and backup
+on:
+  schedule:
+    - cron: '19 */6 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ledger-health.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-ledger-health
+  cancel-in-progress: false
+jobs:
+  verify-and-backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retry public snapshot retrieval
+        run: |
+          mkdir -p ledger-health
+          curl --fail --silent --show-error --location --max-time 40 --retry 3 \
+            https://benhavinsports.github.io/Goals/data/player-ledger.json \
+            --output ledger-health/player-ledger.json
+      - name: Verify identities, evidence states, mirror and freshness
+        run: |
+          python -m unittest discover -s tests -p test_public_ledger_audit.py
+          python -m scripts.audit_public_ledger ledger-health/player-ledger.json \
+            ledger-health/coverage.json --disputes data/ledger-dec14-conflict-register.json --max-age-hours 30
+      - name: Retain audit and immutable snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ledger-health-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ledger-health/
+          if-no-files-found: warn
+          retention-days: 30

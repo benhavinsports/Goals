@@ -6,6 +6,9 @@ on:
       - 'site/**'
       - 'nhl_true_blender_engine/player_ledger*.py'
       - 'data/ledger-reviewed-snapshot-evidence-*.json'
+      - 'data/ledger-official-player-identity-recovery.json'
+      - 'data/ledger-dec14-conflict-register.json'
+      - 'scripts/audit_public_ledger.py'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
   workflow_run:
@@ -295,6 +298,11 @@ jobs:
           python -m py_compile nhl_true_blender_engine/master_ledger.py nhl_true_blender_engine/player_ledger.py
           node --check site/ledger.js
           node --test tests/ledger_categories.test.cjs
+      - name: Verify and export full Ledger coverage
+        run: |
+          python -m unittest discover -s tests -p test_public_ledger_audit.py
+          python -m scripts.audit_public_ledger site/data/player-ledger.json \
+            site/data/ledger-coverage.json --disputes data/ledger-dec14-conflict-register.json
       - uses: actions/configure-pages@v5
         with:
           enablement: true

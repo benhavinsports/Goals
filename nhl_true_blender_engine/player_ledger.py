@@ -8,6 +8,7 @@ from .player_ledger_recaps import collect as collect_recaps, enrich as enrich_re
 from .player_ledger_snapshot_review import enrich as enrich_snapshot_review, load as load_snapshot_review
 import argparse
 import json
+import re
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
@@ -62,10 +63,24 @@ def matches_official_identity(row, credited):
     return True
 
 
+def archived_identity_receipts(payload):
+    """Use only exact-ID official identity records; never infer a club from history."""
+    indexed = {}
+    for row in payload.get("records", []):
+        pid = str(row.get("playerId") or "")
+        if (not pid.isdecimal() or row.get("source") != f"https://api-web.nhle.com/v1/player/{pid}/landing"
+                or row.get("positionCode") not in ("C", "L", "R", "D", "G")
+                or not re.fullmatch(r"[0-9a-f]{64}", row.get("raw_sha256", ""))):
+            continue
+        indexed[pid] = row
+    return indexed
+
+
 def build(permanent, master, scouting, annotations, official=None):
     official = official or {}
-    identities = official.get("players", {})
-    hands = official.get("hands", {})
+    identities = dict(official.get("players", {}))
+    hands = dict(official.get("hands", {}))
+    identity_receipts = archived_identity_receipts(official.get("archived_profile_identities", {}))
     annotation_rows = annotations.get("annotations", []) if isinstance(annotations, dict) else []
     official_by_key = {ledger_event_key(row): row for events in official.get("skaters", {}).values()
                        for row in events if all(ledger_event_key(row))}
@@ -131,9 +146,12 @@ def build(permanent, master, scouting, annotations, official=None):
             scout = scouting_rows.get(pid, {})
             teams = money.get("teams") or ([base.get("team")] if base.get("team") else [])
             identity = identities.get(pid, {})
+            recovery = identity_receipts.get(pid) or {}
+            if recovery and (recovery["positionCode"] == "G") != (kind == "goalies"):
+                recovery = {}
             official_name = name(identity)
             official_rows = official.get(kind, {}).get(pid, [])
-            position = base.get("position") or money.get("position") or scout.get("position") or identity.get("positionCode") or ("G" if kind == "goalies" else None)
+            position = base.get("position") or money.get("position") or scout.get("position") or identity.get("positionCode") or recovery.get("positionCode") or ("G" if kind == "goalies" else None)
             display_name = base.get("name") or money.get("name") or scout.get("name") or official_name or official_names.get(pid) or KNOWN_NHL_NAMES.get(pid)
             name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("nhl_official_api" if official_name or official_names.get(pid) else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else "unresolved"))))
             event_index = {}
@@ -157,10 +175,13 @@ def build(permanent, master, scouting, annotations, official=None):
                             enrich_recap(event, {tuple(str(official_row[k]) for k in ("gameId", "eventId", "shooterId", "goalieId")): clip})
                         enrich_snapshot_review(event, official.get("snapshot_review", {}))
             joined_events = list(event_index.values())
+            hand_receipt = hands.get(pid)
+            if not hand_receipt and recovery.get("shootsCatches") in ("L", "R"):
+                hand_receipt = (recovery["shootsCatches"], recovery["source"])
             coverage = {
                 "identity": bool(display_name),
                 "position": bool(position),
-                "handedness": bool(hands.get(pid) or base.get("shooting_hand") or scout.get("hands")) if kind == "skaters" else None,
+                "handedness": bool(hand_receipt or base.get("shooting_hand") or scout.get("hands")),
                 "edge_zones": bool(scout.get("edge", {}).get("areas") or base.get("latest_goalie_edge_zone_profile")),
                 "credited_events": len(joined_events),
                 "documented_archetype_events": sum(bool(e.get("shooterArchetype") and e.get("shooterArchetypeSource")) for e in joined_events),
@@ -177,7 +198,8 @@ def build(permanent, master, scouting, annotations, official=None):
                 "team": base.get("team") or (teams[0] if teams else identity.get("team")),
                 "teams": teams,
                 "position": position,
-                "official_handedness": {"hand": hands[pid][0], "source": hands[pid][1]} if pid in hands else None,
+                "official_handedness": {"hand": hand_receipt[0], "source": hand_receipt[1]} if hand_receipt else None,
+                "profile_identity_evidence": recovery or None,
                 "official_goal_events": official_rows,
                 "official_event_summary": summarize(official_rows),
                 "permanent": base,
@@ -248,6 +270,7 @@ def main():
     parser.add_argument("--scouting", default="site/data/scouting-ledger.json")
     parser.add_argument("--annotations", default="data/scorer-archetype-annotations-2026-12-13.json")
     parser.add_argument("--goal-clips", default="data/ledger-goal-clip-evidence-2026-27.json")
+    parser.add_argument("--identity-receipts", default="data/ledger-official-player-identity-recovery.json")
     parser.add_argument("--season-recaps", action="store_true")
     parser.add_argument("--output", default="site/data/player-ledger.json")
     args = parser.parse_args()
@@ -255,6 +278,7 @@ def main():
     official = collect(f'{master["season"]}{int(master["season"]) + 1}')
     if official["coverage"]["season"] == "20262027":
         official["snapshot_review"] = load_snapshot_review()
+    official["archived_profile_identities"] = read_json(args.identity_receipts, required=False)
     clips = read_json(args.goal_clips, required=False)
     if clips.get("season") == official["coverage"]["season"]:
         official["clip_annotations"] = clip_index(clips)

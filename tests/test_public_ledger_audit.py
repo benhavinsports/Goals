@@ -1,0 +1,60 @@
+import copy
+import json
+import unittest
+from scripts.audit_public_ledger import audit
+from nhl_true_blender_engine.player_ledger import archived_identity_receipts
+
+
+class PublicLedgerAuditTest(unittest.TestCase):
+    def fixture(self):
+        event = {"gameId": "2026020045", "eventId": 112, "shooterId": "700", "goalieId": "801",
+                 "emptyNet": False, "period": 1, "timeInPeriod": "04:27",
+                 "source": "https://api-web.nhle.com/v1/gamecenter/2026020045/play-by-play"}
+        combined = event | {"shooterId": 700, "goalieId": 801, "finishingAction": "snap"}
+        def profile(pid, label):
+            return {"player_id": pid, "name": label, "name_source": "permanent_profile",
+                    "official_goal_events": [copy.deepcopy(event)], "joined_goal_events": [copy.deepcopy(combined)]}
+        return {"generated_at": "2026-12-14T22:00:00Z", "official_season_coverage": {"season": "20262027", "credited_goals": 1},
+                "source_inventory": {}, "goalies": {"801": profile("801", "Goalie")},
+                "skaters": {"700": profile("700", "Skater")}}
+
+    def test_audit_is_deterministic_and_separates_values_from_receipts(self):
+        d = self.fixture()
+        a = audit(d)
+        self.assertEqual(json.dumps(a, sort_keys=True), json.dumps(audit(d), sort_keys=True))
+        self.assertEqual(a["technical_integrity"], "pass")
+        self.assertEqual(a["event_field_states"]["finishingAction"], {"present_without_field_receipt": 1})
+        self.assertEqual(a["event_field_states"]["goalieTarget"], {"unverified": 1})
+        self.assertEqual(len(a["profile_rows"]), 2)
+
+    def test_mirror_and_owner_conflicts_fail(self):
+        d = self.fixture()
+        d["goalies"]["801"]["joined_goal_events"][0]["finishingAction"] = "backhand"
+        d["goalies"]["801"]["joined_goal_events"][0]["goalieId"] = 999
+        errors = {x["problem"] for x in audit(d)["failures"]}
+        self.assertTrue({"annotation_mirror", "event_owner_or_duplicate", "official_goalie_mirror_mismatch"} <= errors)
+
+    def test_disputes_remain_explicit(self):
+        conflict = {"results": [{"event_id": "nhl:game:2026020045:event:112", "field": "finishingAction", "status": "source_conflict"}]}
+        a = audit(self.fixture(), conflict)
+        self.assertEqual(a["event_field_states"]["finishingAction"], {"conflicting": 1})
+        self.assertEqual(a["open_conflict_fields_in_frozen_review"], 1)
+
+    def test_archive_only_accepts_exact_official_player_path(self):
+        record = {"playerId": "123", "positionCode": "G", "shootsCatches": "L",
+                  "source": "https://api-web.nhle.com/v1/player/123/landing", "raw_sha256": "a" * 64}
+        other = record | {"playerId": "124"}
+        self.assertEqual(archived_identity_receipts({"records": [record, other]}), {"123": record})
+
+    def test_goalie_can_legitimately_have_a_scoring_card(self):
+        d = self.fixture()
+        card = d["skaters"].pop("700")
+        card.update(player_id="801", position="G")
+        d["skaters"]["801"] = card
+        for r in (card, d["goalies"]["801"]):
+            for f in ("official_goal_events", "joined_goal_events"):
+                r[f][0]["shooterId"] = "801"
+        result = audit(d)
+        self.assertEqual(result["technical_integrity"], "pass")
+        self.assertEqual(result["goalies_with_credited_scoring_cards"], ["801"])
+        self.assertEqual(result["distinct_nhl_player_ids"], 1)

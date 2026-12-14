@@ -1,0 +1,176 @@
+"""Validate the public ledger contract without running selection or modifying cards."""
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from nhl_true_blender_engine.player_ledger_snapshot_review import FIELDS
+
+PARTS = {
+    "goalies": "goalieId",
+    "skaters": "shooterId",
+}
+
+
+def ident(event):
+    return str(event["gameId"]), str(event["eventId"])
+
+
+def url(value):
+    return isinstance(value, str) and urlsplit(value).scheme == "https" and bool(urlsplit(value).hostname)
+
+
+def identity_matches(a, b):
+    return (all(str(a.get(k) or "") == str(b.get(k) or "") for k in ("shooterId", "goalieId"))
+            and all(a.get(k) == b.get(k) for k in ("emptyNet", "period", "timeInPeriod")))
+
+
+def named_field(value, source=None, observed_at=None):
+    return {
+        "state": "source_backed" if value and source else "present_without_field_receipt" if value else "unverified",
+        "value": value if value else None,
+        "source": source,
+        "observed_at": observed_at,
+    }
+
+
+def audit(snapshot, disputes=None):
+    generated = snapshot["generated_at"]
+    season = str(snapshot["official_season_coverage"]["season"])
+    failures, roles = [], []
+    official, joined = {}, {}
+    field_states = {f: Counter() for f in FIELDS}
+    provenance = {}
+    dispute_keys = {}
+    for row in (disputes or {}).get("results", []):
+        _, _, g, _, e = row["event_id"].split(":")
+        if row["status"] not in ("source_backed", "compatible_claims"):
+            dispute_keys[g, e, row["field"]] = row
+    for kind, owner_key in PARTS.items():
+        official[kind], joined[kind] = {}, {}
+        for pid, card in sorted(snapshot[kind].items()):
+            if str(card.get("player_id")) != pid or not card.get("name") or card.get("name_source") == "unresolved":
+                failures.append({"problem": "card_identity", "role": kind, "id": pid})
+            for field, destination in (("official_goal_events", official), ("joined_goal_events", joined)):
+                for event in card.get(field, []):
+                    k = ident(event)
+                    if field == "joined_goal_events" and not k[0].startswith(season[:4] + "02"):
+                        continue
+                    if str(event.get(owner_key)) != pid or k in destination[kind]:
+                        failures.append({"problem": "event_owner_or_duplicate", "role": kind, "id": pid, "event": k, "view": field})
+                    destination[kind][k] = event
+    shared_ids = sorted(snapshot["skaters"].keys() & snapshot["goalies"].keys())
+    for pid in shared_ids:
+        scoring_view = snapshot["skaters"][pid]
+        if scoring_view.get("position") != "G" or not scoring_view.get("official_goal_events"):
+            failures.append({"problem": "unexpected_dual_role_card", "id": pid})
+    episodes = []
+    for k, src in sorted(official["skaters"].items()):
+        if src.get("source") != f"https://api-web.nhle.com/v1/gamecenter/{k[0]}/play-by-play":
+            failures.append({"problem": "official_goal_source_mismatch", "event": k})
+        shot = joined["skaters"].get(k)
+        goalie = joined["goalies"].get(k)
+        goalie_source = official["goalies"].get(k)
+        empty = src.get("emptyNet")
+        if not isinstance(empty, bool):
+            failures.append({"problem": "empty_net_unknown", "event": k})
+        if not shot or not identity_matches(shot, src):
+            failures.append({"problem": "official_shooter_mismatch", "event": k})
+        if empty is False:
+            if not goalie or not goalie_source or any(not identity_matches(x, src) for x in (goalie, goalie_source)):
+                failures.append({"problem": "official_goalie_mirror_mismatch", "event": k})
+        elif goalie is not None or goalie_source is not None:
+            failures.append({"problem": "empty_net_in_goalie_ledger", "event": k})
+        states = {}
+        for f, source_key in FIELDS.items():
+            value, receipt = (shot or {}).get(f), (shot or {}).get(source_key)
+            if empty is False and ((goalie or {}).get(f), (goalie or {}).get(source_key)) != (value, receipt):
+                failures.append({"problem": "annotation_mirror", "event": k, "field": f})
+            state = named_field(value, receipt if url(receipt) else None, (shot or {}).get("observed_at"))
+            if empty and f == "goalieTarget":
+                state = named_field(None) | {"state": "not_applicable"}
+            if (*k, f) in dispute_keys:
+                state.update(state="conflicting", conflict=dispute_keys[*k, f]["event_id"])
+            states[f] = state
+            field_states[f][state["state"]] += 1
+        provenance[k] = states
+        episodes.append({
+            "game_id": k[0], "event_id": k[1], "date": src.get("date"),
+            "shooter": src.get("shooterId"), "goalie": src.get("goalieId"), "empty_net": empty,
+            "official_record": src.get("source"), "fields": states,
+        })
+    if len(episodes) != snapshot["official_season_coverage"]["credited_goals"]:
+        failures.append({"problem": "official_goal_count"})
+    if set(joined["skaters"]) != set(official["skaters"]):
+        failures.append({"problem": "season_shooter_event_set"})
+    eligible_goalie = {k for k, x in official["skaters"].items() if x.get("emptyNet") is False}
+    if set(joined["goalies"]) != eligible_goalie or set(official["goalies"]) != eligible_goalie:
+        failures.append({"problem": "season_goalie_event_set"})
+
+    for kind in PARTS:
+        for pid, card in sorted(snapshot[kind].items()):
+            scout = card.get("scouting") or {}
+            permanent = card.get("permanent") or {}
+            hand = card.get("official_handedness") or {}
+            profile_identity = card.get("profile_identity_evidence") or {}
+            edge = scout.get("edge") or permanent.get("latest_goalie_edge_zone_profile") or {}
+            ids = sorted({ident(r) for r in card.get("official_goal_events", [])})
+            counts = {f: dict(Counter(provenance[k][f]["state"] for k in ids if k in provenance)) for f in FIELDS}
+            s = snapshot["source_inventory"]
+            fields = {
+                "identity": named_field(card.get("name"), card.get("name_source"), s.get("permanent_profiles_as_of") if card.get("name_source") == "permanent_profile" else None),
+                "position": named_field(card.get("position"), profile_identity.get("source") if profile_identity.get("positionCode") == card.get("position") else card.get("name_source"), profile_identity.get("retrieved_at")),
+                "current_team": named_field(card.get("team"), card.get("name_source")),
+                "season_teams": named_field(card.get("teams"), "published profile team list"),
+                "team_history": named_field(scout.get("team_history") or permanent.get("team_history")),
+                "shoots_or_catches": named_field(hand.get("hand"), hand.get("source"), profile_identity.get("retrieved_at") if hand.get("source") == profile_identity.get("source") else None),
+                "edge_zones": named_field(len(edge.get("areas") or {}), edge.get("source"), edge.get("observed_at") or edge.get("published_at") or edge.get("date")),
+                "moneypuck_splits": named_field(len((card.get("moneypuck") or {}).get("situations", {})), s.get("moneypuck_source"), s.get("moneypuck_observed_at")),
+                "lineup": named_field(scout.get("lineup") or scout.get("goalie_start"), s.get("scouting_as_of")),
+                "deployment": named_field(scout.get("deployment") or scout.get("usage"), s.get("scouting_as_of")),
+                "aliases": named_field(scout.get("aliases") or permanent.get("aliases")),
+                "position_history": named_field(scout.get("position_history") or permanent.get("position_history")),
+            }
+            for field in ("lineup", "deployment"):
+                if fields[field]["value"] and fields[field]["source"]:
+                    fields[field]["observed_at"] = fields[field]["source"]
+                    fields[field]["source"] = "published_scouting_snapshot"
+            roles.append({"role": kind, "player_id": pid, "name": card.get("name"),
+                          "active_season_profile": card.get("active_season_profile") is True,
+                          "fields": fields, "credited_goal_sample": len(ids), "event_field_states": counts})
+    return {"schema_version": 1, "season": season, "generated_at": generated,
+            "sources": {k: snapshot.get(k) for k in ("source_inventory", "official_season_coverage", "season_recap_coverage", "goal_clip_coverage")},
+            "technical_integrity": "pass" if not failures else "fail", "failures": failures,
+            "profile_totals": dict(Counter(row["role"] for row in roles)),
+            "profile_field_states": {kind: {f: dict(Counter(r["fields"][f]["state"] for r in roles if r["role"] == kind)) for f in next(r for r in roles if r["role"] == kind)["fields"]} if any(r["role"]==kind for r in roles) else {} for kind in PARTS},
+            "profile_rows": roles, "event_field_states": {f: dict(c) for f,c in field_states.items()},
+            "distinct_nhl_player_ids": len(roles) - len(shared_ids), "goalies_with_credited_scoring_cards": shared_ids,
+            "credited_goals": len(episodes), "goalie_eligible_events": len(eligible_goalie),
+            "open_conflict_fields_in_frozen_review": len(dispute_keys), "event_rows": episodes}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("snapshot", type=Path)
+    p.add_argument("output", type=Path)
+    p.add_argument("--disputes", type=Path)
+    p.add_argument("--max-age-hours", type=float)
+    args = p.parse_args()
+    raw = args.snapshot.read_bytes()
+    doc = audit(json.loads(raw), json.loads(args.disputes.read_bytes()) if args.disputes else None)
+    doc["input"] = {"sha256": hashlib.sha256(raw).hexdigest()}
+    args.output.write_text(json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
+    print(json.dumps({k: doc[k] for k in ("generated_at", "technical_integrity", "profile_totals", "credited_goals", "event_field_states", "open_conflict_fields_in_frozen_review")}, sort_keys=True))
+    if args.max_age_hours is not None:
+        hours = (datetime.now(timezone.utc) - datetime.fromisoformat(doc["generated_at"])).total_seconds() / 3600
+        if not -0.25 <= hours <= args.max_age_hours:
+            raise SystemExit(f"Public Ledger timestamp outside acceptable age: {hours:.2f} hours")
+    if doc["failures"]:
+        raise SystemExit(f"Public Ledger failed {len(doc['failures'])} integrity checks")
+
+
+if __name__ == "__main__":
+    main()
