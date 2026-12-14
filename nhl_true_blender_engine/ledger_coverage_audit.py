@@ -131,3 +131,21 @@ def audit(preview):
         },
         "issues": issues,
     }
+
+
+def main():
+    import argparse
+    import json
+    from pathlib import Path
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("preview", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    result = audit(json.loads(args.preview.read_bytes()))
+    with args.output.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(result, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\\n")
+    print(json.dumps(result["coverage"], sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()
