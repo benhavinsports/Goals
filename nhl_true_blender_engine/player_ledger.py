@@ -6,6 +6,8 @@ rank players, select a Core, or alter any Blender gate.
 import argparse
 import json
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+from urllib.request import Request, urlopen
 
 # Verified NHL directory name fallbacks for IDs with blank names in the permanent snapshot.
 KNOWN_NHL_NAMES = {
