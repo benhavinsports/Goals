@@ -302,6 +302,24 @@ jobs:
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: site
+      - name: Wait for the exact Pages artifact to be indexed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_PAGES_ARTIFACT: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 15); do
+            artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" \
+              --jq '.artifacts[] | select(.expired == false) | [.name, .id] | @tsv' 2>/dev/null \
+              | awk -F '\t' -v expected="$EXPECTED_PAGES_ARTIFACT" '$1 == expected {print $2}' || true)
+            if [[ "$artifact" =~ ^[0-9]+$ ]]; then
+              printf 'Exact Pages artifact available: %s\n' "$artifact"
+              exit 0
+            fi
+            sleep 4
+          done
+          echo "::error::The exact current-run Pages artifact was not indexed in time."
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
         with:
