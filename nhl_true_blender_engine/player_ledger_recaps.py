@@ -15,6 +15,32 @@ RECAP_ALTERNATIVES = {
 # Verified multi-sentence recap descriptions that the strict scorer-prefix
 # extractor cannot safely generalize. Keyed by all four official identities.
 RECAP_REVIEWED = {
+    # Official event-linked clips for Spencer Knight; finish or net entry only.
+    ('2026020454', '634', '8474564', '8481519'): {
+        "date": '2026-12-03', "period": 2, "timeInPeriod": '09:58',
+        "source": 'https://www.nhl.com/video/chi-nsh-stamkos-scores-goal-against-spencer-knight-6409246699112',
+        'finishingAction': 'put_back',
+    },
+    ('2026020353', '73', '8478460', '8481519'): {
+        "date": '2026-11-19', "period": 1, "timeInPeriod": '01:59',
+        "source": 'https://www.nhl.com/video/cbj-chi-werenski-scores-goal-against-spencer-knight-6408628193112',
+        'goalieTarget': 'five_hole',
+    },
+    ('2026020522', '839', '8482699', '8481519'): {
+        "date": '2026-12-12', "period": 3, "timeInPeriod": '03:34',
+        "source": 'https://www.nhl.com/video/uta-chi-guenther-scores-goal-against-spencer-knight-6409637816112',
+        'goalieTarget': 'glove_side',
+    },
+    ('2026020312', '755', '8476460', '8481519'): {
+        "date": '2026-11-14', "period": 2, "timeInPeriod": '16:05',
+        "source": 'https://www.nhl.com/video/wpg-chi-scheifele-scores-goal-against-spencer-knight-6408390261112',
+        'finishingAction': 'one_timer',
+    },
+    ('2026020305', '161', '8482671', '8481519'): {
+        "date": '2026-11-12', "period": 1, "timeInPeriod": '09:00',
+        "source": 'https://www.nhl.com/video/buf-chi-power-scores-goal-against-spencer-knight-6408313133112',
+        'finishingAction': 'one_timer',
+    },
     # NHL event-linked clip descriptions confirm the actual credited finish.
     # Jake DeBrusk: official clip description; no net-entry claim.
     ("2026020377", "720", "8478498", "8482123"): {

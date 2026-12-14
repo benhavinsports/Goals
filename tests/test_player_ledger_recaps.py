@@ -75,5 +75,34 @@ class PlayerLedgerRecapsTest(unittest.TestCase):
                     curated = dict(row, ledgerFinishSource="https://example.test/curated")
                     self.assertEqual(enrich(dict(curated), {}), curated)
 
+
+    def test_spencer_knight_exact_clip_receipts_do_not_mix_fields(self):
+        cases = [
+            ('2026020454', 634, 8474564, '2026-12-03', 2, '09:58', 'finishingAction', 'put_back', '6409246699112'),
+            ('2026020353', 73, 8478460, '2026-11-19', 1, '01:59', 'goalieTarget', 'five_hole', '6408628193112'),
+            ('2026020522', 839, 8482699, '2026-12-12', 3, '03:34', 'goalieTarget', 'glove_side', '6409637816112'),
+            ('2026020312', 755, 8476460, '2026-11-14', 2, '16:05', 'finishingAction', 'one_timer', '6408390261112'),
+            ('2026020305', 161, 8482671, '2026-11-12', 1, '09:00', 'finishingAction', 'one_timer', '6408313133112'),
+        ]
+        for game, event, scorer, date, period, clock, field, value, clip_id in cases:
+            with self.subTest(game=game, event=event):
+                row = dict(gameId=game, eventId=event, shooterId=scorer, goalieId=8481519,
+                           shooterName="Verified Scorer", date=date, period=period,
+                           timeInPeriod=clock, emptyNet=False)
+                def compile_record(candidate):
+                    return collect({"games": [], "skaters": {str(scorer): [candidate]}},
+                                   collector=lambda *a, **k: ([], []))[0]
+                evidence = compile_record(row)
+                got = enrich(dict(row), evidence)
+                self.assertEqual(got[field], value)
+                source_field = "ledgerFinishSource" if field == "finishingAction" else "ledgerTargetSource"
+                self.assertTrue(got[source_field].endswith(clip_id))
+                for other in {"goalieTarget", "finishingAction", "shooterArchetype", "edgeArea"} - {field}:
+                    self.assertNotIn(other, got)
+                for bad in ({"period": 0}, {"timeInPeriod": "00:00"}, {"date": "2026-01-01"},
+                            {"goalieId": 8482123}, {"shooterId": 10}, {"emptyNet": True}):
+                    self.assertEqual(compile_record({**row, **bad}), {})
+                self.assertEqual(enrich(dict(row, **{field: "curated"}), evidence)[field], "curated")
+
 if __name__ == "__main__":
     unittest.main()
