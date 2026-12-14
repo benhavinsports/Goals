@@ -86,6 +86,46 @@ RECAP_REVIEWED = {
 }
 
 
+# Reviewed against the archived NHL play-by-play, team recap and exact
+# event-linked clips. Only the named recap-parser conflicts may be replaced.
+GAME_0506_RECAP = "https://www.nhl.com/blackhawks/news/chicago-blackhawks-winnipeg-jets-game-recap-december-10-2026-x3424"
+GAME_0506_LEGACY_RECAP = "https://www.nhl.com/news/chicago-blackhawks-winnipeg-jets-game-recap-december-10-2026"
+GAME_0506_FINISHES = {
+    # event, scorer, goalie: period, clock, raw official shot, verified finish, replaceable parser value
+    ("275", "8483450", "8482076"): (1, "10:25", "tip-in", "deflection", None),
+    ("608", "8478398", "8482123"): (2, "08:10", "wrist", "wrist", "backhand"),
+    ("660", "8480289", "8482123"): (2, "12:01", "bat", "put_back", None),
+    ("757", "8485391", "8482076"): (2, "19:58", "backhand", "backhand", None),
+    ("885", "8476460", "8482123"): (3, "10:25", "snap", "snap", None),
+    ("969", "8478398", "8482123"): (3, "16:03", "wrist", "wrist", "slap"),
+}
+
+
+def enrich_reviewed_finish(row):
+    game_id, event_id, shooter, goalie = event_key(row)
+    if game_id != "2026020506" or row.get("date") != "2026-12-10" or row.get("emptyNet") is not False:
+        return row
+    approved = GAME_0506_FINISHES.get((event_id, shooter, goalie))
+    if not approved:
+        return row
+    period, clock, shot, finish, prior = approved
+    if (row.get("period"), row.get("timeInPeriod"), row.get("officialShotType")) != (period, clock, shot):
+        return row
+    current = row.get("finishingAction")
+    current_source = row.get("ledgerFinishSource")
+    source = row.get("official_source") or row.get("source")
+    if source != "https://api-web.nhle.com/v1/gamecenter/2026020506/play-by-play":
+        return row
+    if current and current != finish:
+        legacy = row.get("annotation_source") or row.get("source")
+        if prior is None or prior != current or current_source or legacy != GAME_0506_LEGACY_RECAP:
+            return row
+        row["ledgerPreviousFinish"] = {"value": current, "source": legacy}
+    row["finishingAction"] = finish
+    row.setdefault("ledgerFinishSource", source if event_id == "608" else GAME_0506_RECAP)
+    return row
+
+
 FIELDS = (
     "shooterArchetype", "shooterArchetypeSource", "edgeArea", "edgeAreaSource",
     "goalieTarget", "finishingAction",
@@ -153,6 +193,7 @@ def collect(official, collector=collect_annotations, fetch=official_recap):
 
 def enrich(row, by_event):
     """Only add missing fields. Never replace a curated scouting observation."""
+    enrich_reviewed_finish(row)
     receipt = by_event.get(event_key(row))
     if not receipt or not receipt.get("source"):
         return row

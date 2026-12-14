@@ -1,6 +1,8 @@
 import unittest
 
-from nhl_true_blender_engine.player_ledger_recaps import collect, enrich
+from nhl_true_blender_engine.player_ledger_recaps import (
+    GAME_0506_LEGACY_RECAP, GAME_0506_RECAP, collect, enrich,
+)
 
 
 class PlayerLedgerRecapsTest(unittest.TestCase):
@@ -37,6 +39,41 @@ class PlayerLedgerRecapsTest(unittest.TestCase):
         self.assertIn("/video/chi-van-debrusk-", result["ledgerFinishSource"])
         self.assertEqual(result["shooterArchetypeSource"], recap["source"])
         self.assertNotIn("goalieTarget", result)
+
+
+    def test_game_0506_exact_finish_receipts_and_legacy_corrections(self):
+        pbp = "https://api-web.nhle.com/v1/gamecenter/2026020506/play-by-play"
+        cases = [
+            (275, 8483450, 8482076, 1, "10:25", "tip-in", None, "deflection"),
+            (608, 8478398, 8482123, 2, "08:10", "wrist", "backhand", "wrist"),
+            (660, 8480289, 8482123, 2, "12:01", "bat", "put_back", "put_back"),
+            (757, 8485391, 8482076, 2, "19:58", "backhand", "backhand", "backhand"),
+            (885, 8476460, 8482123, 3, "10:25", "snap", "snap", "snap"),
+            (969, 8478398, 8482123, 3, "16:03", "wrist", "slap", "wrist"),
+            (165, 8476392, None, 3, "19:40", "wrist", None, None),
+        ]
+        for eid, scorer, goalie, period, clock, shot, old, expected in cases:
+            with self.subTest(eid=eid):
+                row = dict(gameId="2026020506", eventId=eid, date="2026-12-10",
+                           shooterId=scorer, goalieId=goalie, period=period, timeInPeriod=clock,
+                           officialShotType=shot, official_source=pbp, emptyNet=goalie is None,
+                           annotation_source=GAME_0506_LEGACY_RECAP, finishingAction=old)
+                got = enrich(dict(row), {})
+                self.assertEqual(got.get("finishingAction"), expected)
+                self.assertEqual(got.get("ledgerFinishSource"),
+                                 (pbp if eid == 608 else GAME_0506_RECAP) if expected else None)
+                self.assertNotIn("goalieTarget", got)
+                self.assertNotIn("edgeArea", got)
+                self.assertNotIn("shooterArchetype", got)
+                self.assertEqual(enrich(dict(got), {}), got)
+                for override in ({"goalieId": 99}, {"period": 0}, {"officialShotType": "other"},
+                                 {"date": "2026-12-09"}, {"emptyNet": True}, {"official_source": "other"}):
+                    invalid = {**row, **override}
+                    self.assertEqual(enrich(dict(invalid), {}), invalid)
+                if old and old != expected:
+                    self.assertEqual(got["ledgerPreviousFinish"], {"value": old, "source": GAME_0506_LEGACY_RECAP})
+                    curated = dict(row, ledgerFinishSource="https://example.test/curated")
+                    self.assertEqual(enrich(dict(curated), {}), curated)
 
 if __name__ == "__main__":
     unittest.main()
