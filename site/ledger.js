@@ -1,7 +1,8 @@
 "use strict";
 (() => {
   const $ = (id) => document.getElementById(id);
-  const state = { data: null, visible: 40 };
+  const state = { data: null, index: null, visible: 8, selected: null };
+  const categories = window.LedgerCategories;
   const number = (value, digits = 2) => {
     if (value === null || value === undefined || value === "") return "—";
     const n = Number(value);
@@ -119,8 +120,9 @@
         : ["goalieId", "shooterArchetype", "shooterHandedness", "shooterPosition", "edgeArea", "goalieTarget", "finishingAction", "opportunityOrigin", "delivery", "officialShotType"];
       fields.push("strength", "period", "timeInPeriod", "situationCode", "shot_origin_xy", "emptyNet");
       keyValueGrid(item, fields.filter((key) => row[key] !== undefined).map((key) => [key, row[key]]));
-      const source = row.source || row.official_source || row.annotation_source;
+      const source = row.categorySource || row.source || row.official_source || row.annotation_source;
       if (source) sourceLink(item, source, "Open event source");
+      if (row.official_source && row.official_source !== source) sourceLink(item, row.official_source, "Official game record");
       if (row.clip) sourceLink(item, row.clip, "NHL goal clip");
       if (row.trackingReplay) sourceLink(item, row.trackingReplay, "NHL tracking replay data");
       append(details, item);
@@ -221,7 +223,69 @@
     const scouting = profile.scouting || {};
     return profile.name || permanent.name || money.name || scouting.name || ("Name not present in source · " + profile.player_id);
   }
-  function renderDirectory(players) {
+  function loadDimensions() {
+    const kind = $("kind").value;
+    $("dimension").replaceChildren();
+    for (const [value, title] of Object.entries(categories.dimensions[kind])) {
+      const option = el("option", "", title);
+      option.value = value;
+      append($("dimension"), option);
+    }
+    loadCategories();
+  }
+  function loadCategories() {
+    if (!state.index) return;
+    const kind = $("kind").value;
+    const dimension = $("dimension").value;
+    const data = state.index[kind];
+    const counts = data.categoryCounts[dimension];
+    const grouped = [...counts].filter(([key]) => key !== "__none__");
+    grouped.sort(([a], [b]) => categories.label(a).localeCompare(categories.label(b)));
+    const blank = counts.get("__none__") || 0;
+    const make = (key, label) => { const o = el("option", "", label); o.value = key; return o; };
+    $("category").replaceChildren(
+      make("", "All " + data.byId.size + " player cards"),
+      ...grouped.map(([key, count]) => make(key, categories.label(key) + " (" + count + ")"))
+    );
+    if (blank) append($("category"), make("__none__", "No documented category (" + blank + ")"));
+    $("category-note").textContent = "Current regular season · " + (data.byId.size - blank) + " of " + data.byId.size +
+      " cards with entries in this view. " + categories.notes[dimension];
+  }
+  function evidenceText(record) {
+    if (record.events) return record.events.size + " " + (record.events.size === 1 ? "credited goal" : "credited goals");
+    return pct(record.save) + " saves · " + record.goals + " GA / " + record.shots + " shots · " + pct(record.percentile) + " league percentile";
+  }
+  function categoryEvidence(profile, kind) {
+    const index = state.index[kind].byId.get(String(profile.player_id));
+    const root = section("Current-season category evidence", "panel category-evidence");
+    for (const [dim, title] of Object.entries(categories.dimensions[kind])) {
+      const group = el("div", "evidence-group");
+      append(group, el("h4", "", title));
+      const records = [...(index[dim] || new Map()).values()].sort((a,b) => a.label.localeCompare(b.label));
+      if (!records.length) append(group, el("p", "empty", "No documented entry in this view."));
+      for (const record of records) {
+        if (record.events) {
+          const details = el("details", "data-details");
+          append(details, el("summary", "", record.label + " · " + evidenceText(record)));
+          details.addEventListener("toggle", () => {
+            if (details.open && details.childElementCount === 1) {
+              const rows = [...record.events.values()].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+              const list = eventDetails("Receipts", rows, kind === "goalies" ? "goalie" : "skater");
+              list.open = true;
+              append(details, list);
+            }
+          });
+          append(group, details);
+        } else {
+          append(group, el("p", "", record.label + " · " + evidenceText(record)));
+          sourceLink(group, record.source, "NHL EDGE zone data" + (record.asOf ? " · " + String(record.asOf).slice(0, 10) : ""));
+        }
+      }
+      append(root, group);
+    }
+    return root;
+  }
+  function renderDirectory(players, kind, dimension, category) {
     const root = $("directory-list");
     root.replaceChildren();
     $("directory-count").textContent = players.length + " named player profiles in this selection. Select a name to open its full card.";
@@ -231,12 +295,13 @@
       const name = el("strong", "directory-name", displayName(profile));
       const meta = el("span", "directory-meta", [profile.team || (profile.teams || []).join("/"), profile.position, "ID " + profile.player_id].filter(Boolean).join(" · "));
       append(button, name); append(button, meta);
+      const match = state.index[kind].byId.get(String(profile.player_id))[dimension].get(category);
+      if (match) append(button, el("span", "directory-receipt", evidenceText(match)));
       button.addEventListener("click", () => {
-        const index = players.findIndex(p => String(p.player_id) === String(profile.player_id));
-        state.visible = Math.max(state.visible, index + 1);
+        state.selected = String(profile.player_id);
         render();
         const card = document.getElementById("player-" + profile.player_id);
-        if (card) card.scrollIntoView({behavior:"smooth", block:"start"});
+        if (card) { card.tabIndex = -1; card.focus({preventScroll:true}); card.scrollIntoView({behavior:"smooth", block:"start"}); }
       });
       append(root, button);
     }
@@ -267,12 +332,13 @@
       append(summary, stat("EDGE zone snapshots", number((permanent.goalie_edge_zone_profiles || []).length)));
       append(summary, stat("Saved event concessions", number((scouting.concessions || []).length)));
     } else {
-      append(summary, stat("Scoring archetype", (permanent.derived_scoring_archetype || {}).statistical_archetype || "Not classified"));
+      append(summary, stat("Statistical danger profile", (permanent.derived_scoring_archetype || {}).statistical_archetype || "Not classified"));
       append(summary, stat("Documented archetypes", number(chartArchetypes(permanent, scouting, profile.scorer_archetype_annotations).length)));
       append(summary, stat("Credited goal events", number((profile.official_goal_events || []).length)));
       append(summary, stat("Rebound goals", number(permanent.rebound_goal_count || 0)));
     }
     append(card, summary);
+    append(card, categoryEvidence(profile, kind));
 
     const chartGrid = el("div", "chart-grid");
     const danger = goalie ? permanent.scoring_danger_concessions : permanent.scoring_danger_profile;
@@ -343,7 +409,8 @@
       ["Final games reconciled", (state.data.official_season_coverage || {}).final_games_reconciled ?? "Not loaded"],
       ["Goalies with EDGE zones", counts.goalies_with_edge_profiles ?? c.goalies_with_saved_edge_zone_profiles ?? 0],
       ["Skaters with handedness", counts.skaters_with_handedness ?? c.skaters_with_direct_handedness_evidence ?? 0],
-      ["New scorer annotations", counts.scorer_archetype_annotations || 0]
+      ["Skaters with sourced archetype", counts.skaters - (state.index.skaters.categoryCounts.archetype.get("__none__") || 0)],
+      ["Goalies with sourced net entry", counts.goalies - (state.index.goalies.categoryCounts.target.get("__none__") || 0)]
     ];
     for (const [label, value] of items) append(root, stat(label, number(value)));
   }
@@ -353,12 +420,16 @@
     const query = $("query").value.trim().toLowerCase();
     const situation = $("situation").value;
     const source = state.data[kind] || {};
+    const dimension = $("dimension").value;
+    const category = $("category").value;
     const players = Object.values(source).filter((p) => {
       const haystack = [displayName(p), p.player_id, p.team, ...(p.teams || [])].join(" ").toLowerCase();
-      return !query || haystack.includes(query);
+      const records = state.index[kind].byId.get(String(p.player_id))[dimension];
+      const matches = category === "__none__" ? !records.size : !category || records.has(category);
+      return matches && (!query || haystack.includes(query));
     }).sort((a, b) => (a.name || "").localeCompare(b.name || ""));
-    const shown = players.slice(0, state.visible);
-    renderDirectory(players);
+    const shown = state.selected ? players.filter(p => String(p.player_id) === state.selected) : players.slice(0, state.visible);
+    renderDirectory(players, kind, dimension, category);
     $("count").textContent = "Showing " + shown.length + " of " + players.length + " " + kind + " profiles. Search by name, team, or NHL player ID.";
     const results = $("results");
     results.replaceChildren();
@@ -373,10 +444,10 @@
         append(results, fallback);
       }
     }
-    if (players.length > shown.length) {
-      const more = el("button", "show-more", "Show next " + Math.min(40, players.length - shown.length) + " player cards");
+    if (state.selected || players.length > shown.length) {
+      const more = el("button", "show-more", state.selected ? "Back to all matching cards" : "Show next " + Math.min(8, players.length - shown.length) + " player cards");
       more.type = "button";
-      more.addEventListener("click", () => { state.visible += 40; render(); });
+      more.addEventListener("click", () => { if (state.selected) state.selected = null; else state.visible += 8; render(); });
       append(results, more);
     }
   }
@@ -385,7 +456,9 @@
     fetch("./data/player-ledger.json?v=20261214-official-goals-v1", { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .then((data) => {
+        state.index = categories.buildIndex(data);
         state.data = data;
+        loadDimensions();
         $("meta").textContent = "Single player-ID lookup · updated " + (data.as_of || data.generated_at || "date unavailable") +
           " · MoneyPuck, permanent profiles, verified event evidence, NHL EDGE, and handedness receipts.";
         renderCoverage();
@@ -395,8 +468,14 @@
         $("meta").textContent = "Player ledger could not load: " + error.message + ". The source records were not replaced.";
         $("results").replaceChildren();
       });
-    for (const id of ["kind", "query", "situation"]) {
-      $(id).addEventListener(id === "query" ? "input" : "change", () => { state.visible = 40; render(); });
+    for (const id of ["kind", "query", "situation", "dimension", "category"]) {
+      $(id).addEventListener(id === "query" ? "input" : "change", () => {
+        if (id === "kind") loadDimensions();
+        if (id === "dimension") loadCategories();
+        state.visible = 8;
+        if (id !== "situation") state.selected = null;
+        render();
+      });
     }
   }
   document.addEventListener("DOMContentLoaded", start);
