@@ -175,8 +175,9 @@ jobs:
           for p in Path('unrestricted/progress').glob('????-??-??.json'):
               r = json.loads(p.read_text())
               if r.get('trigger_event') in ('schedule','push','workflow_dispatch'):
-                  # An issued card is authoritative. Late native output remains
-                  # available in progress, but cannot replace the issued card.
+                  # The current execution view follows the newest complete
+                  # native solver result, not the immutable first issued card.
+                  # Preserve historical cards in their separate archive.
                   if r.get('core') and r.get('games_covered') == r.get('games_scheduled') and r.get('games_covered', 0) > 0:
                       entries[r['date']] = display(r)
                   else:
