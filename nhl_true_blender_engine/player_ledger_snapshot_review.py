@@ -1,0 +1,58 @@
+"""Field-level, independently checked goal evidence for the December 14 snapshot."""
+import json
+import re
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from .player_ledger_clips import clip_id
+
+FIELDS = {"finishingAction": "ledgerFinishSource", "goalieTarget": "ledgerTargetSource",
+          "shooterArchetype": "shooterArchetypeSource", "edgeArea": "edgeAreaSource"}
+ARTIFACT = Path(__file__).resolve().parents[1] / "data" / "ledger-reviewed-snapshot-evidence-2026-12-14.json"
+
+
+def key(row):
+    return tuple(str(row.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId"))
+
+
+def load(path=ARTIFACT):
+    payload = json.loads(path.read_bytes())
+    out = {}
+    for review in payload["events"]:
+        event = key(review)
+        if not all(event) or event in out or not review.get("fields"):
+            raise ValueError(f"Invalid or duplicate reviewed event: {event}")
+        if not re.fullmatch(r"[0-9a-f]{64}", review.get("nhl_play_by_play_sha256", "")):
+            raise ValueError(f"Missing archive hash: {event}")
+        for field, receipt in review["fields"].items():
+            if (field not in FIELDS or not receipt.get("value")
+                    or not re.fullmatch(r"[0-9a-f]{64}", receipt.get("source_sha256", ""))):
+                raise ValueError(f"Invalid field provenance: {event}/{field}")
+        out[event] = review
+    return out
+
+
+def enrich(row, index):
+    review = index.get(key(row))
+    if not review or row.get("emptyNet") is not False:
+        return row
+    if any(row.get(k) != review[k] for k in ("date", "period", "timeInPeriod", "officialShotType")):
+        return row
+    url = "https://api-web.nhle.com/v1/gamecenter/" + str(review["gameId"]) + "/play-by-play"
+    if (row.get("official_source") or row.get("source")) != url:
+        return row
+    for k, receipt in review["fields"].items():
+        if k not in FIELDS or row.get(k):
+            continue
+        source = receipt["source"]
+        link = urlsplit(source)
+        if link.scheme != "https" or link.hostname not in {"www.nhl.com", "nhl.com"} or link.username or link.password:
+            continue
+        if receipt["type"] == "official_clip":
+            if not clip_id(source) or clip_id(source) != clip_id(row.get("clip")):
+                continue
+        elif receipt["type"] != "official_recap" or "/news/" not in link.path:
+            continue
+        row[k] = receipt["value"]
+        row[FIELDS[k]] = source
+    return row

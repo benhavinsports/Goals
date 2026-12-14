@@ -5,6 +5,7 @@ rank players, select a Core, or alter any Blender gate.
 """
 from .player_ledger_clips import clip_id, index as clip_index
 from .player_ledger_recaps import collect as collect_recaps, enrich as enrich_recap
+from .player_ledger_snapshot_review import enrich as enrich_snapshot_review, load as load_snapshot_review
 import argparse
 import json
 from pathlib import Path
@@ -46,11 +47,30 @@ def official_player_name(player_id):
     except Exception:
         return None
 
+def ledger_event_key(row):
+    return tuple(str(row.get(field) or "") for field in ("gameId", "eventId"))
+
+
+def matches_official_identity(row, credited):
+    """A stale scorer/goalie or a different clock cannot relabel a credited goal."""
+    if not credited:
+        return True
+    for field in ("shooterId", "goalieId", "date", "period", "timeInPeriod", "emptyNet"):
+        if field in row and row[field] not in (None, ""):
+            if str(row[field]) != str(credited.get(field)):
+                return False
+    return True
+
+
 def build(permanent, master, scouting, annotations, official=None):
     official = official or {}
     identities = official.get("players", {})
     hands = official.get("hands", {})
     annotation_rows = annotations.get("annotations", []) if isinstance(annotations, dict) else []
+    official_by_key = {ledger_event_key(row): row for events in official.get("skaters", {}).values()
+                       for row in events if all(ledger_event_key(row))}
+    annotation_rows = [row for row in annotation_rows
+                       if matches_official_identity(row, official_by_key.get(ledger_event_key(row)))]
     by_shooter, by_goalie = {}, {}
     for row in annotation_rows:
         shooter = str(row.get("shooterId") or "")
@@ -118,8 +138,12 @@ def build(permanent, master, scouting, annotations, official=None):
             name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("nhl_official_api" if official_name or official_names.get(pid) else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else "unresolved"))))
             event_index = {}
             for event in official_rows + scout.get("goals" if kind == "skaters" else "concessions", []) + (by_shooter if kind == "skaters" else by_goalie).get(pid, []):
-                key = (str(event.get("gameId") or ""), str(event.get("eventId") or ""))
-                if all(key):
+                key = ledger_event_key(event)
+                credited = official_by_key.get(key)
+                role_field = "shooterId" if kind == "skaters" else "goalieId"
+                if credited and str(credited.get(role_field) or "") != pid:
+                    continue
+                if all(key) and matches_official_identity(event, credited):
                     event_index.setdefault(key, {}).update({k:v for k,v in event.items() if v not in (None, "", [], {})})
             official_keys = {(str(e["gameId"]), str(e["eventId"])): e for e in official_rows}
             for key, event in event_index.items():
@@ -131,6 +155,7 @@ def build(permanent, master, scouting, annotations, official=None):
                             tuple(str(official_row[k]) for k in ("gameId", "eventId", "shooterId", "goalieId")))
                         if clip and clip_id(official_row.get("clip")) and clip_id(clip.get("source")) == clip_id(official_row["clip"]):
                             enrich_recap(event, {tuple(str(official_row[k]) for k in ("gameId", "eventId", "shooterId", "goalieId")): clip})
+                        enrich_snapshot_review(event, official.get("snapshot_review", {}))
             joined_events = list(event_index.values())
             coverage = {
                 "identity": bool(display_name),
@@ -228,6 +253,8 @@ def main():
     args = parser.parse_args()
     master = read_json(args.master)
     official = collect(f'{master["season"]}{int(master["season"]) + 1}')
+    if official["coverage"]["season"] == "20262027":
+        official["snapshot_review"] = load_snapshot_review()
     clips = read_json(args.goal_clips, required=False)
     if clips.get("season") == official["coverage"]["season"]:
         official["clip_annotations"] = clip_index(clips)
