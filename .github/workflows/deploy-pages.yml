@@ -281,6 +281,7 @@ jobs:
             --scouting site/data/scouting-ledger.json \
             --annotations data/scorer-archetype-annotations-2026-12-13.json \
             --output site/data/player-ledger.json
+          python -m py_compile nhl_true_blender_engine/master_ledger.py nhl_true_blender_engine/player_ledger.py
           node --check site/ledger.js
       - uses: actions/configure-pages@v5
         with:
