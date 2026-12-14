@@ -65,3 +65,24 @@ python -m nhl_true_blender_engine.ledger_recovery_touch_review \
 ```
 
 Only six exact credited touches are accepted. Prior assertions and their evidence IDs remain in the output; none of the other 31 disagreements are closed. Timing, release, and a rebound/redirect finish are recorded separately where supported. The report is a draft evidence adjudication, not a gate, pick, deployment, or change to the original audit.
+
+## Recovery batch 4: keep the following touch separate
+
+Rerun the Batch 3 command with the new review as the positional review file;
+add these options to replay and cryptographically verify the previous report
+before reviewing any remaining row:
+
+```sh
+--prior-review data/ledger-credited-touch-review-2026-12-14.json \
+--prior-report-sha256 a70dc4b8573b2411ed4bb46ef267d9639b56d955a3c46b8dc092a87bd7b67b2a
+```
+
+The new review file is `data/ledger-credited-touch-review-batch4-2026-12-14.json`.
+Seven disputes have exact independent evidence separating the credited
+shooter’s release or one-timer timing from an opposing defender’s redirect,
+a preceding pass, or the finish on a different goal in the same recap. An
+official release label is recorded separately from timing where the text
+does not establish the mechanical release type. Unresolved snap/wrist,
+shot-origin and net-entry claims are not silently adjudicated. Olen
+Zellweger’s clip confirms a defender touch, but the recap’s wrist label
+still differs from the Gamecenter snap label; that case stays open.

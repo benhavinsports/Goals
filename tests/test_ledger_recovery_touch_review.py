@@ -1,8 +1,9 @@
 from copy import deepcopy
+from hashlib import sha256
 import unittest
 from unittest.mock import patch
 
-from nhl_true_blender_engine.ledger_identity_evidence import sha
+from nhl_true_blender_engine.ledger_identity_evidence import canonical, sha
 from nhl_true_blender_engine.ledger_recovery_touch_review import apply
 
 
@@ -43,6 +44,22 @@ class TouchReviewTest(unittest.TestCase):
                 apply(dict(reference, remaining_event_review_queue=[state]), replay, scouting, {}, None, [case])
             with self.assertRaisesRegex(ValueError, "Scouting evidence differs"):
                 apply(reference, replay, {}, {}, None, [case])
+
+        with patch("nhl_true_blender_engine.ledger_recovery_touch_review.verified_goal_plays",
+                   side_effect=lambda *args: [p for p in plays if p[0] in args[-1]]):
+            got = apply(reference, replay, scouting, {}, None, [case])
+            digest = sha256((canonical(got) + "\n").encode()).hexdigest()
+            followed = apply(reference, replay, scouting, {}, None, [],
+                             prior_review=[case], prior_report_sha256=digest)
+            self.assertEqual(followed["remaining_event_review_queue"], [other])
+            self.assertEqual(followed["coverage"]["before"], 1)
+            self.assertEqual(followed["coverage"]["reviewed"], 0)
+            with self.assertRaisesRegex(ValueError, "unique open finishing disputes"):
+                apply(reference, replay, scouting, {}, None, [case],
+                      prior_review=[case], prior_report_sha256=digest)
+            with self.assertRaisesRegex(ValueError, "did not reproduce"):
+                apply(reference, replay, scouting, {}, None, [],
+                      prior_review=[case], prior_report_sha256="0"*64)
 
 if __name__ == "__main__":
     unittest.main()
