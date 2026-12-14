@@ -169,6 +169,8 @@ def main():
         if not -0.25 <= hours <= args.max_age_hours:
             raise SystemExit(f"Public Ledger timestamp outside acceptable age: {hours:.2f} hours")
     if doc["failures"]:
+        for issue in doc["failures"][:25]:
+            print("Ledger integrity failure: " + json.dumps(issue, sort_keys=True), flush=True)
         raise SystemExit(f"Public Ledger failed {len(doc['failures'])} integrity checks")
 
 
