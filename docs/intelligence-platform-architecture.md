@@ -3,6 +3,10 @@
 Status: architecture baseline; implementation is phased and evidence-first.
 Scope: independent data and intelligence platform. NHL Blender remains a consumer and its G0–G10 selection logic is out of scope for this document.
 
+## Shared implementation tracker
+
+Use [Goals issue #24](https://github.com/benhavinsports/Goals/issues/24) as the handoff between platform inventory and the ongoing Ledger evidence backfill. Check it and current `main` before starting overlapping work. Post inventory findings and field-level gaps there so the backfill can pick up unclaimed evidence batches; post verified batch results there so the inventory reflects the latest Ledger. Keep the same player and event IDs, preserve existing data, and leave Blender gates and picks unchanged.
+
 ## Non-negotiable principles
 
 1. The platform owns the durable knowledge; downstream applications consume it through versioned internal interfaces.
