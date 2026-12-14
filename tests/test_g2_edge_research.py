@@ -1,5 +1,5 @@
 import unittest
-from unrestricted.g2_edge_research import collect
+from unrestricted.g2_edge_research import collect, merge_scouting_events
 
 class G2EdgeResearch(unittest.TestCase):
     def test_saved_scouting_annotations_join_without_replacing_saved_ledger(self):
