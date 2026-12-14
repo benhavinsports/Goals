@@ -46,6 +46,32 @@ class G2EdgeResearch(unittest.TestCase):
         self.assertEqual(summary["event_fields_conflicted"], 0)
         self.assertTrue(current_event["saved_ledger_annotation_sources"]["shooterArchetype"])
 
+    def test_archetype_without_its_own_source_is_not_promoted_from_official_pbp(self):
+        source = "https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play"
+        saved_event = {
+            "gameId": "2026020001", "eventId": "10", "shooterId": "8470001",
+            "goalieId": "8470002", "source": source,
+            "published_at": "2026-12-13T12:00:00Z",
+            "shooterArchetype": "rebound_finisher",
+        }
+        saved = {
+            "as_of": "2026-12-13T12:00:00Z", "date": "2026-12-13",
+            "skaters": {"8470001": {"goals": [saved_event]}},
+            "goalies": {"8470002": {"concessions": [saved_event]}},
+        }
+        event = {"gameId": "2026020001", "eventId": "10",
+                 "shooterId": "8470001", "goalieId": "8470002",
+                 "source": source, "published_at": "2026-12-14T10:00:00Z"}
+        ledger = {"as_of": "2026-12-14T10:00:00Z", "scouting_ledger": saved,
+                  "historicalOfficialPbpEvents": [event]}
+
+        summary = merge_scouting_events(ledger, [])
+
+        self.assertNotIn("shooterArchetype", event)
+        self.assertEqual(summary["event_fields_joined"], 0)
+        self.assertEqual(summary["event_fields_conflicted"], 0)
+
+
     def test_conflicting_saved_event_annotations_remain_visible_and_unjoined(self):
         source = "https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play"
         first = {
