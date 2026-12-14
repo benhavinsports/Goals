@@ -18,10 +18,12 @@ def key(row):
 def load(path=ARTIFACT):
     payload = json.loads(path.read_bytes())
     out = {}
+    goals = set()
     for review in payload["events"]:
         event = key(review)
-        if not all(event) or event in out or not review.get("fields"):
-            raise ValueError(f"Invalid or duplicate reviewed event: {event}")
+        if not all(event) or event[:2] in goals or not review.get("fields"):
+            raise ValueError(f"Invalid or duplicate reviewed goal: {event}")
+        goals.add(event[:2])
         if not re.fullmatch(r"[0-9a-f]{64}", review.get("nhl_play_by_play_sha256", "")):
             raise ValueError(f"Missing archive hash: {event}")
         for field, receipt in review["fields"].items():
