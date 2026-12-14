@@ -6,6 +6,13 @@ rank players, select a Core, or alter any Blender gate.
 import argparse
 import json
 from pathlib import Path
+
+# Verified NHL directory name fallbacks for IDs with blank names in the permanent snapshot.
+KNOWN_NHL_NAMES = {
+    "8482123": "Drew Commesso",
+    "8482178": "Ian Moore",
+    "8483833": "Atley Calvert",
+}
 from datetime import datetime, timezone
 
 
@@ -42,8 +49,8 @@ def build(permanent, master, scouting, annotations):
             money = master_rows.get(pid, {})
             scout = scouting_rows.get(pid, {})
             teams = money.get("teams") or ([base.get("team")] if base.get("team") else [])
-            display_name = base.get("name") or money.get("name") or scout.get("name")
-            name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else "unresolved"))
+            display_name = base.get("name") or money.get("name") or scout.get("name") or KNOWN_NHL_NAMES.get(pid)
+            name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else "unresolved")))
             cards[pid] = {
                 "player_id": pid,
                 "name": display_name or ("Name not present in source · " + pid),
