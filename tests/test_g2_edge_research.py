@@ -77,7 +77,9 @@ class G2EdgeResearch(unittest.TestCase):
         first = {
             "gameId": "2026020001", "eventId": "10", "shooterId": "8470001",
             "goalieId": "8470002", "source": source,
-            "published_at": "2026-12-13T12:00:00Z", "goalieTarget": "five_hole",
+            "published_at": "2026-12-13T12:00:00Z",
+            "annotation_source": "https://www.nhl.com/news/dated-game-recap",
+            "goalieTarget": "five_hole",
         }
         second = {**first, "goalieTarget": "glove_side"}
         saved = {
