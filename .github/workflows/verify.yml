@@ -16,9 +16,9 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -r requirements.txt
       - name: Compile application source
-        run: python -m compileall -q unrestricted
+        run: python -m compileall -q unrestricted nhl_true_blender_engine
       - name: Run production Unrestricted and source regression tests
         run: |
-          for suite in test_g2_edge_research test_g2_expanded_research test_nhl_official_inputs test_nhl_projected_lineups test_nhl_recap_evidence test_run_from_nhl test_unrestricted_g0_g10 test_unrestricted_gate_collectors test_unrestricted_ledger_handoff test_unrestricted_sequential_elimination; do
+          for suite in test_ledger_coverage_audit test_ledger_identity_evidence test_ledger_gamecenter_archive test_ledger_scouting_receipts test_ledger_profile_compiler test_ledger_profile_context test_g2_edge_research test_g2_expanded_research test_nhl_official_inputs test_nhl_projected_lineups test_nhl_recap_evidence test_run_from_nhl test_unrestricted_g0_g10 test_unrestricted_gate_collectors test_unrestricted_ledger_handoff test_unrestricted_sequential_elimination; do
             python -m unittest discover -s tests -p "$suite.py" -v
           done
