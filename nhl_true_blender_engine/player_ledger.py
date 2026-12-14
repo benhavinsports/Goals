@@ -128,6 +128,9 @@ def main():
     print(json.dumps({"output": str(output), "goalies": result["counts"]["goalies"],
                       "skaters": result["counts"]["skaters"],
                       "annotations": result["counts"]["scorer_archetype_annotations"],
+                      "named_goalies": result["counts"]["named_goalies"],
+                      "named_skaters": result["counts"]["named_skaters"],
+                      "unresolved_names": result["counts"]["unresolved_names"],
                       "as_of": result["as_of"]}))
 
 
