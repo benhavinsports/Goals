@@ -3,6 +3,7 @@
 This module joins records by stable NHL player ID. It does not infer missing fields,
 rank players, select a Core, or alter any Blender gate.
 """
+from .player_ledger_clips import clip_id, index as clip_index
 from .player_ledger_recaps import collect as collect_recaps, enrich as enrich_recap
 import argparse
 import json
@@ -100,7 +101,9 @@ def build(permanent, master, scouting, annotations, official=None):
         master_group = master.get(kind, {}) or {}
         master_rows = master_group.get("players", {}) or {}
         scouting_rows = scouting.get(kind, {}) or {}
-        ids = sorted(set(map(str, permanent_rows)) | set(map(str, master_rows)) | set(map(str, scouting_rows)) | set(official.get(kind, {})) | set(by_goalie if kind == "goalies" else by_shooter))
+        roster_ids = {pid for pid, identity in identities.items()
+                      if identity.get("positionCode") and (identity["positionCode"] == "G") == (kind == "goalies")}
+        ids = sorted(roster_ids | set(map(str, permanent_rows)) | set(map(str, master_rows)) | set(map(str, scouting_rows)) | set(official.get(kind, {})) | set(by_goalie if kind == "goalies" else by_shooter))
         cards = {}
         for pid in ids:
             base = permanent_rows.get(pid, {})
@@ -110,6 +113,7 @@ def build(permanent, master, scouting, annotations, official=None):
             identity = identities.get(pid, {})
             official_name = name(identity)
             official_rows = official.get(kind, {}).get(pid, [])
+            position = base.get("position") or money.get("position") or scout.get("position") or identity.get("positionCode") or ("G" if kind == "goalies" else None)
             display_name = base.get("name") or money.get("name") or scout.get("name") or official_name or official_names.get(pid) or KNOWN_NHL_NAMES.get(pid)
             name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("nhl_official_api" if official_name or official_names.get(pid) else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else "unresolved"))))
             event_index = {}
@@ -123,10 +127,14 @@ def build(permanent, master, scouting, annotations, official=None):
                     official_row = official_keys[key]
                     if all(str(official_row.get(k) or "") == str(event.get(k) or "") for k in ("shooterId", "goalieId")):
                         enrich_recap(event, official.get("recap_annotations", {}))
+                        clip = official.get("clip_annotations", {}).get(
+                            tuple(str(official_row[k]) for k in ("gameId", "eventId", "shooterId", "goalieId")))
+                        if clip and clip_id(official_row.get("clip")) and clip_id(clip.get("source")) == clip_id(official_row["clip"]):
+                            enrich_recap(event, {tuple(str(official_row[k]) for k in ("gameId", "eventId", "shooterId", "goalieId")): clip})
             joined_events = list(event_index.values())
             coverage = {
                 "identity": bool(display_name),
-                "position": bool(base.get("position") or money.get("position") or scout.get("position") or identity.get("positionCode")),
+                "position": bool(position),
                 "handedness": bool(hands.get(pid) or base.get("shooting_hand") or scout.get("hands")) if kind == "skaters" else None,
                 "edge_zones": bool(scout.get("edge", {}).get("areas") or base.get("latest_goalie_edge_zone_profile")),
                 "credited_events": len(joined_events),
@@ -143,7 +151,7 @@ def build(permanent, master, scouting, annotations, official=None):
                 "name_source": name_source,
                 "team": base.get("team") or (teams[0] if teams else identity.get("team")),
                 "teams": teams,
-                "position": base.get("position") or money.get("position") or scout.get("position") or identity.get("positionCode"),
+                "position": position,
                 "official_handedness": {"hand": hands[pid][0], "source": hands[pid][1]} if pid in hands else None,
                 "official_goal_events": official_rows,
                 "official_event_summary": summarize(official_rows),
@@ -169,6 +177,7 @@ def build(permanent, master, scouting, annotations, official=None):
         "coverage": permanent.get("coverage", {}),
         "official_season_coverage": official.get("coverage"),
         "season_recap_coverage": official.get("recap_coverage"),
+        "goal_clip_coverage": official.get("clip_coverage"),
         "skater_edge_recovery_audit": edge_audit,
         "source_inventory": {
             "permanent_profiles_version": permanent.get("version"),
@@ -213,11 +222,16 @@ def main():
     parser.add_argument("--master", default="site/data/master-ledger.json")
     parser.add_argument("--scouting", default="site/data/scouting-ledger.json")
     parser.add_argument("--annotations", default="data/scorer-archetype-annotations-2026-12-13.json")
+    parser.add_argument("--goal-clips", default="data/ledger-goal-clip-evidence-2026-27.json")
     parser.add_argument("--season-recaps", action="store_true")
     parser.add_argument("--output", default="site/data/player-ledger.json")
     args = parser.parse_args()
     master = read_json(args.master)
     official = collect(f'{master["season"]}{int(master["season"]) + 1}')
+    clips = read_json(args.goal_clips, required=False)
+    if clips.get("season") == official["coverage"]["season"]:
+        official["clip_annotations"] = clip_index(clips)
+        official["clip_coverage"] = clips.get("coverage")
     if args.season_recaps:
         official["recap_annotations"], official["recap_coverage"] = collect_recaps(official)
         print("OFFICIAL SEASON RECAP AUDIT", json.dumps(official["recap_coverage"]))

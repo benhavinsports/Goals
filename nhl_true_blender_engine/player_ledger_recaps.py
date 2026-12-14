@@ -1,5 +1,37 @@
 """Supplement public player cards from official, event-matched season recaps."""
-from unrestricted.nhl_recap_evidence import collect_annotations
+from unrestricted.nhl_recap_evidence import collect_annotations, official_recap, recap_url
+
+
+# The league publishes special games and some recaps under a different slug.
+# These exact alternatives were verified against the official season schedule.
+RECAP_ALTERNATIVES = {
+    "2026020182": "https://www.nhl.com/news/montreal-canadiens-winnipeg-jets-heritage-classic-game-recap-october-25-2026",
+    "2026020309": "https://www.nhl.com/news/topic/nhl-global-series/carolina-hurricanes-seattle-kraken-global-series-game-recap-november-12-2026",
+    "2026020321": "https://www.nhl.com/news/seattle-kraken-carolina-hurricanes-global-series-game-recap-november-14-2026",
+    "2026020390": "https://www.nhl.com/blues/news/topic/gameday/new-york-islanders-st-louis-blues-game-recap-november-25-2026-x6026",
+    "2026020524": "https://www.nhl.com/news/washington-capitals-colorado-avalance-game-recap-december-12-2026",
+}
+
+# Verified multi-sentence recap descriptions that the strict scorer-prefix
+# extractor cannot safely generalize. Keyed by all four official identities.
+RECAP_REVIEWED = {
+    ("2026020036", "1143", "8479369", "8478048"): {
+        "date": "2026-10-04", "period": 3, "timeInPeriod": "14:57",
+        "source": "https://www.nhl.com/news/utah-mammoth-new-york-rangers-game-recap-october-4-2026",
+        "goalieTarget": "glove_side",
+    },
+    ("2026020384", "327", "8477505", "8479406"): {
+        "date": "2026-11-23", "period": 1, "timeInPeriod": "17:29",
+        "source": "https://www.nhl.com/wild/news/minnesota-wild-san-jose-sharks-game-recap-november-23-2026-x3705",
+        "goalieTarget": "glove_side", "finishingAction": "one_timer", "edgeArea": "r_circle",
+    },
+    ("2026020514", "150", "8479325", "8476945"): {
+        "date": "2026-12-12", "period": 1, "timeInPeriod": "07:19",
+        "source": "https://www.nhl.com/news/new-jersey-devils-boston-bruins-game-recap-december-12-2026",
+        "goalieTarget": "glove_side", "finishingAction": "wrist", "edgeArea": "l_circle",
+    },
+}
+
 
 FIELDS = (
     "shooterArchetype", "shooterArchetypeSource", "edgeArea", "edgeAreaSource",
@@ -11,7 +43,7 @@ def event_key(row):
     return tuple(str(row.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId"))
 
 
-def collect(official, collector=collect_annotations):
+def collect(official, collector=collect_annotations, fetch=official_recap):
     normalized = []
     for events in official["skaters"].values():
         for row in events:
@@ -20,9 +52,38 @@ def collect(official, collector=collect_annotations):
                 normalized.append({**row, "scorer_last_name": row.get("shooterLastName") or " ".join(names[1:]),
                                    "time_in_period": row.get("timeInPeriod")})
     games = official["games"]
-    rows, errors = collector(games, normalized, workers=10)
+    canonical = {recap_url(g): RECAP_ALTERNATIVES[g["game_id"]]
+                 for g in games if g.get("game_id") in RECAP_ALTERNATIVES}
+    def fetch_dated(url):
+        # Feed the common extractor the correct source URL via the return
+        # wrapper below; never retain a broken canonical link as evidence.
+        return fetch(canonical.get(url, url))
+    if canonical:
+        rows, errors = collector(games, normalized, fetch=fetch_dated, workers=10)
+        for row in rows + errors:
+            for key in ("source", "shooterArchetypeSource", "edgeAreaSource"):
+                if row.get(key) in canonical:
+                    row[key] = canonical[row[key]]
+    else:
+        rows, errors = collector(games, normalized, workers=10)
+    # A "from the point" redirect paragraph often describes the preceding
+    # shooter's release, not the scorer's tip. Keep both dimensions separate.
+    for row in rows:
+        if (row.get("finishingAction") == "deflection" and row.get("edgeArea") in {"l_point", "r_point"}
+                or row.get("edgeArea") == "crease" and row.get("defensiveBreakdown") == "screen"):
+            row.pop("edgeArea", None)
+            row.pop("edgeAreaSource", None)
     enrichments = {event_key(row): row for row in rows if all(event_key(row))
                    and any(row.get(k) for k in FIELDS)}
+    for row in normalized:
+        ref = RECAP_REVIEWED.get(event_key(row))
+        if (ref and row.get("emptyNet") is False
+                and all(row.get(k) == ref[k] for k in ("date", "period", "timeInPeriod"))):
+            saved = enrichments.setdefault(event_key(row), {})
+            for k, value in ref.items():
+                saved.setdefault(k, value)
+            if ref.get("edgeArea") and saved.get("edgeArea") == ref["edgeArea"]:
+                saved.setdefault("edgeAreaSource", ref["source"])
     coverage = {"games_reviewed": len(games) - len(errors), "games_unavailable": len(errors),
                 "sourced_event_records": len(enrichments)}
     return enrichments, coverage
@@ -39,6 +100,8 @@ def enrich(row, by_event):
                                 ("goalieTarget", "ledgerTargetSource"),
                                 ("finishingAction", "ledgerFinishSource")):
         if not receipt.get(field) or row.get(field):
+            continue
+        if field == "goalieTarget" and row.get("finishingAction") and receipt.get("finishingAction") not in (None, row["finishingAction"]):
             continue
         if field == "finishingAction" and row.get("goalieTarget") and receipt.get("goalieTarget") not in (None, row["goalieTarget"]):
             continue

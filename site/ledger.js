@@ -123,6 +123,10 @@
       const source = row.categorySource || row.source || row.official_source || row.annotation_source;
       if (source) sourceLink(item, source, "Open event source");
       if (row.official_source && row.official_source !== source) sourceLink(item, row.official_source, "Official game record");
+      for (const [key, label] of [["shooterArchetypeSource","Archetype source"], ["edgeAreaSource","Release-zone source"],
+                                  ["ledgerFinishSource","Finishing-action source"], ["ledgerTargetSource","Net-entry source"]]) {
+        if (row[key] && row[key] !== source) sourceLink(item, row[key], label);
+      }
       if (row.clip) sourceLink(item, row.clip, "NHL goal clip");
       if (row.trackingReplay) sourceLink(item, row.trackingReplay, "NHL tracking replay data");
       append(details, item);
@@ -148,19 +152,10 @@
       expected: danger && danger[band] ? (danger[band].expected_goals ?? danger[band].xgoals) : null
     }));
   }
-  function chartArchetypes(permanent, scouting, annotations) {
-    const counts = Object.assign({}, (scouting || {}).documented_archetypes || {});
-    const evidence = ((permanent || {}).documented_archetype_evidence || []).concat(annotations || []);
-    const seen = new Set();
-    for (const row of evidence) {
-      const label = row.shooterArchetype || row.shooter_archetype;
-      const key = [row.gameId || row.game_id, row.eventId || row.event_id, label].join(":");
-      if (seen.has(key)) continue;
-      seen.add(key);
-      if (label && !counts[label]) counts[label] = 0;
-      if (label && !((scouting || {}).documented_archetypes || {})[label]) counts[label] += 1;
-    }
-    return Object.entries(counts).map(([label, value]) => ({ label, value: Number(value) || 0 }));
+  function documentedRows(kind, profile, dimension) {
+    const rows = state.index[kind].byId.get(String(profile.player_id))?.[dimension];
+    return Array.from(rows?.values() || [], row => ({label: row.label, value: row.events.size}))
+      .sort((a, b) => b.value - a.value || a.label.localeCompare(b.label));
   }
   function sourcePanel(profile) {
     const box = section("Profile sources", "panel sources-panel");
@@ -192,7 +187,8 @@
       position: profile.position, permanent: profile.permanent, moneypuck: profile.moneypuck,
       scouting: profile.scouting, scorer_archetype_annotations: profile.scorer_archetype_annotations,
       scorer_annotations_against: profile.scorer_annotations_against, official_handedness: profile.official_handedness,
-      official_goal_events: profile.official_goal_events, official_event_summary: profile.official_event_summary
+      official_goal_events: profile.official_goal_events, official_event_summary: profile.official_event_summary,
+      joined_goal_events: profile.joined_goal_events, field_coverage: profile.field_coverage
     }, null, 2));
     append(details, pre);
     return details;
@@ -262,7 +258,13 @@
       const group = el("div", "evidence-group");
       append(group, el("h4", "", title));
       const records = [...(index[dim] || new Map()).values()].sort((a,b) => a.label.localeCompare(b.label));
-      if (!records.length) append(group, el("p", "empty", "No documented entry in this view."));
+      if (!records.length) {
+        const n = (profile.official_goal_events || []).length;
+        const message = dim === "zone" ? "No recorded below-median zone in the current EDGE sample."
+          : n ? number(n) + " season " + (kind === "goalies" ? "concessions" : "goals") + " on record; this detail is not documented."
+          : (kind === "goalies" ? "No season concessions on record for this goalie." : "No season goals on record for this skater.");
+        append(group, el("p", "empty", message));
+      }
       for (const record of records) {
         if (record.events) {
           const details = el("details", "data-details");
@@ -333,7 +335,7 @@
       append(summary, stat("Saved event concessions", number((scouting.concessions || []).length)));
     } else {
       append(summary, stat("Statistical danger profile", (permanent.derived_scoring_archetype || {}).statistical_archetype || "Not classified"));
-      append(summary, stat("Documented archetypes", number(chartArchetypes(permanent, scouting, profile.scorer_archetype_annotations).length)));
+      append(summary, stat("Documented archetypes", number(documentedRows(kind, profile, "archetype").length)));
       append(summary, stat("Credited goal events", number((profile.official_goal_events || []).length)));
       append(summary, stat("Rebound goals", number(permanent.rebound_goal_count || 0)));
     }
@@ -355,16 +357,16 @@
         detail: "Goals against " + number(row.goals ?? row.goalsAgainst) + " · league percentile " + number(row.league_percentile ?? row.leaguePercentile) }));
       append(chartGrid, singleChart("NHL EDGE save percentage by area", saveRows, pct));
       const hands = (profile.official_event_summary || {}).hand_position || permanent.verified_concessions_by_shooter_hand_position || {};
-      append(chartGrid, singleChart("Verified concessions by shooter hand / position",
-        Object.entries(hands).map(([name, value]) => ({ label: name, value }))));
-      const entries = Object.entries(scouting.net_entry_concessions || {}).map(([name, value]) => ({ label: name, value }));
+      const handRows = (profile.official_goal_events || []).length ?
+        ["L-shot defense", "R-shot defense", "L-shot forward", "R-shot forward"]
+          .concat(hands.Unclassified ? ["Unclassified"] : []).map(label => ({ label, value: hands[label] ?? 0 })) : [];
+      append(chartGrid, singleChart("Verified concessions by shooter hand / position", handRows));
+      const entries = documentedRows(kind, profile, "target");
       append(chartGrid, singleChart("Observed net-entry concession targets", entries));
     } else {
-      const archetypes = chartArchetypes(permanent, scouting, profile.scorer_archetype_annotations);
+      const archetypes = documentedRows(kind, profile, "archetype");
       append(chartGrid, singleChart("Documented scorer archetype observations", archetypes));
-      const actions = Object.assign({}, permanent.observed_finishing_actions || {}, scouting.finishing_actions || {});
-      append(chartGrid, singleChart("Observed finishing actions",
-        Object.entries(actions).map(([label, value]) => ({ label: label.replaceAll("_", " "), value }))));
+      append(chartGrid, singleChart("Observed finishing actions", documentedRows(kind, profile, "route")));
       const shotTypes = (profile.official_event_summary || {}).shot_types || permanent.observed_shot_types || {};
       append(chartGrid, singleChart("Official season goal shot types",
         Object.entries(shotTypes).map(([label, value]) => ({ label: label.replaceAll("_", " "), value }))));
@@ -388,6 +390,10 @@
       profile.official_goal_events || [], goalie ? "goalie" : "skater"));
     append(card, eventDetails(goalie ? "Verified goalie concession events" : "Verified credited-goal / scorer evidence", uniqueEvents, goalie ? "goalie" : "skater"));
 
+    const joined = (profile.joined_goal_events || []).filter(row => row.ledgerTargetSource || row.ledgerFinishSource || row.shooterArchetypeSource || row.edgeAreaSource);
+    if (joined.length) {
+      append(card, eventDetails("Dated finishing, archetype and release-zone evidence", joined, goalie ? "goalie" : "skater"));
+    }
     if (!goalie && (profile.scorer_archetype_annotations || []).length) {
       append(card, eventDetails("New dated scorer-archetype annotations", profile.scorer_archetype_annotations, "skater"));
     }
@@ -408,6 +414,7 @@
       ["Official season goals", (state.data.official_season_coverage || {}).credited_goals ?? c.verified_goal_event_records ?? 0],
       ["Final games reconciled", (state.data.official_season_coverage || {}).final_games_reconciled ?? "Not loaded"],
       ...(state.data.season_recap_coverage ? [["Official recaps reviewed", state.data.season_recap_coverage.games_reviewed]] : []),
+      ...(state.data.goal_clip_coverage ? [["Official goal clip descriptions reviewed", state.data.goal_clip_coverage.descriptions_reviewed]] : []),
       ["Goalies with EDGE zones", counts.goalies_with_edge_profiles ?? c.goalies_with_saved_edge_zone_profiles ?? 0],
       ["Skaters with handedness", counts.skaters_with_handedness ?? c.skaters_with_direct_handedness_evidence ?? 0],
       ["Skaters with sourced archetype", counts.skaters - (state.index.skaters.categoryCounts.archetype.get("__none__") || 0)],
@@ -454,7 +461,7 @@
   }
   function start() {
     $("meta").textContent = "Loading the unified permanent player ledger…";
-    fetch("./data/player-ledger.json?v=20261214-official-goals-v1", { cache: "no-store" })
+    fetch("./data/player-ledger.json?v=20261214-clips-v3", { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .then((data) => {
         state.index = categories.buildIndex(data);

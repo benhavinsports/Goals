@@ -26,7 +26,9 @@ def name(row):
 
 
 def extract(game, captured):
-    ids = {str(p["playerId"]): p for p in game.get("rosterSpots", [])}
+    teams = {game[key]["id"]: game[key].get("abbrev") for key in ("homeTeam", "awayTeam")}
+    ids = {str(p["playerId"]): {**p, "team": teams.get(p.get("teamId"))}
+           for p in game.get("rosterSpots", [])}
     rows = []
     for play in game.get("plays", []):
         period = play.get("periodDescriptor", {})
@@ -95,7 +97,7 @@ def collect(season, today=None, fetch=get):
             rows.extend(events)
             for pid, p in identities.items():
                 players.setdefault(pid,p)
-    missing = sorted({row["shooterId"] for row in rows} - hands.keys())
+    missing = sorted(({row["shooterId"] for row in rows} | {pid for pid, p in players.items() if p.get("positionCode") not in (None,"G")}) - hands.keys())
     def recover_hand(pid):
         path = f"/player/{pid}/landing"
         try:
