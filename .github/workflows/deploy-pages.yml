@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'nhl_true_blender_engine/player_ledger*.py'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
   workflow_run:
