@@ -28,5 +28,23 @@ class LedgerIdentityJoinTest(unittest.TestCase):
         self.assertFalse(out["skaters"]["8483570"]["joined_goal_events"])
         self.assertEqual(out["skaters"]["8483570"]["scouting"]["goals"], [wrong_scorer, unknown_scorer])
 
+    def test_named_official_archive_preserves_inactive_cards_by_role(self):
+        def receipt(pid, pos, label):
+            return dict(playerId=pid, positionCode=pos, raw_sha256="a"*64, shootsCatches="L",
+                        source=f"https://api-web.nhle.com/v1/player/{pid}/landing", verifiedDisplayName=label)
+        records = [receipt("8477831","G","Pheonix Copley"), receipt("8483699","D","Angus Booth"),
+                   receipt("875","D",None), receipt("876","D","   ")]
+        out = build({}, {}, {}, {}, {"archived_profile_identities": {"records": records}})
+        self.assertEqual(list(out["skaters"]), ["8483699"])
+        self.assertEqual(list(out["goalies"]), ["8477831"])
+        for kind, pid, label in (("goalies","8477831","Pheonix Copley"), ("skaters","8483699","Angus Booth")):
+            card = out[kind][pid]
+            self.assertEqual(card["name"], label)
+            self.assertFalse(card["active_season_profile"])
+            self.assertIsNone(card["team"])
+            self.assertFalse(card["joined_goal_events"])
+            self.assertEqual(card["official_handedness"]["hand"], "L")
+
+
 if __name__ == "__main__":
     unittest.main()

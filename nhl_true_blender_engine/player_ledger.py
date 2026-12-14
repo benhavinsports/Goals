@@ -76,6 +76,11 @@ def archived_identity_receipts(payload):
     return indexed
 
 
+def archived_display_name(row):
+    label = row.get("verifiedDisplayName")
+    return label.strip() if isinstance(label, str) and label.strip() and any(c.isalpha() for c in label) else None
+
+
 def build(permanent, master, scouting, annotations, official=None):
     official = official or {}
     identities = dict(official.get("players", {}))
@@ -105,7 +110,7 @@ def build(permanent, master, scouting, annotations, official=None):
         all_ids = set(map(str, permanent_rows)) | set(map(str, master_rows)) | set(map(str, scouting_rows))
         for pid in all_ids:
             base, money, scout = permanent_rows.get(pid, {}), master_rows.get(pid, {}), scouting_rows.get(pid, {})
-            if not (base.get("name") or money.get("name") or scout.get("name") or name(identities.get(pid, {})) or KNOWN_NHL_NAMES.get(pid)):
+            if not (base.get("name") or money.get("name") or scout.get("name") or name(identities.get(pid, {})) or KNOWN_NHL_NAMES.get(pid) or archived_display_name(identity_receipts.get(pid, {}))):
                 unresolved_ids.add(pid)
     unresolved_ids = sorted(unresolved_ids)
     with ThreadPoolExecutor(max_workers=12) as pool:
@@ -138,7 +143,12 @@ def build(permanent, master, scouting, annotations, official=None):
         scouting_rows = scouting.get(kind, {}) or {}
         roster_ids = {pid for pid, identity in identities.items()
                       if identity.get("positionCode") and (identity["positionCode"] == "G") == (kind == "goalies")}
-        ids = sorted(roster_ids | set(map(str, permanent_rows)) | set(map(str, master_rows)) | set(map(str, scouting_rows)) | set(official.get(kind, {})) | set(by_goalie if kind == "goalies" else by_shooter))
+        # Keep named, official identity-only records even if they age out of
+        # native scouting artifacts. The archival row cannot create current
+        # roster membership, team assignments, or credited goals.
+        archived_ids = {pid for pid, row in identity_receipts.items()
+                        if archived_display_name(row) and (row["positionCode"] == "G") == (kind == "goalies")}
+        ids = sorted(roster_ids | archived_ids | set(map(str, permanent_rows)) | set(map(str, master_rows)) | set(map(str, scouting_rows)) | set(official.get(kind, {})) | set(by_goalie if kind == "goalies" else by_shooter))
         cards = {}
         for pid in ids:
             base = permanent_rows.get(pid, {})
@@ -152,8 +162,8 @@ def build(permanent, master, scouting, annotations, official=None):
             official_name = name(identity)
             official_rows = official.get(kind, {}).get(pid, [])
             position = base.get("position") or money.get("position") or scout.get("position") or identity.get("positionCode") or recovery.get("positionCode") or ("G" if kind == "goalies" else None)
-            display_name = base.get("name") or money.get("name") or scout.get("name") or official_name or official_names.get(pid) or KNOWN_NHL_NAMES.get(pid)
-            name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("nhl_official_api" if official_name or official_names.get(pid) else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else "unresolved"))))
+            display_name = base.get("name") or money.get("name") or scout.get("name") or official_name or official_names.get(pid) or KNOWN_NHL_NAMES.get(pid) or archived_display_name(recovery)
+            name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("nhl_official_api" if official_name or official_names.get(pid) else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else (recovery["source"] if archived_display_name(recovery) else "unresolved")))))
             event_index = {}
             for event in official_rows + scout.get("goals" if kind == "skaters" else "concessions", []) + (by_shooter if kind == "skaters" else by_goalie).get(pid, []):
                 key = ledger_event_key(event)

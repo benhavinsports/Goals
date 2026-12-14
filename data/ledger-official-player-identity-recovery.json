@@ -319,7 +319,8 @@
       "raw_sha256": "69fb8d9a7c44e7b0af9fe906c4e7d6785090ab908ab628ccc569fad4558e8974",
       "retrieved_at": "2026-12-14T21:31:36.380330+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477831/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477831/landing",
+      "verifiedDisplayName": "Pheonix Copley"
     },
     {
       "playerId": "8477931",
@@ -807,7 +808,8 @@
       "raw_sha256": "e39255e776755010c446cd6114efe0e1ac8850ca5f803556566de3288dd2fedf",
       "retrieved_at": "2026-12-14T21:32:04.635966+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8483699/landing"
+      "source": "https://api-web.nhle.com/v1/player/8483699/landing",
+      "verifiedDisplayName": "Angus Booth"
     },
     {
       "playerId": "8483746",
