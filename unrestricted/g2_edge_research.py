@@ -5,7 +5,8 @@ opponent-goalie weakness lane selected at G0. It does not require same-goalie
 history, recap wording, shot-volume ranking, or goal-mouth anatomy.
 """
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, datetime
+import json
 from .nhl_official_inputs import NHL, official_json, utc_now
 from .permanent_gate_evidence import normalize_lane
 
@@ -84,34 +85,124 @@ def collect(roster, slate_day=None, fetch=official_json, observed_at=utc_now, wo
         "source": "https://api-web.nhle.com/v1/edge/skater-shot-location-detail/{playerId}/" + season + "/2",
     }
 
-def merge_scouting_events(ledger, roster):
-    """Join the persistent scouting ledger's goal annotations back by event ID."""
-    from nhl_true_blender_engine.scouting_ledger import build
-    scouting = build(ledger, roster)
-    by_event = {}
-    for profile in scouting.get("skaters", {}).values():
-        for goal in profile.get("goals", []):
-            key = str(goal.get("gameId")), str(goal.get("eventId"))
-            if all(key):
-                by_event[key] = goal
-    fields = (
-        "officialShotType", "finishingAction", "goalieTarget", "opportunityOrigin",
-        "delivery", "edgeArea", "edgeAreaSource", "shooterArchetype",
-        "shooterArchetypeSource", "shooterHandedness", "shooterHandednessSource",
-        "shooterHandednessPublishedAt", "shot_origin_xy",
+def merge_scouting_events(ledger, roster=None):
+    """Join saved, dated scouting receipts onto current official goal rows.
+
+    The saved player-indexed ledger is read-only here. It is never replaced by
+    a fresh slate-only build; the caller persists the union after this join.
+    """
+    saved = ledger.get("scouting_ledger") or {}
+    as_of_value = ledger.get("as_of")
+    try:
+        as_of = datetime.fromisoformat(str(as_of_value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        as_of = None
+
+    def event_key(row):
+        return tuple(str(row.get(field) or "") for field in
+                     ("gameId", "eventId", "shooterId", "goalieId"))
+
+    def usable(row):
+        source = row.get("annotation_source") or row.get("source")
+        stamp = row.get("published_at")
+        try:
+            observed = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+            return bool(source and source.startswith("https://") and as_of
+                        and observed.tzinfo is not None and observed <= as_of)
+        except (TypeError, ValueError):
+            return False
+
+    saved_by_event = {}
+    for group, field in (("skaters", "goals"), ("goalies", "concessions")):
+        for profile in (saved.get(group) or {}).values():
+            for row in profile.get(field, []):
+                key = event_key(row)
+                if all(key) and usable(row):
+                    saved_by_event.setdefault(key, []).append(row)
+
+    specs = (
+        ("officialShotType", None, None),
+        ("finishingAction", None, None),
+        ("goalieTarget", None, None),
+        ("opportunityOrigin", None, None),
+        ("delivery", None, None),
+        ("edgeArea", "edgeAreaSource", None),
+        ("shooterArchetype", "shooterArchetypeSource", None),
+        ("shooterHandedness", "shooterHandednessSource", "shooterHandednessPublishedAt"),
+        ("shooterPosition", None, None),
+        ("providerOriginZone", "providerOriginSource", None),
+        ("providerOriginRecordId", "providerOriginSource", None),
+        ("providerOriginApproximate", "providerOriginSource", None),
+        ("defensiveBreakdown", None, None),
+        ("shot_origin_xy", None, None),
+        ("annotation_source", None, None),
     )
     joined = 0
-    for event in ledger.get("historicalOfficialPbpEvents", []):
-        key = str(event.get("gameId")), str(event.get("eventId"))
-        extra = by_event.get(key)
-        if not extra:
+    conflicts = []
+    current_events = ledger.get("historicalOfficialPbpEvents", [])
+    for event in current_events:
+        key = event_key(event)
+        if not all(key):
             continue
-        for field in fields:
-            if event.get(field) in (None, "", [] ) and extra.get(field) not in (None, "", []):
-                event[field] = extra[field]
-                joined += 1
-    ledger["scouting_ledger"] = scouting
-    return {"scouting_players": len(scouting.get("skaters", {})),
-            "scouting_goal_events": len(by_event),
-            "event_fields_joined": joined,
-            "as_of": scouting.get("as_of")}
+        rows = saved_by_event.get(key, [])
+        if not rows:
+            continue
+        source_receipts = event.setdefault("saved_ledger_annotation_sources", {})
+        for field, source_field, timestamp_field in specs:
+            candidates = {}
+            for row in rows:
+                value = row.get(field)
+                if value in (None, "", [], {}):
+                    continue
+                source = (row.get(source_field) if source_field else None) or row.get("annotation_source") or row.get("source")
+                published_at = (row.get(timestamp_field) if timestamp_field else None) or row.get("published_at")
+                if not source or not source.startswith("https://") or not published_at:
+                    continue
+                value_key = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+                candidates.setdefault(value_key, {"value": value, "receipts": []})
+                receipt = {"source": source, "published_at": published_at}
+                if receipt not in candidates[value_key]["receipts"]:
+                    candidates[value_key]["receipts"].append(receipt)
+
+            if not candidates:
+                continue
+            existing = event.get(field)
+            if existing not in (None, "", [], {}):
+                existing_key = json.dumps(existing, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+                if existing_key not in candidates:
+                    conflicts.append({"gameId": key[0], "eventId": key[1], "field": field,
+                                      "current_value": existing,
+                                      "saved_values": [item["value"] for item in candidates.values()]})
+                elif source_field and not event.get(source_field):
+                    receipts = candidates[existing_key]["receipts"]
+                    best = max(receipts, key=lambda item: item["published_at"])
+                    event[source_field] = best["source"]
+                continue
+
+            if len(candidates) != 1:
+                conflicts.append({"gameId": key[0], "eventId": key[1], "field": field,
+                                  "saved_values": [item["value"] for item in candidates.values()]})
+                continue
+
+            item = next(iter(candidates.values()))
+            receipts = sorted(item["receipts"], key=lambda receipt: receipt["published_at"])
+            best = receipts[-1]
+            event[field] = item["value"]
+            if source_field and not event.get(source_field):
+                event[source_field] = best["source"]
+            if timestamp_field and not event.get(timestamp_field):
+                event[timestamp_field] = best["published_at"]
+            source_receipts[field] = receipts
+            joined += 1
+        if not source_receipts:
+            event.pop("saved_ledger_annotation_sources", None)
+
+    ledger["scouting_join_conflicts"] = conflicts
+    unique_events = {key for key in saved_by_event}
+    return {
+        "scouting_players": len(saved.get("skaters", {})),
+        "scouting_goal_events": len(unique_events),
+        "event_fields_joined": joined,
+        "event_fields_conflicted": len(conflicts),
+        "as_of": saved.get("as_of"),
+    }
