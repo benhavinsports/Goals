@@ -5276,6 +5276,180 @@
           "source_sha256": "7883ee9020509d2889fe8e6d880222b404399e6fe58ad44f476262eb9bd34197"
         }
       }
+    },
+    {
+      "gameId": "2026020434",
+      "eventId": 180,
+      "shooterId": 8480145,
+      "goalieId": 8482123,
+      "date": "2026-11-30",
+      "period": 1,
+      "timeInPeriod": "07:41",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "1720b4ded7a5ab8681223ce2fa1037dff02470d1f9e7bca2942c657da0d925b5",
+      "fields": {
+        "goalieTarget": {
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/news/chicago-blackhawks-winnipeg-jets-game-recap-november-30-2026",
+          "type": "official_recap",
+          "source_sha256": "b150b0d39ebd146105b883a2344f9de357884d1cca481da74299a5c25b88e3f5",
+          "corroborating_clip": "https://www.nhl.com/video/chi-wpg-pionk-scores-goal-against-drew-commesso-6409064808112",
+          "corroborating_video_sha256": "2f8f136e71fdfb0f97eaae11a2e1323eee2c8fc36a9c7946c7d97bb3f7289455",
+          "review_seconds": [
+            22.0,
+            25.0
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020454",
+      "eventId": 836,
+      "shooterId": 8476539,
+      "goalieId": 8482123,
+      "date": "2026-12-03",
+      "period": 3,
+      "timeInPeriod": "05:58",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "50ac75237840bc452fb8c243c783f1636824624f3907c5ef346bdbec39c3bed8",
+      "fields": {
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/chicago-blackhawks-nashville-predators-game-recap-december-3-2026",
+          "type": "official_recap",
+          "source_sha256": "07d71747074943efd0481a4a2c0c43a02b9ca954ddb7bf5286255585a4756914",
+          "corroborating_clip": "https://www.nhl.com/video/chi-nsh-marchessault-scores-goal-against-drew-commesso-6409249119112",
+          "corroborating_video_sha256": "c7d4b8fcf48e0da5572c48b86687dbc21dfdfb3fa8e7e536d8797ddd98d27130",
+          "review_seconds": [
+            29.0,
+            31.0
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020489",
+      "eventId": 987,
+      "shooterId": 8481481,
+      "goalieId": 8482123,
+      "date": "2026-12-08",
+      "period": 3,
+      "timeInPeriod": "17:29",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "a3f1b6c1e4b4ecef599befde73e954e7c1fe590effa118a804ddfdbfee4a22cb",
+      "fields": {
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/chicago-blackhawks-pittsburgh-penguins-game-recap-december-8-2026",
+          "type": "official_recap",
+          "source_sha256": "2f1e071e3975bc3dba57e6dde4c88eef6856d3d32e79bb21290a30133f0710b0",
+          "corroborating_clip": "https://www.nhl.com/video/chi-pit-lizotte-scores-goal-against-drew-commesso-6409451412112",
+          "corroborating_video_sha256": "4211e0bb782219461fc37b7ef056eceef7b1393c5b201a0458f15ba5fa83f01b",
+          "review_seconds": [
+            26.0,
+            33.0
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020506",
+      "eventId": 885,
+      "shooterId": 8476460,
+      "goalieId": 8482123,
+      "date": "2026-12-10",
+      "period": 3,
+      "timeInPeriod": "10:25",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "ce8a717c0e79c50767f877da8b250933e3cba9f9d404b23b6d4996fee6738cbd",
+      "fields": {
+        "goalieTarget": {
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/chi-wpg-scheifele-scores-goal-against-drew-commesso-6409543273112",
+          "type": "official_clip",
+          "source_sha256": "f4242a9b1f0c1e1164e8aa1cc2ea666337281eae9bbbe3c645395f766102eb4b",
+          "corroborating_clip": "https://www.nhl.com/video/chi-wpg-scheifele-scores-goal-against-drew-commesso-6409543273112",
+          "corroborating_video_sha256": "7df1f6ca49cec1255c41f64e05d77317638189931c1a7b22acfb19b2467c2e7c",
+          "review_seconds": [
+            26.0,
+            28.0
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020076",
+      "eventId": 627,
+      "shooterId": 8482116,
+      "goalieId": 8483575,
+      "date": "2026-10-10",
+      "period": 2,
+      "timeInPeriod": "09:29",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "d5596781a4c276897aed60aa2d4a12c42d78537e9454d8082a7cee2d07da8241",
+      "fields": {
+        "finishingAction": {
+          "value": "one_timer",
+          "source": "https://www.nhl.com/news/nashville-predators-ottawa-senators-game-recap-october-10-2026",
+          "type": "official_recap",
+          "source_sha256": "933d2e6e42028fbc436091b5e6c67753f39fa9fed34901e8b25969a5657c61af",
+          "corroborating_clip": "https://www.nhl.com/video/nsh-ott-stutzle-scores-ppg-against-matt-murray-6406624752112",
+          "corroborating_video_sha256": "d2a4c36c7edf3ce299efa65c7a81ffda008bc267fdecfd059668d668c9fd0ac0",
+          "review_seconds": [
+            41.7,
+            42.7
+          ]
+        },
+        "shooterArchetype": {
+          "value": "interior_receiver",
+          "source": "https://www.nhl.com/news/nashville-predators-ottawa-senators-game-recap-october-10-2026",
+          "type": "official_recap",
+          "source_sha256": "933d2e6e42028fbc436091b5e6c67753f39fa9fed34901e8b25969a5657c61af",
+          "corroborating_clip": "https://www.nhl.com/video/nsh-ott-stutzle-scores-ppg-against-matt-murray-6406624752112",
+          "corroborating_video_sha256": "d2a4c36c7edf3ce299efa65c7a81ffda008bc267fdecfd059668d668c9fd0ac0",
+          "review_seconds": [
+            41.7,
+            42.7
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020187",
+      "eventId": 1086,
+      "shooterId": 8482703,
+      "goalieId": 8485545,
+      "date": "2026-10-26",
+      "period": 3,
+      "timeInPeriod": "16:32",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "e7af5efbbb6a628d1534c50eebc500b2c6bdc8c91363cf00b65882c598599e68",
+      "fields": {
+        "finishingAction": {
+          "value": "deflection",
+          "source": "https://www.nhl.com/news/detroit-red-wings-edmonton-oilers-game-recap-october-26-2026",
+          "type": "official_recap",
+          "source_sha256": "aebbccb79383a5c9ebca94985423c082a866872c66b46714a68f24e8aada2941",
+          "corroborating_clip": "https://www.nhl.com/video/det-edm-dach-scores-goal-against-michal-postava-6407451395112",
+          "corroborating_video_sha256": "7f529a1ce6412893a1ede44ab04355d4e962683cbe1866eff87b81f236d699f7",
+          "review_seconds": [
+            31.0,
+            33.0
+          ]
+        },
+        "shooterArchetype": {
+          "value": "net_front_redirector",
+          "source": "https://www.nhl.com/news/detroit-red-wings-edmonton-oilers-game-recap-october-26-2026",
+          "type": "official_recap",
+          "source_sha256": "aebbccb79383a5c9ebca94985423c082a866872c66b46714a68f24e8aada2941",
+          "corroborating_clip": "https://www.nhl.com/video/det-edm-dach-scores-goal-against-michal-postava-6407451395112",
+          "corroborating_video_sha256": "7f529a1ce6412893a1ede44ab04355d4e962683cbe1866eff87b81f236d699f7",
+          "review_seconds": [
+            31.0,
+            33.0
+          ]
+        }
+      }
     }
   ]
 }
