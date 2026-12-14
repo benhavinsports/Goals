@@ -8,7 +8,8 @@ import json
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from urllib.request import Request, urlopen
-from .player_ledger_official import collect, summarize, name
+from .player_ledger_official import collect, summarize, name, get
+from unrestricted.g2_edge_research import collect as collect_skater_edge
 
 # Verified NHL directory name fallbacks for IDs with blank names in the permanent snapshot.
 KNOWN_NHL_NAMES = {
@@ -73,6 +74,25 @@ def build(permanent, master, scouting, annotations, official=None):
     with ThreadPoolExecutor(max_workers=12) as pool:
         official_names = dict(zip(unresolved_ids, pool.map(official_player_name, unresolved_ids)))
 
+    active_ids = {kind: set((master.get(kind, {}) or {}).get("players", {})) for kind in ("goalies", "skaters")}
+    def recover_identity(pid):
+        try:
+            return pid, get(f"/player/{pid}/landing")
+        except Exception:
+            return pid, {}
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        for pid, row in pool.map(recover_identity, sorted(active_ids["skaters"] - hands.keys())):
+            if row:
+                identities.setdefault(pid, row)
+                if row.get("shootsCatches") in {"L", "R"}:
+                    hands[pid] = (row["shootsCatches"], f"https://api-web.nhle.com/v1/player/{pid}/landing")
+    day = datetime.now(timezone.utc).date().isoformat()
+    def fetch(url):
+        return get(url.split("/v1", 1)[1])
+    missing_edge = [pid for pid in sorted(active_ids["skaters"]) if not scouting.get("skaters", {}).get(pid, {}).get("edge", {}).get("areas")]
+    recovered, edge_audit = collect_skater_edge([{"player_id": pid} for pid in missing_edge], day, fetch=fetch, workers=12)
+    for pid, profile in recovered.items():
+        scouting.setdefault("skaters", {}).setdefault(pid, {})["edge"] = profile
     groups = {}
     for kind in ("goalies", "skaters"):
         permanent_rows = permanent.get(kind, {}) or {}
@@ -91,7 +111,26 @@ def build(permanent, master, scouting, annotations, official=None):
             official_rows = official.get(kind, {}).get(pid, [])
             display_name = base.get("name") or money.get("name") or scout.get("name") or official_name or official_names.get(pid) or KNOWN_NHL_NAMES.get(pid)
             name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("nhl_official_api" if official_name or official_names.get(pid) else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else "unresolved"))))
+            event_index = {}
+            for event in official_rows + scout.get("goals" if kind == "skaters" else "concessions", []) + (by_shooter if kind == "skaters" else by_goalie).get(pid, []):
+                key = (str(event.get("gameId") or ""), str(event.get("eventId") or ""))
+                if all(key):
+                    event_index.setdefault(key, {}).update({k:v for k,v in event.items() if v not in (None, "", [], {})})
+            joined_events = list(event_index.values())
+            coverage = {
+                "identity": bool(display_name),
+                "position": bool(base.get("position") or money.get("position") or scout.get("position") or identity.get("positionCode")),
+                "handedness": bool(hands.get(pid) or base.get("shooting_hand") or scout.get("hands")) if kind == "skaters" else None,
+                "edge_zones": bool(scout.get("edge", {}).get("areas") or base.get("latest_goalie_edge_zone_profile")),
+                "credited_events": len(joined_events),
+                "documented_archetype_events": sum(bool(e.get("shooterArchetype") and e.get("shooterArchetypeSource")) for e in joined_events),
+                "documented_finishing_events": sum(bool(e.get("finishingAction")) for e in joined_events),
+                "documented_net_entry_events": sum(bool(e.get("goalieTarget")) for e in joined_events),
+            }
             cards[pid] = {
+                "active_season_profile": pid in active_ids[kind],
+                "field_coverage": coverage,
+                "joined_goal_events": joined_events,
                 "player_id": pid,
                 "name": display_name or ("Name not present in source · " + pid),
                 "name_source": name_source,
@@ -122,6 +161,7 @@ def build(permanent, master, scouting, annotations, official=None):
         "purpose": "Unified read-only player reference. It does not select players or change Blender gates.",
         "coverage": permanent.get("coverage", {}),
         "official_season_coverage": official.get("coverage"),
+        "skater_edge_recovery_audit": edge_audit,
         "source_inventory": {
             "permanent_profiles_version": permanent.get("version"),
             "permanent_profiles_as_of": permanent.get("as_of"),
@@ -178,6 +218,11 @@ def main():
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    audit = {}
+    for kind in ("goalies", "skaters"):
+        rows = [c for c in result[kind].values() if c["active_season_profile"]]
+        audit[kind] = {"active": len(rows), "fields": {key: sum(bool(c["field_coverage"][key]) for c in rows) for key in ("identity", "position", "handedness", "edge_zones", "credited_events", "documented_archetype_events", "documented_finishing_events", "documented_net_entry_events")}}
+    print("ACTIVE PLAYER FIELD AUDIT", json.dumps(audit))
     print(json.dumps({"output": str(output), "goalies": result["counts"]["goalies"],
                       "skaters": result["counts"]["skaters"],
                       "annotations": result["counts"]["scorer_archetype_annotations"],
