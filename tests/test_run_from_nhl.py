@@ -1,6 +1,9 @@
 from copy import deepcopy
+import json
+import tempfile
 import unittest
-from unrestricted.run_from_nhl import (build_ledger, choose_projected_goalie, collect_handedness, derive_projected_route_inputs, evidence_from_source_snapshot, instant)
+from pathlib import Path
+from unrestricted.run_from_nhl import (build_ledger, choose_projected_goalie, collect_handedness, derive_projected_route_inputs, evidence_from_source_snapshot, instant, persist_scouting_snapshot)
 from unrestricted.unrestricted_blender import current_routes
 
 DATE = "2026-12-03"
@@ -259,3 +262,48 @@ class JoinTest(unittest.TestCase):
             build_ledger(CAP, EV, "confirmed")
         with self.assertRaises(ValueError):
             build_ledger(CAP, {**EV, "games": [{**GAME, "home_team": "OTT"}]}, "projected")
+
+
+class PersistedScoutingSnapshotTest(unittest.TestCase):
+    def test_exact_merged_snapshot_is_loaded_for_gates_and_written_to_run_archive(self):
+        official = "https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play"
+        recap = "https://www.nhl.com/news/dated-game-recap"
+        old_event = {
+            "gameId": "2026020001", "eventId": "1", "date": "2026-12-12",
+            "shooterId": "11", "goalieId": "12", "source": official,
+            "published_at": "2026-12-13T12:00:00Z",
+            "shooterArchetype": "rebound_finisher", "shooterArchetypeSource": recap,
+            "edgeArea": "crease", "edgeAreaSource": recap,
+            "finishingAction": "tip", "goalieTarget": "five_hole",
+        }
+        new_event = {
+            "type": "goal", "credited": True, "emptyNet": False,
+            "gameId": "2026020002", "eventId": "2", "date": "2026-12-13",
+            "shooterId": "11", "goalieId": "12", "source": official,
+            "published_at": "2026-12-14T11:00:00Z",
+            "shooterArchetype": "rush_finisher", "shooterArchetypeSource": recap,
+            "edgeArea": "high_slot", "edgeAreaSource": recap,
+            "finishingAction": "wrist", "goalieTarget": "glove_side",
+        }
+        previous = {
+            "schema_version": 1, "as_of": "2026-12-13T12:00:00Z", "date": "2026-12-13",
+            "skaters": {"11": {"name": "Scorer", "goals": [old_event]}},
+            "goalies": {"12": {"name": "Goalie", "concessions": [old_event]}},
+        }
+        ledger = {
+            "as_of": "2026-12-14T12:00:00Z",
+            "slate": {"date": "2026-12-14"},
+            "historicalOfficialPbpEvents": [new_event],
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            cache = Path(folder) / "cache" / "scouting-ledger.json"
+            archive = Path(folder) / "artifact"
+            persist_scouting_snapshot(ledger, [], previous, cache, archive)
+            archived = json.loads((archive / "scouting-ledger.json").read_text())
+
+        gate_snapshot = ledger["scouting_ledger"]
+        self.assertEqual(len(gate_snapshot["skaters"]["11"]["goals"]), 2)
+        self.assertEqual(len(gate_snapshot["goalies"]["12"]["concessions"]), 2)
+        self.assertEqual(gate_snapshot, archived)
+        self.assertIn("rebound_finisher", gate_snapshot["skaters"]["11"]["documented_archetypes"])
+        self.assertIn("rush_finisher", gate_snapshot["skaters"]["11"]["documented_archetypes"])
