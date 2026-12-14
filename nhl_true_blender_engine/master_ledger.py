@@ -17,7 +17,10 @@ def build(directory, observed_at, season):
             if str(r["season"]) != str(season):
                 raise ValueError("Wrong season")
             pid = str(r["playerId"])
-            p = by_id.setdefault(pid, {"player_id":pid,"name":r["name"],"teams":[], "position":r["position"],"situations":{}})
+            p = by_id.setdefault(pid, {"player_id":pid,"name":r["name"],"teams":[], "position":r["position"],"situations":{}, "source_rows":[]})
+            # Preserve every published MoneyPuck column on the player card.
+            # These are reference receipts only; gate decisions keep their existing evidence rules.
+            p["source_rows"].append(dict(r))
             if r["team"] not in p["teams"]: p["teams"].append(r["team"])
             def n(key):
                 value = r.get(key)
@@ -27,7 +30,7 @@ def build(directory, observed_at, season):
                        **{d+"_xgoals":n(prefix+d+"DangerxGoals") for d in ("low","medium","high")},
                        "rebounds":n(prefix+"rebounds"),"rebound_goals":n(prefix+"reboundGoals")}
             p["situations"].setdefault(r["situation"], {})[r["team"]] = metrics
-        profiles[kind]={"sha256":hashlib.sha256(raw).hexdigest(),"players":by_id}
+        profiles[kind]={"sha256":hashlib.sha256(raw).hexdigest(),"source_columns":source_columns,"players":by_id}
     return {"schema_version":1,"observed_at":observed_at,"season":season,
             "source":"https://moneypuck.com/data.htm","scope":"Season aggregates, not tonight's projections. Danger categories are not anatomical zones; archetype and handedness require independent evidence.",**profiles}
 
