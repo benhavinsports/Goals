@@ -139,7 +139,7 @@
   function dangerRows(danger) {
     return ["low", "medium", "high"].map((band) => ({
       label: band + " danger",
-      actual: danger && danger[band] ? (danger[band].actual_goals ?? danger[band].actual_goals === 0 ? danger[band].actual_goals : danger[band].goals) : null,
+      actual: danger && danger[band] ? (danger[band].actual_goals ?? danger[band].goals ?? 0) : null,
       expected: danger && danger[band] ? (danger[band].expected_goals ?? danger[band].xgoals) : null
     }));
   }
