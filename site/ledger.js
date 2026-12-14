@@ -207,14 +207,41 @@
     append(table, tbody); append(wrap, table); append(details, wrap);
     return details;
   }
+  function displayName(profile) {
+    const permanent = profile.permanent || {};
+    const money = profile.moneypuck || {};
+    const scouting = profile.scouting || {};
+    return profile.name || permanent.name || money.name || scouting.name || ("Name not present in source · " + profile.player_id);
+  }
+  function renderDirectory(players) {
+    const root = $("directory-list");
+    root.replaceChildren();
+    $("directory-count").textContent = players.length + " named player profiles in this selection. Select a name to open its full card.";
+    for (const profile of players) {
+      const button = el("button", "directory-item");
+      button.type = "button";
+      const name = el("strong", "directory-name", displayName(profile));
+      const meta = el("span", "directory-meta", [profile.team || (profile.teams || []).join("/"), profile.position, "ID " + profile.player_id].filter(Boolean).join(" · "));
+      append(button, name); append(button, meta);
+      button.addEventListener("click", () => {
+        const index = players.findIndex(p => String(p.player_id) === String(profile.player_id));
+        state.visible = Math.max(state.visible, index + 1);
+        render();
+        const card = document.getElementById("player-" + profile.player_id);
+        if (card) card.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+      append(root, button);
+    }
+  }
   function renderCard(profile, kind, situation) {
     const goalie = kind === "goalies";
     const permanent = profile.permanent || {};
     const scouting = profile.scouting || {};
     const card = el("article", "player-card");
+    card.id = "player-" + profile.player_id;
     const head = el("div", "player-head");
     const titleWrap = el("div", "player-title");
-    append(titleWrap, el("h2", "", profile.name || "Unnamed player"));
+    append(titleWrap, el("h2", "", displayName(profile)));
     append(titleWrap, el("p", "player-subtitle", (profile.teams || [profile.team].filter(Boolean)).join(" / ") + " · " + (profile.position || "Position not recorded") + " · ID " + profile.player_id));
     append(head, titleWrap);
     const chips = el("div", "chips");
@@ -316,15 +343,25 @@
     const situation = $("situation").value;
     const source = state.data[kind] || {};
     const players = Object.values(source).filter((p) => {
-      const haystack = [p.name, p.player_id, p.team, ...(p.teams || [])].join(" ").toLowerCase();
+      const haystack = [displayName(p), p.player_id, p.team, ...(p.teams || [])].join(" ").toLowerCase();
       return !query || haystack.includes(query);
     }).sort((a, b) => (a.name || "").localeCompare(b.name || ""));
     const shown = players.slice(0, state.visible);
+    renderDirectory(players);
     $("count").textContent = "Showing " + shown.length + " of " + players.length + " " + kind + " profiles. Search by name, team, or NHL player ID.";
     const results = $("results");
     results.replaceChildren();
     if (!players.length) append(results, el("p", "empty", "No matching player card. Try a player name, team, or player ID."));
-    for (const profile of shown) append(results, renderCard(profile, kind, situation));
+    for (const profile of shown) {
+      try { append(results, renderCard(profile, kind, situation)); }
+      catch (error) {
+        const fallback = el("article", "player-card");
+        append(fallback, el("h2", "", displayName(profile)));
+        append(fallback, el("p", "empty", "Some chart details failed to render. The named player record remains available."));
+        append(fallback, el("p", "player-subtitle", "NHL ID " + profile.player_id));
+        append(results, fallback);
+      }
+    }
     if (players.length > shown.length) {
       const more = el("button", "show-more", "Show next " + Math.min(40, players.length - shown.length) + " player cards");
       more.type = "button";
