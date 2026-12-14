@@ -610,10 +610,17 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     if handedness_coverage.get("observed_at"):
         capture["observed_at"] = max(capture["observed_at"], handedness_coverage["observed_at"], key=instant)
         ledger["as_of"] = capture["observed_at"]
-    from nhl_true_blender_engine.scouting_ledger import save as save_scouting
-    scouting_coverage = save_scouting(ledger, roster, scouting_path)
+    from nhl_true_blender_engine.scouting_ledger import save as save_scouting, write_snapshot
+    scouting_coverage = save_scouting(
+        ledger, roster, scouting_path, previous_data=saved
+    )
+    merged_scouting = load_scouting(scouting_path, capture["observed_at"], capture["date"])
+    if not merged_scouting:
+        raise RuntimeError("Merged saved scouting ledger could not be reloaded; refusing a slate-only gate input")
+    # The exact merged snapshot must be the one used by G0-G10 and archived with the run.
+    ledger["scouting_ledger"] = merged_scouting
     if input_snapshot_dir is not None:
-        save_scouting(ledger, roster, input_snapshot_dir / "scouting-ledger.json")
+        write_snapshot(merged_scouting, input_snapshot_dir / "scouting-ledger.json")
     derived_opportunities, derived_deployments = ([], [])
     if mode == "projected":
         derived_opportunities, derived_deployments = derive_projected_route_inputs(ledger, roster)
