@@ -4,16 +4,210 @@
   "stage": "projected",
   "verified": false,
   "core": [],
-  "survivors": [],
-  "pregame": true,
-  "candidate_pool": [],
-  "evaluated_players": 0,
-  "publishedAt": "2026-12-14T10:01:44.740815+00:00",
-  "as_of": "2026-12-14T10:01:18Z",
-  "run_id": "2026-12-14.projected.5fe4f08d838fab636e0719c7",
-  "source_commit": "ff986a0d5b42ac8cfd131ebc9412f36511f34be3",
-  "source_workflow_run_id": "49260192616",
-  "trigger_event": "schedule",
+  "survivors": [
+    {
+      "game_id": "2026020533",
+      "player_id": "8477934",
+      "player": "Leon Draisaitl",
+      "team": "EDM",
+      "opponent": "MTL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020533",
+      "player_id": "8478402",
+      "player": "Connor McDavid",
+      "team": "EDM",
+      "opponent": "MTL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020533",
+      "player_id": "8476454",
+      "player": "Ryan Nugent-Hopkins",
+      "team": "EDM",
+      "opponent": "MTL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020533",
+      "player_id": "8481617",
+      "player": "Vasily Podkolzin",
+      "team": "EDM",
+      "opponent": "MTL",
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020534",
+      "player_id": "8482699",
+      "player": "Dylan Guenther",
+      "team": "UTA",
+      "opponent": "COL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020534",
+      "player_id": "8479343",
+      "player": "Clayton Keller",
+      "team": "UTA",
+      "opponent": "COL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020534",
+      "player_id": "8477951",
+      "player": "Nick Schmaltz",
+      "team": "UTA",
+      "opponent": "COL",
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020534",
+      "player_id": "8479977",
+      "player": "Kailer Yamamoto",
+      "team": "UTA",
+      "opponent": "COL",
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020535",
+      "player_id": "8484801",
+      "player": "Macklin Celebrini",
+      "team": "SJS",
+      "opponent": "VAN",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020535",
+      "player_id": "8478975",
+      "player": "Mason Marchment",
+      "team": "SJS",
+      "opponent": "VAN",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020535",
+      "player_id": "8480748",
+      "player": "Kiefer Sherwood",
+      "team": "SJS",
+      "opponent": "VAN",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020535",
+      "player_id": "8484227",
+      "player": "Will Smith",
+      "team": "SJS",
+      "opponent": "VAN",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    }
+  ],
+  "pregame": false,
+  "candidate_pool": [
+    {
+      "game_id": "2026020533",
+      "player_id": "8477934",
+      "player": "Leon Draisaitl",
+      "team": "EDM",
+      "opponent": "MTL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020533",
+      "player_id": "8478402",
+      "player": "Connor McDavid",
+      "team": "EDM",
+      "opponent": "MTL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020533",
+      "player_id": "8476454",
+      "player": "Ryan Nugent-Hopkins",
+      "team": "EDM",
+      "opponent": "MTL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020533",
+      "player_id": "8481617",
+      "player": "Vasily Podkolzin",
+      "team": "EDM",
+      "opponent": "MTL",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020534",
+      "player_id": "8482699",
+      "player": "Dylan Guenther",
+      "team": "UTA",
+      "opponent": "COL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020534",
+      "player_id": "8479343",
+      "player": "Clayton Keller",
+      "team": "UTA",
+      "opponent": "COL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020534",
+      "player_id": "8477951",
+      "player": "Nick Schmaltz",
+      "team": "UTA",
+      "opponent": "COL",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020534",
+      "player_id": "8479977",
+      "player": "Kailer Yamamoto",
+      "team": "UTA",
+      "opponent": "COL",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020535",
+      "player_id": "8484801",
+      "player": "Macklin Celebrini",
+      "team": "SJS",
+      "opponent": "VAN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020535",
+      "player_id": "8478975",
+      "player": "Mason Marchment",
+      "team": "SJS",
+      "opponent": "VAN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020535",
+      "player_id": "8480748",
+      "player": "Kiefer Sherwood",
+      "team": "SJS",
+      "opponent": "VAN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020535",
+      "player_id": "8484227",
+      "player": "Will Smith",
+      "team": "SJS",
+      "opponent": "VAN",
+      "status": "G9 SUPPORTED"
+    }
+  ],
+  "evaluated_players": 12,
+  "publishedAt": "2026-12-14T22:00:31.224279+00:00",
+  "as_of": "2026-12-14T22:00:04Z",
+  "run_id": "2026-12-14.projected.83fa1ff81660474669c80b0a",
+  "source_commit": "fcc6dee7a61f41455c0cddf5e39e05a8801904b0",
+  "source_workflow_run_id": "49403250050",
+  "trigger_event": "push",
   "games_covered": 5,
   "games_scheduled": 5
 }
