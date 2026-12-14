@@ -50,3 +50,18 @@ sourced NHL observations are tied to the same goal, scorer, goalie, and date.
 The result preserves both original claims and receipts. Two competing release
 labels, a third competing claim, or an unverified match stays open. This records
 evidence dimensions, not a new Blender gate or a live Ledger change.
+
+## Recovery batch 3: distinguish the credited touch from the setup
+
+Reopen the exact 14:34:09 UTC Ledger from [Pages artifact 16764400734](https://github.com/benhavinsports/Goals/actions/runs/49310229621/artifacts/16764400734) and verify its ZIP SHA-256 `de67d2d5b252228ff9ca63edee69e4f9798a121a156db8016a81d3fd54f71fc9`. Append only the existing goalie concessions and skater goals from the separate `scouting-ledger.json` member of [Dec. 12 archived inputs](https://github.com/benhavinsports/Goals/actions/runs/48987875845/artifacts/16621928707), SHA-256 `677835deba87409d9f3476ddaa9a923bd1c35e41363bb3809cf959fbfebdb8a5`, to corresponding NHL cards in a working copy. Deduplication is performed by the Phase 1 join; retain both source annotations in that command. Use the verified gamecenter manifest, and rerun the Phase 2 preview/context, Phase 3 audit and Batches 1–2 in order.
+
+That reconstruction reproduces all 10,572 initial event/field/state keys, all 45 prior dispositions, and all 10,131 resulting event/field/state keys. The observations were assembled again from the archived run, so the new sidecar hash `bac9a2e8784c316873b754ddb45179197d0fb1ea96f652c0209d51fa4f9dee62` differs from the originally saved Batch 2 hash. Preserve both; do not claim byte identity of the two inputs.
+
+```sh
+python -m nhl_true_blender_engine.ledger_recovery_touch_review \
+  original-batch2.json replayed-batch2.json replayed-scouting.json \
+  player-ledger.json NHL_Gamecenter_Verified_2026-12-14.zip \
+  data/ledger-credited-touch-review-2026-12-14.json batch3.json
+```
+
+Only six exact credited touches are accepted. Prior assertions and their evidence IDs remain in the output; none of the other 31 disagreements are closed. Timing, release, and a rebound/redirect finish are recorded separately where supported. The report is a draft evidence adjudication, not a gate, pick, deployment, or change to the original audit.

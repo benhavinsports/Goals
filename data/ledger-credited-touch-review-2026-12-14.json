@@ -1,0 +1,137 @@
+[
+  {
+    "event_id": "nhl:game:2026020115:event:885",
+    "player": "Ryan O'Reilly",
+    "official_shot_type": "backhand",
+    "gamecenter_sha256": "da1e7804c445f36db14b4923c7d48cdcc002f00f6e1b223a31e206743e2e43a9",
+    "clip_url": "https://www.nhl.com/video/sjs-nsh-o-reilly-scores-ppg-against-alex-nedeljkovic-6406943808112",
+    "clip_sha256": "0efa66e6d387a25376cb3dfe8c7b7f34328a80be3333ca1d4d5e81ab9b887e78",
+    "recap_url": "https://www.nhl.com/news/san-jose-sharks-nashville-predators-game-recap-october-15-2026",
+    "recap_sha256": "dba819a485d34b53f7fa1ed31918344e2fec0f9d45fd71920b3377675fb5a7b5",
+    "expected_claim_sources": {
+      "one_timer": [
+        "https://www.nhl.com/news/san-jose-sharks-nashville-predators-game-recap-october-15-2026"
+      ],
+      "put_back": [
+        "https://www.nhl.com/video/sjs-nsh-o-reilly-scores-ppg-against-alex-nedeljkovic-6406943808112"
+      ]
+    },
+    "result": {
+      "release": "backhand",
+      "credited_finish": "put_back"
+    },
+    "note": "One-timer describes the preceding shot, not O’Reilly’s rebound finish."
+  },
+  {
+    "event_id": "nhl:game:2026020125:event:154",
+    "player": "Anthony Duclair",
+    "official_shot_type": "wrist",
+    "gamecenter_sha256": "736be2176853df4717182bb9837c68b27b3697cc25e4b5940a9bd818cf7f06a7",
+    "clip_url": "https://www.nhl.com/video/nyi-tor-duclair-scores-goal-against-sergei-bobrovsky-6407028547112",
+    "clip_sha256": "ac6faa3a10de09f3579302a2be8ba7ca7f038c8b95c969b682bfa22b2ccf83af",
+    "recap_url": "https://www.nhl.com/news/new-york-islanders-toronto-maple-leafs-game-recap-october-17-2026",
+    "recap_sha256": "87925b3263d8d6a7bde7ca9a6c42b2edc605753516d67f4eb323d36c1dca531c",
+    "expected_claim_sources": {
+      "backhand": [
+        "https://www.nhl.com/news/new-york-islanders-toronto-maple-leafs-game-recap-october-17-2026"
+      ],
+      "wrist": [
+        "https://www.nhl.com/video/nyi-tor-duclair-scores-goal-against-sergei-bobrovsky-6407028547112"
+      ]
+    },
+    "result": {
+      "release": "wrist"
+    },
+    "note": "Pass was backhand; credited scorer released a wrist shot."
+  },
+  {
+    "event_id": "nhl:game:2026020157:event:873",
+    "player": "Tim Washe",
+    "official_shot_type": "tip-in",
+    "gamecenter_sha256": "99fa5d980dce8715e659ba008ac03865e84d8408fb6741a12d43bb1b8e77b2ef",
+    "clip_url": "https://www.nhl.com/video/ana-njd-washe-scores-goal-against-nicolas-daws-6407264812112",
+    "clip_sha256": "b54b009fa847ff9e06e59ba8ba4da12ffc47a4b9b9e265e64a4c2cf95a017756",
+    "recap_url": "https://www.nhl.com/news/anaheim-ducks-new-jersey-devils-game-recap-october-22-2026",
+    "recap_sha256": "a8c472fa250b43e3d2f2203b59de4940e0000e57377205eafebbf83beccf6fdc",
+    "expected_claim_sources": {
+      "deflection": [
+        "https://www.nhl.com/video/ana-njd-washe-scores-goal-against-nicolas-daws-6407264812112"
+      ],
+      "slap": [
+        "https://www.nhl.com/news/anaheim-ducks-new-jersey-devils-game-recap-october-22-2026"
+      ]
+    },
+    "result": {
+      "credited_finish": "deflection"
+    },
+    "note": "The preceding shot was not Washe’s finish. NHL credit and clip identify his redirect."
+  },
+  {
+    "event_id": "nhl:game:2026020203:event:252",
+    "player": "Connor Bedard",
+    "official_shot_type": "backhand",
+    "gamecenter_sha256": "c34fc86e5ce6e2cca0bb95b49b4805ea84e1171f762d881be41ad12127f656c4",
+    "clip_url": "https://www.nhl.com/video/chi-det-bedard-scores-goal-against-john-gibson-6407626657112",
+    "clip_sha256": "778425045bd3149013f067948c68595468b80dd0d6c1b0413b7680b62e313c6b",
+    "recap_url": "https://www.nhl.com/news/chicago-blackhawks-detroit-red-wings-game-recap-october-29-2026",
+    "recap_sha256": "c6534a892cf4c4015491f131ab2c259e1ebc5e6160b4896e10ffe4a5c2557ffb",
+    "expected_claim_sources": {
+      "deflection": [
+        "https://www.nhl.com/news/chicago-blackhawks-detroit-red-wings-game-recap-october-29-2026"
+      ],
+      "put_back": [
+        "https://www.nhl.com/video/chi-det-bedard-scores-goal-against-john-gibson-6407626657112"
+      ]
+    },
+    "result": {
+      "release": "backhand",
+      "credited_finish": "put_back"
+    },
+    "note": "The initial deflection was saved; the credited goal is the backhand rebound."
+  },
+  {
+    "event_id": "nhl:game:2026020275:event:770",
+    "player": "Sidney Crosby",
+    "official_shot_type": "deflected",
+    "gamecenter_sha256": "f5716bacaf47b07830154d5d78eece0dc69618d7fc306af0a8b466e3ae41b1c2",
+    "clip_url": "https://www.nhl.com/video/pit-lak-crosby-scores-goal-against-darcy-kuemper-6408089762112",
+    "clip_sha256": "524fd7a32a29674ec778c3482ccbe773ded6bd0f303f35a1f8bc0d3dc4b4a4c2",
+    "recap_url": "https://www.nhl.com/news/pittsburgh-penguins-los-angeles-kings-game-recap-november-7-2026",
+    "recap_sha256": "0884a56dd90f88d13896235b72af6303c2e9753b4c23f50eb1e1532f415739af",
+    "expected_claim_sources": {
+      "deflection": [
+        "https://www.nhl.com/video/pit-lak-crosby-scores-goal-against-darcy-kuemper-6408089762112"
+      ],
+      "one_timer": [
+        "https://www.nhl.com/news/pittsburgh-penguins-los-angeles-kings-game-recap-november-7-2026"
+      ]
+    },
+    "result": {
+      "credited_finish": "deflection"
+    },
+    "note": "One-timer describes Malkin’s preceding shot; Crosby redirected it."
+  },
+  {
+    "event_id": "nhl:game:2026020429:event:83",
+    "player": "Pavel Zacha",
+    "official_shot_type": "snap",
+    "gamecenter_sha256": "b135c25ea647ccafac3d48bd051dd4c4c39eddf21a0e35870dd2cd67f2f364d0",
+    "clip_url": "https://www.nhl.com/video/van-bos-zacha-scores-ppg-against-leevi-merilainen-6409018681112",
+    "clip_sha256": "39e0fca51a1a0d3cddfc68a182540b3122accb4ffa90133e9fecc0aa9e55cc6c",
+    "recap_url": "https://www.nhl.com/news/vancouver-canucks-boston-bruins-game-recap-november-29-2026",
+    "recap_sha256": "d1ade680adee95abe6cdb8c6f39e0d3fbf6b5c559feed0fcaa3b0e1a8642b2ce",
+    "expected_claim_sources": {
+      "backhand": [
+        "https://www.nhl.com/video/van-bos-zacha-scores-ppg-against-leevi-merilainen-6409018681112"
+      ],
+      "one_timer": [
+        "https://www.nhl.com/news/vancouver-canucks-boston-bruins-game-recap-november-29-2026"
+      ]
+    },
+    "result": {
+      "release": "snap",
+      "timing": "one_timer"
+    },
+    "note": "Backhand describes the setup pass; scorer’s snap release and one-timer timing are separate."
+  }
+]
