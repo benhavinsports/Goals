@@ -2,6 +2,76 @@ import unittest
 from unrestricted.g2_edge_research import collect
 
 class G2EdgeResearch(unittest.TestCase):
+    def test_saved_scouting_annotations_join_without_replacing_saved_ledger(self):
+        source = "https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play"
+        recap = "https://www.nhl.com/news/dated-game-recap"
+        saved_event = {
+            "gameId": "2026020001", "eventId": "10", "date": "2026-12-12",
+            "shooterId": "8470001", "goalieId": "8470002",
+            "source": source, "published_at": "2026-12-13T12:00:00Z",
+            "annotation_source": recap,
+            "finishingAction": "tip", "goalieTarget": "five_hole",
+            "edgeArea": "crease", "edgeAreaSource": recap,
+            "shooterArchetype": "rebound_finisher", "shooterArchetypeSource": recap,
+            "shooterHandedness": "L",
+            "shooterHandednessSource": "https://api-web.nhle.com/v1/player/8470001/landing",
+            "shooterHandednessPublishedAt": "2026-12-12T12:00:00Z",
+        }
+        saved = {
+            "as_of": "2026-12-13T12:00:00Z", "date": "2026-12-13",
+            "skaters": {"8470001": {"goals": [saved_event]}},
+            "goalies": {"8470002": {"concessions": [saved_event]}},
+        }
+        current_event = {
+            "type": "goal", "credited": True, "emptyNet": False,
+            "gameId": "2026020001", "eventId": "10",
+            "shooterId": "8470001", "goalieId": "8470002",
+            "source": source, "published_at": "2026-12-14T10:00:00Z",
+        }
+        ledger = {
+            "as_of": "2026-12-14T10:00:00Z",
+            "scouting_ledger": saved,
+            "historicalOfficialPbpEvents": [current_event],
+        }
+
+        summary = merge_scouting_events(ledger, [])
+
+        self.assertEqual(ledger["scouting_ledger"], saved)
+        self.assertEqual(current_event["finishingAction"], "tip")
+        self.assertEqual(current_event["goalieTarget"], "five_hole")
+        self.assertEqual(current_event["edgeArea"], "crease")
+        self.assertEqual(current_event["shooterArchetype"], "rebound_finisher")
+        self.assertEqual(current_event["shooterHandedness"], "L")
+        self.assertGreaterEqual(summary["event_fields_joined"], 5)
+        self.assertEqual(summary["event_fields_conflicted"], 0)
+        self.assertTrue(current_event["saved_ledger_annotation_sources"]["shooterArchetype"])
+
+    def test_conflicting_saved_event_annotations_remain_visible_and_unjoined(self):
+        source = "https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play"
+        first = {
+            "gameId": "2026020001", "eventId": "10", "shooterId": "8470001",
+            "goalieId": "8470002", "source": source,
+            "published_at": "2026-12-13T12:00:00Z", "goalieTarget": "five_hole",
+        }
+        second = {**first, "goalieTarget": "glove_side"}
+        saved = {
+            "as_of": "2026-12-13T12:00:00Z", "date": "2026-12-13",
+            "skaters": {"8470001": {"goals": [first]}},
+            "goalies": {"8470002": {"concessions": [second]}},
+        }
+        event = {"gameId": "2026020001", "eventId": "10",
+                 "shooterId": "8470001", "goalieId": "8470002",
+                 "source": source, "published_at": "2026-12-14T10:00:00Z"}
+        ledger = {"as_of": "2026-12-14T10:00:00Z", "scouting_ledger": saved,
+                  "historicalOfficialPbpEvents": [event]}
+
+        summary = merge_scouting_events(ledger, [])
+
+        self.assertNotIn("goalieTarget", event)
+        self.assertEqual(summary["event_fields_conflicted"], 1)
+        self.assertEqual(ledger["scouting_join_conflicts"][0]["field"], "goalieTarget")
+
+
     def test_uses_slate_season_endpoint_and_own_goals_by_zone(self):
         seen=[]
         def fetch(url):
