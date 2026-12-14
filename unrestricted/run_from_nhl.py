@@ -474,6 +474,23 @@ def derive_projected_route_inputs(ledger, roster):
     return opportunities,deployments
 
 
+def persist_scouting_snapshot(ledger, roster, previous_data, path, input_snapshot_dir=None):
+    """Persist the union and put that exact merged snapshot into the gate input."""
+    from nhl_true_blender_engine.scouting_ledger import load, save, write_snapshot
+
+    coverage = save(ledger, roster, path, previous_data=previous_data)
+    merged = load(path, ledger["as_of"], ledger["slate"]["date"])
+    if not merged:
+        raise RuntimeError(
+            "Merged saved scouting ledger could not be reloaded; "
+            "refusing a slate-only gate input"
+        )
+    ledger["scouting_ledger"] = merged
+    if input_snapshot_dir is not None:
+        write_snapshot(merged, Path(input_snapshot_dir) / "scouting-ledger.json")
+    return coverage
+
+
 def execute(capture, evidence, mode, input_snapshot_dir=None):
     # Use the permanent ledger for G0–G3; gather supplemental events for G4–G9.
     from unrestricted.g2_player_research import collect_player_goals
@@ -610,10 +627,10 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     if handedness_coverage.get("observed_at"):
         capture["observed_at"] = max(capture["observed_at"], handedness_coverage["observed_at"], key=instant)
         ledger["as_of"] = capture["observed_at"]
-    from nhl_true_blender_engine.scouting_ledger import save as save_scouting
-    scouting_coverage = save_scouting(ledger, roster, scouting_path)
-    if input_snapshot_dir is not None:
-        save_scouting(ledger, roster, input_snapshot_dir / "scouting-ledger.json")
+    # The exact merged snapshot is used by G0-G10 and archived with the run.
+    scouting_coverage = persist_scouting_snapshot(
+        ledger, roster, saved, scouting_path, input_snapshot_dir
+    )
     derived_opportunities, derived_deployments = ([], [])
     if mode == "projected":
         derived_opportunities, derived_deployments = derive_projected_route_inputs(ledger, roster)
