@@ -1,0 +1,351 @@
+"use strict";
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const state = { data: null, visible: 40 };
+  const number = (value, digits = 2) => {
+    if (value === null || value === undefined || value === "") return "—";
+    const n = Number(value);
+    if (!Number.isFinite(n)) return String(value);
+    return Number.isInteger(n) ? String(n) : n.toFixed(digits);
+  };
+  const pct = (value) => value === null || value === undefined ? "—" : (Number(value) * 100).toFixed(1) + "%";
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  };
+  const append = (parent, child) => { if (child) parent.append(child); return child; };
+  const section = (title, className = "panel") => {
+    const box = el("section", className);
+    append(box, el("h3", "", title));
+    return box;
+  };
+  function stat(label, value, note) {
+    const box = el("div", "stat");
+    append(box, el("span", "stat-label", label));
+    append(box, el("strong", "stat-value", value));
+    if (note) append(box, el("small", "stat-note", note));
+    return box;
+  }
+  function sourceLink(parent, url, label) {
+    if (typeof url !== "string" || !/^https?:\/\//i.test(url)) return;
+    const a = el("a", "source-link", label || new URL(url).hostname);
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    append(parent, a);
+  }
+  function singleChart(title, rows, formatter = number) {
+    const box = section(title, "panel chart-panel");
+    const usable = (rows || []).filter((r) => Number.isFinite(Number(r.value)));
+    if (!usable.length) {
+      append(box, el("p", "empty", "No saved observations in this profile."));
+      return box;
+    }
+    const max = Math.max(1, ...usable.map((r) => Math.abs(Number(r.value))));
+    for (const item of usable) {
+      const line = el("div", "chart-row");
+      const head = el("div", "chart-head");
+      append(head, el("span", "chart-label", item.label));
+      append(head, el("strong", "chart-value", formatter(item.value)));
+      append(line, head);
+      const track = el("div", "bar-track");
+      const fill = el("div", "bar-fill");
+      fill.style.width = Math.max(0, Math.min(100, Math.abs(Number(item.value)) / max * 100)) + "%";
+      append(track, fill);
+      append(line, track);
+      if (item.detail) append(line, el("small", "chart-detail", item.detail));
+      append(box, line);
+    }
+    return box;
+  }
+  function pairedChart(title, rows) {
+    const box = section(title, "panel chart-panel");
+    const usable = (rows || []).filter((r) => Number.isFinite(Number(r.actual)) || Number.isFinite(Number(r.expected)));
+    if (!usable.length) {
+      append(box, el("p", "empty", "No saved observations in this profile."));
+      return box;
+    }
+    const max = Math.max(1, ...usable.flatMap((r) => [Number(r.actual) || 0, Number(r.expected) || 0]));
+    for (const item of usable) {
+      const line = el("div", "paired-row");
+      append(line, el("div", "chart-label", item.label));
+      for (const key of ["actual", "expected"]) {
+        const wrap = el("div", "paired-line");
+        append(wrap, el("span", "paired-key", key === "actual" ? "Goals" : "xGoals"));
+        const track = el("div", "bar-track");
+        const fill = el("div", "bar-fill " + key);
+        const val = Math.max(0, Number(item[key]) || 0);
+        fill.style.width = Math.min(100, val / max * 100) + "%";
+        append(track, fill);
+        append(wrap, track);
+        append(wrap, el("span", "paired-value", number(item[key])));
+        append(line, wrap);
+      }
+      append(box, line);
+    }
+    const legend = el("div", "legend");
+    append(legend, el("span", "legend-goals", "Goals"));
+    append(legend, el("span", "legend-xgoals", "Expected goals"));
+    append(box, legend);
+    return box;
+  }
+  function keyValueGrid(parent, entries) {
+    const grid = el("div", "key-grid");
+    for (const [key, value] of entries) {
+      if (value === undefined || value === null || value === "") continue;
+      const item = el("div", "key-item");
+      append(item, el("span", "key-label", key.replaceAll("_", " ")));
+      append(item, el("strong", "key-value", typeof value === "object" ? JSON.stringify(value) : value));
+      append(grid, item);
+    }
+    append(parent, grid);
+    return grid;
+  }
+  function eventDetails(title, rows, kind) {
+    const details = el("details", "data-details");
+    append(details, el("summary", "", title + " · " + (rows || []).length));
+    if (!rows || !rows.length) {
+      append(details, el("p", "empty", "No event rows are saved for this player."));
+      return details;
+    }
+    for (const row of rows) {
+      const item = el("article", "event-item");
+      const date = row.date || row.gameDate || "Date not recorded";
+      append(item, el("strong", "event-date", date + " · Game " + (row.gameId || row.game_id || "—") + " · Event " + (row.eventId || row.event_id || "—")));
+      const fields = kind === "goalie"
+        ? ["shooterId", "shooterArchetype", "shooterHandedness", "shooterPosition", "edgeArea", "goalieTarget", "finishingAction", "opportunityOrigin", "delivery", "officialShotType"]
+        : ["goalieId", "shooterArchetype", "shooterHandedness", "shooterPosition", "edgeArea", "goalieTarget", "finishingAction", "opportunityOrigin", "delivery", "officialShotType"];
+      keyValueGrid(item, fields.filter((key) => row[key] !== undefined).map((key) => [key, row[key]]));
+      const source = row.source || row.official_source || row.annotation_source;
+      if (source) sourceLink(item, source, "Open event source");
+      append(details, item);
+    }
+    return details;
+  }
+  function moneyPuckRows(profile, situation) {
+    const situations = (profile.moneypuck || {}).situations || {};
+    const rows = [];
+    for (const [sit, teams] of Object.entries(situations)) {
+      if (situation !== "all" && sit !== situation) continue;
+      for (const [team, m] of Object.entries(teams || {})) {
+        rows.push({ label: team + " · " + sit, actual: m.goals, expected: m.xgoals,
+          detail: "Games " + number(m.games) + " · rebounds " + number(m.rebounds) + " · rebound goals " + number(m.rebound_goals) });
+      }
+    }
+    return rows;
+  }
+  function dangerRows(danger) {
+    return ["low", "medium", "high"].map((band) => ({
+      label: band + " danger",
+      actual: danger && danger[band] ? (danger[band].actual_goals ?? danger[band].actual_goals === 0 ? danger[band].actual_goals : danger[band].goals) : null,
+      expected: danger && danger[band] ? (danger[band].expected_goals ?? danger[band].xgoals) : null
+    }));
+  }
+  function chartArchetypes(permanent, scouting) {
+    const counts = Object.assign({}, (scouting || {}).documented_archetypes || {});
+    const evidence = (permanent || {}).documented_archetype_evidence || [];
+    for (const row of evidence) {
+      const label = row.shooterArchetype || row.shooter_archetype;
+      if (label && !counts[label]) counts[label] = 0;
+      if (label && !((scouting || {}).documented_archetypes || {})[label]) counts[label] += 1;
+    }
+    return Object.entries(counts).map(([label, value]) => ({ label, value: Number(value) || 0 }));
+  }
+  function sourcePanel(profile) {
+    const box = section("Profile sources", "panel sources-panel");
+    const permanentSources = (profile.permanent || {}).profile_sources || {};
+    for (const [name, value] of Object.entries(permanentSources)) {
+      const row = el("div", "source-row");
+      append(row, el("span", "source-label", name.replaceAll("_", " ")));
+      if (typeof value === "string" && /^https?:\/\//i.test(value)) sourceLink(row, value, value);
+      else append(row, el("span", "source-value", value));
+      append(box, row);
+    }
+    const moneySource = (profile.moneypuck || {}).source;
+    if (moneySource) sourceLink(box, moneySource, "MoneyPuck source");
+    const scouting = profile.scouting || {};
+    const edge = scouting.edge || {};
+    if (edge.source) sourceLink(box, edge.source, "NHL EDGE player profile");
+    const goalieEdge = (profile.permanent || {}).latest_goalie_edge_zone_profile;
+    if (goalieEdge && goalieEdge.source) sourceLink(box, goalieEdge.source, "NHL EDGE goalie profile");
+    const annotationRows = profile.scorer_archetype_annotations || [];
+    for (const row of annotationRows) if (row.source) sourceLink(box, row.source, "Scorer annotation · " + (row.date || "dated"));
+    if (box.children.length === 1) append(box, el("p", "empty", "No source links were saved on this card."));
+    return box;
+  }
+  function rawDataDetails(profile) {
+    const details = el("details", "data-details");
+    append(details, el("summary", "", "Full player card data · JSON"));
+    const pre = el("pre", "raw-json", JSON.stringify({
+      player_id: profile.player_id, name: profile.name, team: profile.team, teams: profile.teams,
+      position: profile.position, permanent: profile.permanent, moneypuck: profile.moneypuck,
+      scouting: profile.scouting, scorer_archetype_annotations: profile.scorer_archetype_annotations,
+      scorer_annotations_against: profile.scorer_annotations_against
+    }, null, 2));
+    append(details, pre);
+    return details;
+  }
+  function rawMoneyRows(profile, kind) {
+    const rows = (profile.moneypuck || {}).source_rows || [];
+    if (!rows.length) return null;
+    const columns = (((state.data || {}).source_inventory || {}).moneypuck_columns || {})[kind] || Object.keys(rows[0]);
+    const details = el("details", "data-details");
+    append(details, el("summary", "", "Complete MoneyPuck CSV rows · " + rows.length));
+    const wrap = el("div", "table-wrap");
+    const table = el("table", "source-table");
+    const head = el("tr");
+    for (const column of columns) append(head, el("th", "", column));
+    const thead = el("thead"); append(thead, head); append(table, thead);
+    const tbody = el("tbody");
+    for (const row of rows) {
+      const tr = el("tr");
+      for (const column of columns) append(tr, el("td", "", row[column] ?? "—"));
+      append(tbody, tr);
+    }
+    append(table, tbody); append(wrap, table); append(details, wrap);
+    return details;
+  }
+  function renderCard(profile, kind, situation) {
+    const goalie = kind === "goalies";
+    const permanent = profile.permanent || {};
+    const scouting = profile.scouting || {};
+    const card = el("article", "player-card");
+    const head = el("div", "player-head");
+    const titleWrap = el("div", "player-title");
+    append(titleWrap, el("h2", "", profile.name || "Unnamed player"));
+    append(titleWrap, el("p", "player-subtitle", (profile.teams || [profile.team].filter(Boolean)).join(" / ") + " · " + (profile.position || "Position not recorded") + " · ID " + profile.player_id));
+    append(head, titleWrap);
+    const chips = el("div", "chips");
+    append(chips, el("span", "chip", goalie ? "GOALIE PROFILE" : "SKATER PROFILE"));
+    const hand = permanent.shooting_hand || ((scouting.hands || []).map((x) => x.hand).filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(" / "));
+    if (hand) append(chips, el("span", "chip", "Shoots " + hand));
+    if (permanent.position_group) append(chips, el("span", "chip", permanent.position_group));
+    append(head, chips);
+    append(card, head);
+
+    const summary = el("div", "stat-grid");
+    if (goalie) {
+      append(summary, stat("Primary danger band", permanent.primary_danger_band_vulnerability || "Not classified"));
+      append(summary, stat("Verified hand/position concessions", number(permanent.hand_position_concession_event_count || 0)));
+      append(summary, stat("EDGE zone snapshots", number((permanent.goalie_edge_zone_profiles || []).length)));
+      append(summary, stat("Saved event concessions", number((scouting.concessions || []).length)));
+    } else {
+      append(summary, stat("Scoring archetype", (permanent.derived_scoring_archetype || {}).statistical_archetype || "Not classified"));
+      append(summary, stat("Documented archetypes", number((permanent.documented_archetype_labels || []).length)));
+      append(summary, stat("Credited goal events", number((permanent.goal_events || []).length || (scouting.goals || []).length)));
+      append(summary, stat("Rebound goals", number(permanent.rebound_goal_count || 0)));
+    }
+    append(card, summary);
+
+    const chartGrid = el("div", "chart-grid");
+    const danger = goalie ? permanent.scoring_danger_concessions : permanent.scoring_danger_profile;
+    append(chartGrid, pairedChart(goalie ? "MoneyPuck danger-band concessions · goals vs xGoals" : "MoneyPuck danger-band scoring · goals vs xGoals", dangerRows(danger || {})));
+    append(chartGrid, pairedChart("MoneyPuck strength-situation scoring · goals vs xGoals", moneyPuckRows(profile, situation)));
+    if (goalie) {
+      const edgeProfile = permanent.latest_goalie_edge_zone_profile ||
+        ((permanent.goalie_edge_zone_profiles || []).slice(-1)[0] || {});
+      const zones = edgeProfile.zones || {};
+      const edgeRows = Object.entries(zones).map(([name, row]) => ({ label: name.replaceAll("_", " "), value: row.goals ?? row.goalsAgainst ?? 0,
+        detail: "Shots " + number(row.shots ?? row.shotsAgainst) + " · saves " + number(row.saves) + " · save% " + pct(row.save_pct ?? row.savePctg) }));
+      append(chartGrid, singleChart("NHL EDGE goals conceded by exact area", edgeRows));
+      const saveRows = Object.entries(zones).map(([name, row]) => ({ label: name.replaceAll("_", " "), value: row.save_pct ?? row.savePctg,
+        detail: "Goals against " + number(row.goals ?? row.goalsAgainst) + " · league percentile " + number(row.league_percentile ?? row.leaguePercentile) }));
+      append(chartGrid, singleChart("NHL EDGE save percentage by area", saveRows, pct));
+      const hands = permanent.verified_concessions_by_shooter_hand_position || {};
+      append(chartGrid, singleChart("Verified concessions by shooter hand / position",
+        Object.entries(hands).map(([name, value]) => ({ label: name, value }))));
+      const entries = Object.entries(scouting.net_entry_concessions || {}).map(([name, value]) => ({ label: name, value }));
+      append(chartGrid, singleChart("Observed net-entry concession targets", entries));
+    } else {
+      const archetypes = chartArchetypes(permanent, scouting);
+      append(chartGrid, singleChart("Documented scorer archetype observations", archetypes));
+      const actions = Object.assign({}, permanent.observed_finishing_actions || {}, scouting.finishing_actions || {});
+      append(chartGrid, singleChart("Observed finishing actions",
+        Object.entries(actions).map(([label, value]) => ({ label: label.replaceAll("_", " "), value }))));
+      const shotTypes = permanent.observed_shot_types || {};
+      append(chartGrid, singleChart("Observed shot types",
+        Object.entries(shotTypes).map(([label, value]) => ({ label: label.replaceAll("_", " "), value }))));
+    }
+    append(card, chartGrid);
+
+    const events = goalie
+      ? (permanent.hand_position_concession_events || []).concat(scouting.concessions || [])
+      : (permanent.goal_events || []).concat(scouting.goals || []);
+    const uniqueEvents = [];
+    const seen = new Set();
+    for (const row of events) {
+      const key = [row.gameId || row.game_id, row.eventId || row.event_id, row.shooterId || row.shooter_id, row.goalieId || row.goalie_id].join(":");
+      if (!seen.has(key)) { seen.add(key); uniqueEvents.push(row); }
+    }
+    append(card, eventDetails(goalie ? "Verified goalie concession events" : "Verified credited-goal / scorer evidence", uniqueEvents, goalie ? "goalie" : "skater"));
+
+    if (!goalie && (profile.scorer_archetype_annotations || []).length) {
+      append(card, eventDetails("New dated scorer-archetype annotations", profile.scorer_archetype_annotations, "skater"));
+    }
+    append(card, sourcePanel(profile));
+    const moneyRows = rawMoneyRows(profile, kind);
+    if (moneyRows) append(card, moneyRows);
+    append(card, rawDataDetails(profile));
+    return card;
+  }
+  function renderCoverage() {
+    const root = $("coverage");
+    root.replaceChildren();
+    const c = state.data.coverage || {};
+    const counts = state.data.counts || {};
+    const items = [
+      ["Goalie cards", counts.goalies || c.goalie_profiles || 0],
+      ["Skater cards", counts.skaters || c.skater_profiles || 0],
+      ["Verified goal events", c.verified_goal_event_records || 0],
+      ["Goalies with EDGE zones", c.goalies_with_saved_edge_zone_profiles || 0],
+      ["Skaters with handedness", c.skaters_with_direct_handedness_evidence || 0],
+      ["New scorer annotations", counts.scorer_archetype_annotations || 0]
+    ];
+    for (const [label, value] of items) append(root, stat(label, number(value)));
+  }
+  function render() {
+    if (!state.data) return;
+    const kind = $("kind").value;
+    const query = $("query").value.trim().toLowerCase();
+    const situation = $("situation").value;
+    const source = state.data[kind] || {};
+    const players = Object.values(source).filter((p) => {
+      const haystack = [p.name, p.player_id, p.team, ...(p.teams || [])].join(" ").toLowerCase();
+      return !query || haystack.includes(query);
+    }).sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+    const shown = players.slice(0, state.visible);
+    $("count").textContent = "Showing " + shown.length + " of " + players.length + " " + kind + " profiles. Search by name, team, or NHL player ID.";
+    const results = $("results");
+    results.replaceChildren();
+    if (!players.length) append(results, el("p", "empty", "No matching player card. Try a player name, team, or player ID."));
+    for (const profile of shown) append(results, renderCard(profile, kind, situation));
+    if (players.length > shown.length) {
+      const more = el("button", "show-more", "Show next " + Math.min(40, players.length - shown.length) + " player cards");
+      more.type = "button";
+      more.addEventListener("click", () => { state.visible += 40; render(); });
+      append(results, more);
+    }
+  }
+  function start() {
+    $("meta").textContent = "Loading the unified permanent player ledger…";
+    fetch("./data/player-ledger.json?v=20261213-full-cards", { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .then((data) => {
+        state.data = data;
+        $("meta").textContent = "Single player-ID lookup · updated " + (data.as_of || data.generated_at || "date unavailable") +
+          " · MoneyPuck, permanent profiles, verified event evidence, NHL EDGE, and handedness receipts.";
+        renderCoverage();
+        render();
+      })
+      .catch((error) => {
+        $("meta").textContent = "Player ledger could not load: " + error.message + ". The source records were not replaced.";
+        $("results").replaceChildren();
+      });
+    for (const id of ["kind", "query", "situation"]) {
+      $(id).addEventListener(id === "query" ? "input" : "change", () => { state.visible = 40; render(); });
+    }
+  }
+  document.addEventListener("DOMContentLoaded", start);
+})();
