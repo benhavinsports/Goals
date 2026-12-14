@@ -11,3 +11,13 @@ python -m nhl_true_blender_engine.ledger_identity_evidence next-player-ledger.js
 - Event receipts retain the original Ledger event row, exact origin feed and event keys, the observed timestamp, and a content hash. Duplicate copies on skater and goalie cards count once. Changed observations accumulate under the original event identity and conflicting scoring facts are flagged.
 - The original Ledger snapshot remains untouched. The exporter requires a new output file and checks goal counts against the existing official season coverage before writing.
 - The archived raw value here is the normalized Ledger row, not the original HTTP response; its hash describes only that row. A missing retrieval timestamp is not inferred from an observed timestamp. The next slice can link this export to upstream payload archives and extend it to non-goal evidence after the inventory confirms their source contracts.
+
+## Original NHL response archive (opt-in, separate from production)
+
+```sh
+python -m nhl_true_blender_engine.ledger_gamecenter_archive evidence-v1.json nhl-gamecenter-archive
+```
+
+The archive reuses the official Ledger collector's scoring reconciliation. It fetches each game once, saves the exact response body under its SHA-256 hash, and writes a manifest linking each immutable Ledger receipt to the response by game and event ID. Matches, changed facts, absent events, and failed requests are distinct outcomes; the command exits nonzero unless all requested receipts match. The manifest survives partial network failures for investigation. Run it with a new destination; it does not rewrite prior captures.
+
+These are **new retrievals of official historical game records**, not proof of which response bytes were originally used to populate an older Ledger snapshot. The separate retrieval timestamp and link keep that distinction. No production collector, runner, site, or Blender gate is changed. Store the archive separately from Git; only the code and tests belong in the draft.
