@@ -301,10 +301,32 @@ def collect(official, collector=collect_annotations, fetch=official_recap):
     return enrichments, coverage
 
 
+def enrich_reviewed_holl_finish(row):
+    """Attach the exact recap finish to both mirrors; keep the NHL event shot tag."""
+    if event_key(row) != ("2026020106", "968", "8475718", "8482487"):
+        return row
+    if (row.get("date"), row.get("period"), row.get("timeInPeriod"), row.get("officialShotType"), row.get("emptyNet")) != (
+        "2026-10-14", 3, "12:29", "snap", False
+    ):
+        return row
+    official = "https://api-web.nhle.com/v1/gamecenter/2026020106/play-by-play"
+    clip = "https://www.nhl.com/video/mtl-wsh-holl-scores-goal-against-jakub-dobes-6406881892112"
+    if ((row.get("official_source") or row.get("source")) != official
+            or (row.get("clip") or "").replace("https://nhl.com/", "https://www.nhl.com/", 1) != clip):
+        return row
+    recap = "https://www.nhl.com/news/montreal-canadiens-washington-capitals-game-recap-october-14-2026"
+    value, receipt = row.get("finishingAction"), row.get("ledgerFinishSource")
+    if value and (value != "wrist" or (receipt and receipt != recap)):
+        row.setdefault("ledgerPreviousFinish", {"value": value, "source": receipt or row.get("annotation_source") or row.get("source")})
+    row["finishingAction"], row["ledgerFinishSource"] = "wrist", recap
+    return row
+
+
 def enrich(row, by_event):
     """Only add missing fields. Never replace a curated scouting observation."""
     enrich_reviewed_finish(row)
     enrich_credited_touch_correction(row)
+    enrich_reviewed_holl_finish(row)
     receipt = by_event.get(event_key(row))
     if not receipt or not receipt.get("source"):
         return row
