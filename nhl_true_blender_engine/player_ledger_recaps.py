@@ -15,6 +15,21 @@ RECAP_ALTERNATIVES = {
 # Verified multi-sentence recap descriptions that the strict scorer-prefix
 # extractor cannot safely generalize. Keyed by all four official identities.
 RECAP_REVIEWED = {
+    ("2026020035", "861", "8484471", "8479973"): {
+        "date": "2026-10-04", "period": 3, "timeInPeriod": "04:56",
+        "source": "https://www.nhl.com/redwings/news/recap-detroit-again-shows-pushback-but-drops-3-2-decision-to-jets",
+        "shooterArchetype": "interior_receiver",
+    },
+    ("2026020165", "969", "8483476", "8485545"): {
+        "date": "2026-10-22", "period": 3, "timeInPeriod": "10:37",
+        "source": "https://www.nhl.com/canucks/news/the-week-in-blue-and-green",
+        "shooterArchetype": "interior_receiver",
+    },
+    ("2026020377", "262", "8484390", "8484268"): {
+        "date": "2026-11-22", "period": 1, "timeInPeriod": "11:30",
+        "source": "https://www.nhl.com/news/chicago-blackhawks-vancouver-canucks-game-recap-november-22-2026",
+        "shooterArchetype": "interior_receiver", "goalieTarget": "glove_side",
+    },
     ("2026020036", "1143", "8479369", "8478048"): {
         "date": "2026-10-04", "period": 3, "timeInPeriod": "14:57",
         "source": "https://www.nhl.com/news/utah-mammoth-new-york-rangers-game-recap-october-4-2026",
@@ -82,6 +97,8 @@ def collect(official, collector=collect_annotations, fetch=official_recap):
             saved = enrichments.setdefault(event_key(row), {})
             for k, value in ref.items():
                 saved.setdefault(k, value)
+            if ref.get("shooterArchetype") and saved.get("shooterArchetype") == ref["shooterArchetype"]:
+                saved.setdefault("shooterArchetypeSource", ref["source"])
             if ref.get("edgeArea") and saved.get("edgeArea") == ref["edgeArea"]:
                 saved.setdefault("edgeAreaSource", ref["source"])
     coverage = {"games_reviewed": len(games) - len(errors), "games_unavailable": len(errors),
