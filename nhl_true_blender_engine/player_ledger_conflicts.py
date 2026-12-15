@@ -67,8 +67,10 @@ def _validate_review_hashes(review):
 
 def _registers(payload):
     if isinstance(payload, dict) and isinstance(payload.get("registers"), list):
-        return payload["registers"]
-    return [payload or {}]
+        return [row for row in payload["registers"] if isinstance(row, dict) and row.get("results")]
+    if isinstance(payload, dict) and payload.get("results"):
+        return [payload]
+    return []
 
 
 def index(payload):
