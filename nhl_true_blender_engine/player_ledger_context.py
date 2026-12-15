@@ -62,39 +62,44 @@ def _goalie_start_key(row):
 
 def build_context(snapshots, previous=None):
     """Merge archived input artifacts and the last published context cache."""
-    previous = previous or {}
+    previous_contexts = previous if isinstance(previous, list) else [previous]
+    previous_contexts = [item for item in previous_contexts if isinstance(item, dict)]
     lineup = defaultdict(dict)
     deployment = defaultdict(dict)
     goalie_starts = defaultdict(dict)
-    stamps = [str(previous.get("as_of") or "")] if previous.get("as_of") else []
-    artifact_ids = set(str(x) for x in (previous.get("source_artifact_ids") or []) if x)
+    stamps = []
+    artifact_ids = set()
+    prior_count = max((int(item.get("source_artifact_count") or 0) for item in previous_contexts), default=0)
 
-    # Seed with every previously retained dated observation.
-    for pid, card in (previous.get("skaters") or {}).items():
-        for row in card.get("lineup_observations") or []:
-            row = dict(row)
-            artifact_id = str(row.get("snapshot_artifact_id") or "")
-            if artifact_id:
-                artifact_ids.add(artifact_id)
-            _keep_latest(lineup, str(pid), _lineup_key(row), row)
-        for row in card.get("deployment_observations") or []:
-            row = dict(row)
-            artifact_id = str(row.get("snapshot_artifact_id") or "")
-            if artifact_id:
-                artifact_ids.add(artifact_id)
-            _keep_latest(deployment, str(pid), _deployment_key(row), row)
+    # Seed with every previously retained dated observation from every archive.
+    for archive in previous_contexts:
+        if archive.get("as_of"):
+            stamps.append(str(archive["as_of"]))
+        artifact_ids.update(str(x) for x in (archive.get("source_artifact_ids") or []) if x)
+        for pid, card in (archive.get("skaters") or {}).items():
+            for row in card.get("lineup_observations") or []:
+                row = dict(row)
+                artifact_id = str(row.get("snapshot_artifact_id") or "")
+                if artifact_id:
+                    artifact_ids.add(artifact_id)
+                _keep_latest(lineup, str(pid), _lineup_key(row), row)
+            for row in card.get("deployment_observations") or []:
+                row = dict(row)
+                artifact_id = str(row.get("snapshot_artifact_id") or "")
+                if artifact_id:
+                    artifact_ids.add(artifact_id)
+                _keep_latest(deployment, str(pid), _deployment_key(row), row)
 
-    for pid, card in (previous.get("goalies") or {}).items():
-        for row in card.get("goalie_start_observations") or []:
-            row = dict(row)
-            artifact_id = str(row.get("snapshot_artifact_id") or "")
-            if artifact_id:
-                artifact_ids.add(artifact_id)
-            _keep_latest(goalie_starts, str(pid), _goalie_start_key(row), row)
+        for pid, card in (archive.get("goalies") or {}).items():
+            for row in card.get("goalie_start_observations") or []:
+                row = dict(row)
+                artifact_id = str(row.get("snapshot_artifact_id") or "")
+                if artifact_id:
+                    artifact_ids.add(artifact_id)
+                _keep_latest(goalie_starts, str(pid), _goalie_start_key(row), row)
 
     # Older cache versions stored counts but not the artifact ID list. Preserve
-    # their count as opaque legacy receipts rather than reducing the history.
-    prior_count = int(previous.get("source_artifact_count") or 0)
+    # their maximum count as opaque legacy receipts rather than reducing history.
     while len(artifact_ids) < prior_count:
         artifact_ids.add(f"legacy-context-archive-{len(artifact_ids) + 1}")
 
