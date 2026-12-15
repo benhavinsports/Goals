@@ -34,6 +34,20 @@ def read_json(path, required=True):
         return {}
 
 
+def merge_clip_bundles(*bundles):
+    """Merge exact-event clip annotations; earlier curated sources keep priority."""
+    merged = {}
+    for bundle in bundles:
+        for row in (bundle or {}).get("annotations", []) or []:
+            key = tuple(str(row.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId"))
+            if not all(key[:3]):
+                continue
+            target = merged.setdefault(key, {})
+            for field, value in row.items():
+                if value not in (None, "", [], {}) and field not in target:
+                    target[field] = value
+    return {"annotations": list(merged.values())}
+
 def official_player_name(player_id):
     """Resolve a display name from the NHL public player landing endpoint."""
     url = f"https://api-web.nhle.com/v1/player/{player_id}/landing"
@@ -269,9 +283,9 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
                     if all(str(official_row.get(k) or "") == str(event.get(k) or "") for k in ("shooterId", "goalieId")):
                         enrich_recap(event, official.get("recap_annotations", {}))
                         clip = official.get("clip_annotations", {}).get(
-                            tuple(str(official_row[k]) for k in ("gameId", "eventId", "shooterId", "goalieId")))
+                            tuple(str(official_row.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId")))
                         if clip and clip_id(official_row.get("clip")) and clip_id(clip.get("source")) == clip_id(official_row["clip"]):
-                            enrich_recap(event, {tuple(str(official_row[k]) for k in ("gameId", "eventId", "shooterId", "goalieId")): clip})
+                            enrich_recap(event, {tuple(str(official_row.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId")): clip})
                         # A merged annotation can replace the generic source.
                         # Keep using the exact joined PBP record for verification.
                         enrich_snapshot_review(
@@ -350,6 +364,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
         "official_game_usage_coverage": official.get("game_usage_coverage"),
         "season_recap_coverage": official.get("recap_coverage"),
         "goal_clip_coverage": official.get("clip_coverage"),
+        "goal_clip_review_queue_coverage": official.get("clip_review_queue_coverage"),
         "skater_edge_recovery_audit": edge_audit,
         "source_inventory": {
             "permanent_profiles_version": permanent.get("version"),
@@ -370,6 +385,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
             "dated_player_context_source_artifacts": context.get("source_artifact_count", 0),
             "dated_player_context_source_snapshots": context.get("source_snapshot_count", 0),
             "field_review_register_as_of": conflict_summary.get("as_of"),
+            "goal_clip_review_queue_coverage": official.get("clip_review_queue_coverage"),
         },
         "counts": {
             "goalies": len(groups["goalies"]),
@@ -413,6 +429,7 @@ def main():
     parser.add_argument("--scouting", default="site/data/scouting-ledger.json")
     parser.add_argument("--annotations", default="data/scorer-archetype-annotations-2026-12-13.json")
     parser.add_argument("--goal-clips", default="data/ledger-goal-clip-evidence-2026-27.json")
+    parser.add_argument("--goal-clips-extra", default=None)
     parser.add_argument("--identity-receipts", default="data/ledger-official-player-identity-recovery.json")
     parser.add_argument("--context", default="site/data/ledger-player-context.json")
     parser.add_argument("--conflicts", default="data/ledger-dec14-conflict-register.json")
@@ -426,9 +443,14 @@ def main():
         official["snapshot_review"] = load_snapshot_review()
     official["archived_profile_identities"] = read_json(args.identity_receipts, required=False)
     clips = read_json(args.goal_clips, required=False)
+    extra_clips = read_json(args.goal_clips_extra, required=False) if args.goal_clips_extra else {}
     if clips.get("season") == official["coverage"]["season"]:
-        official["clip_annotations"] = clip_index(clips)
+        extra_valid = extra_clips if extra_clips.get("season") == official["coverage"]["season"] else {}
+        merged_clips = merge_clip_bundles(clips, extra_valid)
+        official["clip_annotations"] = clip_index(merged_clips)
         official["clip_coverage"] = clips.get("coverage")
+        if extra_valid:
+            official["clip_review_queue_coverage"] = extra_valid.get("coverage")
     if args.season_recaps:
         official["recap_annotations"], official["recap_coverage"] = collect_recaps(official)
         print("OFFICIAL SEASON RECAP AUDIT", json.dumps(official["recap_coverage"]))

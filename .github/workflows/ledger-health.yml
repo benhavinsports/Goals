@@ -57,7 +57,7 @@ jobs:
           independent = json.loads((p / "coverage.json").read_bytes())
           keys = ("input", "season", "generated_at", "technical_integrity", "profile_totals",
                   "distinct_nhl_player_ids", "credited_goals", "goalie_eligible_events",
-                  "profile_field_states", "event_field_states", "field_review_summary")
+                  "profile_field_states", "event_field_states", "field_review_summary", "sources")
           for key in keys:
               if key not in published or key not in independent or published[key] != independent[key]:
                   raise SystemExit(f"Public Ledger receipt mismatch: {key}")

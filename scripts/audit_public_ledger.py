@@ -200,7 +200,7 @@ def audit(snapshot, disputes=None):
                           "field_reviews": sum(len(e.get("field_reviews", [])) for e in card.get("joined_goal_events", [])),
                           "open_field_conflicts": sum(len(e.get("field_conflicts", [])) for e in card.get("joined_goal_events", []))})
     return {"schema_version": 1, "season": season, "generated_at": generated,
-            "sources": {k: snapshot.get(k) for k in ("source_inventory", "official_season_coverage", "season_recap_coverage", "goal_clip_coverage", "official_game_usage_coverage")},
+            "sources": {k: snapshot.get(k) for k in ("source_inventory", "official_season_coverage", "season_recap_coverage", "goal_clip_coverage", "goal_clip_review_queue_coverage", "official_game_usage_coverage")},
             "technical_integrity": "pass" if not failures else "fail", "failures": failures,
             "profile_totals": dict(Counter(row["role"] for row in roles)),
             "profile_field_states": {kind: {f: dict(Counter(r["fields"][f]["state"] for r in roles if r["role"] == kind)) for f in next(r for r in roles if r["role"] == kind)["fields"]} if any(r["role"]==kind for r in roles) else {} for kind in PARTS},
