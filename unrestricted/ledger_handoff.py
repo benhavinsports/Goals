@@ -164,8 +164,8 @@ def enrich_goal_creation_evidence(events, as_of, root=None):
     if bundle.get("season") != "20252026":
         raise ValueError("Goal-creation evidence must match the 2025-26 NHL season")
     observed_at = bundle.get("observed_at")
-    if not observed_at or not current({"published_at": observed_at}, as_of):
-        raise ValueError("Goal-creation evidence snapshot is not current as of the run")
+    if not observed_at:
+        raise ValueError("Goal-creation evidence snapshot is missing its observation timestamp")
 
     coverage = {
         "snapshot_observed_at": observed_at,
@@ -174,7 +174,11 @@ def enrich_goal_creation_evidence(events, as_of, root=None):
         "fields_applied": 0,
         "unmatched_annotations": [],
         "conflicts": [],
+        "status": "NOT_YET_AVAILABLE_AS_OF_RUN",
     }
+    if not current({"published_at": observed_at}, as_of):
+        return [dict(event) for event in events], coverage
+    coverage["status"] = "APPLIED"
     annotations = {}
     for annotation in bundle.get("annotations", []):
         key = tuple(str(annotation.get(k) or "") for k in ("gameId", "eventId", "shooterId"))
