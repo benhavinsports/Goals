@@ -1,0 +1,45 @@
+import hashlib
+import unittest
+
+from nhl_true_blender_engine.player_ledger_clips import annotation
+from scripts.collect_ledger_goal_clips import review_record
+
+
+class GoalCaptionReviewQueueTest(unittest.TestCase):
+    def setUp(self):
+        self.goal = {
+            "gameId": "2026020001", "eventId": 15, "shooterId": "10",
+            "goalieId": None, "shooterName": "Test Scorer", "date": "2026-10-06",
+            "emptyNet": True,
+            "clip": "https://nhl.com/video/mtl-wpg-test-6400000000112",
+        }
+
+    def test_empty_net_review_queue_has_only_applicable_shooter_fields(self):
+        caption = (self.goal["clip"].replace("https://nhl.com/", "https://www.nhl.com/", 1),
+                   "Test Scorer fires a wrist shot from the high slot into the empty net.")
+        row = annotation(self.goal, *caption)
+        record = review_record(self.goal, caption, row)
+        self.assertIsNone(record)
+        row = annotation(self.goal, *caption)
+        self.assertNotIn("goalieTarget", row)
+
+    def test_unmatched_caption_is_retained_with_hash_excerpt_and_field_gaps(self):
+        caption_text = "Test Scorer scores after a long sequence with a detailed description that does not identify the exact shot type, origin, or scorer role."
+        caption = (self.goal["clip"].replace("https://nhl.com/", "https://www.nhl.com/", 1), caption_text)
+        record = review_record(self.goal, caption, {})
+        self.assertEqual(record["review_status"], "needs_review")
+        self.assertEqual(record["reason_code"], "no_unique_supported_field_pattern")
+        self.assertEqual(record["missing_fields"], ["finishingAction", "edgeArea", "shooterArchetype"])
+        self.assertNotIn("goalieTarget", record["missing_fields"])
+        self.assertLessEqual(len(record["review_excerpt"].split()), 20)
+        self.assertEqual(record["description_sha256"], hashlib.sha256(caption_text.encode()).hexdigest())
+
+    def test_unavailable_caption_and_missing_clip_are_not_silently_dropped(self):
+        unavailable = review_record(self.goal, None, None)
+        self.assertEqual(unavailable["reason_code"], "caption_unavailable")
+        no_clip = review_record({**self.goal, "clip": None}, None, None)
+        self.assertEqual(no_clip["reason_code"], "no_official_goal_clip")
+
+
+if __name__ == "__main__":
+    unittest.main()
