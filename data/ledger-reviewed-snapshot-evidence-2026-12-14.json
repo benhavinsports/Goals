@@ -14802,6 +14802,81 @@
           "receipt_kind": "official_exact_event_recap"
         }
       }
+    },
+    {
+      "gameId": "2026020113",
+      "eventId": 1014,
+      "shooterId": 8479996,
+      "goalieId": 8477484,
+      "date": "2026-10-15",
+      "period": 3,
+      "timeInPeriod": "14:54",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "d4a54b68ea88e9d127b89806fc8e00ac125dbd88538a70e72655920a319a6e88",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/nyr-njd-glass-scores-shg-against-spencer-martin-6406939804112",
+          "source_sha256": "691f6bd3f4a955ac0492026133eb4817a9b2ce81ff13d581f6d378b1adcf984e",
+          "receipt_kind": "official_exact_event_replay_frames",
+          "observation": "Tight front replay shows the airborne puck pass to Martin’s left on the catching-glove side, then continue inside that side of the net.",
+          "frame_window": [
+            "00:31.650",
+            "00:32.550"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020113",
+      "eventId": 893,
+      "shooterId": 8476474,
+      "goalieId": 8477484,
+      "date": "2026-10-15",
+      "period": 3,
+      "timeInPeriod": "07:01",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "d4a54b68ea88e9d127b89806fc8e00ac125dbd88538a70e72655920a319a6e88",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/nyr-njd-noesen-scores-goal-against-spencer-martin-6406938681112",
+          "source_sha256": "dcfe80fae83e068be60d6ac94ac826d25a7e97ad0995094cb9ce4550238cbbe1",
+          "receipt_kind": "official_exact_event_replay_frames",
+          "observation": "Rear replay shows Martin’s stick and blocker to his right and the puck enter the open net to his left as he slides beyond the post. Front replay at 40.8–41.3 shows the puck inside that same side.",
+          "frame_window": [
+            "00:31.750",
+            "00:32.650"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020328",
+      "eventId": 855,
+      "shooterId": 8474150,
+      "goalieId": 8478024,
+      "date": "2026-11-15",
+      "period": 3,
+      "timeInPeriod": "04:04",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "c62da46addac8a21557e2ff7b4a20d3044aaef9e19025b735f6f4b357aedb335",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/cgy-ana-backlund-scores-goal-against-ville-husso-6408431893112",
+          "source_sha256": "71f18ba3be31096461b8623ff4a9dd953cbdeadd93a8ce3020be1835c5ac6c8a",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "observation": "Replay call describes Backlund’s scored breakaway release as glove side.",
+          "cue": [
+            "00:37.660",
+            "00:44.300"
+          ]
+        }
+      }
     }
   ]
 }
