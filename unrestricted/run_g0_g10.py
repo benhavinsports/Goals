@@ -13,10 +13,12 @@ try:
     from .permanent_gate_evidence import normalize_lane, target_lane
     from .ledger_handoff import archetype_decision, concession_styles, profile_labels, saved_goalie_zones
     from .ledger_handoff import connect_goal_events, ledgers_by_id
+    from .ledger_handoff import enrich_official_goal_events, attach_ledger_events_to_profiles
 except ImportError:
     from permanent_gate_evidence import normalize_lane, target_lane
     from ledger_handoff import archetype_decision, concession_styles, profile_labels, saved_goalie_zones
     from ledger_handoff import connect_goal_events, ledgers_by_id
+    from ledger_handoff import enrich_official_goal_events, attach_ledger_events_to_profiles
 
 GATES = ("Target selection", "Eligible population", "Shooter archetype", "Handedness",
          "Finishing mechanism", "Deployment", "Defensive interaction", "Shooter-owned creation (non-blocking)",
@@ -352,6 +354,7 @@ def run(ledger, roster, date):
              for i, name in enumerate(GATES)}
     missing = []
     blocking_errors = []
+    ledger_evidence_handoff = {"status": "NOT_RUN"}
 
     def record(gate, **row):
         trace[f"G{gate}"]["records"].append(row)
@@ -392,6 +395,10 @@ def run(ledger, roster, date):
             issue(2, "conflicting credited goal records excluded from evidence", blocking=False, goal_ids=contradictions)
         goal_events = connect_goal_events(goal_events, ledgers_by_id(
             permanent_profiles, ledger.get("scouting_ledger") or {}, as_of))
+        goal_events, ledger_evidence_handoff = enrich_official_goal_events(goal_events, as_of)
+        permanent_profiles = attach_ledger_events_to_profiles(permanent_profiles, goal_events)
+        permanent_goalie_profiles = permanent_profiles.get("goalies", {})
+        permanent_skater_profiles = permanent_profiles.get("skaters", {})
         ids = Counter(eid(g.get("game_id")) for g in games)
         roster_keys = Counter((eid(p.get("game_id")), eid(p.get("team")), eid(p.get("player_id")))
                               for p in roster)
@@ -1111,6 +1118,7 @@ def run(ledger, roster, date):
                        "confirmed": mode == "confirmed" and g.get("confirmed") is True}
                       for g in games],
             "gate_trace": trace, "missing_evidence": missing, "blocking_errors": blocking_errors, "evaluated": contenders,
+            "ledger_evidence_handoff": ledger_evidence_handoff,
             "selection_status": "assembled" if core else "unresolved",
             "certified": bool(core) and not blocking_errors, "certification_scope": "source-backed supplied snapshot; not independently collected", "engine": "unrestricted-g0-g10"}
 
