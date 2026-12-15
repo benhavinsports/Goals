@@ -10,7 +10,9 @@ on:
       - 'data/ledger-dec14-conflict-register.json'
       - 'data/ledger-live-conflict-register-2026-12-15.json'
       - 'scripts/audit_public_ledger.py'
-      - 'scripts/collect_ledger_goal_clips.py'
+      - 'scripts/collect_ledger_goal_clips.py scripts/build_ledger_goal_clip_review_queue.py'
+      - 'scripts/build_ledger_goal_clip_review_queue.py'
+      - 'tests/test_build_ledger_goal_clip_review_queue.py'
       - 'tests/test_player_ledger_clips.py'
       - 'tests/test_collect_ledger_goal_clips.py'
       - '.github/workflows/deploy-pages.yml'
@@ -490,6 +492,7 @@ jobs:
           python -m unittest discover -s tests -p test_player_ledger_edge_status.py -v
           python -m unittest discover -s tests -p test_player_ledger_clips.py -v
           python -m unittest discover -s tests -p test_collect_ledger_goal_clips.py -v
+          python -m unittest discover -s tests -p test_build_ledger_goal_clip_review_queue.py -v
           node --check site/ledger.js
           node --test tests/ledger_categories.test.cjs
       - name: Verify and export full Ledger coverage
@@ -498,6 +501,9 @@ jobs:
           python -m scripts.audit_public_ledger site/data/player-ledger.json \
             site/data/ledger-coverage.json --disputes data/ledger-dec14-conflict-register.json  \
             --live-disputes data/ledger-live-conflict-register-2026-12-15.json
+          python -m scripts.build_ledger_goal_clip_review_queue \\
+            site/data/player-ledger.json site/data/ledger-coverage.json \\
+            .ledger-clip-review-cache/clip-evidence.json site/data/ledger-goal-clip-review.json
           python -m scripts.verify_ledger_ingestion site/data/player-ledger.json site/data/ledger-player-context.json
       - uses: actions/configure-pages@v5
         with:
