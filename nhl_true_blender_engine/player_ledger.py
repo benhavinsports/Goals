@@ -81,8 +81,9 @@ def archived_display_name(row):
     return label.strip() if isinstance(label, str) and label.strip() and any(c.isalpha() for c in label) else None
 
 
-def build(permanent, master, scouting, annotations, official=None):
+def build(permanent, master, scouting, annotations, official=None, context=None):
     official = official or {}
+    context = context or {}
     identities = dict(official.get("players", {}))
     hands = dict(official.get("hands", {}))
     identity_receipts = archived_identity_receipts(official.get("archived_profile_identities", {}))
@@ -141,6 +142,7 @@ def build(permanent, master, scouting, annotations, official=None):
         master_group = master.get(kind, {}) or {}
         master_rows = master_group.get("players", {}) or {}
         scouting_rows = scouting.get(kind, {}) or {}
+        context_rows = (context.get(kind, {}) or {})
         roster_ids = {pid for pid, identity in identities.items()
                       if identity.get("positionCode") and (identity["positionCode"] == "G") == (kind == "goalies")}
         # Keep named, official identity-only records even if they age out of
@@ -154,6 +156,10 @@ def build(permanent, master, scouting, annotations, official=None):
             base = permanent_rows.get(pid, {})
             money = master_rows.get(pid, {})
             scout = scouting_rows.get(pid, {})
+            dated_context = context_rows.get(pid, {}) or {}
+            lineup_observations = dated_context.get("lineup_observations", []) or []
+            deployment_observations = dated_context.get("deployment_observations", []) or []
+            goalie_start_observations = dated_context.get("goalie_start_observations", []) or []
             teams = money.get("teams") or ([base.get("team")] if base.get("team") else [])
             identity = identities.get(pid, {})
             recovery = identity_receipts.get(pid) or {}
@@ -197,11 +203,17 @@ def build(permanent, master, scouting, annotations, official=None):
                 "documented_archetype_events": sum(bool(e.get("shooterArchetype") and e.get("shooterArchetypeSource")) for e in joined_events),
                 "documented_finishing_events": sum(bool(e.get("finishingAction")) for e in joined_events),
                 "documented_net_entry_events": sum(bool(e.get("goalieTarget")) for e in joined_events),
+                "lineup_observations": len(lineup_observations),
+                "deployment_observations": len(deployment_observations),
+                "goalie_start_observations": len(goalie_start_observations),
             }
             cards[pid] = {
                 "active_season_profile": pid in active_ids[kind],
                 "field_coverage": coverage,
                 "joined_goal_events": joined_events,
+                "lineup_observations": lineup_observations,
+                "deployment_observations": deployment_observations,
+                "goalie_start_observations": goalie_start_observations,
                 "player_id": pid,
                 "name": display_name or ("Name not present in source · " + pid),
                 "name_source": name_source,
@@ -251,6 +263,9 @@ def build(permanent, master, scouting, annotations, official=None):
             "scouting_date": scouting.get("date"),
             "scorer_annotations_as_of": annotations.get("as_of"),
             "scorer_annotations_method": annotations.get("method"),
+            "dated_player_context_as_of": context.get("as_of"),
+            "dated_player_context_source_artifacts": context.get("source_artifact_count", 0),
+            "dated_player_context_source_snapshots": context.get("source_snapshot_count", 0),
         },
         "counts": {
             "goalies": len(groups["goalies"]),
@@ -267,6 +282,9 @@ def build(permanent, master, scouting, annotations, official=None):
                 bool(c["permanent"].get("shooting_hand") or c["scouting"].get("hands") or c["official_handedness"])
                 for c in groups["skaters"].values()
             ),
+            "skaters_with_dated_lineup": sum(bool(c["lineup_observations"]) for c in groups["skaters"].values()),
+            "skaters_with_dated_deployment": sum(bool(c["deployment_observations"]) for c in groups["skaters"].values()),
+            "goalies_with_dated_starts": sum(bool(c["goalie_start_observations"]) for c in groups["goalies"].values()),
         },
         "goalies": groups["goalies"],
         "skaters": groups["skaters"],
@@ -281,6 +299,7 @@ def main():
     parser.add_argument("--annotations", default="data/scorer-archetype-annotations-2026-12-13.json")
     parser.add_argument("--goal-clips", default="data/ledger-goal-clip-evidence-2026-27.json")
     parser.add_argument("--identity-receipts", default="data/ledger-official-player-identity-recovery.json")
+    parser.add_argument("--context", default="site/data/ledger-player-context.json")
     parser.add_argument("--season-recaps", action="store_true")
     parser.add_argument("--output", default="site/data/player-ledger.json")
     args = parser.parse_args()
@@ -302,6 +321,7 @@ def main():
         read_json(args.scouting),
         read_json(args.annotations, required=False),
         official,
+        read_json(args.context, required=False),
     )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
