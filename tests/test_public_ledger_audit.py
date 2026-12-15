@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 from scripts.audit_public_ledger import audit
-from nhl_true_blender_engine.player_ledger_official import record_roster_history, finalize_roster_history
+from nhl_true_blender_engine.player_ledger_official import record_roster_history, finalize_roster_history, extract_game_usage
 from nhl_true_blender_engine.player_ledger import archived_identity_receipts, edge_recovery_status
 from nhl_true_blender_engine.player_ledger_conflicts import attach as attach_field_reviews, index as index_field_reviews
 
@@ -124,6 +124,30 @@ class PublicLedgerAuditTest(unittest.TestCase):
         result = audit(self.fixture(), conflict)
         self.assertIn("field_review_official_event_identity_mismatch", {x["problem"] for x in result["failures"]})
         self.assertEqual(result["technical_integrity"], "fail")
+
+    def test_actual_boxscore_usage_does_not_invent_line_assignments(self):
+        game = {"game_id": "2026020001", "date": "2026-10-06", "away_team": "AAA", "home_team": "BBB"}
+        box = {"id": 2026020001, "gameDate": game["date"], "gameState": "OFF",
+               "awayTeam": {"abbrev": "AAA"}, "homeTeam": {"abbrev": "BBB"},
+               "playerByGameStats": {"awayTeam": {"forwards": [{"playerId": 700, "position": "C", "toi": "14:22", "shifts": 18}]},
+                                     "homeTeam": {"goalies": [{"playerId": 801, "position": "G", "starter": True, "toi": "60:00"},
+                                                               {"playerId": 802, "position": "G", "starter": False, "toi": "00:00"}]}}}
+        rows = extract_game_usage(box, game, "2026-10-07T00:00:00Z")
+        self.assertEqual(rows["700"]["shifts"], 18)
+        self.assertNotIn("projected_units", rows["700"])
+        self.assertTrue(rows["801"]["starter"])
+        self.assertFalse(rows["802"]["starter"])
+        self.assertNotIn("starter", rows["700"])
+        with self.assertRaises(ValueError):
+            extract_game_usage(dict(box, id=2026020002), game, "2026-10-07T00:00:00Z")
+        d = self.fixture()
+        d["skaters"]["700"]["official_game_usage"] = [rows["700"]]
+        d["goalies"]["801"]["official_game_usage"] = [rows["801"]]
+        fields = {r["role"]: r["fields"] for r in audit(d)["profile_rows"]}
+        self.assertEqual(fields["goalies"]["goalie_start"]["state"], "source_backed")
+        self.assertEqual(fields["skaters"]["actual_game_usage"]["state"], "source_backed")
+        self.assertEqual(fields["skaters"]["lineup"]["state"], "unverified")
+        self.assertEqual(fields["skaters"]["deployment"]["state"], "unverified")
 
     def test_official_roster_history_tracks_distinct_teams_positions_and_exact_games(self):
         history = {}
