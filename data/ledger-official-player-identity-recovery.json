@@ -656,7 +656,8 @@
       "raw_sha256": "0d55ee909ffb5d41f132e516f149346da94415ba7d9b3c01aad48bbdb135b727",
       "retrieved_at": "2026-12-14T21:31:57.315593+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8482117/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482117/landing",
+      "verifiedDisplayName": "Lukas Reichel"
     },
     {
       "playerId": "8482206",
