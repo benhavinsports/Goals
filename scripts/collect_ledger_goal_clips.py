@@ -129,6 +129,12 @@ def main():
     captions = {}
     reviewed = 0
     observations = []
+    existing_by_event = {}
+    for card in ledger["skaters"].values():
+        for event in card.get("joined_goal_events", []) or []:
+            key = tuple(str(event.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId"))
+            existing_by_event[key] = event
+    current_by_event = {key: dict(value) for key, value in existing_by_event.items()}
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         for goal, caption in zip(available, pool.map(fetch, available)):
             key = tuple(str(goal.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId"))
@@ -138,16 +144,23 @@ def main():
                 row = annotation(goal, *caption)
                 if row:
                     observations.append(row)
-
-    by_event = {}
-    for row in observations:
-        key = tuple(str(row.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId"))
-        by_event[key] = row
+                    current = current_by_event.setdefault(key, {})
+                    for field in FIELDS:
+                        if not row.get(field):
+                            continue
+                        source_key = FIELD_SOURCES[field]
+                        receipt = row.get(source_key) or row.get("source")
+                        if not current.get(field):
+                            current[field] = row[field]
+                            if receipt:
+                                current[source_key] = receipt
+                        elif current.get(field) == row[field] and not current.get(source_key) and receipt:
+                            current[source_key] = receipt
 
     review_queue = []
     for goal in goals:
         key = tuple(str(goal.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId"))
-        record = review_record(goal, captions.get(key), by_event.get(key))
+        record = review_record(goal, captions.get(key), current_by_event.get(key))
         if record:
             review_queue.append(record)
 
