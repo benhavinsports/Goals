@@ -48,6 +48,7 @@ class PublicLedgerAuditTest(unittest.TestCase):
             "review": {},
         }
         conflict = {
+            "register_id": "frozen-test", "scope": "frozen",
             "coverage": {"disputes_reviewed": 1, "disputes_remaining": 1},
             "results": [row],
         }
@@ -109,6 +110,7 @@ class PublicLedgerAuditTest(unittest.TestCase):
 
     def test_conflict_review_for_wrong_scorer_id_fails_exact_event_identity_audit(self):
         conflict = {
+            "register_id": "frozen-test", "scope": "frozen",
             "coverage": {"disputes_reviewed": 1, "disputes_remaining": 1},
             "results": [{
                 "event_id": "nhl:game:2026020045:event:112",
