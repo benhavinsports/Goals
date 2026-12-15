@@ -182,6 +182,19 @@
     }
     return details;
   }
+  function edgeRecoveryDetails(status) {
+    const details = el("details", "data-details");
+    append(details, el("summary", "", "NHL EDGE collection status · " + (status.status || "NOT RECORDED").replaceAll("_", " ")));
+    if (status.source) sourceLink(details, status.source, "NHL EDGE profile endpoint");
+    if (status.verification_source) sourceLink(details, status.verification_source, "Official NHL game-log verification");
+    if (status.reason) append(details, el("p", "empty", status.reason));
+    if (status.status === "UNAVAILABLE_PENDING_VERIFICATION") {
+      append(details, el("p", "empty", "No goal-origin zones have been inferred. This player remains unresolved until the official EDGE profile is available or an official no-tracking status is verified."));
+    } else if (status.status === "NO_CURRENT_SEASON_TRACKING_DATA") {
+      append(details, el("p", "empty", "No current-season NHL EDGE zone profile applies; no prior-season or AHL data has been substituted."));
+    }
+    return details;
+  }
   function moneyPuckRows(profile, situation) {
     const situations = (profile.moneypuck || {}).situations || {};
     const rows = [];
@@ -427,6 +440,7 @@
           detail: "Shots on goal " + number(row.sog) }))));
     }
     append(card, chartGrid);
+    if (!goalie && profile.edge_recovery_status) append(card, edgeRecoveryDetails(profile.edge_recovery_status));
 
     const events = goalie
       ? (permanent.hand_position_concession_events || []).concat(scouting.concessions || [])
@@ -477,6 +491,8 @@
       ...(state.data.goal_clip_coverage ? [["Official goal clip descriptions reviewed", state.data.goal_clip_coverage.descriptions_reviewed]] : []),
       ["Goalies with EDGE zones", counts.goalies_with_edge_profiles ?? c.goalies_with_saved_edge_zone_profiles ?? 0],
       ["Skaters with handedness", counts.skaters_with_handedness ?? c.skaters_with_direct_handedness_evidence ?? 0],
+      ["Skaters with NHL EDGE profiles", counts.skaters_with_edge_profiles || 0],
+      ["Skaters with EDGE lookup unresolved", counts.skaters_with_unavailable_edge_profiles || 0],
       ["Skaters with sourced archetype", counts.skaters - (state.index.skaters.categoryCounts.archetype.get("__none__") || 0)],
       ["Goalies with sourced net entry", counts.goalies - (state.index.goalies.categoryCounts.target.get("__none__") || 0)],
       ["Skaters with dated lineup snapshots", counts.skaters_with_dated_lineup || 0],
@@ -524,7 +540,7 @@
   }
   function start() {
     $("meta").textContent = "Loading the unified permanent player ledger…";
-    fetch("./data/player-ledger.json?v=20261215-dated-context-v1", { cache: "no-store" })
+    fetch("./data/player-ledger.json?v=20261215-edge-status-v1", { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .then((data) => {
         state.index = categories.buildIndex(data);
