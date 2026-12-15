@@ -1,7 +1,10 @@
 from datetime import datetime, timezone
+import json
+from pathlib import Path
 import unittest
 from unrestricted.ledger_handoff import (
     archetype_decision, connect_goal_events, ledgers_by_id, profile_labels, target_archetypes,
+    enrich_official_goal_events,
 )
 
 
@@ -205,3 +208,47 @@ class LedgerHandoff(unittest.TestCase):
         self.assertEqual(g2_by_id["p0"]["edge_profile_status"], "MISSING_PENDING")
         self.assertEqual(out["G3"]["records"][0]["hand_position_bucket"], "L-F")
         self.assertTrue(out["G3"]["records"][0]["advanced"])
+
+
+    def test_official_clip_ledger_evidence_is_joined_by_exact_credited_goal_identity(self):
+        root = Path(__file__).resolve().parents[1]
+        bundle = json.loads((root / "data" / "ledger-goal-clip-evidence-2026-27.json").read_text())
+        annotation = next(row for row in bundle["annotations"] if row.get("finishingAction"))
+        pbp = f"https://api-web.nhle.com/v1/gamecenter/{annotation['gameId']}/play-by-play"
+        event = {
+            "gameId": annotation["gameId"], "eventId": annotation["eventId"],
+            "shooterId": annotation["shooterId"], "goalieId": annotation["goalieId"],
+            "emptyNet": False, "clip": annotation["source"],
+            "source": pbp, "official_source": pbp,
+        }
+        cutoff = datetime.fromisoformat(bundle["observed_at"])
+        joined, coverage = enrich_official_goal_events([event], cutoff, root=root)
+        self.assertEqual(joined[0]["finishingAction"], annotation["finishingAction"])
+        self.assertEqual(joined[0]["ledger_evidence_sources"]["finishingAction"], annotation["source"])
+        self.assertEqual(coverage["clip_event_matches"], 1)
+        self.assertGreater(coverage["clip_fields_applied"], 0)
+
+    def test_reviewed_snapshot_ledger_evidence_is_joined_to_matching_official_pbp(self):
+        root = Path(__file__).resolve().parents[1]
+        bundle = json.loads((root / "data" / "ledger-reviewed-snapshot-evidence-2026-12-14.json").read_text())
+        review, field, receipt = next(
+            (row, field, receipt)
+            for row in bundle["events"]
+            for field, receipt in row["fields"].items()
+            if receipt.get("type") == "official_recap"
+        )
+        pbp = f"https://api-web.nhle.com/v1/gamecenter/{review['gameId']}/play-by-play"
+        event = {
+            "gameId": review["gameId"], "eventId": review["eventId"],
+            "shooterId": review["shooterId"], "goalieId": review["goalieId"],
+            "date": review["date"], "period": review["period"],
+            "timeInPeriod": review["timeInPeriod"],
+            "officialShotType": review["officialShotType"], "emptyNet": False,
+            "source": pbp, "official_source": pbp,
+        }
+        cutoff = datetime.fromisoformat(bundle["snapshot_as_of"])
+        joined, coverage = enrich_official_goal_events([event], cutoff, root=root)
+        self.assertEqual(joined[0][field], receipt["value"])
+        self.assertEqual(joined[0]["ledger_evidence_sources"][field], receipt["source"])
+        self.assertEqual(coverage["snapshot_review_event_matches"], 1)
+        self.assertGreater(coverage["snapshot_review_fields_applied"], 0)
