@@ -38,7 +38,19 @@
         "nhl_recap_claim": "blocker_side",
         "nhl_recap_excerpt": "his wrist shot from the slot beat Askarov over the blocker.",
         "nhl_recap_excerpt_sha256": "1c4d40f8a986c2dd2939d37cbad2da4daa4679396855b623d7633d4549431a1b",
-        "adjudication": "open_source_conflict"
+        "adjudication": "open_source_conflict",
+        "caption_sha256": "3bbcade8308f2dbb45960d57371a6464f336d6936665ac7858d9f719c633f17c",
+        "gamecenter_sha256": "c1774ff49b40b511d1a1d6275280088d4c768525fdd9c239648569c192b251b6",
+        "independent_corroboration_of_replay_call": "https://canucksarmy.com/news/instant-reaction-san-jose-sharks-three-unanswered-third-beat-vancouver-canucks-3-2",
+        "indicated_replay_claim": "glove_side",
+        "observed_existing_value": "blocker_side",
+        "recap_sha256": "5d228794a49b4a4103b44223745f89c8c4d12787b48fe97f74156db1942051c4",
+        "replay_caption_range_seconds": [
+          27.02,
+          39.26
+        ],
+        "replay_sha256": "e396390b8c45938273623b3be19780ab7b3383ec15aba94f3522663aa4362c92",
+        "exact_event_recheck_note": "The official recap says blocker. The official replay call identifies the right catching glove, and the official NHL player record says Askarov catches right. Both claims concern this same wrist shot; retain the prior card value as disputed, not as an independently verified pocket."
       }
     },
     {
@@ -53,7 +65,8 @@
           "https://www.reuters.com/sports/nhl/canadiens-jump-bruins-early-extend-point-streak-12--flm-2026-11-13/"
         ],
         "glove_side": [
-          "https://www.nhl.com/bruins/news/montreal-canadiens-boston-bruins-game-recap-november-12-2026-x2067"
+          "https://www.nhl.com/bruins/news/montreal-canadiens-boston-bruins-game-recap-november-12-2026-x2067",
+          "https://www.nhl.com/news/montreal-canadiens-boston-bruins-game-recap-november-12-2026"
         ]
       },
       "note": "The exact event-linked replay review and Reuters describe blocker side; the NHL.com Bruins recap says the shot went past Swayman's glove. Preserve both claims and do not force a winner.",
@@ -67,7 +80,19 @@
         "nhl_recap_claim": "glove_side",
         "nhl_recap_excerpt": "fired a wrist shot past Swayman's glove.",
         "nhl_recap_excerpt_sha256": "0226c91f2df777a41deaae8969adc838cfd3e14c2fbd18a681b9bfed830898ed",
-        "adjudication": "open_source_conflict"
+        "adjudication": "open_source_conflict",
+        "caption_sha256": "ad990c06bda3cf1b9a67023dd9039c5f85715888c258adc5a89376f941fe9453",
+        "gamecenter_sha256": "a763829f6d593dcd9134e84ee0b409bbb5a1849cd9638c3be95f69a57cde6f89",
+        "independent_corroboration_of_replay_call": "https://www.reuters.com/sports/nhl/canadiens-jump-bruins-early-extend-point-streak-12-2026-11-13/",
+        "indicated_replay_claim": "blocker_side",
+        "observed_existing_value": "glove_side",
+        "recap_sha256": "63b4d87dc434968739af4395347a1f200613560d738eef061268144dfe9de509",
+        "replay_caption_range_seconds": [
+          41.58,
+          45.48
+        ],
+        "replay_sha256": "814d942c469573dfbaad1ae26a0f8f61a03ce0fffb58a89cd552e8c86d59407b",
+        "exact_event_recheck_note": "The official recap says glove; the official replay call says over the blocker. Both claims concern the 08:14 breakaway immediately before Swayman was replaced. Retain the prior card value as disputed, not as an independently verified pocket."
       }
     }
   ]
