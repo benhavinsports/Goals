@@ -15654,6 +15654,15 @@
           "source_sha256": "f140d3e5b67af190244d30e34a8c62c2738c26de3aa292461dcc16842caddc60",
           "excerpt_sha256": "eada74f553a4a7867c6ab6c65ad84753bdace2cce360a9463419c89511946599",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/anaheim-ducks-edmonton-oilers-game-recap-november-5-2026",
+          "type": "official_recap",
+          "source_sha256": "4757bf6c1d1c1e4036039fed08e2200b6df694f0125cb49e3c11414f86100024",
+          "recap_paragraph_sha256": "eada74f553a4a7867c6ab6c65ad84753bdace2cce360a9463419c89511946599",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "The second Mintyukov goal (6:15), not his earlier 3:37 goal, is the close-range put-back of Caulfield’s shot."
         }
       }
     },
@@ -16335,6 +16344,15 @@
           "source_sha256": "9885c787f701659097237bfd450a132fa1d07be49b99b853081951efe3d80b80",
           "excerpt_sha256": "c331773bdcf8865e2e7e4ebdbc615d1efbea325ec78d131f59f62e8e03755478",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/buffalo-sabres-seattle-kraken-game-recap-december-6-2026",
+          "type": "official_recap",
+          "source_sha256": "ae82d0bbbc57246a4787f8ca83de38f6b87e0a8633fd69910ea644c78166d059",
+          "recap_paragraph_sha256": "c331773bdcf8865e2e7e4ebdbc615d1efbea325ec78d131f59f62e8e03755478",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Montour recovers and directly finishes the loose rebound after Wood’s blocked shot."
         }
       }
     },
@@ -16406,6 +16424,15 @@
           "source_sha256": "693a09d1bb091b9f6ae86dc11902d4e98185ed95c76a5679ce62d9eab3071d88",
           "excerpt_sha256": "0c265bbabaec8d3d25a822373d074fdb74af0526dda6388dd577a6e4eda2724c",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "shooterArchetype": {
+          "value": "point_shooter_through_traffic",
+          "source": "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
+          "type": "official_recap",
+          "source_sha256": "bfbc289bab75d3f1b7788fb40d913ec966d44b6975273a861972013ca68448e5",
+          "recap_paragraph_sha256": "0c265bbabaec8d3d25a822373d074fdb74af0526dda6388dd577a6e4eda2724c",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Gilbert owns the shot from the blue line through traffic; this observation does not settle the separate disputed finish label."
         }
       }
     },
@@ -16909,6 +16936,15 @@
           "source_sha256": "03e47fa6b43e6d6fac6eb9ce78a1f73959e819b5b602e1f729917e03de9a6c36",
           "excerpt_sha256": "1f86d56053de718b7fbea46c7065cda0a8a7dadc3c8da80fb1bbfe9586439a0e",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/carolina-hurricanes-nashville-predators-game-recap-november-3-2026",
+          "type": "official_recap",
+          "source_sha256": "6c533de6e39abc6714e0ecd11e5e0f1ef01e2fbf9ddf876b3ae59d1137d0b10a",
+          "recap_paragraph_sha256": "1f86d56053de718b7fbea46c7065cda0a8a7dadc3c8da80fb1bbfe9586439a0e",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Blake takes his own blocked shot’s rebound and backhands it in himself."
         }
       }
     },
@@ -19129,6 +19165,15 @@
           "excerpt_sha256": "411c4219cb87762018bf06ef60d4ea115e0f665fd89bfac232ac0172b04d88c2",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "slap"
+        },
+        "shooterArchetype": {
+          "value": "point_shooter_through_traffic",
+          "source": "https://www.nhl.com/news/edmonton-oilers-san-jose-sharks-game-recap-october-10-2026",
+          "type": "official_recap",
+          "source_sha256": "d26d5510d606107424b3009e745674c9b76aae31f94d0994f7ad77326d279504",
+          "recap_paragraph_sha256": "411c4219cb87762018bf06ef60d4ea115e0f665fd89bfac232ac0172b04d88c2",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Ekholm takes the point pass and scores through the screen in front of Askarov."
         }
       }
     },
@@ -19570,6 +19615,15 @@
           "source_sha256": "913158b115f6c7f94a9c5fbdc4b8eace8181085141559069bdad7c6ee5618929",
           "excerpt_sha256": "421ed49c8ee99f46974c10c6d739319bbcd6b0583dfb1ab9e400458493c04ac5",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/los-angeles-kings-new-york-islanders-game-recap-october-22-2026",
+          "type": "official_recap",
+          "source_sha256": "8997d16e40dfabdb1f7ad326e67290bc4b20c150172c9fdc4cf8704a3598cf1b",
+          "recap_paragraph_sha256": "421ed49c8ee99f46974c10c6d739319bbcd6b0583dfb1ab9e400458493c04ac5",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Panarin finishes the immediate return of his own blocked shot near the crease."
         }
       }
     },
@@ -20346,6 +20400,15 @@
           "receipt_kind": "official_exact_event_recap_paragraph",
           "disposition": "wrong_event",
           "observation": "Kantserov put in the rebound after Lankinen initially stopped Patrick Kane’s one-timer."
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/chicago-blackhawks-vancouver-canucks-game-recap-november-22-2026",
+          "type": "official_recap",
+          "source_sha256": "e219ae551b32bf947a29a693fd4ad86c079d3ca20e550baaca92b7dc9c91750a",
+          "recap_paragraph_sha256": "a25b08fe3506830ae60c5081a0edc630d62edca8d762f7f4b67b6f271e42d21e",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Kantserov puts the immediate rebound of Kane’s saved shot in."
         }
       }
     },
@@ -21875,6 +21938,15 @@
           "receipt_kind": "official_exact_event_recap_paragraph",
           "disposition": "wrong_event",
           "observation": "Marner jammed in the rebound from his own initial one-timer; the first attempt was not the credited finish."
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+          "type": "official_recap",
+          "source_sha256": "96d7c9ed6ca8722c9b64c6004e413683bd7524a7c2c62ef694f51aa0c9d380ce",
+          "recap_paragraph_sha256": "b13846057d6430f3860dd23f756f50b240067a498214f03073680d0fc18f8133",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Marner jams home the immediate rebound from his own one-timer."
         }
       }
     },
@@ -23981,6 +24053,15 @@
           "value": "deflection",
           "disposition": "wrong_event",
           "observation": "Lundkvist deflected Danault’s earlier attempt; Caufield scored on a distinct rebound snap shot."
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/montreal-canadiens-dallas-stars-game-recap-october-29-2026",
+          "type": "official_recap",
+          "source_sha256": "620f0180bcc06bccfacc4f0f31e6a85dca4ebc7c76cd4ccdf4f96464c33df2c7",
+          "recap_paragraph_sha256": "1444ca7336bdbbc98c3547ed52dfed10827f9d0abc040bbe46358c269b82d052",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Caufield owns the scoring snap release off the loose rebound, not the initial Danault shot."
         }
       }
     },
@@ -24046,6 +24127,15 @@
           "value": "deflection",
           "disposition": "wrong_event",
           "observation": "Peterka’s initial redirection hit the post; his subsequent rebound poke was the credited finish."
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/nashville-predators-boston-bruins-game-recap-october-22-2026",
+          "type": "official_recap",
+          "source_sha256": "3ae9bd78557a640a575f6199190ea6dc80a4c5702aad1a2c3566be4e63e33101",
+          "recap_paragraph_sha256": "bdfe07ffd7f82cb413e7d2194a342fa80d295541c1f76f01ef6288cbd9c425a3",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Peterka pokes in the rebound of his own redirect off the post. The earlier redirect is not the scoring touch."
         }
       }
     },
@@ -24149,6 +24239,15 @@
           "excerpt_sha256": "6c69764598dd59771ed7fe501a71200d05fba5faaea2e5f5157891a122e7d0e6",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "deflection"
+        },
+        "shooterArchetype": {
+          "value": "net_front_redirector",
+          "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+          "type": "official_recap",
+          "source_sha256": "7b54ddaeb7f1c6054b8acd2aced6b259308dbfabfda9d4b810723b35e55c7311",
+          "recap_paragraph_sha256": "6c69764598dd59771ed7fe501a71200d05fba5faaea2e5f5157891a122e7d0e6",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Hughes redirects the puck with his skate just outside the crease; not the initial Hameenaho shot."
         }
       }
     },
@@ -24861,6 +24960,15 @@
           "excerpt_sha256": "b818201d2c56ce03d3ed66942179ad6a314d2b3757359eced864d8211fc50b39",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "backhand"
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/anaheim-ducks-calgary-flames-game-recap-november-6-2026",
+          "type": "official_recap",
+          "source_sha256": "ce2c46aff5a9e7ad81eea10ee46fb07614f709b031d51ebc7d6dcc80a3c67ffe",
+          "recap_paragraph_sha256": "b818201d2c56ce03d3ed66942179ad6a314d2b3757359eced864d8211fc50b39",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Strömgren picks up the rebound in front and takes the credited backhand himself."
         }
       }
     },
@@ -24993,6 +25101,15 @@
           "excerpt_sha256": "7b833a454e156e2a149a17b3ad28bce2f8db371c2bfe2add6c2704b3bd57772c",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "backhand"
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/carolina-hurricanes-new-york-islanders-game-recap-november-5-2026",
+          "type": "official_recap",
+          "source_sha256": "403539b910bfc36115ae78323e702694cd4035378c877a0d663c97f44d099e3f",
+          "recap_paragraph_sha256": "7b833a454e156e2a149a17b3ad28bce2f8db371c2bfe2add6c2704b3bd57772c",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Carrier shovels the live rebound in from the crease edge after Varlamov saves Svechnikov’s shot."
         }
       }
     },
@@ -25144,6 +25261,15 @@
           "excerpt_sha256": "6a7d1ddfefb83f97583b6db2f582b68ea6f7e01d962c512544aab0e92a35fb3d",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "backhand"
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026",
+          "type": "official_recap",
+          "source_sha256": "d927f24316befd0e5c9667ea8586613ac598a7df2c9fec9d99b10a5e2901f05d",
+          "recap_paragraph_sha256": "6a7d1ddfefb83f97583b6db2f582b68ea6f7e01d962c512544aab0e92a35fb3d",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Joseph plays the direct rebound of Formenton’s initial shot and backhands it in."
         }
       }
     },
@@ -25186,6 +25312,15 @@
           "excerpt_sha256": "05d79c60c7648555fa64f27f56eaa564b4c61421e310a00dc85637c33f0f1864",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "slap"
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/edmonton-oilers-tampa-bay-lightning-game-recap-november-19-2026",
+          "type": "official_recap",
+          "source_sha256": "44efb975ad4a90694287c8040802d3536db57afeb8becd22748d4fba18708811",
+          "recap_paragraph_sha256": "05d79c60c7648555fa64f27f56eaa564b4c61421e310a00dc85637c33f0f1864",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Mikheyev finishes the live puck that bounced to him directly after Levi’s save on Cernak."
         }
       }
     },
@@ -25535,6 +25670,15 @@
           "excerpt_sha256": "78138b9647238d51aead3cabd5b59228a8b75888b522ac6601359aeca9914b49",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "backhand"
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/ottawa-senators-buffalo-sabres-game-recap-november-4-2026",
+          "type": "official_recap",
+          "source_sha256": "f768484ab9bddf1713d3f0020cdbf55c62992ed4deec3345aa42eaa7c45287ad",
+          "recap_paragraph_sha256": "78138b9647238d51aead3cabd5b59228a8b75888b522ac6601359aeca9914b49",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Pinto finishes the saved Tomasino shot’s immediate rebound in front."
         }
       }
     },
@@ -25623,6 +25767,15 @@
           "excerpt_sha256": "0f189481b4c3dc0acfb96b8d3ffe02d89cfaceffc084389a69905e66accee953",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "backhand"
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/philadelphia-flyers-buffalo-sabres-game-recap-october-21-2026",
+          "type": "official_recap",
+          "source_sha256": "a04c848cc1acf99b5526f596df03fdf1ae7ab3fd8d2b2308f7683eaca3c44c64",
+          "recap_paragraph_sha256": "0f189481b4c3dc0acfb96b8d3ffe02d89cfaceffc084389a69905e66accee953",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Knuble immediately backhands the rebound of Bonk’s shot from in front."
         }
       }
     },
@@ -25738,6 +25891,15 @@
           "excerpt_sha256": "06f43ad8e9d7e07d27033ad9710e1251bdc65537f3419473f648bab7d9e975a3",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "backhand"
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/seattle-kraken-san-jose-sharks-game-recap-december-8-2026",
+          "type": "official_recap",
+          "source_sha256": "05b7418e1ad391cab03dc03c2a039a506a2b9fe67e978d83f8cf04b48ce67bed",
+          "recap_paragraph_sha256": "06f43ad8e9d7e07d27033ad9710e1251bdc65537f3419473f648bab7d9e975a3",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Melanson tips in the loose rebound after Askarov stopped McMann’s breakaway."
         }
       }
     },
@@ -25861,6 +26023,15 @@
           "excerpt_sha256": "42937dde612c6fde92fca7ff763c9a60d93f5471c26ac9147cfd5fd13cfbec8b",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "glove_side"
+        },
+        "shooterArchetype": {
+          "value": "puck_carrying_middle_lane_finisher",
+          "source": "https://www.nhl.com/news/toronto-maple-leafs-vancouver-canucks-game-recap-october-31-2026",
+          "type": "official_recap",
+          "source_sha256": "f4465f75b15a5b2ee23c8f461d02b811f751425da016bfffebad946ea6d8645d",
+          "recap_paragraph_sha256": "42937dde612c6fde92fca7ff763c9a60d93f5471c26ac9147cfd5fd13cfbec8b",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Nylander carries the breakaway across the crease and scores with his own backhand."
         }
       }
     },
@@ -26110,6 +26281,15 @@
           "value": "backhand",
           "disposition": "wrong_event",
           "observation": "Connor’s backhand was the original attempt; Scheifele finished with a separate one-handed flick."
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/vancouver-canucks-winnipeg-jets-game-recap-november-5-2026",
+          "type": "official_recap",
+          "source_sha256": "b62b70d8a5492a80ce514a9d7ee10bd672c90ae5da31bb58c0f39f77969a8e61",
+          "recap_paragraph_sha256": "85c6dfb20b73d51d19fc7c170480171318a3dae5c71e300ac62c250760a4ecb7",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Scheifele scores on a one-handed finish after Connor’s attempt produces the loose rebound."
         }
       }
     },
@@ -27792,6 +27972,15 @@
           "excerpt_sha256": "d66d3f3cc322a814579d77b03f7d7924f6e269728ca20d8a79b5c6565fada5ac",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "shooterArchetype": {
+          "value": "point_shooter_through_traffic",
+          "source": "https://www.nhl.com/news/new-jersey-devils-st-louis-blues-game-recap-november-21-2026",
+          "type": "official_recap",
+          "source_sha256": "2375b9992bb10f326251667d3c9c0a7305b1653136ce4271d362f963bed7e632",
+          "recap_paragraph_sha256": "d66d3f3cc322a814579d77b03f7d7924f6e269728ca20d8a79b5c6565fada5ac",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Carlo owns the shot through traffic from the right point on the confirmed goal."
         }
       }
     },
@@ -28167,6 +28356,15 @@
           "excerpt_sha256": "3840e3bbdd48fd4c441d94c6b1b95a1e933517976d0b0cf37bd7452be5aaebec",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/philadelphia-flyers-minnesota-wild-game-recap-december-5-2026",
+          "type": "official_recap",
+          "source_sha256": "9a637d450b5ede897cc2e3ff5da06a37cf59a18277d7ae3931bc758a19a1702d",
+          "recap_paragraph_sha256": "3840e3bbdd48fd4c441d94c6b1b95a1e933517976d0b0cf37bd7452be5aaebec",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Brink finishes Kiersted’s immediate rebound from in front with his own release."
         }
       }
     },
@@ -29571,6 +29769,15 @@
           "value": "snap",
           "disposition": "wrong_event",
           "observation": "Draisaitl’s snap shot was the initial attempt. His separate rebound touch was credited as the goal."
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/washington-capitals-edmonton-oilers-game-recap-december-3-2026",
+          "type": "official_recap",
+          "source_sha256": "5871bcf7e232faf75ff0b82def41166f3c4a097c60559b098226cc0ca70eb35b",
+          "recap_paragraph_sha256": "3271d246be3934bafa7c209762ecdd753c38ef41912c01ef00e39ab94b17a95a",
+          "receipt_kind": "official_exact_event_recap_archetype",
+          "observation": "Draisaitl finishes his own shot’s immediate rebound; that shot through traffic is distinct from the credited finish."
         }
       }
     },
