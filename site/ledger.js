@@ -133,6 +133,55 @@
     }
     return details;
   }
+  function contextDetails(title, rows, kind) {
+    const details = el("details", "data-details");
+    append(details, el("summary", "", title + " · " + (rows || []).length));
+    if (!rows || !rows.length) {
+      append(details, el("p", "empty", "No dated observations are saved for this player."));
+      return details;
+    }
+    const fields = {
+      lineup: ["team", "projected_units", "projected_unit", "goalie", "availability", "mode", "confirmed", "shoots"],
+      deployment: ["team", "unit", "role", "role_projection_method", "role_evidence_goal", "not_current_role_confirmation", "mode", "confirmed"],
+      goalie_start: ["team", "opponent", "home_away", "goalie_status", "mode", "confirmed", "game_mode", "game_confirmed", "start_utc"]
+    }[kind] || [];
+    for (const row of rows) {
+      const item = el("article", "event-item");
+      const date = row.date || row.snapshot_date || "Date not recorded";
+      const game = row.game_id || "—";
+      let status = row.confirmed ? "CONFIRMED" : (row.mode || "UNVERIFIED").toUpperCase();
+      if (kind === "deployment" && row.not_current_role_confirmation) {
+        status = "PROJECTED ROLE · NOT CURRENT ROLE CONFIRMATION";
+      } else if (kind === "goalie_start" && row.goalie_status) {
+        status = row.goalie_status + (row.confirmed ? "" : " · NOT CONFIRMED");
+      } else if (row.mode === "projected" && row.confirmed !== true) {
+        status = "PROJECTED · NOT CONFIRMED";
+      }
+      append(item, el("strong", "event-date", date + " · Game " + game + " · " + status));
+      keyValueGrid(item, fields.filter((key) => row[key] !== undefined).map((key) => [key, row[key]]));
+      for (const [key, label] of [
+        ["source", "Roster/deployment source"],
+        ["unit_source", "Line-unit source"],
+        ["identity_source", "Official roster identity"],
+        ["lineup_source", "Goalie/lineup source"],
+        ["role_evidence_source", "Historical role evidence"]
+      ]) {
+        if (row[key]) sourceLink(item, row[key], label);
+      }
+      const unitSources = row.unit_source_by_unit || {};
+      for (const [unit, url] of Object.entries(unitSources)) {
+        if (url) sourceLink(item, url, unit + " source");
+      }
+      if (kind === "deployment" && row.not_current_role_confirmation) {
+        append(item, el("p", "empty", "Historical credited-goal evidence joined to a projected line unit. This is not confirmation of the player's current role."));
+      }
+      if (kind === "lineup" && row.mode === "projected" && row.confirmed !== true) {
+        append(item, el("p", "empty", "Projected roster/line assignment only; verify the dated status before treating it as confirmed."));
+      }
+      append(details, item);
+    }
+    return details;
+  }
   function moneyPuckRows(profile, situation) {
     const situations = (profile.moneypuck || {}).situations || {};
     const rows = [];
@@ -188,7 +237,9 @@
       scouting: profile.scouting, scorer_archetype_annotations: profile.scorer_archetype_annotations,
       scorer_annotations_against: profile.scorer_annotations_against, official_handedness: profile.official_handedness,
       official_goal_events: profile.official_goal_events, official_event_summary: profile.official_event_summary,
-      joined_goal_events: profile.joined_goal_events, field_coverage: profile.field_coverage
+      joined_goal_events: profile.joined_goal_events, lineup_observations: profile.lineup_observations,
+      deployment_observations: profile.deployment_observations, goalie_start_observations: profile.goalie_start_observations,
+      field_coverage: profile.field_coverage
     }, null, 2));
     append(details, pre);
     return details;
@@ -397,6 +448,15 @@
     if (!goalie && (profile.scorer_archetype_annotations || []).length) {
       append(card, eventDetails("New dated scorer-archetype annotations", profile.scorer_archetype_annotations, "skater"));
     }
+    if (!goalie && (profile.lineup_observations || []).length) {
+      append(card, contextDetails("Dated roster and projected line assignments", profile.lineup_observations, "lineup"));
+    }
+    if (!goalie && (profile.deployment_observations || []).length) {
+      append(card, contextDetails("Dated projected deployment and role evidence", profile.deployment_observations, "deployment"));
+    }
+    if (goalie && (profile.goalie_start_observations || []).length) {
+      append(card, contextDetails("Dated goalie start observations", profile.goalie_start_observations, "goalie_start"));
+    }
     append(card, sourcePanel(profile));
     const moneyRows = rawMoneyRows(profile, kind);
     if (moneyRows) append(card, moneyRows);
@@ -418,7 +478,10 @@
       ["Goalies with EDGE zones", counts.goalies_with_edge_profiles ?? c.goalies_with_saved_edge_zone_profiles ?? 0],
       ["Skaters with handedness", counts.skaters_with_handedness ?? c.skaters_with_direct_handedness_evidence ?? 0],
       ["Skaters with sourced archetype", counts.skaters - (state.index.skaters.categoryCounts.archetype.get("__none__") || 0)],
-      ["Goalies with sourced net entry", counts.goalies - (state.index.goalies.categoryCounts.target.get("__none__") || 0)]
+      ["Goalies with sourced net entry", counts.goalies - (state.index.goalies.categoryCounts.target.get("__none__") || 0)],
+      ["Skaters with dated lineup snapshots", counts.skaters_with_dated_lineup || 0],
+      ["Skaters with dated deployment snapshots", counts.skaters_with_dated_deployment || 0],
+      ["Goalies with dated start snapshots", counts.goalies_with_dated_starts || 0]
     ];
     for (const [label, value] of items) append(root, stat(label, number(value)));
   }
@@ -461,14 +524,14 @@
   }
   function start() {
     $("meta").textContent = "Loading the unified permanent player ledger…";
-    fetch("./data/player-ledger.json?v=20261214-clips-v3", { cache: "no-store" })
+    fetch("./data/player-ledger.json?v=20261215-dated-context-v1", { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .then((data) => {
         state.index = categories.buildIndex(data);
         state.data = data;
         loadDimensions();
         $("meta").textContent = "Single player-ID lookup · updated " + (data.as_of || data.generated_at || "date unavailable") +
-          " · MoneyPuck, permanent profiles, verified event evidence, NHL EDGE, and handedness receipts.";
+          " · MoneyPuck, permanent profiles, verified event evidence, NHL EDGE, handedness, and dated roster/deployment receipts.";
         renderCoverage();
         render();
       })

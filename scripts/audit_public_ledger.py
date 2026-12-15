@@ -36,6 +36,16 @@ def named_field(value, source=None, observed_at=None):
         "observed_at": observed_at,
     }
 
+def applicable_field(value, source=None, observed_at=None, applicable=True):
+    result = named_field(value, source, observed_at)
+    if not applicable and not value:
+        result.update(state="not_applicable", value=None, source=None, observed_at=None)
+    return result
+
+
+def latest_observation(rows):
+    return max(rows or [], key=lambda row: str(row.get("published_at") or row.get("snapshot_as_of") or ""), default={})
+
 
 def audit(snapshot, disputes=None):
     generated = snapshot["generated_at"]
@@ -120,24 +130,28 @@ def audit(snapshot, disputes=None):
             ids = sorted({ident(r) for r in card.get("official_goal_events", [])})
             counts = {f: dict(Counter(provenance[k][f]["state"] for k in ids if k in provenance)) for f in FIELDS}
             s = snapshot["source_inventory"]
+            active = card.get("active_season_profile") is True
+            lineup_rows = card.get("lineup_observations") or []
+            deployment_rows = card.get("deployment_observations") or []
+            goalie_start_rows = card.get("goalie_start_observations") or []
+            lineup_latest = latest_observation(lineup_rows)
+            deployment_latest = latest_observation(deployment_rows)
+            goalie_start_latest = latest_observation(goalie_start_rows)
             fields = {
                 "identity": named_field(card.get("name"), card.get("name_source"), s.get("permanent_profiles_as_of") if card.get("name_source") == "permanent_profile" else None),
                 "position": named_field(card.get("position"), profile_identity.get("source") if profile_identity.get("positionCode") == card.get("position") else card.get("name_source"), profile_identity.get("retrieved_at")),
-                "current_team": named_field(card.get("team"), card.get("name_source")),
-                "season_teams": named_field(card.get("teams"), "published profile team list"),
+                "current_team": applicable_field(card.get("team"), card.get("name_source"), applicable=(active or bool(card.get("team")))),
+                "season_teams": applicable_field(card.get("teams"), "published profile team list", applicable=(active or bool(card.get("teams")))),
                 "team_history": named_field(scout.get("team_history") or permanent.get("team_history")),
                 "shoots_or_catches": named_field(hand.get("hand"), hand.get("source"), profile_identity.get("retrieved_at") if hand.get("source") == profile_identity.get("source") else None),
-                "edge_zones": named_field(len(edge.get("areas") or {}), edge.get("source"), edge.get("observed_at") or edge.get("published_at") or edge.get("date")),
-                "moneypuck_splits": named_field(len((card.get("moneypuck") or {}).get("situations", {})), s.get("moneypuck_source"), s.get("moneypuck_observed_at")),
-                "lineup": named_field(scout.get("lineup") or scout.get("goalie_start"), s.get("scouting_as_of")),
-                "deployment": named_field(scout.get("deployment") or scout.get("usage"), s.get("scouting_as_of")),
+                "edge_zones": applicable_field(len(edge.get("areas") or {}), edge.get("source"), edge.get("observed_at") or edge.get("published_at") or edge.get("date"), applicable=active),
+                "moneypuck_splits": applicable_field(len((card.get("moneypuck") or {}).get("situations", {})), s.get("moneypuck_source"), s.get("moneypuck_observed_at"), applicable=active),
+                "lineup": applicable_field(len(lineup_rows), lineup_latest.get("source"), lineup_latest.get("published_at"), applicable=active),
+                "deployment": applicable_field(len(deployment_rows), deployment_latest.get("source"), deployment_latest.get("published_at"), applicable=active),
+                "goalie_start": applicable_field(len(goalie_start_rows), goalie_start_latest.get("source") or goalie_start_latest.get("lineup_source"), goalie_start_latest.get("published_at"), applicable=(kind == "goalies" and active)),
                 "aliases": named_field(scout.get("aliases") or permanent.get("aliases")),
                 "position_history": named_field(scout.get("position_history") or permanent.get("position_history")),
             }
-            for field in ("lineup", "deployment"):
-                if fields[field]["value"] and fields[field]["source"]:
-                    fields[field]["observed_at"] = fields[field]["source"]
-                    fields[field]["source"] = "published_scouting_snapshot"
             roles.append({"role": kind, "player_id": pid, "name": card.get("name"),
                           "active_season_profile": card.get("active_season_profile") is True,
                           "fields": fields, "credited_goal_sample": len(ids), "event_field_states": counts})
