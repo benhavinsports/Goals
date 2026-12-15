@@ -28,7 +28,7 @@ except ImportError:
     from ledger_handoff import enrich_official_goal_events, attach_ledger_events_to_profiles
 
 GATES = ("Target selection", "Eligible population", "Shooter archetype", "Handedness",
-         "Finishing mechanism", "Deployment", "Defensive interaction", "Shooter-owned creation (non-blocking)",
+         "Finishing mechanism", "Deployment", "Defensive interaction", "Puck creation",
          "Finishing ownership", "Collective resolution", "Core assembly")
 
 
@@ -133,29 +133,182 @@ def signature(goal):
     return (action, route_value(goal, "goalieTarget"))
 
 
+def _assist_pair(goal):
+    raw = goal.get("assistIds")
+    listed = [eid(value) for value in raw if eid(value)] if isinstance(raw, list) else []
+    first = eid(goal.get("assist1PlayerId")) or (listed[0] if listed else "")
+    second = eid(goal.get("assist2PlayerId")) or (listed[1] if len(listed) > 1 else "")
+    if second == first:
+        second = ""
+    return tuple(value for value in (first, second) if value)
+
+
+def _goal_identity_payload(goal):
+    return {k: v for k, v in goal.items() if k not in {
+        "assist1PlayerId", "assist2PlayerId", "assistIds", "creatorIds",
+        "assistEvidenceStatus", "assistEvidenceSource", "assistEvidencePublishedAt",
+        "assistConflictPairs",
+    }}
+
+
+def _assist_evidence(goal, as_of):
+    pair = _assist_pair(goal)
+    if not pair:
+        return {"status": "UNKNOWN", "assist_ids": []}
+    source = goal.get("official_source") or goal.get("source")
+    published = goal.get("observed_at") or goal.get("published_at")
+    official_pbp = (
+        isinstance(source, str)
+        and (source.startswith("https://api-web.nhle.com/v1/gamecenter/")
+             or source.startswith("https://api.nhle.com/v1/gamecenter/"))
+        and source.endswith("/play-by-play")
+    )
+    proof = {"source": source, "published_at": published}
+    if not official_pbp or not receipt(proof, as_of):
+        return {"status": "PENDING", "assist_ids": list(pair)}
+    return {
+        "status": "SUPPORTED",
+        "assist_ids": list(pair),
+        "source": source,
+        "published_at": published,
+    }
+
+
 def valid_goals(ledger, as_of, date):
-    """Credit and timestamps are validated independently of role projections."""
+    """Validate credited finishes while preserving the separately sourced assist chain.
+
+    Changes to credited helpers do not contradict the scorer/goalie finish. If
+    duplicate PBP observations disagree about the assist chain, retain the goal
+    and mark only its creation evidence pending.
+    """
     valid = {}
     contradictory = set()
     for raw_goal in ledger.get("historicalOfficialPbpEvents", []):
-        # A feed correction to a helper's credit is not a conflicting finish.
-        goal = {k: v for k, v in raw_goal.items() if k not in {
-            "assist1PlayerId", "assist2PlayerId", "assistIds", "creatorIds",
-        }}
+        goal = _goal_identity_payload(raw_goal)
         key = (eid(goal.get("gameId")), eid(goal.get("eventId")))
         if (goal.get("type") != "goal" or goal.get("credited") is not True
                 or not all(key) or not eid(goal.get("shooterId"))
                 or not isinstance(goal.get("date"), str) or goal["date"] >= date
                 or goal.get("emptyNet") or not receipt(goal, as_of)):
             continue
-        if key in valid and valid[key] != goal:
+
+        assist = _assist_evidence(raw_goal, as_of)
+        if key not in valid:
+            row = dict(goal)
+            row["assist1PlayerId"] = assist["assist_ids"][0] if assist["assist_ids"] else None
+            row["assist2PlayerId"] = assist["assist_ids"][1] if len(assist["assist_ids"]) > 1 else None
+            row["assistIds"] = list(assist["assist_ids"])
+            row["assistEvidenceStatus"] = assist["status"]
+            if assist.get("source"):
+                row["assistEvidenceSource"] = assist["source"]
+                row["assistEvidencePublishedAt"] = assist["published_at"]
+            valid[key] = row
+            continue
+
+        existing = valid[key]
+        if _goal_identity_payload(existing) != goal:
             contradictory.add(key)
-        valid[key] = goal
+            continue
+        if existing.get("assistEvidenceStatus") == "CONFLICT":
+            continue
+
+        old_ids = list(existing.get("assistIds") or [])
+        new_ids = list(assist.get("assist_ids") or [])
+        old_status = existing.get("assistEvidenceStatus")
+        new_status = assist.get("status")
+
+        if old_status == "SUPPORTED" and new_status == "SUPPORTED" and old_ids and new_ids:
+            if old_ids == new_ids:
+                continue
+            if old_ids == new_ids[:len(old_ids)]:
+                chosen = new_ids
+            elif new_ids == old_ids[:len(new_ids)]:
+                continue
+            else:
+                existing["assistEvidenceStatus"] = "CONFLICT"
+                existing["assistIds"] = []
+                existing["assist1PlayerId"] = None
+                existing["assist2PlayerId"] = None
+                existing["assistConflictPairs"] = [old_ids, new_ids]
+                existing.pop("assistEvidenceSource", None)
+                existing.pop("assistEvidencePublishedAt", None)
+                continue
+        elif new_status == "SUPPORTED" and new_ids:
+            chosen = new_ids
+        else:
+            continue
+
+        existing["assistIds"] = list(chosen)
+        existing["assist1PlayerId"] = chosen[0] if chosen else None
+        existing["assist2PlayerId"] = chosen[1] if len(chosen) > 1 else None
+        existing["assistEvidenceStatus"] = "SUPPORTED"
+        existing["assistEvidenceSource"] = assist.get("source")
+        existing["assistEvidencePublishedAt"] = assist.get("published_at")
+
     return [g for key, g in valid.items() if key not in contradictory], sorted(contradictory)
 
 
 def goal_id(goal):
     return (eid(goal.get("gameId")), eid(goal.get("eventId")))
+
+
+def goal_creation_evidence(goal, as_of, scorer_id):
+    """Trace creation on the exact credited goal; historical helpers need not be on today's unit."""
+    if not goal or not all(goal_id(goal)) or not receipt(goal, as_of):
+        return {"status": "UNKNOWN", "kind": "exact_credited_goal_event_unavailable",
+                "goal_event_ids": [list(goal_id(goal))] if goal else [], "setup_player_ids": []}
+
+    assist_status = goal.get("assistEvidenceStatus", "UNKNOWN")
+    if assist_status == "CONFLICT":
+        return {"status": "PENDING", "kind": "credited_assist_conflict",
+                "goal_event_ids": [list(goal_id(goal))], "setup_player_ids": []}
+    if assist_status == "PENDING" and goal.get("assistIds"):
+        return {"status": "PENDING", "kind": "assist_source_receipt_unverified",
+                "goal_event_ids": [list(goal_id(goal))], "setup_player_ids": []}
+
+    assist_ids = [eid(value) for value in goal.get("assistIds", [])
+                  if eid(value) and eid(value) != eid(scorer_id)]
+    if assist_status == "SUPPORTED" and assist_ids:
+        return {
+            "status": "SUPPORTED",
+            "kind": "official_credited_assist_chain",
+            "goal_event_ids": [list(goal_id(goal))],
+            "setup_player_ids": assist_ids,
+            "source": goal.get("assistEvidenceSource"),
+            "published_at": goal.get("assistEvidencePublishedAt"),
+            "current_unit_membership_required": False,
+        }
+
+    self_created = (
+        goal.get("selfCreated") is True
+        or route_value(goal, "delivery") in {"self_created", "self_recovery", "own_rebound"}
+        or route_value(goal, "opportunityOrigin") in {"self_created", "self_recovery", "own_rebound"}
+    )
+    self_source = (goal.get("selfCreatedSource") or goal.get("deliverySource")
+                   or goal.get("annotation_source") or goal.get("source"))
+    self_published = (goal.get("selfCreatedPublishedAt") or goal.get("deliveryPublishedAt")
+                      or goal.get("published_at"))
+    if self_created and receipt({"source": self_source, "published_at": self_published}, as_of):
+        creator_ids = [eid(value) for value in (goal.get("creatorIds") or [])
+                       if eid(value) and eid(value) != eid(scorer_id)]
+        if not creator_ids:
+            creator_ids = [eid(scorer_id)] if eid(scorer_id) else []
+        return {
+            "status": "SUPPORTED",
+            "kind": "documented_self_created_access",
+            "goal_event_ids": [list(goal_id(goal))],
+            "setup_player_ids": creator_ids,
+            "source": self_source,
+            "published_at": self_published,
+            "current_unit_membership_required": False,
+        }
+
+    return {
+        "status": "UNKNOWN",
+        "kind": "credited_goal_has_no_traced_creation_receipt",
+        "goal_event_ids": [list(goal_id(goal))],
+        "setup_player_ids": [],
+    }
 
 
 def scorer_goal_zone_alignment(route):
