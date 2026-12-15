@@ -334,8 +334,14 @@ def concession_styles(profile, ledger, scouting, goalie_id, lane, as_of):
     skaters = ledger.get("skaters") or {}
     saved_skaters = (scouting or {}).get("skaters") or {}
     saved_goalies = (scouting or {}).get("goalies") or {}
+    verified_rows = [
+        row for row in (ledger.get("verified_goal_event_ledger") or [])
+        if str(row.get("goalieId") or row.get("goalie_id") or "") == str(goalie_id)
+        and current(row, as_of)
+    ]
     rows = [*(profile.get("hand_position_concession_events") or []),
-            *((saved_goalies.get(str(goalie_id)) or {}).get("concessions") or [])]
+            *((saved_goalies.get(str(goalie_id)) or {}).get("concessions") or []),
+            *verified_rows]
     annotations = ledger.get("scorer_archetype_annotations") or []
     annotation_index = {}
     for annotation in annotations:
