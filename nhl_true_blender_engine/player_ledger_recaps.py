@@ -16,6 +16,17 @@ RECAP_ALTERNATIVES = {
 # Verified multi-sentence recap descriptions that the strict scorer-prefix
 # extractor cannot safely generalize. Keyed by all four official identities.
 RECAP_REVIEWED = {
+    # Filip Chytil was credited on a cross-ice pass that deflected off
+    # backchecking Jordan Greenway's skate; preserve the credited shooter
+    # while describing the actual finishing mechanism as a deflection.
+    ("2026020377", "152", "8480078", "8482123"): {
+        "date": "2026-11-22", "period": 2, "timeInPeriod": "06:39",
+        "officialShotType": "wrist", "emptyNet": False,
+        "source": "https://www.nhl.com/news/chicago-blackhawks-vancouver-canucks-game-recap-november-22-2026",
+        "source_excerpt": "his cross-ice pass on a 2-on-1 rush bounced in off the skate of a backchecking Greenway.",
+        "source_excerpt_sha256": "32a03deeb699f69434e912b40f8153f8f601616eec7daefa6444b5d2f917ee2a",
+        "finishingAction": "deflection",
+    },
     # Official event-linked clips for Spencer Knight; finish or net entry only.
     ('2026020454', '634', '8474564', '8481519'): {
         "date": '2026-12-03', "period": 2, "timeInPeriod": '09:58',

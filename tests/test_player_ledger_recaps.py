@@ -43,6 +43,31 @@ class PlayerLedgerRecapsTest(unittest.TestCase):
         self.assertNotIn("goalieTarget", result)
 
 
+    def test_chytil_credited_goal_is_tagged_as_greenway_skate_deflection(self):
+        recap = "https://www.nhl.com/news/chicago-blackhawks-vancouver-canucks-game-recap-november-22-2026"
+        excerpt = "his cross-ice pass on a 2-on-1 rush bounced in off the skate of a backchecking Greenway."
+        excerpt_hash = "32a03deeb699f69434e912b40f8153f8f601616eec7daefa6444b5d2f917ee2a"
+        self.assertEqual(hashlib.sha256(excerpt.encode("utf-8")).hexdigest(), excerpt_hash)
+        row = {
+            "gameId": "2026020377", "eventId": 152, "shooterId": "8480078", "goalieId": "8482123",
+            "shooterName": "Filip Chytil", "shooterLastName": "Chytil",
+            "date": "2026-11-22", "period": 2, "timeInPeriod": "06:39",
+            "officialShotType": "wrist", "emptyNet": False,
+            "source": "https://api-web.nhle.com/v1/gamecenter/2026020377/play-by-play",
+            "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020377/play-by-play",
+            "clip": "https://nhl.com/video/chi-van-chytil-scores-goal-against-drew-commesso-6408748850112",
+        }
+        annotations, _ = collect(
+            {"games": [], "skaters": {"8480078": [row]}},
+            collector=lambda *args, **kwargs: ([], []),
+        )
+        got = enrich(dict(row), annotations)
+        self.assertEqual(got["finishingAction"], "deflection")
+        self.assertEqual(got["ledgerFinishSource"], recap)
+        self.assertEqual(got["ledgerFinishSourceExcerpt"], excerpt)
+        self.assertEqual(got["ledgerFinishSourceExcerptSha256"], excerpt_hash)
+        self.assertNotIn("goalieTarget", got)
+
     def test_batherson_shootout_clip_is_replaced_with_exact_regular_season_goal(self):
         old_clip = "https://nhl.com/video/nsh-ott-pinto-scores-goal-against-matt-murray-6406627326112"
         correct_clip = "https://www.nhl.com/video/topic/highlights/nsh-ott-batherson-scores-goal-against-matt-murray-6406629011112"
