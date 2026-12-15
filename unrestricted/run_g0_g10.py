@@ -1216,6 +1216,8 @@ def run(ledger, roster, date):
                 "puck_creation_events": [
                     [e.get("gameId"), e.get("eventId")] for e in route["creation_goals"]
                 ],
+                "puck_creation_setup_player_ids": route.get("historical_assist_player_ids", []),
+                "puck_creation_evidence": route.get("creation_evidence"),
                 "developed_for_collective_comparison": developed,
             }
             route_rows.append(conclusion)
