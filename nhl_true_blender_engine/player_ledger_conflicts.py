@@ -94,7 +94,7 @@ def index(payload):
     if coverage.get("disputes_remaining") is not None and coverage["disputes_remaining"] != open_count:
         raise ValueError("Field-review register open count does not match its statuses")
     summary = {
-        "as_of": coverage.get("snapshot_as_of"),
+        "as_of": payload.get("snapshot_as_of") or coverage.get("snapshot_as_of"),
         "total": total,
         "open": open_count,
         "resolved": resolved_count,
