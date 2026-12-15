@@ -170,12 +170,13 @@ def attach(snapshot, archive_bytes, year):
 
 
 def publish_scouting_archetypes(snapshot, scouting):
-    """Put verified MoneyPuck labels in the existing G2 input, not only on cards.
+    """Put the already verified card labels in Blender’s existing G2 input.
 
     No scoring/selection logic is run here. Use the public Ledger build time
     (not game date or archive timestamp) for newly available evidence.
     """
     from datetime import datetime
+    from urllib.parse import urlsplit
 
     def stamp(value):
         t = datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -198,16 +199,40 @@ def publish_scouting_archetypes(snapshot, scouting):
                 index.setdefault(k, []).append(row)
     corrected_goal = ('2026020509', '76', '8482874', '8480313', '2026-12-10')
     stale_scorer = '8483570'  # Ben Meyers assisted on the credited Melanson goal.
+    def identity(event):
+        return tuple(str(event.get(k) or "") for k in keys)
+
+    # These are annotations already resolved by the official-card audit, not
+    # new interpretations of captions, shots, or unverified provider metadata.
+    # Require the goalie card to independently mirror the exact official goal.
+    official_goalie_rows = {
+        (identity(row), row.get("shooterArchetype"), row.get("shooterArchetypeSource"),
+         row.get("source"))
+        for pid, card in snapshot["goalies"].items()
+        for row in card.get("official_goal_events", [])
+        if str(row.get("goalieId")) == str(pid) and row.get("emptyNet") is False
+    }
+    official_tags = {"rebound_finisher", "net_front_redirector", "interior_receiver",
+                     "puck_carrying_middle_lane_finisher", "point_shooter_through_traffic"}
     count = 0
     for card in snapshot["skaters"].values():
         for e in card.get("official_goal_events", []):
             obs = e.get("moneyPuckGoalEvidence") or {}
             tag = e.get("shooterArchetype")
+            source = e.get("shooterArchetypeSource") or ""
             if (e.get("emptyNet") is not False or not all(e.get(k) for k in keys)
-                    or e.get("source") != f"https://api-web.nhle.com/v1/gamecenter/{e['gameId']}/play-by-play"
-                    or e.get("shooterArchetypeSource") != SOURCE or obs.get("source") != SOURCE
-                    or not obs.get("archetypeBasis") or _archetype(obs, e) != tag):
+                    or e.get("source") != f"https://api-web.nhle.com/v1/gamecenter/{e['gameId']}/play-by-play"):
                 continue
+            if source == SOURCE:
+                if obs.get("source") != SOURCE or not obs.get("archetypeBasis") or _archetype(obs, e) != tag:
+                    continue
+            else:
+                url = urlsplit(source)
+                if (tag not in official_tags or url.scheme != "https"
+                        or url.netloc not in {"www.nhl.com", "nhl.com"}
+                        or not url.path.startswith(("/video/", "/news/"))
+                        or (identity(e), tag, source, e["source"]) not in official_goalie_rows):
+                    continue
             matched = [index.get((f, str(e["gameId"]), str(e["eventId"])), []) for f in views]
             corrected = (tuple(str(e[k]) for k in keys) == corrected_goal
                          and (e.get("period"), e.get("timeInPeriod")) == (1, "02:17")
@@ -259,10 +284,11 @@ def publish_scouting_archetypes(snapshot, scouting):
                     entry.setdefault(field, []).append(row)
                 # Existing earlier evidence keeps its archived original. The
                 # supplemented row is eligible only after this publication.
-                row.update(shooterArchetype=tag, shooterArchetypeSource=SOURCE,
+                row.update(shooterArchetype=tag, shooterArchetypeSource=source,
                            published_at=published)
                 changed = True
             count += changed
     if count:
         scouting["as_of"] = published
     return count
+

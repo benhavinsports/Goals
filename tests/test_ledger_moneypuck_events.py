@@ -147,3 +147,27 @@ class MoneyPuckScoutingPublication(unittest.TestCase):
         self.assertNotIn("edgeArea", e)
         self.assertEqual(e["published_at"], s["generated_at"])
         self.assertEqual(publish_scouting_archetypes(s, saved), 0)
+
+
+    def test_publish_existing_official_archetype_only_when_both_cards_agree(self):
+        from nhl_true_blender_engine.ledger_moneypuck_events import publish_scouting_archetypes
+        clip = "https://www.nhl.com/video/official-credited-goal-123"
+        game = "2026020001"
+        raw = dict(source=f"https://api-web.nhle.com/v1/gamecenter/{game}/play-by-play",
+                   date="2026-12-12", shooterArchetypeSource=clip,
+                   shooterArchetype="interior_receiver")
+        fixed = view(**raw)
+        fixed["generated_at"] = "2026-12-15T14:00:00Z"
+        saved = dict(schema_version=1, as_of="2026-12-15T13:00:00Z",skaters={},goalies={})
+        for field, value in [("shooterArchetypeSource", "https://www.espn.com/example"),
+                             ("shooterArchetype", "uncertain"), ("goalieId", 32)]:
+            bad = deepcopy(fixed)
+            bad["goalies"]["31"]["official_goal_events"][0][field] = value
+            self.assertEqual(publish_scouting_archetypes(bad, saved), 0)
+            self.assertFalse(saved["skaters"])
+        self.assertEqual(publish_scouting_archetypes(fixed, saved), 1)
+        [goal] = saved["skaters"]["41"]["goals"]
+        self.assertEqual([goal], saved["goalies"]["31"]["concessions"])
+        self.assertEqual(goal["shooterArchetypeSource"], clip)
+        self.assertEqual(goal["published_at"], fixed["generated_at"])
+        self.assertEqual(publish_scouting_archetypes(fixed, saved), 0)
