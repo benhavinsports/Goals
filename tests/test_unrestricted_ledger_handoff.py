@@ -218,7 +218,7 @@ class LedgerHandoff(unittest.TestCase):
         event = {
             "gameId": annotation["gameId"], "eventId": annotation["eventId"],
             "shooterId": annotation["shooterId"], "goalieId": annotation["goalieId"],
-            "emptyNet": False, "clip": annotation["source"],
+            "emptyNet": False, "highlight_url": annotation["source"],
             "source": pbp, "official_source": pbp,
         }
         cutoff = datetime.fromisoformat(bundle["observed_at"])
@@ -242,7 +242,7 @@ class LedgerHandoff(unittest.TestCase):
             "gameId": review["gameId"], "eventId": review["eventId"],
             "shooterId": review["shooterId"], "goalieId": review["goalieId"],
             "date": review["date"], "period": review["period"],
-            "timeInPeriod": review["timeInPeriod"],
+            "time_in_period": review["timeInPeriod"],
             "officialShotType": review["officialShotType"], "emptyNet": False,
             "source": pbp, "official_source": pbp,
         }
