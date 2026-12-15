@@ -853,6 +853,21 @@
       "verifiedDisplayName": "Josh Dunne"
     },
     {
+      "playerId": "8482673",
+      "positionCode": "R",
+      "source": "https://api-web.nhle.com/v1/player/8482673/landing",
+      "raw_sha256": "79b81e1e980d0d7bc5995da9f40ba539a72becea881ac98a0a31dc8f1b0a6d73",
+      "retrieved_at": "2026-12-15T08:59:02.115368+00:00",
+      "shootsCatches": "R",
+      "verifiedDisplayName": "Xavier Bourgault",
+      "verifiedRegularSeasonShotSample": {
+        "season": "20262027",
+        "games": 2,
+        "shots_on_goal": 0,
+        "goals": 0
+      }
+    },
+    {
       "playerId": "8482691",
       "positionCode": "C",
       "raw_sha256": "f65b4873dc05adf2a6748d0f18d2002d37d3c1ec9591f0d63060d337e52f1d82",

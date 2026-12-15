@@ -186,7 +186,7 @@
     const details = el("details", "data-details");
     append(details, el("summary", "", "NHL EDGE collection status · " + (status.status || "NOT RECORDED").replaceAll("_", " ")));
     if (status.source) sourceLink(details, status.source, "NHL EDGE profile endpoint");
-    if (status.verification_source) sourceLink(details, status.verification_source, "Official NHL game-log verification");
+    if (status.verification_source) sourceLink(details, status.verification_source, "Official NHL sample verification");
     if (status.reason) append(details, el("p", "empty", status.reason));
     if (status.status === "UNAVAILABLE_PENDING_VERIFICATION") {
       append(details, el("p", "empty", "No goal-origin zones have been inferred. This player remains unresolved until the official EDGE profile is available or an official no-tracking status is verified."));

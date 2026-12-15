@@ -2,7 +2,7 @@ import copy
 import json
 import unittest
 from scripts.audit_public_ledger import audit
-from nhl_true_blender_engine.player_ledger import archived_identity_receipts
+from nhl_true_blender_engine.player_ledger import archived_identity_receipts, edge_recovery_status
 
 
 class PublicLedgerAuditTest(unittest.TestCase):
@@ -75,6 +75,26 @@ class PublicLedgerAuditTest(unittest.TestCase):
             self.assertEqual(skater[field]["state"], "not_applicable")
         self.assertEqual(skater["goalie_start"]["state"], "not_applicable")
         self.assertEqual(goalie["goalie_start"]["state"], "not_applicable")
+
+    def test_no_shot_sample_is_dated_and_does_not_invent_zones(self):
+        receipt = {"source": "https://api-web.nhle.com/v1/player/700/landing",
+                   "retrieved_at": "2026-12-15T08:55:00Z",
+                   "verifiedRegularSeasonShotSample": {"season": "20262027", "games": 2, "shots_on_goal": 0}}
+        collector = {"source": "https://api-web.nhle.com/v1/edge/skater-shot-location-detail/{playerId}/20262027/2",
+                     "failed": {"700": "404"}}
+        status = edge_recovery_status("700", {}, collector, receipt, "2026-12-15")
+        self.assertEqual(status["status"], "NO_SHOTS_ON_GOAL_IN_VERIFIED_SAMPLE")
+        self.assertEqual(edge_recovery_status("700", {}, collector, receipt, "2026-12-16")["status"],
+                         "UNAVAILABLE_PENDING_VERIFICATION")
+        snapshot = self.fixture()
+        snapshot["skaters"]["700"]["edge_recovery_status"] = status
+        rows = {row["role"]: row["fields"] for row in audit(snapshot)["profile_rows"]}
+        self.assertEqual(rows["skaters"]["edge_zones"]["state"], "not_applicable")
+        self.assertEqual(rows["skaters"]["edge_zones"]["source"], receipt["source"])
+        self.assertIsNone(rows["skaters"]["edge_zones"]["value"])
+        self.assertEqual(rows["goalies"]["lineup"]["state"], "not_applicable")
+        self.assertEqual(rows["goalies"]["deployment"]["state"], "not_applicable")
+        self.assertEqual(rows["goalies"]["goalie_start"]["state"], "unverified")
 
     def test_archive_only_accepts_exact_official_player_path(self):
         record = {"playerId": "123", "positionCode": "G", "shootsCatches": "L",

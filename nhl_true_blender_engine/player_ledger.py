@@ -81,11 +81,29 @@ def archived_display_name(row):
     return label.strip() if isinstance(label, str) and label.strip() and any(c.isalpha() for c in label) else None
 
 
-def edge_recovery_status(player_id, scouting, audit):
+def edge_recovery_status(player_id, scouting, audit, recovery=None, day=None):
     """Expose the exact EDGE collection outcome; never invent missing zone data."""
     profile = (scouting.get("skaters", {}) or {}).get(str(player_id), {}).get("edge", {}) or {}
     if profile.get("areas"):
         return {"status": "AVAILABLE", "source": profile.get("source"), "reason": None}
+    recovery = recovery or {}
+    sample = recovery.get("verifiedRegularSeasonShotSample") or {}
+    day = day or datetime.now(timezone.utc).date().isoformat()
+    edge_url = (audit.get("source") or "").replace("{playerId}", str(player_id))
+    # A verified zero-shot sample is a source observation, not fabricated
+    # zone values or a claim the player never appeared. Expire daily.
+    if (recovery.get("source") == f"https://api-web.nhle.com/v1/player/{player_id}/landing"
+            and str(recovery.get("retrieved_at") or "")[:10] == day
+            and f"/{sample.get('season')}/2" in edge_url
+            and type(sample.get("shots_on_goal")) is int and sample["shots_on_goal"] == 0
+            and type(sample.get("games")) is int and sample["games"] > 0):
+        return {
+            "status": "NO_SHOTS_ON_GOAL_IN_VERIFIED_SAMPLE",
+            "source": edge_url,
+            "verification_source": recovery["source"],
+            "observed_at": recovery["retrieved_at"],
+            "reason": f"The official NHL regular-season sample has {sample['games']} appearances and no shots on goal. There is no shot-origin sample to chart; no EDGE zone values were inferred.",
+        }
     no_tracking = (audit.get("no_current_season_tracking") or {}).get(str(player_id))
     if no_tracking:
         return {
@@ -273,7 +291,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None)
                 "lineup_observations": lineup_observations,
                 "deployment_observations": deployment_observations,
                 "goalie_start_observations": goalie_start_observations,
-                "edge_recovery_status": edge_recovery_status(pid, scouting, edge_audit) if kind == "skaters" else None,
+                "edge_recovery_status": edge_recovery_status(pid, scouting, edge_audit, recovery, day) if kind == "skaters" else None,
                 "player_id": pid,
                 "name": display_name or ("Name not present in source · " + pid),
                 "name_source": name_source,
