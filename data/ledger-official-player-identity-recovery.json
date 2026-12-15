@@ -7,7 +7,8 @@
       "raw_sha256": "cb17e3ae64e2fa6fd028ff664129872c4c79a2d03a7ef45e193185e152b93c33",
       "retrieved_at": "2026-12-14T21:31:27.700564+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8471685/landing"
+      "source": "https://api-web.nhle.com/v1/player/8471685/landing",
+      "verifiedDisplayName": "Anze Kopitar"
     },
     {
       "playerId": "8471734",
@@ -15,7 +16,8 @@
       "raw_sha256": "4a262dc191f0b29f23ef69e29a82dffb4a8fc28d16dc8326a27162d690a4acb2",
       "retrieved_at": "2026-12-14T21:31:27.727665+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8471734/landing"
+      "source": "https://api-web.nhle.com/v1/player/8471734/landing",
+      "verifiedDisplayName": "Jonathan Quick"
     },
     {
       "playerId": "8471817",
@@ -23,7 +25,8 @@
       "raw_sha256": "b29a468647d7f85e2cc7a7caa335002372fcb1f1492295fdc12aed13385abe50",
       "retrieved_at": "2026-12-14T21:31:27.912091+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8471817/landing"
+      "source": "https://api-web.nhle.com/v1/player/8471817/landing",
+      "verifiedDisplayName": "Ryan Reaves"
     },
     {
       "playerId": "8473503",
@@ -31,7 +34,8 @@
       "raw_sha256": "3733bcac9ee28aeae063861ea6cd8863ec3bbe4238443528d82c33663f38f2e7",
       "retrieved_at": "2026-12-14T21:31:27.735696+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8473503/landing"
+      "source": "https://api-web.nhle.com/v1/player/8473503/landing",
+      "verifiedDisplayName": "James Reimer"
     },
     {
       "playerId": "8473604",
@@ -39,7 +43,8 @@
       "raw_sha256": "34a8bf94bce10a66c8168bc73aa14805502043f149cfe6cb798020b10bb2d0ca",
       "retrieved_at": "2026-12-14T21:31:27.700304+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8473604/landing"
+      "source": "https://api-web.nhle.com/v1/player/8473604/landing",
+      "verifiedDisplayName": "Jonathan Toews"
     },
     {
       "playerId": "8474037",
@@ -47,7 +52,8 @@
       "raw_sha256": "4d271d0e0b560fe5ecb41c1d65110cec4a4e7fce13711d406a9fffcf91838cf6",
       "retrieved_at": "2026-12-14T21:31:27.707649+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8474037/landing"
+      "source": "https://api-web.nhle.com/v1/player/8474037/landing",
+      "verifiedDisplayName": "James van Riemsdyk"
     },
     {
       "playerId": "8474149",
@@ -55,7 +61,8 @@
       "raw_sha256": "ddb9a41d2f29a7f58554e2564d56aa7324bfd20ab2bf11efcb8e7f7d4b2d9839",
       "retrieved_at": "2026-12-14T21:31:27.742169+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8474149/landing"
+      "source": "https://api-web.nhle.com/v1/player/8474149/landing",
+      "verifiedDisplayName": "Evgenii Dadonov"
     },
     {
       "playerId": "8474641",
@@ -63,7 +70,8 @@
       "raw_sha256": "610bbe6be3818a3e295c2d2a6812fe7cd883c2759a8ad12fb496b1cc3af00b3b",
       "retrieved_at": "2026-12-14T21:31:27.767859+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8474641/landing"
+      "source": "https://api-web.nhle.com/v1/player/8474641/landing",
+      "verifiedDisplayName": "Adam Henrique"
     },
     {
       "playerId": "8474679",
@@ -71,7 +79,8 @@
       "raw_sha256": "3c651a73f6916ae83385440eba9cbc5181ae0c356bca837ba780dd15c7cd3a73",
       "retrieved_at": "2026-12-14T21:31:27.544791+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8474679/landing"
+      "source": "https://api-web.nhle.com/v1/player/8474679/landing",
+      "verifiedDisplayName": "Gustav Nyquist"
     },
     {
       "playerId": "8475149",
@@ -79,7 +88,8 @@
       "raw_sha256": "7d0930aff1d9368c6ab04ee1dca1749e89c730db11e7483d4b53967fdd64e975",
       "retrieved_at": "2026-12-14T21:31:27.795762+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8475149/landing"
+      "source": "https://api-web.nhle.com/v1/player/8475149/landing",
+      "verifiedDisplayName": "Marcus Johansson"
     },
     {
       "playerId": "8475169",
@@ -87,7 +97,8 @@
       "raw_sha256": "c4e46c573fd6adfcb16faa24e4ee30611c56452da4225c0b505a411324e67ba2",
       "retrieved_at": "2026-12-14T21:31:27.676669+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8475169/landing"
+      "source": "https://api-web.nhle.com/v1/player/8475169/landing",
+      "verifiedDisplayName": "Evander Kane"
     },
     {
       "playerId": "8475181",
@@ -95,7 +106,8 @@
       "raw_sha256": "3dc25b9940f7035962a51320b79ffe5bc657ffc3696a5b3c939dc5f20c6a3378",
       "retrieved_at": "2026-12-14T21:31:27.741409+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8475181/landing"
+      "source": "https://api-web.nhle.com/v1/player/8475181/landing",
+      "verifiedDisplayName": "Nick Leddy"
     },
     {
       "playerId": "8475191",
@@ -103,7 +115,8 @@
       "raw_sha256": "ec615e5c4fdbb4392b7d1667e723bc2648ed58edc75b9aa542331ab4e6f996b7",
       "retrieved_at": "2026-12-14T21:31:30.147684+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8475191/landing"
+      "source": "https://api-web.nhle.com/v1/player/8475191/landing",
+      "verifiedDisplayName": "Reilly Smith"
     },
     {
       "playerId": "8475714",
@@ -111,7 +124,8 @@
       "raw_sha256": "fab8242b965ae90020c88222d32481739071d2fb7393c2d0164e5a77ff4faaf1",
       "retrieved_at": "2026-12-14T21:31:30.111769+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8475714/landing"
+      "source": "https://api-web.nhle.com/v1/player/8475714/landing",
+      "verifiedDisplayName": "Calle Jarnkrok"
     },
     {
       "playerId": "8475717",
@@ -119,7 +133,8 @@
       "raw_sha256": "9bc04f6594af6a61b654e4f7e8bebe202ab743596f4dbe879ada33e1d6faea71",
       "retrieved_at": "2026-12-14T21:31:30.299731+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8475717/landing"
+      "source": "https://api-web.nhle.com/v1/player/8475717/landing",
+      "verifiedDisplayName": "Calvin Pickard"
     },
     {
       "playerId": "8475755",
@@ -127,7 +142,8 @@
       "raw_sha256": "fb3f5adb9915a863e51995c84d3814819d8001b761e2463e9c0d6cc2b2b83cce",
       "retrieved_at": "2026-12-14T21:31:30.237291+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8475755/landing"
+      "source": "https://api-web.nhle.com/v1/player/8475755/landing",
+      "verifiedDisplayName": "Alexander Petrovic"
     },
     {
       "playerId": "8475760",
@@ -135,7 +151,8 @@
       "raw_sha256": "a8dc8df63025f8aceebef88e1b37a71577dfaf4c01bab5847d74540f4a07166f",
       "retrieved_at": "2026-12-14T21:31:30.319704+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8475760/landing"
+      "source": "https://api-web.nhle.com/v1/player/8475760/landing",
+      "verifiedDisplayName": "Nick Bjugstad"
     },
     {
       "playerId": "8475763",
@@ -143,7 +160,8 @@
       "raw_sha256": "a108593709855877618b1b68a97657deb4844304fb52b434a534200ab38ff6de",
       "retrieved_at": "2026-12-14T21:31:30.327526+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8475763/landing"
+      "source": "https://api-web.nhle.com/v1/player/8475763/landing",
+      "verifiedDisplayName": "Kevin Hayes"
     },
     {
       "playerId": "8475784",
@@ -151,7 +169,8 @@
       "raw_sha256": "5a83f1938af4c08c2e17694b3d9d90f961adba3060578988531911d0d6e21f74",
       "retrieved_at": "2026-12-14T21:31:30.215814+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8475784/landing"
+      "source": "https://api-web.nhle.com/v1/player/8475784/landing",
+      "verifiedDisplayName": "Jeff Skinner"
     },
     {
       "playerId": "8475852",
@@ -159,7 +178,8 @@
       "raw_sha256": "c88c82e95476d954d07fcb0608905bee2fcf65391605738ab4a2e2535a380adb",
       "retrieved_at": "2026-12-14T21:31:30.279719+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8475852/landing"
+      "source": "https://api-web.nhle.com/v1/player/8475852/landing",
+      "verifiedDisplayName": "Petr Mrazek"
     },
     {
       "playerId": "8475906",
@@ -167,7 +187,8 @@
       "raw_sha256": "2f1cb7123bfb67ff2d5015be5629df30738643301e124a864e2e961f3d0b3d68",
       "retrieved_at": "2026-12-14T21:31:30.179681+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8475906/landing"
+      "source": "https://api-web.nhle.com/v1/player/8475906/landing",
+      "verifiedDisplayName": "John Klingberg"
     },
     {
       "playerId": "8476316",
@@ -175,7 +196,8 @@
       "raw_sha256": "909880a0b05b34f6394a446d6eb7b709e3183a3cb70cb3f797fbdcd5b77212d4",
       "retrieved_at": "2026-12-14T21:31:30.303868+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8476316/landing"
+      "source": "https://api-web.nhle.com/v1/player/8476316/landing",
+      "verifiedDisplayName": "Laurent Brossoit"
     },
     {
       "playerId": "8476438",
@@ -183,7 +205,8 @@
       "raw_sha256": "3ff77ee13bbe230f59d2c1e05a50fcb56cc10d9d7486175de7e93b0cacc257b1",
       "retrieved_at": "2026-12-14T21:31:30.304373+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8476438/landing"
+      "source": "https://api-web.nhle.com/v1/player/8476438/landing",
+      "verifiedDisplayName": "Brandon Saad"
     },
     {
       "playerId": "8476856",
@@ -191,7 +214,8 @@
       "raw_sha256": "ab53724ed4fb9cd5c7251b3e644249f3bc6e57a65acb5472b84f7c39e30b0674",
       "retrieved_at": "2026-12-14T21:31:30.159808+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8476856/landing"
+      "source": "https://api-web.nhle.com/v1/player/8476856/landing",
+      "verifiedDisplayName": "Mathew Dumba"
     },
     {
       "playerId": "8476867",
@@ -199,7 +223,8 @@
       "raw_sha256": "8690ae99e75e106020e4841bb3e26d3582a00a9e56e1cb4876e1913bf1309926",
       "retrieved_at": "2026-12-14T21:31:32.228723+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8476867/landing"
+      "source": "https://api-web.nhle.com/v1/player/8476867/landing",
+      "verifiedDisplayName": "Brendan Gaunce"
     },
     {
       "playerId": "8476871",
@@ -207,7 +232,8 @@
       "raw_sha256": "5c8e23eb2af6b75e5462a8486500f606d748dcf9f224f5f2c0e47085c8d0f305",
       "retrieved_at": "2026-12-14T21:31:32.327669+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8476871/landing"
+      "source": "https://api-web.nhle.com/v1/player/8476871/landing",
+      "verifiedDisplayName": "Tanner Pearson"
     },
     {
       "playerId": "8476897",
@@ -215,7 +241,8 @@
       "raw_sha256": "3df022b5e3f0def5db7c6c4368ec2fe4749e2e1f308fc28088ee55fefaa63d95",
       "retrieved_at": "2026-12-14T21:31:32.399817+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8476897/landing"
+      "source": "https://api-web.nhle.com/v1/player/8476897/landing",
+      "verifiedDisplayName": "Oskar Sundqvist"
     },
     {
       "playerId": "8476899",
@@ -223,7 +250,8 @@
       "raw_sha256": "b437e3b5dbdab71c0d1fa533fa5455caa64bffe6ff82289bf099c98037e47542",
       "retrieved_at": "2026-12-14T21:31:32.264682+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8476899/landing"
+      "source": "https://api-web.nhle.com/v1/player/8476899/landing",
+      "verifiedDisplayName": "Matt Murray"
     },
     {
       "playerId": "8476907",
@@ -231,7 +259,8 @@
       "raw_sha256": "e2d51b6f5791097d8b66df6cec5947598c17bf1ec07bf5b7ca5ed1cf566d5e40",
       "retrieved_at": "2026-12-14T21:31:32.391703+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8476907/landing"
+      "source": "https://api-web.nhle.com/v1/player/8476907/landing",
+      "verifiedDisplayName": "Mackenzie MacEachern"
     },
     {
       "playerId": "8476994",
@@ -239,7 +268,8 @@
       "raw_sha256": "b6bef3413eeccae93162559961534348f82ae081369c7286184ad5806eef5b8f",
       "retrieved_at": "2026-12-14T21:31:32.263850+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8476994/landing"
+      "source": "https://api-web.nhle.com/v1/player/8476994/landing",
+      "verifiedDisplayName": "Vinnie Hinostroza"
     },
     {
       "playerId": "8477035",
@@ -247,7 +277,8 @@
       "raw_sha256": "51b402b95bce98b8ce6ed1a6282321f8226afb28bc5d27b6c5a143c7f7ab715a",
       "retrieved_at": "2026-12-14T21:31:32.659955+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477035/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477035/landing",
+      "verifiedDisplayName": "Matt Tomkins"
     },
     {
       "playerId": "8477405",
@@ -255,15 +286,17 @@
       "raw_sha256": "e39fdd4e742b67f3549de13fc7b537f87defdb1b7750628936d30f2c6685e635",
       "retrieved_at": "2026-12-14T21:31:32.275487+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477405/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477405/landing",
+      "verifiedDisplayName": "Marcus Hogberg"
     },
     {
       "playerId": "8477435",
       "positionCode": "D",
-      "raw_sha256": "87973f13a37b1c95bf33b152b7d1498baad27d9814cd096b104f902034c57e21",
-      "retrieved_at": "2026-12-14T21:31:32.284655+00:00",
+      "raw_sha256": "06164899d3bde7a1583b4f34860df653cd3b3c53db59cb140e4413d280af1a11",
+      "retrieved_at": "2026-12-15T05:35:00+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477435/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477435/landing",
+      "verifiedDisplayName": "Ryan Graves"
     },
     {
       "playerId": "8477454",
@@ -271,7 +304,8 @@
       "raw_sha256": "fe68a6b1bae64a5f51da7bf3c72ff27f9ad2611c1e299015c523103fe4b8fafc",
       "retrieved_at": "2026-12-14T21:31:32.232829+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477454/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477454/landing",
+      "verifiedDisplayName": "Adam Erne"
     },
     {
       "playerId": "8477480",
@@ -279,7 +313,8 @@
       "raw_sha256": "4db9f45c897887d4026a9e81360d4e4d14c21ca5f09e25c67575499636807347",
       "retrieved_at": "2026-12-14T21:31:32.283564+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477480/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477480/landing",
+      "verifiedDisplayName": "Eric Comrie"
     },
     {
       "playerId": "8477484",
@@ -287,7 +322,8 @@
       "raw_sha256": "1f25f3ff02f95feb77c05a8244dfb43e3b7336a36d80f37b921b85a862f794a8",
       "retrieved_at": "2026-12-14T21:31:32.229845+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477484/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477484/landing",
+      "verifiedDisplayName": "Spencer Martin"
     },
     {
       "playerId": "8477494",
@@ -295,7 +331,8 @@
       "raw_sha256": "2eedeb81abeaf3607754b96b226dbda2d21abc36894b817a62c332e888df3077",
       "retrieved_at": "2026-12-14T21:31:36.443623+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477494/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477494/landing",
+      "verifiedDisplayName": "Jonathan Drouin"
     },
     {
       "playerId": "8477503",
@@ -303,7 +340,8 @@
       "raw_sha256": "481806d22c9afa772fb02b8968209b886704bffc9a25422f0c602c23602c977b",
       "retrieved_at": "2026-12-14T21:31:36.308243+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477503/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477503/landing",
+      "verifiedDisplayName": "Max Domi"
     },
     {
       "playerId": "8477508",
@@ -311,7 +349,8 @@
       "raw_sha256": "b185749087ac36f7a28d8c9f2a535c6b7ef3609dafdfa6e18e1e4ab21c9c43b0",
       "retrieved_at": "2026-12-14T21:31:36.359634+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8477508/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477508/landing",
+      "verifiedDisplayName": "Curtis Lazar"
     },
     {
       "playerId": "8477831",
@@ -328,7 +367,8 @@
       "raw_sha256": "9c837fe0eaf049caefe8f3f61a5cd849bfc83f325b8497b51141a7f5b5fee07a",
       "retrieved_at": "2026-12-14T21:31:36.360372+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477931/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477931/landing",
+      "verifiedDisplayName": "Tomas Nosek"
     },
     {
       "playerId": "8477947",
@@ -336,7 +376,8 @@
       "raw_sha256": "93046c15333e4d982a05b8ec58e0092434b854744186231ef3df60ccfcbddfd2",
       "retrieved_at": "2026-12-14T21:31:36.347752+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477947/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477947/landing",
+      "verifiedDisplayName": "Sonny Milano"
     },
     {
       "playerId": "8477952",
@@ -344,7 +385,8 @@
       "raw_sha256": "2a84142494f1a723b1245e376abc23df5e2ae30286f8c0ae5fc4e15155aa8e84",
       "retrieved_at": "2026-12-14T21:31:36.387501+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477952/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477952/landing",
+      "verifiedDisplayName": "Robby Fabbri"
     },
     {
       "playerId": "8477970",
@@ -352,7 +394,8 @@
       "raw_sha256": "06acaf49938b5f2cb8706924f560b6c3840a9de39b241dbfa0759f1b7fcb40b3",
       "retrieved_at": "2026-12-14T21:31:36.339709+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477970/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477970/landing",
+      "verifiedDisplayName": "Vitek Vanecek"
     },
     {
       "playerId": "8477990",
@@ -360,7 +403,8 @@
       "raw_sha256": "a0cef65849bc8f650094470acc8a66e3b747d6482ee126acd6cc67c353df0422",
       "retrieved_at": "2026-12-14T21:31:36.379559+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477990/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477990/landing",
+      "verifiedDisplayName": "Brandon Halverson"
     },
     {
       "playerId": "8477992",
@@ -368,7 +412,8 @@
       "raw_sha256": "47acd81a882bd034987dafc2f41a92ad0a52577eea64c761cf0b4e3b296b27e5",
       "retrieved_at": "2026-12-14T21:31:36.407478+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477992/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477992/landing",
+      "verifiedDisplayName": "Jonas Johansson"
     },
     {
       "playerId": "8477993",
@@ -376,7 +421,8 @@
       "raw_sha256": "a2e813e538b60ba7d40e81aa934840e55476c0045eed1f850f2c9970249650f9",
       "retrieved_at": "2026-12-14T21:31:36.367643+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8477993/landing"
+      "source": "https://api-web.nhle.com/v1/player/8477993/landing",
+      "verifiedDisplayName": "Justin Kirkland"
     },
     {
       "playerId": "8478007",
@@ -384,7 +430,8 @@
       "raw_sha256": "4e2a2d0e16e980fc91f23bd5f568b9270ae5c533eccdafcae1c54cc41c6f5cd7",
       "retrieved_at": "2026-12-14T21:31:36.348709+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8478007/landing"
+      "source": "https://api-web.nhle.com/v1/player/8478007/landing",
+      "verifiedDisplayName": "Elvis Merzlikins"
     },
     {
       "playerId": "8478971",
@@ -392,7 +439,8 @@
       "raw_sha256": "e6bfc397aae12bd734b3897fa485206576244b32ca523b401b386d58f97feaf8",
       "retrieved_at": "2026-12-14T21:31:39.431553+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8478971/landing"
+      "source": "https://api-web.nhle.com/v1/player/8478971/landing",
+      "verifiedDisplayName": "Connor Ingram"
     },
     {
       "playerId": "8479022",
@@ -400,15 +448,17 @@
       "raw_sha256": "3ceac5d7d72a81ab4613bea798860caffd940d65399cd2123958d9e5eaab3108",
       "retrieved_at": "2026-12-14T21:31:39.436146+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8479022/landing"
+      "source": "https://api-web.nhle.com/v1/player/8479022/landing",
+      "verifiedDisplayName": "Rodrigo Abols"
     },
     {
       "playerId": "8479291",
       "positionCode": "C",
-      "raw_sha256": "b05b1f890bfe3581fa6f1bcea629676ae314db018c6c44af6d0aa5e97b8e348a",
-      "retrieved_at": "2026-12-14T21:31:39.531499+00:00",
+      "raw_sha256": "05a161c08329019c2d47d509bcb6fbebc1245cd0010e18d48d954c35e7b1ebef",
+      "retrieved_at": "2026-12-15T05:35:00+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8479291/landing"
+      "source": "https://api-web.nhle.com/v1/player/8479291/landing",
+      "verifiedDisplayName": "Kevin Rooney"
     },
     {
       "playerId": "8479316",
@@ -416,7 +466,8 @@
       "raw_sha256": "c2f30ff13dbeae7fa9bf4e7fcf76da582035c3cfd32b87cfe756285bf400b00c",
       "retrieved_at": "2026-12-14T21:31:39.479626+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8479316/landing"
+      "source": "https://api-web.nhle.com/v1/player/8479316/landing",
+      "verifiedDisplayName": "Luke Kunin"
     },
     {
       "playerId": "8479370",
@@ -424,7 +475,8 @@
       "raw_sha256": "f64a66e78ad1f600d2a5ed0863009555c97bd4e8102d075d7489bf87d3a336e1",
       "retrieved_at": "2026-12-14T21:31:39.465870+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8479370/landing"
+      "source": "https://api-web.nhle.com/v1/player/8479370/landing",
+      "verifiedDisplayName": "Tyson Jost"
     },
     {
       "playerId": "8479393",
@@ -432,7 +484,8 @@
       "raw_sha256": "7f5d4563945d53cd06531084223f88e37c308b454904b3a04b6aa710dcaee21b",
       "retrieved_at": "2026-12-14T21:31:39.451721+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8479393/landing"
+      "source": "https://api-web.nhle.com/v1/player/8479393/landing",
+      "verifiedDisplayName": "Noah Gregor"
     },
     {
       "playerId": "8479402",
@@ -440,7 +493,8 @@
       "raw_sha256": "581fc9ce57b45c0485a59e48e573042f1003bc545009a3ef1e8dc4768c227848",
       "retrieved_at": "2026-12-14T21:31:39.360164+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8479402/landing"
+      "source": "https://api-web.nhle.com/v1/player/8479402/landing",
+      "verifiedDisplayName": "Jake Bean"
     },
     {
       "playerId": "8479414",
@@ -448,7 +502,8 @@
       "raw_sha256": "e9a636abe218a5cad3e76b3490bd70142c133f2d5187a06cfa5c13490bb020f2",
       "retrieved_at": "2026-12-14T21:31:39.579576+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8479414/landing"
+      "source": "https://api-web.nhle.com/v1/player/8479414/landing",
+      "verifiedDisplayName": "Nathan Bastian"
     },
     {
       "playerId": "8479496",
@@ -456,7 +511,8 @@
       "raw_sha256": "d9abc08c6431f0b2e5ef45332284bed46ff7d3712f4040414271d247654ee24a",
       "retrieved_at": "2026-12-14T21:31:39.435560+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8479496/landing"
+      "source": "https://api-web.nhle.com/v1/player/8479496/landing",
+      "verifiedDisplayName": "David Rittich"
     },
     {
       "playerId": "8479644",
@@ -464,7 +520,8 @@
       "raw_sha256": "562144a042737e1617353f385ecf883d565cedee567246a4dc8a56eedf26f75d",
       "retrieved_at": "2026-12-14T21:31:39.387651+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8479644/landing"
+      "source": "https://api-web.nhle.com/v1/player/8479644/landing",
+      "verifiedDisplayName": "Matt Luff"
     },
     {
       "playerId": "8479942",
@@ -472,7 +529,8 @@
       "raw_sha256": "7178d6d81b03670d2eee8ff875e9ab2696e64d44667d75c2c9a2eee40d5956ca",
       "retrieved_at": "2026-12-14T21:31:39.447674+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8479942/landing"
+      "source": "https://api-web.nhle.com/v1/player/8479942/landing",
+      "verifiedDisplayName": "Dominik Shine"
     },
     {
       "playerId": "8479944",
@@ -480,7 +538,8 @@
       "raw_sha256": "5defbb4c5e307a00822214530febaf0ea79b845b9920db3e91e25707cec35526",
       "retrieved_at": "2026-12-14T21:31:39.407706+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8479944/landing"
+      "source": "https://api-web.nhle.com/v1/player/8479944/landing",
+      "verifiedDisplayName": "Zachary Aston-Reese"
     },
     {
       "playerId": "8480035",
@@ -488,7 +547,8 @@
       "raw_sha256": "729f6a73838434215099273e53244916b594cfb307cb225c5899a156f8e21b64",
       "retrieved_at": "2026-12-14T21:32:50.459714+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8480035/landing"
+      "source": "https://api-web.nhle.com/v1/player/8480035/landing",
+      "verifiedDisplayName": "Henri Jokiharju"
     },
     {
       "playerId": "8480051",
@@ -496,7 +556,8 @@
       "raw_sha256": "90d55db8005335a4397691df136b63baeb973a37085731ee90c3510cd672bfd9",
       "retrieved_at": "2026-12-14T21:32:50.423653+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8480051/landing"
+      "source": "https://api-web.nhle.com/v1/player/8480051/landing",
+      "verifiedDisplayName": "Cayden Primeau"
     },
     {
       "playerId": "8480058",
@@ -504,7 +565,8 @@
       "raw_sha256": "62d721eb65342b6dcb1069a7e02e2d5e8dd61cf4a0a476bde988d9cb697c0aa4",
       "retrieved_at": "2026-12-14T21:32:50.443716+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8480058/landing"
+      "source": "https://api-web.nhle.com/v1/player/8480058/landing",
+      "verifiedDisplayName": "Pierre-Olivier Joseph"
     },
     {
       "playerId": "8480144",
@@ -512,7 +574,8 @@
       "raw_sha256": "ef2d45836a59eb98f01143c8e693d838617ad3b34d39655294e89904af52bbc0",
       "retrieved_at": "2026-12-14T21:32:50.306483+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8480144/landing"
+      "source": "https://api-web.nhle.com/v1/player/8480144/landing",
+      "verifiedDisplayName": "David Kampf"
     },
     {
       "playerId": "8480196",
@@ -520,7 +583,8 @@
       "raw_sha256": "b50d6ae33256a75accbefabc8bf9ab0d8e3fd0fa1372de334ac4055a0576099e",
       "retrieved_at": "2026-12-14T21:32:52.611943+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8480196/landing"
+      "source": "https://api-web.nhle.com/v1/player/8480196/landing",
+      "verifiedDisplayName": "Jacob Bryson"
     },
     {
       "playerId": "8480238",
@@ -528,7 +592,8 @@
       "raw_sha256": "c1f1ae80318710bc1c85fb7e5fc6633d4fbce81ecc46070ef954e1c6bcf89ca0",
       "retrieved_at": "2026-12-14T21:32:52.920892+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8480238/landing"
+      "source": "https://api-web.nhle.com/v1/player/8480238/landing",
+      "verifiedDisplayName": "Jiri Patera"
     },
     {
       "playerId": "8480245",
@@ -536,7 +601,8 @@
       "raw_sha256": "45783d8dd1e89e043a44291f7a79ca2c93ba60a2620e0f8c55e1fe11f04f5225",
       "retrieved_at": "2026-12-14T21:32:52.796946+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8480245/landing"
+      "source": "https://api-web.nhle.com/v1/player/8480245/landing",
+      "verifiedDisplayName": "Olle Lycksell"
     },
     {
       "playerId": "8480798",
@@ -544,7 +610,8 @@
       "raw_sha256": "4e292b88ac8798b27eed4de72f984f06b386b66e7ce6c5ebe9dd18aafa5caf0c",
       "retrieved_at": "2026-12-14T21:32:52.795979+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8480798/landing"
+      "source": "https://api-web.nhle.com/v1/player/8480798/landing",
+      "verifiedDisplayName": "Philipp Kurashev"
     },
     {
       "playerId": "8481064",
@@ -552,7 +619,8 @@
       "raw_sha256": "f37ed68adcc48095197bd0879b325af51feab14d77e72980e38120f18e6f714a",
       "retrieved_at": "2026-12-14T21:32:58.377394+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8481064/landing"
+      "source": "https://api-web.nhle.com/v1/player/8481064/landing",
+      "verifiedDisplayName": "Mitchell Gibson"
     },
     {
       "playerId": "8481065",
@@ -560,7 +628,8 @@
       "raw_sha256": "129572995c5cd9f189b3afef6234aa6bd60cb17e413351a5d70bcfd9e47b8e1e",
       "retrieved_at": "2026-12-14T21:32:58.432866+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8481065/landing"
+      "source": "https://api-web.nhle.com/v1/player/8481065/landing",
+      "verifiedDisplayName": "Angus Crookshank"
     },
     {
       "playerId": "8481070",
@@ -568,7 +637,8 @@
       "raw_sha256": "4f3f156cf6c3f1f763f3cdf6b71362383227c8b4f5415eb36514bb4f933f2680",
       "retrieved_at": "2026-12-14T21:32:58.415640+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8481070/landing"
+      "source": "https://api-web.nhle.com/v1/player/8481070/landing",
+      "verifiedDisplayName": "Hugh McGing"
     },
     {
       "playerId": "8481491",
@@ -576,7 +646,8 @@
       "raw_sha256": "785ce1c1da79c58875cd527a8317fc47cd501d9695ddbca19b9c401347750bbb",
       "retrieved_at": "2026-12-14T21:32:58.423625+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8481491/landing"
+      "source": "https://api-web.nhle.com/v1/player/8481491/landing",
+      "verifiedDisplayName": "Noah Philp"
     },
     {
       "playerId": "8481518",
@@ -584,7 +655,8 @@
       "raw_sha256": "d9a50af85da36d334409094cced2fa9b03cd0eea7a538fe9bf15d59637d2e14e",
       "retrieved_at": "2026-12-14T21:31:57.336484+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8481518/landing"
+      "source": "https://api-web.nhle.com/v1/player/8481518/landing",
+      "verifiedDisplayName": "Nolan Foote"
     },
     {
       "playerId": "8481529",
@@ -592,7 +664,8 @@
       "raw_sha256": "fa014df8fd874236890508811e945d3f344c1d9109659747eacb63d1a0ce3bce",
       "retrieved_at": "2026-12-14T21:31:57.299455+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8481529/landing"
+      "source": "https://api-web.nhle.com/v1/player/8481529/landing",
+      "verifiedDisplayName": "Trent Miner"
     },
     {
       "playerId": "8481544",
@@ -600,7 +673,8 @@
       "raw_sha256": "21e6b0da663e94b1b463e7b070fe140899d231e255221ecf99ae9fd544862be5",
       "retrieved_at": "2026-12-14T21:31:57.260945+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8481544/landing"
+      "source": "https://api-web.nhle.com/v1/player/8481544/landing",
+      "verifiedDisplayName": "Mads Sogaard"
     },
     {
       "playerId": "8481556",
@@ -608,7 +682,8 @@
       "raw_sha256": "f0a8626e61d3e62cefacf429c483279e0ac3942010fe765f523ce74b228515fc",
       "retrieved_at": "2026-12-14T21:31:57.268542+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8481556/landing"
+      "source": "https://api-web.nhle.com/v1/player/8481556/landing",
+      "verifiedDisplayName": "John Beecher"
     },
     {
       "playerId": "8481600",
@@ -616,7 +691,8 @@
       "raw_sha256": "743e8eb1a50287459e2da73cc200069f3881a6896e37cee91a62a490390ef49f",
       "retrieved_at": "2026-12-14T21:31:57.347741+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8481600/landing"
+      "source": "https://api-web.nhle.com/v1/player/8481600/landing",
+      "verifiedDisplayName": "Tobias Bjornfot"
     },
     {
       "playerId": "8481704",
@@ -624,7 +700,8 @@
       "raw_sha256": "b259006b6eaef3b03d1260b5f7bb0dd73ebafc6840a15dacd9284e59254981cc",
       "retrieved_at": "2026-12-14T21:31:57.335847+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8481704/landing"
+      "source": "https://api-web.nhle.com/v1/player/8481704/landing",
+      "verifiedDisplayName": "Juuso Parssinen"
     },
     {
       "playerId": "8482090",
@@ -632,7 +709,8 @@
       "raw_sha256": "cee648e7e2b9629bc1391c21ef97c6a836a870a3f391998285838c4d212407eb",
       "retrieved_at": "2026-12-14T21:31:57.187681+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8482090/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482090/landing",
+      "verifiedDisplayName": "Jack Finley"
     },
     {
       "playerId": "8482103",
@@ -640,7 +718,8 @@
       "raw_sha256": "e88ca266362acd6d7fd93cecd63d372ce818642a9abc7f2da96c01713a8c6f88",
       "retrieved_at": "2026-12-14T21:31:57.303508+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8482103/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482103/landing",
+      "verifiedDisplayName": "Ozzy Wiesblatt"
     },
     {
       "playerId": "8482107",
@@ -648,7 +727,8 @@
       "raw_sha256": "a6190ba7312c523230d3d8d25704bf546eb8a0c59b8e631512e2d1e0a2b981de",
       "retrieved_at": "2026-12-14T21:31:57.279447+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8482107/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482107/landing",
+      "verifiedDisplayName": "Mike Benning"
     },
     {
       "playerId": "8482117",
@@ -665,7 +745,8 @@
       "shootsCatches": "R",
       "raw_sha256": "6dcfc6c51b7d83c1e60b1d33b827fe9a28eb397f5c3280258229bc2ddb260ade",
       "retrieved_at": "2026-12-15T05:03:48.407082+00:00",
-      "source": "https://api-web.nhle.com/v1/player/8482206/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482206/landing",
+      "verifiedDisplayName": "Ethan Cardwell"
     },
     {
       "playerId": "8482411",
@@ -673,7 +754,8 @@
       "raw_sha256": "c94a368a553969acf9954447005f875758088ad0a41e97f7fb571efb9b2177f2",
       "retrieved_at": "2026-12-14T21:31:57.307790+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8482411/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482411/landing",
+      "verifiedDisplayName": "Hunter Shepard"
     },
     {
       "playerId": "8482465",
@@ -681,7 +763,8 @@
       "raw_sha256": "fa2e6ddd1275c10c297da8e23cf549fd0b9227c4f1951777af32db1afdbc22a0",
       "retrieved_at": "2026-12-14T21:31:57.267601+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8482465/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482465/landing",
+      "verifiedDisplayName": "Rémi Poirier"
     },
     {
       "playerId": "8482623",
@@ -689,7 +772,8 @@
       "raw_sha256": "dc11f90ca3d5a4c9c64240a1f043e561086acc923d72c510848590bcce4605f3",
       "retrieved_at": "2026-12-14T21:31:59.923724+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8482623/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482623/landing",
+      "verifiedDisplayName": "Josh Dunne"
     },
     {
       "playerId": "8482761",
@@ -697,7 +781,8 @@
       "raw_sha256": "fdab4880704c2188efd2e59e909bc717a5a1a53d819e7c76ba40ae1765defce8",
       "retrieved_at": "2026-12-14T21:32:00.015675+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8482761/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482761/landing",
+      "verifiedDisplayName": "Carl Lindbom"
     },
     {
       "playerId": "8482783",
@@ -705,7 +790,8 @@
       "raw_sha256": "c475d81b1add2d4f8ea2e2fd496bd0f6038d52c4e6317d891bc88aeb8f0b6e28",
       "retrieved_at": "2026-12-14T21:32:00.023472+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8482783/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482783/landing",
+      "verifiedDisplayName": "Aleksei Kolosov"
     },
     {
       "playerId": "8482821",
@@ -713,7 +799,8 @@
       "raw_sha256": "e9e6775670f57e4e3fbe705d1b316f9aa06260fb45f75655535ce603dc822ab7",
       "retrieved_at": "2026-12-14T21:32:00.035716+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8482821/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482821/landing",
+      "verifiedDisplayName": "Arvid Soderblom"
     },
     {
       "playerId": "8482911",
@@ -721,7 +808,8 @@
       "raw_sha256": "64dd96d4230e75034ff6ee5d769b260894b89025da0b1a82413ced68e72c97e7",
       "retrieved_at": "2026-12-14T21:31:59.904009+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8482911/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482911/landing",
+      "verifiedDisplayName": "Joel Nystrom"
     },
     {
       "playerId": "8482947",
@@ -729,7 +817,8 @@
       "raw_sha256": "c8650bc5c4560cff9aa72114adbfe62ce0a4884662fa4c33461badcf2b42b313",
       "retrieved_at": "2026-12-14T21:32:00.055453+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8482947/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482947/landing",
+      "verifiedDisplayName": "Zakhar Bardakov"
     },
     {
       "playerId": "8482949",
@@ -737,7 +826,8 @@
       "raw_sha256": "494f0f03bbc883c932aa78d903e8b750b6e08865b97f18dd068b69dd92cee9b5",
       "retrieved_at": "2026-12-14T21:32:00.016137+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8482949/landing"
+      "source": "https://api-web.nhle.com/v1/player/8482949/landing",
+      "verifiedDisplayName": "Arsenii Sergeev"
     },
     {
       "playerId": "8483114",
@@ -745,7 +835,8 @@
       "raw_sha256": "66bed79ef64df8b7860a4cb766ff87852a3d0ade6aab20638a69637392f1968d",
       "retrieved_at": "2026-12-14T21:32:00.036234+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8483114/landing"
+      "source": "https://api-web.nhle.com/v1/player/8483114/landing",
+      "verifiedDisplayName": "Thomas Milic"
     },
     {
       "playerId": "8483452",
@@ -753,7 +844,8 @@
       "raw_sha256": "89f6b22638868065ca21853209db25b5897f2f8aebed00865a4ee18fb3da01aa",
       "retrieved_at": "2026-12-14T21:32:00.059418+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8483452/landing"
+      "source": "https://api-web.nhle.com/v1/player/8483452/landing",
+      "verifiedDisplayName": "Hunter Haight"
     },
     {
       "playerId": "8483465",
@@ -761,7 +853,8 @@
       "raw_sha256": "25903e613eb9580fe707a7b91dd89a0a7f89e1f5decda975189a617ba99ef93e",
       "retrieved_at": "2026-12-14T21:32:00.067543+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8483465/landing"
+      "source": "https://api-web.nhle.com/v1/player/8483465/landing",
+      "verifiedDisplayName": "Joakim Kemell"
     },
     {
       "playerId": "8483512",
@@ -769,7 +862,8 @@
       "raw_sha256": "a4b96c54af908c684abc170fb5ec6a63f40cfddb8055a9ac642ccf8b558e61fd",
       "retrieved_at": "2026-12-14T21:31:59.991767+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8483512/landing"
+      "source": "https://api-web.nhle.com/v1/player/8483512/landing",
+      "verifiedDisplayName": "Matt Savoie"
     },
     {
       "playerId": "8483523",
@@ -777,7 +871,8 @@
       "raw_sha256": "fed7191dc4589c05289962b4c6b8af32c50083510e025fc3077cbbeb9b72a2f4",
       "retrieved_at": "2026-12-14T21:32:00.007657+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8483523/landing"
+      "source": "https://api-web.nhle.com/v1/player/8483523/landing",
+      "verifiedDisplayName": "Cameron Whitehead"
     },
     {
       "playerId": "8483531",
@@ -785,7 +880,8 @@
       "raw_sha256": "fc035761ee1678d6d909b3af0af9715140ee95ae28813b89a35ffbdfa0ae0ee5",
       "retrieved_at": "2026-12-14T21:32:04.764088+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8483531/landing"
+      "source": "https://api-web.nhle.com/v1/player/8483531/landing",
+      "verifiedDisplayName": "Brian Halonen"
     },
     {
       "playerId": "8483575",
@@ -793,7 +889,8 @@
       "raw_sha256": "0ba17f1bd014c9432487a2e2e586f745d1b7849d9b5fcae3a75a516c9af55ec0",
       "retrieved_at": "2026-12-14T21:32:04.764407+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8483575/landing"
+      "source": "https://api-web.nhle.com/v1/player/8483575/landing",
+      "verifiedDisplayName": "Matt Murray"
     },
     {
       "playerId": "8483630",
@@ -801,7 +898,8 @@
       "raw_sha256": "a4280e767b3ad99f0f761fbcda1e1337fbd4536fc04d2038fe1a9dd72768f0bf",
       "retrieved_at": "2026-12-14T21:32:04.603581+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8483630/landing"
+      "source": "https://api-web.nhle.com/v1/player/8483630/landing",
+      "verifiedDisplayName": "Pavol Regenda"
     },
     {
       "playerId": "8483668",
@@ -809,7 +907,8 @@
       "raw_sha256": "b08d1b048efe98e0710832f4cb721bb201f1f534c0a7717d3254eb0b7dee4715",
       "retrieved_at": "2026-12-14T21:32:04.659469+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8483668/landing"
+      "source": "https://api-web.nhle.com/v1/player/8483668/landing",
+      "verifiedDisplayName": "Nikke Kokko"
     },
     {
       "playerId": "8483699",
@@ -826,7 +925,8 @@
       "raw_sha256": "d1c3a164a8df5f97a8709eb39c16c2deb78d4b38a8fd4e2c35b558e3e312d3de",
       "retrieved_at": "2026-12-14T21:32:04.695819+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8483746/landing"
+      "source": "https://api-web.nhle.com/v1/player/8483746/landing",
+      "verifiedDisplayName": "Vyacheslav Buteyets"
     },
     {
       "playerId": "8484150",
@@ -834,7 +934,8 @@
       "raw_sha256": "e029b4b620e96a3ff65d32a6e103ce5eb3ce4ddf1da5baf364bcd3b0b294e778",
       "retrieved_at": "2026-12-14T21:32:04.696449+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8484150/landing"
+      "source": "https://api-web.nhle.com/v1/player/8484150/landing",
+      "verifiedDisplayName": "Hunter Brzustewicz"
     },
     {
       "playerId": "8484268",
@@ -842,7 +943,8 @@
       "raw_sha256": "f613b1c6c8140cd763c7c860c5f27cedf0bf7585eca9b44139f0c37633457645",
       "retrieved_at": "2026-12-14T21:32:04.771586+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8484268/landing"
+      "source": "https://api-web.nhle.com/v1/player/8484268/landing",
+      "verifiedDisplayName": "Nikita Tolopilo"
     },
     {
       "playerId": "8484529",
@@ -850,7 +952,8 @@
       "raw_sha256": "6c108e9e3613d1a103adb06d890d85e5a958d3e5138654f877cafda6f8534bbd",
       "retrieved_at": "2026-12-14T21:32:04.715641+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8484529/landing"
+      "source": "https://api-web.nhle.com/v1/player/8484529/landing",
+      "verifiedDisplayName": "Connor Clattenburg"
     },
     {
       "playerId": "8484793",
@@ -858,7 +961,8 @@
       "raw_sha256": "af80a70f399b1a48e277caa4fdb81677edabe079647d5cc6896b7186fd8c65f0",
       "retrieved_at": "2026-12-14T21:32:04.727617+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8484793/landing"
+      "source": "https://api-web.nhle.com/v1/player/8484793/landing",
+      "verifiedDisplayName": "Sacha Boisvert"
     },
     {
       "playerId": "8484900",
@@ -866,7 +970,8 @@
       "raw_sha256": "668c9f089c339d7de75089ebc4d20fe528503abf6a9deff4673fd58842f5fdb1",
       "retrieved_at": "2026-12-14T21:32:04.636497+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8484900/landing"
+      "source": "https://api-web.nhle.com/v1/player/8484900/landing",
+      "verifiedDisplayName": "Cooper Black"
     },
     {
       "playerId": "8484910",
@@ -874,7 +979,8 @@
       "raw_sha256": "12ac9096f3aaad34634605901d3a525a4d57a37df157ad8ff834c19ccc5e8cc8",
       "retrieved_at": "2026-12-14T21:32:04.655540+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8484910/landing"
+      "source": "https://api-web.nhle.com/v1/player/8484910/landing",
+      "verifiedDisplayName": "Victor Ostman"
     },
     {
       "playerId": "8485142",
@@ -882,7 +988,8 @@
       "raw_sha256": "401b989f39e1882c2b5543669e8f5247f8425330e7aa8dff729cc0fe27e78465",
       "retrieved_at": "2026-12-14T21:32:07.353975+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8485142/landing"
+      "source": "https://api-web.nhle.com/v1/player/8485142/landing",
+      "verifiedDisplayName": "Jackson Parsons"
     },
     {
       "playerId": "8485493",
@@ -890,7 +997,8 @@
       "raw_sha256": "7583deee0d9a9cb204315e7dc487cb3592eb99c6d9b2527f01283a10e6346102",
       "retrieved_at": "2026-12-14T21:32:07.354710+00:00",
       "shootsCatches": "R",
-      "source": "https://api-web.nhle.com/v1/player/8485493/landing"
+      "source": "https://api-web.nhle.com/v1/player/8485493/landing",
+      "verifiedDisplayName": "David Tomasek"
     },
     {
       "playerId": "8485511",
@@ -898,7 +1006,8 @@
       "shootsCatches": "R",
       "raw_sha256": "97fb79493cba75f46c7ed340eb1d3ad7f3bd2086aa9d40857f59c624b4634960",
       "retrieved_at": "2026-12-15T05:03:48.407082+00:00",
-      "source": "https://api-web.nhle.com/v1/player/8485511/landing"
+      "source": "https://api-web.nhle.com/v1/player/8485511/landing",
+      "verifiedDisplayName": "Quinn Hutson"
     },
     {
       "playerId": "8486540",
@@ -906,7 +1015,8 @@
       "raw_sha256": "d38fdebc36789848d1936601c281d850e46e4373b1f6ae7495eac1ec2e8ffeef",
       "retrieved_at": "2026-12-14T21:32:07.287842+00:00",
       "shootsCatches": "L",
-      "source": "https://api-web.nhle.com/v1/player/8486540/landing"
+      "source": "https://api-web.nhle.com/v1/player/8486540/landing",
+      "verifiedDisplayName": "Brett Epp"
     }
   ]
 }
