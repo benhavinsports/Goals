@@ -1,7 +1,7 @@
 import unittest
 
 from unrestricted.run_g0_g10 import (
-    run, resolve_collectively, scorer_goal_zone_alignment, evidence_axes,
+    run, resolve_collectively, scorer_goal_zone_alignment, evidence_axes, valid_goals,
 )
 from unrestricted.run_from_nhl import derive_projected_route_inputs
 from unrestricted.unrestricted_blender import goal_zone
@@ -422,16 +422,49 @@ class SequentialEliminationTests(unittest.TestCase):
             self.assertTrue(all(r["decision"] == expected and not r["advanced"] for r in rows))
             self.assertFalse(result["gate_trace"]["G7"]["records"])
 
-    def test_assist_metadata_cannot_change_the_selection_run(self):
+    def test_g7_traces_credited_assister_even_when_not_on_todays_unit(self):
         ledger, roster = fixture()
-        baseline = run(ledger, roster, DAY)
-        for event in ledger["historicalOfficialPbpEvents"]:
-            event["assist1PlayerId"] = "former-teammate"
-            event["assist2PlayerId"] = "p6"
-            event["creatorIds"] = ["p6"]
+        finish = next(e for e in ledger["historicalOfficialPbpEvents"]
+                      if e["gameId"] == "own-p0")
+        finish.pop("delivery", None)
+        finish["assist1PlayerId"] = "former-teammate"
+        finish["assistIds"] = ["former-teammate"]
         result = run(ledger, roster, DAY)
-        self.assertEqual(result["gate_trace"], baseline["gate_trace"])
-        self.assertEqual(result["core"], baseline["core"])
+        g7 = next(r for r in result["gate_trace"]["G7"]["records"] if r["player_id"] == "p0")
+        self.assertEqual(g7["decision"], "PASS")
+        self.assertEqual(g7["creation"][0]["kind"], "official_credited_assist_chain")
+        self.assertEqual(g7["creation"][0]["setup_player_ids"], ["former-teammate"])
+        self.assertFalse(any(p["player_id"] == "former-teammate" for p in roster))
+        g8 = next(r for r in result["gate_trace"]["G8"]["records"] if r["player_id"] == "p0")
+        self.assertEqual(g8["ownership"][0]["credited_finisher_id"], "p0")
+        self.assertEqual(g8["ownership"][0]["decision"], "PASS")
+        self.assertEqual(g8["ownership"][0]["historical_assist_player_ids"], ["former-teammate"])
+
+    def test_g7_unknown_creation_is_pending_but_does_not_block_g8(self):
+        ledger, roster = fixture()
+        finish = next(e for e in ledger["historicalOfficialPbpEvents"]
+                      if e["gameId"] == "own-p0")
+        finish.pop("delivery", None)
+        finish.pop("assist1PlayerId", None)
+        result = run(ledger, roster, DAY)
+        g7 = next(r for r in result["gate_trace"]["G7"]["records"] if r["player_id"] == "p0")
+        self.assertEqual(g7["decision"], "PENDING")
+        self.assertTrue(g7["advanced"])
+        g8 = next(r for r in result["gate_trace"]["G8"]["records"] if r["player_id"] == "p0")
+        self.assertEqual(g8["ownership"][0]["decision"], "PASS")
+        self.assertEqual(g8["ownership"][0]["creation_evidence_status"], "UNKNOWN")
+
+    def test_conflicting_assist_credit_does_not_conflict_the_credited_finish(self):
+        finish = goal("own-p0", 100, "p0", "UNRELATED_GOALIE",
+                      action="put_back", target="five_hole", assist="former-teammate")
+        corrected = dict(finish, assist1PlayerId="different-former-teammate")
+        valid, contradictions = valid_goals(
+            {"historicalOfficialPbpEvents": [finish, corrected]}, AS_OF, DAY
+        )
+        self.assertEqual(contradictions, [])
+        self.assertEqual(len(valid), 1)
+        self.assertEqual(valid[0]["assistEvidenceStatus"], "CONFLICT")
+        self.assertEqual(valid[0]["assistIds"], [])
 
     def test_g2_uses_existing_ledger_tag_not_a_new_archetype_guess(self):
         ledger, roster = fixture()
