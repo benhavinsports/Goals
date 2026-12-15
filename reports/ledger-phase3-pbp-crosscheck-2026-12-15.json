@@ -24,7 +24,20 @@
       "date": null,
       "period": null,
       "time_in_period": null,
-      "identity_verified": false
+      "identity_verified": false,
+      "supplemental_public_sources": {
+        "status": "official_gamecenter_event_found",
+        "gamecenter_url": "https://www.nhl.com/gamecenter/car-vs-mtl/2026/10/06/2026020045/playbyplay",
+        "gamecenter_event_match": {
+          "scorer": "Nick Suzuki",
+          "period": 1,
+          "remaining_time": "04:27",
+          "goal_time_elapsed": "15:33"
+        },
+        "localized_event_detail_url": "https://www.nhl.com/cs/gamecenter/car-vs-mtl/2026/10/06/2026020045",
+        "localized_shot_label": "Příklep",
+        "interpretation": "Locale-specific label is retained verbatim; do not map it to snap/wrist without validated NHL locale vocabulary. NHL recap wording and caption remain separate claims."
+      }
     },
     {
       "game_id": "2026020051",
@@ -344,12 +357,29 @@
       "date": null,
       "period": null,
       "time_in_period": null,
-      "identity_verified": false
+      "identity_verified": false,
+      "supplemental_public_sources": {
+        "status": "official_gamecenter_and_recap_found",
+        "gamecenter_url": "https://www.nhl.com/sv/gamecenter/stl-vs-dal/2026/12/12/2026020523",
+        "game_summary_url": "https://www.nhl.com/scores/htmlreports/20262027/GS020523.HTM",
+        "recap_url": "https://www.nhl.com/news/st-louis-blues-dallas-stars-game-recap-december-12-2026",
+        "gamecenter_event_match": {
+          "scorer": "Tyler Myers",
+          "period": 1,
+          "elapsed_time": "05:55"
+        },
+        "gamecenter_shot_label": "Snap",
+        "recap_shot_description": "wrist shot from the right point",
+        "interpretation": "Official Gamecenter and recap describe different release labels for the same scorer and time; preserve as a genuine source conflict pending visual evidence."
+      }
     }
   ],
   "limitations": [
     "The Dec 12 PBP snapshot lacks Nick Suzuki 2026020045/event 112 and Tyler Myers 2026020523/event 122.",
     "This cross-check does not include raw archived Gamecenter payloads and does not close any of the 21 conflicts.",
     "Recap, caption and PBP disagreements remain preserved."
-  ]
+  ],
+  "absent_from_dec12_snapshot": 2,
+  "supplemental_public_source_recoveries": 2,
+  "summary": "The Dec 12 archived PBP snapshot lacks two exact game/event keys, but official public Gamecenter/recap pages were subsequently found for both. This does not replace the missing archived raw payload or close either conflict."
 }
