@@ -25,17 +25,44 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Retry public snapshot retrieval
+      - name: Retrieve matching public snapshot and coverage receipt
         run: |
           mkdir -p ledger-health
-          curl --fail --silent --show-error --location --max-time 40 --retry 3 \
-            https://benhavinsports.github.io/Goals/data/player-ledger.json \
-            --output ledger-health/player-ledger.json
+          for attempt in 1 2 3 4; do
+            if curl --fail --silent --show-error --location --max-time 40 --retry 1 \
+              https://benhavinsports.github.io/Goals/data/player-ledger.json \
+              --output ledger-health/player-ledger.json &&
+              curl --fail --silent --show-error --location --max-time 40 --retry 1 \
+              https://benhavinsports.github.io/Goals/data/ledger-coverage.json \
+              --output ledger-health/published-coverage.json &&
+              python -c 'import hashlib,json,pathlib; p=pathlib.Path("ledger-health"); d=json.loads((p/"published-coverage.json").read_bytes()); assert d["input"]["sha256"]==hashlib.sha256((p/"player-ledger.json").read_bytes()).hexdigest(), "Published receipt does not match snapshot bytes"; assert d["technical_integrity"]=="pass" and not d["failures"], "Published audit did not pass"'; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 4 ]; then sleep 5; fi
+          done
+          echo "Unable to retrieve matching, passing Ledger snapshot and coverage receipt" >&2
+          exit 1
       - name: Verify identities, evidence states, mirror and freshness
         run: |
           python -m unittest discover -s tests -p test_public_ledger_audit.py
           python -m scripts.audit_public_ledger ledger-health/player-ledger.json \
             ledger-health/coverage.json --disputes data/ledger-dec14-conflict-register.json --max-age-hours 30
+      - name: Compare independent audit with published receipt
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("ledger-health")
+          published = json.loads((p / "published-coverage.json").read_bytes())
+          independent = json.loads((p / "coverage.json").read_bytes())
+          keys = ("input", "season", "generated_at", "technical_integrity", "profile_totals",
+                  "distinct_nhl_player_ids", "credited_goals", "goalie_eligible_events",
+                  "profile_field_states", "event_field_states", "field_review_summary")
+          for key in keys:
+              if key not in published or key not in independent or published[key] != independent[key]:
+                  raise SystemExit(f"Public Ledger receipt mismatch: {key}")
+          print("Published receipt and independent audit agree on snapshot hash and coverage.")
+          PY
       - name: Retain audit and immutable snapshot
         if: always()
         uses: actions/upload-artifact@v4
