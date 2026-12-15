@@ -656,10 +656,16 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
             input_snapshot_dir.mkdir(parents=True, exist_ok=True)
             (input_snapshot_dir / "ledger.json").write_bytes(ledger_path.read_bytes())
             (input_snapshot_dir / "roster.json").write_bytes(roster_path.read_bytes())
-        completed = subprocess.run(
-            [sys.executable, str(runner), str(ledger_path), str(roster_path), capture["date"]],
-            capture_output=True, text=True, check=True,
-        )
+        try:
+            completed = subprocess.run(
+                [sys.executable, str(runner), str(ledger_path), str(roster_path), capture["date"]],
+                capture_output=True, text=True, check=True,
+            )
+        except subprocess.CalledProcessError as exc:
+            detail = (exc.stderr or exc.stdout or "").strip()
+            raise RuntimeError(
+                f"Unrestricted G0-G10 subprocess failed with exit {exc.returncode}:\\n{detail}"
+            ) from exc
         result = json.loads(completed.stdout)
     canonical = json.dumps([ledger, roster], sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     fingerprint = sha256(canonical.encode("utf-8")).hexdigest()
