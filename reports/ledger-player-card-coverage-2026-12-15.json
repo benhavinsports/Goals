@@ -137,8 +137,27 @@
   },
   "generated_matrix": {
     "csv": "named-player-field-coverage.csv",
-    "csv_sha256": "3a877c7ce8649f03f70106b69efd44b1541828c9e9d7e96e38074e9a91a07d44",
-    "row_count": 1030
+    "csv_sha256": "8cbaab5b0ac70a52b92ff0f8a25c483a22c672c6d955a3417267e92557087ef8",
+    "row_count": 1030,
+    "unique_nhl_player_ids": 1028,
+    "duplicate_role_ids": [
+      {
+        "player_id": "8478048",
+        "name": "Igor Shesterkin",
+        "roles": [
+          "goalie",
+          "skater"
+        ]
+      },
+      {
+        "player_id": "8482661",
+        "name": "Jesper Wallstedt",
+        "roles": [
+          "goalie",
+          "skater"
+        ]
+      }
+    ]
   },
   "status": "AUDIT_OUTPUT_ONLY_NOT_PHASE3_CERTIFICATION",
   "limitations": [
