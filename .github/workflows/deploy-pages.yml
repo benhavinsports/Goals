@@ -50,7 +50,7 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
           path: native-result
-      - name: Save first complete certified native card without replacing history
+      - name: Save or refresh same-core native card with archived evidence audit
         id: save
         if: github.event_name == 'workflow_run' && steps.native.outputs.name != ''
         env:
@@ -134,7 +134,7 @@ jobs:
                   prior = json.loads(progress.read_text()) if progress.exists() else {}
                   if (summary['as_of'], summary['games_covered']) >= (prior.get('as_of', ''), prior.get('games_covered', -1)):
                       progress.write_text(json.dumps(summary, indent=2) + '\n')
-              if valid and not target.exists():
+              if valid:
                   result['verified'] = True
                   result['pregame'] = pregame
                   result['publishedAt'] = issued.isoformat()
@@ -142,10 +142,41 @@ jobs:
                   result['source_workflow_run_id'] = os.environ['SOURCE_RUN']
                   result['evaluated_players'] = len(result.get('evaluated', []))
                   target.parent.mkdir(parents=True, exist_ok=True)
-                  with target.open('x') as f:
-                      json.dump(result, f, indent=2)
-                      f.write('\n')
-                  saved = True
+                  if not target.exists():
+                      with target.open('x') as f:
+                          json.dump(result, f, indent=2)
+                          f.write('\n')
+                      saved = True
+                  else:
+                      prior_text = target.read_text()
+                      prior = json.loads(prior_text)
+                      prior_ids = sorted((str(x['game_id']), str(x['player_id'])) for x in prior.get('core', []))
+                      new_ids = sorted((str(x['game_id']), str(x['player_id'])) for x in core)
+                      def has_credited_assist_chain(card):
+                          return any(
+                              evidence.get('status') == 'SUPPORTED'
+                              and evidence.get('kind') == 'official_credited_assist_chain'
+                              for row in card.get('gate_trace', {}).get('G7', {}).get('records', [])
+                              for evidence in row.get('creation', [])
+                          )
+                      same_core = prior_ids == new_ids
+                      newer_run = str(result.get('as_of') or '') > str(prior.get('as_of') or '')
+                      adds_g7_receipts = has_credited_assist_chain(result) and not has_credited_assist_chain(prior)
+                      if same_core and newer_run and adds_g7_receipts:
+                          prior_run = str(prior.get('run_id') or 'previous-card').replace('/', '_')
+                          history = Path('unrestricted/card-history') / day / (prior_run + '.json')
+                          history.parent.mkdir(parents=True, exist_ok=True)
+                          if not history.exists():
+                              history.write_text(prior_text + ('\n' if not prior_text.endswith('\n') else ''))
+                          result['card_revision'] = {
+                              'reason': 'same Core; restored official credited-assist evidence in G7',
+                              'prior_run_id': prior.get('run_id'),
+                              'prior_as_of': prior.get('as_of'),
+                              'history_archive': str(history),
+                              'selection_changed': False,
+                          }
+                          target.write_text(json.dumps(result, indent=2) + '\n')
+                          saved = True
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               print('saved=' + str(saved).lower(), file=f)
           PY
@@ -153,6 +184,7 @@ jobs:
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add unrestricted/cards
+            if [ -d unrestricted/card-history ]; then git add unrestricted/card-history; fi
             if [ -d unrestricted/progress ]; then git add unrestricted/progress; fi
             git commit -m 'Preserve native Unrestricted research and issued cards'
             git push origin main
