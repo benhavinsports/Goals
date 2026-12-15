@@ -9816,6 +9816,17 @@
             "00:22.840",
             "00:26.640"
           ]
+        },
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "slap",
+          "source": "https://www.nhl.com/video/wsh-cgy-middleton-scores-goal-against-logan-thompson-6409328060112",
+          "source_sha256": "1a4a55e628b73c224abadc4dbf64efb3674b57d97a9ac806a5ac54af8bd43bcc",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:07.060",
+            "00:09.160"
+          ]
         }
       }
     },
@@ -14252,6 +14263,243 @@
             "00:38.140",
             "00:40.140"
           ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020078",
+      "eventId": 579,
+      "shooterId": "8482809",
+      "goalieId": "8481519",
+      "date": "2026-10-10",
+      "period": 2,
+      "timeInPeriod": "03:28",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "d965f6c183260fab74d1c19c7145d86b8c8229d07bb652e7c1dd49a320332d13",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "value": "interior_receiver",
+          "source": "https://www.nhl.com/video/car-chi-blake-scores-goal-against-spencer-knight-6406622754112",
+          "source_sha256": "f9f806501a3506cc091a3ce6ee293b937f6786ed7ca9cba980f761c1a5a84238",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:41.520",
+            "00:43.400"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020112",
+      "eventId": 1129,
+      "shooterId": 8480801,
+      "goalieId": 8482447,
+      "date": "2026-10-15",
+      "period": 4,
+      "timeInPeriod": "02:23",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "f91c527814246322b1ef42c5d84ceb6229147908cf29f4dee349f0858f370492",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "wrist",
+          "source": "https://www.nhl.com/video/van-fla-tkachuk-scores-goal-against-leevi-merilainen-6406941688112",
+          "source_sha256": "c11b3ea32bc927ad3a161a5de1fbe39f504d7afe7997437fbc8d1a4b08735056",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:32.299",
+            "00:38.060"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020131",
+      "eventId": 580,
+      "shooterId": 8481726,
+      "goalieId": 8476412,
+      "date": "2026-10-17",
+      "period": 2,
+      "timeInPeriod": "07:05",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "decb149db314175f6fcbd3e2eeed599eb51223efdbae96900c4cc7322ef81cf1",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "deflection",
+          "source": "https://www.nhl.com/video/stl-nsh-edstrom-scores-shg-against-jordan-binnington-6407033780112",
+          "source_sha256": "9e99607ac033e074dd4c34fd5352f5140d1421c4f5809965247f544071bd7db2",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:32.360",
+            "00:37.360"
+          ]
+        },
+        "shooterArchetype": {
+          "type": "official_clip",
+          "value": "net_front_redirector",
+          "source": "https://www.nhl.com/video/stl-nsh-edstrom-scores-shg-against-jordan-binnington-6407033780112",
+          "source_sha256": "9e99607ac033e074dd4c34fd5352f5140d1421c4f5809965247f544071bd7db2",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:32.360",
+            "00:37.360"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020133",
+      "eventId": 301,
+      "shooterId": 8475786,
+      "goalieId": 8478872,
+      "date": "2026-10-17",
+      "period": 1,
+      "timeInPeriod": "13:21",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "1d5ab308a23b60913991307ab605fb200c1b91cdb1e76b2488cbc1ba2a42f4bc",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "backhand",
+          "source": "https://www.nhl.com/video/edm-uta-hyman-scores-ppg-against-karel-vejmelka-6407036442112",
+          "source_sha256": "0a3df98ce4def52d250aea424df05cc4a33598555ae2028b4ced1de7c2b4c409",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:09.080",
+            "00:10.840"
+          ]
+        },
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "interior_receiver",
+          "source": "https://www.nhl.com/news/edmonton-oilers-utah-mammoth-game-recap-october-17-2026",
+          "source_sha256": "d38bc30449c68767a9b013b0d3619aed20933584c242ae4e2ed31d16e550fc8f",
+          "receipt_kind": "official_exact_event_recap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020159",
+      "eventId": 749,
+      "shooterId": 8485388,
+      "goalieId": 8475311,
+      "date": "2026-10-22",
+      "period": 2,
+      "timeInPeriod": "14:06",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "069ce1898710604c8dbec33651038139f603486e5f9906c2ce92a0bc09542391",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "one_timer",
+          "source": "https://www.nhl.com/video/lak-nyi-eklund-scores-ppg-against-darcy-kuemper-6407265779112",
+          "source_sha256": "f4a259c1c5c7915bd7469287c657e58b2d6777986362d7587eb5601d4d812241",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:15.580",
+            "00:18.920"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020233",
+      "eventId": 452,
+      "shooterId": 8479337,
+      "goalieId": 8474593,
+      "date": "2026-11-02",
+      "period": 2,
+      "timeInPeriod": "01:26",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "013bd60edf6c0430718abb77311ec6c541b00c193c38867e9963a048da3117a9",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "wrist",
+          "source": "https://www.nhl.com/video/det-fla-debrincat-scores-goal-against-jacob-markstrom-6407814266112",
+          "source_sha256": "ff7debd533c469b315f08a6dd0ed5a0c5126468750255d55169c95835c361e10",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:28.620",
+            "00:31.800"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020287",
+      "eventId": 988,
+      "shooterId": 8480018,
+      "goalieId": 8482661,
+      "date": "2026-11-10",
+      "period": 3,
+      "timeInPeriod": "18:22",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "4ddc5edfb9e2774398a949eb03f5022268340068917e0b86b7da0d4f789398ca",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "put_back",
+          "source": "https://www.nhl.com/video/min-mtl-suzuki-scores-goal-against-jesper-wallstedt-6408216088112",
+          "source_sha256": "59fe926dbb8d1291521b357f37d811fe62aa3af3eb75c8d18e9d2f36c2aa5ba6",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:54.380",
+            "00:59.280"
+          ]
+        },
+        "shooterArchetype": {
+          "type": "official_clip",
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/video/min-mtl-suzuki-scores-goal-against-jesper-wallstedt-6408216088112",
+          "source_sha256": "59fe926dbb8d1291521b357f37d811fe62aa3af3eb75c8d18e9d2f36c2aa5ba6",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:54.380",
+            "00:59.280"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020096",
+      "eventId": 905,
+      "shooterId": "8480459",
+      "goalieId": "8481035",
+      "date": "2026-10-13",
+      "period": 3,
+      "timeInPeriod": "07:54",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "7bba0429eb925780045873bb78177a29ebcb098c54b313afe4af2d35dbed562a",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "value": "one_timer",
+          "source": "https://www.nhl.com/blues/news/topic/gameday/st-louis-blues-ottawa-senators-game-recap-october-13-2026-x3563",
+          "source_sha256": "6ebbc2df59c254fefd6a8fe5a12a0fe597cb0077ce21a72b221e3825126afc26",
+          "receipt_kind": "official_exact_event_recap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020113",
+      "eventId": 529,
+      "shooterId": 8478542,
+      "goalieId": 8482193,
+      "date": "2026-10-15",
+      "period": 1,
+      "timeInPeriod": "19:30",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "d4a54b68ea88e9d127b89806fc8e00ac125dbd88538a70e72655920a319a6e88",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_recap",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/devils/news/topic/game-day/njd-vs-nyr/10-15-2026/2026020113/game-story-2026020113",
+          "source_sha256": "ae0dcbe8f849ecba071adfa3aa874e117c0ffdceee4bd66d3dd8bda5f73e7e4a",
+          "receipt_kind": "official_exact_event_recap"
         }
       }
     }
