@@ -1,11 +1,17 @@
 """Lookup-only handoff from saved records to the Unrestricted gates."""
 from collections import defaultdict
+import json
+from pathlib import Path
 try:
     from .permanent_gate_evidence import normalize_lane
     from .unrestricted_blender import utc_instant
+    from nhl_true_blender_engine.player_ledger_clips import clip_id, index as clip_index
+    from nhl_true_blender_engine.player_ledger_snapshot_review import FIELDS as REVIEW_FIELDS, enrich as enrich_snapshot_review, load as load_snapshot_review
 except ImportError:
     from permanent_gate_evidence import normalize_lane
     from unrestricted_blender import utc_instant
+    from nhl_true_blender_engine.player_ledger_clips import clip_id, index as clip_index
+    from nhl_true_blender_engine.player_ledger_snapshot_review import FIELDS as REVIEW_FIELDS, enrich as enrich_snapshot_review, load as load_snapshot_review
 
 
 def label(value):
@@ -25,6 +31,154 @@ def event_key(row):
         ("gameId", "game_id"), ("eventId", "event_id"),
         ("shooterId", "shooter_id"), ("goalieId", "goalie_id"),
     ))
+
+
+def enrich_official_goal_events(events, as_of, root=None):
+    """Apply the exact clip and reviewed-snapshot evidence used by the public Ledger.
+
+    Only exact official credited-goal identities are joined. Existing values are
+    never overwritten; disagreements are retained in the handoff audit.
+    """
+    base = Path(root) if root else Path(__file__).resolve().parents[1]
+    clip_path = base / "data" / "ledger-goal-clip-evidence-2026-27.json"
+    review_path = base / "data" / "ledger-reviewed-snapshot-evidence-2026-12-14.json"
+    clip_bundle = json.loads(clip_path.read_text(encoding="utf-8"))
+    review_bundle = json.loads(review_path.read_text(encoding="utf-8"))
+    if clip_bundle.get("season") != "20262027" or review_bundle.get("season") != "20262027":
+        raise ValueError("Ledger event evidence must match the 2026-27 NHL season")
+    clip_stamp = clip_bundle.get("observed_at")
+    review_stamp = review_bundle.get("snapshot_as_of")
+    if not clip_stamp or not review_stamp:
+        raise ValueError("Ledger event evidence is missing its publication timestamp")
+
+    clips = clip_index(clip_bundle)
+    reviews = load_snapshot_review(review_path)
+    use_clips = current({"published_at": clip_stamp}, as_of)
+    use_reviews = current({"published_at": review_stamp}, as_of)
+    coverage = {
+        "clip_bundle_observed_at": clip_stamp,
+        "clip_annotations_available": len(clips),
+        "clip_event_matches": 0,
+        "clip_fields_applied": 0,
+        "clip_source_receipts_added": 0,
+        "snapshot_review_as_of": review_stamp,
+        "snapshot_review_events_available": len(reviews),
+        "snapshot_review_event_matches": 0,
+        "snapshot_review_fields_available": sum(len(row.get("fields", {})) for row in reviews.values()),
+        "snapshot_review_fields_applied": 0,
+        "snapshot_review_source_receipts_added": 0,
+        "enriched_events": 0,
+        "conflict_count": 0,
+        "conflicts": [],
+    }
+    conflicts = []
+    enriched = []
+    for original in events:
+        row = dict(original)
+        key = event_key(row)
+        sources = {}
+        stamps = []
+
+        if use_clips:
+            annotation = clips.get(key)
+            clip_source = (annotation or {}).get("source")
+            if (annotation and row.get("emptyNet") is False and clip_id(clip_source)
+                    and clip_id(clip_source) == clip_id(row.get("clip"))):
+                coverage["clip_event_matches"] += 1
+                for field in ("finishingAction", "goalieTarget", "edgeArea", "shooterArchetype"):
+                    value = annotation.get(field)
+                    if not value:
+                        continue
+                    existing = row.get(field)
+                    if existing and existing != value:
+                        conflicts.append({"event": list(key), "field": field,
+                                          "existing": existing, "ledger_value": value,
+                                          "source": annotation.get(field + "Source") or clip_source})
+                        continue
+                    if not existing:
+                        row[field] = value
+                        coverage["clip_fields_applied"] += 1
+                    source = annotation.get(field + "Source") or clip_source
+                    if field in ("edgeArea", "shooterArchetype"):
+                        source_field = field + "Source"
+                        if not row.get(source_field):
+                            row[source_field] = source
+                            coverage["clip_source_receipts_added"] += 1
+                    if source:
+                        sources[field] = source
+                        stamps.append(clip_stamp)
+
+        if use_reviews:
+            review = reviews.get(key)
+            if review:
+                coverage["snapshot_review_event_matches"] += 1
+                # Re-run the existing public-Ledger validator with the reviewed
+                # fields cleared, so it validates exact PBP identity and source
+                # receipts even when a matching value was already present.
+                probe = dict(row)
+                for field, source_field in REVIEW_FIELDS.items():
+                    probe.pop(field, None)
+                    probe.pop(source_field, None)
+                candidate = enrich_snapshot_review(probe, reviews)
+                for field, source_field in REVIEW_FIELDS.items():
+                    receipt = review.get("fields", {}).get(field)
+                    if not receipt or candidate.get(field) != receipt.get("value"):
+                        continue
+                    value = receipt["value"]
+                    existing = row.get(field)
+                    if existing and existing != value:
+                        conflicts.append({"event": list(key), "field": field,
+                                          "existing": existing, "ledger_value": value,
+                                          "source": receipt.get("source")})
+                        continue
+                    if not existing:
+                        row[field] = value
+                        coverage["snapshot_review_fields_applied"] += 1
+                    if not row.get(source_field) and candidate.get(source_field):
+                        row[source_field] = candidate[source_field]
+                        coverage["snapshot_review_source_receipts_added"] += 1
+                    sources[field] = receipt["source"]
+                    stamps.append(review_stamp)
+
+        if sources:
+            row["ledger_evidence_sources"] = {
+                **(row.get("ledger_evidence_sources") or {}), **sources
+            }
+            row["ledger_evidence_published_at"] = max(stamps, key=utc_instant)
+            coverage["enriched_events"] += 1
+        enriched.append(row)
+
+    coverage["conflict_count"] = len(conflicts)
+    coverage["conflicts"] = conflicts[:50]
+    return enriched, coverage
+
+
+def attach_ledger_events_to_profiles(permanent, events):
+    """Make newly joined Ledger events available to G0's concession lookup."""
+    out = dict(permanent or {})
+    verified = list(out.get("verified_goal_event_ledger", []))
+    annotations = list(out.get("scorer_archetype_annotations", []))
+    for event in events:
+        sources = event.get("ledger_evidence_sources") or {}
+        published = event.get("ledger_evidence_published_at")
+        if not sources or not published:
+            continue
+        row = dict(event)
+        row["published_at"] = published
+        row["annotation_source"] = (
+            sources.get("shooterArchetype") or sources.get("edgeArea")
+            or sources.get("finishingAction") or sources.get("goalieTarget")
+        )
+        verified.append(row)
+        if event.get("shooterArchetype"):
+            source = event.get("shooterArchetypeSource") or sources.get("shooterArchetype")
+            if source:
+                annotation = dict(row)
+                annotation["source"] = source
+                annotations.append(annotation)
+    out["verified_goal_event_ledger"] = verified
+    out["scorer_archetype_annotations"] = annotations
+    return out
 
 
 def ledgers_by_id(permanent, scouting, as_of):
