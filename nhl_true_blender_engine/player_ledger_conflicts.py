@@ -95,6 +95,7 @@ def index(payload):
         scope = str(register.get("scope") or ("frozen" if str(as_of or "").startswith("2026-12-14") else "live"))
         register_id = str(register.get("register_id") or f"{scope}-{str(as_of or number)[:10]}")
         local_statuses = Counter()
+        scopes[scope]["resolved"] += 0
         local_total = len(rows)
         for raw in rows:
             game_id = _numbered(raw.get("event_id"), r"nhl:game:(\d+):event:\d+", "game event")
