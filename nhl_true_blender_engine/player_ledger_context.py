@@ -1,10 +1,10 @@
-"""Build dated, source-preserving roster, deployment and goalie-start context.
+"""Build cumulative dated, source-preserving roster and goalie context.
 
 These are historical observations only. Projected line assignments and roles are
-never promoted to confirmed current deployment.
+never promoted to confirmed current deployment. The previous cache is merged so
+GitHub Actions artifact expiry cannot silently erase older dated observations.
 """
 from collections import defaultdict
-import json
 
 
 def _stamp(row):
@@ -35,18 +35,72 @@ def _goal_key(row):
     return str(goal.get("gameId") or goal.get("game_id") or ""), str(goal.get("eventId") or goal.get("event_id") or "")
 
 
-def build_context(snapshots):
-    """Merge archived input artifacts into per-player dated observations."""
+def _lineup_key(row):
+    units = tuple(sorted(str(x) for x in (row.get("projected_units") or []) if x))
+    return (
+        str(row.get("game_id") or ""), str(row.get("team") or ""), str(row.get("mode") or ""),
+        bool(row.get("confirmed")), str(row.get("availability") or ""), units,
+    )
+
+
+def _deployment_key(row):
+    return (
+        str(row.get("game_id") or ""), str(row.get("team") or ""), str(row.get("unit") or ""),
+        str(row.get("role") or ""), str(row.get("role_projection_method") or ""),
+        bool(row.get("not_current_role_confirmation")), _goal_key(row),
+        str(row.get("role_evidence_source") or ""),
+    )
+
+
+def _goalie_start_key(row):
+    return (
+        str(row.get("game_id") or ""), str(row.get("home_away") or ""),
+        str(row.get("team") or ""), str(row.get("goalie_status") or ""),
+        str(row.get("mode") or ""), bool(row.get("confirmed")),
+    )
+
+
+def build_context(snapshots, previous=None):
+    """Merge archived input artifacts and the last published context cache."""
+    previous = previous or {}
     lineup = defaultdict(dict)
     deployment = defaultdict(dict)
     goalie_starts = defaultdict(dict)
-    stamps = []
-    artifact_ids = set()
+    stamps = [str(previous.get("as_of") or "")] if previous.get("as_of") else []
+    artifact_ids = set(str(x) for x in (previous.get("source_artifact_ids") or []) if x)
 
-    for snapshot in snapshots or []:
-        artifact_id = str(snapshot.get("artifact_id") or "")
-        if artifact_id:
-            artifact_ids.add(artifact_id)
+    # Seed with every previously retained dated observation.
+    for pid, card in (previous.get("skaters") or {}).items():
+        for row in card.get("lineup_observations") or []:
+            row = dict(row)
+            artifact_id = str(row.get("snapshot_artifact_id") or "")
+            if artifact_id:
+                artifact_ids.add(artifact_id)
+            _keep_latest(lineup, str(pid), _lineup_key(row), row)
+        for row in card.get("deployment_observations") or []:
+            row = dict(row)
+            artifact_id = str(row.get("snapshot_artifact_id") or "")
+            if artifact_id:
+                artifact_ids.add(artifact_id)
+            _keep_latest(deployment, str(pid), _deployment_key(row), row)
+
+    for pid, card in (previous.get("goalies") or {}).items():
+        for row in card.get("goalie_start_observations") or []:
+            row = dict(row)
+            artifact_id = str(row.get("snapshot_artifact_id") or "")
+            if artifact_id:
+                artifact_ids.add(artifact_id)
+            _keep_latest(goalie_starts, str(pid), _goalie_start_key(row), row)
+
+    # Older cache versions stored counts but not the artifact ID list. Preserve
+    # their count as opaque legacy receipts rather than reducing the history.
+    prior_count = int(previous.get("source_artifact_count") or 0)
+    while len(artifact_ids) < prior_count:
+        artifact_ids.add(f"legacy-context-archive-{len(artifact_ids) + 1}")
+
+    for index, snapshot in enumerate(snapshots or []):
+        artifact_id = str(snapshot.get("artifact_id") or f"snapshot-without-id-{index}")
+        artifact_ids.add(artifact_id)
         as_of = str(snapshot.get("as_of") or "")
         created = str(snapshot.get("artifact_created_at") or "")
         if as_of:
@@ -60,12 +114,7 @@ def build_context(snapshots):
             if not pid.isdecimal() or not game_id:
                 continue
             row = _metadata(raw, snapshot)
-            units = tuple(sorted(str(x) for x in (row.get("projected_units") or []) if x))
-            key = (
-                game_id, str(row.get("team") or ""), str(row.get("mode") or ""),
-                bool(row.get("confirmed")), str(row.get("availability") or ""), units,
-            )
-            _keep_latest(lineup, pid, key, row)
+            _keep_latest(lineup, pid, _lineup_key(row), row)
 
         for raw in snapshot.get("deployments") or []:
             pid = str(raw.get("player_id") or "")
@@ -73,13 +122,7 @@ def build_context(snapshots):
             if not pid.isdecimal() or not game_id:
                 continue
             row = _metadata(raw, snapshot)
-            key = (
-                game_id, str(row.get("team") or ""), str(row.get("unit") or ""),
-                str(row.get("role") or ""), str(row.get("role_projection_method") or ""),
-                bool(row.get("not_current_role_confirmation")), _goal_key(row),
-                str(row.get("role_evidence_source") or ""),
-            )
-            _keep_latest(deployment, pid, key, row)
+            _keep_latest(deployment, pid, _deployment_key(row), row)
 
         for game in snapshot.get("games") or []:
             game_id = str(game.get("game_id") or "")
@@ -109,12 +152,7 @@ def build_context(snapshots):
                     "published_at": game.get("published_at"),
                 }
                 row = _metadata(row, snapshot)
-                key = (
-                    game_id, side, str(row.get("team") or ""),
-                    str(row.get("goalie_status") or ""), str(row.get("mode") or ""),
-                    bool(row.get("confirmed")),
-                )
-                _keep_latest(goalie_starts, pid, key, row)
+                _keep_latest(goalie_starts, pid, _goalie_start_key(row), row)
 
     def sorted_rows(mapping):
         return {
@@ -129,16 +167,15 @@ def build_context(snapshots):
             "deployment_observations": sorted(deployment.get(pid, {}).values(), key=lambda row: (_stamp(row), str(row.get("snapshot_created_at") or "")), reverse=True),
         }
     goalies = {
-        pid: {
-            "goalie_start_observations": rows,
-        }
+        pid: {"goalie_start_observations": rows}
         for pid, rows in sorted_rows(goalie_starts).items()
     }
     return {
         "schema_version": 1,
         "as_of": max(stamps) if stamps else None,
         "source_artifact_count": len(artifact_ids),
-        "source_snapshot_count": len(snapshots or []),
+        "source_snapshot_count": len(artifact_ids),
+        "source_artifact_ids": sorted(artifact_ids),
         "skaters": skaters,
         "goalies": goalies,
     }
