@@ -21556,6 +21556,17 @@
           "source_sha256": "1d3147f70aaf55f2bb360dec29645e6bfe1d5a006caf7258b888ccdd7a72bb51",
           "excerpt_sha256": "e0c0aa55024e94f2885724e4ceadbe6cf38fdc1b58763debef30564dfb69edb2",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "goalieTarget": {
+          "type": "independent_recap",
+          "value": "glove_side",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892719",
+          "source_sha256": "e3d827ccd8ae9a48a845d47ffa54ea782d26ae9138ff10fd9ac9f4dc67c100f2",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892719",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-15T05:46:40Z",
+          "observation": "Holmstrom beat Dostal glove side on the 2:41 third-period hat trick goal, not either earlier goal."
         }
       }
     },
@@ -33631,6 +33642,665 @@
           "receipt_kind": "independently_reported_exact_credited_goal",
           "published_at": "2026-11-09T02:24:34Z",
           "observation": "Scheifele's own one-timer came from the high slot; Perfetti set it up."
+        }
+      }
+    },
+    {
+      "gameId": "2026020312",
+      "eventId": 755,
+      "shooterId": 8476460,
+      "goalieId": 8481519,
+      "date": "2026-11-14",
+      "period": 2,
+      "timeInPeriod": "16:05",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "3d9b396e463a23818f4831a61e5f13561f561c9846325a190f4e11a6b4eea649",
+      "fields": {
+        "goalieTarget": {
+          "type": "independent_recap",
+          "value": "glove_side",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892708",
+          "source_sha256": "285de26cc16631f8b8b384c5126fd69e5e655f17d647ed5047ef5120963c3fbf",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892708",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-14T23:56:34Z",
+          "observation": "Scheifele beat Knight glove side with exactly 3:55 left in period two to make it 4-1."
+        }
+      }
+    },
+    {
+      "gameId": "2026020317",
+      "eventId": 648,
+      "shooterId": 8478020,
+      "goalieId": 8483703,
+      "date": "2026-11-14",
+      "period": 2,
+      "timeInPeriod": "08:41",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "b0ba46b535ae1c6d9a86e735ccd3bbd6e0057836b0b54a0effc5877e6cf95807",
+      "fields": {
+        "goalieTarget": {
+          "type": "independent_recap",
+          "value": "blocker_side",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892713",
+          "source_sha256": "434c7f21a1b403fb31e965dcb06c004d255c8be47d21c2d7295c4b019cd9a9c6",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892713",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-15T03:08:34Z",
+          "observation": "Amadio beat Murashov blocker side after intercepting Dewar's pass at 8:41 of period two."
+        }
+      }
+    },
+    {
+      "gameId": "2026020320",
+      "eventId": 129,
+      "shooterId": 8480801,
+      "goalieId": 8480981,
+      "date": "2026-11-14",
+      "period": 1,
+      "timeInPeriod": "05:12",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "49150784835b70bd4393d9e3ab8a200e9ef09c3eae463848a84e7f7adc5742d0",
+      "fields": {
+        "goalieTarget": {
+          "type": "independent_recap",
+          "value": "glove_side",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892716",
+          "source_sha256": "22bac9f31c92b19801a0eced0538c841fe5764bd3e4591a224faff20f4e6d679",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892716",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-15T02:53:38Z",
+          "observation": "Brady Tkachuk's power-play goal at 5:12 of the first beat Hofer glove side."
+        }
+      }
+    },
+    {
+      "gameId": "2026020321",
+      "eventId": 2340221,
+      "shooterId": 8480830,
+      "goalieId": 8478916,
+      "date": "2026-11-14",
+      "period": 2,
+      "timeInPeriod": "02:03",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "b08f649066c1e6f75160b40080fc75339c429d60855d173eb28c0f29fb5f9670",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "r_circle",
+          "source": "https://www.espn.com/nhl/recap?gameId=401891809",
+          "source_sha256": "d5562fa20747d4787c4b7139155ae69d82aaeb4426af73ab639e666aedbece97",
+          "publisher": "Associated Press",
+          "provider_game_id": "401891809",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-14T21:28:34Z",
+          "observation": "Svechnikov scored the first of two second-period power-play goals from the right circle, making it 3-0."
+        }
+      }
+    },
+    {
+      "gameId": "2026020321",
+      "eventId": 2340302,
+      "shooterId": 8480830,
+      "goalieId": 8478916,
+      "date": "2026-11-14",
+      "period": 2,
+      "timeInPeriod": "10:05",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "b08f649066c1e6f75160b40080fc75339c429d60855d173eb28c0f29fb5f9670",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "r_circle",
+          "source": "https://www.espn.com/nhl/recap?gameId=401891809",
+          "source_sha256": "d5562fa20747d4787c4b7139155ae69d82aaeb4426af73ab639e666aedbece97",
+          "publisher": "Associated Press",
+          "provider_game_id": "401891809",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-14T21:28:34Z",
+          "observation": "Svechnikov's second right-circle power-play goal of period two made it 4-1."
+        }
+      }
+    },
+    {
+      "gameId": "2026020324",
+      "eventId": 454,
+      "shooterId": 8477500,
+      "goalieId": 8480843,
+      "date": "2026-11-14",
+      "period": 2,
+      "timeInPeriod": "01:33",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "2704dff1d8f7e14006049e3ef3ab7d6a0a1ed97f2d368b0c433c27e1a1a42fa2",
+      "fields": {
+        "goalieTarget": {
+          "type": "independent_recap",
+          "value": "glove_side",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892719",
+          "source_sha256": "e3d827ccd8ae9a48a845d47ffa54ea782d26ae9138ff10fd9ac9f4dc67c100f2",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892719",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-15T05:46:40Z",
+          "observation": "Horvat opened New York's four-goal second period by beating Dostal glove side."
+        }
+      }
+    },
+    {
+      "gameId": "2026020342",
+      "eventId": 1375,
+      "shooterId": 8480036,
+      "goalieId": 8478499,
+      "date": "2026-11-17",
+      "period": 4,
+      "timeInPeriod": "03:36",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "a508e963826d70585b3510b2a014857bb11e121c63af080ca3b516d382ab5350",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "l_circle",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892737",
+          "source_sha256": "0947d541ef6364262347af3d5699b793950b5581ac8e808090e09640cb013334",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892737",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-18T15:18:11Z",
+          "observation": "Heiskanen's overtime winner at 3:36 was released from the left circle."
+        }
+      }
+    },
+    {
+      "gameId": "2026020353",
+      "eventId": 400,
+      "shooterId": 8482660,
+      "goalieId": 8481519,
+      "date": "2026-11-19",
+      "period": 1,
+      "timeInPeriod": "15:24",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "c75918af9c59e0081be1268ddcaef51ff680f65141d8ece01ea44d80374ba227",
+      "fields": {
+        "goalieTarget": {
+          "type": "independent_recap",
+          "value": "glove_side",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892748",
+          "source_sha256": "20f994e49a4fae04736e12bf1d676df3322dd2919e2d2406bd5ab6ce0151d360",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892748",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-20T03:52:31Z",
+          "observation": "Kent Johnson beat Knight high glove side late in the first; Werenski's separate opening goal was through his feet."
+        }
+      }
+    },
+    {
+      "gameId": "2026020353",
+      "eventId": 73,
+      "shooterId": 8478460,
+      "goalieId": 8481519,
+      "date": "2026-11-19",
+      "period": 1,
+      "timeInPeriod": "01:59",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "c75918af9c59e0081be1268ddcaef51ff680f65141d8ece01ea44d80374ba227",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "l_circle",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892748",
+          "source_sha256": "20f994e49a4fae04736e12bf1d676df3322dd2919e2d2406bd5ab6ce0151d360",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892748",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-20T03:52:31Z",
+          "observation": "Werenski scored from the left circle at exactly 1:59 of period one."
+        }
+      }
+    },
+    {
+      "gameId": "2026020358",
+      "eventId": 647,
+      "shooterId": 8476448,
+      "goalieId": 8479979,
+      "date": "2026-11-19",
+      "period": 2,
+      "timeInPeriod": "10:17",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "b3d5ee4e9af289823b0c255fb81d6f06cbf7d7ce6598811dc65305b037f6e64d",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "r_circle",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892753",
+          "source_sha256": "1197636d760a93f0824eabe2caa555b78599502d8de68de7120ae527d4758636",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892753",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-20T06:05:31Z",
+          "observation": "Karlsson tied the game with a one-timer from just inside the right circle less than three minutes after the 7:38 Olofsson goal."
+        }
+      }
+    },
+    {
+      "gameId": "2026020366",
+      "eventId": 1018,
+      "shooterId": 8482124,
+      "goalieId": 8476999,
+      "date": "2026-11-21",
+      "period": 3,
+      "timeInPeriod": "10:14",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "c5b373a662fc633e181b537dfe6140da0398549c0e652b1d1c8af47d9caa6699",
+      "fields": {
+        "goalieTarget": {
+          "type": "independent_recap",
+          "value": "blocker_side",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892761",
+          "source_sha256": "2af9c27a0ef9d655489fa43f482230c6239c6f3549a75b15c51c6500aac86a83",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892761",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-22T03:16:31Z",
+          "observation": "Byfield halved the lead midway through the third by beating Ullmark blocker side."
+        }
+      }
+    },
+    {
+      "gameId": "2026020367",
+      "eventId": 880,
+      "shooterId": 8481601,
+      "goalieId": 8476434,
+      "date": "2026-11-21",
+      "period": 3,
+      "timeInPeriod": "03:26",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "6767617a1862e2010e3bc6b8c9b53f5add1b809bdfe714755edb00afd4bb9d1d",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "l_circle",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892762",
+          "source_sha256": "335e381eb2874f5aeabac4dd4c2ec726f76af416b819e42fddf89a5c8c8876b2",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892762",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-22T02:44:32Z",
+          "observation": "Holmstrom scored from the left circle on the third-period 3:26 Islanders go-ahead goal, not Palat's earlier redirect."
+        }
+      }
+    },
+    {
+      "gameId": "2026020369",
+      "eventId": 390,
+      "shooterId": 8486025,
+      "goalieId": 8479394,
+      "date": "2026-11-21",
+      "period": 1,
+      "timeInPeriod": "18:33",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "8dae6d76e43acc658d181eab9d9772604dfa8b5e493294831dae148226e2e264",
+      "fields": {
+        "goalieTarget": {
+          "type": "independent_recap",
+          "value": "glove_side",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892764",
+          "source_sha256": "40b7836b65d95c69171d35f0cae9511aee8a6ba68e35b47b27ab44ec6d2e6778",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892764",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-22T03:47:31Z",
+          "observation": "Björck tied the game 2-2 late in the first by beating Hart high glove side."
+        }
+      }
+    },
+    {
+      "gameId": "2026020374",
+      "eventId": 579,
+      "shooterId": 8479420,
+      "goalieId": 8483710,
+      "date": "2026-11-22",
+      "period": 2,
+      "timeInPeriod": "11:05",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "5f5f5d51f97498d3810c55efa703f0a2b072aca206f7fec990573cf92782bb93",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "l_circle",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892769",
+          "source_sha256": "43ecba61c0c539bb524305a6e3c63e731f1fb7a7bb7ee3d31a13f287b35954d1",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892769",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-23T00:52:31Z",
+          "observation": "The first of Thompson's two second-period goals was a left-circle one-timer and made it 3-1."
+        }
+      }
+    },
+    {
+      "gameId": "2026020380",
+      "eventId": 369,
+      "shooterId": 8478020,
+      "goalieId": 8482445,
+      "date": "2026-11-23",
+      "period": 1,
+      "timeInPeriod": "12:16",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "7e6c84fdc488c05fd1a688027e6153d138bc1c706766bebe856dbb8835a9b7c2",
+      "fields": {
+        "goalieTarget": {
+          "type": "independent_recap",
+          "value": "glove_side",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892775",
+          "source_sha256": "781d4f377f9a63e0cc09e33b010a1d1ab8dcb5e641e1c706ee8c8fef728bd761",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892775",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-24T04:04:31Z",
+          "observation": "Amadio's opener beat Cooley glove side after he pulled the goalie out of position."
+        }
+      }
+    },
+    {
+      "gameId": "2026020381",
+      "eventId": 532,
+      "shooterId": 8478445,
+      "goalieId": 8476932,
+      "date": "2026-11-23",
+      "period": 2,
+      "timeInPeriod": "06:55",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "aa814541c060729ff485a2e6738dc5916145a7d159901e2f8465602f72804c66",
+      "fields": {
+        "goalieTarget": {
+          "type": "independent_recap",
+          "value": "glove_side",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892776",
+          "source_sha256": "4265bb55ddf8b78c6442d72530fb449c11532169ba52bcd44c662b29521ec3e1",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892776",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-24T03:15:31Z",
+          "observation": "Barzal's first goal of the season came from a wrist shot that beat the goalie high glove side."
+        }
+      }
+    },
+    {
+      "gameId": "2026020386",
+      "eventId": 65,
+      "shooterId": 8478398,
+      "goalieId": 8480280,
+      "date": "2026-11-25",
+      "period": 1,
+      "timeInPeriod": "01:05",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "f9118eb3a707978f49c1cda326dc347dc8c0467e8d1f5a6871d74323b76b8065",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "l_circle",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892781",
+          "source_sha256": "604602b7ea2cd2084c8d7dd50a69c5ee96d7efa70e2e6157a127a134a252242b",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892781",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-26T02:44:31Z",
+          "observation": "Connor's opener 65 seconds into the first was released from the left circle."
+        }
+      }
+    },
+    {
+      "gameId": "2026020390",
+      "eventId": 1087,
+      "shooterId": 8485388,
+      "goalieId": 8480981,
+      "date": "2026-11-25",
+      "period": 3,
+      "timeInPeriod": "19:57",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "383202e5de27f027fc8ee3278302eb7c5c3b0696bec2bf73b6ddb9d6d80b8140",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "high_slot",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892785",
+          "source_sha256": "1a9c2a21b3761013fc9d0a431389d6c671901766c55eb6bb20c45eae7dcd207e",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892785",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-26T03:07:31Z",
+          "observation": "Eklund's tying goal with 2.3 seconds left in regulation was scored from the high slot."
+        }
+      }
+    },
+    {
+      "gameId": "2026020411",
+      "eventId": 110,
+      "shooterId": 8478233,
+      "goalieId": 8482193,
+      "date": "2026-11-27",
+      "period": 1,
+      "timeInPeriod": "04:23",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "b35b38175d9a339764c584a17277fb51c94e9df83e6452b3e8c4670ae5f16241",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "r_circle",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892806",
+          "source_sha256": "c538ae2a8a024f642b4df45211ce559a2d01a1e1caf53724baf14ab64676a506",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892806",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-28T01:24:31Z",
+          "observation": "Mangiapane released the 4:23 first-period one-timer from the right circle; not his separate lead-restoring goal."
+        }
+      }
+    },
+    {
+      "gameId": "2026020413",
+      "eventId": 409,
+      "shooterId": 8481481,
+      "goalieId": 8480045,
+      "date": "2026-11-27",
+      "period": 2,
+      "timeInPeriod": "03:15",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "f6149637117bad3a359d8ee5882b36bd810e2ac49411170a652b7d3fc83754bf",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "high_slot",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892808",
+          "source_sha256": "3dd9957e6d6bb9d56c53bb3932e3eb43b6c57608824c989f6e36b832c5ca3fce",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892808",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-11-28T04:06:32Z",
+          "observation": "Lizotte finished from the high slot at 3:15 of the second, distinct from McGroarty's deflection."
+        }
+      }
+    },
+    {
+      "gameId": "2026020434",
+      "eventId": 827,
+      "shooterId": 8485391,
+      "goalieId": 8479973,
+      "date": "2026-11-30",
+      "period": 3,
+      "timeInPeriod": "02:46",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "1720b4ded7a5ab8681223ce2fa1037dff02470d1f9e7bca2942c657da0d925b5",
+      "fields": {
+        "goalieTarget": {
+          "type": "independent_recap",
+          "value": "blocker_side",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892829",
+          "source_sha256": "0ce226ed162eda6045635cbd1245e90b5e502e00c288cd97b25246915432535f",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892829",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-12-01T03:49:32Z",
+          "observation": "Frondell redirected Teravainen's feed high blocker side past Skinner at exactly 2:46 of period three."
+        }
+      }
+    },
+    {
+      "gameId": "2026020470",
+      "eventId": 1243,
+      "shooterId": 8475172,
+      "goalieId": 8476914,
+      "date": "2026-12-05",
+      "period": 4,
+      "timeInPeriod": "03:43",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "01fc45f1c900f66c41585c8b5d75800b085cc2f8fa543d8a8fa64d90a165416b",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "r_circle",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892865",
+          "source_sha256": "fa92bf36d455e43aabe9f7359af45b42d53294aacc69f3a3113730b5916a4a80",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892865",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-12-06T03:24:31Z",
+          "observation": "Kadri's overtime winner came from low in the right circle after a counterattack."
+        }
+      }
+    },
+    {
+      "gameId": "2026020476",
+      "eventId": 1025,
+      "shooterId": 8471675,
+      "goalieId": 8482137,
+      "date": "2026-12-06",
+      "period": 4,
+      "timeInPeriod": "03:05",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "2d266f511e06c0951a5972863a7b5f002522603ae89ad89afd5b1817ece302b9",
+      "fields": {
+        "goalieTarget": {
+          "type": "independent_recap",
+          "value": "glove_side",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892871",
+          "source_sha256": "ad805eac0de15174ccee5c0075d22a2f7cdc6ca0f19ad1044c3bbd4e5b0af325",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892871",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-12-06T23:00:32Z",
+          "observation": "Crosby's overtime winner beat Askarov to his glove side, not his separate third-period goal."
+        }
+      }
+    },
+    {
+      "gameId": "2026020479",
+      "eventId": 624,
+      "shooterId": 8477934,
+      "goalieId": 8481519,
+      "date": "2026-12-06",
+      "period": 2,
+      "timeInPeriod": "10:39",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "77f0fbcc234439ae4c8849f13fffa0ce9594190ab58130c1a58ea696a0eb5bde",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "r_circle",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892874",
+          "source_sha256": "e3d5bb7a935ff3871f1cbe7400fbc2923d8b189fcfbb608b15566084ffa4e38c",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892874",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-12-07T02:58:31Z",
+          "observation": "Draisaitl one-timed the 3-2 goal from the right circle with 9:21 left in period two."
+        },
+        "goalieTarget": {
+          "type": "independent_recap",
+          "value": "blocker_side",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892874",
+          "source_sha256": "e3d5bb7a935ff3871f1cbe7400fbc2923d8b189fcfbb608b15566084ffa4e38c",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892874",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-12-07T02:58:31Z",
+          "observation": "Draisaitl's 3-2 goal went low on Knight's stick side with 9:21 left in period two."
+        }
+      }
+    },
+    {
+      "gameId": "2026020486",
+      "eventId": 697,
+      "shooterId": 8478109,
+      "goalieId": 8484170,
+      "date": "2026-12-08",
+      "period": 2,
+      "timeInPeriod": "17:22",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "f2a920664de076810fd6db8f61b20c033cc57f3f5b0323d5c6f2511619397c0b",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "low_slot",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892881",
+          "source_sha256": "04c4efbde96ca69f2a625dcbe68873355d4202f2ccfc4982d44a4b09e8ddd297",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892881",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-12-09T03:23:34Z",
+          "observation": "Olofsson regained the lead at 17:22 of the second with a power-play goal from the low slot."
+        }
+      }
+    },
+    {
+      "gameId": "2026020487",
+      "eventId": 698,
+      "shooterId": 8482116,
+      "goalieId": 8480843,
+      "date": "2026-12-08",
+      "period": 2,
+      "timeInPeriod": "12:38",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "a38e6b1f75dae8b00643a2345c2323192aad616bba1949ba15ac3cb54b45aae1",
+      "fields": {
+        "shooterArchetype": {
+          "type": "independent_recap",
+          "value": "puck_carrying_middle_lane_finisher",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892882",
+          "source_sha256": "4393f0f6d533417c67151699edd1100f23fc4406a4cdca9366b394726a1bf498",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892882",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-12-09T03:07:31Z",
+          "observation": "Stützle went in alone after Zetterlund sent the puck deep and finished the breakaway against Dostal."
+        }
+      }
+    },
+    {
+      "gameId": "2026020518",
+      "eventId": 1086,
+      "shooterId": 8482671,
+      "goalieId": 8478024,
+      "date": "2026-12-12",
+      "period": 4,
+      "timeInPeriod": "00:48",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "3ecca6828beac385b1ab15a42f155b6621f4fe96fb884bd28d870d240621a148",
+      "fields": {
+        "edgeArea": {
+          "type": "independent_recap",
+          "value": "high_slot",
+          "source": "https://www.espn.com/nhl/recap?gameId=401892913",
+          "source_sha256": "2cbeab76ee907f9f61352891f912a98e2ea60e42320833f434e3f7165ce25927",
+          "publisher": "Associated Press",
+          "provider_game_id": "401892913",
+          "receipt_kind": "independently_reported_exact_credited_goal",
+          "published_at": "2026-12-13T02:50:31Z",
+          "observation": "Owen Power took Thompson's drop pass and scored the overtime winner from the high slot."
         }
       }
     }
