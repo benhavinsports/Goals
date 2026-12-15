@@ -28,7 +28,11 @@ def load(path=ARTIFACT):
             raise ValueError(f"Missing archive hash: {event}")
         for field, receipt in review["fields"].items():
             if (field not in FIELDS or not receipt.get("value")
-                    or not re.fullmatch(r"[0-9a-f]{64}", receipt.get("source_sha256", ""))):
+                    or not re.fullmatch(r"[0-9a-f]{64}", receipt.get("source_sha256", ""))
+                    or receipt.get("disposition", "verified") not in {"verified", "wrong_event"}
+                    or (receipt.get("disposition") == "wrong_event" and (
+                        receipt.get("type") != "official_recap" or not receipt.get("observation")
+                    ))):
                 raise ValueError(f"Invalid field provenance: {event}/{field}")
         out[event] = review
     return out
@@ -44,7 +48,7 @@ def enrich(row, index):
     if (row.get("official_source") or row.get("source")) != url:
         return row
     for k, receipt in review["fields"].items():
-        if k not in FIELDS or row.get(k):
+        if k not in FIELDS or row.get(FIELDS[k]):
             continue
         source = receipt["source"]
         link = urlsplit(source)
@@ -54,6 +58,18 @@ def enrich(row, index):
             if not clip_id(source) or clip_id(source) != clip_id(row.get("clip")):
                 continue
         elif receipt["type"] != "official_recap" or "/news/" not in link.path:
+            continue
+        existing = row.get(k)
+        if receipt.get("disposition") == "wrong_event":
+            # Remove only the audited legacy value attached to this exact
+            # source. Independent evidence can still populate the field.
+            if existing == receipt["value"] and row.get("annotation_source") == source:
+                row.setdefault("ledgerRejectedLegacyFields", {})[k] = {
+                    "value": existing, "source": source, "reason": receipt["observation"],
+                }
+                row.pop(k)
+            continue
+        if existing and existing != receipt["value"]:
             continue
         row[k] = receipt["value"]
         row[FIELDS[k]] = source
