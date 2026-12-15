@@ -43,7 +43,7 @@ def fetch(goal):
         with open_public(req, timeout=12) as res:
             if clip_id(res.geturl()) != clip_id(url):
                 return None
-            body = res.read(85000).decode("utf-8", "replace")
+            body = res.read(2000000).decode("utf-8", "replace")
         parser = Description()
         parser.feed(body)
     except (OSError, ValueError):
@@ -54,11 +54,11 @@ def fetch(goal):
 
 
 def input_fingerprint(ledger):
-    """Fingerprint only credited goal identities and clip URLs, not volatile build timestamps."""
+    """Fingerprint credited goal identities and evidence URLs, not volatile build timestamps."""
     goals = [row for player in ledger["skaters"].values()
              for row in player.get("official_goal_events", []) or []]
     keys = sorted(tuple(str(row.get(k) or "") for k in
-                        ("gameId", "eventId", "shooterId", "goalieId", "clip"))
+                        ("gameId", "eventId", "shooterId", "goalieId", "clip", "trackingReplay"))
                   for row in goals)
     payload = json.dumps(keys, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(payload.encode("utf-8")).hexdigest()
@@ -112,6 +112,8 @@ def review_record(goal, caption, row):
         "date": goal.get("date"),
         "emptyNet": goal.get("emptyNet"),
         "clip": clip,
+        "trackingReplay": goal.get("trackingReplay"),
+        "officialEventSource": goal.get("source"),
         "source": source,
         "review_status": "needs_review",
         "reason_code": reason,
