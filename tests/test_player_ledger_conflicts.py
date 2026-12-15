@@ -1,15 +1,17 @@
 import unittest
+import json
+from pathlib import Path
 
 from nhl_true_blender_engine.player_ledger_conflicts import attach, index
 from nhl_true_blender_engine.player_ledger import build
 
 
 class PlayerLedgerConflictReviewTests(unittest.TestCase):
-    def record(self, status="source_conflict", field="goalieTarget", game="2026020001", event="15"):
+    def record(self, status="source_conflict", field="goalieTarget", game="2026020001", event="15", scorer="10", goalie="20"):
         return {
             "event_id": f"nhl:game:{game}:event:{event}",
-            "scorer": "nhl:player:10",
-            "goalie": "nhl:player:20",
+            "scorer": f"nhl:player:{scorer}",
+            "goalie": f"nhl:player:{goalie}",
             "field": field,
             "status": status,
             "source_variants": {
@@ -47,6 +49,27 @@ class PlayerLedgerConflictReviewTests(unittest.TestCase):
             "goalieTarget": "glove_side",
             "ledgerTargetSource": "https://www.nhl.com/video/example-6400000000002",
         }
+
+    def test_frozen_and_live_registers_merge_without_losing_scope_or_source_hashes(self):
+        root = Path(__file__).resolve().parents[1]
+        frozen = json.loads((root / "data/ledger-dec14-conflict-register.json").read_text())
+        live = json.loads((root / "data/ledger-live-conflict-register-2026-12-15.json").read_text())
+        by_event, summary = index({"registers": [frozen, live]})
+        self.assertEqual(summary["total"], sum(x["total"] for x in summary["registers"]))
+        self.assertEqual(summary["open"], sum(x["open"] for x in summary["registers"]))
+        self.assertEqual(summary["resolved"], sum(x["resolved"] for x in summary["registers"]))
+        self.assertEqual(summary["by_scope"]["frozen"]["total"], len(frozen["results"]))
+        self.assertEqual(summary["by_scope"]["live"]["total"], len(live["results"]))
+        self.assertEqual(summary["by_scope"]["frozen"]["open"], frozen["coverage"]["disputes_remaining"])
+        self.assertEqual(summary["by_scope"]["live"]["open"], live["coverage"]["disputes_remaining"])
+        self.assertEqual(summary["by_scope"]["frozen"]["resolved"], len(frozen["results"]) - frozen["coverage"]["disputes_remaining"])
+        self.assertEqual(summary["by_scope"]["live"]["resolved"], len(live["results"]) - live["coverage"]["disputes_remaining"])
+        self.assertEqual(summary["as_of"], "2026-12-15T09:38:00Z")
+        self.assertIn(("2026020213", "747", "8483499", "8482137"), by_event)
+        self.assertIn(("2026020299", "562", "8481540", "8480280"), by_event)
+        self.assertIn("live-2026-12-15", [row["register_id"] for row in by_event[("2026020213", "747", "8483499", "8482137")]])
+        self.assertEqual(summary["archive_exact_event_receipts_checked"], 26)
+        self.assertEqual(summary["broadcast_caption_rechecks"], 23)
 
     def test_register_summary_preserves_open_and_resolved_statuses(self):
         rows = [

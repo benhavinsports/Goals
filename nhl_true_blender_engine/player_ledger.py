@@ -399,6 +399,7 @@ def main():
     parser.add_argument("--identity-receipts", default="data/ledger-official-player-identity-recovery.json")
     parser.add_argument("--context", default="site/data/ledger-player-context.json")
     parser.add_argument("--conflicts", default="data/ledger-dec14-conflict-register.json")
+    parser.add_argument("--live-conflicts", default="data/ledger-live-conflict-register-2026-12-15.json")
     parser.add_argument("--season-recaps", action="store_true")
     parser.add_argument("--output", default="site/data/player-ledger.json")
     args = parser.parse_args()
@@ -414,6 +415,11 @@ def main():
     if args.season_recaps:
         official["recap_annotations"], official["recap_coverage"] = collect_recaps(official)
         print("OFFICIAL SEASON RECAP AUDIT", json.dumps(official["recap_coverage"]))
+    conflict_registers = [
+        read_json(path, required=False)
+        for path in (args.conflicts, args.live_conflicts)
+    ]
+    conflicts = {"registers": [register for register in conflict_registers if register and register.get("results")]}
     result = build(
         read_json(args.permanent),
         master,
@@ -421,7 +427,7 @@ def main():
         read_json(args.annotations, required=False),
         official,
         read_json(args.context, required=False),
-        read_json(args.conflicts, required=False),
+        conflicts,
     )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -200,7 +200,9 @@ def audit(snapshot, disputes=None):
             "profile_rows": roles, "event_field_states": {f: dict(c) for f,c in field_states.items()},
             "distinct_nhl_player_ids": len(roles) - len(shared_ids), "goalies_with_credited_scoring_cards": shared_ids,
             "credited_goals": len(episodes), "goalie_eligible_events": len(eligible_goalie),
-            "open_conflict_fields_in_frozen_review": len(dispute_keys),
+            "open_conflict_fields_in_frozen_review": review_summary.get("by_scope", {}).get("frozen", {}).get("open", 0),
+            "open_conflict_fields_in_live_review": review_summary.get("by_scope", {}).get("live", {}).get("open", 0),
+            "open_conflict_fields_total": review_summary.get("open", 0),
             "field_review_summary": review_summary, "event_rows": episodes}
 
 
@@ -208,14 +210,21 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("snapshot", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("--disputes", type=Path)
+    p.add_argument("--disputes", type=Path, default=Path("data/ledger-dec14-conflict-register.json"))
+    p.add_argument("--live-disputes", type=Path, default=Path("data/ledger-live-conflict-register-2026-12-15.json"))
     p.add_argument("--max-age-hours", type=float)
     args = p.parse_args()
     raw = args.snapshot.read_bytes()
-    doc = audit(json.loads(raw), json.loads(args.disputes.read_bytes()) if args.disputes else None)
+    registers = []
+    for path in (args.disputes, args.live_disputes):
+        if path and path.exists():
+            register = json.loads(path.read_bytes())
+            if register.get("results"):
+                registers.append(register)
+    doc = audit(json.loads(raw), {"registers": registers})
     doc["input"] = {"sha256": hashlib.sha256(raw).hexdigest()}
     args.output.write_text(json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
-    print(json.dumps({k: doc[k] for k in ("generated_at", "technical_integrity", "profile_totals", "credited_goals", "event_field_states", "open_conflict_fields_in_frozen_review", "field_review_summary")}, sort_keys=True))
+    print(json.dumps({k: doc[k] for k in ("generated_at", "technical_integrity", "profile_totals", "credited_goals", "event_field_states", "open_conflict_fields_in_frozen_review", "open_conflict_fields_in_live_review", "open_conflict_fields_total", "field_review_summary")}, sort_keys=True))
     if args.max_age_hours is not None:
         hours = (datetime.now(timezone.utc) - datetime.fromisoformat(doc["generated_at"])).total_seconds() / 3600
         if not -0.25 <= hours <= args.max_age_hours:

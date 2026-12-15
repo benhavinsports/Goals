@@ -48,6 +48,7 @@ class PublicLedgerAuditTest(unittest.TestCase):
             "review": {},
         }
         conflict = {
+            "register_id": "frozen-test", "scope": "frozen",
             "coverage": {"disputes_reviewed": 1, "disputes_remaining": 1},
             "results": [row],
         }
@@ -60,13 +61,56 @@ class PublicLedgerAuditTest(unittest.TestCase):
         a = audit(d, conflict)
         self.assertEqual(a["event_field_states"]["finishingAction"], {"conflicting": 1})
         self.assertEqual(a["open_conflict_fields_in_frozen_review"], 1)
+        self.assertEqual(a["open_conflict_fields_in_live_review"], 0)
+        self.assertEqual(a["open_conflict_fields_total"], 1)
         self.assertEqual(a["field_review_summary"]["open"], 1)
         self.assertEqual(a["event_rows"][0]["field_conflicts"][0]["field"], "finishingAction")
         self.assertEqual(a["event_rows"][0]["field_reviews"][0]["source_variants"], row["source_variants"])
         self.assertEqual(a["technical_integrity"], "pass")
 
+    def test_live_conflicts_are_counted_separately_from_frozen_reviews(self):
+        frozen = {
+            "register_id": "frozen-2026-12-14", "scope": "frozen",
+            "coverage": {"disputes_reviewed": 1, "disputes_remaining": 1},
+            "results": [{
+                "event_id": "nhl:game:2026020045:event:112",
+                "scorer": "nhl:player:700", "goalie": "nhl:player:801",
+                "field": "finishingAction", "status": "source_conflict",
+                "source_variants": {"snap": ["https://www.nhl.com/video/example-6400000000001"]},
+                "note": "Frozen conflict.", "review": {},
+            }],
+        }
+        live = {
+            "register_id": "live-2026-12-15", "scope": "live",
+            "snapshot_as_of": "2026-12-15T09:38:00Z",
+            "coverage": {"disputes_reviewed": 1, "disputes_remaining": 1},
+            "results": [{
+                "event_id": "nhl:game:2026020045:event:112",
+                "scorer": "nhl:player:700", "goalie": "nhl:player:801",
+                "field": "goalieTarget", "status": "source_conflict",
+                "source_variants": {"blocker_side": ["https://www.reuters.com/sports/example"]},
+                "note": "Live conflict.", "review": {},
+            }],
+        }
+        disputes = {"registers": [frozen, live]}
+        d = self.fixture()
+        review_index, _ = index_field_reviews(disputes)
+        for group in ("skaters", "goalies"):
+            for card in d[group].values():
+                for view in ("official_goal_events", "joined_goal_events"):
+                    attach_field_reviews(card[view][0], review_index)
+        result = audit(d, disputes)
+        self.assertEqual(result["open_conflict_fields_in_frozen_review"], 1)
+        self.assertEqual(result["open_conflict_fields_in_live_review"], 1)
+        self.assertEqual(result["open_conflict_fields_total"], 2)
+        self.assertEqual(result["field_review_summary"]["by_scope"]["frozen"]["open"], 1)
+        self.assertEqual(result["field_review_summary"]["by_scope"]["live"]["open"], 1)
+        self.assertEqual(len(result["event_rows"][0]["field_reviews"]), 2)
+        self.assertEqual(result["technical_integrity"], "pass")
+
     def test_conflict_review_for_wrong_scorer_id_fails_exact_event_identity_audit(self):
         conflict = {
+            "register_id": "frozen-test", "scope": "frozen",
             "coverage": {"disputes_reviewed": 1, "disputes_remaining": 1},
             "results": [{
                 "event_id": "nhl:game:2026020045:event:112",

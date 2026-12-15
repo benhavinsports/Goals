@@ -8,6 +8,7 @@ on:
       - 'data/ledger-reviewed-snapshot-evidence-*.json'
       - 'data/ledger-official-player-identity-recovery.json'
       - 'data/ledger-dec14-conflict-register.json'
+      - 'data/ledger-live-conflict-register-2026-12-15.json'
       - 'scripts/audit_public_ledger.py'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
@@ -378,6 +379,7 @@ jobs:
             --season-recaps \
             --context site/data/ledger-player-context.json \
             --conflicts data/ledger-dec14-conflict-register.json \
+            --live-conflicts data/ledger-live-conflict-register-2026-12-15.json \
             --output site/data/player-ledger.json
           python -m py_compile nhl_true_blender_engine/master_ledger.py nhl_true_blender_engine/player_ledger.py nhl_true_blender_engine/player_ledger_context.py nhl_true_blender_engine/player_ledger_conflicts.py
           python -m unittest discover -s tests -p test_player_ledger_context.py -v
@@ -389,7 +391,8 @@ jobs:
         run: |
           python -m unittest discover -s tests -p test_public_ledger_audit.py
           python -m scripts.audit_public_ledger site/data/player-ledger.json \
-            site/data/ledger-coverage.json --disputes data/ledger-dec14-conflict-register.json
+            site/data/ledger-coverage.json --disputes data/ledger-dec14-conflict-register.json  \
+            --live-disputes data/ledger-live-conflict-register-2026-12-15.json
           python -m scripts.verify_ledger_ingestion site/data/player-ledger.json site/data/ledger-player-context.json
       - uses: actions/configure-pages@v5
         with:

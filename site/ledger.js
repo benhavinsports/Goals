@@ -141,7 +141,9 @@
       }
       for (const review of (row.field_reviews || [])) {
         const state = review.resolved ? "RESOLVED" : "OPEN CONFLICT";
-        append(item, el("strong", "event-date", state + " · " + review.field + " · " + review.status.replace(/_/g, " ")));
+        const scope = (review.scope || "frozen").toUpperCase();
+        const register = review.register_id ? " · " + review.register_id : "";
+        append(item, el("strong", "event-date", state + " · " + scope + register + " · " + review.field + " · " + review.status.replace(/_/g, " ")));
         if (review.note) append(item, el("p", "empty", review.note));
         if (review.review && Object.keys(review.review).length) {
           keyValueGrid(item, Object.entries(review.review).map(([key, value]) => [key, value]));
@@ -521,9 +523,12 @@
       ["Skaters with dated lineup snapshots", counts.skaters_with_dated_lineup || 0],
       ["Skaters with dated deployment snapshots", counts.skaters_with_dated_deployment || 0],
       ["Goalies with dated start snapshots", counts.goalies_with_dated_starts || 0],
-      ...(state.data.field_review_summary ? [["Frozen field reviews", state.data.field_review_summary.total],
+      ...(state.data.field_review_summary ? [
+        ["Frozen field reviews", (state.data.field_review_summary.by_scope.frozen || {}).total || 0],
+        ["Live field reviews", (state.data.field_review_summary.by_scope.live || {}).total || 0],
         ["Open field conflicts", state.data.field_review_summary.open],
-        ["Resolved field reviews", state.data.field_review_summary.resolved]] : [])
+        ["Resolved field reviews", state.data.field_review_summary.resolved]
+      ] : [])
     ];
     for (const [label, value] of items) append(root, stat(label, number(value)));
   }
@@ -566,7 +571,7 @@
   }
   function start() {
     $("meta").textContent = "Loading the unified permanent player ledger…";
-    fetch("./data/player-ledger.json?v=20261215-field-reviews-v1", { cache: "no-store" })
+    fetch("./data/player-ledger.json?v=20261215-live-field-reviews-v1", { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .then((data) => {
         state.index = categories.buildIndex(data);
