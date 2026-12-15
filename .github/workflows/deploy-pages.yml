@@ -246,6 +246,9 @@ jobs:
           from urllib.request import Request, urlopen
           from unrestricted.permanent_gate_evidence import collect_goalie_edge
           from nhl_true_blender_engine.player_ledger_context import build_context
+          repo=os.environ['GITHUB_REPOSITORY']
+          def api(endpoint):
+              return subprocess.check_output(['gh','api',endpoint])
           context_cache=Path('.ledger-player-context-cache/ledger-player-context.json')
           previous_context=json.loads(context_cache.read_text()) if context_cache.exists() else {}
           if not previous_context:
@@ -263,9 +266,6 @@ jobs:
                                 'source snapshots:',previous_context.get('source_snapshot_count'))
               except Exception as exc:
                   print('Prior context bootstrap unavailable; retain current artifact evidence only:',exc)
-          repo=os.environ['GITHUB_REPOSITORY']
-          def api(endpoint):
-              return subprocess.check_output(['gh','api',endpoint])
           artifacts=json.loads(api(f'repos/{repo}/actions/artifacts?per_page=100'))['artifacts']
           candidates=[a for a in artifacts if not a['expired'] and a['name'].startswith('nhl-blender-inputs-')]
           candidates.sort(key=lambda a:a['created_at'])
