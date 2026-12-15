@@ -162,6 +162,20 @@
     }
     return details;
   }
+  function officialRosterHistory(rows) {
+    const details = el("details", "data-details");
+    append(details, el("summary", "", "Official season team and position history · " + rows.length));
+    append(details, el("p", "empty", "Dated official NHL game roster listings, not proof of ice time, continuous tenure or a complete career history."));
+    for (const row of rows) {
+      const item = el("article", "event-item");
+      append(item, el("strong", "event-date", row.team + " · " + row.position + " · " + row.first_observed_date + " – " + row.last_observed_date));
+      keyValueGrid(item, [["Official roster listings", row.roster_listings]]);
+      if (row.first_source) sourceLink(item, row.first_source, "First observed roster");
+      if (row.source) sourceLink(item, row.source, "Latest observed roster");
+      append(details, item);
+    }
+    return details;
+  }
   function contextDetails(title, rows, kind) {
     const details = el("details", "data-details");
     append(details, el("summary", "", title + " · " + (rows || []).length));
@@ -281,6 +295,7 @@
       official_goal_events: profile.official_goal_events, official_event_summary: profile.official_event_summary,
       joined_goal_events: profile.joined_goal_events, lineup_observations: profile.lineup_observations,
       deployment_observations: profile.deployment_observations, goalie_start_observations: profile.goalie_start_observations,
+      official_roster_history: profile.official_roster_history,
       field_coverage: profile.field_coverage
     }, null, 2));
     append(details, pre);
@@ -500,6 +515,7 @@
     if (goalie && (profile.goalie_start_observations || []).length) {
       append(card, contextDetails("Dated goalie start observations", profile.goalie_start_observations, "goalie_start"));
     }
+    if ((profile.official_roster_history || []).length) append(card, officialRosterHistory(profile.official_roster_history));
     append(card, sourcePanel(profile));
     const moneyRows = rawMoneyRows(profile, kind);
     if (moneyRows) append(card, moneyRows);
