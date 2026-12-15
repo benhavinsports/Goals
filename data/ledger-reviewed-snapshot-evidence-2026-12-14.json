@@ -14019,6 +14019,18 @@
           "source": "https://www.nhl.com/blackhawks/news/chicago-blackhawks-winnipeg-jets-game-recap-december-10-2026-x3424",
           "source_sha256": "aed41fabd77c6feb213222c80f73e1da9d2da1439e82993a4f7f8674bb2d2753",
           "receipt_kind": "official_exact_event_recap"
+        },
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/chi-wpg-connor-scores-goal-against-drew-commesso-6409543803112",
+          "source_sha256": "d3d42b51df7fe7dba83b17f7b99818ccf25cf7091a43259609afbec2bdad4262",
+          "receipt_kind": "official_exact_event_replay_frames",
+          "observation": "The tight side replay shows Connor’s shot travel below Commesso’s fully extended left catching glove, across the line and into the net. Commesso is on the ice, so this is not an empty-net goal.",
+          "frame_window": [
+            "00:39.950",
+            "00:40.900"
+          ]
         }
       }
     },
@@ -15780,6 +15792,31 @@
           "source_sha256": "c11b1c63a5a3e784012f139f1ee65ccd32eeea27f2aa7c046e22d13e31b556a5",
           "excerpt_sha256": "83a9c15a3a7cb00e4ddcdf3f51f85b6bdd07b9a68709afd4c66257a837739089",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        }
+      }
+    },
+    {
+      "gameId": "2026020377",
+      "eventId": 294,
+      "shooterId": 8484798,
+      "goalieId": 8482123,
+      "date": "2026-11-22",
+      "period": 1,
+      "timeInPeriod": "13:27",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "162cf172570ace3c89e952437caab4432426a6130884f34be58a48e4a62d9fc5",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/chi-van-buium-scores-goal-against-drew-commesso-6408748815112",
+          "source_sha256": "16a9476c07c9bd5a0fd5f9692716f12bde323e6962d327b101b0f42fb8eab909",
+          "receipt_kind": "official_exact_event_replay_frames",
+          "observation": "Ice-level front replay shows the puck emerge from traffic and travel laterally past Commesso’s catching glove, crossing inside that post and rebounding from the side mesh.",
+          "frame_window": [
+            "00:38.750",
+            "00:40.300"
+          ]
         }
       }
     }
