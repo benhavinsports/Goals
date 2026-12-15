@@ -539,6 +539,16 @@
           "source": "https://www.nhl.com/video/van-car-debrusk-scores-goal-against-pyotr-kochetkov-6406503855112",
           "type": "official_clip",
           "source_sha256": "0a8d85ef08d12935e7d0c6dae37bd6813ea81df355373c1ef89df14902ba29bf"
+        },
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/van-car-debrusk-scores-goal-against-pyotr-kochetkov-6406503855112",
+          "source_sha256": "f9231ef582437a29dad0505c3bf368845fb6b93a214ca26750215a6e64dd4533",
+          "clip_metadata_sha256": "903ff400e8044085dfe905480a127328e5ffefe3de34fc30ddc13567ed34f054",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:13.580",
+          "observation": "The credited DeBrusk finish is described as going under the bar; the net-entry claim does not depend on which initial shot produced the rebound."
         }
       }
     },
@@ -9695,6 +9705,16 @@
             "00:13.240",
             "00:16.780"
           ]
+        },
+        "shooterArchetype": {
+          "type": "official_clip",
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/video/mtl-col-o-connor-scores-goal-against-jacob-fowler-6408902658112",
+          "source_sha256": "5f2c5c62d50f98defc971cf1577b8676176701400e4843352caa8400de194ee5",
+          "clip_metadata_sha256": "c20f0ca5f0dd445198d125b421c3374a312bb08c47d92ee92895396c8e4c483c",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:34.960",
+          "observation": "O’Connor puts home his own immediate rebound after Beckman’s feed."
         }
       }
     },
@@ -11408,6 +11428,16 @@
             "00:19.140",
             "00:25.300"
           ]
+        },
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/stl-pit-holloway-scores-goal-against-arturs-silovs-6408627151112",
+          "source_sha256": "273ad9e18cf51f03b31e1bd041eca90f942692a357e5175c3f435dea65116a92",
+          "clip_metadata_sha256": "6ec343c4470861d4f030b5783e8169b979082acae45e4ccef755d297cc04d2eb",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:15.320",
+          "observation": "The scoring call places Holloway’s credited puck under the bar; the finish-type wording is not used to change the separate mechanism field."
         }
       }
     },
@@ -13856,6 +13886,16 @@
             "00:17.860",
             "00:19.340"
           ]
+        },
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "over_shoulder",
+          "source": "https://www.nhl.com/video/tor-vgk-stone-scores-goal-against-sergei-bobrovsky-6406513469112",
+          "source_sha256": "a9bbbd82465a277c7f10fdde44a2f441393aab01820184bc92cee77b553103d3",
+          "clip_metadata_sha256": "2b5bcd2878be26d32d8f7bbbbee89d0bd7bb32dd8cb15030ee91179478029ed3",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:41.980",
+          "observation": "The credited Stone release clears Bobrovsky’s left shoulder in the replay call."
         }
       }
     },
@@ -27161,6 +27201,16 @@
           "excerpt_sha256": "8e936cb80aaea1a2e939c1752f5761c64919868d9769df04e62b5ed1c2f12065",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/bos-pit-zacha-scores-goal-against-arturs-silovs-6407992225112",
+          "source_sha256": "f74445b8be095f56cf53ec6aa58b128b44c79fae4d11d63192ad56b01550e296",
+          "clip_metadata_sha256": "8c67e1b5c8deb442db04341523bb0694052c43352e5b704de43dbef3f68ba6e5",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:37.400",
+          "observation": "The commentary expressly describes both of Zacha’s scored goals as the same under-bar route, including this exact credited clip."
         }
       }
     },
@@ -27224,6 +27274,16 @@
           "excerpt_sha256": "40e742c5c82839115c2b027edc6d7be9e57c49c6cb147f5cb30e6fdc35b69ebe",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/bos-stl-broberg-scores-goal-against-jeremy-swayman-6407631302112",
+          "source_sha256": "e0ed69a9a53e800ecf59a04d926ffbde935fbc960bf803ff27440a7c7bd771c4",
+          "clip_metadata_sha256": "4aacc72f281ed7cd0377d9f42021b701c7211d437a32434c0c343ff1a058ce1e",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:11.320",
+          "observation": "Broberg’s credited slot shot tucks under the crossbar."
         }
       }
     },
@@ -27455,6 +27515,16 @@
           "excerpt_sha256": "8affe91873d4679a102dac95466d9f0c50c7577bf5f99db2ca2e7f383b90e568",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/car-nsh-perbix-scores-goal-against-pyotr-kochetkov-6407874283112",
+          "source_sha256": "b89f7d9e4b755759486e0be402481c8c223cb3889becf09037dd071bd1ee6238",
+          "clip_metadata_sha256": "755e35a300947ab48933c0b7ce01d7a8051a6c11a079a4e6edc42b3380fadcd0",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:33.720",
+          "observation": "Perbix’s credited shot goes under the bar after Wright’s pass; no lateral side inferred."
         }
       }
     },
@@ -28097,6 +28167,16 @@
           "recap_paragraph_sha256": "d215b32a7b0436e263c8fe1cbf30621dfba089854356cb60102af672144a1e8d",
           "receipt_kind": "official_exact_event_recap_scoring_field",
           "observation": "Evans releases the credited short-handed wrist shot from the left dot."
+        },
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/mtl-chi-evans-scores-shg-against-spencer-knight-6407320225112",
+          "source_sha256": "980471897a93d9918682615e84e779c9ada1e2b76d68663970d644b682a4c47a",
+          "clip_metadata_sha256": "c32d9e79f1f3c419cf64c7d5889365e2ea737dea05ac3592d81a22c18cc65f06",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:36.860",
+          "observation": "The call on Evans’s goal describes contact immediately under the bar before the puck comes back out."
         }
       }
     },
@@ -31935,6 +32015,466 @@
           "recap_paragraph_sha256": "cce234722bff8722f0d7452fc2fe25c64aaba6d58c0e2a4c95f173073b040fac",
           "receipt_kind": "official_exact_event_recap_scoring_field",
           "observation": "Suter backhands the rebound at the top of the crease. The left-circle attempt is Snuggerud’s initial shot."
+        }
+      }
+    },
+    {
+      "gameId": "2026020021",
+      "eventId": 841,
+      "shooterId": 8477447,
+      "goalieId": 8480843,
+      "date": "2026-10-02",
+      "period": 3,
+      "timeInPeriod": "04:38",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "9b2291910b0c04fac078c2ccb0ee3b712621412b54fe10ef28a30d26dccccf73",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "over_shoulder",
+          "source": "https://www.nhl.com/video/ana-vgk-theodore-scores-goal-against-lukas-dostal-6406155098112",
+          "source_sha256": "229ad0b3f17ed339e55d2db32653b5ffaba24a5025b9b83daa0688f67095ca0f",
+          "clip_metadata_sha256": "649bda1e3a1b5cc886408971c79dbac87d18ede3b89e24b35571102dfc4f215c",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:26.960",
+          "observation": "The replay call identifies Theodore’s credited shot over Dostál’s left shoulder; no glove/blocker side inferred."
+        }
+      }
+    },
+    {
+      "gameId": "2026020022",
+      "eventId": 572,
+      "shooterId": 8479420,
+      "goalieId": 8481519,
+      "date": "2026-10-03",
+      "period": 2,
+      "timeInPeriod": "05:41",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "ad05a776b023ee8eb79af122137eb801e41eea174d5190e262d3fa4964e3c4fe",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "over_shoulder",
+          "source": "https://www.nhl.com/video/chi-buf-thompson-scores-goal-against-spencer-knight-6406189526112",
+          "source_sha256": "443c5eb42e6efe42f472d0e8036d26c897ad0d1270d570fe8b2410e158d77fb0",
+          "clip_metadata_sha256": "b7468072cf6b54fa9dc813448b21680bf6a7669e7ddee1d9da4d051c4f4cc4ac",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:40.820",
+          "observation": "The replay commentary identifies Thompson's credited touch elevating the puck over Knight's right shoulder."
+        }
+      }
+    },
+    {
+      "gameId": "2026020044",
+      "eventId": 660,
+      "shooterId": 8474564,
+      "goalieId": 8476932,
+      "date": "2026-10-06",
+      "period": 2,
+      "timeInPeriod": "13:30",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "e031c35348f34f850798ee9a019032150802f06f73ec1b744df974c768d099c2",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/nsh-tor-stamkos-scores-goal-against-anthony-stolarz-6406385357112",
+          "source_sha256": "67c6b1dea1bb10e3e8fc965c09feee5c0d16d181cf6ef0862009374b21ad5d76",
+          "clip_metadata_sha256": "46c3059340d0d21b1a9417c06f764a5f87066d1c7ed3ffa13b87f8f92d0b1736",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:08.280",
+          "observation": "The live call explicitly identifies Stamkos's second goal as under the bar; do not infer lateral side."
+        }
+      }
+    },
+    {
+      "gameId": "2026020089",
+      "eventId": 254,
+      "shooterId": 8481557,
+      "goalieId": 8479394,
+      "date": "2026-10-12",
+      "period": 1,
+      "timeInPeriod": "11:50",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "49c6bf5757e8ed2fc6c7783a2f13a697d2762b989d1c9cb5bb0f5ab21703e9c5",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/video/vgk-min-boldy-scores-goal-against-carter-hart-6406723388112",
+          "source_sha256": "6be00c8b9c30b5bb777df7fdad0d091ebd4964f905df4d64d149fdcb06eb439b",
+          "clip_metadata_sha256": "e0766773cac232f23d4f539db03f2204ee902b23840ff6455f12f96c30988e73",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:06.000",
+          "observation": "Boldy collects and scores his own immediate rebound in the slot."
+        }
+      }
+    },
+    {
+      "gameId": "2026020101",
+      "eventId": 797,
+      "shooterId": 8476448,
+      "goalieId": 8477424,
+      "date": "2026-10-13",
+      "period": 2,
+      "timeInPeriod": "17:44",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "a2f46bea57eb3f32f093bc3861f7327006614b2a30d8e283d0682ca1a840bc2c",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "over_shoulder",
+          "source": "https://www.nhl.com/video/vgk-nsh-karlsson-scores-goal-against-juuse-saros-6406816376112",
+          "source_sha256": "cd529d19d10c3d4774289190723b013f87fbe2b6a0e1c2d901cb1236bf54536a",
+          "clip_metadata_sha256": "f67a8e2abc67142e9cd48106861fd255c6245b9eabe875247c0756674b352ca7",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:26.440",
+          "observation": "The call places Karlsson’s credited wrist shot over the right shoulder behind Howden’s screen."
+        }
+      }
+    },
+    {
+      "gameId": "2026020135",
+      "eventId": 564,
+      "shooterId": 8478864,
+      "goalieId": 8475660,
+      "date": "2026-10-18",
+      "period": 2,
+      "timeInPeriod": "03:06",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "39dc432f82fe0747ec4b960c64a908fb977046ef1378b592447bd9f92024940a",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/cbj-min-kaprizov-scores-ppg-against-cam-talbot-6407060679112",
+          "source_sha256": "c73f411ca079ce93926dc01752e3c11bf7b7801aa4f2cee1440ed967c57bdeca",
+          "clip_metadata_sha256": "8b5bce868be1d31dc2dce41502aa39ff278d351b4399c127178a12e07e99555c",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:33.300",
+          "observation": "The replay credits Kaprizov’s finish under the bar as Talbot slides; no glove or blocker claim."
+        }
+      }
+    },
+    {
+      "gameId": "2026020142",
+      "eventId": 338,
+      "shooterId": 8476455,
+      "goalieId": 8474596,
+      "date": "2026-10-20",
+      "period": 1,
+      "timeInPeriod": "14:32",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "b2e9981b5f8b39eeba1cc8012f9ce77df8a4e5604351c67c55daf4fffce12bfc",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/video/col-njd-landeskog-scores-goal-against-jake-allen-6407157214112",
+          "source_sha256": "756d8a008258d5d408e1a349d63f11bd829d66e4b7b394b893d4879c24752500",
+          "clip_metadata_sha256": "3d0e86acc7a45acbe8a970754b270d777dba8a524acd2e44d9cc7d475ee207d0",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:13.160",
+          "observation": "Landeskog scores his own rebound after Allen’s initial right pad save."
+        }
+      }
+    },
+    {
+      "gameId": "2026020147",
+      "eventId": 993,
+      "shooterId": 8478420,
+      "goalieId": 8480280,
+      "date": "2026-10-20",
+      "period": 4,
+      "timeInPeriod": "03:52",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "4d0261b9db83f36141af82e167cc66c5c70314ed0468232afd72bec84ce1fbb3",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/bos-dal-rantanen-scores-ppg-against-jeremy-swayman-6407163548112",
+          "source_sha256": "93aa5a6cb6f4bc74273ed522f577f7e92cfae4819ece5538919065cd28920bcb",
+          "clip_metadata_sha256": "30b1a764079a0a532f1265758c033930d71b2a17388bdcd960b7cabf32edf7ca",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:38.460",
+          "observation": "Rantanen’s credited backhand goes under the bar on the power play."
+        }
+      }
+    },
+    {
+      "gameId": "2026020151",
+      "eventId": 349,
+      "shooterId": 8474590,
+      "goalieId": 8479394,
+      "date": "2026-10-20",
+      "period": 1,
+      "timeInPeriod": "14:04",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "a29a59493fae671fed0eef7cb1e91ba2add1ccf6d7b437d7c77e1ca5ed2d2000",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/video/tbl-vgk-carlson-scores-goal-against-carter-hart-6407164330112",
+          "source_sha256": "f9aa0900d8b98383195fc142b6d125beda1b89c29781351269085ac634283af4",
+          "clip_metadata_sha256": "d4c08f7184e0be2cf1a99aa5b694d77019390201d85205da8d5c1796642a8c09",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:43.800",
+          "observation": "Carlson gathers his own rebound and owns the credited finish."
+        }
+      }
+    },
+    {
+      "gameId": "2026020200",
+      "eventId": 533,
+      "shooterId": 8475218,
+      "goalieId": 8481692,
+      "date": "2026-10-28",
+      "period": 2,
+      "timeInPeriod": "04:52",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "ca939a852c3749547e1d285de8e5dce2669e2a0db70f403bcbb1f700e436c4b4",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "over_shoulder",
+          "source": "https://www.nhl.com/video/cgy-edm-ekholm-scores-goal-against-dustin-wolf-6407568118112",
+          "source_sha256": "1d3f97cd24b591b7307ccef5d98a8a9112ba301c012fa5d1aff7b3004ca81ab1",
+          "clip_metadata_sha256": "fcb52bb00611f1263673b728bd05a1784b70b4fb58f109821a5a50a3c5aa3885",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:32.360",
+          "observation": "The replay confirms Ekholm’s shot through traffic goes over Wolf’s left shoulder."
+        }
+      }
+    },
+    {
+      "gameId": "2026020216",
+      "eventId": 269,
+      "shooterId": 8477919,
+      "goalieId": 8481692,
+      "date": "2026-10-30",
+      "period": 1,
+      "timeInPeriod": "11:34",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "d82c3c557abca97936c9af6c95ca2b265cc426338e3e5f24b54989cbdb2b2bb8",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/video/sea-cgy-gaudreau-scores-goal-against-dustin-wolf-6407685921112",
+          "source_sha256": "2ca87b3ff7585ce05988f8b358decd2d5b54e3adae2f2e7716dfdd117ffae0aa",
+          "clip_metadata_sha256": "0f22dc1ae8d6d7eb3f3c32122e1a5a61e97ac7fb8d595caac8e130798772ef20",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:11.900",
+          "observation": "Gaudreau owns the immediate finish of the loose puck after his first shot is stopped."
+        }
+      }
+    },
+    {
+      "gameId": "2026020286",
+      "eventId": 451,
+      "shooterId": 8476455,
+      "goalieId": 8475683,
+      "date": "2026-11-10",
+      "period": 1,
+      "timeInPeriod": "17:26",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "ad83ec7fcba6b6bc9c6bc3d067d5705a23bd3e90c928d7e1c9949d91a372b327",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/col-tor-landeskog-scores-goal-against-sergei-bobrovsky-6408209102112",
+          "source_sha256": "53c734d72c6c1c2697930c9428da07aae840799fd95cd6eb5080b3d5fe77c17f",
+          "clip_metadata_sha256": "e969679ef8e5097eaa6b05940dcc3f974a22111e045224d02717224859138933",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:20.460",
+          "observation": "Landeskog lifts the rebound from Roy’s shot under the crossbar for the credited goal."
+        }
+      }
+    },
+    {
+      "gameId": "2026020338",
+      "eventId": 765,
+      "shooterId": 8484144,
+      "goalieId": 8475683,
+      "date": "2026-11-17",
+      "period": 2,
+      "timeInPeriod": "18:51",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "4552b93a18117b1191499fc22c998e9108e76a321c5dfe69775b9a50159888ef",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/tor-chi-bedard-scores-goal-against-sergei-bobrovsky-6408525533112",
+          "source_sha256": "ad216c40fcd44ab497887dc9315ad4b532077af0cc1b862155a28d6307d5c502",
+          "clip_metadata_sha256": "eec53439ad373bb5b69a86413578bf56c3b5957ac48c081ba91e433f7aaf7e03",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:16.840",
+          "observation": "The exact goal commentary describes Bedard’s bar-down finish. Short side alone does not establish glove or blocker."
+        }
+      }
+    },
+    {
+      "gameId": "2026020339",
+      "eventId": 693,
+      "shooterId": 8484164,
+      "goalieId": 8478024,
+      "date": "2026-11-17",
+      "period": 2,
+      "timeInPeriod": "13:37",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "d4b5f7c53dd978ea5a7952ac79a112144f6db1823ebe4b6e3be5f144192eaf3f",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/ana-stl-dvorsky-scores-goal-against-ville-husso-6408527720112",
+          "source_sha256": "c02f4abd222aa1d8936a66c3dd800d31d05ae33070aa09c97b3881a5de1988a0",
+          "clip_metadata_sha256": "648dfee14fcf26dd335c46fc56ff831d490b58d1ed884a954a8a153d5bd884c8",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:08.340",
+          "observation": "Dvorsky’s credited backhand goes under the crossbar."
+        }
+      }
+    },
+    {
+      "gameId": "2026020361",
+      "eventId": 961,
+      "shooterId": 8479420,
+      "goalieId": 8474593,
+      "date": "2026-11-21",
+      "period": 3,
+      "timeInPeriod": "08:49",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "0a67da419475634a404723f5ca148c966f64e5e446e76aa0161065ab8719f5c5",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "over_shoulder",
+          "source": "https://www.nhl.com/video/buf-fla-thompson-scores-goal-against-jacob-markstrom-6408719576112",
+          "source_sha256": "65b1b64c37077211b304e60e0a38ed857c5242cb3f6d48bf7bf11e9c69ec1327",
+          "clip_metadata_sha256": "6c7a60bbd87019f225a4e0d5746aa4258593f5f6c500805f8699259b454ae662",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:26.360",
+          "observation": "The replay specifies Thompson’s credited release over the left shoulder."
+        }
+      }
+    },
+    {
+      "gameId": "2026020368",
+      "eventId": 1054,
+      "shooterId": 8480990,
+      "goalieId": 8476412,
+      "date": "2026-11-21",
+      "period": 3,
+      "timeInPeriod": "16:41",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "c71e81424f8fc3d590bda30d95bb8aceb0f548ff72e6001c74fc6008ca680000",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/njd-stl-chisholm-scores-goal-against-jordan-binnington-6408721437112",
+          "source_sha256": "bd66ab7fe21a47f066d62a3119d31579b75a66c36356f400ebdf260f5f74f946",
+          "clip_metadata_sha256": "d93cfcf2815a29be5350c1802dcc06d4a1724733d7284cec5ee424131865de1a",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:33.780",
+          "observation": "The replay explains Chisholm’s credited shot struck under the bar and briefly escaped notice."
+        }
+      }
+    },
+    {
+      "gameId": "2026020414",
+      "eventId": 1014,
+      "shooterId": 8481554,
+      "goalieId": 8477465,
+      "date": "2026-11-27",
+      "period": 3,
+      "timeInPeriod": "12:48",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "1f00a830d47cca06f9d21158be553b2a8a63b3170fb053f796541004842b0d8e",
+      "fields": {
+        "edgeArea": {
+          "type": "official_clip",
+          "value": "l_circle",
+          "source": "https://www.nhl.com/video/sea-edm-kakko-scores-goal-against-tristan-jarry-6408974473112",
+          "source_sha256": "bc5b3766bbf1ee39ef3da89331f206e7553f39c583cbf982e2cb45b7b0da6061",
+          "clip_metadata_sha256": "aab484970e8316456067cd498ddd69d29f66143e0abf55cc838004126af64820",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:13.200",
+          "observation": "The live call names Kakko's credited release from the left circle, tied 2–2 with 7:12 remaining."
+        }
+      }
+    },
+    {
+      "gameId": "2026020415",
+      "eventId": 372,
+      "shooterId": 8478109,
+      "goalieId": 8482487,
+      "date": "2026-11-28",
+      "period": 1,
+      "timeInPeriod": "16:42",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "ec1dbfdcde1e0a58587167f43b504bce908c76a2deceb0be2458df9f142f41f7",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/video/mtl-vgk-olofsson-scores-ppg-against-jakub-dobes-6408989393112",
+          "source_sha256": "f88c1ede45e9ea37f035892a3b646b5759a63c4bdb72aa6e97d16a5f2a2c6cbc",
+          "clip_metadata_sha256": "fe28528445fc260744b10670508d77dce847f2125c772a003c9a9f4db73b2b4c",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:31.020",
+          "observation": "The replay identifies the credited Olofsson shot under the bar after the goalie slides."
+        }
+      }
+    },
+    {
+      "gameId": "2026020444",
+      "eventId": 300,
+      "shooterId": 8476448,
+      "goalieId": 8475311,
+      "date": "2026-12-01",
+      "period": 1,
+      "timeInPeriod": "16:05",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "bd4828dc5a1a72ca1a0d69668a562a98fdd14d33f348218b84e82c5a6a2b81d9",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "over_shoulder",
+          "source": "https://www.nhl.com/video/vgk-lak-karlsson-scores-goal-against-darcy-kuemper-6409131147112",
+          "source_sha256": "8343162feb547cf4556fdbf04df25050cabf492aff030975de407f356e27dc38",
+          "clip_metadata_sha256": "78bb71ffbd3ca801247e4f933ba3ed4634e49a46c086ae12b4dcfc9d70986bb4",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:31.040",
+          "observation": "The exact scoring replay describes Karlsson shooting over Kemper’s right shoulder."
+        }
+      }
+    },
+    {
+      "gameId": "2026020532",
+      "eventId": 554,
+      "shooterId": 8480015,
+      "goalieId": 8481033,
+      "date": "2026-12-14",
+      "period": 2,
+      "timeInPeriod": "09:28",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "579dae667c2e10ef6aa2b1958a762579e0f1c728d0cda0758c1883da5228f0c5",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/fla-phi-tippett-scores-goal-against-akira-schmid-6409712450112",
+          "source_sha256": "5862d48df0590215be6c367fd3af458ae487b93853c11844cf27be4a25e1cbe9",
+          "clip_metadata_sha256": "e2e2600b76faf9de39de224f8cb2187022e55be15aedeac3bc730db0186493c2",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:33.840",
+          "observation": "The credited Tippett release goes just beneath the glove and above the pad, not through the legs."
         }
       }
     }
