@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 from unrestricted.ledger_handoff import (
     archetype_decision, connect_goal_events, ledgers_by_id, profile_labels, target_archetypes,
-    enrich_official_goal_events,
+    enrich_official_goal_events, enrich_goal_creation_evidence,
 )
 
 
@@ -252,3 +252,33 @@ class LedgerHandoff(unittest.TestCase):
         self.assertEqual(joined[0]["ledger_evidence_sources"][field], receipt["source"])
         self.assertEqual(coverage["snapshot_review_event_matches"], 1)
         self.assertGreater(coverage["snapshot_review_fields_applied"], 0)
+
+
+    def test_official_nhl_video_creation_evidence_joins_exact_unassisted_goal(self):
+        root = Path(__file__).resolve().parents[1]
+        bundle = json.loads((root / "data" / "ledger-goal-creation-evidence-2025-26.json").read_text())
+        annotation = bundle["annotations"][0]
+        pbp = f"https://api-web.nhle.com/v1/gamecenter/{annotation['gameId']}/play-by-play"
+        event = {
+            "type": "goal", "credited": True,
+            "gameId": annotation["gameId"], "eventId": annotation["eventId"],
+            "shooterId": annotation["shooterId"], "goalieId": annotation["goalieId"],
+            "date": annotation["date"], "emptyNet": False,
+            "source": pbp, "published_at": bundle["observed_at"],
+            "assistIds": [],
+        }
+        cutoff = datetime.fromisoformat(bundle["snapshot_as_of"])
+        joined, coverage = enrich_goal_creation_evidence([event], cutoff, root=root)
+        self.assertTrue(joined[0]["selfCreated"])
+        self.assertEqual(joined[0]["creatorIds"], [annotation["shooterId"]])
+        self.assertEqual(joined[0]["selfCreatedSource"], annotation["source"])
+        self.assertEqual(coverage["exact_event_matches"], 1)
+        self.assertEqual(coverage["unmatched_annotations"], [])
+
+        wrong_shooter = dict(event, shooterId="8480000")
+        unmatched, mismatch_coverage = enrich_goal_creation_evidence(
+            [wrong_shooter], cutoff, root=root
+        )
+        self.assertNotIn("selfCreated", unmatched[0])
+        self.assertEqual(mismatch_coverage["exact_event_matches"], 0)
+        self.assertEqual(len(mismatch_coverage["unmatched_annotations"]), 1)
