@@ -32,6 +32,26 @@ class GoalClipEvidence(unittest.TestCase):
         self.assertEqual(row["edgeArea"], "high_slot")
         self.assertEqual(row["finishingAction"], "wrist")
 
+    def test_between_the_irons_is_an_explicit_five_hole_target(self):
+        goal = {
+            **self.goal,
+            "shooterName": "Isaac Howard",
+            "clip": "https://nhl.com/video/det-edm-howard-scores-ppg-against-michal-postava-6407451895112",
+            "gameId": "2026020187",
+            "eventId": 859,
+            "shooterId": "8483455",
+            "goalieId": "8485545",
+        }
+        url = goal["clip"]
+        row = annotation(
+            goal,
+            url,
+            "Isaac Howard sets up in the circle and rips a snap shot in between the irons for a power-play goal.",
+        )
+        self.assertEqual(row["goalieTarget"], "five_hole")
+        self.assertEqual(row["source"], url)
+        self.assertEqual(row["eventId"], 859)
+
     def test_card_carries_identical_clip_evidence_for_shooter_and_goalie(self):
         text = "Test Scorer fires a wrist shot from the high slot past his glove."
         row = annotation(self.goal, self.url, text)
