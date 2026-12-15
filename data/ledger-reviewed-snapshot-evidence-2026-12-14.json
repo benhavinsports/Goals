@@ -19992,6 +19992,19 @@
           "source_sha256": "7f36da6331533904a3b548def99ccda3e5f1ffef21ade5a7f370f6fc8e5b277b",
           "excerpt_sha256": "2c6f57b5a18ca52af89cf8c0bfd04dbe43fb5962f02d01ed5848042e058cf253",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "goalieTarget": {
+          "value": "glove_side",
+          "type": "official_clip",
+          "source": "https://www.nhl.com/video/det-edm-howard-scores-ppg-against-michal-postava-6407451895112",
+          "source_sha256": "2af63b900bad0e8743e6f14eed913f81f4d00a1327dfe8d46ca4dc632784e977",
+          "receipt_kind": "official_exact_event_replay_frame_review",
+          "frame_window_seconds": [
+            52.85,
+            53.99
+          ],
+          "observation": "The side replay shows the one-timer elevated over the diving goalie’s extended catching glove, followed by the puck above that glove inside the net. The Reuters game report names the same glove-side crossing and exact 4:18 goal. Not a five-hole goal.",
+          "corroborating_source": "https://www.reuters.com/sports/nhl/red-wings-rally-late-top-oilers-shootout--flm-2026-10-27/"
         }
       }
     },
@@ -24028,6 +24041,15 @@
           "excerpt_sha256": "3650d562d9f78d8b1952b44ceabbae6915484dd68697b261b084f46a3e236075",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "deflection"
+        },
+        "goalieTarget": {
+          "value": "glove_side",
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vancouver-canucks-detroit-red-wings-game-recap-november-25-2026",
+          "source_sha256": "e1d77f6dcef0c5c78ab2171b9b205833715475f846376c4b92e91059dd79bbe7",
+          "excerpt_sha256": "3650d562d9f78d8b1952b44ceabbae6915484dd68697b261b084f46a3e236075",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "goalie_identity_receipt": "https://api-web.nhle.com/v1/player/8482447/landing"
         }
       }
     },
