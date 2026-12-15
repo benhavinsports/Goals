@@ -21,6 +21,6 @@ jobs:
           python -m compileall -q nhl_true_blender_engine
       - name: Run production Unrestricted and source regression tests
         run: |
-          for suite in test_g2_edge_research test_g2_expanded_research test_nhl_official_inputs test_nhl_projected_lineups test_nhl_recap_evidence test_run_from_nhl test_unrestricted_g0_g10 test_unrestricted_gate_collectors test_unrestricted_ledger_handoff test_unrestricted_sequential_elimination test_player_ledger_context test_player_ledger_edge_status test_player_ledger_recaps test_player_ledger_snapshot_review test_player_ledger_clips test_public_ledger_audit; do
+          for suite in test_g2_edge_research test_g2_expanded_research test_nhl_official_inputs test_nhl_projected_lineups test_nhl_recap_evidence test_run_from_nhl test_unrestricted_g0_g10 test_unrestricted_gate_collectors test_unrestricted_ledger_handoff test_unrestricted_sequential_elimination test_player_ledger_context test_player_ledger_conflicts test_player_ledger_edge_status test_player_ledger_recaps test_player_ledger_snapshot_review test_player_ledger_clips test_public_ledger_audit; do
             python -m unittest discover -s tests -p "$suite.py" -v
           done
