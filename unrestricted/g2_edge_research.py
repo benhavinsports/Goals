@@ -51,22 +51,40 @@ def collect(roster, slate_day=None, fetch=official_json, observed_at=utc_now, wo
             # A 404 is not a zero-goal profile. Verify the official current-season
             # NHL game log before recording a no-tracking placeholder.
             if "404" in message or "not found" in message.lower():
-                game_log_url = f"{NHL}/player/{pid}/game-log/{season}/2"
-                try:
-                    log_payload = fetch(game_log_url)
-                    log_data = log_payload.get("data", log_payload) if isinstance(log_payload, dict) else None
-                    games = log_data.get("gameLog") if isinstance(log_data, dict) else None
-                    if isinstance(games, list) and not games:
-                        return pid, {
-                            "playerId": pid, "source": url, "published_at": observed_at(),
-                            "scope": "NHL_EDGE_SKATER_OWN_GOALS_BY_RINK_ORIGIN",
-                            "areas": {}, "sourceType": "NHL_EDGE_OFFICIAL_SKATER_GOAL_ORIGIN",
-                            "status": "NO_CURRENT_SEASON_TRACKING_DATA",
-                            "reason": "Official NHL current-season game log contains no NHL appearances.",
-                            "verification_source": game_log_url,
-                        }, None, True
-                except Exception:
-                    pass
+                # The season-specific game-log route can itself return 404 for a
+                # player whose current log is available through the /now route.
+                # Only a successful, well-formed empty official log can establish
+                # that no current-season NHL appearances exist.
+                game_log_urls = (
+                    f"{NHL}/player/{pid}/game-log/{season}/2",
+                    f"{NHL}/player/{pid}/game-log/now",
+                )
+                log_errors = []
+                for game_log_url in game_log_urls:
+                    try:
+                        log_payload = fetch(game_log_url)
+                        log_data = log_payload.get("data", log_payload) if isinstance(log_payload, dict) else None
+                        games = log_data.get("gameLog") if isinstance(log_data, dict) else None
+                        if not isinstance(games, list):
+                            log_errors.append(f"{game_log_url}: malformed or missing gameLog list")
+                            continue
+                        if not games:
+                            return pid, {
+                                "playerId": pid, "source": url, "published_at": observed_at(),
+                                "scope": "NHL_EDGE_SKATER_OWN_GOALS_BY_RINK_ORIGIN",
+                                "areas": {}, "sourceType": "NHL_EDGE_OFFICIAL_SKATER_GOAL_ORIGIN",
+                                "status": "NO_CURRENT_SEASON_TRACKING_DATA",
+                                "reason": "Official NHL current-season game log contains no NHL appearances.",
+                                "verification_source": game_log_url,
+                            }, None, True
+                        return pid, None, (
+                            f"{message}; official NHL game log confirms {len(games)} current-season "
+                            f"appearance(s) but the NHL EDGE goal-origin profile is unavailable (404): "
+                            f"{game_log_url}"
+                        ), False
+                    except Exception as log_exc:
+                        log_errors.append(f"{game_log_url}: {type(log_exc).__name__}: {log_exc}")
+                return pid, None, f"{message}; official game-log verification failed: {' | '.join(log_errors)}", False
             return pid, None, message, False
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for pid, profile, error, not_tracked in pool.map(one, players):
