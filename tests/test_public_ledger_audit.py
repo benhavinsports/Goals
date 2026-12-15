@@ -12,7 +12,7 @@ class PublicLedgerAuditTest(unittest.TestCase):
                  "source": "https://api-web.nhle.com/v1/gamecenter/2026020045/play-by-play"}
         combined = event | {"shooterId": 700, "goalieId": 801, "finishingAction": "snap"}
         def profile(pid, label):
-            return {"player_id": pid, "name": label, "name_source": "permanent_profile",
+            return {"player_id": pid, "name": label, "name_source": "permanent_profile", "active_season_profile": True,
                     "official_goal_events": [copy.deepcopy(event)], "joined_goal_events": [copy.deepcopy(combined)]}
         return {"generated_at": "2026-12-14T22:00:00Z", "official_season_coverage": {"season": "20262027", "credited_goals": 1},
                 "source_inventory": {}, "goalies": {"801": profile("801", "Goalie")},
@@ -39,6 +39,42 @@ class PublicLedgerAuditTest(unittest.TestCase):
         a = audit(self.fixture(), conflict)
         self.assertEqual(a["event_field_states"]["finishingAction"], {"conflicting": 1})
         self.assertEqual(a["open_conflict_fields_in_frozen_review"], 1)
+
+    def test_dated_roster_deployment_and_goalie_start_are_source_backed(self):
+        d = self.fixture()
+        d["skaters"]["700"]["lineup_observations"] = [{
+            "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "published_at": "2026-12-14T01:00:00Z",
+        }]
+        d["skaters"]["700"]["deployment_observations"] = [{
+            "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
+            "published_at": "2026-12-14T01:00:00Z",
+            "not_current_role_confirmation": True,
+        }]
+        d["goalies"]["801"]["goalie_start_observations"] = [{
+            "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+            "published_at": "2026-12-14T01:00:00Z",
+            "goalie_status": "CONFIRMED",
+        }]
+        rows = {(row["role"], row["player_id"]): row for row in audit(d)["profile_rows"]}
+        skater = rows[("skaters", "700")]["fields"]
+        goalie = rows[("goalies", "801")]["fields"]
+        self.assertEqual(skater["lineup"]["state"], "source_backed")
+        self.assertEqual(skater["deployment"]["state"], "source_backed")
+        self.assertEqual(goalie["goalie_start"]["state"], "source_backed")
+
+    def test_inactive_players_do_not_count_current_season_fields_as_missing(self):
+        d = self.fixture()
+        for group in ("skaters", "goalies"):
+            for card in d[group].values():
+                card["active_season_profile"] = False
+        rows = {(row["role"], row["player_id"]): row for row in audit(d)["profile_rows"]}
+        skater = rows[("skaters", "700")]["fields"]
+        goalie = rows[("goalies", "801")]["fields"]
+        for field in ("edge_zones", "moneypuck_splits", "lineup", "deployment"):
+            self.assertEqual(skater[field]["state"], "not_applicable")
+        self.assertEqual(skater["goalie_start"]["state"], "not_applicable")
+        self.assertEqual(goalie["goalie_start"]["state"], "not_applicable")
 
     def test_archive_only_accepts_exact_official_player_path(self):
         record = {"playerId": "123", "positionCode": "G", "shootsCatches": "L",
