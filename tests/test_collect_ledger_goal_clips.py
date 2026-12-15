@@ -43,7 +43,7 @@ class GoalCaptionReviewQueueTest(unittest.TestCase):
         caption = (goal["clip"].replace("https://nhl.com/", "https://www.nhl.com/", 1),
                    "Test Scorer scores.")
         record = review_record(goal, caption, current)
-        self.assertEqual(record["missing_fields"], ["goalieTarget", "edgeArea", "shooterArchetype"])
+        self.assertEqual(record["missing_fields"], ["edgeArea", "shooterArchetype", "goalieTarget"])
         self.assertNotIn("finishingAction", record["missing_fields"])
     def test_unavailable_caption_and_missing_clip_are_not_silently_dropped(self):
         unavailable = review_record(self.goal, None, None)
