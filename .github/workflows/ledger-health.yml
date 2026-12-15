@@ -35,6 +35,9 @@ jobs:
               curl --fail --silent --show-error --location --max-time 40 --retry 1 \
               https://benhavinsports.github.io/Goals/data/ledger-coverage.json \
               --output ledger-health/published-coverage.json &&
+              curl --fail --silent --show-error --location --max-time 40 --retry 1 \
+                https://benhavinsports.github.io/Goals/data/ledger-goal-clip-review.json \
+                --output ledger-health/goal-clip-review-queue.json &&
               python -c 'import hashlib,json,pathlib; p=pathlib.Path("ledger-health"); d=json.loads((p/"published-coverage.json").read_bytes()); assert d["input"]["sha256"]==hashlib.sha256((p/"player-ledger.json").read_bytes()).hexdigest(), "Published receipt does not match snapshot bytes"; assert d["technical_integrity"]=="pass" and not d["failures"], "Published audit did not pass"'; then
               exit 0
             fi
@@ -61,7 +64,17 @@ jobs:
           for key in keys:
               if key not in published or key not in independent or published[key] != independent[key]:
                   raise SystemExit(f"Public Ledger receipt mismatch: {key}")
-          print("Published receipt and independent audit agree on snapshot hash and coverage.")
+          queue = json.loads((p / "goal-clip-review-queue.json").read_bytes())
+          qcoverage = queue.get("coverage") or {}
+          expected_gaps = sum(v.get("unverified", 0) + v.get("present_without_field_receipt", 0)
+                              for v in independent.get("event_field_states", {}).values())
+          if qcoverage.get("caption_review_queue_field_gaps") != expected_gaps:
+              raise SystemExit("Goal-caption review queue does not match audited unsupported field count")
+          if qcoverage.get("review_queue_matches_final_audit") is not True:
+              raise SystemExit("Goal-caption review queue is not marked as final-audit-derived")
+          if qcoverage.get("caption_review_queue_records") != len(queue.get("review_queue") or []):
+              raise SystemExit("Goal-caption review queue record count mismatch")
+          print("Published receipt, independent audit and exact goal-caption review queue agree.")
           PY
       - name: Retain audit and immutable snapshot
         if: always()
