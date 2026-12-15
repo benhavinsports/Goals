@@ -80,6 +80,40 @@ class PlayerLedgerContextTest(unittest.TestCase):
         self.assertEqual(home["mode"], "confirmed")
         self.assertFalse(home["game_confirmed"])
 
+    def test_previous_context_is_preserved_when_old_input_artifacts_expire(self):
+        previous = build_context(self.snapshots())
+        newest = {
+            "artifact_id": 3, "artifact_name": "third.zip", "artifact_created_at": "2026-12-15T01:00:00Z",
+            "artifact_digest": "sha256:third", "as_of": "2026-12-15T01:00:00Z", "date": "2026-12-15",
+            "roster": [{
+                "game_id": "2026020540", "date": "2026-12-15", "team": "UTA", "player_id": "101",
+                "player": "New Test Skater", "mode": "projected", "confirmed": False,
+                "projected_units": ["EV:F1"], "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+                "published_at": "2026-12-15T01:00:00Z",
+            }],
+            "deployments": [],
+            "games": [{
+                "game_id": "2026020540", "date": "2026-12-15", "away_team": "UTA", "home_team": "COL",
+                "away_goalie": "202", "home_goalie": "203", "away_goalie_status": "EXPECTED",
+                "home_goalie_status": "CONFIRMED", "mode": "projected", "confirmed": False,
+                "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+                "lineup_source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+                "published_at": "2026-12-15T01:00:00Z", "start_utc": "2026-12-16T02:00:00Z",
+            }],
+        }
+        merged = build_context([newest], previous=previous)
+        self.assertEqual(merged["source_artifact_count"], 3)
+        self.assertEqual(merged["source_snapshot_count"], 3)
+        self.assertIn("100", merged["skaters"])
+        self.assertIn("101", merged["skaters"])
+        self.assertEqual(len(merged["skaters"]["100"]["lineup_observations"]), 2)
+        self.assertEqual(merged["skaters"]["101"]["lineup_observations"][0]["game_id"], "2026020540")
+        self.assertIn("200", merged["goalies"])
+        self.assertIn("201", merged["goalies"])
+        self.assertIn("202", merged["goalies"])
+        self.assertIn("203", merged["goalies"])
+        self.assertEqual(merged["as_of"], "2026-12-15T01:00:00Z")
+
     def test_player_card_builder_attaches_dated_context_without_changing_selection(self):
         context = build_context(self.snapshots())
         permanent = {"skaters": {"100": {"name": "Test Skater", "position": "C"}}, "goalies": {}}
