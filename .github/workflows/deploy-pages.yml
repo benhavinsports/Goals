@@ -239,6 +239,7 @@ jobs:
           from concurrent.futures import ThreadPoolExecutor
           from urllib.request import Request, urlopen
           from unrestricted.permanent_gate_evidence import collect_goalie_edge
+          from nhl_true_blender_engine.player_ledger_context import build_context
           repo=os.environ['GITHUB_REPOSITORY']
           def api(endpoint):
               return subprocess.check_output(['gh','api',endpoint])
@@ -246,19 +247,36 @@ jobs:
           candidates=[a for a in artifacts if not a['expired'] and a['name'].startswith('nhl-blender-inputs-')]
           candidates.sort(key=lambda a:a['created_at'])
           snapshots=[]
+          context_snapshots=[]
           for a in candidates:
               try:
                   with zipfile.ZipFile(io.BytesIO(api(f'repos/{repo}/actions/artifacts/{a["id"]}/zip'))) as z:
-                      for name in z.namelist():
-                          if Path(name).name != 'scouting-ledger.json':
-                              continue
-                          d=json.loads(z.read(name))
+                      members={Path(name).name:name for name in z.namelist()}
+                      if 'scouting-ledger.json' in members:
+                          d=json.loads(z.read(members['scouting-ledger.json']))
                           if d.get('schema_version')==1 and d.get('goalies') and d.get('skaters'):
                               snapshots.append((d.get('as_of') or '',a['created_at'],d))
+                      if 'ledger.json' in members and 'roster.json' in members:
+                          ledger=json.loads(z.read(members['ledger.json']))
+                          roster=json.loads(z.read(members['roster.json']))
+                          if isinstance(roster,list) and isinstance(ledger,dict):
+                              context_snapshots.append({
+                                  'artifact_id':a['id'], 'artifact_name':a['name'],
+                                  'artifact_digest':a.get('digest'), 'artifact_created_at':a['created_at'],
+                                  'as_of':ledger.get('as_of'),
+                                  'date':(ledger.get('slate') or {}).get('date') or ledger.get('date'),
+                                  'games':ledger.get('games') or [], 'roster':roster,
+                                  'deployments':ledger.get('deployments') or [],
+                              })
               except Exception as e:
                   print('Skipping unavailable artifact',a['id'],e)
           if not snapshots:
               raise SystemExit('No valid native scouting ledger; preserving prior deployment')
+          context=build_context(context_snapshots)
+          Path('site/data').mkdir(parents=True,exist_ok=True)
+          Path('site/data/ledger-player-context.json').write_text(json.dumps(context,separators=(',',':'))+'\\n')
+          print('Dated context artifacts:',context['source_artifact_count'],'snapshots:',context['source_snapshot_count'],
+                'skaters:',len(context['skaters']),'goalies:',len(context['goalies']))
           snapshots.sort(key=lambda x:(x[0],x[1]))
           latest=snapshots[-1][2]
           merged={**latest,'goalies':{},'skaters':{}}
@@ -305,7 +323,7 @@ jobs:
                   for error in errors: print('EDGE source unavailable:',error)
           merged['as_of']=now()
           Path('site/data/scouting-ledger.json').write_text(json.dumps(merged,separators=(',',':')))
-          print('Native snapshots considered:',len(snapshots),'merge policy: latest per-player profile; no cross-snapshot event union')
+          print('Native scouting snapshots considered:',len(snapshots),'merge policy: latest per-player profile; event union remains in scouting_ledger.save')
           print('Goalie EDGE coverage:',sum(bool(merged['goalies'].get(str(p.get('player_id',pid)),{}).get('edge',{}).get('areas')) for pid,p in master['goalies']['players'].items()),'/',len(master['goalies']['players']))
           for pid,p in master['goalies']['players'].items():
               profile=merged['goalies'].get(str(p.get('player_id',pid)),{})
@@ -327,8 +345,9 @@ jobs:
             --scouting site/data/scouting-ledger.json \
             --annotations data/scorer-archetype-annotations-2026-12-13.json \
             --season-recaps \
+            --context site/data/ledger-player-context.json \
             --output site/data/player-ledger.json
-          python -m py_compile nhl_true_blender_engine/master_ledger.py nhl_true_blender_engine/player_ledger.py
+          python -m py_compile nhl_true_blender_engine/master_ledger.py nhl_true_blender_engine/player_ledger.py nhl_true_blender_engine/player_ledger_context.py
           node --check site/ledger.js
           node --test tests/ledger_categories.test.cjs
       - name: Verify and export full Ledger coverage
