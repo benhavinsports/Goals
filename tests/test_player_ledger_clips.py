@@ -19,8 +19,26 @@ class GoalClipEvidence(unittest.TestCase):
         self.assertNotIn("goalieTarget", row)
         self.assertEqual(annotation(self.goal, self.url.replace("0112", "1112"), text), {})
         self.assertEqual(annotation(self.goal, self.url, "Other Player shoots past Test Scorer."), {})
-        self.assertEqual(annotation({**self.goal,"emptyNet":True}, self.url, text), {})
 
+    def test_empty_net_clip_still_sources_shooter_fields_without_inventing_a_goalie_target(self):
+        goal = {**self.goal, "emptyNet": True, "goalieId": None}
+        caption = "Test Scorer drives down the middle and fires a wrist shot from the high slot into the empty net."
+        row = annotation(goal, self.url, caption)
+        self.assertEqual(row["finishingAction"], "wrist")
+        self.assertEqual(row["edgeArea"], "high_slot")
+        self.assertEqual(row["shooterArchetype"], "puck_carrying_middle_lane_finisher")
+        self.assertNotIn("goalieTarget", row)
+        self.assertEqual(row["goalieId"], "")
+        d = build({}, {}, {}, {}, {
+            "players": {"10": {"firstName": {"default": "Test"}, "lastName": {"default": "Scorer"}, "positionCode": "C"}},
+            "skaters": {"10": [goal]}, "goalies": {},
+            "clip_annotations": index({"annotations": [row]}),
+        })
+        event = d["skaters"]["10"]["joined_goal_events"][0]
+        self.assertEqual(event["finishingAction"], "wrist")
+        self.assertEqual(event["edgeArea"], "high_slot")
+        self.assertEqual(event["shooterArchetype"], "puck_carrying_middle_lane_finisher")
+        self.assertNotIn("goalieTarget", event)
     def test_target_not_inherited_from_rebound_save(self):
         row = annotation(self.goal, self.url, "Test Scorer buries the rebound after a glove-side save.")
         self.assertEqual(row["shooterArchetype"], "rebound_finisher")
