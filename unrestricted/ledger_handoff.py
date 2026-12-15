@@ -184,12 +184,16 @@ def enrich_goal_creation_evidence(events, as_of, root=None):
         key = tuple(str(annotation.get(k) or "") for k in ("gameId", "eventId", "shooterId"))
         source = annotation.get("source")
         published_at = annotation.get("published_at")
+        # Roto/video pages often expose a publication date without a time.
+        # Normalize that date to its UTC start and retain the source precision.
+        if isinstance(published_at, str) and len(published_at) == 10:
+            published_at = published_at + "T00:00:00Z"
         if (not all(key) or annotation.get("selfCreated") is not True
                 or str(key[2]) not in [str(x) for x in annotation.get("creatorIds", [])]
                 or not isinstance(source, str) or not source.startswith("https://www.nhl.com/video/")
                 or not current({"published_at": published_at}, as_of)):
             raise ValueError("Invalid or unsupported official video creation annotation")
-        annotations[key] = annotation
+        annotations[key] = {**annotation, "published_at": published_at}
 
     enriched = []
     matched = set()
