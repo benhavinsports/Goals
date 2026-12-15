@@ -101,6 +101,65 @@ def finalize_roster_history(history):
     return result
 
 
+def extract_game_usage(box, game, captured):
+    """Exact completed-game boxscore observations, never projected lines or roles."""
+    gid = str(game["game_id"])
+    if str(box.get("id")) != gid or box.get("gameDate") != game["date"] or box.get("gameState") not in {"FINAL", "OFF"}:
+        raise ValueError(f"Boxscore identity/finality mismatch for {gid}")
+    stats = box.get("playerByGameStats") or {}
+    result = {}
+    for side, key in (("away", "awayTeam"), ("home", "homeTeam")):
+        team = game[f"{side}_team"]
+        if (box.get(key) or {}).get("abbrev") != team:
+            raise ValueError(f"Boxscore team mismatch for {gid}")
+        groups = stats.get(key) or {}
+        for group in ("forwards", "defense", "goalies"):
+            for player in groups.get(group) or []:
+                pid = str(player.get("playerId") or "")
+                if not pid.isdecimal():
+                    continue
+                row = {
+                    "game_id": gid, "date": game["date"], "team": team,
+                    "position": player.get("position"), "home_away": side,
+                    "time_on_ice": player.get("toi"), "observed_at": captured,
+                    "source": f"{API}/gamecenter/{gid}/boxscore",
+                    "evidence_kind": "official_completed_game_boxscore",
+                }
+                if group == "goalies":
+                    if isinstance(player.get("starter"), bool):
+                        row["starter"] = player["starter"]
+                    row["role"] = "goalie"
+                else:
+                    if type(player.get("shifts")) is int:
+                        row["shifts"] = player["shifts"]
+                    row["role"] = "skater"
+                if pid in result:
+                    raise ValueError(f"Duplicate boxscore player {pid} in {gid}")
+                result[pid] = row
+    if not result:
+        raise ValueError(f"Empty boxscore player data for {gid}")
+    return result
+
+
+def collect_game_usage(games, captured, fetch=get):
+    rows = defaultdict(list)
+    failures = []
+    def one(game):
+        try:
+            return game, extract_game_usage(fetch(f"/gamecenter/{game['game_id']}/boxscore"), game, captured), None
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            return game, {}, str(exc)
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        for game, data, error in pool.map(one, games):
+            if error:
+                failures.append({"game_id": game["game_id"], "reason": error})
+            for pid, observation in data.items():
+                rows[pid].append(observation)
+    for observations in rows.values():
+        observations.sort(key=lambda row: (row["date"], row["game_id"]), reverse=True)
+    return dict(rows), {"games_requested": len(games), "games_collected": len(games) - len(failures), "failures": failures}
+
+
 def collect(season, today=None, fetch=get):
     today = today or datetime.now(ZoneInfo("America/New_York")).date()
     start = date(int(season[:4]), 9, 15)
@@ -155,7 +214,9 @@ def collect(season, today=None, fetch=get):
         by_scorer[row["shooterId"]].append(row)
         if row["goalieId"]:
             by_goalie[row["goalieId"]].append(row)
-    return {"skaters": by_scorer, "goalies": by_goalie, "players": players, "hands": hands, "games": list(games.values()),
+    game_usage, game_usage_coverage = collect_game_usage(list(games.values()), captured, fetch)
+    return {"game_usage": game_usage, "game_usage_coverage": game_usage_coverage,
+            "skaters": by_scorer, "goalies": by_goalie, "players": players, "hands": hands, "games": list(games.values()),
             "roster_history": finalize_roster_history(roster_history),
             "coverage": {"season":season, "observed_at":captured, "final_games_reconciled":len(games),
                          "credited_goals":len(rows), "empty_net_goals":sum(r["emptyNet"] for r in rows),

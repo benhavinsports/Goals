@@ -228,6 +228,8 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
             scout = scouting_rows.get(pid, {})
             dated_context = context_rows.get(pid, {}) or {}
             roster_history = official.get("roster_history", {}).get(pid, []) or []
+            actual_usage = [row for row in official.get("game_usage", {}).get(pid, [])
+                            if row.get("role") == ("goalie" if kind == "goalies" else "skater")]
             lineup_observations = dated_context.get("lineup_observations", []) or []
             deployment_observations = dated_context.get("deployment_observations", []) or []
             goalie_start_observations = dated_context.get("goalie_start_observations", []) or []
@@ -298,6 +300,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
                 "deployment_observations": len(deployment_observations),
                 "goalie_start_observations": len(goalie_start_observations),
                 "official_roster_history": len(roster_history),
+                "official_game_usage": len(actual_usage),
                 "field_reviews": sum(len(e.get("field_reviews", [])) for e in joined_events),
                 "open_field_conflicts": sum(len(e.get("field_conflicts", [])) for e in joined_events),
             }
@@ -309,6 +312,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
                 "deployment_observations": deployment_observations,
                 "goalie_start_observations": goalie_start_observations,
                 "official_roster_history": roster_history,
+                "official_game_usage": actual_usage,
                 "edge_recovery_status": edge_recovery_status(pid, scouting, edge_audit, recovery, day) if kind == "skaters" else None,
                 "player_id": pid,
                 "name": display_name or ("Name not present in source · " + pid),
@@ -343,6 +347,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
         "purpose": "Unified read-only player reference. It does not select players or change Blender gates.",
         "coverage": permanent.get("coverage", {}),
         "official_season_coverage": official.get("coverage"),
+        "official_game_usage_coverage": official.get("game_usage_coverage"),
         "season_recap_coverage": official.get("recap_coverage"),
         "goal_clip_coverage": official.get("clip_coverage"),
         "skater_edge_recovery_audit": edge_audit,

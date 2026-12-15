@@ -162,6 +162,21 @@
     }
     return details;
   }
+  function actualGameUsage(rows) {
+    const details = el("details", "data-details");
+    append(details, el("summary", "", "Official completed-game usage · " + rows.length));
+    append(details, el("p", "empty", "Actual NHL boxscore observations; time on ice and shifts do not establish a projected line, power-play unit or finishing role."));
+    for (const row of rows) {
+      const item = el("article", "event-item");
+      append(item, el("strong", "event-date", row.date + " · " + row.team + " · Game " + row.game_id));
+      const fields = [["Time on ice", row.time_on_ice], ["Shifts", row.shifts]];
+      if (typeof row.starter === "boolean") fields.push(["Actual starter", row.starter ? "Yes" : "No"]);
+      keyValueGrid(item, fields.filter(pair => pair[1] != null));
+      if (row.source) sourceLink(item, row.source, "Official NHL boxscore");
+      append(details, item);
+    }
+    return details;
+  }
   function officialRosterHistory(rows) {
     const details = el("details", "data-details");
     append(details, el("summary", "", "Official season team and position history · " + rows.length));
@@ -296,6 +311,7 @@
       joined_goal_events: profile.joined_goal_events, lineup_observations: profile.lineup_observations,
       deployment_observations: profile.deployment_observations, goalie_start_observations: profile.goalie_start_observations,
       official_roster_history: profile.official_roster_history,
+      official_game_usage: profile.official_game_usage,
       field_coverage: profile.field_coverage
     }, null, 2));
     append(details, pre);
@@ -516,6 +532,7 @@
       append(card, contextDetails("Dated goalie start observations", profile.goalie_start_observations, "goalie_start"));
     }
     if ((profile.official_roster_history || []).length) append(card, officialRosterHistory(profile.official_roster_history));
+    if ((profile.official_game_usage || []).length) append(card, actualGameUsage(profile.official_game_usage));
     append(card, sourcePanel(profile));
     const moneyRows = rawMoneyRows(profile, kind);
     if (moneyRows) append(card, moneyRows);

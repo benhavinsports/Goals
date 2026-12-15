@@ -168,6 +168,9 @@ def audit(snapshot, disputes=None):
             lineup_latest = latest_observation(lineup_rows)
             deployment_latest = latest_observation(deployment_rows)
             goalie_start_latest = latest_observation(goalie_start_rows)
+            actual_usage = card.get("official_game_usage") or []
+            actual_starts = [row for row in actual_usage if row.get("role") == "goalie" and isinstance(row.get("starter"), bool) and url(row.get("source"))]
+            latest_actual = max(actual_starts, key=lambda row: (row.get("date") or "", row.get("game_id") or ""), default={})
             roster_history = card.get("official_roster_history") or []
             roster_latest = max(roster_history, key=lambda row: str(row.get("last_observed_date") or ""), default={})
             roster_source = roster_latest.get("source")
@@ -182,7 +185,8 @@ def audit(snapshot, disputes=None):
                 "moneypuck_splits": applicable_field(len((card.get("moneypuck") or {}).get("situations", {})), s.get("moneypuck_source"), s.get("moneypuck_observed_at"), applicable=active),
                 "lineup": applicable_field(len(lineup_rows), lineup_latest.get("source"), lineup_latest.get("published_at"), applicable=(active and kind == "skaters" and card.get("position") != "G")),
                 "deployment": applicable_field(len(deployment_rows), deployment_latest.get("source"), deployment_latest.get("published_at"), applicable=(active and kind == "skaters" and card.get("position") != "G")),
-                "goalie_start": applicable_field(len(goalie_start_rows), goalie_start_latest.get("source") or goalie_start_latest.get("lineup_source"), goalie_start_latest.get("published_at"), applicable=(kind == "goalies" and active)),
+                "goalie_start": applicable_field(len(actual_starts) or len(goalie_start_rows), latest_actual.get("source") or goalie_start_latest.get("source") or goalie_start_latest.get("lineup_source"), latest_actual.get("date") or goalie_start_latest.get("published_at"), applicable=(kind == "goalies" and active)),
+                "actual_game_usage": applicable_field(len(actual_usage), actual_usage[0].get("source") if actual_usage else None, actual_usage[0].get("date") if actual_usage else None, applicable=active),
                 "aliases": named_field(scout.get("aliases") or permanent.get("aliases")),
                 "position_history": named_field(roster_history or scout.get("position_history") or permanent.get("position_history"), roster_source, roster_latest.get("last_observed_date")),
             }
@@ -196,7 +200,7 @@ def audit(snapshot, disputes=None):
                           "field_reviews": sum(len(e.get("field_reviews", [])) for e in card.get("joined_goal_events", [])),
                           "open_field_conflicts": sum(len(e.get("field_conflicts", [])) for e in card.get("joined_goal_events", []))})
     return {"schema_version": 1, "season": season, "generated_at": generated,
-            "sources": {k: snapshot.get(k) for k in ("source_inventory", "official_season_coverage", "season_recap_coverage", "goal_clip_coverage")},
+            "sources": {k: snapshot.get(k) for k in ("source_inventory", "official_season_coverage", "season_recap_coverage", "goal_clip_coverage", "official_game_usage_coverage")},
             "technical_integrity": "pass" if not failures else "fail", "failures": failures,
             "profile_totals": dict(Counter(row["role"] for row in roles)),
             "profile_field_states": {kind: {f: dict(Counter(r["fields"][f]["state"] for r in roles if r["role"] == kind)) for f in next(r for r in roles if r["role"] == kind)["fields"]} if any(r["role"]==kind for r in roles) else {} for kind in PARTS},
