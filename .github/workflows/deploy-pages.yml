@@ -10,6 +10,9 @@ on:
       - 'data/ledger-dec14-conflict-register.json'
       - 'data/ledger-live-conflict-register-2026-12-15.json'
       - 'scripts/audit_public_ledger.py'
+      - 'scripts/collect_ledger_goal_clips.py'
+      - 'tests/test_player_ledger_clips.py'
+      - 'tests/test_collect_ledger_goal_clips.py'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
   schedule:
@@ -37,6 +40,55 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Restore exact-goal caption evidence and review-queue cache
+        uses: actions/cache@v4
+        with:
+          path: .ledger-clip-review-cache/clip-evidence.json
+          key: ledger-goal-clip-review-v1-${{ github.run_id }}
+          restore-keys: ledger-goal-clip-review-v1-
+      - name: Recover existing goal captions and retain unsupported fields for review
+        run: |
+          mkdir -p .ledger-clip-review-cache site/data
+          if [ ! -s .ledger-clip-review-cache/clip-evidence.json ]; then
+            for attempt in 1 2 3 4; do
+              if curl --fail --silent --show-error --location --max-time 60 --retry 1 \
+                https://benhavinsports.github.io/Goals/data/player-ledger.json \
+                --output .ledger-clip-review-cache/source-player-ledger.json; then
+                break
+              fi
+              if [ "$attempt" -eq 4 ]; then
+                echo "Could not retrieve the prior published Ledger for exact-goal caption review." >&2
+                exit 1
+              fi
+              sleep 5
+            done
+            python -m scripts.collect_ledger_goal_clips \
+              .ledger-clip-review-cache/source-player-ledger.json \
+              .ledger-clip-review-cache/clip-evidence.json --workers 12
+          fi
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          source = Path('.ledger-clip-review-cache/clip-evidence.json')
+          bundle = json.loads(source.read_text())
+          coverage = bundle.get('coverage') or {}
+          if bundle.get('season') != '20262027' or coverage.get('credited_goals', 0) < 3000:
+              raise SystemExit('Exact-goal caption review bundle failed season/coverage validation')
+          queue = bundle.get('review_queue') or []
+          if not isinstance(queue, list):
+              raise SystemExit('Caption review queue is not a list')
+          public = {
+              'season': bundle['season'],
+              'observed_at': bundle['observed_at'],
+              'coverage': coverage,
+              'review_queue_version': bundle.get('review_queue_version'),
+              'review_queue': queue,
+          }
+          Path('site/data/ledger-goal-clip-review.json').write_text(
+              json.dumps(public, ensure_ascii=False, separators=(',', ':')) + '\n'
+          )
+          print('Goal caption review coverage:', json.dumps(coverage, sort_keys=True))
+          PY
       - name: Locate completed native solver artifact
         id: native
         if: github.event_name == 'workflow_run'
@@ -380,11 +432,14 @@ jobs:
             --context site/data/ledger-player-context.json \
             --conflicts data/ledger-dec14-conflict-register.json \
             --live-conflicts data/ledger-live-conflict-register-2026-12-15.json \
+            --goal-clips-extra .ledger-clip-review-cache/clip-evidence.json \
             --output site/data/player-ledger.json
-          python -m py_compile nhl_true_blender_engine/master_ledger.py nhl_true_blender_engine/player_ledger.py nhl_true_blender_engine/player_ledger_context.py nhl_true_blender_engine/player_ledger_conflicts.py
+          python -m py_compile nhl_true_blender_engine/master_ledger.py nhl_true_blender_engine/player_ledger.py nhl_true_blender_engine/player_ledger_clips.py nhl_true_blender_engine/player_ledger_context.py nhl_true_blender_engine/player_ledger_conflicts.py scripts/collect_ledger_goal_clips.py
           python -m unittest discover -s tests -p test_player_ledger_context.py -v
           python -m unittest discover -s tests -p test_player_ledger_conflicts.py -v
           python -m unittest discover -s tests -p test_player_ledger_edge_status.py -v
+          python -m unittest discover -s tests -p test_player_ledger_clips.py -v
+          python -m unittest discover -s tests -p test_collect_ledger_goal_clips.py -v
           node --check site/ledger.js
           node --test tests/ledger_categories.test.cjs
       - name: Verify and export full Ledger coverage
