@@ -5358,8 +5358,8 @@
           "corroborating_clip": "https://www.nhl.com/video/chi-wpg-pionk-scores-goal-against-drew-commesso-6409064808112",
           "corroborating_video_sha256": "2f8f136e71fdfb0f97eaae11a2e1323eee2c8fc36a9c7946c7d97bb3f7289455",
           "review_seconds": [
-            22.0,
-            25.0
+            22,
+            25
           ]
         }
       }
@@ -5383,8 +5383,8 @@
           "corroborating_clip": "https://www.nhl.com/video/chi-nsh-marchessault-scores-goal-against-drew-commesso-6409249119112",
           "corroborating_video_sha256": "c7d4b8fcf48e0da5572c48b86687dbc21dfdfb3fa8e7e536d8797ddd98d27130",
           "review_seconds": [
-            29.0,
-            31.0
+            29,
+            31
           ]
         }
       }
@@ -5408,8 +5408,8 @@
           "corroborating_clip": "https://www.nhl.com/video/chi-pit-lizotte-scores-goal-against-drew-commesso-6409451412112",
           "corroborating_video_sha256": "4211e0bb782219461fc37b7ef056eceef7b1393c5b201a0458f15ba5fa83f01b",
           "review_seconds": [
-            26.0,
-            33.0
+            26,
+            33
           ]
         }
       }
@@ -5433,8 +5433,8 @@
           "corroborating_clip": "https://www.nhl.com/video/chi-wpg-scheifele-scores-goal-against-drew-commesso-6409543273112",
           "corroborating_video_sha256": "7df1f6ca49cec1255c41f64e05d77317638189931c1a7b22acfb19b2467c2e7c",
           "review_seconds": [
-            26.0,
-            28.0
+            26,
+            28
           ]
         }
       }
@@ -5495,8 +5495,8 @@
           "corroborating_clip": "https://www.nhl.com/video/det-edm-dach-scores-goal-against-michal-postava-6407451395112",
           "corroborating_video_sha256": "7f529a1ce6412893a1ede44ab04355d4e962683cbe1866eff87b81f236d699f7",
           "review_seconds": [
-            31.0,
-            33.0
+            31,
+            33
           ]
         },
         "shooterArchetype": {
@@ -5507,9 +5507,20 @@
           "corroborating_clip": "https://www.nhl.com/video/det-edm-dach-scores-goal-against-michal-postava-6407451395112",
           "corroborating_video_sha256": "7f529a1ce6412893a1ede44ab04355d4e962683cbe1866eff87b81f236d699f7",
           "review_seconds": [
-            31.0,
-            33.0
+            31,
+            33
           ]
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/oilers/news/live-updates-oilers-vs-red-wings",
+          "source_sha256": "d24979e951eb4be7852bfb59905d9567e525825f463222c0df0e5f5928b541e1",
+          "receipt_kind": "official_exact_event_recap_excerpt",
+          "source_excerpt": "through the legs of Postava",
+          "source_excerpt_sha256": "d24979e951eb4be7852bfb59905d9567e525825f463222c0df0e5f5928b541e1",
+          "source_hash_kind": "sha256_of_exact_supporting_excerpt",
+          "note": "The recap identifies the credited scorer and states the puck went through Postava's legs; exact event identity is independently pinned by NHL play-by-play game/event/scorer/goalie/period/clock."
         }
       }
     },
