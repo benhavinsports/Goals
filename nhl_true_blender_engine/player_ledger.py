@@ -271,6 +271,10 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
                             enrich_recap(event, {tuple(str(official_row[k]) for k in ("gameId", "eventId", "shooterId", "goalieId")): clip})
                         enrich_snapshot_review(event, official.get("snapshot_review", {}))
                         attach_field_reviews(event, conflict_index)
+            # The raw official and joined displays must agree on which exact
+            # historical receipts were rejected, even without scouting fields.
+            for event in official_rows:
+                enrich_snapshot_review(event, official.get("snapshot_review", {}))
             joined_events = list(event_index.values())
             hand_receipt = hands.get(pid)
             if not hand_receipt and recovery.get("shootsCatches") in ("L", "R"):

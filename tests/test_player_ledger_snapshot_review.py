@@ -50,6 +50,11 @@ class SnapshotReviewTest(unittest.TestCase):
         got = enrich(dict(first), look)
         self.assertNotIn("goalieTarget", got)
         self.assertEqual(got["ledgerRejectedLegacyFields"]["goalieTarget"]["source"], src)
+        already_sourced = enrich({**first, "ledgerTargetSource": src, "finishingAction": "wrist"}, look)
+        self.assertNotIn("goalieTarget", already_sourced)
+        self.assertNotIn("ledgerTargetSource", already_sourced)
+        self.assertEqual(already_sourced["finishingAction"], "wrist")
+        self.assertEqual(enrich(already_sourced, look), already_sourced)
         for other in ({"eventId": 665, "timeInPeriod": "06:15"}, {"annotation_source": "independent"},
                       {"ledgerTargetSource": "independent"}, {"goalieTarget": "glove_side"}):
             self.assertEqual(enrich({**first, **other}, look)["goalieTarget"],

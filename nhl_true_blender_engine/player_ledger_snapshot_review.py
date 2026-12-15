@@ -48,7 +48,7 @@ def enrich(row, index):
     if (row.get("official_source") or row.get("source")) != url:
         return row
     for k, receipt in review["fields"].items():
-        if k not in FIELDS or row.get(FIELDS[k]):
+        if k not in FIELDS:
             continue
         source = receipt["source"]
         link = urlsplit(source)
@@ -63,13 +63,16 @@ def enrich(row, index):
         if receipt.get("disposition") == "wrong_event":
             # Remove only the audited legacy value attached to this exact
             # source. Independent evidence can still populate the field.
-            if existing == receipt["value"] and row.get("annotation_source") == source:
+            field_source = row.get(FIELDS[k])
+            if (existing == receipt["value"]
+                    and (field_source or row.get("annotation_source")) == source):
                 row.setdefault("ledgerRejectedLegacyFields", {})[k] = {
                     "value": existing, "source": source, "reason": receipt["observation"],
                 }
                 row.pop(k)
+                row.pop(FIELDS[k], None)
             continue
-        if existing and existing != receipt["value"]:
+        if row.get(FIELDS[k]) or (existing and existing != receipt["value"]):
             continue
         row[k] = receipt["value"]
         row[FIELDS[k]] = source
