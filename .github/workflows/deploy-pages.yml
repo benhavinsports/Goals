@@ -152,24 +152,24 @@ jobs:
                       prior = json.loads(prior_text)
                       prior_ids = sorted((str(x['game_id']), str(x['player_id'])) for x in prior.get('core', []))
                       new_ids = sorted((str(x['game_id']), str(x['player_id'])) for x in core)
-                      def has_credited_assist_chain(card):
-                          return any(
-                              evidence.get('status') == 'SUPPORTED'
-                              and evidence.get('kind') == 'official_credited_assist_chain'
-                              for row in card.get('gate_trace', {}).get('G7', {}).get('records', [])
-                              for evidence in row.get('creation', [])
-                          )
+                      def g7_coverage(card):
+                          rows = card.get('gate_trace', {}).get('G7', {}).get('records', [])
+                          supported = sum(int(row.get('supported_routes') or 0) for row in rows)
+                          pending = sum(int(row.get('pending_routes') or 0) for row in rows)
+                          return supported, pending
                       same_core = prior_ids == new_ids
                       newer_run = str(result.get('as_of') or '') > str(prior.get('as_of') or '')
-                      adds_g7_receipts = has_credited_assist_chain(result) and not has_credited_assist_chain(prior)
-                      if same_core and newer_run and adds_g7_receipts:
+                      new_supported, new_pending = g7_coverage(result)
+                      old_supported, old_pending = g7_coverage(prior)
+                      improves_g7 = new_supported > old_supported or new_pending < old_pending
+                      if same_core and newer_run and improves_g7:
                           prior_run = str(prior.get('run_id') or 'previous-card').replace('/', '_')
                           history = Path('unrestricted/card-history') / day / (prior_run + '.json')
                           history.parent.mkdir(parents=True, exist_ok=True)
                           if not history.exists():
                               history.write_text(prior_text + ('\n' if not prior_text.endswith('\n') else ''))
                           result['card_revision'] = {
-                              'reason': 'same Core; restored official credited-assist evidence in G7',
+                              'reason': 'same Core; improved source-backed G7 creation evidence coverage',
                               'prior_run_id': prior.get('run_id'),
                               'prior_as_of': prior.get('as_of'),
                               'history_archive': str(history),
