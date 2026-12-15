@@ -51,7 +51,7 @@ ZONES = {
 
 def annotation(goal, url, description):
     expected = clip_id(goal.get("clip"))
-    if not expected or clip_id(url) != expected or goal.get("emptyNet") is not False or not goal.get("goalieId"):
+    if not expected or clip_id(url) != expected:
         return {}
     text = " ".join(normalize(description or "").split())
     scorer = " ".join(normalize(goal.get("shooterName") or "").split())
@@ -62,7 +62,10 @@ def annotation(goal, url, description):
     row = {}
     if not re.search(r"\b(?:no goal|waved off|disallowed|shootout)\b", text):
         styles = [k for k, patterns in ARCHETYPES.items() if any(re.search(p, text) for p in patterns)]
-        targets = [k for k, p in TARGETS.items() if re.search(p, text)]
+        # A missing goalie on an empty-net goal must not suppress shooter-side
+        # evidence. Goalie target is the only field gated on a confirmed goalie.
+        targets = ([k for k, p in TARGETS.items() if re.search(p, text)]
+                   if goal.get("emptyNet") is False and goal.get("goalieId") else [])
         zones = [k for k, p in ZONES.items() if re.search(p, text)]
         actions = [k for k, p in ACTIONS if re.search(p, text)]
         if re.search(r"\b(?:tips|redirects|deflects)\b", text):
@@ -82,11 +85,14 @@ def annotation(goal, url, description):
         if len(set(actions)) == 1:
             row["finishingAction"] = actions[0]
     if row:
-        row.update({k:goal[k] for k in ("gameId", "eventId", "shooterId", "goalieId", "date")})
+        row.update({k:goal.get(k) for k in ("gameId", "eventId", "shooterId", "date")})
+        row["goalieId"] = str(goal.get("goalieId") or "")
+        row["emptyNet"] = goal.get("emptyNet")
         row.update(source=url, annotation_method="Official NHL clip linked to the credited goal event")
     return row
 
 
 def index(bundle):
-    return {(str(row["gameId"]), str(row["eventId"]), str(row["shooterId"]), str(row["goalieId"])): row
+    return {(str(row.get("gameId") or ""), str(row.get("eventId") or ""),
+             str(row.get("shooterId") or ""), str(row.get("goalieId") or "")): row
             for row in bundle.get("annotations", [])}
