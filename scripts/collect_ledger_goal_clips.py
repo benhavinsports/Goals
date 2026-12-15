@@ -85,8 +85,6 @@ def review_record(goal, caption, row):
         if not row or not row.get(field):
             continue
         receipt = row.get(FIELD_SOURCES[field])
-        if field == "finishingAction" and not receipt:
-            receipt = row.get("source")
         if isinstance(receipt, str) and receipt.startswith("https://"):
             annotated.append(field)
     missing = [field for field in applicable if field not in annotated]
