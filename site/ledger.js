@@ -129,6 +129,29 @@
       }
       if (row.clip) sourceLink(item, row.clip, "NHL goal clip");
       if (row.trackingReplay) sourceLink(item, row.trackingReplay, "NHL tracking replay data");
+      if (row.ledgerRejectedClip && row.ledgerRejectedClip.source) {
+        sourceLink(item, row.ledgerRejectedClip.source, "Rejected prior clip · wrong event");
+        if (row.ledgerRejectedClip.reason) append(item, el("p", "empty", row.ledgerRejectedClip.reason));
+      }
+      if (row.ledgerRejectedFinishSource && row.ledgerRejectedFinishSource.source) {
+        sourceLink(item, row.ledgerRejectedFinishSource.source, "Rejected prior finishing-action source");
+      }
+      if (row.ledgerFinishSourceExcerpt) {
+        append(item, el("p", "empty", "Verified recap excerpt: " + row.ledgerFinishSourceExcerpt));
+      }
+      for (const review of (row.field_reviews || [])) {
+        const state = review.resolved ? "RESOLVED" : "OPEN CONFLICT";
+        append(item, el("strong", "event-date", state + " · " + review.field + " · " + review.status.replace(/_/g, " ")));
+        if (review.note) append(item, el("p", "empty", review.note));
+        if (review.review && Object.keys(review.review).length) {
+          keyValueGrid(item, Object.entries(review.review).map(([key, value]) => [key, value]));
+        }
+        for (const [claim, urls] of Object.entries(review.source_variants || {})) {
+          for (const sourceUrl of (urls || [])) {
+            sourceLink(item, sourceUrl, review.field + " claim: " + claim);
+          }
+        }
+      }
       append(details, item);
     }
     return details;
@@ -497,7 +520,10 @@
       ["Goalies with sourced net entry", counts.goalies - (state.index.goalies.categoryCounts.target.get("__none__") || 0)],
       ["Skaters with dated lineup snapshots", counts.skaters_with_dated_lineup || 0],
       ["Skaters with dated deployment snapshots", counts.skaters_with_dated_deployment || 0],
-      ["Goalies with dated start snapshots", counts.goalies_with_dated_starts || 0]
+      ["Goalies with dated start snapshots", counts.goalies_with_dated_starts || 0],
+      ...(state.data.field_review_summary ? [["Frozen field reviews", state.data.field_review_summary.total],
+        ["Open field conflicts", state.data.field_review_summary.open],
+        ["Resolved field reviews", state.data.field_review_summary.resolved]] : [])
     ];
     for (const [label, value] of items) append(root, stat(label, number(value)));
   }
@@ -540,14 +566,14 @@
   }
   function start() {
     $("meta").textContent = "Loading the unified permanent player ledger…";
-    fetch("./data/player-ledger.json?v=20261215-edge-status-v1", { cache: "no-store" })
+    fetch("./data/player-ledger.json?v=20261215-field-reviews-v1", { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .then((data) => {
         state.index = categories.buildIndex(data);
         state.data = data;
         loadDimensions();
         $("meta").textContent = "Single player-ID lookup · updated " + (data.as_of || data.generated_at || "date unavailable") +
-          " · MoneyPuck, permanent profiles, verified event evidence, NHL EDGE, handedness, and dated roster/deployment receipts.";
+          " · MoneyPuck, permanent profiles, verified event evidence, NHL EDGE, dated roster/deployment receipts, and visible field-review history.";
         renderCoverage();
         render();
       })

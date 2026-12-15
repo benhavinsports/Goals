@@ -6,6 +6,7 @@ rank players, select a Core, or alter any Blender gate.
 from .player_ledger_clips import clip_id, index as clip_index
 from .player_ledger_recaps import collect as collect_recaps, enrich as enrich_recap
 from .player_ledger_snapshot_review import enrich as enrich_snapshot_review, load as load_snapshot_review
+from .player_ledger_conflicts import attach as attach_field_reviews, index as index_field_reviews
 import argparse
 import json
 import re
@@ -149,9 +150,10 @@ def attach_matching_mirror_receipt(groups, official_by_key):
                         dst[source_field] = receipt
 
 
-def build(permanent, master, scouting, annotations, official=None, context=None):
+def build(permanent, master, scouting, annotations, official=None, context=None, conflicts=None):
     official = official or {}
     context = context or {}
+    conflict_index, conflict_summary = index_field_reviews(conflicts or {})
     identities = dict(official.get("players", {}))
     hands = dict(official.get("hands", {}))
     identity_receipts = archived_identity_receipts(official.get("archived_profile_identities", {}))
@@ -234,7 +236,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None)
             if recovery and (recovery["positionCode"] == "G") != (kind == "goalies"):
                 recovery = {}
             official_name = name(identity)
-            official_rows = [enrich_recap(dict(row), official.get("recap_annotations", {}))
+            official_rows = [attach_field_reviews(enrich_recap(dict(row), official.get("recap_annotations", {})), conflict_index)
                              for row in official.get(kind, {}).get(pid, [])]
             position = base.get("position") or money.get("position") or scout.get("position") or identity.get("positionCode") or recovery.get("positionCode") or ("G" if kind == "goalies" else None)
             display_name = base.get("name") or money.get("name") or scout.get("name") or official_name or official_names.get(pid) or KNOWN_NHL_NAMES.get(pid) or archived_display_name(recovery)
@@ -268,6 +270,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None)
                         if clip and clip_id(official_row.get("clip")) and clip_id(clip.get("source")) == clip_id(official_row["clip"]):
                             enrich_recap(event, {tuple(str(official_row[k]) for k in ("gameId", "eventId", "shooterId", "goalieId")): clip})
                         enrich_snapshot_review(event, official.get("snapshot_review", {}))
+                        attach_field_reviews(event, conflict_index)
             joined_events = list(event_index.values())
             hand_receipt = hands.get(pid)
             if not hand_receipt and recovery.get("shootsCatches") in ("L", "R"):
@@ -284,6 +287,8 @@ def build(permanent, master, scouting, annotations, official=None, context=None)
                 "lineup_observations": len(lineup_observations),
                 "deployment_observations": len(deployment_observations),
                 "goalie_start_observations": len(goalie_start_observations),
+                "field_reviews": sum(len(e.get("field_reviews", [])) for e in joined_events),
+                "open_field_conflicts": sum(len(e.get("field_conflicts", [])) for e in joined_events),
             }
             cards[pid] = {
                 "active_season_profile": pid in active_ids[kind],
@@ -347,6 +352,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None)
             "dated_player_context_as_of": context.get("as_of"),
             "dated_player_context_source_artifacts": context.get("source_artifact_count", 0),
             "dated_player_context_source_snapshots": context.get("source_snapshot_count", 0),
+            "field_review_register_as_of": conflict_summary.get("as_of"),
         },
         "counts": {
             "goalies": len(groups["goalies"]),
@@ -374,7 +380,10 @@ def build(permanent, master, scouting, annotations, official=None, context=None)
             "skaters_with_dated_lineup": sum(bool(c["lineup_observations"]) for c in groups["skaters"].values()),
             "skaters_with_dated_deployment": sum(bool(c["deployment_observations"]) for c in groups["skaters"].values()),
             "goalies_with_dated_starts": sum(bool(c["goalie_start_observations"]) for c in groups["goalies"].values()),
+            "field_reviews": conflict_summary.get("total", 0),
+            "open_field_conflicts": conflict_summary.get("open", 0),
         },
+        "field_review_summary": conflict_summary,
         "goalies": groups["goalies"],
         "skaters": groups["skaters"],
     }
@@ -389,6 +398,7 @@ def main():
     parser.add_argument("--goal-clips", default="data/ledger-goal-clip-evidence-2026-27.json")
     parser.add_argument("--identity-receipts", default="data/ledger-official-player-identity-recovery.json")
     parser.add_argument("--context", default="site/data/ledger-player-context.json")
+    parser.add_argument("--conflicts", default="data/ledger-dec14-conflict-register.json")
     parser.add_argument("--season-recaps", action="store_true")
     parser.add_argument("--output", default="site/data/player-ledger.json")
     args = parser.parse_args()
@@ -411,6 +421,7 @@ def main():
         read_json(args.annotations, required=False),
         official,
         read_json(args.context, required=False),
+        read_json(args.conflicts, required=False),
     )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -426,6 +437,7 @@ def main():
                       "named_goalies": result["counts"]["named_goalies"],
                       "named_skaters": result["counts"]["named_skaters"],
                       "unresolved_names": result["counts"]["unresolved_names"],
+                      "open_field_conflicts": result["counts"]["open_field_conflicts"],
                       "as_of": result["as_of"]}))
 
 

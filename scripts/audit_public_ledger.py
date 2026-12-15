@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from nhl_true_blender_engine.player_ledger_snapshot_review import FIELDS
+from nhl_true_blender_engine.player_ledger_conflicts import index as index_field_reviews
 
 PARTS = {
     "goalies": "goalieId",
@@ -54,11 +55,13 @@ def audit(snapshot, disputes=None):
     official, joined = {}, {}
     field_states = {f: Counter() for f in FIELDS}
     provenance = {}
-    dispute_keys = {}
-    for row in (disputes or {}).get("results", []):
-        _, _, g, _, e = row["event_id"].split(":")
-        if row["status"] not in ("source_backed", "compatible_claims"):
-            dispute_keys[g, e, row["field"]] = row
+    review_index, review_summary = index_field_reviews(disputes or {})
+    dispute_keys = {
+        (*key, review["field"]): review
+        for key, reviews in review_index.items()
+        for review in reviews
+        if not review["resolved"]
+    }
     for kind, owner_key in PARTS.items():
         official[kind], joined[kind] = {}, {}
         for pid, card in sorted(snapshot[kind].items()):
@@ -95,6 +98,7 @@ def audit(snapshot, disputes=None):
         elif goalie is not None or goalie_source is not None:
             failures.append({"problem": "empty_net_in_goalie_ledger", "event": k})
         states = {}
+        exact_identity = (k[0], k[1], str(src.get("shooterId") or ""), str(src.get("goalieId") or ""))
         for f, source_key in FIELDS.items():
             value, receipt = (shot or {}).get(f), (shot or {}).get(source_key)
             if empty is False and ((goalie or {}).get(f), (goalie or {}).get(source_key)) != (value, receipt):
@@ -102,8 +106,8 @@ def audit(snapshot, disputes=None):
             state = named_field(value, receipt if url(receipt) else None, (shot or {}).get("observed_at"))
             if empty and f == "goalieTarget":
                 state = named_field(None) | {"state": "not_applicable"}
-            if (*k, f) in dispute_keys:
-                state.update(state="conflicting", conflict=dispute_keys[*k, f]["event_id"])
+            if (*exact_identity, f) in dispute_keys:
+                state.update(state="conflicting", conflict=dispute_keys[*exact_identity, f]["event_id"])
             states[f] = state
             field_states[f][state["state"]] += 1
         provenance[k] = states
@@ -111,6 +115,8 @@ def audit(snapshot, disputes=None):
             "game_id": k[0], "event_id": k[1], "date": src.get("date"),
             "shooter": src.get("shooterId"), "goalie": src.get("goalieId"), "empty_net": empty,
             "official_record": src.get("source"), "fields": states,
+            "field_reviews": (shot or {}).get("field_reviews", []),
+            "field_conflicts": (shot or {}).get("field_conflicts", []),
         })
     if len(episodes) != snapshot["official_season_coverage"]["credited_goals"]:
         failures.append({"problem": "official_goal_count"})
@@ -119,6 +125,29 @@ def audit(snapshot, disputes=None):
     eligible_goalie = {k for k, x in official["skaters"].items() if x.get("emptyNet") is False}
     if set(joined["goalies"]) != eligible_goalie or set(official["goalies"]) != eligible_goalie:
         failures.append({"problem": "season_goalie_event_set"})
+
+    # Every frozen review must be present on both player mirrors and both
+    # event views, joined by game, event, credited scorer and credited goalie.
+    for review_key, reviews in review_index.items():
+        game_id, event_id, shooter_id, goalie_id = review_key
+        event_key = (game_id, event_id)
+        source_event = official["skaters"].get(event_key)
+        if (not source_event or str(source_event.get("shooterId") or "") != shooter_id
+                or str(source_event.get("goalieId") or "") != goalie_id):
+            failures.append({"problem": "field_review_official_event_identity_mismatch", "event": review_key})
+            continue
+        for view_name, view in (("official", official), ("joined", joined)):
+            for kind in PARTS:
+                event = view[kind].get(event_key)
+                exact = event and (
+                    str(event.get("gameId") or ""), str(event.get("eventId") or ""),
+                    str(event.get("shooterId") or ""), str(event.get("goalieId") or ""),
+                ) == review_key
+                if not exact or event.get("field_reviews") != reviews:
+                    failures.append({
+                        "problem": "field_review_mirror_attachment",
+                        "view": view_name, "role": kind, "event": review_key,
+                    })
 
     for kind in PARTS:
         for pid, card in sorted(snapshot[kind].items()):
@@ -160,7 +189,9 @@ def audit(snapshot, disputes=None):
                                             reason=edge_status.get("reason"))
             roles.append({"role": kind, "player_id": pid, "name": card.get("name"),
                           "active_season_profile": card.get("active_season_profile") is True,
-                          "fields": fields, "credited_goal_sample": len(ids), "event_field_states": counts})
+                          "fields": fields, "credited_goal_sample": len(ids), "event_field_states": counts,
+                          "field_reviews": sum(len(e.get("field_reviews", [])) for e in card.get("joined_goal_events", [])),
+                          "open_field_conflicts": sum(len(e.get("field_conflicts", [])) for e in card.get("joined_goal_events", []))})
     return {"schema_version": 1, "season": season, "generated_at": generated,
             "sources": {k: snapshot.get(k) for k in ("source_inventory", "official_season_coverage", "season_recap_coverage", "goal_clip_coverage")},
             "technical_integrity": "pass" if not failures else "fail", "failures": failures,
@@ -169,7 +200,8 @@ def audit(snapshot, disputes=None):
             "profile_rows": roles, "event_field_states": {f: dict(c) for f,c in field_states.items()},
             "distinct_nhl_player_ids": len(roles) - len(shared_ids), "goalies_with_credited_scoring_cards": shared_ids,
             "credited_goals": len(episodes), "goalie_eligible_events": len(eligible_goalie),
-            "open_conflict_fields_in_frozen_review": len(dispute_keys), "event_rows": episodes}
+            "open_conflict_fields_in_frozen_review": len(dispute_keys),
+            "field_review_summary": review_summary, "event_rows": episodes}
 
 
 def main():
@@ -183,7 +215,7 @@ def main():
     doc = audit(json.loads(raw), json.loads(args.disputes.read_bytes()) if args.disputes else None)
     doc["input"] = {"sha256": hashlib.sha256(raw).hexdigest()}
     args.output.write_text(json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
-    print(json.dumps({k: doc[k] for k in ("generated_at", "technical_integrity", "profile_totals", "credited_goals", "event_field_states", "open_conflict_fields_in_frozen_review")}, sort_keys=True))
+    print(json.dumps({k: doc[k] for k in ("generated_at", "technical_integrity", "profile_totals", "credited_goals", "event_field_states", "open_conflict_fields_in_frozen_review", "field_review_summary")}, sort_keys=True))
     if args.max_age_hours is not None:
         hours = (datetime.now(timezone.utc) - datetime.fromisoformat(doc["generated_at"])).total_seconds() / 3600
         if not -0.25 <= hours <= args.max_age_hours:
