@@ -24,6 +24,37 @@ class SnapshotReviewTest(unittest.TestCase):
                     {"source": "https://www.nhl.com/news/recap"}):
             self.assertNotIn("goalieTarget", enrich({**event, **bad}, look))
 
+    def test_review_can_attach_missing_receipt_without_overwriting_legacy_value(self):
+        src = "https://www.nhl.com/news/exact-dated-recap"
+        event = dict(gameId="2026020260", eventId=665, shooterId=8483490, goalieId=8477035,
+                     date="2026-11-05", period=2, timeInPeriod="06:15", officialShotType="wrist", emptyNet=False,
+                     source="https://api-web.nhle.com/v1/gamecenter/2026020260/play-by-play",
+                     annotation_source=src, goalieTarget="blocker_side")
+        receipt = dict(event, fields={"goalieTarget": {"value": "blocker_side", "source": src, "type": "official_recap"}})
+        look = {key(event): receipt}
+        self.assertEqual(enrich(dict(event), look)["ledgerTargetSource"], src)
+        self.assertNotIn("ledgerTargetSource", enrich({**event, "goalieTarget": "glove_side"}, look))
+        self.assertEqual(enrich({**event, "ledgerTargetSource": "separate"}, look)["ledgerTargetSource"], "separate")
+
+    def test_wrong_event_recap_cannot_poison_another_goal_or_replace_independent_receipt(self):
+        src = "https://www.nhl.com/news/exact-dated-recap"
+        first = dict(gameId="2026020260", eventId=624, shooterId=8483490, goalieId=8477035,
+                     date="2026-11-05", period=2, timeInPeriod="03:37", officialShotType="wrist", emptyNet=False,
+                     official_source="https://api-web.nhle.com/v1/gamecenter/2026020260/play-by-play",
+                     annotation_source=src, goalieTarget="blocker_side")
+        receipt = dict(first, fields={"goalieTarget": {
+            "value": "blocker_side", "source": src, "type": "official_recap",
+            "disposition": "wrong_event", "observation": "The recap applies the claim to the later goal.",
+        }})
+        look = {key(first): receipt}
+        got = enrich(dict(first), look)
+        self.assertNotIn("goalieTarget", got)
+        self.assertEqual(got["ledgerRejectedLegacyFields"]["goalieTarget"]["source"], src)
+        for other in ({"eventId": 665, "timeInPeriod": "06:15"}, {"annotation_source": "independent"},
+                      {"ledgerTargetSource": "independent"}, {"goalieTarget": "glove_side"}):
+            self.assertEqual(enrich({**first, **other}, look)["goalieTarget"],
+                             other.get("goalieTarget", "blocker_side"))
+
     def test_colton_dach_postava_five_hole_receipt_is_pinned_to_exact_goal(self):
         index = load()
         event = ("2026020187", "1086", "8482703", "8485545")
