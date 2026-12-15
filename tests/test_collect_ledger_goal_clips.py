@@ -2,7 +2,7 @@ import hashlib
 import unittest
 
 from nhl_true_blender_engine.player_ledger_clips import annotation
-from scripts.collect_ledger_goal_clips import review_record
+from scripts.collect_ledger_goal_clips import input_fingerprint, review_record
 
 
 class GoalCaptionReviewQueueTest(unittest.TestCase):
@@ -14,6 +14,19 @@ class GoalCaptionReviewQueueTest(unittest.TestCase):
             "clip": "https://nhl.com/video/mtl-wpg-test-6400000000112",
         }
 
+    def test_cache_fingerprint_tracks_goal_identity_and_clip_not_build_timestamp(self):
+        ledger = {"skaters": {"10": {"official_goal_events": [{
+            "gameId": "2026020001", "eventId": 15, "shooterId": "10",
+            "goalieId": None, "clip": self.goal["clip"],
+        }]}}}
+        first = input_fingerprint(ledger)
+        changed_timestamp = {**ledger, "generated_at": "later"}
+        self.assertEqual(first, input_fingerprint(changed_timestamp))
+        changed_clip = {"skaters": {"10": {"official_goal_events": [{
+            "gameId": "2026020001", "eventId": 15, "shooterId": "10",
+            "goalieId": None, "clip": self.goal["clip"].replace("0112", "1112"),
+        }]}}}
+        self.assertNotEqual(first, input_fingerprint(changed_clip))
     def test_empty_net_review_queue_has_only_applicable_shooter_fields(self):
         caption = (self.goal["clip"].replace("https://nhl.com/", "https://www.nhl.com/", 1),
                    "Test Scorer drives down the middle and fires a wrist shot from the high slot into the empty net.")
