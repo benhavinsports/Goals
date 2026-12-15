@@ -659,6 +659,14 @@
       "source": "https://api-web.nhle.com/v1/player/8482117/landing"
     },
     {
+      "playerId": "8482206",
+      "positionCode": "R",
+      "shootsCatches": "R",
+      "raw_sha256": "6dcfc6c51b7d83c1e60b1d33b827fe9a28eb397f5c3280258229bc2ddb260ade",
+      "retrieved_at": "2026-12-15T05:03:48.407082+00:00",
+      "source": "https://api-web.nhle.com/v1/player/8482206/landing"
+    },
+    {
       "playerId": "8482411",
       "positionCode": "G",
       "raw_sha256": "c94a368a553969acf9954447005f875758088ad0a41e97f7fb571efb9b2177f2",
@@ -882,6 +890,14 @@
       "retrieved_at": "2026-12-14T21:32:07.354710+00:00",
       "shootsCatches": "R",
       "source": "https://api-web.nhle.com/v1/player/8485493/landing"
+    },
+    {
+      "playerId": "8485511",
+      "positionCode": "R",
+      "shootsCatches": "R",
+      "raw_sha256": "97fb79493cba75f46c7ed340eb1d3ad7f3bd2086aa9d40857f59c624b4634960",
+      "retrieved_at": "2026-12-15T05:03:48.407082+00:00",
+      "source": "https://api-web.nhle.com/v1/player/8485511/landing"
     },
     {
       "playerId": "8486540",
