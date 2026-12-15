@@ -75,6 +75,9 @@ def enrich_official_goal_events(events, as_of, root=None):
     enriched = []
     for original in events:
         row = dict(original)
+        normalized = dict(row)
+        normalized.setdefault("timeInPeriod", row.get("time_in_period"))
+        normalized.setdefault("clip", row.get("clip") or row.get("highlight_url") or row.get("replay_url"))
         key = event_key(row)
         sources = {}
         stamps = []
@@ -83,7 +86,7 @@ def enrich_official_goal_events(events, as_of, root=None):
             annotation = clips.get(key)
             clip_source = (annotation or {}).get("source")
             if (annotation and row.get("emptyNet") is False and clip_id(clip_source)
-                    and clip_id(clip_source) == clip_id(row.get("clip"))):
+                    and clip_id(clip_source) == clip_id(normalized.get("clip"))):
                 coverage["clip_event_matches"] += 1
                 for field in ("finishingAction", "goalieTarget", "edgeArea", "shooterArchetype"):
                     value = annotation.get(field)
@@ -115,7 +118,7 @@ def enrich_official_goal_events(events, as_of, root=None):
                 # Re-run the existing public-Ledger validator with the reviewed
                 # fields cleared, so it validates exact PBP identity and source
                 # receipts even when a matching value was already present.
-                probe = dict(row)
+                probe = dict(normalized)
                 for field, source_field in REVIEW_FIELDS.items():
                     probe.pop(field, None)
                     probe.pop(source_field, None)
