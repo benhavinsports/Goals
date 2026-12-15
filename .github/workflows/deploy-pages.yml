@@ -274,7 +274,7 @@ jobs:
               raise SystemExit('No valid native scouting ledger; preserving prior deployment')
           context=build_context(context_snapshots)
           Path('site/data').mkdir(parents=True,exist_ok=True)
-          Path('site/data/ledger-player-context.json').write_text(json.dumps(context,separators=(',',':'))+'\\n')
+          Path('site/data/ledger-player-context.json').write_text(json.dumps(context,separators=(',',':')))
           print('Dated context artifacts:',context['source_artifact_count'],'snapshots:',context['source_snapshot_count'],
                 'skaters:',len(context['skaters']),'goalies:',len(context['goalies']))
           snapshots.sort(key=lambda x:(x[0],x[1]))
