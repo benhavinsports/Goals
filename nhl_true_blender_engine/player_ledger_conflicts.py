@@ -161,13 +161,16 @@ def index(payload):
     total = sum(x["total"] for x in register_summaries)
     open_count = sum(x["open"] for x in register_summaries)
     resolved_count = sum(x["resolved"] for x in register_summaries)
+    by_scope = {}
+    for scope, counts in sorted(scopes.items()):
+        by_scope[scope] = {key: counts.get(key, 0) for key in ("total", "open", "resolved")}
     summary = {
         "as_of": max(as_of_values) if as_of_values else None,
         "total": total,
         "open": open_count,
         "resolved": resolved_count,
         "by_status": dict(sorted(statuses.items())),
-        "by_scope": {scope: dict(counts) for scope, counts in sorted(scopes.items())},
+        "by_scope": by_scope,
         "registers": register_summaries,
         "archive_exact_event_receipts_checked": archive_receipts,
         "broadcast_caption_rechecks": caption_rechecks,
