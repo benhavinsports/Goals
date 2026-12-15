@@ -177,6 +177,8 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(p1_g3["decision"], "PASS")
         self.assertEqual(p1_g4["decision"], "PENDING")
         self.assertEqual([r["player_id"] for r in out["core"]], ["p0", "p4", "p5"])
+        self.assertEqual(out["g9_entered_count"], 3)
+        self.assertEqual([k[1] for k in out["gate_trace"]["G9"]["records"][0]["evaluated"]], ["p0", "p4", "p5"])
         self.assertFalse(any(row["gate"] == "G4" for row in out["blocking_errors"]))
         self.assertTrue(out["certified"])
 
@@ -396,6 +398,9 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(len(trace["G7"]["records"]), 3)  # p4's different origin does not matter
         self.assertEqual(len(trace["G8"]["records"]), 3)
         self.assertEqual([r["player_id"] for r in result["evaluated"]], ["p0", "p4", "p5"])
+        self.assertEqual(result["g8_to_g9_handoff"]["pending_count"], 3)
+        self.assertEqual(result["g9_entered_count"], 0)
+        self.assertEqual(trace["G9"]["records"][0]["evaluated"], [])
         self.assertFalse(any(r["player_id"] == "p6" for r in trace["G8"]["records"]))
 
     def test_g6_uses_defense_archetype_and_hand_not_origin_goalie_or_target(self):
