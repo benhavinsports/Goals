@@ -169,7 +169,7 @@ def audit(snapshot, disputes=None):
             deployment_latest = latest_observation(deployment_rows)
             goalie_start_latest = latest_observation(goalie_start_rows)
             actual_usage = card.get("official_game_usage") or []
-            actual_starts = [row for row in actual_usage if row.get("role") == "goalie" and isinstance(row.get("starter"), bool) and url(row.get("source"))]
+            actual_starts = [row for row in actual_usage if row.get("role") == "goalie" and row.get("starter") is True and url(row.get("source"))]
             latest_actual = max(actual_starts, key=lambda row: (row.get("date") or "", row.get("game_id") or ""), default={})
             roster_history = card.get("official_roster_history") or []
             roster_latest = max(roster_history, key=lambda row: str(row.get("last_observed_date") or ""), default={})

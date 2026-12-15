@@ -414,6 +414,11 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
             "skaters_with_dated_lineup": sum(bool(c["lineup_observations"]) for c in groups["skaters"].values()),
             "skaters_with_dated_deployment": sum(bool(c["deployment_observations"]) for c in groups["skaters"].values()),
             "goalies_with_dated_starts": sum(bool(c["goalie_start_observations"]) for c in groups["goalies"].values()),
+            "goalies_with_actual_boxscore_starts": sum(
+                any(row.get("role") == "goalie" and row.get("starter") is True
+                    for row in c.get("official_game_usage", []))
+                for c in groups["goalies"].values()
+            ),
             "field_reviews": conflict_summary.get("total", 0),
             "open_field_conflicts": conflict_summary.get("open", 0),
         },

@@ -146,6 +146,12 @@ class PublicLedgerAuditTest(unittest.TestCase):
         fields = {r["role"]: r["fields"] for r in audit(d)["profile_rows"]}
         self.assertEqual(fields["goalies"]["goalie_start"]["state"], "source_backed")
         self.assertEqual(fields["skaters"]["actual_game_usage"]["state"], "source_backed")
+
+        backup_only = self.fixture()
+        backup_only["goalies"]["801"]["official_game_usage"] = [rows["802"]]
+        backup_fields = {r["role"]: r["fields"] for r in audit(backup_only)["profile_rows"]}
+        self.assertEqual(backup_fields["goalies"]["actual_game_usage"]["state"], "source_backed")
+        self.assertEqual(backup_fields["goalies"]["goalie_start"]["state"], "unverified")
         self.assertEqual(fields["skaters"]["lineup"]["state"], "unverified")
         self.assertEqual(fields["skaters"]["deployment"]["state"], "unverified")
 
