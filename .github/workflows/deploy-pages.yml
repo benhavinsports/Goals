@@ -5,6 +5,7 @@ on:
     paths:
       - 'site/**'
       - 'nhl_true_blender_engine/player_ledger*.py'
+      - 'nhl_true_blender_engine/ledger_moneypuck_events.py'
       - 'data/ledger-reviewed-snapshot-evidence-*.json'
       - 'data/ledger-official-player-identity-recovery.json'
       - 'data/ledger-dec14-conflict-register.json'
