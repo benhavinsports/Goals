@@ -5049,6 +5049,15 @@
           "excerpt_sha256": "3a69443fb643c121e4a517a37986c2687ed843749d90141d129fd6445d4b6534",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/philadelphia-flyers-columbus-blue-jackets-game-recap-november-14-2026",
+          "type": "official_recap",
+          "source_sha256": "7276c599a4837abaccdcdc6b46509afe5a12b1093528f1d6207373b7caae989e",
+          "recap_paragraph_sha256": "3a69443fb643c121e4a517a37986c2687ed843749d90141d129fd6445d4b6534",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Barkey releases the credited wrist shot from the bottom edge of the left circle."
         }
       }
     },
@@ -9285,6 +9294,15 @@
           "excerpt_sha256": "264318c352ef78fcaa906da51bf6e3b1e1edcd1bc87d7e3dc3f3ca674b6aff67",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/washington-capitals-ottawa-senators-game-recap-november-10-2026",
+          "type": "official_recap",
+          "source_sha256": "26ff827073a4b74a86acd1e9c6e6af8d659ac575d1b30d313b212ac46eb50d97",
+          "recap_paragraph_sha256": "264318c352ef78fcaa906da51bf6e3b1e1edcd1bc87d7e3dc3f3ca674b6aff67",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Hodgson releases his credited wrist shot from low in the right circle."
         }
       }
     },
@@ -15532,6 +15550,15 @@
           "excerpt_sha256": "fd10c7e86809e52462a9fad4a046233a309740045074361e68536eafc8bfc425",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "slap"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/anaheim-ducks-calgary-flames-game-recap-november-6-2026",
+          "type": "official_recap",
+          "source_sha256": "ce2c46aff5a9e7ad81eea10ee46fb07614f709b031d51ebc7d6dcc80a3c67ffe",
+          "recap_paragraph_sha256": "fd10c7e86809e52462a9fad4a046233a309740045074361e68536eafc8bfc425",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Hanley takes the direct rebound in the left circle and owns the credited slap shot."
         }
       }
     },
@@ -16312,6 +16339,15 @@
           "source_sha256": "233eaee7b987af4a35f9098ed5b1083a1bfc30037730a491351aa3566d14dc5d",
           "excerpt_sha256": "4b98a32ae94fdb3151771d2c015b7482371fe007d94c1e9668d75387eefd0288",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/buffalo-sabres-philadelphia-flyers-game-recap-november-17-2026",
+          "type": "official_recap",
+          "source_sha256": "e2d03b00bb97284c9846d50ef1ae39a40fefb35b3eb95c3b84ba000520afee39",
+          "recap_paragraph_sha256": "4b98a32ae94fdb3151771d2c015b7482371fe007d94c1e9668d75387eefd0288",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Drysdale pinches into the right circle and releases his credited one-timer there."
         }
       }
     },
@@ -16551,6 +16587,15 @@
           "excerpt_sha256": "ffd0bfd7f10bb5d349c56e5eac67c5cc036301dde21c459f9a57a8121f9019c3",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/calgary-flames-colorado-avalanche-game-recap-october-31-2026",
+          "type": "official_recap",
+          "source_sha256": "b203a2fcaba2d0929fc7ba48cd2f1824e1750552b9639ca44ddf5476c48bbd4f",
+          "recap_paragraph_sha256": "ffd0bfd7f10bb5d349c56e5eac67c5cc036301dde21c459f9a57a8121f9019c3",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "MacKinnon releases his credited wrist shot from high inside the left circle."
         }
       }
     },
@@ -16641,6 +16686,15 @@
           "recap_paragraph_sha256": "83a9c15a3a7cb00e4ddcdf3f51f85b6bdd07b9a68709afd4c66257a837739089",
           "receipt_kind": "official_exact_event_recap_archetype",
           "observation": "Pospisil takes possession from Schaefer at the blue line and controls the credited breakaway through the final low shot; his faked one-timer is not the finish."
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/calgary-flames-new-york-islanders-game-recap-december-10-2026",
+          "type": "official_recap",
+          "source_sha256": "045febfab32b7260123c9456e9707659b2b99883815344dd7a217d3095c3aff3",
+          "recap_paragraph_sha256": "83a9c15a3a7cb00e4ddcdf3f51f85b6bdd07b9a68709afd4c66257a837739089",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Pospisil finishes his own breakaway from inside the left circle; the earlier right-circle shot belongs to Schaefer."
         }
       }
     },
@@ -17102,6 +17156,15 @@
           "source_sha256": "ff22639a1c50f10af00ef112f09301c3b71b7830e7f60e47b985e49800aa2d4d",
           "excerpt_sha256": "d8264bf6fc5ab740f38730d51ca8754cc7f5a285a51fdd7372efa405cad6c1db",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "crease",
+          "source": "https://www.nhl.com/news/carolina-hurricanes-vancouver-canucks-game-recap-october-20-2026",
+          "type": "official_recap",
+          "source_sha256": "7c0696979fff8cea9dba7d747e65d8c214e2c74bf70e66d15c3fc45aa5ad478c",
+          "recap_paragraph_sha256": "d8264bf6fc5ab740f38730d51ca8754cc7f5a285a51fdd7372efa405cad6c1db",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Deslauriers takes the feed at the crease edge and owns the credited shot."
         }
       }
     },
@@ -17810,6 +17873,15 @@
           "excerpt_sha256": "1aecc3a9578fd96c0a2ed5577f393300743b8ca016423de4597814e25fc4a597",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "slap"
+        },
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+          "type": "official_recap",
+          "source_sha256": "442cc700ea55074b0d6a3290fff06f616cfe49ddd869de740f1fc2f1c6ffb165",
+          "recap_paragraph_sha256": "1aecc3a9578fd96c0a2ed5577f393300743b8ca016423de4597814e25fc4a597",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Walker carries the puck to the right faceoff dot and releases the credited slap shot himself."
         }
       }
     },
@@ -18031,6 +18103,15 @@
           "excerpt_sha256": "d6df28bb68ed24b159974153d590028c8d1f3d2f384df49eba3cf6b8d79b08b5",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "backhand"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/dallas-stars-chicago-blackhawks-game-recap-october-17-2026",
+          "type": "official_recap",
+          "source_sha256": "1c585a3ed179b92d5baa201957107a68eeaf6a9a3b203807d64a8408e9dcf7e6",
+          "recap_paragraph_sha256": "d6df28bb68ed24b159974153d590028c8d1f3d2f384df49eba3cf6b8d79b08b5",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Hyry skates into the left circle with the puck and scores there on his backhand."
         }
       }
     },
@@ -18121,6 +18202,15 @@
           "source_sha256": "3a3eb484606b6db56fbb09617653389984baa0db21f98af14c0ef76ed67d8369",
           "excerpt_sha256": "6b955d831b1195520c301723882aae80b85b29f6bec0f0dcbe429cfb1d84033d",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026",
+          "type": "official_recap",
+          "source_sha256": "78e9e170e60337436f97230f8ad3490321c2641064419779b0f128a5f85bed54",
+          "recap_paragraph_sha256": "6b955d831b1195520c301723882aae80b85b29f6bec0f0dcbe429cfb1d84033d",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Öhgren releases inside the top of the left circle; Rossi provides a screen, not the credited shot."
         }
       }
     },
@@ -19040,6 +19130,15 @@
           "source_sha256": "f91afeb373a83eec1ad13cff7d436b75ccfa3f2b93f5c71f787e65370447bb26",
           "excerpt_sha256": "817fed116cef175dc44691f05fd5121a93ced63d341a8277995a1e9e3304996b",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/detroit-red-wings-tampa-bay-lightning-game-recap-november-3-2026",
+          "type": "official_recap",
+          "source_sha256": "37945725e9c0219cb773d623b88912b0536cf04d35e96f06d645bd4b69e68b0f",
+          "recap_paragraph_sha256": "817fed116cef175dc44691f05fd5121a93ced63d341a8277995a1e9e3304996b",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Raymond takes the return in the left circle and owns the credited glove-side shot."
         }
       }
     },
@@ -19156,6 +19255,15 @@
           "excerpt_sha256": "21bce9a907932d4fe22c3d68c533c392b68988659310b212609051b796b307ca",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "slap"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026",
+          "type": "official_recap",
+          "source_sha256": "d927f24316befd0e5c9667ea8586613ac598a7df2c9fec9d99b10a5e2901f05d",
+          "recap_paragraph_sha256": "21bce9a907932d4fe22c3d68c533c392b68988659310b212609051b796b307ca",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Ekholm takes the credited slap shot from the left faceoff dot."
         }
       }
     },
@@ -20366,6 +20474,15 @@
           "source_sha256": "2c2ec98b3f10bd2c5a243bdb6ed5ebabb2580b1bc0340d3060b67637ee4fd803",
           "excerpt_sha256": "fceb790e39c6371b2140d6259665143629023fc0f628b9b258cf7be8128e1de0",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "crease",
+          "source": "https://www.nhl.com/news/calgary-flames-colorado-avalanche-game-recap-october-31-2026",
+          "type": "official_recap",
+          "source_sha256": "b203a2fcaba2d0929fc7ba48cd2f1824e1750552b9639ca44ddf5476c48bbd4f",
+          "recap_paragraph_sha256": "fceb790e39c6371b2140d6259665143629023fc0f628b9b258cf7be8128e1de0",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Pospisil releases his credited one-timer at the right side of the crease."
         }
       }
     },
@@ -20577,6 +20694,15 @@
           "source_sha256": "aa27b1de019b2c066a69665137cce3a4e8edf8feb5dac09b98811b49e686bb13",
           "excerpt_sha256": "9440cbb17715cd94be97db7439f4eadc0f02ef885055d9ca59de945b74bf124b",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/colorado-avalanche-columbus-blue-jackets-game-recap-november-3-2026",
+          "type": "official_recap",
+          "source_sha256": "bb87a9660aa14c12427c8d14931e0e65852e7c82586040449207fcb9668107f1",
+          "recap_paragraph_sha256": "9440cbb17715cd94be97db7439f4eadc0f02ef885055d9ca59de945b74bf124b",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Makar releases the credited one-timer from low in the right circle."
         }
       }
     },
@@ -20703,6 +20829,15 @@
           "source_sha256": "c1e59faa3ca6279599e81baafac2766a9614147fbd93223a920a92e3d7b1cf59",
           "excerpt_sha256": "22f39e674e8a4688d970bb2a5e71403da737171b89479de5ed652f8856ff8afc",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/detroit-red-wings-columbus-blue-jackets-game-recap-november-27-2026",
+          "type": "official_recap",
+          "source_sha256": "085f1b58a08d643edd0a4fc8598f424910277aa4aafc7b924e24177c22ac1105",
+          "recap_paragraph_sha256": "22f39e674e8a4688d970bb2a5e71403da737171b89479de5ed652f8856ff8afc",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Compher owns the one-timer from the right circle; Chiarot passes from the right corner."
         }
       }
     },
@@ -21040,6 +21175,15 @@
           "source_sha256": "69560138595989dab2246bbc0dece2ccdc5c2440a37b5237b354188d424da511",
           "excerpt_sha256": "5d0203aef450d6dee6e48dbd9cc7430bf4458b169f30dc2700b0c54c08734a86",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/nashville-predators-los-angeles-kings-game-recap-november-10-2026",
+          "type": "official_recap",
+          "source_sha256": "9692aa0a6fcad445f2114c84c774c7b20b27854754df214e6b6eb7a80faeb07f",
+          "recap_paragraph_sha256": "5d0203aef450d6dee6e48dbd9cc7430bf4458b169f30dc2700b0c54c08734a86",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Forsberg releases the credited rush one-timer from the edge of the left circle."
         }
       }
     },
@@ -21389,6 +21533,15 @@
           "recap_paragraph_sha256": "938b0a26b441d056e5a9dc2425ec6f222f6de8ca95e543371c431569911d0304",
           "receipt_kind": "official_exact_event_recap_scoring_field",
           "observation": "Perreault’s final one-timer goes over Joey Daccord’s left shoulder after the Lafrenière try was saved."
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/new-york-rangers-seattle-kraken-game-recap-november-7-2026",
+          "type": "official_recap",
+          "source_sha256": "f1d9bbb5d3612d3c0496aab2da2a85dd3ce6fbf6c1b186a9c33e35508a97f573",
+          "recap_paragraph_sha256": "938b0a26b441d056e5a9dc2425ec6f222f6de8ca95e543371c431569911d0304",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Perreault owns the credited one-timer from the left circle; Lafrenière’s earlier attempt was saved."
         }
       }
     },
@@ -21410,6 +21563,15 @@
           "source_sha256": "e967b4c01deac6292b5e34296c0638f0bce7b84b8206a47c93474f22a38fce00",
           "excerpt_sha256": "a36e7ef52a8cbcbf9292f200bb696a812e2312106e1a4f6ffa6b7c1bfd750feb",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/ottawa-senators-buffalo-sabres-game-recap-november-4-2026",
+          "type": "official_recap",
+          "source_sha256": "f768484ab9bddf1713d3f0020cdbf55c62992ed4deec3345aa42eaa7c45287ad",
+          "recap_paragraph_sha256": "a36e7ef52a8cbcbf9292f200bb696a812e2312106e1a4f6ffa6b7c1bfd750feb",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Amadio releases the credited rush one-timer from the left circle."
         }
       }
     },
@@ -21494,6 +21656,15 @@
           "source_sha256": "8252f2d71bb5e6e1064e3230e1b3077505a75d4ade7a5f3377ec356d181f98fd",
           "excerpt_sha256": "ae4769c6eeb04426d25eaca601daa845c165a1d20ab78dd6f9e02809db6dbe0c",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/pittsburgh-penguins-colorado-avalanche-game-recap-october-16-2026",
+          "type": "official_recap",
+          "source_sha256": "bc907b051f4ab533a46715d71a11ae5a0b219ecadea6b0b3e52fc1110193e1d8",
+          "recap_paragraph_sha256": "ae4769c6eeb04426d25eaca601daa845c165a1d20ab78dd6f9e02809db6dbe0c",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "MacKinnon releases the credited one-timer from the left faceoff dot."
         }
       }
     },
@@ -21662,6 +21833,15 @@
           "source_sha256": "0775ee8bb0ff9714e8502214eba25c1870b651e47ed3bd3338c008a1f292f264",
           "excerpt_sha256": "72a5abf5593d60d5b9a19579572f46df2551ee9601a6cd29c8a8647dae46915a",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/san-jose-sharks-toronto-maple-leafs-game-recap-october-19-2026",
+          "type": "official_recap",
+          "source_sha256": "463c6d20f073edc546dc005a46335246dc2a7653e502dbbba38d82502900b379",
+          "recap_paragraph_sha256": "72a5abf5593d60d5b9a19579572f46df2551ee9601a6cd29c8a8647dae46915a",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Matthews releases his credited power-play one-timer from the left circle."
         }
       }
     },
@@ -21725,6 +21905,15 @@
           "source_sha256": "8be423712d84b2971ec12fb30e41b77996e839d89b502ab6649ecead258da238",
           "excerpt_sha256": "5f67ad54734f19484880a4bc85f9fe07ec74cfee4e02d34bde6314ba8f325e5f",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/seattle-kraken-florida-panthers-game-recap-october-17-2026",
+          "type": "official_recap",
+          "source_sha256": "c7a9e71c2af1924080b723e005070dc8210c467ae274d508483805a7b60ac27c",
+          "recap_paragraph_sha256": "5f67ad54734f19484880a4bc85f9fe07ec74cfee4e02d34bde6314ba8f325e5f",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Bennett takes the credited one-timer from the left circle."
         }
       }
     },
@@ -21901,6 +22090,15 @@
           "source_sha256": "a835f02cd4da4f1d3c5f9c677f14ea84fc6accba3a4a4ee1bfa55839b2d5ab3d",
           "excerpt_sha256": "1bc08d04c60557f2a7e5463db6fe9ecbfa62495588983865ea0f5e0c9fafd7cd",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/toronto-maple-leafs-edmonton-oilers-game-recap-october-24-2026",
+          "type": "official_recap",
+          "source_sha256": "6a3b116716bb433c13ff136f655a5d0482a5a05c117d2439f93bba1fe724aabd",
+          "recap_paragraph_sha256": "1bc08d04c60557f2a7e5463db6fe9ecbfa62495588983865ea0f5e0c9fafd7cd",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Nylander scores with his own one-timer from the left faceoff dot."
         }
       }
     },
@@ -21994,6 +22192,15 @@
           "source_sha256": "5afa2109f012632ff602cfecc4fbd1c9e3802978f7001ac3b428a219465d5b2f",
           "excerpt_sha256": "aaec0f637de38b9f77057e0f8b79edc7fde717943cacdf955bb4f30cb184f84e",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/vancouver-canucks-boston-bruins-game-recap-november-29-2026",
+          "type": "official_recap",
+          "source_sha256": "0e2d251ac15fa3ae489bc9a254596f591189e5813f89fb00e2f63d1ff6327e34",
+          "recap_paragraph_sha256": "aaec0f637de38b9f77057e0f8b79edc7fde717943cacdf955bb4f30cb184f84e",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Zacha takes the credited one-timer from the left dot."
         }
       }
     },
@@ -22036,6 +22243,15 @@
           "source_sha256": "15a5347d7c4f65a7ce36af76bd9e45385f5e59ff8871710e5b03ca3fee164a66",
           "excerpt_sha256": "79ed11aa544daaa930958730a905793f709b174bfb79e5af7679211b8990b36e",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/vancouver-canucks-seattle-kraken-game-recap-november-19-2026",
+          "type": "official_recap",
+          "source_sha256": "9ab1228d0f66d5361588218aa31ebaa2c679eb463d8995d87c72b6da8b776c53",
+          "recap_paragraph_sha256": "79ed11aa544daaa930958730a905793f709b174bfb79e5af7679211b8990b36e",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Catton releases his credited first goal from the right dot; Montour supplies the point feed."
         }
       }
     },
@@ -25761,6 +25977,15 @@
           "excerpt_sha256": "db4a888f507259139c9a4499566808fb37777f25fb874f2967c56d455c78a383",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "backhand"
+        },
+        "edgeArea": {
+          "value": "crease",
+          "source": "https://www.nhl.com/news/new-jersey-devils-st-louis-blues-game-recap-november-21-2026",
+          "type": "official_recap",
+          "source_sha256": "2375b9992bb10f326251667d3c9c0a7305b1653136ce4271d362f963bed7e632",
+          "recap_paragraph_sha256": "db4a888f507259139c9a4499566808fb37777f25fb874f2967c56d455c78a383",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Thomas takes the scoring backhand at the left post; Neighbours passes from the right circle."
         }
       }
     },
@@ -26181,6 +26406,15 @@
           "recap_paragraph_sha256": "0d486ad2639a6f7b4f00c77142dc4a6180a1978cc34364f000a081087ccaa216",
           "receipt_kind": "official_exact_event_recap_archetype",
           "observation": "Evans takes the immediate rebound in the left circle and releases his own credited slap shot."
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/seattle-kraken-san-jose-sharks-game-recap-november-21-2026",
+          "type": "official_recap",
+          "source_sha256": "f70c074750610385a17d471aa623f294d8cb73485806fa70a1571d24bba187c1",
+          "recap_paragraph_sha256": "0d486ad2639a6f7b4f00c77142dc4a6180a1978cc34364f000a081087ccaa216",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Evans releases the credited slap shot from the left circle off a direct rebound."
         }
       }
     },
@@ -26477,6 +26711,15 @@
           "excerpt_sha256": "074fa7063e220f6a0623c38cb957e6269bbf0f504642819942917e66f3456bde",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "glove_side"
+        },
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/vancouver-canucks-edmonton-oilers-game-recap-november-7-2026",
+          "type": "official_recap",
+          "source_sha256": "a36199381d1287d2b724bb66e9014fec23342acdeb51baaca1345fffe1e67034",
+          "recap_paragraph_sha256": "074fa7063e220f6a0623c38cb957e6269bbf0f504642819942917e66f3456bde",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Ekholm takes the credited one-time shot at the front of the right circle."
         }
       }
     },
@@ -27308,6 +27551,15 @@
           "excerpt_sha256": "4cd4bc75b83d76df2c7d31c608da1afdca4b1500dd8d184754bc99b94a702307",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "edgeArea": {
+          "value": "high_slot",
+          "source": "https://www.nhl.com/news/chicago-blackhawks-pittsburgh-penguins-game-recap-december-8-2026",
+          "type": "official_recap",
+          "source_sha256": "726ae48e083e02edafd741a90b4dfd57f5657b3d7f0e4f9b52b0445759f5bb43",
+          "recap_paragraph_sha256": "4cd4bc75b83d76df2c7d31c608da1afdca4b1500dd8d184754bc99b94a702307",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Rinzel carries the puck to the high slot and releases his own wrist shot."
         }
       }
     },
@@ -28138,6 +28390,15 @@
           "excerpt_sha256": "32f2122c89f55b364da3fc16492cf0ffc2dcd77d9a085c61d6f51f6b4fe4ffaf",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "edgeArea": {
+          "value": "high_slot",
+          "source": "https://www.nhl.com/news/nashville-predators-detroit-red-wings-game-recap-november-28-2026",
+          "type": "official_recap",
+          "source_sha256": "4cab081252fe7c37856b5af04c9f42fd38dfa0a7357a3e982033bef9a5421348",
+          "recap_paragraph_sha256": "32f2122c89f55b364da3fc16492cf0ffc2dcd77d9a085c61d6f51f6b4fe4ffaf",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Forsberg carries to the high slot and releases his own wrist shot."
         }
       }
     },
@@ -28243,6 +28504,15 @@
           "excerpt_sha256": "4124d0a69c0a811662c82e8a640d9f5a2b1974db2dafeb371f9a26957a3073f2",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/new-jersey-devils-colorado-avalanche-game-recap-october-28-2026",
+          "type": "official_recap",
+          "source_sha256": "b4088ee9d2871e773422f44dc1be0ea4284056a096b2719c29bbb22f404d44a7",
+          "recap_paragraph_sha256": "4124d0a69c0a811662c82e8a640d9f5a2b1974db2dafeb371f9a26957a3073f2",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Kelly owns the credited wrist shot from the right faceoff dot."
         }
       }
     },
@@ -28596,6 +28866,15 @@
           "source_sha256": "19634b9edbb820b344cfd71f1e026ab383caa652baaa633ffcb719782f07c0ce",
           "receipt_kind": "official_exact_event_broadcast_caption",
           "observation": "Replay commentary identifies Parekh’s credited shot as beating Vladar over the glove."
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/philadelphia-flyers-calgary-flames-game-recap-november-8-2026",
+          "type": "official_recap",
+          "source_sha256": "1d604a8b8facc88f18ceefb2ae400875b7cefc4c710b072517ab103d645a484b",
+          "recap_paragraph_sha256": "5ae30bd0ad4dd011c91ce1a667b38ed4a40780b1d9515cc1b8f03e3177cc2f47",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Parekh skates from the right point into the left circle and releases the credited snap shot there."
         }
       }
     },
@@ -28659,6 +28938,15 @@
           "excerpt_sha256": "cfe765865c2b3ca21a863983d689a79119166e47e2f1790784c00e06053d0f5e",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/philadelphia-flyers-edmonton-oilers-game-recap-november-11-2026",
+          "type": "official_recap",
+          "source_sha256": "8906db34885d5fc93ece82c3972896db7bc1436dade88eb98563e2489af405de",
+          "recap_paragraph_sha256": "cfe765865c2b3ca21a863983d689a79119166e47e2f1790784c00e06053d0f5e",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Foerster owns the scoring wrist shot from just inside the right circle."
         }
       }
     },
@@ -29042,6 +29330,15 @@
           "excerpt_sha256": "43c7d3f890b158ddfa6adda935e8ab79754964cd6fc2921bcbed38c67aa2847b",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-recap-november-28-2026",
+          "type": "official_recap",
+          "source_sha256": "e04fc4cdbef8a736d1281662ae7d2604f2e28a8f3e56537d7b344d312dd9bdd4",
+          "recap_paragraph_sha256": "43c7d3f890b158ddfa6adda935e8ab79754964cd6fc2921bcbed38c67aa2847b",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Schwartz takes the credited wrist shot from inside the right circle; Kelly’s earlier draw is setup."
         }
       }
     },
@@ -29063,6 +29360,15 @@
           "excerpt_sha256": "06731f13d7ed3bafb624e7affd5ee49923ea15a5de276b9b67deeac5f862bb05",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "snap"
+        },
+        "edgeArea": {
+          "value": "crease",
+          "source": "https://www.nhl.com/news/san-jose-sharks-colorado-avalanche-game-recap-november-28-2026",
+          "type": "official_recap",
+          "source_sha256": "e04fc4cdbef8a736d1281662ae7d2604f2e28a8f3e56537d7b344d312dd9bdd4",
+          "recap_paragraph_sha256": "06731f13d7ed3bafb624e7affd5ee49923ea15a5de276b9b67deeac5f862bb05",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Stenberg takes the credited snap shot at the right post after Celebrini’s cross-crease pass."
         }
       }
     },
@@ -29261,6 +29567,15 @@
           "excerpt_sha256": "73800dc205f5609efeaf5483eae009354daffa9b5cbcd59fee0c67e60979fb45",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "edgeArea": {
+          "value": "high_slot",
+          "source": "https://www.nhl.com/news/st-louis-blues-detroit-red-wings-game-recap-october-31-2026",
+          "type": "official_recap",
+          "source_sha256": "b59d4cfc27a85928c76d860a7ed2102d32b77e8577ffe7d7b56dc4281e0df1a2",
+          "recap_paragraph_sha256": "73800dc205f5609efeaf5483eae009354daffa9b5cbcd59fee0c67e60979fb45",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Raymond circles out to the high slot and owns the credited wrist shot."
         }
       }
     },
@@ -29807,6 +30122,15 @@
           "excerpt_sha256": "41295df8faaddb2406e14d8f8ac5bcb8ff8089aa62591b8594d961b1e239b912",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/utah-mammoth-pittsburgh-penguins-game-recap-october-29-2026",
+          "type": "official_recap",
+          "source_sha256": "7a34a2926c3dfb3734413758523487338a2a0daa0781de7175038ac33eaafd20",
+          "recap_paragraph_sha256": "41295df8faaddb2406e14d8f8ac5bcb8ff8089aa62591b8594d961b1e239b912",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Cooley skates through the high slot to the left faceoff circle before the credited wrist shot."
         }
       }
     },
@@ -30034,6 +30358,15 @@
           "source_sha256": "262e67ab7922436444ab8131feb8852a95e0e2488c43ab879c0e0e252a9df874",
           "receipt_kind": "official_exact_event_broadcast_caption",
           "observation": "Eichel’s scored power-play shot is described as passing over the glove, not a prior save."
+        },
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-edmonton-oilers-game-recap-november-24-2026",
+          "type": "official_recap",
+          "source_sha256": "ca20ac0c43039727dde8582f8b89aa28b199afcb8e78158bc50a2bc755c64bbe",
+          "recap_paragraph_sha256": "d4adfc6d3c25cfb1d2e4778ab06e8550edba46667a69243e3a058155bf9693c0",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Eichel releases his credited wrist shot from the left dot."
         }
       }
     },
@@ -31276,6 +31609,270 @@
           "recap_paragraph_sha256": "907823a1cb8a6ed66e993b9736cbc587cb3ccc60730dbb5f3be35bf20858508e",
           "receipt_kind": "official_exact_event_recap_archetype",
           "observation": "Crouse lifts his own immediate rebound for the credited finish."
+        }
+      }
+    },
+    {
+      "gameId": "2026020423",
+      "eventId": 1037,
+      "shooterId": 8481546,
+      "goalieId": 8478009,
+      "date": "2026-11-28",
+      "period": 3,
+      "timeInPeriod": "16:20",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "f4c1cb6175649ade239c9a89ef9c90682c0496aa363b0ce02f4713a85e7a4d17",
+      "fields": {
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/new-york-islanders-philadelphia-flyers-game-recap-november-28-2026",
+          "type": "official_recap",
+          "source_sha256": "f0102c4b44599c079a63fa77d1b2c15479f4c7cd93180e9e38b64ed4fdba3b6d",
+          "recap_paragraph_sha256": "ee2340d66b8a445a52da9ec7e8cfe3b7e200f1e159f38345e31519e8ed5de85a",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "York’s credited release is explicitly inside the left circle."
+        }
+      }
+    },
+    {
+      "gameId": "2026020115",
+      "eventId": 817,
+      "shooterId": 8484227,
+      "goalieId": 8477424,
+      "date": "2026-10-15",
+      "period": 3,
+      "timeInPeriod": "04:28",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "da1e7804c445f36db14b4923c7d48cdcc002f00f6e1b223a31e206743e2e43a9",
+      "fields": {
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/san-jose-sharks-nashville-predators-game-recap-october-15-2026",
+          "type": "official_recap",
+          "source_sha256": "5ae8451b200abde2aa9039a93ca73bc9de28c2e45b8364a680ad7afb17151eab",
+          "recap_paragraph_sha256": "ba474b592e59624dd4cb73f359ca5f63ce7a1b896bde369dc3bdd226f0487f87",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Smith skates into the right circle and releases the credited wrist shot there."
+        }
+      }
+    },
+    {
+      "gameId": "2026020495",
+      "eventId": 308,
+      "shooterId": 8475726,
+      "goalieId": 8483668,
+      "date": "2026-12-08",
+      "period": 1,
+      "timeInPeriod": "11:04",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "c59ded441f7aff717cc99c4f4f2e9a58b29292822b459d0bdaaf4fca056455b2",
+      "fields": {
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/seattle-kraken-san-jose-sharks-game-recap-december-8-2026",
+          "type": "official_recap",
+          "source_sha256": "755ef5f43fb72bb2c9c18a25fba828ece219c9ab6e8793d08bcb4ca5c8eceeb4",
+          "recap_paragraph_sha256": "726022b0285a128c8d1161e6425144c2813f5c1e6fbbeee8b340c13d55e766cc",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Toffoli moves to the right faceoff circle and releases his own credited shot from there."
+        }
+      }
+    },
+    {
+      "gameId": "2026020495",
+      "eventId": 931,
+      "shooterId": 8477505,
+      "goalieId": 8483668,
+      "date": "2026-12-08",
+      "period": 3,
+      "timeInPeriod": "08:03",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "c59ded441f7aff717cc99c4f4f2e9a58b29292822b459d0bdaaf4fca056455b2",
+      "fields": {
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/seattle-kraken-san-jose-sharks-game-recap-december-8-2026",
+          "type": "official_recap",
+          "source_sha256": "755ef5f43fb72bb2c9c18a25fba828ece219c9ab6e8793d08bcb4ca5c8eceeb4",
+          "recap_paragraph_sha256": "596a4ed901149e2ca6553ee7e4d75158a12149a00d7102c274541edda26f1488",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Wennberg skates into the left circle for the credited short-side finish."
+        }
+      }
+    },
+    {
+      "gameId": "2026020416",
+      "eventId": 702,
+      "shooterId": 8477409,
+      "goalieId": 8476883,
+      "date": "2026-11-28",
+      "period": 2,
+      "timeInPeriod": "07:47",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "a8af2f25635dcd7257d491d65e4f2f6ab810ebc95c0d9fd1e0379cbbed7b151b",
+      "fields": {
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/tampa-bay-lightning-florida-panthers-game-recap-november-28-2026",
+          "type": "official_recap",
+          "source_sha256": "007c8d56e908403d06f77001cd28b1bddbfceecea9ee5cf87532df922092b999",
+          "recap_paragraph_sha256": "6aedbd8fc12add03b739c2fb509403fbacbf99f7f95d7791fe52071c11c2ba53",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Verhaeghe releases the credited one-timer from the right faceoff circle."
+        }
+      }
+    },
+    {
+      "gameId": "2026020381",
+      "eventId": 766,
+      "shooterId": 8475690,
+      "goalieId": 8478009,
+      "date": "2026-11-23",
+      "period": 3,
+      "timeInPeriod": "03:52",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "aa814541c060729ff485a2e6738dc5916145a7d159901e2f8465602f72804c66",
+      "fields": {
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/toronto-maple-leafs-new-york-islanders-game-recap-november-23-2026",
+          "type": "official_recap",
+          "source_sha256": "8a39cdd0219d5a7d3f044b8ad8c0b17941c172dcf2a5daed751449423d8a5906",
+          "recap_paragraph_sha256": "925280b0fedf5c6038d3df1ec2167cfa334c3188459d8f3be6d2fb3a21fcf1af",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Tanev’s scoring release is from inside the right circle."
+        }
+      }
+    },
+    {
+      "gameId": "2026020102",
+      "eventId": 890,
+      "shooterId": 8475166,
+      "goalieId": 8478872,
+      "date": "2026-10-13",
+      "period": 3,
+      "timeInPeriod": "07:12",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "98cda543f3216f2460b05af3e1aea0870b39560501ee9a037813dc7b44419545",
+      "fields": {
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/toronto-maple-leafs-utah-mammoth-game-recap-october-13-2026",
+          "type": "official_recap",
+          "source_sha256": "f845f36edd0de0c498b07dac6849c2bc77d95c228980a68cf462425423c834c5",
+          "recap_paragraph_sha256": "37e6bf6f51947edf48451b5f9bc033b57b16ab939d3a51d82fafd80eee147363",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Tavares owns the credited finish from the left faceoff dot."
+        }
+      }
+    },
+    {
+      "gameId": "2026020027",
+      "eventId": 458,
+      "shooterId": 8477951,
+      "goalieId": 8482982,
+      "date": "2026-10-03",
+      "period": 1,
+      "timeInPeriod": "16:31",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "d6afb6518c08ff0a9095d73e04532d301967823e74b24c99cdde857ef219daa8",
+      "fields": {
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/utah-mammoth-columbus-blue-jackets-game-recap-october-3-2026",
+          "type": "official_recap",
+          "source_sha256": "ad8aa7c5ec61fc43445187190ce153d734a20b5b426e104deaaad6999f675612",
+          "recap_paragraph_sha256": "5374c45feda6c08e5ab672ad01853b835c27de5995f64ad88a457966fea5559f",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Schmaltz takes the credited shot low in the left circle."
+        }
+      }
+    },
+    {
+      "gameId": "2026020394",
+      "eventId": 451,
+      "shooterId": 8482078,
+      "goalieId": 8482447,
+      "date": "2026-11-25",
+      "period": 1,
+      "timeInPeriod": "19:03",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "7385d4ba88cde2b994cefe78f796b31d1db5bae3de53033290b3d71ed2500b21",
+      "fields": {
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/vancouver-canucks-detroit-red-wings-game-recap-november-25-2026",
+          "type": "official_recap",
+          "source_sha256": "7ee170c76d219c23b4d276e09f2e96f72520872a4d2a34d11c0fcab88c613fb0",
+          "recap_paragraph_sha256": "307833526e9754bc69bc9eeea8d7684a76efdc494e722eedbdfb5a405e694b95",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Raymond takes the credited shot from the right faceoff dot; Copp is the screen."
+        }
+      }
+    },
+    {
+      "gameId": "2026020237",
+      "eventId": 1109,
+      "shooterId": 8480049,
+      "goalieId": 8484170,
+      "date": "2026-11-03",
+      "period": 4,
+      "timeInPeriod": "03:30",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "eecb2d62e1c90bc7d3da692af3552d4f2fc52337d203dccd76e8004e434eecf8",
+      "fields": {
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/winnipeg-jets-montreal-canadiens-game-recap-november-3-2026",
+          "type": "official_recap",
+          "source_sha256": "14ab20868112b06a8fcbeafca0c280e17c8b7c40981747396076ede423ea0d81",
+          "recap_paragraph_sha256": "6b793a1cb37173062b4e2a0769bb60435dce54371e6016c224366c43f56313b2",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Samberg takes the credited overtime shot from the right circle."
+        }
+      }
+    },
+    {
+      "gameId": "2026020412",
+      "eventId": 789,
+      "shooterId": 8479378,
+      "goalieId": 8479973,
+      "date": "2026-11-27",
+      "period": 3,
+      "timeInPeriod": "05:07",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "62df8bab1e350412cbe70c824348ddceb8c690f2c0fb4abc49acb911f72a87ca",
+      "fields": {
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/winnipeg-jets-new-york-islanders-game-recap-november-27-2026",
+          "type": "official_recap",
+          "source_sha256": "b92e262f8f61a96ce9f37720013e8edb78d02fd95b74401071c015ef8d62bd26",
+          "recap_paragraph_sha256": "8e92903c5cc0f74cf31c224bee1e7bee79d7bb3461fa8f71e7cd8f18df55c800",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Stanley scores from inside the left circle."
+        }
+      }
+    },
+    {
+      "gameId": "2026020447",
+      "eventId": 462,
+      "shooterId": 8476389,
+      "goalieId": 8479973,
+      "date": "2026-12-02",
+      "period": 1,
+      "timeInPeriod": "18:55",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "b4fcac3278c2a272b22117c34c5810630ad93d2fbd1a9f487345a75b67c6eb91",
+      "fields": {
+        "edgeArea": {
+          "value": "l_circle",
+          "source": "https://www.nhl.com/news/winnipeg-jets-utah-mammoth-game-recap-december-2-2026",
+          "type": "official_recap",
+          "source_sha256": "5dc2b32a8c4fa571f1ac2969d54f4b87468504626b60d1b3f9155131eb7f394d",
+          "recap_paragraph_sha256": "99a0e48d949c5ffd23ebabc977dd3574cb700eb2003e4c8986892e74347cce4b",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Trocheck releases the credited shot from the edge of the left circle."
         }
       }
     }
