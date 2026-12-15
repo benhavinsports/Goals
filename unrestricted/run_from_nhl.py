@@ -44,6 +44,33 @@ def usable(row, as_of):
     return bool(row.get("source") and instant(row.get("published_at")) <= as_of)
 
 
+def restrict_to_future_games(capture, games, roster, as_of):
+    """Freeze started games and keep a complete projected snapshot of future games only."""
+    cutoff = instant(as_of)
+    schedule = []
+    frozen = []
+    for game in capture.get("official_schedule", []):
+        game_id = str(game.get("game_id") or "")
+        state = str(game.get("game_state") or "").upper()
+        try:
+            future = instant(game.get("start_utc")) > cutoff and state in {"FUT", "PRE"}
+        except (TypeError, ValueError):
+            future = False
+        if future:
+            schedule.append(game)
+        else:
+            frozen.append(game_id)
+    allowed = {str(game["game_id"]) for game in schedule}
+    filtered_games = [row for row in games if str(row.get("game_id") or "") in allowed]
+    filtered_roster = [row for row in roster if str(row.get("game_id") or "") in allowed]
+    result = dict(capture)
+    result["official_schedule"] = schedule
+    result["scheduled_game_ids"] = sorted(allowed)
+    result["observed_at"] = as_of
+    result["frozen_game_ids"] = sorted(x for x in frozen if x)
+    return result, filtered_games, filtered_roster
+
+
 def build_ledger(capture, evidence, mode):
     as_of = instant(capture["observed_at"])
     slate_day = capture["date"]
@@ -709,10 +736,11 @@ def main():
         capture["projected_lineup_source"]="ORIGINAL_FROZEN_OFFICIAL_SOURCE_SNAPSHOT"
         capture["observed_at"]=utc_now()
     elif args.mode == "projected" and not args.evidence:
-        games, roster, issues = projected_games(capture, whole_slate=True)
+        games, roster, issues = projected_games(capture, whole_slate=False)
+        observed = utc_now()
+        capture, games, roster = restrict_to_future_games(capture, games, roster, observed)
         capture["projected_lineup_errors"] = issues
-        capture["observed_at"] = utc_now()
-        evidence = {"date":args.slate_date,"mode":args.mode,"games":games,"roster":roster,"whole_slate":True}
+        evidence = {"date":args.slate_date,"mode":args.mode,"games":games,"roster":roster,"whole_slate":False}
     result = execute(capture, evidence, args.mode, args.input_snapshot_dir)
     encoded = json.dumps(result, indent=2) + "\n"
     if args.output:
