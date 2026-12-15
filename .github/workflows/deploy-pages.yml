@@ -40,32 +40,62 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Restore exact-goal caption evidence and review-queue cache
+      - name: Fetch current published goal snapshot and fingerprint exact clip inputs
+        id: clip-input
+        run: |
+          mkdir -p .ledger-clip-review-cache site/data
+          for attempt in 1 2 3 4; do
+            if curl --fail --silent --show-error --location --max-time 60 --retry 1 \
+              https://benhavinsports.github.io/Goals/data/player-ledger.json \
+              --output .ledger-clip-review-cache/source-player-ledger.json; then
+              break
+            fi
+            if [ "$attempt" -eq 4 ]; then
+              echo "Could not retrieve the prior published Ledger for exact-goal caption review." >&2
+              exit 1
+            fi
+            sleep 5
+          done
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          from scripts.collect_ledger_goal_clips import input_fingerprint
+          ledger = json.loads(Path('.ledger-clip-review-cache/source-player-ledger.json').read_text())
+          print('sha256=' + input_fingerprint(ledger))
+          PY
+      - name: Restore exact-goal caption evidence for this exact event/clip snapshot
         uses: actions/cache@v4
         with:
           path: .ledger-clip-review-cache/clip-evidence.json
-          key: ledger-goal-clip-review-v1-${{ github.run_id }}
-          restore-keys: ledger-goal-clip-review-v1-
+          key: ledger-goal-clip-review-v2-${{ steps.clip-input.outputs.sha256 }}
       - name: Recover existing goal captions and retain unsupported fields for review
+        env:
+          EXPECTED_CLIP_INPUT_SHA: ${{ steps.clip-input.outputs.sha256 }}
         run: |
-          mkdir -p .ledger-clip-review-cache site/data
+          if [ -s .ledger-clip-review-cache/clip-evidence.json ]; then
+            if ! python - <<'PY'
+          import json, os
+          from pathlib import Path
+          bundle = json.loads(Path('.ledger-clip-review-cache/clip-evidence.json').read_text())
+          if bundle.get('input_goal_clip_sha256') != os.environ['EXPECTED_CLIP_INPUT_SHA']:
+              raise SystemExit('Cached caption evidence belongs to a different goal/clip snapshot')
+          PY
+            then
+              rm -f .ledger-clip-review-cache/clip-evidence.json
+            fi
+          fi
           if [ ! -s .ledger-clip-review-cache/clip-evidence.json ]; then
-            for attempt in 1 2 3 4; do
-              if curl --fail --silent --show-error --location --max-time 60 --retry 1 \
-                https://benhavinsports.github.io/Goals/data/player-ledger.json \
-                --output .ledger-clip-review-cache/source-player-ledger.json; then
-                break
-              fi
-              if [ "$attempt" -eq 4 ]; then
-                echo "Could not retrieve the prior published Ledger for exact-goal caption review." >&2
-                exit 1
-              fi
-              sleep 5
-            done
             python -m scripts.collect_ledger_goal_clips \
               .ledger-clip-review-cache/source-player-ledger.json \
               .ledger-clip-review-cache/clip-evidence.json --workers 12
           fi
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          bundle = json.loads(Path('.ledger-clip-review-cache/clip-evidence.json').read_text())
+          if bundle.get('input_goal_clip_sha256') != os.environ['EXPECTED_CLIP_INPUT_SHA']:
+              raise SystemExit('Collected caption evidence does not match the exact published goal/clip snapshot')
+          PY
           python - <<'PY'
           import json
           from pathlib import Path
