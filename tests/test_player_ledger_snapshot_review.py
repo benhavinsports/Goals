@@ -24,6 +24,16 @@ class SnapshotReviewTest(unittest.TestCase):
                     {"source": "https://www.nhl.com/news/recap"}):
             self.assertNotIn("goalieTarget", enrich({**event, **bad}, look))
 
+    def test_colton_dach_postava_five_hole_receipt_is_pinned_to_exact_goal(self):
+        index = load()
+        event = ("2026020187", "1086", "8482703", "8485545")
+        receipt = index[event]["fields"]["goalieTarget"]
+        self.assertEqual(receipt["value"], "five_hole")
+        self.assertEqual(receipt["type"], "official_recap")
+        self.assertEqual(receipt["source"], "https://www.nhl.com/oilers/news/live-updates-oilers-vs-red-wings")
+        self.assertEqual(receipt["source_excerpt"], "through the legs of Postava")
+        self.assertEqual(receipt["source_sha256"], receipt["source_excerpt_sha256"])
+
     def test_snapshot_rejects_a_second_scorer_for_one_credited_goal(self):
         row = dict(gameId="2026020001", eventId=1, shooterId=21, goalieId=31, nhl_play_by_play_sha256="0"*64,
                    fields={"finishingAction": {"value": "deflection", "source_sha256": "1"*64}})
