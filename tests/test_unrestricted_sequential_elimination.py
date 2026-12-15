@@ -164,7 +164,7 @@ class SequentialEliminationTests(unittest.TestCase):
             goal("goalie-ag", 4, "right-finisher", "AG", hand="right",
                  action=None, target=None))
         for event in ledger["historicalOfficialPbpEvents"]:
-            if event.get("gameId") == "goalie-ag":
+            if event.get("gameId") in {"goalie-ag", "team-defense"}:
                 event["shot_origin_xy"] = [72, 10]
             if event.get("shooterId") in {"p0", "p4", "p5"}:
                 event["goalieTarget"] = "low_glove"

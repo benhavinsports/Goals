@@ -2,7 +2,8 @@
 from pathlib import Path
 from datetime import datetime, timezone
 import unittest
-from unrestricted.run_g0_g10 import scorer_goal_zone_alignment, resolve_collectively, saved_player_hand
+from copy import deepcopy
+from unrestricted.run_g0_g10 import complete_scoring_play, scorer_goal_zone_alignment, resolve_collectively, saved_player_hand
 from unrestricted.unrestricted_blender import grade_core
 
 
@@ -74,3 +75,26 @@ class SavedHandTests(unittest.TestCase):
         proof = dict(hand="R", source="https://api.nhle.com/", published_at="2026-12-12T08:00:00Z")
         hand, row = saved_player_hand({"handedness_evidence":[proof]}, None, {"hands":[proof]}, {}, as_of)
         self.assertEqual((hand, row["origin"]), ("R", "permanent_player_ledger"))
+
+class CompletePlayPromotionTests(unittest.TestCase):
+    def test_promotion_requires_linked_current_season_creation_and_defense(self):
+        player = {"player_id": "finisher"}
+        play = route(1)
+        for event in play["scorer_goals"] + play["goalie_goals"]:
+            event["date"] = "2026-11-01"
+        play["defense_goals"] = [dict(gameId="defense", eventId="30", date="2026-10-31",
+                                      shot_origin_xy=(72, 8))]
+        play["finishing_player_ids"] = ["finisher"]
+        play["creation_evidence"] = {"status": "SUPPORTED", "goal_event_ids": [["own-1", "10"]]}
+        self.assertTrue(complete_scoring_play(player, play, "2026-09-01")["complete"])
+        for field, replacement in (
+            ("creation_evidence", {"status": "SUPPORTED", "goal_event_ids": [["different", "10"]]}),
+            ("defense_goals", [dict(play["defense_goals"][0], shot_origin_xy=(35, 8))]),
+            ("goalie_goals", [dict(play["goalie_goals"][0], date="2026-01-01")]),
+            ("finishing_player_ids", ["setup-only"]),
+        ):
+            with self.subTest(field=field):
+                partial = deepcopy(play)
+                partial[field] = replacement
+                result = complete_scoring_play(player, partial, "2026-09-01")
+                self.assertFalse(result["complete"])

@@ -386,7 +386,54 @@ def evidence_axes(route):
     return axes
 
 
-def resolve_collectively(choices, established, record, *, whole_slate=False):
+def complete_scoring_play(player, route, season_start):
+    """Join G6 and G7 receipts to the same scorer-owned G4 finish at G9.
+
+    Compare source-compatible goal-origin zones only, not aggregate EDGE
+    bins or a shot location assumed to be the puck's net-entry target.
+    Historical setup stays historical; current access is the G5/G8 role.
+    """
+    def this_season(event):
+        day = event.get("date")
+        return isinstance(day, str) and day >= season_start
+
+    def defense_zone(event, basis):
+        if basis == "tracked_event":
+            return normalize_lane(event["edgeArea"]) if event.get("edgeArea") and event.get("edgeAreaSource") else None
+        if basis == "credited_event_zone":
+            return goal_zone(event) if event.get("goalZone") else None
+        if basis == "pbp_goal_origin" and (event.get("shot_origin_xy") or event.get("shotOriginXY")):
+            return goal_zone({k: v for k, v in event.items() if k not in ("goalZone", "edgeArea")})
+        return None
+
+    alignment = scorer_goal_zone_alignment({
+        **route, "scorer_goals": [e for e in route["scorer_goals"] if this_season(e)],
+        "goalie_goals": [e for e in route["goalie_goals"] if this_season(e)],
+    })
+    creation = route.get("creation_evidence") or {}
+    created_goals = ({tuple(e) for e in creation.get("goal_event_ids", ())}
+                     if creation.get("status") == "SUPPORTED" else set())
+    facts = route["facts"]
+    current_role = bool(facts["deployment"] and route["unit"] and
+                        player["player_id"] in route.get("finishing_player_ids", ()))
+    defense = [e for e in route["defense_goals"] if this_season(e) and all(goal_id(e))]
+    linked = []
+    for match in alignment["matched_zone_receipts"]:
+        scorer_events = sorted(created_goals.intersection(map(tuple, match["scorer_events"])))
+        defense_events = sorted({goal_id(e) for e in defense
+                                 if defense_zone(e, match["basis"]) == match["zone"]})
+        if scorer_events and defense_events:
+            linked.append({**match, "scorer_events": scorer_events, "defense_events": defense_events})
+    return {
+        "aligned_current_season_finish": alignment["status"] == "ALIGNED",
+        "current_finishing_role": current_role,
+        "handedness_supported": bool(facts["shooting_orientation"]),
+        "linked_plays": linked,
+        "complete": bool(current_role and facts["shooting_orientation"] and linked),
+    }
+
+
+def resolve_collectively(choices, established, record, *, whole_slate=False, season_start=None):
     """Choose a complete evidence frontier, never half of an unresolved boundary.
 
     A stronger profile must preserve every corroboration in the weaker player's
@@ -467,7 +514,8 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
     # actual credited-goal zone and the target goalie's actual conceded-goal
     # zone. Puck-creation origin is a separate G7 field and is not a zone.
     supported = set()
-    for pid in matchup_frontier_candidates:
+    complete_profiles = defaultdict(list)
+    for pid in (rivals if season_start else matchup_frontier_candidates):
         matched = False
         for player, route, _ in established:
             if key(player) != pid:
@@ -476,16 +524,29 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
             conceded = route["goalie_goals"]
             zone_alignment = scorer_goal_zone_alignment(route)
             direct_alignment = bool(zone_alignment["scorer_goal_event_ids"] and zone_alignment["goalie_concession_event_ids"])
-            core_eligible = direct_alignment and zone_alignment["status"] == "ALIGNED"
+            complete = complete_scoring_play(player, route, season_start) if season_start else None
+            core_eligible = (complete["complete"] if complete is not None else
+                             direct_alignment and zone_alignment["status"] == "ALIGNED")
             if core_eligible:
                 matched = True
+                if complete is not None:
+                    corroboration = {axis for axis in evidence_axes(route)
+                                     if not axis.startswith("scorer_goal_zone_match:")}
+                    if route["facts"].get("independent_recipient"):
+                        corroboration.add("individual_finishing_assignment")
+                    complete_profiles[pid].append(((route["action"], route["target"]),
+                                                   frozenset(corroboration)))
             if zone_alignment["status"] == "CONTRADICTED":
                 reason = "scorer credited-goal zone differs from target-goalie credited goals-against zones"
             elif zone_alignment["status"] == "UNKNOWN":
                 reason = "no comparable credited-goal zone on this exact finishing action and net-entry target"
             else:
                 reason = "scorer credited-goal zone matches target-goalie credited goals-against zone"
+            if complete is not None:
+                reason = ("current-season scoring situation is linked" if core_eligible else
+                          "finish-and-zone evidence alone does not establish a complete scoring situation")
             record(9, core_candidate=list(pid), direct_capability_vulnerability_alignment=direct_alignment,
+                   **({"complete_scoring_play": complete} if complete is not None else {}),
                    scorer_action_capability=bool(own), target_goalie_concession=bool(conceded),
                    action=route["action"], target_goalie_weakness_target=route["target"],
                    scorer_goal_events=[list(goal_id(e)) for e in own],
@@ -494,6 +555,27 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
                    core_eligibility_reason=reason)
         if matched:
             supported.add(pid)
+    if season_start:
+        record(9, complete_play_candidates=[list(pid) for pid in sorted(supported)],
+               season_start=season_start)
+        # Different scoring plays compete as complete situations, not as the
+        # same shot across the slate. Compare corroboration without weighting
+        # or combining separate plays. Partial routes cannot suppress a complete one.
+        def covers_situation(a, b):
+            return all(
+                any((a[0] != b[0] or route_a == route_b) and axes_b <= axes_a
+                    for route_a, axes_a in complete_profiles[a])
+                for route_b, axes_b in complete_profiles[b]
+            )
+
+        rivals = {pid: set() for pid in supported}
+        for winner in sorted(supported):
+            for challenger in sorted(supported):
+                if winner != challenger and covers_situation(winner, challenger) and not covers_situation(challenger, winner):
+                    rivals[challenger].add(winner)
+                    record(9, better_complete_situation=list(winner),
+                           challenger_complete_situation=list(challenger),
+                           reason="a complete situation preserves the challenger corroboration and adds direct evidence")
     selected = []
     while supported:
         frontier = sorted(pid for pid in supported if not (rivals[pid] & supported))
@@ -1252,8 +1334,11 @@ def run(ledger, roster, date):
     # G10 assembles exactly the names G9 selected.
     full_slate = bool(expected_games) and set(expected_games) == complete_game_ids
     full_slate = full_slate and not any(x['gate'] in ('G0', 'G1') for x in blocking_errors)
-    selected = (resolve_collectively(choices, candidate_routes, compare_record, whole_slate=ledger.get('whole_slate') is True)
-                if choices else [])
+    year, month, _ = map(int, date.split("-"))
+    season_start = f"{year if month >= 9 else year - 1:04d}-09-01"
+    selected = (resolve_collectively(choices, candidate_routes, compare_record,
+                                     whole_slate=ledger.get('whole_slate') is True,
+                                     season_start=season_start) if choices else [])
     matchup_survivors = [r["matchup_survivor"] for r in comparison_records
                          if r.get("matchup_survivor")]
     collective_frontier = [pid for r in comparison_records
@@ -1275,7 +1360,7 @@ def run(ledger, roster, date):
            matchup_survivors=matchup_survivors, collective_frontier=collective_frontier,
            selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
            resolved=resolved,
-           selection_policy="Compare credited goal events on the same finishing action, net-entry target, and goal-origin zone. No aggregate-zone fallback or manual fill.")
+           selection_policy="Promote complete current-season scoring situations: linked creation and scorer-owned finish, matching target-goalie concession, defensive exposure, and projected or confirmed role. No manual fill.")
     trace["G9"]["records"].extend(comparison_records)
     core = selected if resolved else []
     record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),
