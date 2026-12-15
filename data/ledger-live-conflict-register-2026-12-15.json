@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "register_id": "live-2026-12-15",
+  "scope": "live",
+  "snapshot_as_of": "2026-12-15T09:38:00Z",
+  "coverage": {
+    "disputes_reviewed": 2,
+    "disputes_remaining": 2
+  },
+  "additional_validation": {
+    "archive_exact_event_receipts_checked": 2,
+    "broadcast_caption_rechecks": 2
+  },
+  "results": [
+    {
+      "event_id": "nhl:game:2026020213:event:747",
+      "scorer": "nhl:player:8483499",
+      "goalie": "nhl:player:8482137",
+      "field": "goalieTarget",
+      "status": "source_conflict",
+      "source_variants": {
+        "glove_side": [
+          "https://www.nhl.com/video/van-sjs-ohgren-scores-goal-against-yaroslav-askarov-6407638495112",
+          "https://canucksarmy.com/news/instant-reaction-san-jose-sharks-three-unanswered-third-beat-vancouver-canucks-3-2"
+        ],
+        "blocker_side": [
+          "https://www.nhl.com/news/vancouver-canucks-san-jose-sharks-game-recap-october-29-2026"
+        ]
+      },
+      "note": "The exact event-linked replay review and CanucksArmy describe glove side; the NHL.com game recap says over the blocker. Preserve both claims and do not force a winner.",
+      "review": {
+        "visual_replay_claim": "glove_side",
+        "visual_replay_source": "https://www.nhl.com/video/van-sjs-ohgren-scores-goal-against-yaroslav-askarov-6407638495112",
+        "independent_source_claim": "glove_side",
+        "independent_source": "https://canucksarmy.com/news/instant-reaction-san-jose-sharks-three-unanswered-third-beat-vancouver-canucks-3-2",
+        "canucksarmy_excerpt": "ripping a shot glove side on Yaroslav Askarov.",
+        "canucksarmy_excerpt_sha256": "765bf6bc92e4808f044a9c3212f18ece92830769c3e199099755e1c20189ab56",
+        "nhl_recap_claim": "blocker_side",
+        "nhl_recap_excerpt": "his wrist shot from the slot beat Askarov over the blocker.",
+        "nhl_recap_excerpt_sha256": "1c4d40f8a986c2dd2939d37cbad2da4daa4679396855b623d7633d4549431a1b",
+        "adjudication": "open_source_conflict"
+      }
+    },
+    {
+      "event_id": "nhl:game:2026020299:event:562",
+      "scorer": "nhl:player:8481540",
+      "goalie": "nhl:player:8480280",
+      "field": "goalieTarget",
+      "status": "source_conflict",
+      "source_variants": {
+        "blocker_side": [
+          "https://www.nhl.com/video/mtl-bos-caufield-scores-goal-against-jeremy-swayman-6408315068112",
+          "https://www.reuters.com/sports/nhl/canadiens-jump-bruins-early-extend-point-streak-12--flm-2026-11-13/"
+        ],
+        "glove_side": [
+          "https://www.nhl.com/bruins/news/montreal-canadiens-boston-bruins-game-recap-november-12-2026-x2067"
+        ]
+      },
+      "note": "The exact event-linked replay review and Reuters describe blocker side; the NHL.com Bruins recap says the shot went past Swayman's glove. Preserve both claims and do not force a winner.",
+      "review": {
+        "visual_replay_claim": "blocker_side",
+        "visual_replay_source": "https://www.nhl.com/video/mtl-bos-caufield-scores-goal-against-jeremy-swayman-6408315068112",
+        "independent_source_claim": "blocker_side",
+        "independent_source": "https://www.reuters.com/sports/nhl/canadiens-jump-bruins-early-extend-point-streak-12--flm-2026-11-13/",
+        "reuters_excerpt": "ripping a shot high to Swayman's blocker side.",
+        "reuters_excerpt_sha256": "6bc37b88c8bc1b5c92a5cb1df272a565b42ee3a2fa8128a830af97b564e34d95",
+        "nhl_recap_claim": "glove_side",
+        "nhl_recap_excerpt": "fired a wrist shot past Swayman's glove.",
+        "nhl_recap_excerpt_sha256": "0226c91f2df777a41deaae8969adc838cfd3e14c2fbd18a681b9bfed830898ed",
+        "adjudication": "open_source_conflict"
+      }
+    }
+  ]
+}
