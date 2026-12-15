@@ -285,7 +285,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
                         clip = official.get("clip_annotations", {}).get(
                             tuple(str(official_row.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId")))
                         if clip and clip_id(official_row.get("clip")) and clip_id(clip.get("source")) == clip_id(official_row["clip"]):
-                            enrich_recap(event, {tuple(str(official_row[k]) for k in ("gameId", "eventId", "shooterId", "goalieId")): clip})
+                            enrich_recap(event, {tuple(str(official_row.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId")): clip})
                         # A merged annotation can replace the generic source.
                         # Keep using the exact joined PBP record for verification.
                         enrich_snapshot_review(
