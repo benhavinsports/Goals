@@ -196,7 +196,7 @@ def collect(season, today=None, fetch=get):
             rows.extend(events)
             for pid, p in identities.items():
                 players.setdefault(pid,p)
-    missing = sorted(({row["shooterId"] for row in rows} | {pid for pid, p in players.items() if p.get("positionCode") is not None}) - hands.keys())
+    missing = sorted(({row["shooterId"] for row in rows} | {row["goalieId"] for row in rows if row["goalieId"]} | set(players)) - hands.keys())
     def recover_hand(pid):
         path = f"/player/{pid}/landing"
         try:
