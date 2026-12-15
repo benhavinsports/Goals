@@ -16,7 +16,7 @@ class GoalCaptionReviewQueueTest(unittest.TestCase):
 
     def test_empty_net_review_queue_has_only_applicable_shooter_fields(self):
         caption = (self.goal["clip"].replace("https://nhl.com/", "https://www.nhl.com/", 1),
-                   "Test Scorer fires a wrist shot from the high slot into the empty net.")
+                   "Test Scorer drives down the middle and fires a wrist shot from the high slot into the empty net.")
         row = annotation(self.goal, *caption)
         record = review_record(self.goal, caption, row)
         self.assertIsNone(record)
