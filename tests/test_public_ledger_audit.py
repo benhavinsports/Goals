@@ -3,6 +3,7 @@ import json
 import unittest
 from scripts.audit_public_ledger import audit
 from nhl_true_blender_engine.player_ledger import archived_identity_receipts, edge_recovery_status
+from nhl_true_blender_engine.player_ledger_conflicts import attach as attach_field_reviews, index as index_field_reviews
 
 
 class PublicLedgerAuditTest(unittest.TestCase):
@@ -34,11 +35,50 @@ class PublicLedgerAuditTest(unittest.TestCase):
         errors = {x["problem"] for x in audit(d)["failures"]}
         self.assertTrue({"annotation_mirror", "event_owner_or_duplicate", "official_goalie_mirror_mismatch"} <= errors)
 
-    def test_disputes_remain_explicit(self):
-        conflict = {"results": [{"event_id": "nhl:game:2026020045:event:112", "field": "finishingAction", "status": "source_conflict"}]}
-        a = audit(self.fixture(), conflict)
+    def test_disputes_remain_explicit_and_are_attached_to_both_player_mirrors(self):
+        row = {
+            "event_id": "nhl:game:2026020045:event:112",
+            "scorer": "nhl:player:700", "goalie": "nhl:player:801",
+            "field": "finishingAction", "status": "source_conflict",
+            "source_variants": {
+                "snap": ["https://www.nhl.com/video/example-6400000000001"],
+                "wrist": ["https://www.nhl.com/news/example-recap"],
+            },
+            "note": "The event-linked clip and dated recap use different release labels.",
+            "review": {},
+        }
+        conflict = {
+            "coverage": {"disputes_reviewed": 1, "disputes_remaining": 1},
+            "results": [row],
+        }
+        d = self.fixture()
+        review_index, _ = index_field_reviews(conflict)
+        for group in ("skaters", "goalies"):
+            for card in d[group].values():
+                for view in ("official_goal_events", "joined_goal_events"):
+                    attach_field_reviews(card[view][0], review_index)
+        a = audit(d, conflict)
         self.assertEqual(a["event_field_states"]["finishingAction"], {"conflicting": 1})
         self.assertEqual(a["open_conflict_fields_in_frozen_review"], 1)
+        self.assertEqual(a["field_review_summary"]["open"], 1)
+        self.assertEqual(a["event_rows"][0]["field_conflicts"][0]["field"], "finishingAction")
+        self.assertEqual(a["event_rows"][0]["field_reviews"][0]["source_variants"], row["source_variants"])
+        self.assertEqual(a["technical_integrity"], "pass")
+
+    def test_conflict_review_for_wrong_scorer_id_fails_exact_event_identity_audit(self):
+        conflict = {
+            "coverage": {"disputes_reviewed": 1, "disputes_remaining": 1},
+            "results": [{
+                "event_id": "nhl:game:2026020045:event:112",
+                "scorer": "nhl:player:999", "goalie": "nhl:player:801",
+                "field": "finishingAction", "status": "source_conflict",
+                "source_variants": {"snap": ["https://www.nhl.com/video/example-6400000000001"]},
+                "note": "Wrong scorer ID must not attach.", "review": {},
+            }],
+        }
+        result = audit(self.fixture(), conflict)
+        self.assertIn("field_review_official_event_identity_mismatch", {x["problem"] for x in result["failures"]})
+        self.assertEqual(result["technical_integrity"], "fail")
 
     def test_dated_roster_deployment_and_goalie_start_are_source_backed(self):
         d = self.fixture()
