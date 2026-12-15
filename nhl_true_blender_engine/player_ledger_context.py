@@ -89,6 +89,8 @@ def build_context(snapshots):
                 pid = str(game.get(f"{side}_goalie") or "")
                 if not pid.isdecimal():
                     continue
+                goalie_status = game.get(f"{side}_goalie_status")
+                goalie_confirmed = str(goalie_status or "").upper() == "CONFIRMED"
                 row = {
                     "game_id": game_id,
                     "date": game.get("date") or snapshot.get("date"),
@@ -96,9 +98,11 @@ def build_context(snapshots):
                     "team": game.get(f"{side}_team"),
                     "opponent": game.get(f"{other}_team"),
                     "home_away": side,
-                    "goalie_status": game.get(f"{side}_goalie_status"),
-                    "mode": game.get("mode"),
-                    "confirmed": game.get("confirmed"),
+                    "goalie_status": goalie_status,
+                    "mode": "confirmed" if goalie_confirmed else game.get("mode"),
+                    "confirmed": goalie_confirmed,
+                    "game_mode": game.get("mode"),
+                    "game_confirmed": game.get("confirmed"),
                     "start_utc": game.get("start_utc"),
                     "source": game.get("source"),
                     "lineup_source": game.get("lineup_source"),
