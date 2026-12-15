@@ -1,0 +1,906 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-15T01:36:00Z",
+  "source_register": "data/ledger-dec14-conflict-register.json",
+  "source_register_sha256": "frozen source register fetched from main; original input hashes retained in additional_validation",
+  "frozen_counts": {
+    "current_total": 10115,
+    "disputes_remaining": 21,
+    "disputes_reviewed": 24,
+    "previous_total": 10118,
+    "statuses": {
+      "compatible_claims": 1,
+      "partially_resolved": 3,
+      "source_backed": 2,
+      "source_conflict": 16,
+      "zone_boundary_unresolved": 2
+    }
+  },
+  "remaining_open_count": 21,
+  "rows": [
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/car-mtl-suzuki-scores-goal-against-brandon-bussi-6406383268112",
+        "sha256": "e764c96c59e9931c810979f5dd6fc1d390a8e3bf6c2f1daf80835700c5e4bb64"
+      },
+      "caption_sha256": "06752a965a3d80ad641dfa21fefda6ccf541a8b8a9c66156dbc6b9060d2e4546",
+      "clip_page_sha256": "26293635692074896e2e16c842efb4bc20311c7d875c7d759612ce3d132085ca",
+      "clip_url": "https://www.nhl.com/video/car-mtl-suzuki-scores-goal-against-brandon-bussi-6406383268112",
+      "event_id": "nhl:game:2026020045:event:112",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-10-06",
+      "gamecenter_sha256": "c823ed1a936fe6d2dcbc54eb794b8d41545989b8438d05328c83ad1f6b410556",
+      "goalie": "nhl:player:8483548",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:d018cf2091573ac2ed37783b7c1b02c192bfc463855440e2ebb3ea3f90f50da7",
+      "official_release": "snap",
+      "period": 1,
+      "period_time": "04:27",
+      "recap_sha256": "204204d106757c917e3bd9484398e016620eb8339f27649e54287b04da9f2fb9",
+      "recap_url": "https://www.nhl.com/news/carolina-hurricanes-montreal-canadiens-game-recap-october-6-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8480018",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/news/carolina-hurricanes-montreal-canadiens-game-recap-october-6-2026"
+        ],
+        "wrist": [
+          "https://www.nhl.com/video/car-mtl-suzuki-scores-goal-against-brandon-bussi-6406383268112"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": true,
+        "assessment": "Recap wording explicitly says wrist shot; the word 'snapped' is a verb, not the compound shot-type label 'snap shot'. Official PBP remains snap. Clip title is not frame-level evidence. Keep both claims; source semantics corrected, conflict open.",
+        "recap_claim": "wrist",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/vgk-sea-hertl-scores-ppg-against-joey-daccord-6406393035112",
+        "sha256": "b317a7738f6eb3e8032f336602a9114fd28f7e4ccad588146741f3ee55ddc025"
+      },
+      "caption_sha256": "a1bcda20e99ce8775ed953136efdc332f7af5ae34f462ffb39235f3aa07d3a52",
+      "clip_page_sha256": "703253c48a4c6d4f9cd112bd7f5769c25cc157d6dc83e4744d5b05bed09664b4",
+      "clip_url": "https://www.nhl.com/video/vgk-sea-hertl-scores-ppg-against-joey-daccord-6406393035112",
+      "event_id": "nhl:game:2026020051:event:155",
+      "field": "goalieTarget",
+      "findings": {},
+      "game_date": "2026-10-06",
+      "gamecenter_sha256": "b0040497227d38c45128aabf28ddacc9907f5c0536e62b8bf7c17e10802d9d0f",
+      "goalie": "nhl:player:8478916",
+      "note": "Caption says five-hole and recap glove side. Goalie pad, defender and scorer obscure the puck at the line in these replay angles.",
+      "official_evidence_id": "sha256:7fc9e28e0bca28fa0da7fa236500c54341fe3edaf205cb499d6bd2c7a681c6b6",
+      "official_release": "wrist",
+      "period": 1,
+      "period_time": "15:58",
+      "recap_sha256": "10cad9b9778b8093d08c7bc5254d7551b53905b226b1d50985a4620581fe8402",
+      "recap_url": "https://www.nhl.com/news/vegas-golden-knights-seattle-kraken-game-recap-october-6-2026",
+      "replay_range_seconds": [
+        26,
+        43
+      ],
+      "replay_sha256": "001c5c5f4e101127db388cfcea2563b14f799abe5a2763ee770b4f3c9dfa72ad",
+      "scorer": "nhl:player:8476881",
+      "source_variants": {
+        "five_hole": [
+          "https://www.nhl.com/video/vgk-sea-hertl-scores-ppg-against-joey-daccord-6406393035112"
+        ],
+        "glove_side": [
+          "https://www.nhl.com/news/vegas-golden-knights-seattle-kraken-game-recap-october-6-2026"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": true,
+        "assessment": "Recap says under glove; caption says five-hole. Replay angles obscure puck at line; exact crossing point cannot be distinguished. Keep conflict open.",
+        "clip_visual_inspected": true
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/tor-col-nylander-scores-goal-against-mackenzie-blackwood-6406624179112",
+        "sha256": "2d120939c9aafccf96a23c6d0b33bcf6a8f60014fe6766f694e83a2686b839c6"
+      },
+      "caption_sha256": "442325218d5e86e04f4fa4e8a39a741a7874dbe6d1d76982944438f0252c74f6",
+      "clip_page_sha256": "5a786b0de692888edff76ed260b99aeda5d28427a6a88882e1030b04f77e10d1",
+      "clip_url": "https://www.nhl.com/video/tor-col-nylander-scores-goal-against-mackenzie-blackwood-6406624179112",
+      "event_id": "nhl:game:2026020080:event:710",
+      "field": "edgeArea",
+      "findings": {},
+      "game_date": "2026-10-10",
+      "gamecenter_sha256": "3beab9260e202aa34f841359bacbca50b75d536b4352a319c8547786f55801cd",
+      "goalie": "nhl:player:8478406",
+      "note": "Credit and second goal verified. Replay puts release just above the inside hash/rim of the circle; no common exact zone-boundary evidence to adjudicate the caption versus recap.",
+      "official_evidence_id": "sha256:090615e4e50df04d9f5243f6c9f937612208682ef26af9e940a77fd61371326b",
+      "official_release": "wrist",
+      "period": 2,
+      "period_time": "16:47",
+      "recap_sha256": "bc315db6f05e5e6c22f26ba7f6205fe15d4185a8ca6af6546577ba1c5e241288",
+      "recap_url": "https://www.nhl.com/news/toronto-maple-leafs-colorado-avalanche-game-recap-october-10-2026",
+      "replay_range_seconds": [
+        22,
+        24
+      ],
+      "replay_sha256": "60ac6211e4a5454043556a12de89d70c0931310f3b1d05af305cfe4e1c23141f",
+      "scorer": "nhl:player:8477939",
+      "source_variants": {
+        "high_slot": [
+          "https://www.nhl.com/video/tor-col-nylander-scores-goal-against-mackenzie-blackwood-6406624179112"
+        ],
+        "r_circle": [
+          "https://www.nhl.com/news/toronto-maple-leafs-colorado-avalanche-game-recap-october-10-2026"
+        ]
+      },
+      "status": "zone_boundary_unresolved",
+      "phase3_closeout_review": {
+        "reviewed": true,
+        "assessment": "Recap places release above right inside hash; clip describes high slot. Exact platform zone boundary convention is not evidenced. Keep zone_boundary_unresolved.",
+        "clip_visual_inspected": true
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/buf-mtl-zellweger-scores-goal-against-jacob-fowler-6406795082112",
+        "sha256": "85fb72479c7eed2914d6f6499450e14e3dbf4c2b335948a0f3ede67f3c15d0bc"
+      },
+      "caption_sha256": "0a6eee091a25f6c0167c7c6a4d76ebdf763921b8d990359960110ebede2f651a",
+      "clip_page_sha256": "7d654f8b1e26976f10cdfce62bb883b97b5bc7919f9a91d705c054c90410fa04",
+      "clip_url": "https://www.nhl.com/video/buf-mtl-zellweger-scores-goal-against-jacob-fowler-6406795082112",
+      "event_id": "nhl:game:2026020092:event:77",
+      "field": "finishingAction",
+      "findings": {
+        "deflection_owner": "opposing_defender"
+      },
+      "game_date": "2026-10-13",
+      "gamecenter_sha256": "456d333ad7b030cc5ab54b97e87ae568b286773fc892d7573ebc3da2e7e33ac6",
+      "goalie": "nhl:player:8484170",
+      "note": "Exact clip attributes the deflection to a defender after the credited shooter’s release; official snap and recap wrist remain different labels.",
+      "official_evidence_id": "sha256:615d1bea8f32ac09b08a2bfcb4c4dd760a4c3c5816d2e9bd55ce61139c4d5ac7",
+      "official_release": "snap",
+      "period": 1,
+      "period_time": "02:16",
+      "recap_sha256": "ac2adcccf4a365152162c19a8ddc62257cbee75b05a2e0eff95dfb6d8484d710",
+      "recap_url": "https://www.nhl.com/news/buffalo-sabres-montreal-canadiens-game-recap-october-13-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8482803",
+      "source_variants": {
+        "deflection": [
+          "https://www.nhl.com/video/buf-mtl-zellweger-scores-goal-against-jacob-fowler-6406795082112"
+        ],
+        "wrist": [
+          "https://www.nhl.com/news/buffalo-sabres-montreal-canadiens-game-recap-october-13-2026"
+        ]
+      },
+      "status": "partially_resolved",
+      "phase3_closeout_review": {
+        "reviewed": false,
+        "assessment": "Retained from the frozen register. Not independently re-adjudicated in this pass; original claims and evidence receipts remain open.",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/tbl-uta-holmberg-scores-goal-against-karel-vejmelka-6407360886112",
+        "sha256": "63166e3a5dc8630f1bbc7dd018a81b7042c232a6c69505a53866e2d4da196034"
+      },
+      "caption_sha256": "a585560bd1b81553c9f8792c385e3d8c5bb243c41a4804214f5656795be93b7b",
+      "clip_page_sha256": "c1e5e2dd8dd600a9da8ec478cddcf7212eefea2405c4cb584241a731b29d5958",
+      "clip_url": "https://www.nhl.com/video/tbl-uta-holmberg-scores-goal-against-karel-vejmelka-6407360886112",
+      "event_id": "nhl:game:2026020177:event:251",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-10-24",
+      "gamecenter_sha256": "de5791d617f072f47c90e8a759d3d5bd7dcfce6369670e951c319eda33df0ac5",
+      "goalie": "nhl:player:8478872",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:e79d09c3fd033465a7793d1af697efe12a85ae012276b67e515d45adb3241a09",
+      "official_release": "snap",
+      "period": 1,
+      "period_time": "10:06",
+      "recap_sha256": "00546b977885a04b22ef78e9c1a5dad0a03d5b764fad7c60dc3eafd39e646e42",
+      "recap_url": "https://www.nhl.com/news/tampa-bay-lightning-utah-mammoth-game-recap-october-24-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8480995",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/video/tbl-uta-holmberg-scores-goal-against-karel-vejmelka-6407360886112"
+        ],
+        "wrist": [
+          "https://www.nhl.com/news/tampa-bay-lightning-utah-mammoth-game-recap-october-24-2026"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": true,
+        "assessment": "Recap explicitly says wrist shot over Vejmelka's shoulder; official PBP records snap. Genuine same-event release disagreement; preserve both.",
+        "recap_claim": "wrist",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/col-nsh-forsberg-scores-ppg-against-scott-wedgewood-6407398167112",
+        "sha256": "2d53f192545f2e012475a9a0fb08bad16577caf99610f805efdfa1c9c2d87ead"
+      },
+      "caption_sha256": "e111d0338a2a109eb9897b65fb62a39727b5a1ef14f60d64469fb12e01c20dab",
+      "clip_page_sha256": "4d07b59964d2b0d27502a2847de7e103fd8ef850c24f6e37fb87dd89e10bf48a",
+      "clip_url": "https://www.nhl.com/video/col-nsh-forsberg-scores-ppg-against-scott-wedgewood-6407398167112",
+      "event_id": "nhl:game:2026020183:event:98",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-10-25",
+      "gamecenter_sha256": "9887e40cefec42f172e17b7f5099751182cb540c31dea81a4bd0c49e29ae7622",
+      "goalie": "nhl:player:8475809",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:73490c22299bf0423d87e48a8bb9bdb865077aa4a8930cd7220c17740d7a4ee7",
+      "official_release": "snap",
+      "period": 1,
+      "period_time": "04:01",
+      "recap_sha256": "c19d54a119d259da78bfba664551c0fc20c34c5ce8c0fc36fce7329adc03e7b4",
+      "recap_url": "https://www.nhl.com/news/colorado-avalanche-nashville-predators-game-recap-october-25-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8476887",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/news/colorado-avalanche-nashville-predators-game-recap-october-25-2026"
+        ],
+        "wrist": [
+          "https://www.nhl.com/video/col-nsh-forsberg-scores-ppg-against-scott-wedgewood-6407398167112"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": true,
+        "assessment": "Recap explicitly says snap shot from high slot and Gamecenter labels Snap. Clip title alone does not establish wrist. Actual clip frame needs visual review; keep wrist as unverified clip-label claim and leave conflict open.",
+        "recap_claim": "snap",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/njd-dal-hughes-scores-goal-against-casey-desmith-6407508391112",
+        "sha256": "027aed8c4a16cfa138fe131c2c591e14cdaa65e3cf61944d324ab913df8f2d96"
+      },
+      "caption_sha256": "9e2c30cb29a7efee45ebd4426bf96d556bd9a878512115eea1488bd48fdc0f22",
+      "clip_page_sha256": "d8230da49af80b842e87b446f5304937df16f94dc56f6c46bf829c350215f661",
+      "clip_url": "https://www.nhl.com/video/njd-dal-hughes-scores-goal-against-casey-desmith-6407508391112",
+      "event_id": "nhl:game:2026020193:event:954",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-10-27",
+      "gamecenter_sha256": "0058f0519f1043366f7704e194d0d415e3d09f0d18bf2760fe66a276ff09f503",
+      "goalie": "nhl:player:8479193",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:e0fb9d860758d032e27da5c62a3a25b49d75a47959fa18e1889fa69492c36ec3",
+      "official_release": "snap",
+      "period": 3,
+      "period_time": "13:15",
+      "recap_sha256": "a75d1e55454550a68fd2b3b8929235ee18aa9e4a4b0bc76bcaf463048165e6e9",
+      "recap_url": "https://www.nhl.com/news/new-jersey-devils-dallas-stars-game-recap-october-27-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8481559",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/news/new-jersey-devils-dallas-stars-game-recap-october-27-2026"
+        ],
+        "wrist": [
+          "https://www.nhl.com/video/njd-dal-hughes-scores-goal-against-casey-desmith-6407508391112"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": true,
+        "assessment": "Recap sentence confirms glove-side goal but does not state release type. Recap was incorrectly attributed to snap. Keep official feed snap and clip-label wrist claims; recap only corroborates event identity/clock.",
+        "recap_claim": null,
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/wpg-fla-lundell-scores-goal-against-nicolas-daws-6407686488112",
+        "sha256": "d2296aa61f00435331d6318fc6e14ab9c2b318ce7a59e3d28b16b285675875be"
+      },
+      "caption_sha256": "c4fdddbfa0b1f9cba5eab4d230d3c9a24e5687f7928321a632530d2b42ed6e6d",
+      "clip_page_sha256": "9880d2752cd3ccff7ea7dc38d0dd448d53b18b0b53bb2ec791894fe3c18f76d3",
+      "clip_url": "https://www.nhl.com/video/wpg-fla-lundell-scores-goal-against-nicolas-daws-6407686488112",
+      "event_id": "nhl:game:2026020215:event:470",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-10-30",
+      "gamecenter_sha256": "7d6e88b86678f180b422712c5a8ce30024d169a1aa2666c10ff110aede7c5341",
+      "goalie": "nhl:player:8482076",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:d59eb41973ab7fea5c31035389c0493ee7a7d06dbb1739dd2bbc0d4b461844e5",
+      "official_release": "snap",
+      "period": 2,
+      "period_time": "02:38",
+      "recap_sha256": "3cd73a8145f9a46768b7faf92bdaaf1d5fc580d72d65aca65874d32e0e32aa6e",
+      "recap_url": "https://www.nhl.com/news/winnipeg-jets-florida-panthers-game-recap-october-30-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8482113",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/video/wpg-fla-lundell-scores-goal-against-nicolas-daws-6407686488112"
+        ],
+        "wrist": [
+          "https://www.nhl.com/news/winnipeg-jets-florida-panthers-game-recap-october-30-2026"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": true,
+        "assessment": "Recap explicitly says wrist shot from top of left circle; official PBP records Snap. Genuine same-event release disagreement; preserve both.",
+        "recap_claim": "wrist",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/ott-sjs-cozens-scores-goal-against-alex-nedeljkovic-6407723440112",
+        "sha256": "167d9115831196d926a8ac7623c62022e24a252b351b1385fb83bbfedd2a8f74"
+      },
+      "caption_sha256": "bfe9fd32919c5248cfb57682af7e878574786e1209e7ab5fa93632508f3cbc99",
+      "clip_page_sha256": "b83d9944112f3b113b8026b0acdd288c8964cf9f9fc15d19b6b4753528cbedd9",
+      "clip_url": "https://www.nhl.com/video/ott-sjs-cozens-scores-goal-against-alex-nedeljkovic-6407723440112",
+      "event_id": "nhl:game:2026020222:event:290",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-10-31",
+      "gamecenter_sha256": "e97defe95acb333dbdd16e48c6296c4b8f468f2d9c8e435114ddc74818f97db0",
+      "goalie": "nhl:player:8477968",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:ba986c3cb206046c4b06dd389bd7656f62e5c5891ef6ddfe93586b4e8b88c26d",
+      "official_release": "wrist",
+      "period": 1,
+      "period_time": "13:25",
+      "recap_sha256": "16bfc0113ed3367a8cdd1f640545be0de392f98fd73e02e36a2fc2daa82c1520",
+      "recap_url": "https://www.nhl.com/news/ottawa-senators-san-jose-sharks-game-recap-october-31-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8481528",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/news/ottawa-senators-san-jose-sharks-game-recap-october-31-2026"
+        ],
+        "wrist": [
+          "https://www.nhl.com/video/ott-sjs-cozens-scores-goal-against-alex-nedeljkovic-6407723440112"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": true,
+        "assessment": "Recap says snap shot; localized Gamecenter says wrist. Clip title not visual evidence. Preserve three receipts and leave conflict open.",
+        "recap_claim": "snap",
+        "gamecenter_claim": "wrist",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/wpg-mtl-barron-scores-goal-against-jacob-fowler-6407879707112",
+        "sha256": "f2343ad1d96948adb57568f4d87243c49bb061c439113d83d16595253ecca24f"
+      },
+      "caption_sha256": "eb3a55ecab48f8f9c32e5083f6f0745d685482d62ae0cc1d3b8e95e6eed82f2e",
+      "clip_page_sha256": "4ec1837f818f8fe883319450ba99ec1a25ed3b12c906a2bbf2bd34bede403227",
+      "clip_url": "https://www.nhl.com/video/wpg-mtl-barron-scores-goal-against-jacob-fowler-6407879707112",
+      "event_id": "nhl:game:2026020237:event:1030",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-11-03",
+      "gamecenter_sha256": "eecb2d62e1c90bc7d3da692af3552d4f2fc52337d203dccd76e8004e434eecf8",
+      "goalie": "nhl:player:8484170",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:d450a5c3737e1b5eb430b2527162383003c90631d2881dfc839247b71ae065ca",
+      "official_release": "snap",
+      "period": 3,
+      "period_time": "18:03",
+      "recap_sha256": "320b685818cc98e0b380996bdcae876304fef0517db068eeefd5899e6337795f",
+      "recap_url": "https://www.nhl.com/news/winnipeg-jets-montreal-canadiens-game-recap-november-3-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8480289",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/news/winnipeg-jets-montreal-canadiens-game-recap-november-3-2026"
+        ],
+        "wrist": [
+          "https://www.nhl.com/video/wpg-mtl-barron-scores-goal-against-jacob-fowler-6407879707112"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": true,
+        "assessment": "Recap describes right-circle shot off crossbar but does not name release type. Localized Gamecenter says slap; official PBP snap; clip title not visual proof. Remove recap from release-type attribution; preserve conflict.",
+        "recap_claim": null,
+        "gamecenter_claim": "slap",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/ana-van-gauthier-scores-ppg-against-kevin-lankinen-6407882327112",
+        "sha256": "11a93236cd98920fb8665eec5ecb31fa48ce0ed769c67e107a520def64c583a4"
+      },
+      "caption_sha256": "f588fec7207c0e01a0ea8233697ff68b79c60120b3ed93ec5e1bb858e9eb752e",
+      "clip_page_sha256": "597e7100ec6b9b43343d68dc70385fb69e1a08f53a4dbda21143054eb85d0bdd",
+      "clip_url": "https://www.nhl.com/video/ana-van-gauthier-scores-ppg-against-kevin-lankinen-6407882327112",
+      "event_id": "nhl:game:2026020246:event:804",
+      "field": "finishingAction",
+      "findings": {
+        "timing": "one_timer"
+      },
+      "game_date": "2026-11-03",
+      "gamecenter_sha256": "4e5bff758b03956c856762c97977d13d433cdbfdeb3affe1f81c83239518e175",
+      "goalie": "nhl:player:8480947",
+      "note": "Exact 18:25 recap documents the one-timer, which describes reception timing; release is captioned slap versus official snap. No reason to equate timing with release type.",
+      "official_evidence_id": "sha256:e6c2533fb687abe74baaf59f95e1edf37822d0ed416ff6deb87d437a7fbc1806",
+      "official_release": "snap",
+      "period": 2,
+      "period_time": "18:25",
+      "recap_sha256": "1765c40e4b32115e0fca24a9be43b624e03a7fc56ede22028a891c7cc9d8a951",
+      "recap_url": "https://www.nhl.com/news/anaheim-ducks-vancouver-canucks-game-recap-november-3-2026",
+      "replay_range_seconds": [
+        26,
+        37
+      ],
+      "replay_sha256": "c20924482cbe80dd72ca0054517764bcbf9a63c045c6f71f16cef880fda35b21",
+      "scorer": "nhl:player:8483445",
+      "source_variants": {
+        "one_timer": [
+          "https://www.nhl.com/news/anaheim-ducks-vancouver-canucks-game-recap-november-3-2026"
+        ],
+        "slap": [
+          "https://www.nhl.com/video/ana-van-gauthier-scores-ppg-against-kevin-lankinen-6407882327112"
+        ]
+      },
+      "status": "partially_resolved",
+      "phase3_closeout_review": {
+        "reviewed": false,
+        "assessment": "Retained from the frozen register. Not independently re-adjudicated in this pass; original claims and evidence receipts remain open.",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/vgk-det-bowman-scores-goal-against-daniil-tarasov-6407995614112",
+        "sha256": "bd68106cb95f55ce4baa3e7f8753e3fae4b0345ac1c28d4b675514ea80fdb86f"
+      },
+      "caption_sha256": "bcaf99265fba63aa92ea2193f4c50ef7a1cef671ba2c185a8cc098e936751e3b",
+      "clip_page_sha256": "c297c874a8b107f918009e82d0a7b3e15cb4f76d01638493d0d9c651130b3fb8",
+      "clip_url": "https://www.nhl.com/video/vgk-det-bowman-scores-goal-against-daniil-tarasov-6407995614112",
+      "event_id": "nhl:game:2026020252:event:879",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-11-05",
+      "gamecenter_sha256": "3e2bf6781e103e2bd4fafcb7ad8e875e941f0ecdc91ea54eab957b9fd1ee98a0",
+      "goalie": "nhl:player:8480193",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:e9b4df80c5d2eda009b9a816e54c2fdf7d0989aa159838b43cbd2fd3f75ecafb",
+      "official_release": "snap",
+      "period": 3,
+      "period_time": "04:20",
+      "recap_sha256": "660f5d12560e3af95c17fbb71608a937e76d7dc199c53bfbe7f18cc7f54c3b63",
+      "recap_url": "https://www.nhl.com/news/vegas-golden-knights-detroit-red-wings-game-recap-november-5-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8483890",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/news/vegas-golden-knights-detroit-red-wings-game-recap-november-5-2026"
+        ],
+        "wrist": [
+          "https://www.nhl.com/video/vgk-det-bowman-scores-goal-against-daniil-tarasov-6407995614112"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": false,
+        "assessment": "Retained from the frozen register. Not independently re-adjudicated in this pass; original claims and evidence receipts remain open.",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/edm-fla-podkolzin-scores-ppg-against-jacob-markstrom-6408524097112",
+        "sha256": "2dd2e95843aa7639ae8698075fdf28526d81ebccd63c085722e87b3967a35bb4"
+      },
+      "caption_sha256": "96f8f4e010ad10e6e9da9ce7064b2d5ed6b2339b4f107db4d092000ffced0955",
+      "clip_page_sha256": "e75962aa76d6637e7f496592624287e2b8f1c9e4d9d3d23a7581417b12a858e7",
+      "clip_url": "https://www.nhl.com/video/edm-fla-podkolzin-scores-ppg-against-jacob-markstrom-6408524097112",
+      "event_id": "nhl:game:2026020335:event:703",
+      "field": "finishingAction",
+      "findings": {
+        "timing": "one_timer"
+      },
+      "game_date": "2026-11-17",
+      "gamecenter_sha256": "a06d3a9f5da8abb12fe009026aac2b2582bb2d061f799a3238da8fedbe8acef2",
+      "goalie": "nhl:player:8474593",
+      "note": "Exact 14:23 recap records one-timer timing independently of shot classification. Clip labels the finishing release wrist; official feed labels it snap.",
+      "official_evidence_id": "sha256:931386405e11ef2acfea97f35e9dc41ce22d35ae98f4dee161384c066d4f48ce",
+      "official_release": "snap",
+      "period": 2,
+      "period_time": "14:23",
+      "recap_sha256": "efc6330c4b2a8bc0737d5dd44d0e291fa4782479aad7350c3c9560ff065159c0",
+      "recap_url": "https://www.nhl.com/news/edmonton-oilers-florida-panthers-game-recap-november-17-2026",
+      "replay_range_seconds": [
+        35,
+        46
+      ],
+      "replay_sha256": "4fc0398c413d0f65624448f13f35c466d9cd04fc54cc02de9990a9b6c51f39e1",
+      "scorer": "nhl:player:8481617",
+      "source_variants": {
+        "one_timer": [
+          "https://www.nhl.com/news/edmonton-oilers-florida-panthers-game-recap-november-17-2026"
+        ],
+        "wrist": [
+          "https://www.nhl.com/video/edm-fla-podkolzin-scores-ppg-against-jacob-markstrom-6408524097112"
+        ]
+      },
+      "status": "partially_resolved",
+      "phase3_closeout_review": {
+        "reviewed": false,
+        "assessment": "Retained from the frozen register. Not independently re-adjudicated in this pass; original claims and evidence receipts remain open.",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/edm-car-michaels-scores-goal-against-pyotr-kochetkov-6408707658112",
+        "sha256": "b55ba74e130fb3dc1b530b241fb0283cbbde9b2355a893909fa7d7ebe1fe02d9"
+      },
+      "caption_sha256": "b647454c7a5d89fc25f7ccd645c4b243aa1e8a7fb6d9f0e481d98fef9e406290",
+      "clip_page_sha256": "87161cf35224b2c33f0aae8d302e08262df4ea333063e2340c0d1b40a4f35ad3",
+      "clip_url": "https://www.nhl.com/video/edm-car-michaels-scores-goal-against-pyotr-kochetkov-6408707658112",
+      "event_id": "nhl:game:2026020359:event:244",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-11-21",
+      "gamecenter_sha256": "35c0634760ffc95fb438c9c412d6da0a3173b30f6c09ce589611749a8adfd9f8",
+      "goalie": "nhl:player:8481611",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:97387c2f97be53fca3b848fa9cd079e727b269346e8b66a8e6052a1073dcec5b",
+      "official_release": "snap",
+      "period": 1,
+      "period_time": "10:38",
+      "recap_sha256": "ba20fd2503c6cf619d8bcc0c6746d32d7fbbbc7e5b92b20e5f2c668393ea6abf",
+      "recap_url": "https://www.nhl.com/news/edmonton-oilers-carolina-hurricanes-game-recap-november-21-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8486161",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/video/edm-car-michaels-scores-goal-against-pyotr-kochetkov-6408707658112"
+        ],
+        "wrist": [
+          "https://www.nhl.com/news/edmonton-oilers-carolina-hurricanes-game-recap-november-21-2026"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": false,
+        "assessment": "Retained from the frozen register. Not independently re-adjudicated in this pass; original claims and evidence receipts remain open.",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/edm-car-svechnikov-scores-ppg-against-devon-levi-6408708964112",
+        "sha256": "6aa8a50e06eeb841ab9efed22a07d3cc2fd6bc2c994321ec2578153fcf643510"
+      },
+      "caption_sha256": "9b77774cc248361a5a62cfea8093360f9292aec54cdcd2ba21415b24a6e20b9c",
+      "clip_page_sha256": "48bb0572d99c4b10131792ab2bc04df18238e13f4f6d356b2c5358e3d3065b77",
+      "clip_url": "https://www.nhl.com/video/edm-car-svechnikov-scores-ppg-against-devon-levi-6408708964112",
+      "event_id": "nhl:game:2026020359:event:721",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-11-21",
+      "gamecenter_sha256": "35c0634760ffc95fb438c9c412d6da0a3173b30f6c09ce589611749a8adfd9f8",
+      "goalie": "nhl:player:8482221",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:e9d60b973c232f7a74c2669afa8aa0c9a5dbeccffad98caf6476461eddd46af7",
+      "official_release": "snap",
+      "period": 2,
+      "period_time": "12:34",
+      "recap_sha256": "ba20fd2503c6cf619d8bcc0c6746d32d7fbbbc7e5b92b20e5f2c668393ea6abf",
+      "recap_url": "https://www.nhl.com/news/edmonton-oilers-carolina-hurricanes-game-recap-november-21-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8480830",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/video/edm-car-svechnikov-scores-ppg-against-devon-levi-6408708964112"
+        ],
+        "wrist": [
+          "https://www.nhl.com/news/edmonton-oilers-carolina-hurricanes-game-recap-november-21-2026"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": false,
+        "assessment": "Retained from the frozen register. Not independently re-adjudicated in this pass; original claims and evidence receipts remain open.",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/wpg-uta-keller-scores-goal-against-stuart-skinner-6409188461112",
+        "sha256": "595c465d95de88c2aeb2374a484308d19f5f50cc1b126601741c7603b9caf3cc"
+      },
+      "caption_sha256": "8ed17e29c247526481181ace2ac5a96347e0a2e8d914face3d7846efb0fbe273",
+      "clip_page_sha256": "d69e4482036c805917eee6027ba472c5020f17c2adffec71179087c2acb8c67c",
+      "clip_url": "https://www.nhl.com/video/wpg-uta-keller-scores-goal-against-stuart-skinner-6409188461112",
+      "event_id": "nhl:game:2026020447:event:230",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-12-02",
+      "gamecenter_sha256": "b4fcac3278c2a272b22117c34c5810630ad93d2fbd1a9f487345a75b67c6eb91",
+      "goalie": "nhl:player:8479973",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:b9ec678390eeaf66c87b0a02ff884e28dcb296b2774e58c357911bdb5b1357a5",
+      "official_release": "snap",
+      "period": 1,
+      "period_time": "09:49",
+      "recap_sha256": "6d4ff92a70792a9dba9366c6446e3d49b721325787598fa69b5116cd3c33e72d",
+      "recap_url": "https://www.nhl.com/news/winnipeg-jets-utah-mammoth-game-recap-december-2-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8479343",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/video/wpg-uta-keller-scores-goal-against-stuart-skinner-6409188461112"
+        ],
+        "wrist": [
+          "https://www.nhl.com/news/winnipeg-jets-utah-mammoth-game-recap-december-2-2026"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": false,
+        "assessment": "Retained from the frozen register. Not independently re-adjudicated in this pass; original claims and evidence receipts remain open.",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/njd-ott-gritsyuk-scores-goal-against-linus-ullmark-6409242491112",
+        "sha256": "e4e49c34a264aa25620208506666706684bfa15f2082295eb21999aa76a3b76b"
+      },
+      "caption_sha256": "be78f64625e3fbefa4fa83f8b3f13a8f04c613c958f8d641ddc4e42ff70aaa28",
+      "clip_page_sha256": "0cc4981d1467229d59580d038cbc7d781a07af8dd78486b890bae1b6dea28acd",
+      "clip_url": "https://www.nhl.com/video/njd-ott-gritsyuk-scores-goal-against-linus-ullmark-6409242491112",
+      "event_id": "nhl:game:2026020449:event:537",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-12-03",
+      "gamecenter_sha256": "e3e6d0ed517da4076172f0dff8e08b269fdbb0b0440b8491639ea35163dcb5f2",
+      "goalie": "nhl:player:8476999",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:d6575c5393cf63ec7c7b1204d996f687e263943715f0288146116ba5f1ca5ae7",
+      "official_release": "snap",
+      "period": 2,
+      "period_time": "04:46",
+      "recap_sha256": "3e6cab803851e88100363ffc5262f56eb1ed75acb7b66537652395ad5aafe1b8",
+      "recap_url": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8481721",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026"
+        ],
+        "wrist": [
+          "https://www.nhl.com/video/njd-ott-gritsyuk-scores-goal-against-linus-ullmark-6409242491112"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": false,
+        "assessment": "Retained from the frozen register. Not independently re-adjudicated in this pass; original claims and evidence receipts remain open.",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/tbl-ott-kleven-scores-goal-against-andrei-vasilevskiy-6409330611112",
+        "sha256": "4be0d0b17a756c203544bf33c74dc871f3b563cf426b6c17a057e410c7ec469f"
+      },
+      "caption_sha256": "a1dac5ebc1a66cf190f358ce3a8431fdba90b5ac82325b2b11f9360b55164c70",
+      "clip_page_sha256": "bc6dd5933669bf851531a82dcc451eef744341b5fd091395a0691afa848edaee",
+      "clip_url": "https://www.nhl.com/video/tbl-ott-kleven-scores-goal-against-andrei-vasilevskiy-6409330611112",
+      "event_id": "nhl:game:2026020469:event:408",
+      "field": "edgeArea",
+      "findings": {},
+      "game_date": "2026-12-05",
+      "gamecenter_sha256": "5832132bfc8553a8fdcd041522da94bfb86256dc099cca8fa5061dd846f8495f",
+      "goalie": "nhl:player:8476883",
+      "note": "Different exact-clip labels for the shot near the top/inside edge of the left circle. Camera angle and lack of a published zone coordinate boundary leave both claims visible.",
+      "official_evidence_id": "sha256:4c9706896ee13873baee6e47c77ef8b62ef98c9c1c3bd9581d76726603243992",
+      "official_release": "wrist",
+      "period": 1,
+      "period_time": "17:28",
+      "recap_sha256": null,
+      "recap_url": "https://www.nhl.com/news/tampa-bay-lightning-ottawa-senators-game-recap-december-5-2026",
+      "replay_range_seconds": [
+        51,
+        54
+      ],
+      "replay_sha256": "89dd69727a4d4de31631280249ff5c86db378553597196721774bab2f7331de4",
+      "scorer": "nhl:player:8482095",
+      "source_variants": {
+        "high_slot": [
+          "https://www.nhl.com/video/tbl-ott-kleven-scores-goal-against-andrei-vasilevskiy-6409330611112"
+        ],
+        "l_circle": [
+          "https://www.nhl.com/news/tampa-bay-lightning-ottawa-senators-game-recap-december-5-2026"
+        ]
+      },
+      "status": "zone_boundary_unresolved",
+      "phase3_closeout_review": {
+        "reviewed": false,
+        "assessment": "Retained from the frozen register. Not independently re-adjudicated in this pass; original claims and evidence receipts remain open.",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/dal-van-ohgren-scores-ppg-against-jake-oettinger-6409336662112",
+        "sha256": "be18a7608363e781cd21a12c30b65d140efc9cd47a776ca03d1aa4e3397fd3cb"
+      },
+      "caption_sha256": "af52cb278f578eb06270e71b7aa892e461eb3879f7a09b615203efe171d94146",
+      "clip_page_sha256": "06796bd576e4db44f303132685574caea30770689b79a3d873ca87cfb9ce8fa3",
+      "clip_url": "https://www.nhl.com/video/dal-van-ohgren-scores-ppg-against-jake-oettinger-6409336662112",
+      "event_id": "nhl:game:2026020475:event:454",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-12-05",
+      "gamecenter_sha256": "ddaa5b772ffb2de826da3f0a0a79e239dfb231a5ba5f11bf2c42fb4aa2e76aef",
+      "goalie": "nhl:player:8479979",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:352daf7ffdc51cb0ea83077be37a038a80f7519c4169953f1c3148ac850efc2f",
+      "official_release": "snap",
+      "period": 2,
+      "period_time": "01:57",
+      "recap_sha256": "aee878620475d41dbf59639e75d0084f50209e8c741bc76b6e90e8a8fb3446ba",
+      "recap_url": "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8483499",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/video/dal-van-ohgren-scores-ppg-against-jake-oettinger-6409336662112"
+        ],
+        "wrist": [
+          "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": false,
+        "assessment": "Retained from the frozen register. Not independently re-adjudicated in this pass; original claims and evidence receipts remain open.",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/vgk-mtl-marner-scores-ppg-against-jacob-fowler-6409450226112",
+        "sha256": "ac0d8a00b96ab1cef2ad442655558b3fc25ee661bc8c3524b1b37f0052fa83d4"
+      },
+      "caption_sha256": "1606db5ff69c35597c1933d502d0965a42fc0e338e44765294cb417e93247000",
+      "clip_page_sha256": "1b39b1bd14585dee3dc1f353268637987795c88d14fd4a9d41dc25bbad54a776",
+      "clip_url": "https://www.nhl.com/video/vgk-mtl-marner-scores-ppg-against-jacob-fowler-6409450226112",
+      "event_id": "nhl:game:2026020486:event:756",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-12-08",
+      "gamecenter_sha256": "f2a920664de076810fd6db8f61b20c033cc57f3f5b0323d5c6f2511619397c0b",
+      "goalie": "nhl:player:8484170",
+      "note": "A distant release and traffic make the exact backswing difficult to distinguish in the public replays. Caption and play-by-play label snap while the recap labels slap.",
+      "official_evidence_id": "sha256:5c937dcda8625d917a91c1977a5b75f7119e6bde04d5d7503f87766e53b90053",
+      "official_release": "snap",
+      "period": 3,
+      "period_time": "02:02",
+      "recap_sha256": "d29aa4abfe6ca21faa93ac7013ae80946e112bbe461605f7e1fdc81d9319f802",
+      "recap_url": "https://www.nhl.com/news/vegas-golden-knights-montreal-canadiens-game-recap-december-8-2026",
+      "replay_range_seconds": [
+        37,
+        42
+      ],
+      "replay_sha256": "070f552ea2d5f41e88f849806d0742710a5478d012c4f81439d2528db643c084",
+      "scorer": "nhl:player:8478483",
+      "source_variants": {
+        "slap": [
+          "https://www.nhl.com/news/vegas-golden-knights-montreal-canadiens-game-recap-december-8-2026"
+        ],
+        "snap": [
+          "https://www.nhl.com/video/vgk-mtl-marner-scores-ppg-against-jacob-fowler-6409450226112"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": false,
+        "assessment": "Retained from the frozen register. Not independently re-adjudicated in this pass; original claims and evidence receipts remain open.",
+        "clip_visual_inspected": false
+      }
+    },
+    {
+      "broadcast_caption_rechecked": {
+        "claim_resolution": "Does not independently resolve the disputed field; prior original claims are retained.",
+        "public_source": "https://www.nhl.com/video/tyler-myers-with-a-goal-vs-st-louis-blues-6409635623112",
+        "sha256": "f8d162ab7cdc6ddf935dec9f374ccf3483db2b1f119f43a8949ee727a873a4ef"
+      },
+      "caption_sha256": "b955c5069da81647503f74d32b364883dec26aca8ca0d567cb0ce2ea4199e977",
+      "clip_page_sha256": "13a752c0f82e498a24fa6eae8b7a261e1c69d0da5c8926039dca82ec0768df82",
+      "clip_url": "https://www.nhl.com/video/tyler-myers-with-a-goal-vs-st-louis-blues-6409635623112",
+      "event_id": "nhl:game:2026020523:event:122",
+      "field": "finishingAction",
+      "findings": {},
+      "game_date": "2026-12-12",
+      "gamecenter_sha256": "99a92c947d570beb8abb98cfe91d4db92edfcf7e8237441a8105f0cc463a6b9e",
+      "goalie": "nhl:player:8480981",
+      "note": "The credited scorer is verified. The date-specific caption and recap use different release labels without a separate setup or opposing touch established for this comparison. Do not use the generic feed label as a tiebreaker.",
+      "official_evidence_id": "sha256:0a451c9e52846d96762800cdb0cb62238f708f9a2b609008d8f4bbe52c130dab",
+      "official_release": "snap",
+      "period": 1,
+      "period_time": "05:55",
+      "recap_sha256": "1d736ee69c23d19e16cb09983bdc3f3fab1807e30d99e7c69c3e6c47d9bba36b",
+      "recap_url": "https://www.nhl.com/news/st-louis-blues-dallas-stars-game-recap-december-12-2026",
+      "replay_range_seconds": null,
+      "replay_sha256": null,
+      "scorer": "nhl:player:8474574",
+      "source_variants": {
+        "snap": [
+          "https://www.nhl.com/video/tyler-myers-with-a-goal-vs-st-louis-blues-6409635623112"
+        ],
+        "wrist": [
+          "https://www.nhl.com/news/st-louis-blues-dallas-stars-game-recap-december-12-2026"
+        ]
+      },
+      "status": "source_conflict",
+      "phase3_closeout_review": {
+        "reviewed": false,
+        "assessment": "Retained from the frozen register. Not independently re-adjudicated in this pass; original claims and evidence receipts remain open.",
+        "clip_visual_inspected": false
+      }
+    }
+  ],
+  "summary": {
+    "reviewed_in_current_pass": 9,
+    "source_attribution_or_semantic_issues_identified": 7,
+    "exact_conflicts_adjudicated_closed": 0,
+    "exact_conflicts_retained_open": 21,
+    "note": "This is a full 21-row disposition snapshot. It does not claim the remaining evidence conflicts have been resolved or that the broadcast-caption queue is exhausted."
+  },
+  "source_register_blob_sha": "1d276d78ae1c4af41bccbcfc6b16e1e18a93b254",
+  "source_register_record_count": 24,
+  "remaining_dispute_count": 21,
+  "prior_resolved_or_compatible_count": 3
+}

@@ -1,0 +1,163 @@
+[
+  {
+    "event_id": "nhl:game:2026020229:event:627",
+    "player": "Noah Cates",
+    "official_shot_type": "snap",
+    "gamecenter_sha256": "a8628f1b0f6387b4b0ccee5fdcd739e6d61a07760dc0aeb134521d8131078cb4",
+    "clip_url": "https://www.nhl.com/video/uta-phi-cates-scores-goal-against-karel-vejmelka-6407759750112",
+    "clip_sha256": "9bc811fe7f238a39ccf095d1ef94d2b331453293107ad2d6f8ffe26ab75e65b3",
+    "recap_url": "https://www.nhl.com/news/utah-mammoth-philadelphia-flyers-game-recap-november-1-2026",
+    "recap_sha256": "fe153d5b110d8135112351ba32581d322dbee563a9821dca3d8b657e39f838a7",
+    "expected_claim_sources": {
+      "deflection": [
+        "https://www.nhl.com/video/uta-phi-cates-scores-goal-against-karel-vejmelka-6407759750112"
+      ],
+      "snap": [
+        "https://www.nhl.com/news/utah-mammoth-philadelphia-flyers-game-recap-november-1-2026"
+      ]
+    },
+    "result": {
+      "official_release": "snap",
+      "deflection_owner": "opposing_defender"
+    },
+    "note": "Recap identifies Sergachev’s stick after Cates’s snap release; clip documents the same deflection."
+  },
+  {
+    "event_id": "nhl:game:2026020249:event:684",
+    "player": "Adrian Kempe",
+    "official_shot_type": "snap",
+    "gamecenter_sha256": "ec2861e08ea157ed0d2f31d0ee3e86b3b314a7e94374fc890d12267fde3db3d9",
+    "clip_url": "https://www.nhl.com/video/sjs-lak-kempe-scores-ppg-against-yaroslav-askarov-6407939970112",
+    "clip_sha256": "f28dbe8bd38d2524e1a5e5890037174c943ec4f67b948cba9db380f8457febbe",
+    "recap_url": "https://www.nhl.com/news/san-jose-sharks-los-angeles-kings-game-recap-november-4-2026",
+    "recap_sha256": "b8865003ba7b7c4da33a4488a402e6fd19227e329286317c2f82d6ce02012563",
+    "expected_claim_sources": {
+      "deflection": [
+        "https://www.nhl.com/video/sjs-lak-kempe-scores-ppg-against-yaroslav-askarov-6407939970112"
+      ],
+      "one_timer": [
+        "https://www.nhl.com/news/san-jose-sharks-los-angeles-kings-game-recap-november-4-2026"
+      ]
+    },
+    "result": {
+      "official_release": "snap",
+      "timing": "one_timer",
+      "deflection_owner": "opposing_defender"
+    },
+    "note": "Exact recap describes the one-timer; clip describes a later deflection off an opponent."
+  },
+  {
+    "event_id": "nhl:game:2026020249:event:916",
+    "player": "Ivar Stenberg",
+    "official_shot_type": "wrist",
+    "gamecenter_sha256": "ec2861e08ea157ed0d2f31d0ee3e86b3b314a7e94374fc890d12267fde3db3d9",
+    "clip_url": "https://www.nhl.com/video/sjs-lak-stenberg-scores-ppg-against-darcy-kuemper-6407940608112",
+    "clip_sha256": "1f8f50181cacfd967ca64751c46a73521ab33a4fe20a85719ef81ed36a2d45c3",
+    "recap_url": "https://www.nhl.com/news/san-jose-sharks-los-angeles-kings-game-recap-november-4-2026",
+    "recap_sha256": "b8865003ba7b7c4da33a4488a402e6fd19227e329286317c2f82d6ce02012563",
+    "expected_claim_sources": {
+      "deflection": [
+        "https://www.nhl.com/news/san-jose-sharks-los-angeles-kings-game-recap-november-4-2026"
+      ],
+      "wrist": [
+        "https://www.nhl.com/video/sjs-lak-stenberg-scores-ppg-against-darcy-kuemper-6407940608112"
+      ]
+    },
+    "result": {
+      "release": "wrist",
+      "deflection_owner": "opposing_defender"
+    },
+    "note": "Clip confirms the wrister and the exact recap credits the subsequent redirect to Edmundson."
+  },
+  {
+    "event_id": "nhl:game:2026020323:event:1090",
+    "player": "Dmitry Orlov",
+    "official_shot_type": "slap",
+    "gamecenter_sha256": "73f2e47a0fac10f7de234f7c510f7dd4ef4a27ae9fa8ad6df365c9fa68d9d5e8",
+    "clip_url": "https://www.nhl.com/video/sjs-uta-orlov-scores-goal-against-karel-vejmelka-6408403634112",
+    "clip_sha256": "4b63e380aa52441c1081e054405a89f7bbbd37271be2da641074981d7b79e037",
+    "recap_url": "https://www.nhl.com/news/san-jose-sharks-utah-mammoth-game-recap-november-14-2026",
+    "recap_sha256": "5a2acdb8c3bbacdaa888d70c28144401b9b2cf401925f9a140699152374aa2cf",
+    "expected_claim_sources": {
+      "deflection": [
+        "https://www.nhl.com/news/san-jose-sharks-utah-mammoth-game-recap-november-14-2026"
+      ],
+      "one_timer": [
+        "https://www.nhl.com/video/sjs-uta-orlov-scores-goal-against-karel-vejmelka-6408403634112"
+      ]
+    },
+    "result": {
+      "official_release": "slap",
+      "timing": "one_timer"
+    },
+    "note": "Clip confirms the one-timer; the credited goal record logs a slap release. The recap’s redirect describes a later Hayton goal, not Orlov’s shot."
+  },
+  {
+    "event_id": "nhl:game:2026020356:event:623",
+    "player": "Brock Nelson",
+    "official_shot_type": "wrist",
+    "gamecenter_sha256": "cfe50e746a5b0f31683ee15fa0dfbf562dcb32391318818d3894143e35828052",
+    "clip_url": "https://www.nhl.com/video/ana-col-nelson-scores-goal-against-lukas-dostal-6408633088112",
+    "clip_sha256": "76f1c0c4cd176930ae80a4fbd51ec31200be6e976e949efee7d7c7b5a84e0f4d",
+    "recap_url": "https://www.nhl.com/news/anaheim-ducks-colorado-avalanche-game-recap-november-19-2026",
+    "recap_sha256": "ae475e6663edb8c87aba6220c4ca834a43b701ba8dd0d47b49c07417a54c9a50",
+    "expected_claim_sources": {
+      "backhand": [
+        "https://www.nhl.com/video/ana-col-nelson-scores-goal-against-lukas-dostal-6408633088112"
+      ],
+      "wrist": [
+        "https://www.nhl.com/news/anaheim-ducks-colorado-avalanche-game-recap-november-19-2026"
+      ]
+    },
+    "result": {
+      "release": "wrist"
+    },
+    "note": "Exact recap and official NHL credited record match wrist release; backhand in the same-goal clip describes the preceding pass."
+  },
+  {
+    "event_id": "nhl:game:2026020371:event:683",
+    "player": "Matt Boldy",
+    "official_shot_type": "wrist",
+    "gamecenter_sha256": "fd17b0f5adfc338cf96873690c45d832a70d2fc058836558fcf4dfd86e35d75f",
+    "clip_url": "https://www.nhl.com/video/min-van-boldy-scores-goal-against-leevi-merilainen-6408724400112",
+    "clip_sha256": "084b9f0878d5c1f0763c2b3c9a61f304104e545bc9b6b8df5be3ae03681d09ff",
+    "recap_url": "https://www.nhl.com/news/minnesota-wild-vancouver-canucks-game-recap-november-21-2026",
+    "recap_sha256": "2742654f741277b40836083a896304be58d94d1c2f2ab7506d7c21623b556b7d",
+    "expected_claim_sources": {
+      "backhand": [
+        "https://www.nhl.com/news/minnesota-wild-vancouver-canucks-game-recap-november-21-2026"
+      ],
+      "one_timer": [
+        "https://www.nhl.com/video/min-van-boldy-scores-goal-against-leevi-merilainen-6408724400112"
+      ]
+    },
+    "result": {
+      "official_release": "wrist",
+      "timing": "one_timer"
+    },
+    "note": "Recap describes Kaprizov’s backhand pass, not the shooting release; official record logs wrist and clip identifies one-timer timing."
+  },
+  {
+    "event_id": "nhl:game:2026020394:event:843",
+    "player": "Paul Cotter",
+    "official_shot_type": "snap",
+    "gamecenter_sha256": "7385d4ba88cde2b994cefe78f796b31d1db5bae3de53033290b3d71ed2500b21",
+    "clip_url": "https://www.nhl.com/video/van-det-cotter-scores-goal-against-daniil-tarasov-6408901663112",
+    "clip_sha256": "cbeb066117e96eeda9dd4c1fa108b20660357af07f089bde9c819a72cfb64680",
+    "recap_url": "https://www.nhl.com/news/vancouver-canucks-detroit-red-wings-game-recap-november-25-2026",
+    "recap_sha256": "7d914701a2bc8da7b93e6089a13789fddf0bffc0c69534c330e246946ae18724",
+    "expected_claim_sources": {
+      "deflection": [
+        "https://www.nhl.com/news/vancouver-canucks-detroit-red-wings-game-recap-november-25-2026"
+      ],
+      "one_timer": [
+        "https://www.nhl.com/video/van-det-cotter-scores-goal-against-daniil-tarasov-6408901663112"
+      ]
+    },
+    "result": {
+      "official_release": "snap",
+      "timing": "one_timer"
+    },
+    "note": "Exact event clip confirms Cotter’s one-timer. The recap attributes the redirect to Arvidsson’s later goal rather than Cotter’s."
+  }
+]
