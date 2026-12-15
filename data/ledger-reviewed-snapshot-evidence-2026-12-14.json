@@ -14621,6 +14621,89 @@
           "receipt_kind": "official_exact_event_recap"
         }
       }
+    },
+    {
+      "gameId": "2026020358",
+      "eventId": 619,
+      "shooterId": 8478109,
+      "goalieId": 8479979,
+      "date": "2026-11-19",
+      "period": 2,
+      "timeInPeriod": "07:36",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "b3d5ee4e9af289823b0c255fb81d6f06cbf7d7ce6598811dc65305b037f6e64d",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/dal-vgk-olofsson-scores-ppg-against-jake-oettinger-6408636277112",
+          "source_sha256": "418a8a37808bcd7419cae36a7844ebf5b2141446534a8403ef406e48582c69a6",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:40.800",
+            "00:42.200"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020276",
+      "eventId": 1094,
+      "shooterId": 8478444,
+      "goalieId": 8482221,
+      "date": "2026-11-07",
+      "period": 3,
+      "timeInPeriod": "17:25",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "626456e6d0188594e05a61c1a7f9c51b2375e4a59348249b424e61d276dd5fa5",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/van-edm-boeser-scores-goal-against-devon-levi-6408090127112",
+          "source_sha256": "71a5d09d9171b56e51f8a2e0cf491188acfe268f28563ef1fabd46b25356c1d7",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:35.720",
+            "00:42.060"
+          ]
+        },
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "deflection",
+          "source": "https://www.nhl.com/video/van-edm-boeser-scores-goal-against-devon-levi-6408090127112",
+          "source_sha256": "71a5d09d9171b56e51f8a2e0cf491188acfe268f28563ef1fabd46b25356c1d7",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:28.760",
+            "00:33.140"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020091",
+      "eventId": 871,
+      "shooterId": "8477409",
+      "goalieId": "8475660",
+      "date": "2026-10-13",
+      "period": 3,
+      "timeInPeriod": "03:28",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "2ed61da8d438b5949e9bf27ea006ebf198362521bca0b75773df6e2da91543c1",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://www.nhl.com/video/fla-cbj-verhaeghe-scores-goal-against-cam-talbot-6406807035112",
+          "source_sha256": "9faabaeb30e64ac816cd2176f0f6f4ab6ee52c3358de3507d834bd3c594fb875",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:35.000",
+            "00:36.260"
+          ]
+        }
+      }
     }
   ]
 }
