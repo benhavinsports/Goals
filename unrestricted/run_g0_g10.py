@@ -1034,8 +1034,10 @@ def run(ledger, roster, date):
                     if not g6_pass:
                         continue
 
-                    # G7 documents shooter-owned creation on the same goal.
-                    # Unknown creation never vetoes a supported finishing route.
+                    # G7 traces the exact credited goal's creation chain. Official
+                    # assist IDs are historical setup evidence; the assister need not
+                    # appear on today's unit. G7 is non-blocking: unknown stays pending
+                    # and does not erase a route that can still be resolved at G8/G9.
                     creation_routes = []
                     for route, defense_fit in defense_routes:
                         if route.get("candidate_role") != "finisher":
@@ -1044,29 +1046,40 @@ def run(ledger, roster, date):
                         goal_ref = play.get("historical_goal_reference") or {}
                         key = (eid(goal_ref.get("gameId")), eid(goal_ref.get("eventId")))
                         action = route_value(play, "action")
-                        own_creation = [
-                            e for e in own if signature(e)[0] == action
-                            and (not all(key) or goal_id(e) == key)
-                            and (e.get("selfCreated") is True
-                                 or route_value(e, "delivery") in {"self_created", "self_recovery", "own_rebound"}
-                                 or route_value(e, "opportunityOrigin") in {"self_created", "self_recovery", "own_rebound"})
-                        ]
-                        creation_routes.append((route, defense_fit, own_creation))
-                    g7_pass = bool(creation_routes)
-                    record(7, **identity, decision="PASS" if g7_pass else "ELIMINATED",
-                           advanced=g7_pass, entering_routes=len(defense_routes),
-                           advancing_routes=len(creation_routes),
+                        exact_goal = next((
+                            e for e in own
+                            if all(key) and goal_id(e) == key
+                            and signature(e)[0] == action
+                            and eid(e.get("shooterId")) == pid
+                        ), None)
+                        creation_evidence = goal_creation_evidence(exact_goal, as_of, pid)
+                        creation_fit = [exact_goal] if creation_evidence["status"] == "SUPPORTED" else []
+                        route_with_creation = dict(
+                            route,
+                            historical_assist_player_ids=creation_evidence.get("setup_player_ids", []),
+                            creation_evidence=creation_evidence,
+                        )
+                        creation_routes.append((route_with_creation, defense_fit, creation_fit, creation_evidence))
+                    g7_supported = sum(1 for _, _, _, evidence in creation_routes
+                                       if evidence.get("status") == "SUPPORTED")
+                    g7_pending = sum(1 for _, _, _, evidence in creation_routes
+                                     if evidence.get("status") != "SUPPORTED")
+                    g7_decision = "PASS" if g7_supported else "PENDING"
+                    record(7, **identity, decision=g7_decision,
+                           advanced=bool(creation_routes), entering_routes=len(defense_routes),
+                           advancing_routes=len(creation_routes), supported_routes=g7_supported,
+                           pending_routes=g7_pending,
                            creation=[{
-                               "status": "SUPPORTED" if own_creation else "UNKNOWN",
-                               "goal_event_ids": [list(goal_id(e)) for e in own_creation],
-                           } for _, _, own_creation in creation_routes])
-                    if not g7_pass:
+                               **evidence,
+                               "current_unit_membership_required": False,
+                           } for _, _, _, evidence in creation_routes])
+                    if not creation_routes:
                         continue
 
-                    # G8 — credited finisher ownership.
+                    # G8 independently confirms that the candidate owns the credited finish.
                     finishing_routes = []
                     g8_rows = []
-                    for route, defense_fit, creation_fit in creation_routes:
+                    for route, defense_fit, creation_fit, creation_evidence in creation_routes:
                         play = route["play"]
                         goal_ref = play.get("historical_goal_reference") or {}
                         credited_finisher = eid(goal_ref.get("scorerId"))
@@ -1084,6 +1097,8 @@ def run(ledger, roster, date):
                             "credited_finisher_id": credited_finisher or None,
                             "finishing_player_ids": sorted(finishing_ids),
                             "setup_player_ids": route.get("setup_player_ids", []),
+                            "historical_assist_player_ids": route.get("historical_assist_player_ids", []),
+                            "creation_evidence_status": creation_evidence.get("status"),
                             "decision": "PASS" if is_finisher else "ELIMINATED",
                         })
                         if is_finisher:
@@ -1114,6 +1129,8 @@ def run(ledger, roster, date):
                                 unit=play.get("unit"), source=play.get("source"),
                                 setup_status=route.get("setup_status"),
                                 setup_player_ids=route.get("setup_player_ids", []),
+                                historical_assist_player_ids=route.get("historical_assist_player_ids", []),
+                                creation_evidence=creation_evidence,
                                 finishing_player_ids=sorted(finishing_ids),
                                 scorer_goals=own_fit, goalie_goals=goalie_fit,
                                 defense_goals=defense_fit, creation_goals=creation_fit,
@@ -1260,7 +1277,7 @@ def run(ledger, roster, date):
     gate_progression = {
         f"G{i}": {
             "entered": len(trace[f"G{i}"]["records"]),
-            "passed": sum(row.get("advanced") is True for row in trace[f"G{i}"]["records"]),
+            "passed": sum(row.get("decision") == "PASS" for row in trace[f"G{i}"]["records"]),
             "eliminated": sum(row.get("decision") == "ELIMINATED" for row in trace[f"G{i}"]["records"]),
             "pending": sum(row.get("decision") == "PENDING" for row in trace[f"G{i}"]["records"]),
         }
