@@ -34,6 +34,17 @@ class GoalCaptionReviewQueueTest(unittest.TestCase):
         self.assertLessEqual(len(record["review_excerpt"].split()), 20)
         self.assertEqual(record["description_sha256"], hashlib.sha256(caption_text.encode()).hexdigest())
 
+    def test_review_queue_counts_only_missing_values_or_missing_field_receipts(self):
+        goal = {**self.goal, "emptyNet": False, "goalieId": "20"}
+        current = {
+            "finishingAction": "wrist", "ledgerFinishSource": "https://www.nhl.com/video/finish-6400000000112",
+            "goalieTarget": "glove_side",
+        }
+        caption = (goal["clip"].replace("https://nhl.com/", "https://www.nhl.com/", 1),
+                   "Test Scorer scores.")
+        record = review_record(goal, caption, current)
+        self.assertEqual(record["missing_fields"], ["goalieTarget", "edgeArea", "shooterArchetype"])
+        self.assertNotIn("finishingAction", record["missing_fields"])
     def test_unavailable_caption_and_missing_clip_are_not_silently_dropped(self):
         unavailable = review_record(self.goal, None, None)
         self.assertEqual(unavailable["reason_code"], "caption_unavailable")
