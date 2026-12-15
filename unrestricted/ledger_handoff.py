@@ -156,6 +156,72 @@ def enrich_official_goal_events(events, as_of, root=None):
     return enriched, coverage
 
 
+def enrich_goal_creation_evidence(events, as_of, root=None):
+    """Join source-backed creation annotations to the exact credited goal event."""
+    base = Path(root) if root else Path(__file__).resolve().parents[1]
+    path = base / "data" / "ledger-goal-creation-evidence-2025-26.json"
+    bundle = json.loads(path.read_text(encoding="utf-8"))
+    if bundle.get("season") != "20252026":
+        raise ValueError("Goal-creation evidence must match the 2025-26 NHL season")
+    observed_at = bundle.get("observed_at")
+    if not observed_at or not current({"published_at": observed_at}, as_of):
+        raise ValueError("Goal-creation evidence snapshot is not current as of the run")
+
+    coverage = {
+        "snapshot_observed_at": observed_at,
+        "annotations_available": len(bundle.get("annotations", [])),
+        "exact_event_matches": 0,
+        "fields_applied": 0,
+        "unmatched_annotations": [],
+        "conflicts": [],
+    }
+    annotations = {}
+    for annotation in bundle.get("annotations", []):
+        key = tuple(str(annotation.get(k) or "") for k in ("gameId", "eventId", "shooterId"))
+        source = annotation.get("source")
+        published_at = annotation.get("published_at")
+        if (not all(key) or annotation.get("selfCreated") is not True
+                or str(key[2]) not in [str(x) for x in annotation.get("creatorIds", [])]
+                or not isinstance(source, str) or not source.startswith("https://www.nhl.com/video/")
+                or not current({"published_at": published_at}, as_of)):
+            raise ValueError("Invalid or unsupported official video creation annotation")
+        annotations[key] = annotation
+
+    enriched = []
+    matched = set()
+    for original in events:
+        row = dict(original)
+        key = tuple(str(row.get(k) or "") for k in ("gameId", "eventId", "shooterId"))
+        annotation = annotations.get(key)
+        if annotation and row.get("type") == "goal" and row.get("credited") is True and row.get("emptyNet") is False:
+            coverage["exact_event_matches"] += 1
+            matched.add(key)
+            source = annotation["source"]
+            published_at = annotation["published_at"]
+            if row.get("selfCreated") is True and row.get("selfCreatedSource") not in (None, source):
+                coverage["conflicts"].append({
+                    "event": list(key), "existing_source": row.get("selfCreatedSource"),
+                    "ledger_source": source,
+                })
+            else:
+                if row.get("selfCreated") is not True:
+                    row["selfCreated"] = True
+                    coverage["fields_applied"] += 1
+                creator_ids = [str(x) for x in annotation.get("creatorIds", [])]
+                if row.get("creatorIds") != creator_ids:
+                    row["creatorIds"] = creator_ids
+                    coverage["fields_applied"] += 1
+                row["selfCreatedSource"] = source
+                row["selfCreatedPublishedAt"] = published_at
+                row["selfCreatedDescription"] = annotation.get("description")
+        enriched.append(row)
+
+    coverage["unmatched_annotations"] = [
+        list(key) for key in annotations if key not in matched
+    ]
+    return enriched, coverage
+
+
 def attach_ledger_events_to_profiles(permanent, events):
     """Make newly joined Ledger events available to G0's concession lookup."""
     out = dict(permanent or {})
