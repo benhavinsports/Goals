@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "report": "Named player and goalie field coverage audit",
+  "snapshot_as_of": "2026-12-14T14:34:09.346360+00:00",
+  "snapshot_generated_at": "2026-12-14T14:34:41.937232+00:00",
+  "source_artifact": "GitHub Pages artifact 16764400734 from run 49310229621",
+  "source_artifact_sha256": "de67d2d5b252228ff9ca63edee69e4f9798a121a156db8016a81d3fd54f71fc9",
+  "player_ledger_path": "data/player-ledger.json",
+  "player_ledger_sha256": "2219209ce23ef154a6c23d22ebdc104396ef435fe3f91a764eaa4f59ecfda9bb",
+  "role_cards": {
+    "total": 1030,
+    "named": 1030,
+    "unresolved_names": 0,
+    "skaters": 918,
+    "goalies": 112,
+    "active_season_skaters": 826,
+    "active_season_goalies": 81
+  },
+  "field_coverage": {
+    "identity": {
+      "applicable": 1030,
+      "present": 1030,
+      "missing": 0
+    },
+    "position": {
+      "skaters": {
+        "applicable": 918,
+        "present": 845,
+        "missing": 73
+      },
+      "goalies": {
+        "applicable": 112,
+        "present": 112,
+        "missing": 0
+      }
+    },
+    "official_handedness": {
+      "skaters": {
+        "applicable": 918,
+        "present": 918,
+        "missing": 0
+      }
+    },
+    "edge_zone_profile": {
+      "skaters": {
+        "applicable": 918,
+        "present": 825,
+        "missing": 93
+      },
+      "goalies": {
+        "applicable": 112,
+        "present": 81,
+        "missing": 31
+      }
+    },
+    "permanent_skaters": {
+      "applicable": 918,
+      "present": 782,
+      "missing": 136
+    },
+    "moneypuck_current_profile": {
+      "skaters": {
+        "applicable": 826,
+        "present": 775,
+        "missing": 51
+      },
+      "goalies": {
+        "applicable": 81,
+        "present": 76,
+        "missing": 5
+      }
+    },
+    "scouting_evidence_objects": {
+      "skaters": {
+        "cards_with_any": 913,
+        "without": 5
+      },
+      "goalies": {
+        "cards_with_any": 106,
+        "without": 6
+      }
+    }
+  },
+  "documented_event_evidence": {
+    "skaters": {
+      "credited_events": 6051,
+      "cards_with_credited_events": 796,
+      "archetype_events": 532,
+      "cards_with_archetype_events": 329,
+      "finishing_events": 2364,
+      "cards_with_finishing_events": 635,
+      "net_entry_events": 944,
+      "cards_with_net_entry_events": 437
+    },
+    "goalies": {
+      "credited_events": 5814,
+      "cards_with_credited_events": 106,
+      "archetype_events": 529,
+      "cards_with_archetype_events": 91,
+      "finishing_events": 2343,
+      "cards_with_finishing_events": 101,
+      "net_entry_events": 933,
+      "cards_with_net_entry_events": 92
+    }
+  },
+  "missing_named_scouting_cards": {
+    "skaters": [
+      "8477406 Mattias Janmark",
+      "8478048 Igor Shesterkin",
+      "8479981 Jonah Gadjovich",
+      "8482661 Jesper Wallstedt",
+      "8482673 Xavier Bourgault"
+    ],
+    "goalies": [
+      "8481064 Mitchell Gibson",
+      "8481707 Erik Portillo",
+      "8482465 Rémi Poirier",
+      "8483523 Cameron Whitehead",
+      "8485142 Jackson Parsons",
+      "8486540 Brett Epp"
+    ]
+  },
+  "unavailable": {
+    "Xavier Bourgault": {
+      "player_id": "8482673",
+      "field": "NHL EDGE skater profile",
+      "status": "HTTP 404 / unavailable",
+      "treatment": "not zero; no EDGE value imputed"
+    }
+  },
+  "interpretation": {
+    "position_and_edge_flags_are_explicit_player_ledger_field_coverage": true,
+    "moneypuck_profile_counts_use_snapshot_current_profile_summary": true,
+    "scouting_evidence_object_presence_does_not_mean_every_subfield_is_complete": true,
+    "event_evidence_counts_are_not_distinct_players_or_profile_completeness": true,
+    "goalie_handedness_not_applicable": true
+  },
+  "generated_matrix": {
+    "csv": "named-player-field-coverage.csv",
+    "csv_sha256": "3a877c7ce8649f03f70106b69efd44b1541828c9e9d7e96e38074e9a91a07d44",
+    "row_count": 1030
+  },
+  "status": "AUDIT_OUTPUT_ONLY_NOT_PHASE3_CERTIFICATION",
+  "limitations": [
+    "This report audits the Dec 14 published player-ledger snapshot; it does not execute the frozen event-field recovery queue or establish that all 21 disputed records are resolved.",
+    "The archived NHL Gamecenter ZIP needed by the repository's deterministic Phase 3 replay is not present in the downloaded Dec 12 input artifact; the available Pages artifact and Dec 12 scouting bundle hashes were verified."
+  ],
+  "blender_impact": "None; no G0-G10 selection or runner changes."
+}
