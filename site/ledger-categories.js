@@ -72,14 +72,20 @@
           const o = official.get(gameKey(e));
           if (!o || !sameId(o.shooterId, e.shooterId) ||
               ((o.goalieId != null || e.goalieId != null) && !sameId(o.goalieId, e.goalieId))) continue;
+          // Open reviews retain the prior value for provenance on the event card.
+          // Do not count that disputed dimension as a documented category.
+          // Other independently supported dimensions of the same goal stand.
+          const blocked = new Set([...(e.field_conflicts || []), ...(o.field_conflicts || []),
+            ...(e.field_reviews || []).filter(r => r.resolved === false),
+            ...(o.field_reviews || []).filter(r => r.resolved === false)].map(r => r.field));
           const a = annotated.get(gameKey(e));
           const annotationMatch = a && sameId(a.shooterId, e.shooterId) && sameId(a.goalieId, e.goalieId);
-          if (e.shooterArchetypeSource) add("archetype", e.shooterArchetype, {...e, categorySource: e.shooterArchetypeSource});
-          if (annotationMatch && a.source) add("archetype", a.shooterArchetype, {...e, ...a, categorySource: a.source});
+          if (!blocked.has("shooterArchetype") && e.shooterArchetypeSource) add("archetype", e.shooterArchetype, {...e, categorySource: e.shooterArchetypeSource});
+          if (!blocked.has("shooterArchetype") && annotationMatch && a.source) add("archetype", a.shooterArchetype, {...e, ...a, categorySource: a.source});
           const receipt = e.annotation_source || (e.source !== o.source && e.source);
-          if ((e.ledgerFinishSource || receipt) && e.finishingAction) add("route", e.finishingAction, {...e, categorySource: e.ledgerFinishSource || receipt});
-          if ((e.ledgerTargetSource || receipt) && e.goalieTarget) add("target", e.goalieTarget, {...e, categorySource: e.ledgerTargetSource || receipt});
-          if (!goalie && e.edgeAreaSource && e.edgeArea) add("origin", e.edgeArea, {...e, categorySource: e.edgeAreaSource});
+          if (!blocked.has("finishingAction") && (e.ledgerFinishSource || receipt) && e.finishingAction) add("route", e.finishingAction, {...e, categorySource: e.ledgerFinishSource || receipt});
+          if (!blocked.has("goalieTarget") && (e.ledgerTargetSource || receipt) && e.goalieTarget) add("target", e.goalieTarget, {...e, categorySource: e.ledgerTargetSource || receipt});
+          if (!goalie && !blocked.has("edgeArea") && e.edgeAreaSource && e.edgeArea) add("origin", e.edgeArea, {...e, categorySource: e.edgeAreaSource});
         }
         if (goalie) {
           for (const e of official.values()) if (!e.emptyNet) add("hand", handKey(e), e);

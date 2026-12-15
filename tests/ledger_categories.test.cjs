@@ -42,3 +42,30 @@ test("duplicate receipts count once; independent, matched event annotation is in
   const p = d.skaters.byId.get("10");
   assert.equal(p.archetype.get("net_front_redirector").events.size, 1);
 });
+
+test("open disputes are not documented category evidence on either card", () => {
+  const conflict = { field:"goalieTarget", resolved:false };
+  const contested = { ...named, field_conflicts:[conflict], field_reviews:[conflict] };
+  const d = buildIndex({ official_season_coverage:{season:"20262027"},
+    skaters:{10:{player_id:10, official_goal_events:[goal], joined_goal_events:[contested]}},
+    goalies:{20:{player_id:20, official_goal_events:[goal], joined_goal_events:[contested]}} });
+  for (const [role, id] of [["skaters","10"],["goalies","20"]]) {
+    const p = d[role].byId.get(id);
+    assert.equal(p.target.size, 0);
+    assert.equal(p.route.get("deflection").events.size, 1);
+    assert.equal(p.archetype.get("net_front_redirector").events.size, 1);
+  }
+  assert.equal(d.goalies.byId.get("20").hand.get("left_forward").events.size, 1);
+  assert.equal(contested.goalieTarget, "glove_side");
+});
+test("open archetype reviews also exclude separate historical annotations", () => {
+  const conflict = { field:"shooterArchetype", resolved:false };
+  const d = index({ official_goal_events:[{...goal, field_reviews:[conflict]}],
+    joined_goal_events:[named], scorer_archetype_annotations:[{...named, source:named.annotation_source}] });
+  assert.equal(d.skaters.byId.get("10").archetype.size, 0);
+  assert.equal(d.skaters.byId.get("10").target.size, 1);
+});
+test("resolved compatible evidence remains available without reclassifying the event", () => {
+  const d = index({joined_goal_events:[{...named, field_reviews:[{field:"goalieTarget",resolved:true}]}]});
+  assert.equal(d.skaters.byId.get("10").target.get("glove_side").events.size, 1);
+});

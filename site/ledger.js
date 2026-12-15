@@ -119,7 +119,11 @@
         ? ["shooterId", "shooterArchetype", "shooterHandedness", "shooterPosition", "edgeArea", "goalieTarget", "finishingAction", "opportunityOrigin", "delivery", "officialShotType"]
         : ["goalieId", "shooterArchetype", "shooterHandedness", "shooterPosition", "edgeArea", "goalieTarget", "finishingAction", "opportunityOrigin", "delivery", "officialShotType"];
       fields.push("strength", "period", "timeInPeriod", "situationCode", "shot_origin_xy", "emptyNet");
-      keyValueGrid(item, fields.filter((key) => row[key] !== undefined).map((key) => [key, row[key]]));
+      const disputed = new Set([...(row.field_conflicts || []),
+        ...(row.field_reviews || []).filter((r) => r.resolved === false)].map((r) => r.field));
+      keyValueGrid(item, fields.filter((key) => row[key] !== undefined)
+        .map((key) => [key, disputed.has(key) && row[key] != null
+          ? "Disputed · previous value: " + row[key] : row[key]]));
       const source = row.categorySource || row.source || row.official_source || row.annotation_source;
       if (source) sourceLink(item, source, "Open event source");
       if (row.official_source && row.official_source !== source) sourceLink(item, row.official_source, "Official game record");
