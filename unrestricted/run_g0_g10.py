@@ -20,12 +20,12 @@ try:
     from .permanent_gate_evidence import normalize_lane, target_lane
     from .ledger_handoff import archetype_decision, concession_styles, profile_labels, saved_goalie_zones
     from .ledger_handoff import connect_goal_events, ledgers_by_id
-    from .ledger_handoff import enrich_official_goal_events, attach_ledger_events_to_profiles
+    from .ledger_handoff import enrich_official_goal_events, enrich_goal_creation_evidence, attach_ledger_events_to_profiles
 except ImportError:
     from permanent_gate_evidence import normalize_lane, target_lane
     from ledger_handoff import archetype_decision, concession_styles, profile_labels, saved_goalie_zones
     from ledger_handoff import connect_goal_events, ledgers_by_id
-    from ledger_handoff import enrich_official_goal_events, attach_ledger_events_to_profiles
+    from ledger_handoff import enrich_official_goal_events, enrich_goal_creation_evidence, attach_ledger_events_to_profiles
 
 GATES = ("Target selection", "Eligible population", "Shooter archetype", "Handedness",
          "Finishing mechanism", "Deployment", "Defensive interaction", "Puck creation",
@@ -558,6 +558,8 @@ def run(ledger, roster, date):
         goal_events = connect_goal_events(goal_events, ledgers_by_id(
             permanent_profiles, ledger.get("scouting_ledger") or {}, as_of))
         goal_events, ledger_evidence_handoff = enrich_official_goal_events(goal_events, as_of)
+        goal_events, goal_creation_handoff = enrich_goal_creation_evidence(goal_events, as_of)
+        ledger_evidence_handoff["goal_creation"] = goal_creation_handoff
         permanent_profiles = attach_ledger_events_to_profiles(permanent_profiles, goal_events)
         permanent_goalie_profiles = permanent_profiles.get("goalies", {})
         permanent_skater_profiles = permanent_profiles.get("skaters", {})
