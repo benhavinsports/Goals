@@ -506,9 +506,7 @@ jobs:
           python -m scripts.audit_public_ledger site/data/player-ledger.json \
             site/data/ledger-coverage.json --disputes data/ledger-dec14-conflict-register.json  \
             --live-disputes data/ledger-live-conflict-register-2026-12-15.json
-          python -m scripts.build_ledger_goal_clip_review_queue \\
-            site/data/player-ledger.json site/data/ledger-coverage.json \\
-            .ledger-clip-review-cache/clip-evidence.json site/data/ledger-goal-clip-review.json
+          python -m scripts.build_ledger_goal_clip_review_queue site/data/player-ledger.json site/data/ledger-coverage.json .ledger-clip-review-cache/clip-evidence.json site/data/ledger-goal-clip-review.json
           python -m scripts.verify_ledger_ingestion site/data/player-ledger.json site/data/ledger-player-context.json
       - uses: actions/configure-pages@v5
         with:
