@@ -71,7 +71,7 @@ class PublicLedgerAuditTest(unittest.TestCase):
         rows = {(row["role"], row["player_id"]): row for row in audit(d)["profile_rows"]}
         skater = rows[("skaters", "700")]["fields"]
         goalie = rows[("goalies", "801")]["fields"]
-        for field in ("edge_zones", "moneypuck_splits", "lineup", "deployment"):
+        for field in ("current_team", "season_teams", "edge_zones", "moneypuck_splits", "lineup", "deployment"):
             self.assertEqual(skater[field]["state"], "not_applicable")
         self.assertEqual(skater["goalie_start"]["state"], "not_applicable")
         self.assertEqual(goalie["goalie_start"]["state"], "not_applicable")
