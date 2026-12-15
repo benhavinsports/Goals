@@ -234,7 +234,8 @@ def build(permanent, master, scouting, annotations, official=None, context=None)
             if recovery and (recovery["positionCode"] == "G") != (kind == "goalies"):
                 recovery = {}
             official_name = name(identity)
-            official_rows = official.get(kind, {}).get(pid, [])
+            official_rows = [enrich_recap(dict(row), official.get("recap_annotations", {}))
+                             for row in official.get(kind, {}).get(pid, [])]
             position = base.get("position") or money.get("position") or scout.get("position") or identity.get("positionCode") or recovery.get("positionCode") or ("G" if kind == "goalies" else None)
             display_name = base.get("name") or money.get("name") or scout.get("name") or official_name or official_names.get(pid) or KNOWN_NHL_NAMES.get(pid) or archived_display_name(recovery)
             name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("nhl_official_api" if official_name or official_names.get(pid) else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else (recovery["source"] if archived_display_name(recovery) else "unresolved")))))
