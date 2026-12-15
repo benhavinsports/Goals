@@ -11,7 +11,7 @@
       "player": "Sam Bennett",
       "team": "FLA",
       "opponent": "BOS",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020536",
@@ -19,7 +19,7 @@
       "player": "Sam Reinhart",
       "team": "FLA",
       "opponent": "BOS",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020539",
@@ -27,7 +27,7 @@
       "player": "Arseny Gritsyuk",
       "team": "NJD",
       "opponent": "NYR",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020540",
@@ -35,7 +35,7 @@
       "player": "Gage Goncalves",
       "team": "TBL",
       "opponent": "PIT",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
     },
     {
       "game_id": "2026020540",
@@ -43,7 +43,7 @@
       "player": "Jake Guentzel",
       "team": "TBL",
       "opponent": "PIT",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020540",
@@ -51,7 +51,7 @@
       "player": "Charle-Edouard D'Astous",
       "team": "TBL",
       "opponent": "PIT",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
     },
     {
       "game_id": "2026020541",
@@ -59,7 +59,7 @@
       "player": "Nikolaj Ehlers",
       "team": "CAR",
       "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020541",
@@ -67,7 +67,7 @@
       "player": "Taylor Hall",
       "team": "CAR",
       "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
     },
     {
       "game_id": "2026020541",
@@ -75,7 +75,7 @@
       "player": "Mark Jankowski",
       "team": "CAR",
       "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
     },
     {
       "game_id": "2026020541",
@@ -83,7 +83,7 @@
       "player": "Jordan Staal",
       "team": "CAR",
       "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020541",
@@ -99,7 +99,7 @@
       "player": "Andrei Svechnikov",
       "team": "CAR",
       "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
     },
     {
       "game_id": "2026020541",
@@ -107,7 +107,7 @@
       "player": "Shayne Gostisbehere",
       "team": "CAR",
       "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020538",
@@ -115,7 +115,7 @@
       "player": "Adrian Kempe",
       "team": "LAK",
       "opponent": "DET",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
     },
     {
       "game_id": "2026020542",
@@ -123,7 +123,7 @@
       "player": "Pavel Buchnevich",
       "team": "STL",
       "opponent": "WPG",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020542",
@@ -131,7 +131,7 @@
       "player": "Dylan Holloway",
       "team": "STL",
       "opponent": "WPG",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
     },
     {
       "game_id": "2026020542",
@@ -139,7 +139,7 @@
       "player": "Philip Broberg",
       "team": "STL",
       "opponent": "WPG",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
     },
     {
       "game_id": "2026020546",
@@ -147,7 +147,7 @@
       "player": "Roope Hintz",
       "team": "DAL",
       "opponent": "WSH",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020546",
@@ -155,7 +155,7 @@
       "player": "Joel Kiviranta",
       "team": "DAL",
       "opponent": "WSH",
-      "status": "G8 SURVIVOR \u00b7 NOT SELECTED AT G9"
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
     },
     {
       "game_id": "2026020546",
@@ -169,12 +169,156 @@
   "pregame": true,
   "candidate_pool": [
     {
+      "game_id": "2026020536",
+      "player_id": "8477935",
+      "player": "Sam Bennett",
+      "team": "FLA",
+      "opponent": "BOS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020536",
+      "player_id": "8477933",
+      "player": "Sam Reinhart",
+      "team": "FLA",
+      "opponent": "BOS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020539",
+      "player_id": "8481721",
+      "player": "Arseny Gritsyuk",
+      "team": "NJD",
+      "opponent": "NYR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020540",
+      "player_id": "8482201",
+      "player": "Gage Goncalves",
+      "team": "TBL",
+      "opponent": "PIT",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020540",
+      "player_id": "8477404",
+      "player": "Jake Guentzel",
+      "team": "TBL",
+      "opponent": "PIT",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020540",
+      "player_id": "8480426",
+      "player": "Charle-Edouard D'Astous",
+      "team": "TBL",
+      "opponent": "PIT",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020541",
+      "player_id": "8477940",
+      "player": "Nikolaj Ehlers",
+      "team": "CAR",
+      "opponent": "CBJ",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020541",
+      "player_id": "8475791",
+      "player": "Taylor Hall",
+      "team": "CAR",
+      "opponent": "CBJ",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020541",
+      "player_id": "8476873",
+      "player": "Mark Jankowski",
+      "team": "CAR",
+      "opponent": "CBJ",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020541",
+      "player_id": "8473533",
+      "player": "Jordan Staal",
+      "team": "CAR",
+      "opponent": "CBJ",
+      "status": "G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020541",
       "player_id": "8482702",
       "player": "Logan Stankoven",
       "team": "CAR",
       "opponent": "CBJ",
       "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020541",
+      "player_id": "8480830",
+      "player": "Andrei Svechnikov",
+      "team": "CAR",
+      "opponent": "CBJ",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020541",
+      "player_id": "8476906",
+      "player": "Shayne Gostisbehere",
+      "team": "CAR",
+      "opponent": "CBJ",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020538",
+      "player_id": "8477960",
+      "player": "Adrian Kempe",
+      "team": "LAK",
+      "opponent": "DET",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020542",
+      "player_id": "8477402",
+      "player": "Pavel Buchnevich",
+      "team": "STL",
+      "opponent": "WPG",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020542",
+      "player_id": "8482077",
+      "player": "Dylan Holloway",
+      "team": "STL",
+      "opponent": "WPG",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020542",
+      "player_id": "8481598",
+      "player": "Philip Broberg",
+      "team": "STL",
+      "opponent": "WPG",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020546",
+      "player_id": "8478449",
+      "player": "Roope Hintz",
+      "team": "DAL",
+      "opponent": "WSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020546",
+      "player_id": "8481641",
+      "player": "Joel Kiviranta",
+      "team": "DAL",
+      "opponent": "WSH",
+      "status": "DEFEATED IN G9"
     },
     {
       "game_id": "2026020546",
@@ -186,11 +330,11 @@
     }
   ],
   "evaluated_players": 20,
-  "publishedAt": "2026-12-15T21:46:37.358806+00:00",
-  "as_of": "2026-12-15T21:46:03Z",
-  "run_id": "2026-12-15.projected.c7a3abac99589d3de647d51c",
-  "source_commit": "df291366b3ed3af9e5b7882f5aa867f0ca55fcd7",
-  "source_workflow_run_id": "49654914356",
+  "publishedAt": "2026-12-15T21:48:38.702107+00:00",
+  "as_of": "2026-12-15T21:48:08Z",
+  "run_id": "2026-12-15.projected.61b1779bf71fe80f64cbb2e5",
+  "source_commit": "8afe4611eeaf9ecd3790956d0a6ebe2f6adcbe00",
+  "source_workflow_run_id": "49655460197",
   "trigger_event": "push",
   "games_covered": 11,
   "games_scheduled": 11,
