@@ -129,9 +129,10 @@ jobs:
                              'run_id': result['run_id'], 'source_commit': os.environ['SOURCE_COMMIT'],
                              'source_workflow_run_id': os.environ['SOURCE_RUN'],
                              'trigger_event': os.environ['SOURCE_TRIGGER'],
-                             'games_covered': len(g0 & g1), 'games_scheduled': len(expected)}
+                             'games_covered': len(g0 & g1), 'games_scheduled': len(expected),
+                             'ledger_evidence_handoff': result.get('ledger_evidence_handoff')}
                   prior = json.loads(progress.read_text()) if progress.exists() else {}
-                  if (summary['games_covered'], summary['as_of']) >= (prior.get('games_covered', -1), prior.get('as_of', '')):
+                  if (summary['as_of'], summary['games_covered']) >= (prior.get('as_of', ''), prior.get('games_covered', -1)):
                       progress.write_text(json.dumps(summary, indent=2) + '\n')
               if valid and not target.exists():
                   result['verified'] = True
