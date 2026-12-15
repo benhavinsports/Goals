@@ -3,6 +3,7 @@
 This module joins records by stable NHL player ID. It does not infer missing fields,
 rank players, select a Core, or alter any Blender gate.
 """
+from .ledger_moneypuck_events import attach as attach_moneypuck_goals
 from .player_ledger_clips import clip_id, index as clip_index
 from .player_ledger_recaps import collect as collect_recaps, enrich as enrich_recap
 from .player_ledger_snapshot_review import enrich as enrich_snapshot_review, load as load_snapshot_review
@@ -435,6 +436,7 @@ def main():
     parser.add_argument("--conflicts", default="data/ledger-dec14-conflict-register.json")
     parser.add_argument("--live-conflicts", default="data/ledger-live-conflict-register-2026-12-15.json")
     parser.add_argument("--season-recaps", action="store_true")
+    parser.add_argument("--moneypuck-event-shots", default=None)
     parser.add_argument("--output", default="site/data/player-ledger.json")
     args = parser.parse_args()
     master = read_json(args.master)
@@ -468,6 +470,8 @@ def main():
         read_json(args.context, required=False),
         conflicts,
     )
+    if args.moneypuck_event_shots:
+        attach_moneypuck_goals(result, Path(args.moneypuck_event_shots).read_bytes(), int(master["season"]))
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")

@@ -131,6 +131,17 @@
                                   ["ledgerFinishSource","Finishing-action source"], ["ledgerTargetSource","Net-entry source"]]) {
         if (row[key] && row[key] !== source) sourceLink(item, row[key], label);
       }
+      const mp = row.moneyPuckGoalEvidence;
+      if (mp) {
+        keyValueGrid(item, [
+          ["MoneyPuck recorded shot type", mp.recordedShotType],
+          ["MoneyPuck release x/y (feet; not net entry)", mp.releaseXYFeet],
+          ["MoneyPuck rebound", mp.rebound == null ? null : mp.rebound ? "Yes" : "No"],
+          ["MoneyPuck rush", mp.rush == null ? null : mp.rush ? "Yes" : "No"],
+          ["MoneyPuck archetype evidence", mp.archetypeBasis],
+        ]);
+        sourceLink(item, mp.source, "Goal-event data: MoneyPuck.com");
+      }
       if (row.clip) sourceLink(item, row.clip, "NHL goal clip");
       if (row.trackingReplay) sourceLink(item, row.trackingReplay, "NHL tracking replay data");
       if (row.ledgerRejectedClip && row.ledgerRejectedClip.source) {

@@ -443,7 +443,10 @@ jobs:
         env:
           BLENDER_EVIDENCE_CACHE: .ledger-recap-cache
         run: |
+          season=$(python -c 'import json; print(int(json.load(open("site/data/master-ledger.json"))["season"]))')
+          curl -fsSL --retry 2 --max-time 70 "https://peter-tanner.com/moneypuck/downloads/shots_${season}.zip" -o "$RUNNER_TEMP/ledger-moneypuck-shots.zip"
           python -m nhl_true_blender_engine.player_ledger \
+            --moneypuck-event-shots "$RUNNER_TEMP/ledger-moneypuck-shots.zip" \
             --permanent data/permanent-player-profiles-g0-g3.json \
             --master site/data/master-ledger.json \
             --scouting site/data/scouting-ledger.json \
@@ -455,6 +458,7 @@ jobs:
             --goal-clips-extra .ledger-clip-review-cache/clip-evidence.json \
             --output site/data/player-ledger.json
           python -m py_compile nhl_true_blender_engine/master_ledger.py nhl_true_blender_engine/player_ledger.py nhl_true_blender_engine/player_ledger_clips.py nhl_true_blender_engine/player_ledger_context.py nhl_true_blender_engine/player_ledger_conflicts.py scripts/collect_ledger_goal_clips.py
+          python -m unittest discover -s tests -p test_ledger_moneypuck_events.py -v
           python -m unittest discover -s tests -p test_player_ledger_context.py -v
           python -m unittest discover -s tests -p test_player_ledger_conflicts.py -v
           python -m unittest discover -s tests -p test_player_ledger_edge_status.py -v
