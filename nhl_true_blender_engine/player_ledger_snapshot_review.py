@@ -15,6 +15,17 @@ def key(row):
     return tuple(str(row.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId"))
 
 
+def valid_independent_recap(receipt):
+    """Allow manually reviewed AP reporting carried by ESPN, not arbitrary media URLs."""
+    provider_id = str(receipt.get("provider_game_id") or "")
+    return (bool(re.fullmatch(r"[0-9]{9}", provider_id))
+            and receipt.get("publisher") == "Associated Press"
+            and receipt.get("source") == f"https://www.espn.com/nhl/recap?gameId={provider_id}"
+            and bool(re.fullmatch(r"[0-9a-f]{64}", receipt.get("source_sha256") or ""))
+            and bool(receipt.get("observation"))
+            and receipt.get("disposition", "verified") == "verified")
+
+
 def load(path=ARTIFACT):
     payload = json.loads(path.read_bytes())
     out = {}
@@ -30,6 +41,8 @@ def load(path=ARTIFACT):
             if (field not in FIELDS or not receipt.get("value")
                     or not re.fullmatch(r"[0-9a-f]{64}", receipt.get("source_sha256", ""))
                     or receipt.get("disposition", "verified") not in {"verified", "wrong_event"}
+                    or (receipt.get("type") == "independent_recap"
+                        and not valid_independent_recap(receipt))
                     or (receipt.get("disposition") == "wrong_event" and (
                         receipt.get("type") != "official_recap" or not receipt.get("observation")
                     ))):
@@ -52,13 +65,17 @@ def enrich(row, index, *, credited_source=None):
             continue
         source = receipt["source"]
         link = urlsplit(source)
-        if link.scheme != "https" or link.hostname not in {"www.nhl.com", "nhl.com"} or link.username or link.password:
-            continue
-        if receipt["type"] == "official_clip":
-            if not clip_id(source) or clip_id(source) != clip_id(row.get("clip")):
+        if receipt["type"] == "independent_recap":
+            if not valid_independent_recap(receipt):
                 continue
-        elif receipt["type"] != "official_recap" or "/news/" not in link.path:
-            continue
+        else:
+            if link.scheme != "https" or link.hostname not in {"www.nhl.com", "nhl.com"} or link.username or link.password:
+                continue
+            if receipt["type"] == "official_clip":
+                if not clip_id(source) or clip_id(source) != clip_id(row.get("clip")):
+                    continue
+            elif receipt["type"] != "official_recap" or "/news/" not in link.path:
+                continue
         existing = row.get(k)
         if receipt.get("disposition") == "wrong_event":
             # Remove only the audited legacy value attached to this exact

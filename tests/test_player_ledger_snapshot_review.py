@@ -70,6 +70,26 @@ class SnapshotReviewTest(unittest.TestCase):
         self.assertEqual(receipt["source_excerpt"], "through the legs of Postava")
         self.assertEqual(receipt["source_sha256"], receipt["source_excerpt_sha256"])
 
+    def test_independent_reporting_is_exact_event_only_and_cannot_overwrite(self):
+        source = "https://www.espn.com/nhl/recap?gameId=401892856"
+        event = dict(gameId="2026020461", eventId=697, shooterId=8480459,
+                     goalieId=8482123, date="2026-12-04", period=2,
+                     timeInPeriod="17:28", officialShotType="backhand", emptyNet=False,
+                     official_source="https://api-web.nhle.com/v1/gamecenter/2026020461/play-by-play")
+        recap = dict(type="independent_recap", value="put_back", source=source,
+                     publisher="Associated Press", provider_game_id="401892856",
+                     source_sha256="a"*64, observation="AP identifies credited rebound with 2:32 left in the second.")
+        def reviewed(record, candidate):
+            return enrich(dict(candidate), {key(event): dict(event, fields={"finishingAction": record})})
+        self.assertEqual(reviewed(recap, event)["ledgerFinishSource"], source)
+        self.assertEqual(reviewed(recap, dict(event, finishingAction="backhand"))["finishingAction"], "backhand")
+        self.assertEqual(reviewed(recap, dict(event, ledgerFinishSource="already sourced"))["ledgerFinishSource"], "already sourced")
+        self.assertNotIn("ledgerFinishSource", reviewed(recap, dict(event, timeInPeriod="17:29")))
+        for changes in ({"publisher": "unknown"}, {"source": "https://espn.com.evil.test/nhl/recap?gameId=401892856"},
+                        {"provider_game_id": "401892858"}, {"source_sha256": ""}, {"observation": ""},
+                        {"disposition": "wrong_event"}):
+            self.assertNotIn("ledgerFinishSource", reviewed({**recap, **changes}, event))
+
     def test_snapshot_rejects_a_second_scorer_for_one_credited_goal(self):
         row = dict(gameId="2026020001", eventId=1, shooterId=21, goalieId=31, nhl_play_by_play_sha256="0"*64,
                    fields={"finishingAction": {"value": "deflection", "source_sha256": "1"*64}})
