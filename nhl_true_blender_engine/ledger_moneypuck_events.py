@@ -196,6 +196,8 @@ def publish_scouting_archetypes(snapshot, scouting):
             for row in p.get(field, []):
                 k = (field, str(row.get("gameId")), str(row.get("eventId")))
                 index.setdefault(k, []).append(row)
+    corrected_goal = ('2026020509', '76', '8482874', '8480313', '2026-12-10')
+    stale_scorer = '8483570'  # Ben Meyers assisted on the credited Melanson goal.
     count = 0
     for card in snapshot["skaters"].values():
         for e in card.get("official_goal_events", []):
@@ -207,13 +209,31 @@ def publish_scouting_archetypes(snapshot, scouting):
                     or not obs.get("archetypeBasis") or _archetype(obs, e) != tag):
                 continue
             matched = [index.get((f, str(e["gameId"]), str(e["eventId"])), []) for f in views]
+            corrected = (tuple(str(e[k]) for k in keys) == corrected_goal
+                         and (e.get("period"), e.get("timeInPeriod")) == (1, "02:17")
+                         and stale_scorer in {str(p) for p in e.get("assistIds", [])})
+            stale = []
+            if corrected:
+                # Certify each stale mirror's full event identity before removing
+                # it. An unknown conflict or duplicate still fails closed.
+                old = corrected_goal[:2] + (stale_scorer,) + corrected_goal[3:]
+                for role, field, rs, owner in zip(groups, views, matched,
+                                                   (stale_scorer, corrected_goal[3])):
+                    rows = role.get(owner, {}).get(field, [])
+                    if len(rs) == 1 and tuple(str(rs[0].get(k)) for k in keys) == old:
+                        if any(r is rs[0] for r in rows):
+                            stale.append((rows, rs[0]))
+            ignored = {id(row) for _, row in stale}
+            remaining = [[row for row in rs if id(row) not in ignored] for rs in matched]
             if any(len(rs) > 1 or any(
                     any(str(row.get(k)) != str(e[k]) for k in keys)
                     or (row.get("shooterArchetype") and row["shooterArchetype"] != tag)
-                    for row in rs) for rs in matched):
+                    for row in rs) for rs in remaining):
                 continue
-            changed = False
-            for role, field, rs, pid in zip(groups, views, matched, (e["shooterId"], e["goalieId"])):
+            for rows, row in stale:
+                rows[:] = [r for r in rows if r is not row]
+            changed = bool(stale)
+            for role, field, rs, pid in zip(groups, views, remaining, (e["shooterId"], e["goalieId"])):
                 if rs:
                     row = rs[0]
                     if row.get("shooterArchetype") and row.get("shooterArchetypeSource"):
@@ -224,8 +244,16 @@ def publish_scouting_archetypes(snapshot, scouting):
                     row.update(source=e["source"], emptyNet=False)
                     # Carry through only the separately sourced exact origin, if
                     # present. MoneyPuck release coordinates are not an EDGE lane.
-                    if e.get("edgeArea") and e.get("edgeAreaSource"):
+                    if not corrected and e.get("edgeArea") and e.get("edgeAreaSource"):
                         row.update(edgeArea=e["edgeArea"], edgeAreaSource=e["edgeAreaSource"])
+                    if corrected:
+                        # Use the current official card's verified finish and
+                        # side, not locations or identity from the old row.
+                        for value, source in (("finishingAction", "ledgerFinishSource"),
+                                              ("goalieTarget", "ledgerTargetSource")):
+                            if e.get(value) and e.get(source):
+                                row[value] = e[value]
+                                row["annotation_source"] = e[source]
                     if e.get("officialShotType"):
                         row["officialShotType"] = e["officialShotType"]
                     entry.setdefault(field, []).append(row)

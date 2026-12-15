@@ -119,3 +119,31 @@ class MoneyPuckScoutingPublication(unittest.TestCase):
         self.assertEqual(publish_scouting_archetypes(s, saved), 0)
         self.assertEqual(saved["skaters"]["41"]["goals"][0]["shooterArchetype"], "interior_receiver")
         self.assertFalse(saved["goalies"]["31"]["concessions"])
+
+    def test_named_official_scorer_correction_does_not_copy_origin_or_touch_other_rows(self):
+        from nhl_true_blender_engine.ledger_moneypuck_events import publish_scouting_archetypes
+        game = "2026020509"
+        nhl = f"https://api-web.nhle.com/v1/gamecenter/{game}/play-by-play"
+        recap = "https://www.nhl.com/news/washington-capitals-seattle-kraken-game-recap-december-10-2026"
+        v = view(gameId=game, eventId=76, date="2026-12-10", source=nhl,
+                 shooterId=8482874, goalieId=8480313, assistIds=[8483570], period=1,
+                 timeInPeriod="02:17", officialShotType="tip-in", goalieTarget="five_hole",
+                 ledgerTargetSource=recap, finishingAction="deflection", ledgerFinishSource=recap)
+        s = attach(v, archive(source(game_id="20509", period="1", time="137",
+                                     shooterPlayerId="8482874", goalieIdForShot="8480313",
+                                     shotType="TIP", shotRebound="0")), 2026)
+        s["generated_at"] = "2026-12-15T14:00:00Z"
+        old = dict(gameId=game, eventId=76, date="2026-12-10", shooterId=8483570,
+                   goalieId=8480313, edgeArea="r_point", source=recap)
+        other = dict(old, eventId=77)
+        saved = {"schema_version":1, "date":"2026-12-15", "as_of":"2026-12-15T13:00:00Z",
+                 "skaters":{"8483570":{"goals":[old.copy(), other]}},
+                 "goalies":{"8480313":{"concessions":[old.copy()]}}}
+        self.assertEqual(publish_scouting_archetypes(s, saved), 1)
+        self.assertEqual(saved["skaters"]["8483570"]["goals"], [other])
+        [e] = saved["skaters"]["8482874"]["goals"]
+        self.assertEqual(saved["goalies"]["8480313"]["concessions"], [e])
+        self.assertEqual((e["finishingAction"], e["goalieTarget"]), ("deflection", "five_hole"))
+        self.assertNotIn("edgeArea", e)
+        self.assertEqual(e["published_at"], s["generated_at"])
+        self.assertEqual(publish_scouting_archetypes(s, saved), 0)
