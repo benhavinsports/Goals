@@ -542,6 +542,17 @@
       "verifiedDisplayName": "Zachary Aston-Reese"
     },
     {
+      "playerId": "8479976",
+      "positionCode": "D",
+      "raw_sha256": "c64c2f4bc274f98138a50a97d2b2e39ce08ab724e6e1bb9d6795c4cf4f5ec50c",
+      "retrieved_at": "2026-12-15T07:47:03.108870+00:00",
+      "shootsCatches": "L",
+      "source": "https://api-web.nhle.com/v1/player/8479976/landing",
+      "verifiedDisplayName": "Juuso Välimäki",
+      "replacesAsciiDamagedDisplayName": "Juuso Vlimki",
+      "archivedRosterAppearances": 10
+    },
+    {
       "playerId": "8480035",
       "positionCode": "D",
       "raw_sha256": "729f6a73838434215099273e53244916b594cfb307cb225c5899a156f8e21b64",
@@ -605,6 +616,17 @@
       "verifiedDisplayName": "Olle Lycksell"
     },
     {
+      "playerId": "8480796",
+      "positionCode": "D",
+      "raw_sha256": "56bc1f9fa34bf59a815c2671cc2a231dfd8685bd23d27c26f53c14035af07b1b",
+      "retrieved_at": "2026-12-15T07:47:01.761647+00:00",
+      "shootsCatches": "L",
+      "source": "https://api-web.nhle.com/v1/player/8480796/landing",
+      "verifiedDisplayName": "Martin Fehérváry",
+      "replacesAsciiDamagedDisplayName": "Martin Fehrvry",
+      "archivedRosterAppearances": 30
+    },
+    {
       "playerId": "8480798",
       "positionCode": "C",
       "raw_sha256": "4e292b88ac8798b27eed4de72f984f06b386b66e7ce6c5ebe9dd18aafa5caf0c",
@@ -612,6 +634,28 @@
       "shootsCatches": "L",
       "source": "https://api-web.nhle.com/v1/player/8480798/landing",
       "verifiedDisplayName": "Philipp Kurashev"
+    },
+    {
+      "playerId": "8480806",
+      "positionCode": "C",
+      "raw_sha256": "36cbbeee811b875e84e057df4164313a8e5d1e1d2f1403e3cbb6e80959059507",
+      "retrieved_at": "2026-12-15T07:47:03.085793+00:00",
+      "shootsCatches": "L",
+      "source": "https://api-web.nhle.com/v1/player/8480806/landing",
+      "verifiedDisplayName": "Isac Lundeström",
+      "replacesAsciiDamagedDisplayName": "Isac Lundestrm",
+      "archivedRosterAppearances": 11
+    },
+    {
+      "playerId": "8480840",
+      "positionCode": "C",
+      "raw_sha256": "b09a25b83719b30ecbc65040ea03ddafb588aea21fbae4837c8d4c72b8b3c0af",
+      "retrieved_at": "2026-12-15T07:47:01.616925+00:00",
+      "shootsCatches": "L",
+      "source": "https://api-web.nhle.com/v1/player/8480840/landing",
+      "verifiedDisplayName": "Oskar Bäck",
+      "replacesAsciiDamagedDisplayName": "Oskar Bck",
+      "archivedRosterAppearances": 13
     },
     {
       "playerId": "8481064",
@@ -731,6 +775,28 @@
       "verifiedDisplayName": "Mike Benning"
     },
     {
+      "playerId": "8482109",
+      "positionCode": "L",
+      "raw_sha256": "de6aa1ae1dafa1bba68f60145a7455cf29e83b2b65d8b5b8cd5cfb62b79c99dc",
+      "retrieved_at": "2026-12-15T07:47:01.653935+00:00",
+      "shootsCatches": "L",
+      "source": "https://api-web.nhle.com/v1/player/8482109/landing",
+      "verifiedDisplayName": "Alexis Lafrenière",
+      "replacesAsciiDamagedDisplayName": "Alexis Lafrenire",
+      "archivedRosterAppearances": 33
+    },
+    {
+      "playerId": "8482116",
+      "positionCode": "C",
+      "raw_sha256": "a1d8b1c8aa3fc3c597aaede3da0f16ad2c5ea46cc106f74463796c492e2e47b2",
+      "retrieved_at": "2026-12-15T07:47:01.761130+00:00",
+      "shootsCatches": "L",
+      "source": "https://api-web.nhle.com/v1/player/8482116/landing",
+      "verifiedDisplayName": "Tim Stützle",
+      "replacesAsciiDamagedDisplayName": "Tim Sttzle",
+      "archivedRosterAppearances": 35
+    },
+    {
       "playerId": "8482117",
       "positionCode": "L",
       "raw_sha256": "0d55ee909ffb5d41f132e516f149346da94415ba7d9b3c01aad48bbdb135b727",
@@ -758,6 +824,17 @@
       "verifiedDisplayName": "Hunter Shepard"
     },
     {
+      "playerId": "8482447",
+      "positionCode": "G",
+      "raw_sha256": "e0550719ca90800e968682357ef1db459320f0c32095ac0ef8e8f80fca2f837e",
+      "retrieved_at": "2026-12-15T07:47:01.652865+00:00",
+      "shootsCatches": "L",
+      "source": "https://api-web.nhle.com/v1/player/8482447/landing",
+      "verifiedDisplayName": "Leevi Meriläinen",
+      "replacesAsciiDamagedDisplayName": "Leevi Merilinen",
+      "archivedRosterAppearances": 34
+    },
+    {
       "playerId": "8482465",
       "positionCode": "G",
       "raw_sha256": "fa2e6ddd1275c10c297da8e23cf549fd0b9227c4f1951777af32db1afdbc22a0",
@@ -774,6 +851,17 @@
       "shootsCatches": "L",
       "source": "https://api-web.nhle.com/v1/player/8482623/landing",
       "verifiedDisplayName": "Josh Dunne"
+    },
+    {
+      "playerId": "8482691",
+      "positionCode": "C",
+      "raw_sha256": "f65b4873dc05adf2a6748d0f18d2002d37d3c1ec9591f0d63060d337e52f1d82",
+      "retrieved_at": "2026-12-15T07:47:01.581291+00:00",
+      "shootsCatches": "L",
+      "source": "https://api-web.nhle.com/v1/player/8482691/landing",
+      "verifiedDisplayName": "Aatu Räty",
+      "replacesAsciiDamagedDisplayName": "Aatu Rty",
+      "archivedRosterAppearances": 7
     },
     {
       "playerId": "8482761",
@@ -857,6 +945,17 @@
       "verifiedDisplayName": "Joakim Kemell"
     },
     {
+      "playerId": "8483476",
+      "positionCode": "R",
+      "raw_sha256": "942ba6551e645b39bcc835072cc7f4b7bb9e029b0c10787ee4e29405d0aed317",
+      "retrieved_at": "2026-12-15T07:47:01.654258+00:00",
+      "shootsCatches": "R",
+      "source": "https://api-web.nhle.com/v1/player/8483476/landing",
+      "verifiedDisplayName": "Jonathan Lekkerimäki",
+      "replacesAsciiDamagedDisplayName": "Jonathan Lekkerimki",
+      "archivedRosterAppearances": 35
+    },
+    {
       "playerId": "8483512",
       "positionCode": "C",
       "raw_sha256": "a4b96c54af908c684abc170fb5ec6a63f40cfddb8055a9ac642ccf8b558e61fd",
@@ -864,6 +963,17 @@
       "shootsCatches": "R",
       "source": "https://api-web.nhle.com/v1/player/8483512/landing",
       "verifiedDisplayName": "Matt Savoie"
+    },
+    {
+      "playerId": "8483515",
+      "positionCode": "L",
+      "raw_sha256": "ede643a3e76cfa33d291ac706f933c53882db975ccb06a1c7a35ace57ecc926b",
+      "retrieved_at": "2026-12-15T07:47:01.797838+00:00",
+      "shootsCatches": "L",
+      "source": "https://api-web.nhle.com/v1/player/8483515/landing",
+      "verifiedDisplayName": "Juraj Slafkovský",
+      "replacesAsciiDamagedDisplayName": "Juraj Slafkovsk",
+      "archivedRosterAppearances": 33
     },
     {
       "playerId": "8483523",
@@ -947,6 +1057,17 @@
       "verifiedDisplayName": "Nikita Tolopilo"
     },
     {
+      "playerId": "8484392",
+      "positionCode": "R",
+      "raw_sha256": "cfb20a39dca8a1994d012edfea8447559c0db34b9b584010e0b5cefc30d023cc",
+      "retrieved_at": "2026-12-15T07:47:03.085442+00:00",
+      "shootsCatches": "R",
+      "source": "https://api-web.nhle.com/v1/player/8484392/landing",
+      "verifiedDisplayName": "Felix Unger Sörum",
+      "replacesAsciiDamagedDisplayName": "Felix Unger Srum",
+      "archivedRosterAppearances": 3
+    },
+    {
       "playerId": "8484529",
       "positionCode": "C",
       "raw_sha256": "6c108e9e3613d1a103adb06d890d85e5a958d3e5138654f877cafda6f8534bbd",
@@ -963,6 +1084,17 @@
       "shootsCatches": "L",
       "source": "https://api-web.nhle.com/v1/player/8484793/landing",
       "verifiedDisplayName": "Sacha Boisvert"
+    },
+    {
+      "playerId": "8484794",
+      "positionCode": "R",
+      "raw_sha256": "4ede388d7862256f622794e407508f5fe97ff6e665ead2b4877229899683f54a",
+      "retrieved_at": "2026-12-15T07:47:01.797433+00:00",
+      "shootsCatches": "R",
+      "source": "https://api-web.nhle.com/v1/player/8484794/landing",
+      "verifiedDisplayName": "Michael Brandsegg-Nygård",
+      "replacesAsciiDamagedDisplayName": "Michael Brandsegg-Nygrd",
+      "archivedRosterAppearances": 31
     },
     {
       "playerId": "8484900",
@@ -1008,6 +1140,17 @@
       "retrieved_at": "2026-12-15T05:03:48.407082+00:00",
       "source": "https://api-web.nhle.com/v1/player/8485511/landing",
       "verifiedDisplayName": "Quinn Hutson"
+    },
+    {
+      "playerId": "8486025",
+      "positionCode": "C",
+      "raw_sha256": "be16dfc714c7dbb60817b638f58f62e588af7a415bfe81edc56e6ff4749e91be",
+      "retrieved_at": "2026-12-15T07:47:01.798082+00:00",
+      "shootsCatches": "R",
+      "source": "https://api-web.nhle.com/v1/player/8486025/landing",
+      "verifiedDisplayName": "Viggo Björck",
+      "replacesAsciiDamagedDisplayName": "Viggo Bjrck",
+      "archivedRosterAppearances": 35
     },
     {
       "playerId": "8486540",

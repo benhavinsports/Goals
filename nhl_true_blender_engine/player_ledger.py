@@ -81,6 +81,33 @@ def archived_display_name(row):
     return label.strip() if isinstance(label, str) and label.strip() and any(c.isalpha() for c in label) else None
 
 
+def attach_matching_mirror_receipt(groups, official_by_key):
+    """Copy an NHL field receipt only across the same credited goal and value."""
+    sources = {"finishingAction": "ledgerFinishSource", "goalieTarget": "ledgerTargetSource",
+               "edgeArea": "edgeAreaSource", "shooterArchetype": "shooterArchetypeSource"}
+    shooters = {ledger_event_key(e): e for c in groups["skaters"].values()
+                for e in c["joined_goal_events"]}
+    for card in groups["goalies"].values():
+        for goalie in card["joined_goal_events"]:
+            key = ledger_event_key(goalie)
+            official = official_by_key.get(key)
+            shooter = shooters.get(key)
+            if not official or official.get("emptyNet") is not False or shooter is None:
+                continue
+            identity = ("shooterId", "goalieId", "date", "period", "timeInPeriod", "officialShotType")
+            if any(str(official.get(f) or "") != str(e.get(f) or "") or official.get(f) is None
+                   for f in identity for e in (shooter, goalie)):
+                continue
+            for field, source_field in sources.items():
+                if not shooter.get(field) or shooter.get(field) != goalie.get(field):
+                    continue
+                for src, dst in ((shooter, goalie), (goalie, shooter)):
+                    receipt = src.get(source_field)
+                    if (not dst.get(source_field) and isinstance(receipt, str)
+                            and re.match(r"https://(?:(?:www\.)?nhl\.com/(?:[^/]+/)*(?:news|video)/|api-web\.nhle\.com/v1/gamecenter/)", receipt)):
+                        dst[source_field] = receipt
+
+
 def build(permanent, master, scouting, annotations, official=None, context=None):
     official = official or {}
     context = context or {}
@@ -170,6 +197,15 @@ def build(permanent, master, scouting, annotations, official=None, context=None)
             position = base.get("position") or money.get("position") or scout.get("position") or identity.get("positionCode") or recovery.get("positionCode") or ("G" if kind == "goalies" else None)
             display_name = base.get("name") or money.get("name") or scout.get("name") or official_name or official_names.get(pid) or KNOWN_NHL_NAMES.get(pid) or archived_display_name(recovery)
             name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("nhl_official_api" if official_name or official_names.get(pid) else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else (recovery["source"] if archived_display_name(recovery) else "unresolved")))))
+            # Correct explicitly audited character loss on the public display
+            # only. Keep the original source payloads and matching IDs intact.
+            archived_name = archived_display_name(recovery)
+            compared_name = recovery.get("replacesAsciiDamagedDisplayName")
+            if (archived_name and compared_name and display_name == compared_name
+                    and archived_name != compared_name
+                    and archived_name.encode("ascii", "ignore").decode() == compared_name
+                    and (recovery["positionCode"] == "G") == (kind == "goalies")):
+                display_name, name_source = archived_name, recovery["source"]
             event_index = {}
             for event in official_rows + scout.get("goals" if kind == "skaters" else "concessions", []) + (by_shooter if kind == "skaters" else by_goalie).get(pid, []):
                 key = ledger_event_key(event)
@@ -231,6 +267,8 @@ def build(permanent, master, scouting, annotations, official=None, context=None)
                 "scorer_annotations_against": by_goalie.get(pid, []) if kind == "goalies" else [],
             }
         groups[kind] = cards
+
+    attach_matching_mirror_receipt(groups, official_by_key)
 
     generated = datetime.now(timezone.utc).isoformat()
     stamps = [str(x) for x in (

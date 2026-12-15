@@ -1,6 +1,6 @@
 """Regression for stale scouting credit overriding the official scorer."""
 import unittest
-from nhl_true_blender_engine.player_ledger import build
+from nhl_true_blender_engine.player_ledger import attach_matching_mirror_receipt, build
 
 class LedgerIdentityJoinTest(unittest.TestCase):
     def test_official_goal_never_gets_joined_to_a_stale_scorer_or_goalie(self):
@@ -27,6 +27,40 @@ class LedgerIdentityJoinTest(unittest.TestCase):
         self.assertNotIn("edgeArea", shooter)
         self.assertFalse(out["skaters"]["8483570"]["joined_goal_events"])
         self.assertEqual(out["skaters"]["8483570"]["scouting"]["goals"], [wrong_scorer, unknown_scorer])
+
+    def test_matching_exact_mirrors_can_share_receipt_not_disputed_values(self):
+        event = dict(gameId="2026020108", eventId=930, shooterId=8478502, goalieId=8475683,
+                     date="2026-10-15", period=3, timeInPeriod="10:05", emptyNet=False,
+                     officialShotType="snap")
+        receipt = "https://www.nhl.com/video/gilbert-6406939592112"
+        s = dict(event, finishingAction="snap", ledgerFinishSource=receipt,
+                 goalieTarget="glove_side", ledgerTargetSource=receipt)
+        g = dict(event, finishingAction="snap", goalieTarget="blocker_side")
+        groups = {"skaters": {"a": {"joined_goal_events": [s]}},
+                  "goalies": {"b": {"joined_goal_events": [g]}}}
+        attach_matching_mirror_receipt(groups, {("2026020108", "930"): event})
+        self.assertEqual(g["ledgerFinishSource"], receipt)
+        self.assertEqual("blocker_side", g["goalieTarget"])
+        self.assertNotIn("ledgerTargetSource", g)
+        g.pop("ledgerFinishSource"); g["goalieId"] = 8476914
+        attach_matching_mirror_receipt(groups, {("2026020108", "930"): event})
+        self.assertNotIn("ledgerFinishSource", g)
+
+    def test_display_repair_restores_only_the_audited_unicode_loss(self):
+        pid = "8482447"
+        source = f"https://api-web.nhle.com/v1/player/{pid}/landing"
+        receipt = dict(playerId=pid, positionCode="G", raw_sha256="a"*64, shootsCatches="L",
+                       source=source, verifiedDisplayName="Leevi Meriläinen",
+                       replacesAsciiDamagedDisplayName="Leevi Merilinen")
+        official = {"archived_profile_identities": {"records": [receipt]}}
+        def make(label):
+            return build({"goalies": {pid: {"name": label, "team": "OTT"}}},
+                         {}, {}, {}, official)["goalies"][pid]
+        fixed = make("Leevi Merilinen")
+        self.assertEqual((fixed["name"], fixed["name_source"]), ("Leevi Meriläinen", source))
+        self.assertEqual(fixed["permanent"]["name"], "Leevi Merilinen")
+        self.assertEqual(fixed["team"], "OTT")
+        self.assertEqual(make("L. Merilainen")["name"], "L. Merilainen")
 
     def test_named_official_archive_preserves_inactive_cards_by_role(self):
         def receipt(pid, pos, label):
