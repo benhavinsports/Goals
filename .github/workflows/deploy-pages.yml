@@ -348,6 +348,7 @@ jobs:
             --context site/data/ledger-player-context.json \
             --output site/data/player-ledger.json
           python -m py_compile nhl_true_blender_engine/master_ledger.py nhl_true_blender_engine/player_ledger.py nhl_true_blender_engine/player_ledger_context.py
+          python -m unittest discover -s tests -p test_player_ledger_context.py -v
           node --check site/ledger.js
           node --test tests/ledger_categories.test.cjs
       - name: Verify and export full Ledger coverage
