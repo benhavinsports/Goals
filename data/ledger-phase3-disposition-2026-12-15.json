@@ -898,5 +898,9 @@
     "exact_conflicts_adjudicated_closed": 0,
     "exact_conflicts_retained_open": 21,
     "note": "This is a full 21-row disposition snapshot. It does not claim the remaining evidence conflicts have been resolved or that the broadcast-caption queue is exhausted."
-  }
+  },
+  "source_register_blob_sha": "1d276d78ae1c4af41bccbcfc6b16e1e18a93b254",
+  "source_register_record_count": 24,
+  "remaining_dispute_count": 21,
+  "prior_resolved_or_compatible_count": 3
 }
