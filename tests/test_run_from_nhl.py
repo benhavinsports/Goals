@@ -1,6 +1,6 @@
 from copy import deepcopy
 import unittest
-from unrestricted.run_from_nhl import (build_ledger, choose_projected_goalie, collect_handedness, derive_projected_route_inputs, evidence_from_source_snapshot, instant)
+from unrestricted.run_from_nhl import (build_ledger, choose_projected_goalie, collect_handedness, derive_projected_route_inputs, evidence_from_source_snapshot, instant, restrict_to_future_games)
 from unrestricted.unrestricted_blender import current_routes
 
 DATE = "2026-12-03"
@@ -259,3 +259,28 @@ class JoinTest(unittest.TestCase):
             build_ledger(CAP, EV, "confirmed")
         with self.assertRaises(ValueError):
             build_ledger(CAP, {**EV, "games": [{**GAME, "home_team": "OTT"}]}, "projected")
+
+
+class LiveSlateFreezeTest(unittest.TestCase):
+    def test_started_games_are_frozen_and_only_future_pregame_games_remain(self):
+        capture = {
+            "date": DATE, "observed_at": NOW,
+            "official_schedule": [
+                dict(GAME, game_state="FUT"),
+                {"game_id":"34","date":DATE,"home_team":"A","away_team":"B",
+                 "start_utc":"2026-12-03T16:00:00Z","game_state":"LIVE"},
+                {"game_id":"35","date":DATE,"home_team":"C","away_team":"D",
+                 "start_utc":"2026-12-04T01:00:00Z","game_state":"LIVE"},
+                {"game_id":"36","date":DATE,"home_team":"E","away_team":"F",
+                 "start_utc":"2026-12-04T02:00:00Z","game_state":"PRE"},
+            ],
+        }
+        games = [{"game_id":gid} for gid in ("33","34","36")]
+        roster = [{"game_id":gid,"player_id":gid} for gid in ("33","34","36")]
+        filtered, future_games, future_roster = restrict_to_future_games(capture, games, roster, NOW)
+        self.assertEqual(filtered["scheduled_game_ids"], ["33","36"])
+        self.assertEqual(filtered["frozen_game_ids"], ["34","35"])
+        self.assertEqual([row["game_id"] for row in filtered["official_schedule"]], ["33","36"])
+        self.assertEqual([row["game_id"] for row in future_games], ["33","36"])
+        self.assertEqual([row["game_id"] for row in future_roster], ["33","36"])
+        self.assertEqual(filtered["observed_at"], NOW)
