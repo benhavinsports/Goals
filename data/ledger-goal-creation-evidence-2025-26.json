@@ -1,0 +1,22 @@
+{
+  "season": "20252026",
+  "snapshot_as_of": "2026-12-15T01:24:05Z",
+  "observed_at": "2026-12-15T01:24:05Z",
+  "annotations": [
+    {
+      "gameId": "2025020681",
+      "eventId": "1035",
+      "shooterId": "8484801",
+      "goalieId": "8475311",
+      "date": "2026-01-07",
+      "selfCreated": true,
+      "creatorIds": [
+        "8484801"
+      ],
+      "source": "https://www.nhl.com/video/sjs-lak-celebrini-scores-goal-against-darcy-kuemper-6387401334112",
+      "published_at": "2026-01-08",
+      "description": "Official NHL highlight shows Celebrini retaining puck control at the blue line, carrying through the slot, and finishing; the official play-by-play credits no assists.",
+      "annotation_method": "Exact official NHL video description joined to the credited unassisted goal by game ID, event ID, and shooter ID."
+    }
+  ]
+}
