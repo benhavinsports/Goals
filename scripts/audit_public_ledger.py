@@ -215,7 +215,7 @@ def main():
     doc = audit(json.loads(raw), json.loads(args.disputes.read_bytes()) if args.disputes else None)
     doc["input"] = {"sha256": hashlib.sha256(raw).hexdigest()}
     args.output.write_text(json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
-    print(json.dumps({k: doc[k] for k in ("generated_at", "technical_integrity", "profile_totals", "credited_goals", "event_field_states", "open_conflict_fields_in_frozen_review")}, sort_keys=True))
+    print(json.dumps({k: doc[k] for k in ("generated_at", "technical_integrity", "profile_totals", "credited_goals", "event_field_states", "open_conflict_fields_in_frozen_review", "field_review_summary")}, sort_keys=True))
     if args.max_age_hours is not None:
         hours = (datetime.now(timezone.utc) - datetime.fromisoformat(doc["generated_at"])).total_seconds() / 3600
         if not -0.25 <= hours <= args.max_age_hours:
