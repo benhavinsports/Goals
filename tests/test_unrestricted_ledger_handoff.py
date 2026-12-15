@@ -282,3 +282,10 @@ class LedgerHandoff(unittest.TestCase):
         self.assertNotIn("selfCreated", unmatched[0])
         self.assertEqual(mismatch_coverage["exact_event_matches"], 0)
         self.assertEqual(len(mismatch_coverage["unmatched_annotations"]), 1)
+
+        earlier_cutoff = datetime(2026, 12, 14, 23, 59, tzinfo=timezone.utc)
+        historical, historical_coverage = enrich_goal_creation_evidence(
+            [event], earlier_cutoff, root=root
+        )
+        self.assertNotIn("selfCreated", historical[0])
+        self.assertEqual(historical_coverage["status"], "NOT_YET_AVAILABLE_AS_OF_RUN")
