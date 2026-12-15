@@ -179,7 +179,8 @@ class MoneyPuckScoutingPublication(unittest.TestCase):
         clip = "https://www.nhl.com/video/official-credited-goal-123"
         nhl = "https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play"
         spec = dict(finishingAction="one_timer", goalieTarget="glove_side", edgeArea="r_circle",
-                    ledgerFinishSource=clip, ledgerTargetSource=clip, edgeAreaSource=clip)
+                    ledgerFinishSource="https://www.nhl.com/blackhawks/news/credited-goal",
+                    ledgerTargetSource=clip, edgeAreaSource=clip)
         fixed = view(**spec, source=nhl, date="2026-12-12")
         fixed["generated_at"] = "2026-12-15T14:00:00Z"
         cutoff = datetime(2026,12,15,14,1,tzinfo=timezone.utc)

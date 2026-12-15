@@ -309,8 +309,11 @@ def publish_existing_official_routes(snapshot, scouting, keys, published):
 
     def official(source):
         url = urlsplit(source or "")
+        parts = url.path.lstrip("/").split("/", 2)
         return (url.scheme == "https" and url.netloc in {"nhl.com", "www.nhl.com"}
-                and url.path.startswith(("/news/", "/video/")))
+                and len(parts) >= 2 and (parts[0] in {"news", "video"}
+                                         or (len(parts) == 3 and parts[0].isalpha()
+                                             and parts[1] == "news")))
 
     views = (("skaters", "goals"), ("goalies", "concessions"))
     saved = defaultdict(list)
