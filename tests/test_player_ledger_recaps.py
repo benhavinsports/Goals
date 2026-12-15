@@ -3,6 +3,8 @@ import unittest
 from nhl_true_blender_engine.player_ledger_recaps import (
     CREDITED_TOUCH_CORRECTIONS, GAME_0506_LEGACY_RECAP, GAME_0506_RECAP, collect, enrich,
 )
+from nhl_true_blender_engine.player_ledger import build
+import hashlib
 
 
 class PlayerLedgerRecapsTest(unittest.TestCase):
@@ -39,6 +41,89 @@ class PlayerLedgerRecapsTest(unittest.TestCase):
         self.assertIn("/video/chi-van-debrusk-", result["ledgerFinishSource"])
         self.assertEqual(result["shooterArchetypeSource"], recap["source"])
         self.assertNotIn("goalieTarget", result)
+
+
+    def test_batherson_shootout_clip_is_replaced_with_exact_regular_season_goal(self):
+        old_clip = "https://nhl.com/video/nsh-ott-pinto-scores-goal-against-matt-murray-6406627326112"
+        correct_clip = "https://www.nhl.com/video/topic/highlights/nsh-ott-batherson-scores-goal-against-matt-murray-6406629011112"
+        recap = "https://www.nhl.com/news/nashville-predators-ottawa-senators-game-recap-october-10-2026"
+        excerpt = "Batherson tied it 2-2 by tipping a shot from Shane Pinto past Matt Murray."
+        excerpt_hash = "8b08c921bad484fd174aa3d7c6e0fb3c4a0f38c9c3f71a5499a25848182a5e8a"
+        self.assertEqual(hashlib.sha256(excerpt.encode("utf-8")).hexdigest(), excerpt_hash)
+        row = {
+            "gameId": "2026020076", "eventId": 1091, "shooterId": "8480208", "goalieId": "8483575",
+            "shooterName": "Drake Batherson", "shooterLastName": "Batherson",
+            "date": "2026-10-10", "period": 3, "timeInPeriod": "18:37",
+            "officialShotType": "deflected", "emptyNet": False,
+            "source": "https://api-web.nhle.com/v1/gamecenter/2026020076/play-by-play",
+            "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020076/play-by-play",
+            "clip": old_clip, "finishingAction": "deflection", "ledgerFinishSource": old_clip,
+        }
+        annotations, _ = collect(
+            {"games": [], "skaters": {"8480208": [row]}},
+            collector=lambda *args, **kwargs: ([], []),
+        )
+        got = enrich(dict(row), annotations)
+        self.assertEqual(got["clip"], correct_clip)
+        self.assertEqual(got["ledgerFinishSource"], recap)
+        self.assertEqual(got["finishingAction"], "deflection")
+        self.assertEqual(got["ledgerRejectedClip"]["source"], old_clip)
+        self.assertEqual(got["ledgerRejectedFinishSource"]["source"], old_clip)
+        self.assertEqual(got["ledgerFinishSourceExcerpt"], excerpt)
+        self.assertEqual(got["ledgerFinishSourceExcerptSha256"], excerpt_hash)
+        self.assertEqual(got["ledgerFinishSourceExcerptHashKind"], "sha256_of_exact_official_excerpt")
+        self.assertNotIn("goalieTarget", got)
+        self.assertEqual(enrich(dict(got), annotations), got)
+
+        for override in (
+            {"eventId": 1092}, {"shooterId": "8480209"}, {"goalieId": "8483576"},
+            {"timeInPeriod": "18:36"}, {"officialShotType": "wrist"},
+        ):
+            bad = {**row, **override}
+            bad_annotations, _ = collect(
+                {"games": [], "skaters": {"8480208": [bad]}},
+                collector=lambda *args, **kwargs: ([], []),
+            )
+            unchanged = enrich(dict(bad), bad_annotations)
+            self.assertEqual(unchanged["clip"], old_clip)
+            self.assertNotIn("ledgerRejectedClip", unchanged)
+            self.assertEqual(unchanged["ledgerFinishSource"], old_clip)
+
+    def test_player_card_mirrors_publish_the_corrected_batherson_clip(self):
+        old_clip = "https://nhl.com/video/nsh-ott-pinto-scores-goal-against-matt-murray-6406627326112"
+        correct_clip = "https://www.nhl.com/video/topic/highlights/nsh-ott-batherson-scores-goal-against-matt-murray-6406629011112"
+        recap = "https://www.nhl.com/news/nashville-predators-ottawa-senators-game-recap-october-10-2026"
+        row = {
+            "gameId": "2026020076", "eventId": 1091, "shooterId": "8480208", "goalieId": "8483575",
+            "shooterName": "Drake Batherson", "shooterLastName": "Batherson",
+            "date": "2026-10-10", "period": 3, "timeInPeriod": "18:37",
+            "officialShotType": "deflected", "emptyNet": False,
+            "source": "https://api-web.nhle.com/v1/gamecenter/2026020076/play-by-play",
+            "official_source": "https://api-web.nhle.com/v1/gamecenter/2026020076/play-by-play",
+            "clip": old_clip, "finishingAction": "deflection", "ledgerFinishSource": old_clip,
+        }
+        annotations, _ = collect(
+            {"games": [], "skaters": {"8480208": [row]}},
+            collector=lambda *args, **kwargs: ([], []),
+        )
+        official = {
+            "players": {
+                "8480208": {"firstName": {"default": "Drake"}, "lastName": {"default": "Batherson"}, "positionCode": "R"},
+                "8483575": {"firstName": {"default": "Matt"}, "lastName": {"default": "Murray"}, "positionCode": "G"},
+            },
+            "hands": {}, "skaters": {"8480208": [row]}, "goalies": {"8483575": [row]},
+            "recap_annotations": annotations,
+        }
+        cards = build({}, {}, {}, {}, official)
+        for role, pid in (("skaters", "8480208"), ("goalies", "8483575")):
+            card = cards[role][pid]
+            for field in ("official_goal_events", "joined_goal_events"):
+                event = card[field][0]
+                self.assertEqual(event["clip"], correct_clip)
+                self.assertEqual(event["ledgerFinishSource"], recap)
+                self.assertEqual(event["ledgerRejectedClip"]["source"], old_clip)
+                self.assertEqual(event["finishingAction"], "deflection")
+                self.assertNotIn("goalieTarget", event)
 
 
     def test_game_0506_exact_finish_receipts_and_legacy_corrections(self):

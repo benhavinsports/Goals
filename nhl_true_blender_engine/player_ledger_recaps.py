@@ -1,4 +1,5 @@
 """Supplement public player cards from official, event-matched season recaps."""
+import hashlib
 from unrestricted.nhl_recap_evidence import collect_annotations, official_recap, recap_url
 
 
@@ -48,11 +49,18 @@ RECAP_REVIEWED = {
         "source": "https://www.nhl.com/video/chi-van-debrusk-scores-goal-against-drew-commesso-6408749455112",
         "finishingAction": "put_back",
     },
-    # Drake Batherson: official clip description; no net-entry claim.
+    # Drake Batherson: the prior PBP highlight was Pinto's separate shootout
+    # winner. This exact regular-season event is Batherson's 18:37 tying goal.
     ("2026020076", "1091", "8480208", "8483575"): {
         "date": "2026-10-10", "period": 3, "timeInPeriod": "18:37",
-        "source": "https://www.nhl.com/video/nsh-ott-pinto-scores-goal-against-matt-murray-6406627326112",
+        "officialShotType": "deflected", "emptyNet": False,
+        "source": "https://www.nhl.com/news/nashville-predators-ottawa-senators-game-recap-october-10-2026",
+        "source_excerpt": "Batherson tied it 2-2 by tipping a shot from Shane Pinto past Matt Murray.",
+        "source_excerpt_sha256": "8b08c921bad484fd174aa3d7c6e0fb3c4a0f38c9c3f71a5499a25848182a5e8a",
         "finishingAction": "deflection",
+        "prior_clip": "https://www.nhl.com/video/nsh-ott-pinto-scores-goal-against-matt-murray-6406627326112",
+        "clip": "https://www.nhl.com/video/topic/highlights/nsh-ott-batherson-scores-goal-against-matt-murray-6406629011112",
+        "clip_correction_reason": "The prior highlight is Shane Pinto's separate shootout winner. The corrected highlight is Drake Batherson's 18:37 third-period tying goal.",
     },
     # Pius Suter: official clip description; no net-entry claim.
     ("2026020461", "697", "8480459", "8482123"): {
@@ -281,7 +289,12 @@ def collect(official, collector=collect_annotations, fetch=official_recap):
     for row in normalized:
         ref = RECAP_REVIEWED.get(event_key(row))
         if (ref and row.get("emptyNet") is False
-                and all(row.get(k) == ref[k] for k in ("date", "period", "timeInPeriod"))):
+                and all(row.get(k) == ref[k] for k in ("date", "period", "timeInPeriod"))
+                and (not ref.get("officialShotType") or row.get("officialShotType") == ref["officialShotType"])):
+            if ref.get("source_excerpt"):
+                digest = hashlib.sha256(ref["source_excerpt"].encode("utf-8")).hexdigest()
+                if digest != ref.get("source_excerpt_sha256"):
+                    raise ValueError(f"Invalid reviewed source excerpt hash: {event_key(row)}")
             saved = enrichments.setdefault(event_key(row), {})
             for k, value in ref.items():
                 if k not in saved:
@@ -292,6 +305,17 @@ def collect(official, collector=collect_annotations, fetch=official_recap):
                         saved["ledgerFinishSource"] = ref["source"]
                     if k == "goalieTarget":
                         saved["ledgerTargetSource"] = ref["source"]
+            # If a broad clip collector attached the known wrong highlight,
+            # replace only that exact prior clip with the reviewed event clip.
+            prior = ref.get("prior_clip")
+            if prior and saved.get("source"):
+                saved_source = saved["source"].replace("https://nhl.com/", "https://www.nhl.com/", 1)
+                if saved_source == prior:
+                    saved["source"] = ref["source"]
+            if prior and saved.get("ledgerFinishSource"):
+                finish_source = saved["ledgerFinishSource"].replace("https://nhl.com/", "https://www.nhl.com/", 1)
+                if finish_source == prior:
+                    saved["ledgerFinishSource"] = ref["source"]
             if ref.get("shooterArchetype") and saved.get("shooterArchetype") == ref["shooterArchetype"]:
                 saved.setdefault("shooterArchetypeSource", ref["source"])
             if ref.get("edgeArea") and saved.get("edgeArea") == ref["edgeArea"]:
@@ -330,12 +354,34 @@ def enrich(row, by_event):
     receipt = by_event.get(event_key(row))
     if not receipt or not receipt.get("source"):
         return row
+    # Correct a known wrong event-to-highlight link only when the exact prior
+    # clip is still attached to this exact credited goal.
+    prior_clip = receipt.get("prior_clip")
+    corrected_clip = receipt.get("clip")
+    current_clip = (row.get("clip") or "").replace("https://nhl.com/", "https://www.nhl.com/", 1)
+    if prior_clip and corrected_clip and current_clip == prior_clip:
+        row.setdefault("ledgerRejectedClip", {
+            "source": row.get("clip"),
+            "reason": receipt.get("clip_correction_reason") or "Wrong event-linked highlight replaced by exact credited-goal clip.",
+        })
+        row["clip"] = corrected_clip
     # Keep semantic value and its source together; disagreement is not proof.
     for field, source_field in (("shooterArchetype", "shooterArchetypeSource"),
                                 ("edgeArea", "edgeAreaSource"),
                                 ("goalieTarget", "ledgerTargetSource"),
                                 ("finishingAction", "ledgerFinishSource")):
-        if not receipt.get(field) or row.get(field):
+        if not receipt.get(field):
+            continue
+        if field == "finishingAction" and row.get(field) == receipt.get(field) and prior_clip:
+            current_source = (row.get(source_field) or "").replace("https://nhl.com/", "https://www.nhl.com/", 1)
+            if current_source == prior_clip:
+                row.setdefault("ledgerRejectedFinishSource", {
+                    "source": row.get(source_field),
+                    "reason": receipt.get("clip_correction_reason") or "Prior source was attached to a different event.",
+                })
+                row[source_field] = receipt.get("source")
+                continue
+        if row.get(field):
             continue
         if field == "goalieTarget" and row.get("finishingAction") and receipt.get("finishingAction") not in (None, row["finishingAction"]):
             continue
@@ -343,4 +389,10 @@ def enrich(row, by_event):
             continue
         row[field] = receipt[field]
         row[source_field] = receipt.get(source_field) or receipt["source"]
+    if (receipt.get("source_excerpt") and receipt.get("source_excerpt_sha256")
+            and row.get("finishingAction") == receipt.get("finishingAction")
+            and row.get("ledgerFinishSource") == receipt.get("source")):
+        row["ledgerFinishSourceExcerpt"] = receipt["source_excerpt"]
+        row["ledgerFinishSourceExcerptSha256"] = receipt["source_excerpt_sha256"]
+        row["ledgerFinishSourceExcerptHashKind"] = "sha256_of_exact_official_excerpt"
     return row
