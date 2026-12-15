@@ -1,4 +1,5 @@
 """Supplement public player cards from official, event-matched season recaps."""
+import hashlib
 from unrestricted.nhl_recap_evidence import collect_annotations, official_recap, recap_url
 
 
