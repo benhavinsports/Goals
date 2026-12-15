@@ -143,7 +143,7 @@
     const fields = {
       lineup: ["team", "projected_units", "projected_unit", "goalie", "availability", "mode", "confirmed", "shoots"],
       deployment: ["team", "unit", "role", "role_projection_method", "role_evidence_goal", "not_current_role_confirmation", "mode", "confirmed"],
-      goalie_start: ["team", "opponent", "home_away", "goalie_status", "mode", "confirmed", "start_utc"]
+      goalie_start: ["team", "opponent", "home_away", "goalie_status", "mode", "confirmed", "game_mode", "game_confirmed", "start_utc"]
     }[kind] || [];
     for (const row of rows) {
       const item = el("article", "event-item");
