@@ -1,7 +1,7 @@
 import unittest
 
 from unrestricted.run_g0_g10 import (
-    run, resolve_collectively, scorer_goal_zone_alignment, evidence_axes, valid_goals, utc_instant,
+    run, resolve_collectively, scorer_goal_zone_alignment, evidence_axes, valid_goals, utc_instant, goal_creation_evidence,
 )
 from unrestricted.run_from_nhl import derive_projected_route_inputs
 from unrestricted.unrestricted_blender import goal_zone
@@ -453,6 +453,20 @@ class SequentialEliminationTests(unittest.TestCase):
         g8 = next(r for r in result["gate_trace"]["G8"]["records"] if r["player_id"] == "p0")
         self.assertEqual(g8["ownership"][0]["decision"], "PASS")
         self.assertEqual(g8["ownership"][0]["creation_evidence_status"], "UNKNOWN")
+
+    def test_documented_self_created_access_is_not_mislabelled_as_a_previous_assist(self):
+        event = {
+            "gameId": "2025020681", "eventId": 1035, "shooterId": "p0",
+            "source": NHL, "published_at": AS_OF,
+            "selfCreated": True, "creatorIds": ["p0"],
+            "selfCreatedSource": "https://www.nhl.com/video/official-highlight",
+            "selfCreatedPublishedAt": AS_OF,
+        }
+        evidence = goal_creation_evidence(event, utc_instant(AS_OF), "p0")
+        self.assertEqual(evidence["status"], "SUPPORTED")
+        self.assertEqual(evidence["kind"], "documented_self_created_access")
+        self.assertEqual(evidence["setup_player_ids"], [])
+        self.assertEqual(evidence["creator_player_ids"], ["p0"])
 
     def test_conflicting_assist_credit_does_not_conflict_the_credited_finish(self):
         finish = goal("own-p0", 100, "p0", "UNRELATED_GOALIE",
