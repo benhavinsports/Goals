@@ -140,8 +140,8 @@ def audit(snapshot, disputes=None):
             fields = {
                 "identity": named_field(card.get("name"), card.get("name_source"), s.get("permanent_profiles_as_of") if card.get("name_source") == "permanent_profile" else None),
                 "position": named_field(card.get("position"), profile_identity.get("source") if profile_identity.get("positionCode") == card.get("position") else card.get("name_source"), profile_identity.get("retrieved_at")),
-                "current_team": named_field(card.get("team"), card.get("name_source")),
-                "season_teams": named_field(card.get("teams"), "published profile team list"),
+                "current_team": applicable_field(card.get("team"), card.get("name_source"), applicable=(active or bool(card.get("team")))),
+                "season_teams": applicable_field(card.get("teams"), "published profile team list", applicable=(active or bool(card.get("teams")))),
                 "team_history": named_field(scout.get("team_history") or permanent.get("team_history")),
                 "shoots_or_catches": named_field(hand.get("hand"), hand.get("source"), profile_identity.get("retrieved_at") if hand.get("source") == profile_identity.get("source") else None),
                 "edge_zones": applicable_field(len(edge.get("areas") or {}), edge.get("source"), edge.get("observed_at") or edge.get("published_at") or edge.get("date"), applicable=active),
