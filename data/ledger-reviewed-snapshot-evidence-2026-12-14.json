@@ -27804,6 +27804,16 @@
           "excerpt_sha256": "910560caf8c11426771f5e17d3f1af3d92a69bb9428b09675be85e9df6c3ba63",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "value": "wrist"
+        },
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/video/nyi-min-schaefer-scores-goal-against-jesper-wallstedt-6407627213112",
+          "type": "official_clip",
+          "source_sha256": "64d976fee2c2e257a93e3c1a125c0f2df7b393c9d83bc6196961fc2dcb5e0496",
+          "video_sha256": "68d4d5adabb95adb7bb1dcb3c8cb4b9431a781c0785875d527f68f6672021815",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "observation": "The exact credited goal is Schaefer directly finishing the rebound from Heineman’s first shot.",
+          "broadcast_cue": "00:12.220"
         }
       }
     },
@@ -29858,6 +29868,121 @@
           "observation": "The commentary distinguishes Connolly’s initial release from the puck deflecting off credited scorer Marner and going past Daws’ left pad. Daws catches left.",
           "broadcast_cue": "00:39.700",
           "handedness_source": "https://api-web.nhle.com/v1/roster/WPG/20262027"
+        }
+      }
+    },
+    {
+      "gameId": "2026020170",
+      "eventId": 986,
+      "shooterId": 8483489,
+      "goalieId": 8477968,
+      "date": "2026-10-24",
+      "period": 3,
+      "timeInPeriod": "12:00",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "328dd4b207025a94b4efdca1a502f25c1c11343745452841a38a8edcf586b737",
+      "fields": {
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/video/sjs-bos-minten-scores-ppg-against-alex-nedeljkovic-6407361070112",
+          "type": "official_clip",
+          "source_sha256": "cd68f408c93089fb9e74e49f1a8dcdbb7b863149a11b1eab748851fe991783a4",
+          "video_sha256": "048834f44094aeb7eb32752f1af184f07c0c876f52317ff0326f3f0b9bbee244",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "observation": "The official call identifies Minten directly finishing the rebound after the original save.",
+          "broadcast_cue": "00:41.800"
+        }
+      }
+    },
+    {
+      "gameId": "2026020269",
+      "eventId": 1017,
+      "shooterId": 8480849,
+      "goalieId": 8481035,
+      "date": "2026-11-07",
+      "period": 3,
+      "timeInPeriod": "09:53",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "bca28681d28676fb48da318695867f45045f4fc62d06699dde99660582bf7db5",
+      "fields": {
+        "shooterArchetype": {
+          "value": "net_front_redirector",
+          "source": "https://www.nhl.com/video/uta-ott-hayton-scores-goal-against-samuel-ersson-6408087314112",
+          "type": "official_clip",
+          "source_sha256": "ae01a15ef522a38ad3e7188cb26d07ed9e7935b42e6ee5a039127854d4551010",
+          "video_sha256": "fd8eb7eaf335335355ad7b18c830f29b4f36a8eb2369b8d25f7119a66a6ae8dc",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "observation": "The NHL call describes Hayton’s credited deflection in front. Official goal credit confirms he is the final scoring touch.",
+          "broadcast_cue": "00:18.740"
+        }
+      }
+    },
+    {
+      "gameId": "2026020275",
+      "eventId": 124,
+      "shooterId": 8478438,
+      "goalieId": 8475311,
+      "date": "2026-11-07",
+      "period": 1,
+      "timeInPeriod": "05:10",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "f5716bacaf47b07830154d5d78eece0dc69618d7fc306af0a8b466e3ae41b1c2",
+      "fields": {
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/video/pit-lak-novak-scores-goal-against-darcy-kuemper-6408084169112",
+          "type": "official_clip",
+          "source_sha256": "ea8abe8513fa473123a992a4ce9d483a438762ab83183228e6797b611501e5f0",
+          "video_sha256": "8d9a90a692c4ac596be69ab7e0a2a98467199be78b242c5b5306bcd07723e5aa",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "observation": "Kepper saved the prior shot and Novak directly buried the rebound on his credited goal.",
+          "broadcast_cue": "00:15.620"
+        }
+      }
+    },
+    {
+      "gameId": "2026020318",
+      "eventId": 610,
+      "shooterId": 8480003,
+      "goalieId": 8479292,
+      "date": "2026-11-14",
+      "period": 2,
+      "timeInPeriod": "10:33",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "64a2365040aeffd807e8701262ab4ca54e031e9bf2ee8dfbcf4ab6907c57d0b5",
+      "fields": {
+        "shooterArchetype": {
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/video/njd-wsh-boqvist-scores-goal-against-charlie-lindgren-6408396814112",
+          "type": "official_clip",
+          "source_sha256": "15590fa0a0e5b2275ea1f1c7ed774bd31f54eb17dbf66ca6b06a354f4d8ea97f",
+          "video_sha256": "84c2179359a3f6f6eff15b0873e5567ee35fdb39eee275910e31792413b458f9",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "observation": "The official goal call identifies Boqvist directly finishing the rebound after the first attempt was saved; the official goal record confirms the credit.",
+          "broadcast_cue": "00:08.800"
+        }
+      }
+    },
+    {
+      "gameId": "2026020515",
+      "eventId": 281,
+      "shooterId": 8483515,
+      "goalieId": 8475660,
+      "date": "2026-12-12",
+      "period": 1,
+      "timeInPeriod": "11:01",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "da7fe41fd93af5dd3e17748a615b3f7683a07a1f9c4729a48868f04636cf5988",
+      "fields": {
+        "shooterArchetype": {
+          "value": "net_front_redirector",
+          "source": "https://www.nhl.com/video/mtl-cbj-slafkovsky-scores-goal-against-cam-talbot-6409622684112",
+          "type": "official_clip",
+          "source_sha256": "de9ce872240aff1f6a44aab67d8822ed944bedf96742b3ed1a6bbb4616e98dd1",
+          "video_sha256": "5015606d6a516d11e7f7e0368c2e31e4941c23601754c5e70f8a7ac039755729",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "observation": "The credited Slafkovský tip on Hutson’s shot is specifically identified in front of the net, distinct from the initial point release.",
+          "broadcast_cue": "00:14.860"
         }
       }
     }
