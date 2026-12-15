@@ -238,7 +238,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python - <<'PY'
-          import io, json, os, subprocess, zipfile
+          import io, json, os, subprocess, zipfile, tarfile
           from pathlib import Path
           from collections import Counter
           from datetime import datetime, timezone
@@ -248,6 +248,21 @@ jobs:
           from nhl_true_blender_engine.player_ledger_context import build_context
           context_cache=Path('.ledger-player-context-cache/ledger-player-context.json')
           previous_context=json.loads(context_cache.read_text()) if context_cache.exists() else {}
+          if not previous_context:
+              # One-time bootstrap from the last pre-expiry public archive that
+              # retained all 19 input snapshots; subsequent runs use Actions cache.
+              bootstrap_artifact_id='16847283702'
+              try:
+                  with zipfile.ZipFile(io.BytesIO(api(f'repos/{repo}/actions/artifacts/{bootstrap_artifact_id}/zip'))) as archive:
+                      payload=archive.read('artifact.tar')
+                  with tarfile.open(fileobj=io.BytesIO(payload), mode='r:') as pages:
+                      member=pages.extractfile('./data/ledger-player-context.json')
+                      if member:
+                          previous_context=json.loads(member.read())
+                          print('Bootstrapped cumulative player context from Pages artifact',bootstrap_artifact_id,
+                                'source snapshots:',previous_context.get('source_snapshot_count'))
+              except Exception as exc:
+                  print('Prior context bootstrap unavailable; retain current artifact evidence only:',exc)
           repo=os.environ['GITHUB_REPOSITORY']
           def api(endpoint):
               return subprocess.check_output(['gh','api',endpoint])
