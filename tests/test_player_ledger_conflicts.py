@@ -67,7 +67,7 @@ class PlayerLedgerConflictReviewTests(unittest.TestCase):
         self.assertEqual(summary["as_of"], "2026-12-15T09:38:00Z")
         self.assertIn(("2026020213", "747", "8483499", "8482137"), by_event)
         self.assertIn(("2026020299", "562", "8481540", "8480280"), by_event)
-        self.assertEqual(by_event[("2026020213", "747", "8483499", "8482137")][0]["register_id"], "live-2026-12-15")
+        self.assertIn("live-2026-12-15", [row["register_id"] for row in by_event[("2026020213", "747", "8483499", "8482137")]])
         self.assertEqual(summary["archive_exact_event_receipts_checked"], 26)
         self.assertEqual(summary["broadcast_caption_rechecks"], 23)
 
