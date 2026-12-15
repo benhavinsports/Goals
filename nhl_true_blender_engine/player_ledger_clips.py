@@ -36,7 +36,7 @@ ARCHETYPES = {
 TARGETS = {
     "glove_side": r"\b(?:over|under|past|by|underneath) (?:the |his |[a-z' .-]{1,32}'s )?(?:glove|catching glove)\b|\b(?:high|low|beats? [a-z .'-]{2,42}) glove[- ]side\b",
     "blocker_side": r"\b(?:over|under|past|by|underneath) (?:the |his |[a-z' .-]{1,32}'s )?blocker\b|\b(?:high|low|beats? [a-z .'-]{2,42}) blocker[- ]side\b",
-    "five_hole": r"\b(?:through|goes|slides|sneaks|slips|tucks)[^.;]{0,35}\bfive[- ]hole\b|\b(?:through|between) (?:the |his |[a-z' .-]{1,32}'s )?(?:legs|pads)\b|\\bbetween the irons\\b",
+    "five_hole": r"\b(?:through|goes|slides|sneaks|slips|tucks)[^.;]{0,35}\bfive[- ]hole\b|\b(?:through|between) (?:the |his |[a-z' .-]{1,32}'s )?(?:legs|pads)\b|\bbetween the irons\b",
     "over_shoulder": r"\bover (?:the |his |[a-z' .-]{1,32}'s )?(?:left |right )?shoulder\b",
 }
 ZONES = {
