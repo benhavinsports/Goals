@@ -3435,6 +3435,13 @@
           "source": "https://www.nhl.com/video/vgk-tor-tavares-scores-goal-against-adin-hill-6409640833112",
           "type": "official_clip",
           "source_sha256": "984f366b548465364f4b94971be7f2d4375a2a964c9501e1cb9db155fc15b4a4"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-toronto-maple-leafs-game-recap-december-12-2026",
+          "source_sha256": "71a412fc49ce24574aed8b412f4276857fe1fb6c8ceaf862f1c4aaca57f4dc8f",
+          "receipt_kind": "official_exact_event_recap"
         }
       }
     },
@@ -14499,6 +14506,118 @@
           "value": "blocker_side",
           "source": "https://www.nhl.com/devils/news/topic/game-day/njd-vs-nyr/10-15-2026/2026020113/game-story-2026020113",
           "source_sha256": "ae0dcbe8f849ecba071adfa3aa874e117c0ffdceee4bd66d3dd8bda5f73e7e4a",
+          "receipt_kind": "official_exact_event_recap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020427",
+      "eventId": 947,
+      "shooterId": 8478402,
+      "goalieId": 8478916,
+      "date": "2026-11-28",
+      "period": 3,
+      "timeInPeriod": "10:45",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "9af0eaf33f91c5616be3a17960e63a049fa23c59ca4a9dc161c31ff9f98e0e6a",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "backhand",
+          "source": "https://www.nhl.com/video/edm-sea-mcdavid-scores-goal-against-joey-daccord-6409000113112",
+          "source_sha256": "7a1ac725e1bbc4f85fdf34115ff76fe24d40122364f85a02b3d4bf7597fe16b9",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:12.640",
+            "00:19.160"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020430",
+      "eventId": 186,
+      "shooterId": 8474564,
+      "goalieId": 8476999,
+      "date": "2026-11-30",
+      "period": 1,
+      "timeInPeriod": "06:17",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "2f40f3b10d44fbf987a6a11d78b37b8f3dba521f73c9863f13e0afff8f3cbc54",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "backhand",
+          "source": "https://www.nhl.com/video/ott-nsh-stamkos-scores-goal-against-linus-ullmark-6409048809112",
+          "source_sha256": "57114193bee5ab5269c863b2dca356ad361427efdd3395e8ea8b9160ae33340f",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:08.500",
+            "00:10.220"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020396",
+      "eventId": 672,
+      "shooterId": 8484386,
+      "goalieId": 8482661,
+      "date": "2026-11-25",
+      "period": 2,
+      "timeInPeriod": "06:31",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "c0b9241503c688236c01a48537c5406467d71c767b15d27bb48acb07b98909d5",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "backhand",
+          "source": "https://www.nhl.com/video/uta-min-simashev-scores-goal-against-jesper-wallstedt-6408901199112",
+          "source_sha256": "c113e4ddf8649774e8ecb817e9eeee2e3f48c1fa03315756f6ac42adb6d3bbff",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "cue": [
+            "00:36.220",
+            "00:38.740"
+          ]
+        }
+      }
+    },
+    {
+      "gameId": "2026020455",
+      "eventId": 1065,
+      "shooterId": 8480802,
+      "goalieId": 8481692,
+      "date": "2026-12-03",
+      "period": 3,
+      "timeInPeriod": "17:36",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "0b71348a046f4ea0a59ba3c49a9584ea535c90b4b92f89f2a9e2cee2579d0648",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_recap",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/news/buffalo-sabres-calgary-flames-game-recap-december-3-2026",
+          "source_sha256": "f0f1821586863e82902e2bbbcfb4bb03d95c1dcadcc00115f53f713b726cea33",
+          "receipt_kind": "official_exact_event_recap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020519",
+      "eventId": 1136,
+      "shooterId": 8478397,
+      "goalieId": 8476932,
+      "date": "2026-12-12",
+      "period": 3,
+      "timeInPeriod": "18:56",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "3acc4c352ee037e9e70e6a55b1f1082a54b4c7326efc5f80ff37fc3a127695b3",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "value": "one_timer",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-toronto-maple-leafs-game-recap-december-12-2026",
+          "source_sha256": "71a412fc49ce24574aed8b412f4276857fe1fb6c8ceaf862f1c4aaca57f4dc8f",
           "receipt_kind": "official_exact_event_recap"
         }
       }
