@@ -65,6 +65,12 @@ class PlayerLedgerConflictReviewTests(unittest.TestCase):
         self.assertEqual(len(by_event[("2026020001", "15", "10", "20")]), 4)
         self.assertEqual(len(by_event[("2026020002", "16", "10", "20")]), 1)
 
+    def test_register_timestamp_uses_top_level_snapshot_as_of(self):
+        payload = self.payload()
+        payload["snapshot_as_of"] = "2026-12-14T14:34:09.346360+00:00"
+        by_event, summary = index(payload)
+        self.assertEqual(summary["as_of"], payload["snapshot_as_of"])
+
     def test_attachment_requires_game_event_scorer_and_goalie_identity(self):
         by_event, _ = index(self.payload())
         row = self.event()
