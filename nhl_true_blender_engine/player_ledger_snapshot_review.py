@@ -38,14 +38,14 @@ def load(path=ARTIFACT):
     return out
 
 
-def enrich(row, index):
+def enrich(row, index, *, credited_source=None):
     review = index.get(key(row))
     if not review or row.get("emptyNet") is not False:
         return row
     if any(row.get(k) != review[k] for k in ("date", "period", "timeInPeriod", "officialShotType")):
         return row
     url = "https://api-web.nhle.com/v1/gamecenter/" + str(review["gameId"]) + "/play-by-play"
-    if (row.get("official_source") or row.get("source")) != url:
+    if (row.get("official_source") or credited_source or row.get("source")) != url:
         return row
     for k, receipt in review["fields"].items():
         if k not in FIELDS:

@@ -28,6 +28,28 @@ class LedgerIdentityJoinTest(unittest.TestCase):
         self.assertFalse(out["skaters"]["8483570"]["joined_goal_events"])
         self.assertEqual(out["skaters"]["8483570"]["scouting"]["goals"], [wrong_scorer, unknown_scorer])
 
+    def test_exact_snapshot_survives_joined_legacy_recap_source(self):
+        from nhl_true_blender_engine.player_ledger_snapshot_review import key
+        recap = "https://www.nhl.com/news/utah-columbus-recap"
+        goal = dict(gameId="2026020027", eventId=458, shooterId=8477951, goalieId=8482982,
+                    shooterName="Nick Schmaltz", date="2026-10-03", period=1,
+                    timeInPeriod="16:31", emptyNet=False, officialShotType="snap",
+                    source="https://api-web.nhle.com/v1/gamecenter/2026020027/play-by-play")
+        legacy = dict(goal, source=recap, finishingAction="one_timer")
+        receipt = dict(goal, fields={"edgeArea": {"source": recap, "value": "l_circle",
+                                                 "type": "official_recap"}})
+        official = {"skaters": {"8477951": [goal]}, "goalies": {"8482982": [goal]},
+                    "snapshot_review": {key(goal): receipt}}
+        out = build({}, {}, {"goalies": {"8482982": {"concessions": [legacy]}}},
+                    {"annotations": [legacy]}, official)
+        for role, pid in (("skaters", "8477951"), ("goalies", "8482982")):
+            for view in ("official_goal_events", "joined_goal_events"):
+                event = out[role][pid][view][0]
+                self.assertEqual((event["edgeArea"], event["edgeAreaSource"]), ("l_circle", recap))
+            joined = out[role][pid]["joined_goal_events"][0]
+            self.assertEqual(joined["source"], recap)
+            self.assertEqual(joined["finishingAction"], "one_timer")
+
     def test_matching_exact_mirrors_can_share_receipt_not_disputed_values(self):
         event = dict(gameId="2026020108", eventId=930, shooterId=8478502, goalieId=8475683,
                      date="2026-10-15", period=3, timeInPeriod="10:05", emptyNet=False,

@@ -269,7 +269,12 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
                             tuple(str(official_row[k]) for k in ("gameId", "eventId", "shooterId", "goalieId")))
                         if clip and clip_id(official_row.get("clip")) and clip_id(clip.get("source")) == clip_id(official_row["clip"]):
                             enrich_recap(event, {tuple(str(official_row[k]) for k in ("gameId", "eventId", "shooterId", "goalieId")): clip})
-                        enrich_snapshot_review(event, official.get("snapshot_review", {}))
+                        # A merged annotation can replace the generic source.
+                        # Keep using the exact joined PBP record for verification.
+                        enrich_snapshot_review(
+                            event, official.get("snapshot_review", {}),
+                            credited_source=official_row.get("official_source") or official_row.get("source"),
+                        )
                         attach_field_reviews(event, conflict_index)
             # The raw official and joined displays must agree on which exact
             # historical receipts were rejected, even without scouting fields.
