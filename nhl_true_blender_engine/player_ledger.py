@@ -81,6 +81,29 @@ def archived_display_name(row):
     return label.strip() if isinstance(label, str) and label.strip() and any(c.isalpha() for c in label) else None
 
 
+def edge_recovery_status(player_id, scouting, audit):
+    """Expose the exact EDGE collection outcome; never invent missing zone data."""
+    profile = (scouting.get("skaters", {}) or {}).get(str(player_id), {}).get("edge", {}) or {}
+    if profile.get("areas"):
+        return {"status": "AVAILABLE", "source": profile.get("source"), "reason": None}
+    no_tracking = (audit.get("no_current_season_tracking") or {}).get(str(player_id))
+    if no_tracking:
+        return {
+            "status": "NO_CURRENT_SEASON_TRACKING_DATA",
+            "source": (profile.get("source") or audit.get("source", "")).replace("{playerId}", str(player_id)),
+            "verification_source": no_tracking,
+            "reason": "Official NHL current-season game log contains no NHL appearances.",
+        }
+    failure = (audit.get("failed") or {}).get(str(player_id))
+    if failure:
+        return {
+            "status": "UNAVAILABLE_PENDING_VERIFICATION",
+            "source": (audit.get("source") or "").replace("{playerId}", str(player_id)),
+            "reason": str(failure),
+        }
+    return {"status": "NOT_COLLECTED", "source": None, "reason": None}
+
+
 def attach_matching_mirror_receipt(groups, official_by_key):
     """Copy an NHL field receipt only across the same credited goal and value."""
     sources = {"finishingAction": "ledgerFinishSource", "goalieTarget": "ledgerTargetSource",
@@ -250,6 +273,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None)
                 "lineup_observations": lineup_observations,
                 "deployment_observations": deployment_observations,
                 "goalie_start_observations": goalie_start_observations,
+                "edge_recovery_status": edge_recovery_status(pid, scouting, edge_audit) if kind == "skaters" else None,
                 "player_id": pid,
                 "name": display_name or ("Name not present in source · " + pid),
                 "name_source": name_source,
@@ -318,6 +342,14 @@ def build(permanent, master, scouting, annotations, official=None, context=None)
             ),
             "skaters_with_handedness": sum(
                 bool(c["permanent"].get("shooting_hand") or c["scouting"].get("hands") or c["official_handedness"])
+                for c in groups["skaters"].values()
+            ),
+            "skaters_with_edge_profiles": sum(
+                bool((c.get("scouting") or {}).get("edge", {}).get("areas"))
+                for c in groups["skaters"].values()
+            ),
+            "skaters_with_unavailable_edge_profiles": sum(
+                (c.get("edge_recovery_status") or {}).get("status") == "UNAVAILABLE_PENDING_VERIFICATION"
                 for c in groups["skaters"].values()
             ),
             "skaters_with_dated_lineup": sum(bool(c["lineup_observations"]) for c in groups["skaters"].values()),
