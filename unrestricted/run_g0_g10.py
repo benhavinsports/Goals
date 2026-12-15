@@ -274,6 +274,7 @@ def goal_creation_evidence(goal, as_of, scorer_id):
             "kind": "official_credited_assist_chain",
             "goal_event_ids": [list(goal_id(goal))],
             "setup_player_ids": assist_ids,
+            "creator_player_ids": assist_ids,
             "source": goal.get("assistEvidenceSource"),
             "published_at": goal.get("assistEvidencePublishedAt"),
             "current_unit_membership_required": False,
@@ -291,13 +292,14 @@ def goal_creation_evidence(goal, as_of, scorer_id):
     if self_created and receipt({"source": self_source, "published_at": self_published}, as_of):
         creator_ids = [eid(value) for value in (goal.get("creatorIds") or [])
                        if eid(value) and eid(value) != eid(scorer_id)]
-        if not creator_ids:
-            creator_ids = [eid(scorer_id)] if eid(scorer_id) else []
+        if not creator_ids and eid(scorer_id):
+            creator_ids = [eid(scorer_id)]
         return {
             "status": "SUPPORTED",
             "kind": "documented_self_created_access",
             "goal_event_ids": [list(goal_id(goal))],
-            "setup_player_ids": creator_ids,
+            "setup_player_ids": [],
+            "creator_player_ids": creator_ids,
             "source": self_source,
             "published_at": self_published,
             "current_unit_membership_required": False,
