@@ -34619,6 +34619,16 @@
           "receipt_kind": "independently_reported_exact_credited_goal",
           "published_at": "2026-12-04T02:50:31Z",
           "observation": "Kent Johnson tied the game on a credited deflection with 7:57 left in the third."
+        },
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "five_hole",
+          "source": "https://www.nhl.com/video/cbj-car-johnson-scores-goal-against-pyotr-kochetkov-6409245834112",
+          "source_sha256": "0d772ec3693428a3a3b5a3eab9a909fe80e4f43cb0c42799cc3e0606bacf1b76",
+          "clip_metadata_sha256": "c122a10946c93a95d007654fed7be9ff005c80d5f067d6790739f324716fb1fa",
+          "receipt_kind": "official_exact_event_broadcast_caption",
+          "broadcast_cue": "00:29.580",
+          "observation": "Johnson's credited pull-and-release goes five-hole; the clip shows the reviewed scoring play, with credit confirmed by the official final play-by-play."
         }
       }
     },

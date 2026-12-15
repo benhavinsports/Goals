@@ -167,3 +167,74 @@ def attach(snapshot, archive_bytes, year):
         **dict(counts),
     }
     return snapshot
+
+
+def publish_scouting_archetypes(snapshot, scouting):
+    """Put verified MoneyPuck labels in the existing G2 input, not only on cards.
+
+    No scoring/selection logic is run here. Use the public Ledger build time
+    (not game date or archive timestamp) for newly available evidence.
+    """
+    from datetime import datetime
+
+    def stamp(value):
+        t = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            raise ValueError("Expected dated Ledger evidence with an offset")
+        return t
+
+    published = snapshot["generated_at"]
+    now = stamp(published)
+    if scouting.get("schema_version") != 1 or stamp(scouting["as_of"]) > now:
+        raise ValueError("Expected the existing published scouting ledger, no newer than the card build")
+    groups = scouting["skaters"], scouting["goalies"]
+    views = "goals", "concessions"
+    keys = ("gameId", "eventId", "shooterId", "goalieId", "date")
+    index = {}
+    for role, field in zip(groups, views):
+        for p in role.values():
+            for row in p.get(field, []):
+                k = (field, str(row.get("gameId")), str(row.get("eventId")))
+                index.setdefault(k, []).append(row)
+    count = 0
+    for card in snapshot["skaters"].values():
+        for e in card.get("official_goal_events", []):
+            obs = e.get("moneyPuckGoalEvidence") or {}
+            tag = e.get("shooterArchetype")
+            if (e.get("emptyNet") is not False or not all(e.get(k) for k in keys)
+                    or e.get("source") != f"https://api-web.nhle.com/v1/gamecenter/{e['gameId']}/play-by-play"
+                    or e.get("shooterArchetypeSource") != SOURCE or obs.get("source") != SOURCE
+                    or not obs.get("archetypeBasis") or _archetype(obs, e) != tag):
+                continue
+            matched = [index.get((f, str(e["gameId"]), str(e["eventId"])), []) for f in views]
+            if any(len(rs) > 1 or any(
+                    any(str(row.get(k)) != str(e[k]) for k in keys)
+                    or (row.get("shooterArchetype") and row["shooterArchetype"] != tag)
+                    for row in rs) for rs in matched):
+                continue
+            changed = False
+            for role, field, rs, pid in zip(groups, views, matched, (e["shooterId"], e["goalieId"])):
+                if rs:
+                    row = rs[0]
+                    if row.get("shooterArchetype") and row.get("shooterArchetypeSource"):
+                        continue
+                else:
+                    entry = role.setdefault(str(pid), {field: []})
+                    row = {k: e[k] for k in keys}
+                    row.update(source=e["source"], emptyNet=False)
+                    # Carry through only the separately sourced exact origin, if
+                    # present. MoneyPuck release coordinates are not an EDGE lane.
+                    if e.get("edgeArea") and e.get("edgeAreaSource"):
+                        row.update(edgeArea=e["edgeArea"], edgeAreaSource=e["edgeAreaSource"])
+                    if e.get("officialShotType"):
+                        row["officialShotType"] = e["officialShotType"]
+                    entry.setdefault(field, []).append(row)
+                # Existing earlier evidence keeps its archived original. The
+                # supplemented row is eligible only after this publication.
+                row.update(shooterArchetype=tag, shooterArchetypeSource=SOURCE,
+                           published_at=published)
+                changed = True
+            count += changed
+    if count:
+        scouting["as_of"] = published
+    return count

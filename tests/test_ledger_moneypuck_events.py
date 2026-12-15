@@ -82,3 +82,40 @@ class MoneyPuckGoalEvidence(unittest.TestCase):
         self.assertIn("moneyPuckGoalEvidence", e)
         self.assertNotIn("shooterArchetype", e)
         self.assertEqual({}, s["goalies"])
+
+
+class MoneyPuckScoutingPublication(unittest.TestCase):
+    def test_publisher_uses_existing_input_and_does_not_backdate_or_select(self):
+        from datetime import datetime, timezone
+        from nhl_true_blender_engine.ledger_moneypuck_events import publish_scouting_archetypes
+        from unrestricted.ledger_handoff import profile_labels
+        nhl = "https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play"
+        s = attach(view(source=nhl, date="2026-12-12"), archive(source()), 2026)
+        s["generated_at"] = "2026-12-15T14:00:00Z"
+        saved = {"schema_version": 1, "date": "2026-12-15", "as_of": "2026-12-15T13:00:00Z",
+                 "skaters": {"41": {"goals": [], "name": "Player", "hands": [{"hand":"L"}]}},
+                 "goalies": {"31": {"concessions": [], "edge": {"source":"unchanged"}}}}
+        self.assertEqual(publish_scouting_archetypes(s, saved), 1)
+        self.assertEqual(saved["skaters"]["41"]["hands"], [{"hand":"L"}])
+        self.assertEqual(saved["goalies"]["31"]["edge"], {"source":"unchanged"})
+        e = saved["skaters"]["41"]["goals"][0]
+        self.assertEqual(e, saved["goalies"]["31"]["concessions"][0])
+        self.assertNotIn("edgeArea", e)
+        self.assertNotIn("goalieTarget", e)
+        self.assertEqual(profile_labels({}, saved["skaters"]["41"], datetime(2026,12,15,13,59,tzinfo=timezone.utc)), [])
+        self.assertEqual(profile_labels({}, saved["skaters"]["41"], datetime(2026,12,15,14,1,tzinfo=timezone.utc)), ["rebound_finisher"])
+        self.assertEqual(publish_scouting_archetypes(s, saved), 0)
+        self.assertEqual(len(saved["skaters"]["41"]["goals"]), 1)
+
+    def test_conflicting_scouting_receipt_is_preserved_instead_of_mirroring_new_tag(self):
+        from nhl_true_blender_engine.ledger_moneypuck_events import publish_scouting_archetypes
+        raw = dict(source="https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play", date="2026-12-12")
+        s = attach(view(**raw), archive(source()), 2026)
+        s["generated_at"] = "2026-12-15T14:00:00Z"
+        existing = s["skaters"]["41"]["official_goal_events"][0].copy()
+        existing["shooterArchetype"] = "interior_receiver"
+        saved = {"schema_version":1,"date":"2026-12-15","as_of":"2026-12-15T13:00:00Z",
+                 "skaters":{"41":{"goals":[existing]}},"goalies":{"31":{"concessions":[]}}}
+        self.assertEqual(publish_scouting_archetypes(s, saved), 0)
+        self.assertEqual(saved["skaters"]["41"]["goals"][0]["shooterArchetype"], "interior_receiver")
+        self.assertFalse(saved["goalies"]["31"]["concessions"])

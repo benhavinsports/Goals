@@ -479,6 +479,7 @@ jobs:
           curl -fsSL --retry 2 --max-time 70 "https://peter-tanner.com/moneypuck/downloads/shots_${season}.zip" -o "$RUNNER_TEMP/ledger-moneypuck-shots.zip"
           python -m nhl_true_blender_engine.player_ledger \
             --moneypuck-event-shots "$RUNNER_TEMP/ledger-moneypuck-shots.zip" \
+            --publish-moneypuck-scouting \
             --permanent data/permanent-player-profiles-g0-g3.json \
             --master site/data/master-ledger.json \
             --scouting site/data/scouting-ledger.json \

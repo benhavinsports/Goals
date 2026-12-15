@@ -3,7 +3,7 @@
 This module joins records by stable NHL player ID. It does not infer missing fields,
 rank players, select a Core, or alter any Blender gate.
 """
-from .ledger_moneypuck_events import attach as attach_moneypuck_goals
+from .ledger_moneypuck_events import attach as attach_moneypuck_goals, publish_scouting_archetypes
 from .player_ledger_clips import clip_id, index as clip_index
 from .player_ledger_recaps import collect as collect_recaps, enrich as enrich_recap
 from .player_ledger_snapshot_review import enrich as enrich_snapshot_review, load as load_snapshot_review
@@ -437,6 +437,7 @@ def main():
     parser.add_argument("--live-conflicts", default="data/ledger-live-conflict-register-2026-12-15.json")
     parser.add_argument("--season-recaps", action="store_true")
     parser.add_argument("--moneypuck-event-shots", default=None)
+    parser.add_argument("--publish-moneypuck-scouting", action="store_true")
     parser.add_argument("--output", default="site/data/player-ledger.json")
     args = parser.parse_args()
     master = read_json(args.master)
@@ -461,10 +462,11 @@ def main():
         for path in (args.conflicts, args.live_conflicts)
     ]
     conflicts = {"registers": [register for register in conflict_registers if register and register.get("results")]}
+    scouting = read_json(args.scouting)
     result = build(
         read_json(args.permanent),
         master,
-        read_json(args.scouting),
+        scouting,
         read_json(args.annotations, required=False),
         official,
         read_json(args.context, required=False),
@@ -472,6 +474,13 @@ def main():
     )
     if args.moneypuck_event_shots:
         attach_moneypuck_goals(result, Path(args.moneypuck_event_shots).read_bytes(), int(master["season"]))
+    if args.publish_moneypuck_scouting and args.moneypuck_event_shots:
+        count = publish_scouting_archetypes(result, scouting)
+        encoded = json.dumps(scouting, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n"
+        if len(encoded.encode("utf-8")) > 32_000_000:
+            raise ValueError("Scouting evidence exceeds the existing consumer size limit")
+        Path(args.scouting).write_text(encoded, encoding="utf-8")
+        print("MoneyPuck archetype events available to existing scouting lookup:", count)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")
