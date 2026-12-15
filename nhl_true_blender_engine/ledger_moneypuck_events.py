@@ -288,7 +288,84 @@ def publish_scouting_archetypes(snapshot, scouting):
                            published_at=published)
                 changed = True
             count += changed
+    count += publish_existing_official_routes(snapshot, scouting, keys, published)
     if count:
         scouting["as_of"] = published
+    return count
+
+
+def publish_existing_official_routes(snapshot, scouting, keys, published):
+    """Use only already documented complete routes, matched on both card views."""
+    from urllib.parse import urlsplit
+
+    fields = {"finishingAction": "ledgerFinishSource",
+              "goalieTarget": "ledgerTargetSource", "edgeArea": "edgeAreaSource"}
+
+    def event(row):
+        return tuple(str(row.get(k) or "") for k in keys)
+
+    def route(row):
+        return tuple((row.get(field), row.get(source)) for field, source in fields.items())
+
+    def official(source):
+        url = urlsplit(source or "")
+        return (url.scheme == "https" and url.netloc in {"nhl.com", "www.nhl.com"}
+                and url.path.startswith(("/news/", "/video/")))
+
+    views = (("skaters", "goals"), ("goalies", "concessions"))
+    saved = defaultdict(list)
+    for role, field in views:
+        for owner, card in scouting[role].items():
+            for row in card.get(field, []):
+                saved[role, event(row)[:2]].append((str(owner), row))
+    goalie_cards = defaultdict(list)
+    for owner, card in snapshot["goalies"].items():
+        for row in card.get("official_goal_events", []):
+            if str(row.get("goalieId")) == str(owner) and row.get("emptyNet") is False:
+                goalie_cards[event(row)].append(row)
+
+    count = 0
+    for owner, card in snapshot["skaters"].items():
+        for row in card.get("official_goal_events", []):
+            k = event(row)
+            values = route(row)
+            mirrors = goalie_cards.get(k, [])
+            if (not all(k) or str(owner) != k[2] or row.get("emptyNet") is not False
+                    or row.get("source") != f"https://api-web.nhle.com/v1/gamecenter/{k[0]}/play-by-play"
+                    or len(mirrors) != 1 or route(mirrors[0]) != values
+                    or mirrors[0].get("source") != row["source"]
+                    or not all(value and official(source) for value, source in values)):
+                continue
+            matches = [saved[role, k[:2]] for role, _ in views]
+            if any(len(found) > 1 or any(
+                    owner_id != pid or event(other) != k
+                    or any(other.get(field) and other[field] != row[field] for field in fields)
+                    for owner_id, other in found) for pid, found in zip(k[2:4], matches)):
+                continue
+            changed = False
+            for (role, field), pid, found in zip(views, k[2:4], matches):
+                if found:
+                    target = found[0][1]
+                else:
+                    target = {name: row[name] for name in keys}
+                    target.update(source=row["source"], emptyNet=False)
+                    card_rows = scouting[role].setdefault(pid, {}).setdefault(field, [])
+                    card_rows.append(target)
+                    found.append((pid, target))
+                needs = [name for name, source in fields.items()
+                         if not target.get(name) or not target.get(source)]
+                if needs:
+                    for name in needs:
+                        target.setdefault(name, row[name])
+                        if not target.get(name):
+                            target[name] = row[name]
+                        source = fields[name]
+                        if not target.get(source):
+                            target[source] = row[source]
+                    if not target.get("annotation_source"):
+                        target["annotation_source"] = row["ledgerFinishSource"]
+                    target["published_at"] = published
+                    changed = True
+            count += changed
     return count
 

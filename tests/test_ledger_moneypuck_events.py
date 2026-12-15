@@ -171,3 +171,30 @@ class MoneyPuckScoutingPublication(unittest.TestCase):
         self.assertEqual(goal["shooterArchetypeSource"], clip)
         self.assertEqual(goal["published_at"], fixed["generated_at"])
         self.assertEqual(publish_scouting_archetypes(fixed, saved), 0)
+
+    def test_publish_only_an_exact_existing_official_route_and_keep_conflicts(self):
+        from nhl_true_blender_engine.ledger_moneypuck_events import publish_scouting_archetypes
+        from unrestricted.ledger_handoff import connect_goal_events, ledgers_by_id
+        from datetime import datetime, timezone
+        clip = "https://www.nhl.com/video/official-credited-goal-123"
+        nhl = "https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play"
+        spec = dict(finishingAction="one_timer", goalieTarget="glove_side", edgeArea="r_circle",
+                    ledgerFinishSource=clip, ledgerTargetSource=clip, edgeAreaSource=clip)
+        fixed = view(**spec, source=nhl, date="2026-12-12")
+        fixed["generated_at"] = "2026-12-15T14:00:00Z"
+        cutoff = datetime(2026,12,15,14,1,tzinfo=timezone.utc)
+        saved = dict(schema_version=1, as_of="2026-12-15T13:00:00Z",skaters={},goalies={})
+        wrong = deepcopy(fixed)
+        wrong["goalies"]["31"]["official_goal_events"][0]["goalieTarget"] = "five_hole"
+        self.assertEqual(publish_scouting_archetypes(wrong, deepcopy(saved)), 0)
+        conflicted = deepcopy(saved)
+        bad = dict(fixed["goalies"]["31"]["official_goal_events"][0], edgeArea="l_circle")
+        conflicted["goalies"] = {"31": {"concessions": [bad]}}
+        self.assertEqual(publish_scouting_archetypes(fixed, conflicted), 0)
+        self.assertEqual(conflicted["goalies"]["31"]["concessions"][0]["edgeArea"], "l_circle")
+        self.assertEqual(publish_scouting_archetypes(fixed, saved), 1)
+        [result] = connect_goal_events([dict(gameId="2026020001", eventId=73, shooterId=41, goalieId=31)],
+                                       ledgers_by_id({}, saved, cutoff))
+        self.assertEqual([result[x] for x in ("finishingAction", "goalieTarget", "edgeArea")],
+                         ["one_timer", "glove_side", "r_circle"])
+        self.assertEqual(publish_scouting_archetypes(fixed, saved), 0)
