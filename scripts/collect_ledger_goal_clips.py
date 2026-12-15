@@ -68,7 +68,7 @@ def review_record(goal, caption, row):
         normalized = " ".join(normalize(description or "").split())
         if not scorer:
             reason = "credited_scorer_name_missing"
-        elif not re.match(r"^" + re.escape(scorer) + r"\\b", normalized):
+        elif not re.match(r"^" + re.escape(scorer) + r"\b", normalized):
             reason = "credited_scorer_not_at_caption_start"
         elif not row:
             reason = "no_unique_supported_field_pattern"
@@ -179,7 +179,7 @@ def main():
         "review_queue": review_queue,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(json.dumps(coverage, sort_keys=True))
 
 
