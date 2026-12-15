@@ -63,6 +63,44 @@ def extract(game, captured):
     return rows, ids
 
 
+def record_roster_history(history, game, identities):
+    """Record dated official roster listings, not inferred appearances or transactions."""
+    gid = str(game["game_id"])
+    day = game["date"]
+    for pid, row in identities.items():
+        team, position = row.get("team"), row.get("positionCode")
+        if not team or position not in {"C", "L", "R", "D", "G", "F", "LW", "RW"}:
+            continue
+        key = (team, position)
+        entries = history.setdefault(str(pid), {})
+        entry = entries.setdefault(key, {"team": team, "position": position, "games": {}})
+        entry["games"][gid] = day
+
+
+def finalize_roster_history(history):
+    """Compact exact game/date receipts without claiming uninterrupted tenure."""
+    result = {}
+    for pid, entries in sorted(history.items()):
+        rows = []
+        for (team, position), entry in sorted(entries.items()):
+            games = sorted(entry["games"].items(), key=lambda x: (x[1], x[0]))
+            if not games:
+                continue
+            first, last = games[0], games[-1]
+            rows.append({
+                "team": team, "position": position,
+                "first_observed_date": first[1], "last_observed_date": last[1],
+                "roster_listings": len(games),
+                "game_ids": [g for g, _ in games],
+                "first_source": f"{API}/gamecenter/{first[0]}/play-by-play",
+                "source": f"{API}/gamecenter/{last[0]}/play-by-play",
+                "evidence_kind": "official_game_roster_listing",
+            })
+        if rows:
+            result[pid] = sorted(rows, key=lambda x: (x["first_observed_date"], x["team"], x["position"]))
+    return result
+
+
 def collect(season, today=None, fetch=get):
     today = today or datetime.now(ZoneInfo("America/New_York")).date()
     start = date(int(season[:4]), 9, 15)
@@ -92,8 +130,10 @@ def collect(season, today=None, fetch=get):
                         hands[pid] = (p["shootsCatches"], f"{API}/roster/{team}/{season}")
                     players[pid] = {**p, "team": team}
         rows = []
+        roster_history = {}
         for payload in pool.map(fetch, [f"/gamecenter/{gid}/play-by-play" for gid in sorted(games)]):
             events, identities = extract(payload,captured)
+            record_roster_history(roster_history, games[payload['id']], identities)
             rows.extend(events)
             for pid, p in identities.items():
                 players.setdefault(pid,p)
@@ -116,6 +156,7 @@ def collect(season, today=None, fetch=get):
         if row["goalieId"]:
             by_goalie[row["goalieId"]].append(row)
     return {"skaters": by_scorer, "goalies": by_goalie, "players": players, "hands": hands, "games": list(games.values()),
+            "roster_history": finalize_roster_history(roster_history),
             "coverage": {"season":season, "observed_at":captured, "final_games_reconciled":len(games),
                          "credited_goals":len(rows), "empty_net_goals":sum(r["emptyNet"] for r in rows),
                          "goals_with_unknown_handedness":sum(not r.get("shooterHandedness") for r in rows)}}
