@@ -14074,6 +14074,15 @@
           "source": "https://www.nhl.com/jets/news/topic/jets-news/connor-s-multi-goal-night-powers-jets-past-blackhawks",
           "source_sha256": "36bd06b0de5fa8221ec972d933a15b5ca1e392673a5f25bb4eb58c888c46f85a",
           "receipt_kind": "official_exact_event_recap"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "value": "under_crossbar",
+          "source": "https://www.nhl.com/news/chicago-blackhawks-winnipeg-jets-game-recap-december-10-2026",
+          "source_sha256": "1549b5e53d5e3c66a1921c7249303d829aa9c037fc636af35bbdbb21e35c6821",
+          "recap_paragraph_sha256": "c39305d255c0c6825f09941f79b6f68dacbd5afce3240db92ceaf92aee944c45",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "The official exact-event recap places Barron’s credited airborne finish immediately below the crossbar. Vertical position only; the footage does not establish glove side, blocker side, or five-hole."
         }
       }
     },
@@ -31873,6 +31882,59 @@
           "recap_paragraph_sha256": "99a0e48d949c5ffd23ebabc977dd3574cb700eb2003e4c8986892e74347cce4b",
           "receipt_kind": "official_exact_event_recap_scoring_field",
           "observation": "Trocheck releases the credited shot from the edge of the left circle."
+        }
+      }
+    },
+    {
+      "gameId": "2026020461",
+      "eventId": 273,
+      "shooterId": 8483516,
+      "goalieId": 8482123,
+      "date": "2026-12-04",
+      "period": 1,
+      "timeInPeriod": "11:28",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "35f66e9de14ab2f9e2b20a7ea4c17e0cfb748bf965ae08da96f7eb5a31a68469",
+      "fields": {
+        "edgeArea": {
+          "type": "official_recap",
+          "value": "crease",
+          "source": "https://www.nhl.com/news/chicago-blackhawks-st-louis-blues-game-recap-december-4-2026",
+          "source_sha256": "e3d632bb06bbb1090d934613608f7ace9d7bd8c634a58d484fc27e8d963d8d94",
+          "recap_paragraph_sha256": "d50437bee1bd514c8c63b2b9af2f07837308a3a6a6e986af97ec5f3b5b56d169",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Snuggerud backhands the puck at the left of the crease. The left-pad contact does not establish a glove or blocker entry."
+        },
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/chicago-blackhawks-st-louis-blues-game-recap-december-4-2026",
+          "source_sha256": "e3d632bb06bbb1090d934613608f7ace9d7bd8c634a58d484fc27e8d963d8d94",
+          "recap_paragraph_sha256": "d50437bee1bd514c8c63b2b9af2f07837308a3a6a6e986af97ec5f3b5b56d169",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Snuggerud converts the live rebound after Mailloux’s blocked shot bounced off the boards; the initial shot is not his."
+        }
+      }
+    },
+    {
+      "gameId": "2026020461",
+      "eventId": 697,
+      "shooterId": 8480459,
+      "goalieId": 8482123,
+      "date": "2026-12-04",
+      "period": 2,
+      "timeInPeriod": "17:28",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "35f66e9de14ab2f9e2b20a7ea4c17e0cfb748bf965ae08da96f7eb5a31a68469",
+      "fields": {
+        "edgeArea": {
+          "type": "official_recap",
+          "value": "crease",
+          "source": "https://www.nhl.com/news/chicago-blackhawks-st-louis-blues-game-recap-december-4-2026",
+          "source_sha256": "e3d632bb06bbb1090d934613608f7ace9d7bd8c634a58d484fc27e8d963d8d94",
+          "recap_paragraph_sha256": "cce234722bff8722f0d7452fc2fe25c64aaba6d58c0e2a4c95f173073b040fac",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "Suter backhands the rebound at the top of the crease. The left-circle attempt is Snuggerud’s initial shot."
         }
       }
     }
