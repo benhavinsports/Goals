@@ -250,8 +250,11 @@ jobs:
           def api(endpoint):
               return subprocess.check_output(['gh','api',endpoint])
           context_cache=Path('.ledger-player-context-cache/ledger-player-context.json')
-          previous_context=json.loads(context_cache.read_text()) if context_cache.exists() else {}
-          if not previous_context:
+          previous_contexts=[]
+          if context_cache.exists():
+              previous_contexts.append(json.loads(context_cache.read_text()))
+          cached_count=max((int(x.get('source_snapshot_count') or 0) for x in previous_contexts),default=0)
+          if cached_count < 19:
               # One-time bootstrap from the last pre-expiry public archive that
               # retained all 19 input snapshots; subsequent runs use Actions cache.
               bootstrap_artifact_id='16847283702'
@@ -261,11 +264,12 @@ jobs:
                   with tarfile.open(fileobj=io.BytesIO(payload), mode='r:') as pages:
                       member=pages.extractfile('./data/ledger-player-context.json')
                       if member:
-                          previous_context=json.loads(member.read())
+                          bootstrap_context=json.loads(member.read())
+                          previous_contexts.append(bootstrap_context)
                           print('Bootstrapped cumulative player context from Pages artifact',bootstrap_artifact_id,
-                                'source snapshots:',previous_context.get('source_snapshot_count'))
+                                'source snapshots:',bootstrap_context.get('source_snapshot_count'))
               except Exception as exc:
-                  print('Prior context bootstrap unavailable; retain current artifact evidence only:',exc)
+                  print('Prior context bootstrap unavailable; retain cached/current artifact evidence only:',exc)
           artifacts=json.loads(api(f'repos/{repo}/actions/artifacts?per_page=100'))['artifacts']
           candidates=[a for a in artifacts if not a['expired'] and a['name'].startswith('nhl-blender-inputs-')]
           candidates.sort(key=lambda a:a['created_at'])
@@ -295,7 +299,7 @@ jobs:
                   print('Skipping unavailable artifact',a['id'],e)
           if not snapshots:
               raise SystemExit('No valid native scouting ledger; preserving prior deployment')
-          context=build_context(context_snapshots, previous=previous_context)
+          context=build_context(context_snapshots, previous=previous_contexts)
           Path('site/data').mkdir(parents=True,exist_ok=True)
           Path('site/data/ledger-player-context.json').write_text(json.dumps(context,separators=(',',':')))
           context_cache.parent.mkdir(parents=True,exist_ok=True)
