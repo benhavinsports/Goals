@@ -3,6 +3,13 @@ import argparse
 from collections import Counter, defaultdict
 import json
 import math
+import sys
+from pathlib import Path
+
+# Direct subprocess execution must resolve the shared public-Ledger packages.
+_REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
 
 try:
     from .unrestricted_blender import current_routes, goal_zone, route_value, utc_instant
