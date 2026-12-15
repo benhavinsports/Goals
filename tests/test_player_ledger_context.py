@@ -81,7 +81,8 @@ class PlayerLedgerContextTest(unittest.TestCase):
         self.assertFalse(home["game_confirmed"])
 
     def test_previous_context_is_preserved_when_old_input_artifacts_expire(self):
-        previous = build_context(self.snapshots())
+        previous = build_context(self.snapshots()[:1])
+        cached = build_context(self.snapshots()[1:])
         newest = {
             "artifact_id": 3, "artifact_name": "third.zip", "artifact_created_at": "2026-12-15T01:00:00Z",
             "artifact_digest": "sha256:third", "as_of": "2026-12-15T01:00:00Z", "date": "2026-12-15",
@@ -101,7 +102,7 @@ class PlayerLedgerContextTest(unittest.TestCase):
                 "published_at": "2026-12-15T01:00:00Z", "start_utc": "2026-12-16T02:00:00Z",
             }],
         }
-        merged = build_context([newest], previous=previous)
+        merged = build_context([newest], previous=[previous, cached])
         self.assertEqual(merged["source_artifact_count"], 3)
         self.assertEqual(merged["source_snapshot_count"], 3)
         self.assertIn("100", merged["skaters"])
