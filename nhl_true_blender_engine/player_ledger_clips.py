@@ -89,6 +89,10 @@ def annotation(goal, url, description):
         row["goalieId"] = str(goal.get("goalieId") or "")
         row["emptyNet"] = goal.get("emptyNet")
         row.update(source=url, annotation_method="Official NHL clip linked to the credited goal event")
+        if row.get("finishingAction"):
+            row["ledgerFinishSource"] = url
+        if row.get("goalieTarget"):
+            row["ledgerTargetSource"] = url
     return row
 
 
