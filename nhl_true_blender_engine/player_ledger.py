@@ -227,6 +227,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
             money = master_rows.get(pid, {})
             scout = scouting_rows.get(pid, {})
             dated_context = context_rows.get(pid, {}) or {}
+            roster_history = official.get("roster_history", {}).get(pid, []) or []
             lineup_observations = dated_context.get("lineup_observations", []) or []
             deployment_observations = dated_context.get("deployment_observations", []) or []
             goalie_start_observations = dated_context.get("goalie_start_observations", []) or []
@@ -296,6 +297,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
                 "lineup_observations": len(lineup_observations),
                 "deployment_observations": len(deployment_observations),
                 "goalie_start_observations": len(goalie_start_observations),
+                "official_roster_history": len(roster_history),
                 "field_reviews": sum(len(e.get("field_reviews", [])) for e in joined_events),
                 "open_field_conflicts": sum(len(e.get("field_conflicts", [])) for e in joined_events),
             }
@@ -306,6 +308,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
                 "lineup_observations": lineup_observations,
                 "deployment_observations": deployment_observations,
                 "goalie_start_observations": goalie_start_observations,
+                "official_roster_history": roster_history,
                 "edge_recovery_status": edge_recovery_status(pid, scouting, edge_audit, recovery, day) if kind == "skaters" else None,
                 "player_id": pid,
                 "name": display_name or ("Name not present in source · " + pid),

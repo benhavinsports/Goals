@@ -2,6 +2,7 @@ import copy
 import json
 import unittest
 from scripts.audit_public_ledger import audit
+from nhl_true_blender_engine.player_ledger_official import record_roster_history, finalize_roster_history
 from nhl_true_blender_engine.player_ledger import archived_identity_receipts, edge_recovery_status
 from nhl_true_blender_engine.player_ledger_conflicts import attach as attach_field_reviews, index as index_field_reviews
 
@@ -123,6 +124,28 @@ class PublicLedgerAuditTest(unittest.TestCase):
         result = audit(self.fixture(), conflict)
         self.assertIn("field_review_official_event_identity_mismatch", {x["problem"] for x in result["failures"]})
         self.assertEqual(result["technical_integrity"], "fail")
+
+    def test_official_roster_history_tracks_distinct_teams_positions_and_exact_games(self):
+        history = {}
+        record_roster_history(history, {"game_id": "2026020001", "date": "2026-10-06"},
+                              {"700": {"team": "AAA", "positionCode": "C"}})
+        record_roster_history(history, {"game_id": "2026020002", "date": "2026-10-07"},
+                              {"700": {"team": "BBB", "positionCode": "R"}, "801": {"team": "BBB", "positionCode": "G"}})
+        record_roster_history(history, {"game_id": "2026020002", "date": "2026-10-07"},
+                              {"700": {"team": "BBB", "positionCode": "R"}, "801": {"team": "BBB", "positionCode": "G"}})
+        rows = finalize_roster_history(history)
+        self.assertEqual([(x["team"], x["position"]) for x in rows["700"]], [("AAA", "C"), ("BBB", "R")])
+        self.assertEqual(rows["700"][1]["roster_listings"], 1)
+        self.assertEqual(rows["700"][1]["game_ids"], ["2026020002"])
+        self.assertEqual(rows["700"][1]["source"], "https://api-web.nhle.com/v1/gamecenter/2026020002/play-by-play")
+        d = self.fixture()
+        d["skaters"]["700"]["official_roster_history"] = rows["700"]
+        d["goalies"]["801"]["official_roster_history"] = rows["801"]
+        for card in audit(d)["profile_rows"]:
+            for field in ("team_history", "position_history"):
+                self.assertEqual(card["fields"][field]["state"], "source_backed")
+                self.assertEqual(card["fields"][field]["observed_at"], "2026-10-07")
+            self.assertEqual(card["fields"]["aliases"]["state"], "unverified")
 
     def test_dated_roster_deployment_and_goalie_start_are_source_backed(self):
         d = self.fixture()

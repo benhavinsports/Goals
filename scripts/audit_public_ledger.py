@@ -168,12 +168,15 @@ def audit(snapshot, disputes=None):
             lineup_latest = latest_observation(lineup_rows)
             deployment_latest = latest_observation(deployment_rows)
             goalie_start_latest = latest_observation(goalie_start_rows)
+            roster_history = card.get("official_roster_history") or []
+            roster_latest = max(roster_history, key=lambda row: str(row.get("last_observed_date") or ""), default={})
+            roster_source = roster_latest.get("source")
             fields = {
                 "identity": named_field(card.get("name"), card.get("name_source"), s.get("permanent_profiles_as_of") if card.get("name_source") == "permanent_profile" else None),
                 "position": named_field(card.get("position"), profile_identity.get("source") if profile_identity.get("positionCode") == card.get("position") else card.get("name_source"), profile_identity.get("retrieved_at")),
                 "current_team": applicable_field(card.get("team"), card.get("name_source"), applicable=(active or bool(card.get("team")))),
                 "season_teams": applicable_field(card.get("teams"), "published profile team list", applicable=(active or bool(card.get("teams")))),
-                "team_history": named_field(scout.get("team_history") or permanent.get("team_history")),
+                "team_history": named_field(roster_history or scout.get("team_history") or permanent.get("team_history"), roster_source, roster_latest.get("last_observed_date")),
                 "shoots_or_catches": named_field(hand.get("hand"), hand.get("source"), profile_identity.get("retrieved_at") if hand.get("source") == profile_identity.get("source") else None),
                 "edge_zones": applicable_field(len(edge.get("areas") or {}), edge.get("source"), edge.get("observed_at") or edge.get("published_at") or edge.get("date"), applicable=active and not no_shot_sample),
                 "moneypuck_splits": applicable_field(len((card.get("moneypuck") or {}).get("situations", {})), s.get("moneypuck_source"), s.get("moneypuck_observed_at"), applicable=active),
@@ -181,7 +184,7 @@ def audit(snapshot, disputes=None):
                 "deployment": applicable_field(len(deployment_rows), deployment_latest.get("source"), deployment_latest.get("published_at"), applicable=(active and kind == "skaters" and card.get("position") != "G")),
                 "goalie_start": applicable_field(len(goalie_start_rows), goalie_start_latest.get("source") or goalie_start_latest.get("lineup_source"), goalie_start_latest.get("published_at"), applicable=(kind == "goalies" and active)),
                 "aliases": named_field(scout.get("aliases") or permanent.get("aliases")),
-                "position_history": named_field(scout.get("position_history") or permanent.get("position_history")),
+                "position_history": named_field(roster_history or scout.get("position_history") or permanent.get("position_history"), roster_source, roster_latest.get("last_observed_date")),
             }
             if no_shot_sample and fields["edge_zones"]["state"] == "not_applicable":
                 fields["edge_zones"].update(source=edge_status.get("verification_source"),
