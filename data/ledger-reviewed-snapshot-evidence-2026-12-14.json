@@ -259,6 +259,14 @@
           "source": "https://www.nhl.com/news/los-angeles-kings-san-jose-sharks-game-recap-october-3-2026",
           "type": "official_recap",
           "source_sha256": "f86a30e7b0dec5d49fe99d6ece0a95766c639fd9009478c9accc62a846fde506"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/los-angeles-kings-san-jose-sharks-game-recap-october-3-2026",
+          "source_sha256": "1abec07f4dbf6cc9340ce5d05259cdc0457f7055844bb2034f6a4a70a340203a",
+          "excerpt_sha256": "531d95f49db199cadbfa6998a256afd64daac6ac5a1aa8ff528d5b43bba91624",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
         }
       }
     },
@@ -942,6 +950,22 @@
           "source": "https://www.nhl.com/video/nsh-bos-lindholm-scores-ppg-against-justus-annunen-6407261136112",
           "type": "official_clip",
           "source_sha256": "7af677f2627a5e24192a1457fd0ce0312375ab7c623a5d2c774111f2c161f719"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-boston-bruins-game-recap-october-22-2026",
+          "source_sha256": "03ad66291287cf05de49eb8702de6947ea0adbaa5178d525b1bf0f826a597af5",
+          "excerpt_sha256": "13a83e85bfb4d55a3f9458c8f5fea9816d6cab995c42fc94f5f3ceed41312fd2",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-boston-bruins-game-recap-october-22-2026",
+          "source_sha256": "03ad66291287cf05de49eb8702de6947ea0adbaa5178d525b1bf0f826a597af5",
+          "excerpt_sha256": "13a83e85bfb4d55a3f9458c8f5fea9816d6cab995c42fc94f5f3ceed41312fd2",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
         }
       }
     },
@@ -1512,6 +1536,14 @@
           "source": "https://www.nhl.com/video/col-chi-kadri-scores-ppg-against-spencer-knight-6407817926112",
           "type": "official_clip",
           "source_sha256": "f14b10e44cceee130bf94a1c82f7f6e9b44f2ffaa1fc0a4bd1b385ed59be8daa"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/colorado-avalanche-chicago-blackhawks-game-recap-november-2-2026",
+          "source_sha256": "1f808a75a09c26f1e98af33f8ebb3216710b86ae6ec6d76b1a982a4663cc1854",
+          "excerpt_sha256": "f4a640733af214c67a03ab7f817de6c1a450959f8d99db0886f7fb0015dadddc",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
         }
       }
     },
@@ -1871,6 +1903,14 @@
           "source": "https://www.nhl.com/news/detroit-red-wings-st-louis-blues-game-recap-november-10-2026",
           "type": "official_recap",
           "source_sha256": "70e2e21c045705cf7043f1c4e31c50fae698517fe7515f70029dc543ad56ffaf"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/detroit-red-wings-st-louis-blues-game-recap-november-10-2026",
+          "source_sha256": "4c9bfd53595987ddecc45424cb25f9c9149bb7206d29f62bd36e2e431f404fdf",
+          "excerpt_sha256": "9de6011a63f045d38b02943642c354da86f1597c37928ac45d487b2a6c175724",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
         }
       }
     },
@@ -2029,6 +2069,23 @@
           "source": "https://www.nhl.com/news/new-york-rangers-vancouver-canucks-game-recap-november-13-2026",
           "type": "official_recap",
           "source_sha256": "3b934d00938bb351b475aea0685ec6d00243306c95c02f2441cf3181023d7856"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-rangers-vancouver-canucks-game-recap-november-13-2026",
+          "source_sha256": "3fa7dca0d5a99d0df41e14cdeff7a6d6bcbb824439eb6c4c460138e1a49dc3ac",
+          "excerpt_sha256": "db7bad90b2cb5d59c4b34a52e9ddad4319ca56fae12b70c76aad010893830493",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "shooterArchetype": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-rangers-vancouver-canucks-game-recap-november-13-2026",
+          "source_sha256": "3fa7dca0d5a99d0df41e14cdeff7a6d6bcbb824439eb6c4c460138e1a49dc3ac",
+          "excerpt_sha256": "db7bad90b2cb5d59c4b34a52e9ddad4319ca56fae12b70c76aad010893830493",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "net_front_redirector",
+          "observation": "This named scoring event documents the credited shooter’s own touch and scoring position, not a whole-player guess."
         }
       }
     },
@@ -2174,6 +2231,16 @@
           "source": "https://www.nhl.com/news/boston-bruins-detroit-red-wings-game-recap-november-18-2026",
           "type": "official_recap",
           "source_sha256": "75525f2f995042a0377097a4ab7e3bb2d16e268a690241a8c22ba4b174c1ec32"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/boston-bruins-detroit-red-wings-game-recap-november-18-2026",
+          "source_sha256": "6339a3241d723e73200e770846afb093bde98c9fce8e83abd74cf3e987b8a537",
+          "excerpt_sha256": "2487e8a3d8f9a1e9ab854405cdd901f1d77a3e953360267c8776c7674b182077",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Tarasov deflected Pastrnak’s earlier pass; Zacha then lifted a separate shot."
         }
       }
     },
@@ -2570,6 +2637,22 @@
           "source": "https://www.nhl.com/video/vgk-sjs-gaudette-scores-goal-against-carter-hart-6408968192112",
           "type": "official_clip",
           "source_sha256": "eccdf63cccdc2519594b436a8b74f1ef3b61acf7eb0a2cb9ee90bbd9f3a995ad"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-san-jose-sharks-game-recap-november-27-2026",
+          "source_sha256": "f29d8302903deeed933e4fd3e20d3ccffc5788546cf9a90d9418974d732747ce",
+          "excerpt_sha256": "59e4bb0fdae959bd62151c5894dec9d1587311e0b6469fbbb2b551e6d325bcae",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-san-jose-sharks-game-recap-november-27-2026",
+          "source_sha256": "f29d8302903deeed933e4fd3e20d3ccffc5788546cf9a90d9418974d732747ce",
+          "excerpt_sha256": "59e4bb0fdae959bd62151c5894dec9d1587311e0b6469fbbb2b551e6d325bcae",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "blocker_side"
         }
       }
     },
@@ -4105,6 +4188,14 @@
           "source_sha256": "46e51db0534cf33f11a1eab443a919b254a8183180dae1abe7c5fdf2f83d9201",
           "excerpt_sha256": "ffbe84eb8fa20e6b9612328421a8a99e7f31081713ea2bb7b9dd8c650a26c2c4",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/edmonton-oilers-toronto-maple-leafs-game-recap-november-14-2026",
+          "source_sha256": "46e51db0534cf33f11a1eab443a919b254a8183180dae1abe7c5fdf2f83d9201",
+          "excerpt_sha256": "ffbe84eb8fa20e6b9612328421a8a99e7f31081713ea2bb7b9dd8c650a26c2c4",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
         }
       }
     },
@@ -4132,6 +4223,14 @@
           "source_sha256": "af39af36f842045ece9abc619639707bc7440196e673be68afab6f071253f178",
           "excerpt_sha256": "58fd6e7e8f19b9ec09d0a39fa686cff835ee6db84afcbd9212fb8d9a343826fc",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/colorado-avalanche-montreal-canadiens-game-recap-november-14-2026",
+          "source_sha256": "af39af36f842045ece9abc619639707bc7440196e673be68afab6f071253f178",
+          "excerpt_sha256": "58fd6e7e8f19b9ec09d0a39fa686cff835ee6db84afcbd9212fb8d9a343826fc",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
         }
       }
     },
@@ -4189,6 +4288,22 @@
           "source": "https://www.nhl.com/video/uta-wpg-crouse-scores-goal-against-stuart-skinner-6408792307112",
           "type": "official_clip",
           "source_sha256": "bddbf26e5c60935a225357746c084dba384debac1df144780cf77ae7fafb0a93"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/utah-mammoth-winnipeg-jets-game-recap-november-23-2026",
+          "source_sha256": "fab8e651d361eef26357a4dfc17356c6e9f43075e279917b67cea44ff3aac996",
+          "excerpt_sha256": "e472e34472da305ca3b1d19181bbe12a57d4b48cf8cbb0a3003458c3f22f5bde",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/utah-mammoth-winnipeg-jets-game-recap-november-23-2026",
+          "source_sha256": "fab8e651d361eef26357a4dfc17356c6e9f43075e279917b67cea44ff3aac996",
+          "excerpt_sha256": "e472e34472da305ca3b1d19181bbe12a57d4b48cf8cbb0a3003458c3f22f5bde",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
         }
       }
     },
@@ -4208,6 +4323,14 @@
           "source": "https://www.nhl.com/video/ana-sea-dunn-scores-goal-against-lukas-dostal-6408799100112",
           "type": "official_clip",
           "source_sha256": "6d0dd0b5c545595088866e0a2130f054df7f3869f6c7730c6c7e314c294840a4"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/anaheim-ducks-seattle-kraken-game-recap-november-23-2026",
+          "source_sha256": "1feaa9fd00e3493cf7bd20a1ea44b1279e053f9a8cb9a5ebfa8f18e8b479cf1b",
+          "excerpt_sha256": "4d9328201fcdad76b1d81db2dba8b6789759a8adc89bc64de728318d05e82ad0",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
         }
       }
     },
@@ -4938,6 +5061,14 @@
           "source": "https://www.nhl.com/video/tor-sea-catton-scores-goal-against-sergei-bobrovsky-6407569415112",
           "type": "official_clip",
           "source_sha256": "8c53379c963323047dcdd8970cb589a2a468bdc876ec77d2760d12d36791d74c"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/toronto-maple-leafs-seattle-kraken-game-recap-october-28-2026",
+          "source_sha256": "82d6fb682b3e8c141349d9d03a57ae2a362a9b0b470f2942ec7abc1b74686892",
+          "excerpt_sha256": "fde735ffa1ef3612eacd145fdb9480ea4335b3455425d083ef8bc20ba95c9ab9",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
         }
       }
     },
@@ -5115,6 +5246,14 @@
           "source": "https://www.nhl.com/video/cbj-njd-dillon-scores-goal-against-cam-talbot-6408788021112",
           "type": "official_clip",
           "source_sha256": "02494e2048eb984fed9fe5153c3a1495aebdc67cac6ec27868898aaae6229f3e"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/columbus-blue-jackets-new-jersey-devils-game-recap-november-23-2026",
+          "source_sha256": "c2915b1d3256066eb854ec6dc72d599b510b42cf052602bff6c4ab7051e36143",
+          "excerpt_sha256": "ed3108028d5ff71263cfe16930c3c9efa6d6e6a716d56c24b54db58f1cacb842",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
         }
       }
     },
@@ -5400,6 +5539,14 @@
           "source": "https://www.nhl.com/news/florida-panthers-new-york-islanders-game-recap-december-1-2026",
           "type": "official_recap",
           "source_sha256": "e4cf6bfd8994c4fb281d1c36d8d3eafd88fb9576c438ec37750f5f1acb298ce7"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/florida-panthers-new-york-islanders-game-recap-december-1-2026",
+          "source_sha256": "dcf3ba51a0017ec36896ee4b28d2c1d6f52f6fc572f435668dd2dfc9df3be57f",
+          "excerpt_sha256": "03c2f3eb6533fc4b8d248116e4844dc66bda494d2b7de0f893aeec1b00e3138d",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
         }
       }
     },
@@ -7436,6 +7583,14 @@
             "00:14.600",
             "00:19.340"
           ]
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/minnesota-wild-calgary-flames-game-recap-october-22-2026",
+          "source_sha256": "76c6a0dc49a6f4b8d0edb45b03f4a71a985337bfae43181ec3d2bccab2a024c4",
+          "excerpt_sha256": "1eb04a951941dac7d2f875a190306b6930b0323296587c777dd3eee5adcfd8d1",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
         }
       }
     },
@@ -8567,6 +8722,14 @@
             "00:38.000",
             "00:41.480"
           ]
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/edmonton-oilers-new-jersey-devils-game-recap-november-3-2026",
+          "source_sha256": "5c12b2ba475a3d6cb72496614ad4882c2347fae366b92e720afa06efdedd01c4",
+          "excerpt_sha256": "a946b574a1ca9da573556fcdc651193329109ddd1dfc5f4fd6ee7460b6703bac",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
         }
       }
     },
@@ -9717,6 +9880,14 @@
             "00:49.500",
             "00:53.600"
           ]
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/pittsburgh-penguins-st-louis-blues-game-recap-december-2-2026",
+          "source_sha256": "5eae156276304a57773684568b804ae1ecae1252b7b3cf4298a7e77bdcaca55d",
+          "excerpt_sha256": "50800d1a506d8afbe561a8c09ea5eedfbffbfde7c3e3d072b703887643d7fbd9",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
         }
       }
     },
@@ -10491,6 +10662,14 @@
             "00:33.600",
             "00:39.340"
           ]
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/winnipeg-jets-minnesota-wild-game-recap-december-12-2026",
+          "source_sha256": "ebce43642f899271a1bd824643b21bf6d8411b3d4b6df3a07081d04c52280dea",
+          "excerpt_sha256": "ee2d2b5f9f2fa0d1dfc7213bcb93798b3f14fa1ebcb0c156ddb0e127180fd595",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
         }
       }
     },
@@ -11382,6 +11561,16 @@
             "00:18.640",
             "00:21.080"
           ]
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-october-29-2026",
+          "source_sha256": "a6f5c040a2d209ec183a9d48bff61bf8a30ea00d6dd29e17a1079434821327b3",
+          "excerpt_sha256": "e6922f706b5cdc009e530c60bae5b91456faa77359a333f7d868a5eac8338990",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Martinook took the credited shot; Gudbranson’s skate supplied the redirection."
         }
       }
     },
@@ -14242,6 +14431,14 @@
             "00:52.560",
             "00:54.000"
           ]
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/carolina-hurricanes-winnipeg-jets-game-recap-october-17-2026",
+          "source_sha256": "f9c155e33efaa734f71d3824ea0a087559be9f6af0c2008ede8168f131690070",
+          "excerpt_sha256": "deb5a2153360c3e1ac7fec9be7ef526814d615a1dfdd0042a8a0fbd2e2654cbf",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
         }
       }
     },
@@ -15089,6 +15286,14 @@
           "source_sha256": "a57f010878bda33a3489696d5683d419677f242d92a8fd75c8d54f9bee063307",
           "excerpt_sha256": "fd10c7e86809e52462a9fad4a046233a309740045074361e68536eafc8bfc425",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/anaheim-ducks-calgary-flames-game-recap-november-6-2026",
+          "source_sha256": "a57f010878bda33a3489696d5683d419677f242d92a8fd75c8d54f9bee063307",
+          "excerpt_sha256": "fd10c7e86809e52462a9fad4a046233a309740045074361e68536eafc8bfc425",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
         }
       }
     },
@@ -15288,6 +15493,14 @@
           "source_sha256": "eb71f32abb05d6fb2244b56eba592b1ccb534d0c9c511cc82bb31021cd43da66",
           "excerpt_sha256": "72935f9dc100e28da3c20a1a9d9708b66f5aa93d69658828b995665c7ea86afa",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/anaheim-ducks-new-york-islanders-game-recap-october-20-2026",
+          "source_sha256": "eb71f32abb05d6fb2244b56eba592b1ccb534d0c9c511cc82bb31021cd43da66",
+          "excerpt_sha256": "72935f9dc100e28da3c20a1a9d9708b66f5aa93d69658828b995665c7ea86afa",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
         }
       }
     },
@@ -15698,6 +15911,14 @@
           "source_sha256": "a9945d098d182e4f0f6d28e466691eec1106020f12e37a95d03bc0bc21034a9d",
           "excerpt_sha256": "016f82f73e7e6c57a123b44ee4883e5fbedadf88bcd5e29c91d4e0ec903ee164",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/boston-bruins-st-louis-blues-game-recap-october-29-2026",
+          "source_sha256": "a9945d098d182e4f0f6d28e466691eec1106020f12e37a95d03bc0bc21034a9d",
+          "excerpt_sha256": "016f82f73e7e6c57a123b44ee4883e5fbedadf88bcd5e29c91d4e0ec903ee164",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
         }
       }
     },
@@ -15945,6 +16166,14 @@
           "source_sha256": "2c2ec98b3f10bd2c5a243bdb6ed5ebabb2580b1bc0340d3060b67637ee4fd803",
           "excerpt_sha256": "2b3e0005298af201a11198bb07360cbd219f3d8aaee7a36bdbaa58bda6665c4c",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/calgary-flames-colorado-avalanche-game-recap-october-31-2026",
+          "source_sha256": "2c2ec98b3f10bd2c5a243bdb6ed5ebabb2580b1bc0340d3060b67637ee4fd803",
+          "excerpt_sha256": "2b3e0005298af201a11198bb07360cbd219f3d8aaee7a36bdbaa58bda6665c4c",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
         }
       }
     },
@@ -16106,6 +16335,14 @@
           "source_sha256": "0bf22ac690049d47a694e2ed5c5aece6a848b1cd60d97d2255ceb487bdad24ae",
           "excerpt_sha256": "4f5a076e274f5211b266da7ed5e5e9b424d1049d371bdbc987eab89b8952e9bb",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/calgary-flames-san-jose-sharks-game-recap-november-17-2026",
+          "source_sha256": "0bf22ac690049d47a694e2ed5c5aece6a848b1cd60d97d2255ceb487bdad24ae",
+          "excerpt_sha256": "4f5a076e274f5211b266da7ed5e5e9b424d1049d371bdbc987eab89b8952e9bb",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
         }
       }
     },
@@ -16198,6 +16435,16 @@
           "source_sha256": "d7fdde97447da1d9a3321358ab2a8c8dba1af23dd2b0fd2e511efb2dc2bad886",
           "excerpt_sha256": "1dda85a9be1d270aa0f76bb7ff8be78797237de0580cd6bf8ea4077ca0d9db3c",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/calgary-flames-seattle-kraken-game-recap-november-4-2026",
+          "source_sha256": "d7fdde97447da1d9a3321358ab2a8c8dba1af23dd2b0fd2e511efb2dc2bad886",
+          "excerpt_sha256": "1dda85a9be1d270aa0f76bb7ff8be78797237de0580cd6bf8ea4077ca0d9db3c",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap",
+          "disposition": "wrong_event",
+          "observation": "Whitecloud took the slap shot; Sharangovich scored with the tip."
         }
       }
     },
@@ -16282,6 +16529,14 @@
           "source_sha256": "b69fd690854c6b082b4ca87cf49254db62442e7956e811b452aeef0acc6eeb59",
           "excerpt_sha256": "017af0c6942e65d457d08a63d64fddce6a0975384731e9c871411ec86fd6b405",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/carolina-hurricanes-edmonton-oilers-game-recap-october-22-2026",
+          "source_sha256": "b69fd690854c6b082b4ca87cf49254db62442e7956e811b452aeef0acc6eeb59",
+          "excerpt_sha256": "017af0c6942e65d457d08a63d64fddce6a0975384731e9c871411ec86fd6b405",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
         }
       }
     },
@@ -16332,6 +16587,14 @@
           "source_sha256": "6bffa6ee6ccf670d0429a98f69c057c66071874a8ed44ae2f2c409db1b3013db",
           "excerpt_sha256": "5f1c5f88eda628b37c15dd634f2aabf57ccc18d6937ac408f27dfba90261e945",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/carolina-hurricanes-new-york-islanders-game-recap-november-5-2026",
+          "source_sha256": "6bffa6ee6ccf670d0429a98f69c057c66071874a8ed44ae2f2c409db1b3013db",
+          "excerpt_sha256": "5f1c5f88eda628b37c15dd634f2aabf57ccc18d6937ac408f27dfba90261e945",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
         }
       }
     },
@@ -16487,6 +16750,16 @@
           "source_sha256": "5d4b92e8667839a020058e9d0328e4f3ac1efd4a9ff32f6d8c39cffa37429aa9",
           "excerpt_sha256": "b4deb2c0cd823f6effb571f78ec16486d3d94546d4acf41208caa4824d126769",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/chicago-blackhawks-boston-bruins-game-recap-october-31-2026",
+          "source_sha256": "5d4b92e8667839a020058e9d0328e4f3ac1efd4a9ff32f6d8c39cffa37429aa9",
+          "excerpt_sha256": "b4deb2c0cd823f6effb571f78ec16486d3d94546d4acf41208caa4824d126769",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "The named backhand was Zacha’s stretch pass. The source only describes Pastrnak’s credited finish as a chip."
         }
       }
     },
@@ -16508,6 +16781,16 @@
           "source_sha256": "8a904a58f5418df0dfa53c50799219726ffb59811b4113d7dfdbe834a157370a",
           "excerpt_sha256": "bb213cc10022f8047cfb3f5114fdc34ee9bfca3ec070bfb6e5a892da1b963b05",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/chicago-blackhawks-calgary-flames-game-recap-november-21-2026",
+          "source_sha256": "8a904a58f5418df0dfa53c50799219726ffb59811b4113d7dfdbe834a157370a",
+          "excerpt_sha256": "bb213cc10022f8047cfb3f5114fdc34ee9bfca3ec070bfb6e5a892da1b963b05",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Kane’s skate deflected a pass before Kantserov finished with his own snap shot."
         }
       }
     },
@@ -16571,6 +16854,14 @@
           "source_sha256": "24822482c25144b6dff8ee29168179a55c5b517d13486c4f5ee445144978505e",
           "excerpt_sha256": "25af2e3f1244b61003c3d6c395dfae8a311ac8995bed479d979102478639b99d",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/chicago-blackhawks-tampa-bay-lightning-game-recap-november-5-2026",
+          "source_sha256": "24822482c25144b6dff8ee29168179a55c5b517d13486c4f5ee445144978505e",
+          "excerpt_sha256": "25af2e3f1244b61003c3d6c395dfae8a311ac8995bed479d979102478639b99d",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
         }
       }
     },
@@ -16634,6 +16925,14 @@
           "source_sha256": "1f808a75a09c26f1e98af33f8ebb3216710b86ae6ec6d76b1a982a4663cc1854",
           "excerpt_sha256": "d1907ee5a3bc72d905c972f4afc7a0446a26c29e86f4ad66d2fd46a1a4ed9218",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/colorado-avalanche-chicago-blackhawks-game-recap-november-2-2026",
+          "source_sha256": "1f808a75a09c26f1e98af33f8ebb3216710b86ae6ec6d76b1a982a4663cc1854",
+          "excerpt_sha256": "d1907ee5a3bc72d905c972f4afc7a0446a26c29e86f4ad66d2fd46a1a4ed9218",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
         }
       }
     },
@@ -16831,6 +17130,14 @@
           "source_sha256": "07dc859f0a68edf3292726cc00f70d0a4b31098e7441c85b7cca950a665a20c8",
           "excerpt_sha256": "775092973e84ea491e6aaa1e71947ab4047a2d1c627787baccb60dc339e50090",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/colorado-avalanche-toronto-maple-leafs-game-recap-november-10-2026",
+          "source_sha256": "07dc859f0a68edf3292726cc00f70d0a4b31098e7441c85b7cca950a665a20c8",
+          "excerpt_sha256": "775092973e84ea491e6aaa1e71947ab4047a2d1c627787baccb60dc339e50090",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
         }
       }
     },
@@ -16902,6 +17209,14 @@
           "source_sha256": "8eed6367a4e85ae201cd412c11685b06f1185884f8d77d2ef35bf5f8de6da423",
           "excerpt_sha256": "a6fa2b01a0545b7dd5542baee3339bb5014b71bb59087789b525737bf76fb7f2",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/colorado-avalanche-utah-mammoth-game-recap-november-18-2026",
+          "source_sha256": "8eed6367a4e85ae201cd412c11685b06f1185884f8d77d2ef35bf5f8de6da423",
+          "excerpt_sha256": "a6fa2b01a0545b7dd5542baee3339bb5014b71bb59087789b525737bf76fb7f2",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
         }
       }
     },
@@ -16994,6 +17309,14 @@
           "source_sha256": "f983db23b7d565f0110f7a937f72039cbfdcb1db0da1a4362f3c08b4ee52c02b",
           "excerpt_sha256": "1f78ae0a4cb633ba5e335e75609f3807cdcb95a3f197090948f288ef9634a28f",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+          "source_sha256": "f983db23b7d565f0110f7a937f72039cbfdcb1db0da1a4362f3c08b4ee52c02b",
+          "excerpt_sha256": "1f78ae0a4cb633ba5e335e75609f3807cdcb95a3f197090948f288ef9634a28f",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
         }
       }
     },
@@ -17015,6 +17338,14 @@
           "source_sha256": "f983db23b7d565f0110f7a937f72039cbfdcb1db0da1a4362f3c08b4ee52c02b",
           "excerpt_sha256": "1aecc3a9578fd96c0a2ed5577f393300743b8ca016423de4597814e25fc4a597",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/columbus-blue-jackets-carolina-hurricanes-game-recap-december-3-2026",
+          "source_sha256": "f983db23b7d565f0110f7a937f72039cbfdcb1db0da1a4362f3c08b4ee52c02b",
+          "excerpt_sha256": "1aecc3a9578fd96c0a2ed5577f393300743b8ca016423de4597814e25fc4a597",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
         }
       }
     },
@@ -17099,6 +17430,14 @@
           "source_sha256": "d73e9d679028bf133450ef3c606309716313bb4d3b5fe28c378e64ae3775c21f",
           "excerpt_sha256": "34979d67f53268ecf4d3a0a7fb5cb050713cda44848a077edaf3a0d3427eea55",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/columbus-blue-jackets-new-york-islanders-game-recap-november-17-2026",
+          "source_sha256": "d73e9d679028bf133450ef3c606309716313bb4d3b5fe28c378e64ae3775c21f",
+          "excerpt_sha256": "34979d67f53268ecf4d3a0a7fb5cb050713cda44848a077edaf3a0d3427eea55",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
         }
       }
     },
@@ -17204,6 +17543,14 @@
           "source_sha256": "5b083714cd0b3bdef5099249ae7195b2c4c7a7523645c63f7936a2fff72f9027",
           "excerpt_sha256": "d6df28bb68ed24b159974153d590028c8d1f3d2f384df49eba3cf6b8d79b08b5",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/dallas-stars-chicago-blackhawks-game-recap-october-17-2026",
+          "source_sha256": "5b083714cd0b3bdef5099249ae7195b2c4c7a7523645c63f7936a2fff72f9027",
+          "excerpt_sha256": "d6df28bb68ed24b159974153d590028c8d1f3d2f384df49eba3cf6b8d79b08b5",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
         }
       }
     },
@@ -17225,6 +17572,14 @@
           "source_sha256": "3a3eb484606b6db56fbb09617653389984baa0db21f98af14c0ef76ed67d8369",
           "excerpt_sha256": "6ef9e0c741314383972ef6f81ae64e8b899f3dc3374c0a85e82f321d31f70444",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026",
+          "source_sha256": "3a3eb484606b6db56fbb09617653389984baa0db21f98af14c0ef76ed67d8369",
+          "excerpt_sha256": "6ef9e0c741314383972ef6f81ae64e8b899f3dc3374c0a85e82f321d31f70444",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
         }
       }
     },
@@ -17246,6 +17601,16 @@
           "source_sha256": "3a3eb484606b6db56fbb09617653389984baa0db21f98af14c0ef76ed67d8369",
           "excerpt_sha256": "0de2c8f378d5f6fe7c8d01504beb4b3ed214e703932a3c87533214293a8cf582",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026",
+          "source_sha256": "3a3eb484606b6db56fbb09617653389984baa0db21f98af14c0ef76ed67d8369",
+          "excerpt_sha256": "0de2c8f378d5f6fe7c8d01504beb4b3ed214e703932a3c87533214293a8cf582",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "Robertson supplied the backhand pass; Hintz snapped the scoring shot."
         }
       }
     },
@@ -17309,6 +17674,14 @@
           "source_sha256": "54c8c358a3fe7b12bbc86f1fa427c27cb215e66e7dd60737e6dda4c265c97860",
           "excerpt_sha256": "cd1aa8aabf03891dab77586bdd9c21e7a7b1bced6de4556bba07577a398aadda",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/dallas-stars-vegas-golden-knights-game-recap-november-19-2026",
+          "source_sha256": "54c8c358a3fe7b12bbc86f1fa427c27cb215e66e7dd60737e6dda4c265c97860",
+          "excerpt_sha256": "cd1aa8aabf03891dab77586bdd9c21e7a7b1bced6de4556bba07577a398aadda",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
         }
       }
     },
@@ -17947,6 +18320,16 @@
           "source_sha256": "e460496d6e5cb6251b44eba719c792274f766228144d4b435f9d30ecebcff1db",
           "excerpt_sha256": "2cfbd2c30081041769e3478fa70ce706fc7f873eda506096a13f70918125ca24",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/detroit-red-wings-florida-panthers-game-recap-november-12-2026",
+          "source_sha256": "e460496d6e5cb6251b44eba719c792274f766228144d4b435f9d30ecebcff1db",
+          "excerpt_sha256": "2cfbd2c30081041769e3478fa70ce706fc7f873eda506096a13f70918125ca24",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Seth Jones deflected Englund’s point shot; the credited shooter did not make the deflection."
         }
       }
     },
@@ -18039,6 +18422,16 @@
           "source_sha256": "f91afeb373a83eec1ad13cff7d436b75ccfa3f2b93f5c71f787e65370447bb26",
           "excerpt_sha256": "f66b227e247bab55692c9219ba3b40010c9841ea7ae6beca01a3cd1be8fa7310",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/detroit-red-wings-tampa-bay-lightning-game-recap-november-3-2026",
+          "source_sha256": "f91afeb373a83eec1ad13cff7d436b75ccfa3f2b93f5c71f787e65370447bb26",
+          "excerpt_sha256": "f66b227e247bab55692c9219ba3b40010c9841ea7ae6beca01a3cd1be8fa7310",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Compher shot; the goalie’s glove supplied the deflection before the puck entered."
         }
       }
     },
@@ -18110,6 +18503,14 @@
           "source_sha256": "34b336a25c8db4f135bee6050b08954e27ac88d4e04924f1b5855e15ff3aa581",
           "excerpt_sha256": "96bc32588f6065c7daecc360571679eba2d20c50c3942b2a67e4c1bdcd2102db",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/detroit-red-wings-vancouver-canucks-game-recap-october-22-2026",
+          "source_sha256": "34b336a25c8db4f135bee6050b08954e27ac88d4e04924f1b5855e15ff3aa581",
+          "excerpt_sha256": "96bc32588f6065c7daecc360571679eba2d20c50c3942b2a67e4c1bdcd2102db",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
         }
       }
     },
@@ -18173,6 +18574,14 @@
           "source_sha256": "16e52312ff494d5528e325c55c0f5943dc833ef19db99b59bb4403cb41dddcab",
           "excerpt_sha256": "21bce9a907932d4fe22c3d68c533c392b68988659310b212609051b796b307ca",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026",
+          "source_sha256": "16e52312ff494d5528e325c55c0f5943dc833ef19db99b59bb4403cb41dddcab",
+          "excerpt_sha256": "21bce9a907932d4fe22c3d68c533c392b68988659310b212609051b796b307ca",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
         }
       }
     },
@@ -18194,6 +18603,14 @@
           "source_sha256": "16e52312ff494d5528e325c55c0f5943dc833ef19db99b59bb4403cb41dddcab",
           "excerpt_sha256": "d3a62161a99aa7f57cde9b731b0ff1fd93823b811af4cb73c92b77bef7e11aed",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026",
+          "source_sha256": "16e52312ff494d5528e325c55c0f5943dc833ef19db99b59bb4403cb41dddcab",
+          "excerpt_sha256": "d3a62161a99aa7f57cde9b731b0ff1fd93823b811af4cb73c92b77bef7e11aed",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
         }
       }
     },
@@ -18257,6 +18674,14 @@
           "source_sha256": "57f7dbd578dd290d7fc279789dcba77753daf0f1e96380c0be2b4077ba168eaa",
           "excerpt_sha256": "411c4219cb87762018bf06ef60d4ea115e0f665fd89bfac232ac0172b04d88c2",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/edmonton-oilers-san-jose-sharks-game-recap-october-10-2026",
+          "source_sha256": "57f7dbd578dd290d7fc279789dcba77753daf0f1e96380c0be2b4077ba168eaa",
+          "excerpt_sha256": "411c4219cb87762018bf06ef60d4ea115e0f665fd89bfac232ac0172b04d88c2",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
         }
       }
     },
@@ -18328,6 +18753,16 @@
           "source_sha256": "14d718aa73280aa6b379ce965c43853e0f7815f9684091458e516d46ba76067f",
           "excerpt_sha256": "d4de91fa2ca5e14a080a95f4de6f53f3449f075fb2a1fd6928578430fcd44023",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/edmonton-oilers-st-louis-blues-game-recap-november-22-2026",
+          "source_sha256": "14d718aa73280aa6b379ce965c43853e0f7815f9684091458e516d46ba76067f",
+          "excerpt_sha256": "d4de91fa2ca5e14a080a95f4de6f53f3449f075fb2a1fd6928578430fcd44023",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Berggren’s earlier deflection sent the puck over the net; Buchnevich batted a separate loose puck out of the air."
         }
       }
     },
@@ -18412,6 +18847,14 @@
           "source_sha256": "dcf3ba51a0017ec36896ee4b28d2c1d6f52f6fc572f435668dd2dfc9df3be57f",
           "excerpt_sha256": "48307883e7c453fff4bd027bdccffd635dec5ddc2f501389591b0d4bb0bcde6b",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/florida-panthers-new-york-islanders-game-recap-december-1-2026",
+          "source_sha256": "dcf3ba51a0017ec36896ee4b28d2c1d6f52f6fc572f435668dd2dfc9df3be57f",
+          "excerpt_sha256": "48307883e7c453fff4bd027bdccffd635dec5ddc2f501389591b0d4bb0bcde6b",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
         }
       }
     },
@@ -18559,6 +19002,16 @@
           "source_sha256": "8df4ca1a9e4b6bef52bdccf61c0d2d221955588bb5953d2348beae2bf8b72862",
           "excerpt_sha256": "be3f067d13447a6870c2e0acb773f414990b6b521ed3060e6254f477b5af57a5",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/florida-panthers-winnipeg-jets-game-recap-october-27-2026",
+          "source_sha256": "8df4ca1a9e4b6bef52bdccf61c0d2d221955588bb5953d2348beae2bf8b72862",
+          "excerpt_sha256": "be3f067d13447a6870c2e0acb773f414990b6b521ed3060e6254f477b5af57a5",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Ferraro’s stick redirected Mikkola’s centering pass; this was not a shooter-owned redirection."
         }
       }
     },
@@ -18832,6 +19285,16 @@
           "source_sha256": "ab72c6b861e7aafc4952fa19a33bb61727a402c9684ff17f48296e554cb4322b",
           "excerpt_sha256": "1dc16e67c1018de48e02fa258a510ee62b65e307af15b29ab6df1c5ca6ac7efc",
           "receipt_kind": "official_exact_event_recap_paragraph"
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/minnesota-wild-edmonton-oilers-game-recap-october-20-2026",
+          "source_sha256": "ab72c6b861e7aafc4952fa19a33bb61727a402c9684ff17f48296e554cb4322b",
+          "excerpt_sha256": "1dc16e67c1018de48e02fa258a510ee62b65e307af15b29ab6df1c5ca6ac7efc",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "Brink supplied the backhand pass; the recap does not identify a backhand release by Hartman."
         }
       }
     },
@@ -22409,6 +22872,2846 @@
           "excerpt_sha256": "8bf7dc125b55b135a807b8fe2f17969375e38fab93ff68e7f6a7f9109f26e49f",
           "receipt_kind": "official_exact_event_recap_paragraph",
           "observation": "The recap attributes the direct rebound finish to the official credited scorer. This is an event observation, not a whole-player projection."
+        }
+      }
+    },
+    {
+      "gameId": "2026020518",
+      "eventId": 287,
+      "shooterId": 8481522,
+      "goalieId": 8478024,
+      "date": "2026-12-12",
+      "period": 1,
+      "timeInPeriod": "12:54",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "3ecca6828beac385b1ab15a42f155b6621f4fe96fb884bd28d870d240621a148",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/anaheim-ducks-buffalo-sabres-game-recap-december-12-2026",
+          "source_sha256": "f0ce983700be05a9e4a95ebc9bbe6b8ed72b1ae484187a3abfa9dd66d8b43322",
+          "excerpt_sha256": "e9de5afbd3f2baea68ed698f148aa72eb83ab73658aec75fc66efb02c9682531",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "shooterArchetype": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/anaheim-ducks-buffalo-sabres-game-recap-december-12-2026",
+          "source_sha256": "f0ce983700be05a9e4a95ebc9bbe6b8ed72b1ae484187a3abfa9dd66d8b43322",
+          "excerpt_sha256": "e9de5afbd3f2baea68ed698f148aa72eb83ab73658aec75fc66efb02c9682531",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "net_front_redirector",
+          "observation": "This named scoring event documents the credited shooter’s own touch and scoring position, not a whole-player guess."
+        }
+      }
+    },
+    {
+      "gameId": "2026020441",
+      "eventId": 822,
+      "shooterId": 8477934,
+      "goalieId": 8481551,
+      "date": "2026-12-01",
+      "period": 2,
+      "timeInPeriod": "18:55",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "724573ae8439ccefbb21b8747febccf1d3f13a4a5cd981f03efa1c518d7f88f5",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/buffalo-sabres-edmonton-oilers-game-recap-december-1-2026",
+          "source_sha256": "2898ebbe66c029908f3bd2b8a4aee8cb18bc5f13fe1595e58541b284fa5d511e",
+          "excerpt_sha256": "7de9a29534e5c93016c48930868706861e624421596da5857897145f7a63a5e0",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Samuelsson deflected McDavid’s initial pass back to him. Draisaitl scored after a new feed."
+        }
+      }
+    },
+    {
+      "gameId": "2026020462",
+      "eventId": 569,
+      "shooterId": 8480064,
+      "goalieId": 8482447,
+      "date": "2026-12-04",
+      "period": 2,
+      "timeInPeriod": "04:02",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "ed9db510e29355cd5d4b04c7deb89b77243bbe676a3bda6f72f76773e322ea3e",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/buffalo-sabres-vancouver-canucks-game-recap-december-4-2026",
+          "source_sha256": "9d3ab92ea896a1c6dc5b95aef5a146d7ba0e76703cbd1acb24cf6232ee3bb9a7",
+          "excerpt_sha256": "1c01e8244a1be7b9ddb73011286d61ce92f71d2970de0c2f319946abb075e5ce",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "shooterArchetype": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/buffalo-sabres-vancouver-canucks-game-recap-december-4-2026",
+          "source_sha256": "9d3ab92ea896a1c6dc5b95aef5a146d7ba0e76703cbd1acb24cf6232ee3bb9a7",
+          "excerpt_sha256": "1c01e8244a1be7b9ddb73011286d61ce92f71d2970de0c2f319946abb075e5ce",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "net_front_redirector",
+          "observation": "This named scoring event documents the credited shooter’s own touch and scoring position, not a whole-player guess."
+        }
+      }
+    },
+    {
+      "gameId": "2026020351",
+      "eventId": 450,
+      "shooterId": 8484145,
+      "goalieId": 8479292,
+      "date": "2026-11-19",
+      "period": 1,
+      "timeInPeriod": "15:55",
+      "officialShotType": "poke",
+      "nhl_play_by_play_sha256": "5efddab867b627efb0a900b3537bffc96e97eb1b880715c01fc5f96162abb436",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/buffalo-sabres-washington-capitals-game-recap-november-19-2026",
+          "source_sha256": "f4769911017897791bd3d9d751af62482f8dadd5bfda38020308f214cadd514e",
+          "excerpt_sha256": "8cbdc767c7f74d0468508e6812d1d0960f23ab50460085f5a53628e0daa3c452",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Krebs’ pass was deflected first; Benson then poked the loose puck past Lindgren."
+        }
+      }
+    },
+    {
+      "gameId": "2026020391",
+      "eventId": 561,
+      "shooterId": 8482747,
+      "goalieId": 8481668,
+      "date": "2026-11-25",
+      "period": 2,
+      "timeInPeriod": "06:26",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "d73151a4e6106e67fa3409aa311831df44bb016d1147792c4b3ab5381cae5aa8",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/calgary-flames-pittsburgh-penguins-game-recap-november-25-2026",
+          "source_sha256": "fb81be4a7d15e1830155b7f1775c58ff5c2fdf0a446b872c1b8aebb3c75fb06b",
+          "excerpt_sha256": "82e0ed0221e95b075e5ca984fe502d892970f9c0c6f74e5c9eb3487bf112872d",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020150",
+      "eventId": 629,
+      "shooterId": 8483395,
+      "goalieId": 8481611,
+      "date": "2026-10-20",
+      "period": 2,
+      "timeInPeriod": "13:07",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "84e5d01b3be80d8d6a52607b7f2d416f0a3cd9af625fe04c6a077e339b3c6f37",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/carolina-hurricanes-vancouver-canucks-game-recap-october-20-2026",
+          "source_sha256": "ff22639a1c50f10af00ef112f09301c3b71b7830e7f60e47b985e49800aa2d4d",
+          "excerpt_sha256": "e345c465c1fa5a33d1c96b3dfc4dc34d2cf74a7af6b24819b8825953de0a5948",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020528",
+      "eventId": 747,
+      "shooterId": 8482157,
+      "goalieId": 8482982,
+      "date": "2026-12-13",
+      "period": 2,
+      "timeInPeriod": "17:13",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "2980eea63ac40e3ff74c4aa81db06612503dcf911c6f1fe4f3a72078a9a8c093",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/columbus-blue-jackets-new-york-rangers-game-recap-december-13-2026",
+          "source_sha256": "444253756ce5d61f7bcef1dfd58b896a64615da175a673bfbf311a91b597937e",
+          "excerpt_sha256": "8559e7a1dbabbf1215b429a226b303648c5a8cc6eab02ef58aa107953e4ee3fb",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020432",
+      "eventId": 611,
+      "shooterId": 8483432,
+      "goalieId": 8483703,
+      "date": "2026-11-30",
+      "period": 2,
+      "timeInPeriod": "02:32",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "230dc729dee554d17d92ef98bfa891d7a1336f897b13e2d07ad42af89c7930e3",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/columbus-blue-jackets-pittsburgh-penguins-game-recap-november-30-2026",
+          "source_sha256": "ac8023249fbdc759cf7bb33030b28a7208f6017f8a7313f7042243d246bd48a6",
+          "excerpt_sha256": "b5191ba7b5998a8dcbfb7df2cdd9f91c36cef78d437cc5937a5ba7db2540bcd1",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Johnson tipped the initial shot before Del Bel Belluz’s distinct loose-puck finish."
+        }
+      }
+    },
+    {
+      "gameId": "2026020442",
+      "eventId": 378,
+      "shooterId": 8473994,
+      "goalieId": 8478916,
+      "date": "2026-12-01",
+      "period": 1,
+      "timeInPeriod": "16:39",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "a939e8fbd9609c48125e22b1255b6b11e3c69c3e1b7743c52a0a18a0e36e926b",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/dallas-stars-seattle-kraken-game-recap-december-1-2026",
+          "source_sha256": "fc96e26ac0ffcaa3d484c303d8d5f8b0895bba42d7b87d080846b0347ed8b2c2",
+          "excerpt_sha256": "f654e91ebcdb5d82df570979e30c80ffdbe8d3268fcae512c8affb4e117757f8",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "shooterArchetype": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/dallas-stars-seattle-kraken-game-recap-december-1-2026",
+          "source_sha256": "fc96e26ac0ffcaa3d484c303d8d5f8b0895bba42d7b87d080846b0347ed8b2c2",
+          "excerpt_sha256": "f654e91ebcdb5d82df570979e30c80ffdbe8d3268fcae512c8affb4e117757f8",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "net_front_redirector",
+          "observation": "This named scoring event documents the credited shooter’s own touch and scoring position, not a whole-player guess."
+        }
+      }
+    },
+    {
+      "gameId": "2026020494",
+      "eventId": 180,
+      "shooterId": 8481553,
+      "goalieId": 8482221,
+      "date": "2026-12-08",
+      "period": 1,
+      "timeInPeriod": "05:22",
+      "officialShotType": "deflected",
+      "nhl_play_by_play_sha256": "11b69412ebfbc09eaf19df374f573337783430d568ec403ad375a15bd450ac61",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/edmonton-oilers-minnesota-wild-game-recap-december-8-2026",
+          "source_sha256": "e877b7b6a929458043e50a5d6b37a9e2a64b789326bf936f5d408534c875bab5",
+          "excerpt_sha256": "ddb7be803df354601b889ca4dd3978ab52df6d0228a628c611f1aeab5dc464ea",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020239",
+      "eventId": 791,
+      "shooterId": 8476454,
+      "goalieId": 8476945,
+      "date": "2026-11-03",
+      "period": 2,
+      "timeInPeriod": "18:16",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "761d16eb7a843214ffbbf595f594082d62cc493d62afa82365cd2c0b960dbfd5",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/edmonton-oilers-new-jersey-devils-game-recap-november-3-2026",
+          "source_sha256": "5c12b2ba475a3d6cb72496614ad4882c2347fae366b92e720afa06efdedd01c4",
+          "excerpt_sha256": "c82d3e71a7bb49827dc92a58f51a06f2419bf5a0cd752a4f4e346e461ef4d11b",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Brown’s stick supplied the deflection; the credited shooter took the initial shot."
+        }
+      }
+    },
+    {
+      "gameId": "2026020180",
+      "eventId": 323,
+      "shooterId": 8479314,
+      "goalieId": 8481519,
+      "date": "2026-10-25",
+      "period": 1,
+      "timeInPeriod": "14:21",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "c749afa6075299de36e874383cd414535b2fbec19a16196ba48e3374e31632c6",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/florida-panthers-chicago-blackhawks-game-recap-october-25-2026",
+          "source_sha256": "ac4c9cb38dd3328434bad549e3396d1544745ba517fec8974fb839089e6956fa",
+          "excerpt_sha256": "c3b0c086b8a2389559119dd276ff849ef720b6d38d1c55c494fa42451e3a3ee7",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020265",
+      "eventId": 1066,
+      "shooterId": 8477935,
+      "goalieId": 8480313,
+      "date": "2026-11-07",
+      "period": 3,
+      "timeInPeriod": "19:13",
+      "officialShotType": "deflected",
+      "nhl_play_by_play_sha256": "307c2764ce85cf6764103bc66b58d01d4c5b3af405924f9c49e619c9caaf01ce",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/florida-panthers-washington-capitals-game-recap-november-7-2026",
+          "source_sha256": "171b6bb77a9970fe63182032ccfabdeb851da0d000d6777bac9f47917511e7c1",
+          "excerpt_sha256": "ae6c4a6a5e956ea41ae4c87376da392105703f457145e048b7d9fa1b5349393b",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020185",
+      "eventId": 115,
+      "shooterId": 8482730,
+      "goalieId": 8473503,
+      "date": "2026-10-26",
+      "period": 1,
+      "timeInPeriod": "04:52",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "2fa88dd3df090d51a1e4a1b4079dbfdfe3dcd55d32434bef9e972a9caea70c0b",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/los-angeles-kings-new-york-rangers-game-recap-october-26-2026",
+          "source_sha256": "a3a4ea430e3050bf9d6389c35ae968c3ccde798d0ab7ca8ac753122d179d245d",
+          "excerpt_sha256": "f400dcb5043f1cc6c89a2382eb8a0e0addc6b4a6993895c6d9091469518b7a81",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020513",
+      "eventId": 1092,
+      "shooterId": 8476885,
+      "goalieId": 8475311,
+      "date": "2026-12-11",
+      "period": 3,
+      "timeInPeriod": "11:00",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "5e05fbe48397a7a32d02666537b25758eacd1b197915d14f5bc4d2f769cca1ef",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/los-angeles-kings-san-jose-sharks-game-recap-december-11-2026",
+          "source_sha256": "2aa243c45df85a45535b439206922510a21e0545e23ad95ddd314e3e5a7b45ce",
+          "excerpt_sha256": "08b38b91a83c154a4b1982f291bae479591a6fe700513c4172bdaf98646f1c57",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020347",
+      "eventId": 650,
+      "shooterId": 8482155,
+      "goalieId": 8476932,
+      "date": "2026-11-19",
+      "period": 2,
+      "timeInPeriod": "10:11",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "6e4f9a051092502914ad5865a872c442bc49efb7bc4051e3dd5d92ea31b9c631",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/los-angeles-kings-toronto-maple-leafs-game-recap-november-19-2026",
+          "source_sha256": "a0d75d1f31c519c450e3265d07a54aaf79d83901f475a17c36813ba1a003c1df",
+          "excerpt_sha256": "757f772322f2060a75dc0c9485d03919a6aa2b21699ad5726ce1690010d78d3e",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020443",
+      "eventId": 398,
+      "shooterId": 8476399,
+      "goalieId": 8476316,
+      "date": "2026-12-01",
+      "period": 2,
+      "timeInPeriod": "01:16",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "db9cd270e15ba33771b44d50738b4e41bb00fdb3921bdc6ac9d7e9dc2a57cc73",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/minnesota-wild-anaheim-ducks-game-recap-december-1-2026",
+          "source_sha256": "ca92f84a4e37411feaafec9ecac00f664d8b82ed178cff532de26d1dcbf54a8d",
+          "excerpt_sha256": "9eb5729148fdcca1ac9304da84de63a3307510f3c76cffc798e6229a5fbd69bd",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020443",
+      "eventId": 617,
+      "shooterId": 8480068,
+      "goalieId": 8482661,
+      "date": "2026-12-01",
+      "period": 2,
+      "timeInPeriod": "06:24",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "db9cd270e15ba33771b44d50738b4e41bb00fdb3921bdc6ac9d7e9dc2a57cc73",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/minnesota-wild-anaheim-ducks-game-recap-december-1-2026",
+          "source_sha256": "ca92f84a4e37411feaafec9ecac00f664d8b82ed178cff532de26d1dcbf54a8d",
+          "excerpt_sha256": "76079aa623100dc4959fed0c9d4c41f55f59527c9c4fb15f99c9287383555fdc",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020195",
+      "eventId": 1130,
+      "shooterId": 8483431,
+      "goalieId": 8482661,
+      "date": "2026-10-27",
+      "period": 3,
+      "timeInPeriod": "18:39",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "fe66dbc924560ecebb6bfcbe52fb4c6dcb256840b257cdd9746a09961ca67ba3",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/minnesota-wild-utah-mammoth-game-recap-october-27-2026",
+          "source_sha256": "c0439709c1d3f34e8af78ce727b976533b57907e370de95bf32ee5e76f038bb4",
+          "excerpt_sha256": "323fc8dbc0b898b0a5dbeb149fca04f2d5b4341a4c467ccca7d8b771fafd0382",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Schmaltz deflected the initial point shot, then Cooley put in the rebound off the post."
+        }
+      }
+    },
+    {
+      "gameId": "2026020371",
+      "eventId": 734,
+      "shooterId": 8482079,
+      "goalieId": 8482661,
+      "date": "2026-11-21",
+      "period": 2,
+      "timeInPeriod": "13:13",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "fd17b0f5adfc338cf96873690c45d832a70d2fc058836558fcf4dfd86e35d75f",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/minnesota-wild-vancouver-canucks-game-recap-november-21-2026",
+          "source_sha256": "1c62d3d1b5af4874d2b2e2e5013cf1032e434bf15b065981a671bc9f23e198b3",
+          "excerpt_sha256": "e47b6998d076c3186fd6753f807b96eaa8ce2d50b1d20de9487f4dc639fcb60e",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/minnesota-wild-vancouver-canucks-game-recap-november-21-2026",
+          "source_sha256": "1c62d3d1b5af4874d2b2e2e5013cf1032e434bf15b065981a671bc9f23e198b3",
+          "excerpt_sha256": "e47b6998d076c3186fd6753f807b96eaa8ce2d50b1d20de9487f4dc639fcb60e",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "blocker_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020397",
+      "eventId": 802,
+      "shooterId": 8478038,
+      "goalieId": 8484170,
+      "date": "2026-11-25",
+      "period": 2,
+      "timeInPeriod": "19:54",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "25334749ec0f768043d0c2189413600e5887ca3edd1b277846f5ff617c325b24",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/montreal-canadiens-colorado-avalanche-game-recap-november-25-2026",
+          "source_sha256": "64f09ce77fde166897773f5d346d4f9c04d8892c480c008070487405d1dc232c",
+          "excerpt_sha256": "230ff3de752604a13cd3d17ca58d7d814ad0d8386e9f33e4203f99e9cd3df4f8",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "shooterArchetype": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/montreal-canadiens-colorado-avalanche-game-recap-november-25-2026",
+          "source_sha256": "64f09ce77fde166897773f5d346d4f9c04d8892c480c008070487405d1dc232c",
+          "excerpt_sha256": "230ff3de752604a13cd3d17ca58d7d814ad0d8386e9f33e4203f99e9cd3df4f8",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "net_front_redirector",
+          "observation": "This named scoring event documents the credited shooter’s own touch and scoring position, not a whole-player guess."
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/montreal-canadiens-colorado-avalanche-game-recap-november-25-2026",
+          "source_sha256": "64f09ce77fde166897773f5d346d4f9c04d8892c480c008070487405d1dc232c",
+          "excerpt_sha256": "230ff3de752604a13cd3d17ca58d7d814ad0d8386e9f33e4203f99e9cd3df4f8",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020209",
+      "eventId": 157,
+      "shooterId": 8481540,
+      "goalieId": 8479979,
+      "date": "2026-10-29",
+      "period": 1,
+      "timeInPeriod": "07:24",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "5bc0e9f13d135ad4cd0d57654c07118c4d53d337afbefc5451c7d10d098fcfc5",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/montreal-canadiens-dallas-stars-game-recap-october-29-2026",
+          "source_sha256": "b0f6f270f8dd4efc493f6b60b3136b7b2170ad330f503fd1e9af4e49fdcf77f2",
+          "excerpt_sha256": "1444ca7336bdbbc98c3547ed52dfed10827f9d0abc040bbe46358c269b82d052",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Lundkvist deflected Danault’s earlier attempt; Caufield scored on a distinct rebound snap shot."
+        }
+      }
+    },
+    {
+      "gameId": "2026020345",
+      "eventId": 473,
+      "shooterId": 8480018,
+      "goalieId": 8476945,
+      "date": "2026-11-18",
+      "period": 1,
+      "timeInPeriod": "19:18",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "cd04be5b62bffd160ebe5a315bc97fd18758980badfae54d88a6773c8b715d51",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/montreal-canadiens-new-jersey-devils-game-recap-november-18-2026",
+          "source_sha256": "acb06f3cf369724e830544df971abc809f8e9940359a1ddeccd92fdbf2103ba0",
+          "excerpt_sha256": "ed01deaa37de0747b992e36ee6249541a9f30c5318e888d08eaae6b281903189",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020297",
+      "eventId": 973,
+      "shooterId": 8474564,
+      "goalieId": 8476316,
+      "date": "2026-11-11",
+      "period": 3,
+      "timeInPeriod": "16:04",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "4f475d3f02997b06adad904837e46da909f83477f244d30c4378e77e9872fa19",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-anaheim-ducks-game-recap-november-11-2026",
+          "source_sha256": "f086f6babd53783494c152414433952414453aec75ac8ff55b201538ea1ef618",
+          "excerpt_sha256": "5bd0db8fc19c6a711f097c6d5313843c7c88900b9ff0108998d641fb3191073d",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020154",
+      "eventId": 751,
+      "shooterId": 8482175,
+      "goalieId": 8481020,
+      "date": "2026-10-22",
+      "period": 2,
+      "timeInPeriod": "17:21",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "926e4ad945225ff3506c930f5a8a3f5b131e5002a951eb8ebd6f94461853ac60",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-boston-bruins-game-recap-october-22-2026",
+          "source_sha256": "03ad66291287cf05de49eb8702de6947ea0adbaa5178d525b1bf0f826a597af5",
+          "excerpt_sha256": "bdfe07ffd7f82cb413e7d2194a342fa80d295541c1f76f01ef6288cbd9c425a3",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Peterka’s initial redirection hit the post; his subsequent rebound poke was the credited finish."
+        }
+      }
+    },
+    {
+      "gameId": "2026020417",
+      "eventId": 1000,
+      "shooterId": 8477429,
+      "goalieId": 8481020,
+      "date": "2026-11-28",
+      "period": 3,
+      "timeInPeriod": "15:53",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "53ff5d6d614538d9d3b3dae48a9468bdb5b66523939351bda5f559efa2261631",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-detroit-red-wings-game-recap-november-28-2026",
+          "source_sha256": "6c9fb7c960910b8d4e504c64906ce7dfed0c583958b548ad61b4def81bae9cf4",
+          "excerpt_sha256": "f590a49dc6cb2749ac5b13f35d5feae875b7312cce8ab2fd09261f8992526e9f",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Raymond’s pass deflected off Forsberg before Copp scored with a distinct touch."
+        }
+      }
+    },
+    {
+      "gameId": "2026020340",
+      "eventId": 101,
+      "shooterId": 8482122,
+      "goalieId": 8481020,
+      "date": "2026-11-17",
+      "period": 1,
+      "timeInPeriod": "04:20",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "387821ac714939fc92f9ad1a70bcbaee05c31ed128f33ff47e9eb4f2aac1c7b7",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-minnesota-wild-game-recap-november-17-2026",
+          "source_sha256": "1d5a5d57c296204ffb826942e62f61002b6f9388334ef90ec049f30ad7b4e070",
+          "excerpt_sha256": "c188c4d595696839baaef3096b7b44d17176f8017f0958c05e702ca4853cb439",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "shooterArchetype": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-minnesota-wild-game-recap-november-17-2026",
+          "source_sha256": "1d5a5d57c296204ffb826942e62f61002b6f9388334ef90ec049f30ad7b4e070",
+          "excerpt_sha256": "c188c4d595696839baaef3096b7b44d17176f8017f0958c05e702ca4853cb439",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "net_front_redirector",
+          "observation": "This named scoring event documents the credited shooter’s own touch and scoring position, not a whole-player guess."
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-minnesota-wild-game-recap-november-17-2026",
+          "source_sha256": "1d5a5d57c296204ffb826942e62f61002b6f9388334ef90ec049f30ad7b4e070",
+          "excerpt_sha256": "c188c4d595696839baaef3096b7b44d17176f8017f0958c05e702ca4853cb439",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "five_hole"
+        }
+      }
+    },
+    {
+      "gameId": "2026020330",
+      "eventId": 745,
+      "shooterId": 8481535,
+      "goalieId": 8477968,
+      "date": "2026-11-15",
+      "period": 2,
+      "timeInPeriod": "17:43",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "6cc96863e113875aeb7046357e55492dab0909f722db63e7be8b35f531f77424",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-san-jose-sharks-game-recap-november-15-2026",
+          "source_sha256": "427385d0b3cdc68d764d0d9d817c2af60f809f7005086aef955b0675316dc35b",
+          "excerpt_sha256": "cc485d5cea15e85245399a7cb9990581d43235b7c580499e275c6816d1598851",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020449",
+      "eventId": 695,
+      "shooterId": 8481559,
+      "goalieId": 8476999,
+      "date": "2026-12-03",
+      "period": 2,
+      "timeInPeriod": "16:55",
+      "officialShotType": "deflected",
+      "nhl_play_by_play_sha256": "e3e6d0ed517da4076172f0dff8e08b269fdbb0b0440b8491639ea35163dcb5f2",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+          "source_sha256": "dd24ed85b54ff7c46357b2e2b53cefabac104c09415b7c8bf175504188cb9401",
+          "excerpt_sha256": "6c69764598dd59771ed7fe501a71200d05fba5faaea2e5f5157891a122e7d0e6",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020291",
+      "eventId": 393,
+      "shooterId": 8479996,
+      "goalieId": 8482076,
+      "date": "2026-11-10",
+      "period": 2,
+      "timeInPeriod": "01:58",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "60114210df91d5069a07e0ab5a1a2da290453065eec367671526ab593c292151",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-jersey-devils-winnipeg-jets-game-recap-november-10-2026",
+          "source_sha256": "1403d30717044fbf2a2e1d48f56a3cc4f2e65d708b5d0ac42d08290fb11f17fd",
+          "excerpt_sha256": "13dce71f53b66f08b96bb5739edcd8788496e0a847e4197efd6ae33596dd6f27",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-jersey-devils-winnipeg-jets-game-recap-november-10-2026",
+          "source_sha256": "1403d30717044fbf2a2e1d48f56a3cc4f2e65d708b5d0ac42d08290fb11f17fd",
+          "excerpt_sha256": "13dce71f53b66f08b96bb5739edcd8788496e0a847e4197efd6ae33596dd6f27",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020324",
+      "eventId": 703,
+      "shooterId": 8483445,
+      "goalieId": 8473575,
+      "date": "2026-11-14",
+      "period": 2,
+      "timeInPeriod": "16:37",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "2704dff1d8f7e14006049e3ef3ab7d6a0a1ed97f2d368b0c433c27e1a1a42fa2",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-islanders-anaheim-ducks-game-recap-november-14-2026",
+          "source_sha256": "1d3147f70aaf55f2bb360dec29645e6bfe1d5a006caf7258b888ccdd7a72bb51",
+          "excerpt_sha256": "bc446f72663c578b6d3ac8d5c1463cd83a68e9001896969fd5505a5f56e6e268",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020367",
+      "eventId": 632,
+      "shooterId": 8476292,
+      "goalieId": 8476434,
+      "date": "2026-11-21",
+      "period": 2,
+      "timeInPeriod": "09:10",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "6767617a1862e2010e3bc6b8c9b53f5add1b809bdfe714755edb00afd4bb9d1d",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-islanders-detroit-red-wings-game-recap-november-21-2026",
+          "source_sha256": "aae1148217e5a36c9809b96a4aa0df3bed2857217b0ee16db8bd6eaac6fa0cb5",
+          "excerpt_sha256": "c3204b52abd20d136c181f9a35b677ae91c3ed5330424e77334f3afe6819c27d",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-islanders-detroit-red-wings-game-recap-november-21-2026",
+          "source_sha256": "aae1148217e5a36c9809b96a4aa0df3bed2857217b0ee16db8bd6eaac6fa0cb5",
+          "excerpt_sha256": "c3204b52abd20d136c181f9a35b677ae91c3ed5330424e77334f3afe6819c27d",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020308",
+      "eventId": 214,
+      "shooterId": 8479675,
+      "goalieId": 8478009,
+      "date": "2026-11-12",
+      "period": 1,
+      "timeInPeriod": "08:55",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "f41101d469efa6f97c147b28ea42fa148c8ca42b46775383cf62aef8e8bf813f",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-islanders-los-angeles-kings-game-recap-november-12-2026",
+          "source_sha256": "a8aa93370d7291626505a5bb4080145064f8bf359d70487ac2f5008c2f3f8031",
+          "excerpt_sha256": "71203a8a48441e54b69a5f5789d9430f59674cbcb60387c350c00275023c5272",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020267",
+      "eventId": 268,
+      "shooterId": 8481789,
+      "goalieId": 8478916,
+      "date": "2026-11-07",
+      "period": 1,
+      "timeInPeriod": "09:05",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "941fac57b401ce8b3037dd3f781af7407b57d30867ea2775c0f78d365a1bebe7",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-rangers-seattle-kraken-game-recap-november-7-2026",
+          "source_sha256": "640824d37d116c67effdd0bc063bdb7d8a37840717c4ba0a1cb6cc884302441e",
+          "excerpt_sha256": "f7fe0a528454b5613ec0680fc1276d9832fc038f8dba221fc5b0efbf8988350f",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-rangers-seattle-kraken-game-recap-november-7-2026",
+          "source_sha256": "640824d37d116c67effdd0bc063bdb7d8a37840717c4ba0a1cb6cc884302441e",
+          "excerpt_sha256": "f7fe0a528454b5613ec0680fc1276d9832fc038f8dba221fc5b0efbf8988350f",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020310",
+      "eventId": 665,
+      "shooterId": 8478446,
+      "goalieId": 8482447,
+      "date": "2026-11-13",
+      "period": 2,
+      "timeInPeriod": "16:10",
+      "officialShotType": "deflected",
+      "nhl_play_by_play_sha256": "ceb6174ed0c8b0d0af7138d833919123c991bccdc2ef66b8fcda56f274fe88d3",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-rangers-vancouver-canucks-game-recap-november-13-2026",
+          "source_sha256": "3fa7dca0d5a99d0df41e14cdeff7a6d6bcbb824439eb6c4c460138e1a49dc3ac",
+          "excerpt_sha256": "56671ac0a76dc4a72b4a1ad9ab527c5dadd37c24ff7d82b4922891c39aa8190a",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020247",
+      "eventId": 668,
+      "shooterId": 8481522,
+      "goalieId": 8481035,
+      "date": "2026-11-04",
+      "period": 2,
+      "timeInPeriod": "14:00",
+      "officialShotType": "deflected",
+      "nhl_play_by_play_sha256": "f2ec8a476c93cad1eb080c8864ae2850db2b0c5477947cb2f2f9a703646898e3",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/ottawa-senators-buffalo-sabres-game-recap-november-4-2026",
+          "source_sha256": "e967b4c01deac6292b5e34296c0638f0bce7b84b8206a47c93474f22a38fce00",
+          "excerpt_sha256": "13d7c0015db6e57b764ee08256ec6e8d2fda3ef7d87c1e5278f0fe10ec642786",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/ottawa-senators-buffalo-sabres-game-recap-november-4-2026",
+          "source_sha256": "e967b4c01deac6292b5e34296c0638f0bce7b84b8206a47c93474f22a38fce00",
+          "excerpt_sha256": "13d7c0015db6e57b764ee08256ec6e8d2fda3ef7d87c1e5278f0fe10ec642786",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "blocker_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020152",
+      "eventId": 809,
+      "shooterId": 8475722,
+      "goalieId": 8478435,
+      "date": "2026-10-21",
+      "period": 2,
+      "timeInPeriod": "19:25",
+      "officialShotType": "deflected",
+      "nhl_play_by_play_sha256": "69ff6824259777cd0c5bb2cf6ddaa25dc088cd09bb50098b03553157f7b79d5e",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/philadelphia-flyers-buffalo-sabres-game-recap-october-21-2026",
+          "source_sha256": "652334d96313d0f731ee2ede980424e289d9d6969d7804a5d51fcfe9c009ea09",
+          "excerpt_sha256": "0e6a492783a9d8c52f8ec456ea051938b4e6f6712627e20d8de6e1ca7abac399",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "shooterArchetype": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/philadelphia-flyers-buffalo-sabres-game-recap-october-21-2026",
+          "source_sha256": "652334d96313d0f731ee2ede980424e289d9d6969d7804a5d51fcfe9c009ea09",
+          "excerpt_sha256": "0e6a492783a9d8c52f8ec456ea051938b4e6f6712627e20d8de6e1ca7abac399",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "net_front_redirector",
+          "observation": "This named scoring event documents the credited shooter’s own touch and scoring position, not a whole-player guess."
+        }
+      }
+    },
+    {
+      "gameId": "2026020365",
+      "eventId": 227,
+      "shooterId": 8477989,
+      "goalieId": 8484170,
+      "date": "2026-11-21",
+      "period": 1,
+      "timeInPeriod": "10:09",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "70b92305d01e87485c3a8a98d7bbfdde952618022587d3253b968dfa0e9e0938",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/philadelphia-flyers-montreal-canadiens-game-recap-november-21-2026",
+          "source_sha256": "bf4a81592acbb2dc6f3a969fa3c31b5f179acab5cf1dd5fc7d86c1830a759d31",
+          "excerpt_sha256": "422401ddab8ae170825bc5c6d050e9fa0ae99400824d6aaa314079f3aac7d912",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/philadelphia-flyers-montreal-canadiens-game-recap-november-21-2026",
+          "source_sha256": "bf4a81592acbb2dc6f3a969fa3c31b5f179acab5cf1dd5fc7d86c1830a759d31",
+          "excerpt_sha256": "422401ddab8ae170825bc5c6d050e9fa0ae99400824d6aaa314079f3aac7d912",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020199",
+      "eventId": 967,
+      "shooterId": 8479385,
+      "goalieId": 8479361,
+      "date": "2026-10-28",
+      "period": 3,
+      "timeInPeriod": "12:51",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "03de773cda12881c89ca4450b776cb843b014ff6615bc283e94042c724c70600",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/philadelphia-flyers-washington-capitals-game-recap-october-28-2026",
+          "source_sha256": "a19993453dc60474d4a25483a4e6a9b01e15ab06020a3cc76abfcf78d8b225f8",
+          "excerpt_sha256": "7ce810a2c969aae4c54cd95f58a0e1d035064de7ed47892055dfb90dd310479e",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Seeler deflected St. Ivany’s initial shot; Kyrou scored from the right post after the deflection."
+        }
+      }
+    },
+    {
+      "gameId": "2026020275",
+      "eventId": 477,
+      "shooterId": 8482155,
+      "goalieId": 8483703,
+      "date": "2026-11-07",
+      "period": 2,
+      "timeInPeriod": "03:07",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "f5716bacaf47b07830154d5d78eece0dc69618d7fc306af0a8b466e3ae41b1c2",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/pittsburgh-penguins-los-angeles-kings-game-recap-november-7-2026",
+          "source_sha256": "bebe3bedb38899e98deeab7d39c14e0cfacce2ee9e6b7ba5429a67f532c415f2",
+          "excerpt_sha256": "47f74c1f2942e5be89c4dc5724a1b7af40fc56d1e3b5fc7bf1b467bbb58a6e83",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Korczak’s skate redirected Laferriere’s intended pass; the credited scorer did not make the redirection."
+        }
+      }
+    },
+    {
+      "gameId": "2026020249",
+      "eventId": 916,
+      "shooterId": 8486103,
+      "goalieId": 8475311,
+      "date": "2026-11-04",
+      "period": 3,
+      "timeInPeriod": "09:41",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "ec2861e08ea157ed0d2f31d0ee3e86b3b314a7e94374fc890d12267fde3db3d9",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/san-jose-sharks-los-angeles-kings-game-recap-november-4-2026",
+          "source_sha256": "7591564abd295b69d0ac21394b79b96b9934f33b1a23ca845d9751638d230a51",
+          "excerpt_sha256": "036a311da9efe775ff53f38b730a66a2356422e74238e8db59c97447c37f929c",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Edmundson redirected Stenberg’s shot; the same paragraph describes a distinct Byfield tip-in later in the game."
+        }
+      }
+    },
+    {
+      "gameId": "2026020460",
+      "eventId": 737,
+      "shooterId": 8484801,
+      "goalieId": 8473575,
+      "date": "2026-12-04",
+      "period": 2,
+      "timeInPeriod": "15:30",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "d80c36d50444f739ef0398adda8f3a7cfaa48e69420b78b40efd2c415eafef76",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/san-jose-sharks-new-york-islanders-game-recap-december-4-2026",
+          "source_sha256": "d4f24835a2826ab5547a77c10e31d05942dd8a27839ff4b0b2da20b48ddc98bf",
+          "excerpt_sha256": "8f1692883e199af385162751b82964e5d85c9bda254edd917a7690f166269448",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Mayfield’s stick redirected Celebrini’s snap shot; the credited shooter did not make the deflection."
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/san-jose-sharks-new-york-islanders-game-recap-december-4-2026",
+          "source_sha256": "d4f24835a2826ab5547a77c10e31d05942dd8a27839ff4b0b2da20b48ddc98bf",
+          "excerpt_sha256": "8f1692883e199af385162751b82964e5d85c9bda254edd917a7690f166269448",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020216",
+      "eventId": 555,
+      "shooterId": 8484860,
+      "goalieId": 8475831,
+      "date": "2026-10-30",
+      "period": 2,
+      "timeInPeriod": "08:43",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "d82c3c557abca97936c9af6c95ca2b265cc426338e3e5f24b54989cbdb2b2bb8",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/seattle-kraken-calgary-flames-game-recap-october-30-2026",
+          "source_sha256": "6975bf9b68dd670bfa145be40aa1af821ccbe208524d6964c2c9edbb59a45972",
+          "excerpt_sha256": "757f90c4dba4253c0f95494d2d515738519842ac5094e7b91ae956db452bc954",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Evans’ skate supplied the redirection of Gridin’s shot."
+        }
+      }
+    },
+    {
+      "gameId": "2026020293",
+      "eventId": 637,
+      "shooterId": 8482659,
+      "goalieId": 8476883,
+      "date": "2026-11-11",
+      "period": 2,
+      "timeInPeriod": "15:54",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "3e5224d7642e1e37cbed6ab6006453d29f7681526a99886f92148cdcaf126b1e",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/tampa-bay-lightning-buffalo-sabres-game-recap-november-11-2026",
+          "source_sha256": "2063f922883b3b6bfa2a6140b8836a4f52d5b24ac0ec4d2bc23c06e23b1aeb86",
+          "excerpt_sha256": "969453db848ba71ca6c9f7f0ae272663d65b57be51d291e1a5e1f9af3fda04fd",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "shooterArchetype": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/tampa-bay-lightning-buffalo-sabres-game-recap-november-11-2026",
+          "source_sha256": "2063f922883b3b6bfa2a6140b8836a4f52d5b24ac0ec4d2bc23c06e23b1aeb86",
+          "excerpt_sha256": "969453db848ba71ca6c9f7f0ae272663d65b57be51d291e1a5e1f9af3fda04fd",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "net_front_redirector",
+          "observation": "This named scoring event documents the credited shooter’s own touch and scoring position, not a whole-player guess."
+        }
+      }
+    },
+    {
+      "gameId": "2026020381",
+      "eventId": 571,
+      "shooterId": 8478057,
+      "goalieId": 8478009,
+      "date": "2026-11-23",
+      "period": 2,
+      "timeInPeriod": "10:14",
+      "officialShotType": "deflected",
+      "nhl_play_by_play_sha256": "aa814541c060729ff485a2e6738dc5916145a7d159901e2f8465602f72804c66",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/toronto-maple-leafs-new-york-islanders-game-recap-november-23-2026",
+          "source_sha256": "ccdc0f4c345d0f5fb4bd5d97c87b639ea8a1c2e47a7d5092c3d2f3084a289bb0",
+          "excerpt_sha256": "7f24b2813f38d16c977ab8afbcbb7f2dbebeafbd6686fb58c08d0bfbf78a22c0",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/toronto-maple-leafs-new-york-islanders-game-recap-november-23-2026",
+          "source_sha256": "ccdc0f4c345d0f5fb4bd5d97c87b639ea8a1c2e47a7d5092c3d2f3084a289bb0",
+          "excerpt_sha256": "7f24b2813f38d16c977ab8afbcbb7f2dbebeafbd6686fb58c08d0bfbf78a22c0",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "blocker_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020522",
+      "eventId": 187,
+      "shooterId": 8476882,
+      "goalieId": 8478872,
+      "date": "2026-12-12",
+      "period": 1,
+      "timeInPeriod": "06:10",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "bdde73becfa0f8d1d68ec745da401167c4b12e80f75cd188210684eb68a4a434",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/utah-mammoth-chicago-blackhawks-game-recap-december-12-2026",
+          "source_sha256": "1c06edefc1629d646984c420a1dc22eb729d6fb59c955cada06b4dd7174fdde0",
+          "excerpt_sha256": "d368adfee0c9067795f24ff716535420aa2b3727233e04fe549602ed665be0fc",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020394",
+      "eventId": 66,
+      "shooterId": 8484471,
+      "goalieId": 8482447,
+      "date": "2026-11-25",
+      "period": 1,
+      "timeInPeriod": "01:16",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "7385d4ba88cde2b994cefe78f796b31d1db5bae3de53033290b3d71ed2500b21",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vancouver-canucks-detroit-red-wings-game-recap-november-25-2026",
+          "source_sha256": "e1d77f6dcef0c5c78ab2171b9b205833715475f846376c4b92e91059dd79bbe7",
+          "excerpt_sha256": "3650d562d9f78d8b1952b44ceabbae6915484dd68697b261b084f46a3e236075",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020357",
+      "eventId": 996,
+      "shooterId": 8474586,
+      "goalieId": 8482447,
+      "date": "2026-11-19",
+      "period": 3,
+      "timeInPeriod": "10:37",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "6bba8e9de7eb54af02c433547caf60709c181d10526aa7c6f323a928f158b27c",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vancouver-canucks-seattle-kraken-game-recap-november-19-2026",
+          "source_sha256": "15a5347d7c4f65a7ce36af76bd9e45385f5e59ff8871710e5b03ca3fee164a66",
+          "excerpt_sha256": "1afdfc0e13f98f309c1cac5c4453147415d9581d53783a874bf2129c1d7a7a84",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020357",
+      "eventId": 314,
+      "shooterId": 8478498,
+      "goalieId": 8475831,
+      "date": "2026-11-19",
+      "period": 1,
+      "timeInPeriod": "11:31",
+      "officialShotType": "deflected",
+      "nhl_play_by_play_sha256": "6bba8e9de7eb54af02c433547caf60709c181d10526aa7c6f323a928f158b27c",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vancouver-canucks-seattle-kraken-game-recap-november-19-2026",
+          "source_sha256": "15a5347d7c4f65a7ce36af76bd9e45385f5e59ff8871710e5b03ca3fee164a66",
+          "excerpt_sha256": "dc73833ffb59b3e46d7500d4be22d2f76597bbe84631e90144a5bdc2f32f8b50",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vancouver-canucks-seattle-kraken-game-recap-november-19-2026",
+          "source_sha256": "15a5347d7c4f65a7ce36af76bd9e45385f5e59ff8871710e5b03ca3fee164a66",
+          "excerpt_sha256": "dc73833ffb59b3e46d7500d4be22d2f76597bbe84631e90144a5bdc2f32f8b50",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "five_hole"
+        }
+      }
+    },
+    {
+      "gameId": "2026020385",
+      "eventId": 701,
+      "shooterId": 8482703,
+      "goalieId": 8479394,
+      "date": "2026-11-24",
+      "period": 2,
+      "timeInPeriod": "03:03",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "8a75450f06b1a23adea33cbeb8975fa706d68be653eeb387494328d8182b6a4d",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-edmonton-oilers-game-recap-november-24-2026",
+          "source_sha256": "a0cc93387aa8029e4a76f9968291dbfe9554aca198263bcc5c8f6b2e4c41996a",
+          "excerpt_sha256": "fd0a1fa6d567d2c5768ddad50deeef3eafefb2f13e899d601aec01f164d3d74d",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-edmonton-oilers-game-recap-november-24-2026",
+          "source_sha256": "a0cc93387aa8029e4a76f9968291dbfe9554aca198263bcc5c8f6b2e4c41996a",
+          "excerpt_sha256": "fd0a1fa6d567d2c5768ddad50deeef3eafefb2f13e899d601aec01f164d3d74d",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020242",
+      "eventId": 721,
+      "shooterId": 8478438,
+      "goalieId": 8478499,
+      "date": "2026-11-03",
+      "period": 3,
+      "timeInPeriod": "01:09",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "470897c6f5db56cce63f1e43aa4eaf13c01bd656e1b60affb428605b6b8685bc",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-pittsburgh-penguins-game-recap-november-3-2026",
+          "source_sha256": "07ae2c4920d743e2ecd403400f4fc4bede56869134e753594adc7b3cd7e6cd99",
+          "excerpt_sha256": "9cb009a4898b64a8101ff3ffd3486578f541a54e13c2b197ae869dc95cb25445",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection",
+          "disposition": "wrong_event",
+          "observation": "Eichel’s stick deflected the prior point shot; Novak tapped in the loose puck."
+        }
+      }
+    },
+    {
+      "gameId": "2026020160",
+      "eventId": 611,
+      "shooterId": 8482745,
+      "goalieId": 8478499,
+      "date": "2026-10-22",
+      "period": 2,
+      "timeInPeriod": "08:30",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "a840f0842bdee3f8506695af651cdc12e0c9f381e1b78805634660f8d3797995",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-st-louis-blues-game-recap-october-22-2026",
+          "source_sha256": "664f2109dd2d4ee6af573bad7d637de21e4d5b3f81611c2fe085522a3c0c3280",
+          "excerpt_sha256": "be6421006b876d3c8bc1933d1934a89faca2b1a08bb89244cdb9bd05fce84ff5",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "shooterArchetype": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-st-louis-blues-game-recap-october-22-2026",
+          "source_sha256": "664f2109dd2d4ee6af573bad7d637de21e4d5b3f81611c2fe085522a3c0c3280",
+          "excerpt_sha256": "be6421006b876d3c8bc1933d1934a89faca2b1a08bb89244cdb9bd05fce84ff5",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "net_front_redirector",
+          "observation": "This named scoring event documents the credited shooter’s own touch and scoring position, not a whole-player guess."
+        }
+      }
+    },
+    {
+      "gameId": "2026020369",
+      "eventId": 703,
+      "shooterId": 8476460,
+      "goalieId": 8479394,
+      "date": "2026-11-21",
+      "period": 2,
+      "timeInPeriod": "14:36",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "8dae6d76e43acc658d181eab9d9772604dfa8b5e493294831dae148226e2e264",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+          "source_sha256": "bd828c8029d42abc3ac0bbfabc773daf496106746479af17ed379a98128dea3f",
+          "excerpt_sha256": "57eb021ae59552e3a5a0478ee0b58ce1c720274c02f08f9c864d24a1824f6212",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        },
+        "shooterArchetype": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+          "source_sha256": "bd828c8029d42abc3ac0bbfabc773daf496106746479af17ed379a98128dea3f",
+          "excerpt_sha256": "57eb021ae59552e3a5a0478ee0b58ce1c720274c02f08f9c864d24a1824f6212",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "interior_receiver",
+          "observation": "This named scoring event documents the credited shooter’s own touch and scoring position, not a whole-player guess."
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-winnipeg-jets-game-recap-november-21-2026",
+          "source_sha256": "bd828c8029d42abc3ac0bbfabc773daf496106746479af17ed379a98128dea3f",
+          "excerpt_sha256": "57eb021ae59552e3a5a0478ee0b58ce1c720274c02f08f9c864d24a1824f6212",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020312",
+      "eventId": 738,
+      "shooterId": 8483493,
+      "goalieId": 8482076,
+      "date": "2026-11-14",
+      "period": 2,
+      "timeInPeriod": "14:44",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "3d9b396e463a23818f4831a61e5f13561f561c9846325a190f4e11a6b4eea649",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/winnipeg-jets-chicago-blackhawks-game-recap-november-14-2026",
+          "source_sha256": "5e2606a34424a66fc78691966025c95895beb7fd18283e65ac715659e02e01a5",
+          "excerpt_sha256": "01e0607b9a80c9481e451e707830d96486f53b3a681dd39763110a514fe7029f",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020114",
+      "eventId": 886,
+      "shooterId": 8480113,
+      "goalieId": 8481519,
+      "date": "2026-10-15",
+      "period": 3,
+      "timeInPeriod": "05:39",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "4d47ac6e94f300763acb2a5c3ba9d917b274b3e30bd3205f181beb878ffa6ccb",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/winnipeg-jets-chicago-blackhawks-game-recap-october-15-2026",
+          "source_sha256": "2d52b5b2f3d739a3bf992083f42f707e7c07028a84a2425d27eabe3cbf47b587",
+          "excerpt_sha256": "9b2be725b36a946030476062a0fa0b775db6e1cb6f22405b10aed18c6fef8c31",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "deflection"
+        }
+      }
+    },
+    {
+      "gameId": "2026020264",
+      "eventId": 83,
+      "shooterId": 8482766,
+      "goalieId": 8480843,
+      "date": "2026-11-06",
+      "period": 1,
+      "timeInPeriod": "02:23",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "764623428e530132ed23ce7780f0f8caf772b03608cd2800e2d8616a83b8e358",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/anaheim-ducks-calgary-flames-game-recap-november-6-2026",
+          "source_sha256": "a57f010878bda33a3489696d5683d419677f242d92a8fd75c8d54f9bee063307",
+          "excerpt_sha256": "b818201d2c56ce03d3ed66942179ad6a314d2b3757359eced864d8211fc50b39",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020137",
+      "eventId": 688,
+      "shooterId": 8477416,
+      "goalieId": 8478024,
+      "date": "2026-10-19",
+      "period": 2,
+      "timeInPeriod": "13:14",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "994599c02d9eb49b800bdbe3e921d013dede46260f1784314741a3c2d0620228",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/anaheim-ducks-new-york-rangers-game-recap-october-19-2026",
+          "source_sha256": "51934a13fefecfeb858c9562f1e47d93237dd93ea47e8e19aa4686a2a9a9ee04",
+          "excerpt_sha256": "f2921c4a86fda0c5535154cdc07c222868ffaf9331cd6343a0be33d273425b0d",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "The recap explicitly applies backhand to Sennecke’s pass before Bjorkstrand intercepted it, not to Bjorkstrand’s credited release."
+        }
+      }
+    },
+    {
+      "gameId": "2026020339",
+      "eventId": 967,
+      "shooterId": 8482178,
+      "goalieId": 8476412,
+      "date": "2026-11-17",
+      "period": 3,
+      "timeInPeriod": "14:59",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "d4b5f7c53dd978ea5a7952ac79a112144f6db1823ebe4b6e3be5f144192eaf3f",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/anaheim-ducks-st-louis-blues-game-recap-november-17-2026",
+          "source_sha256": "e7d926c263e38d1c706d6d56d0daa1ec62e422a139e49cc8e0f7df38f9bde7b0",
+          "excerpt_sha256": "1d0da2abe488ce84dbca827068df2d0c66631c067382f0efab0542122f48509f",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020374",
+      "eventId": 764,
+      "shooterId": 8482201,
+      "goalieId": 8480045,
+      "date": "2026-11-22",
+      "period": 3,
+      "timeInPeriod": "05:50",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "5f5f5d51f97498d3810c55efa703f0a2b072aca206f7fec990573cf92782bb93",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/buffalo-sabres-tampa-bay-lightning-game-recap-november-22-2026",
+          "source_sha256": "0b63e7fb5f67e603ef8727ba01c04e9439af0baa059f5968f5bbb1f7a3094d51",
+          "excerpt_sha256": "ee2178b29c2067a861299bf456f4db1bfd27016ed0aee12a1bcebafe7630b94f",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020374",
+      "eventId": 782,
+      "shooterId": 8483500,
+      "goalieId": 8483710,
+      "date": "2026-11-22",
+      "period": 3,
+      "timeInPeriod": "06:50",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "5f5f5d51f97498d3810c55efa703f0a2b072aca206f7fec990573cf92782bb93",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/buffalo-sabres-tampa-bay-lightning-game-recap-november-22-2026",
+          "source_sha256": "0b63e7fb5f67e603ef8727ba01c04e9439af0baa059f5968f5bbb1f7a3094d51",
+          "excerpt_sha256": "75cffe3472f3912dc378bb4b3b23dea546b59b6d7f78a8f8fe6734ddab156c21",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "Krebs made the backhand pass; Ostlund scored with the subsequent chip."
+        }
+      }
+    },
+    {
+      "gameId": "2026020226",
+      "eventId": 668,
+      "shooterId": 8480797,
+      "goalieId": 8478406,
+      "date": "2026-10-31",
+      "period": 2,
+      "timeInPeriod": "10:50",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "01b1200405841666afd93c845e5b2c96bb17368cb20334fb3be23c0f0c6c8931",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/calgary-flames-colorado-avalanche-game-recap-october-31-2026",
+          "source_sha256": "2c2ec98b3f10bd2c5a243bdb6ed5ebabb2580b1bc0340d3060b67637ee4fd803",
+          "excerpt_sha256": "6bb3229fd58ec7b63bc1a0a5c4df11b324c3f8db0ff85f3b46807b30759b9ada",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap",
+          "disposition": "wrong_event",
+          "observation": "Farabee fanned on the first attempt and then tucked the loose puck around the goalie; there was no credited slap-shot action in the cited description."
+        }
+      }
+    },
+    {
+      "gameId": "2026020255",
+      "eventId": 1051,
+      "shooterId": 8477478,
+      "goalieId": 8473575,
+      "date": "2026-11-05",
+      "period": 3,
+      "timeInPeriod": "14:52",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "38e63712f6ecddcd6ec5c61d20579249ead3d9060aafa82b1553e2efb7db9d38",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/carolina-hurricanes-new-york-islanders-game-recap-november-5-2026",
+          "source_sha256": "6bffa6ee6ccf670d0429a98f69c057c66071874a8ed44ae2f2c409db1b3013db",
+          "excerpt_sha256": "7b833a454e156e2a149a17b3ad28bce2f8db371c2bfe2add6c2704b3bd57772c",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020122",
+      "eventId": 494,
+      "shooterId": 8476460,
+      "goalieId": 8481611,
+      "date": "2026-10-17",
+      "period": 2,
+      "timeInPeriod": "04:23",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "32f82a70801f75c81d419828d23132c204f304bf0c7ff85307e88fd3bb0597de",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/carolina-hurricanes-winnipeg-jets-game-recap-october-17-2026",
+          "source_sha256": "f9c155e33efaa734f71d3824ea0a087559be9f6af0c2008ede8168f131690070",
+          "excerpt_sha256": "349d5e7681243b775ee7f420f33abb7ba161a4670576d7e174a7290e5bd410d7",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020440",
+      "eventId": 717,
+      "shooterId": 8475172,
+      "goalieId": 8480280,
+      "date": "2026-12-01",
+      "period": 2,
+      "timeInPeriod": "12:23",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "20481a78c500db7a22906d8fd81fca520a77e8830eea7290b56c1f01a5ae9887",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/colorado-avalanche-boston-bruins-game-recap-december-1-2026",
+          "source_sha256": "3a63d49632be4ae0104194fc00f3d59e6089ce72a102af8b7626e3df79f0bc65",
+          "excerpt_sha256": "141e40d76d5b73202879b89b7e801f2499f5d231d74c90f899fbe93886f1af9b",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "Nicolas Roy made the backhand pass; the recap does not identify it as Kadri’s release."
+        }
+      }
+    },
+    {
+      "gameId": "2026020274",
+      "eventId": 972,
+      "shooterId": 8480039,
+      "goalieId": 8480193,
+      "date": "2026-11-07",
+      "period": 3,
+      "timeInPeriod": "07:15",
+      "officialShotType": "bat",
+      "nhl_play_by_play_sha256": "7048bbbd1de0c14c8049a83b11abfdea7cd8a81fccae8a4eb9dad4c46a732587",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/detroit-red-wings-colorado-avalanche-game-recap-november-7-2026",
+          "source_sha256": "9a4b8bf62fb3539157cfdacb9977e4ca5a706d492dbe21ba86ad81460bfd0391",
+          "excerpt_sha256": "82bf22519b717c610dbbdeb0573982ca330fcdbd2faddf94b87ab400764e9e49",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020302",
+      "eventId": 1099,
+      "shooterId": 8482113,
+      "goalieId": 8476434,
+      "date": "2026-11-12",
+      "period": 3,
+      "timeInPeriod": "17:20",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "5add3871bd50547fc0b0aaa5c4c7b56e0055709a01648a2c5c64cd930e91fdd3",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/detroit-red-wings-florida-panthers-game-recap-november-12-2026",
+          "source_sha256": "e460496d6e5cb6251b44eba719c792274f766228144d4b435f9d30ecebcff1db",
+          "excerpt_sha256": "6e7ffc43bccf5a368c6127c0be74afe5c411182fe905ccc0b2f0e981777e98cb",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "Brady Tkachuk made the backhand pass. The recap does not document a backhand release by Lundell."
+        }
+      }
+    },
+    {
+      "gameId": "2026020496",
+      "eventId": 138,
+      "shooterId": 8480002,
+      "goalieId": 8480193,
+      "date": "2026-12-09",
+      "period": 1,
+      "timeInPeriod": "06:42",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "96da460352adc1443a51892fb6a4c6811384433c06d39c230293f97e6c12abdc",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/detroit-red-wings-new-jersey-devils-game-recap-december-9-2026",
+          "source_sha256": "4ad07d3f185e590e92bb86204c15aebe15de67bc0f85cdf91685afc9d5bff322",
+          "excerpt_sha256": "774e7000a3eb8e22f08badd9ffb70fae7f87722c02f4574ad21785196840d402",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020165",
+      "eventId": 351,
+      "shooterId": 8482078,
+      "goalieId": 8480947,
+      "date": "2026-10-22",
+      "period": 1,
+      "timeInPeriod": "08:56",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "4abd1b8edef73a8df2695b2f7fe7974ac4db846fad219d95222bb1f328fe222e",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/detroit-red-wings-vancouver-canucks-game-recap-october-22-2026",
+          "source_sha256": "34b336a25c8db4f135bee6050b08954e27ac88d4e04924f1b5855e15ff3aa581",
+          "excerpt_sha256": "e0e40049dd6060a88f4085ada81e138f02ac78f49dd9f346ae3c4d9f5775efcd",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020479",
+      "eventId": 458,
+      "shooterId": 8478472,
+      "goalieId": 8481519,
+      "date": "2026-12-06",
+      "period": 2,
+      "timeInPeriod": "02:08",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "77f0fbcc234439ae4c8849f13fffa0ce9594190ab58130c1a58ea696a0eb5bde",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026",
+          "source_sha256": "16e52312ff494d5528e325c55c0f5943dc833ef19db99b59bb4403cb41dddcab",
+          "excerpt_sha256": "6a7d1ddfefb83f97583b6db2f582b68ea6f7e01d962c512544aab0e92a35fb3d",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020072",
+      "eventId": 966,
+      "shooterId": 8480029,
+      "goalieId": 8482137,
+      "date": "2026-10-10",
+      "period": 3,
+      "timeInPeriod": "05:40",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "6b3a66e14364ae306b73e625363120029a72e83992aa21c026cd85a1a43eb404",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/edmonton-oilers-san-jose-sharks-game-recap-october-10-2026",
+          "source_sha256": "57f7dbd578dd290d7fc279789dcba77753daf0f1e96380c0be2b4077ba168eaa",
+          "excerpt_sha256": "f2836d7695af02fa7b096f934237493ab9cfe08ca9db4f9ef984f65a54782f1d",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020349",
+      "eventId": 892,
+      "shooterId": 8481624,
+      "goalieId": 8482221,
+      "date": "2026-11-19",
+      "period": 3,
+      "timeInPeriod": "10:46",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "f4234f12fb0fda82bfcc4d1a0ceb8ca083b777fb94abd5c3dc34873b8e5f8bef",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/edmonton-oilers-tampa-bay-lightning-game-recap-november-19-2026",
+          "source_sha256": "97cbe6d3ca10d0066ed41be47d89a734e7233f7c1acedbac381a99db9102ff96",
+          "excerpt_sha256": "05d79c60c7648555fa64f27f56eaa564b4c61421e310a00dc85637c33f0f1864",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020289",
+      "eventId": 782,
+      "shooterId": 8478500,
+      "goalieId": 8474593,
+      "date": "2026-11-10",
+      "period": 2,
+      "timeInPeriod": "19:41",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "60b6cf0771b6c5032139efb705bd7a76ad720bbdef3d5802274a6ced36770523",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/florida-panthers-columbus-blue-jackets-game-recap-november-10-2026",
+          "source_sha256": "ca787a9becfdd48d40bc91309087f064f5e0ff8a5a410dd257e302a97bd917ca",
+          "excerpt_sha256": "970e5ca200519a5770106530b301ff5a633770d55df719d003ee007290a71236",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020428",
+      "eventId": 109,
+      "shooterId": 8476882,
+      "goalieId": 8479406,
+      "date": "2026-11-29",
+      "period": 1,
+      "timeInPeriod": "04:02",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "a9963448b7241ef555914f6dd93a62cac19e3c14692575e12baa72d75b1b334d",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/minnesota-wild-chicago-blackhawks-game-recap-november-29-2026",
+          "source_sha256": "8cbfee310ecac88ad4a02cf91d4f947da9dc42136f54e8bade1e453e79420961",
+          "excerpt_sha256": "0a9c509e4afa794671000b3ade3b4c6b8ea91a6cf21ca771728650bc143e3d40",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020371",
+      "eventId": 683,
+      "shooterId": 8481557,
+      "goalieId": 8482447,
+      "date": "2026-11-21",
+      "period": 2,
+      "timeInPeriod": "08:58",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "fd17b0f5adfc338cf96873690c45d832a70d2fc058836558fcf4dfd86e35d75f",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/minnesota-wild-vancouver-canucks-game-recap-november-21-2026",
+          "source_sha256": "1c62d3d1b5af4874d2b2e2e5013cf1032e434bf15b065981a671bc9f23e198b3",
+          "excerpt_sha256": "e87f0761ddc817993c63c3f6038383d9468378b668b8bfb9f7e729ac2ac9acbf",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "Kaprizov made the backhand pass, then Boldy snapped the scoring shot."
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/minnesota-wild-vancouver-canucks-game-recap-november-21-2026",
+          "source_sha256": "1c62d3d1b5af4874d2b2e2e5013cf1032e434bf15b065981a671bc9f23e198b3",
+          "excerpt_sha256": "e87f0761ddc817993c63c3f6038383d9468378b668b8bfb9f7e729ac2ac9acbf",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "blocker_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020299",
+      "eventId": 515,
+      "shooterId": 8478133,
+      "goalieId": 8480280,
+      "date": "2026-11-12",
+      "period": 2,
+      "timeInPeriod": "04:24",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "a763829f6d593dcd9134e84ee0b409bbb5a1849cd9638c3be95f69a57cde6f89",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/montreal-canadiens-boston-bruins-game-recap-november-12-2026",
+          "source_sha256": "d2d7c8be1b7fb172788f31113d008a87d6309bda01f42baabadf0c2dd042f1e5",
+          "excerpt_sha256": "354c504eb4ecd2ad25510aa0c3a3409b6652337a89a4fbb7e2f0bc0670d24995",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020209",
+      "eventId": 274,
+      "shooterId": 8481618,
+      "goalieId": 8479979,
+      "date": "2026-10-29",
+      "period": 1,
+      "timeInPeriod": "16:05",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "5bc0e9f13d135ad4cd0d57654c07118c4d53d337afbefc5451c7d10d098fcfc5",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/montreal-canadiens-dallas-stars-game-recap-october-29-2026",
+          "source_sha256": "b0f6f270f8dd4efc493f6b60b3136b7b2170ad330f503fd1e9af4e49fdcf77f2",
+          "excerpt_sha256": "da0aaca7cee99075145337b7e3833b2227f34bf55df1a35e516a3ee7203fc061",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020493",
+      "eventId": 574,
+      "shooterId": 8480797,
+      "goalieId": 8477424,
+      "date": "2026-12-08",
+      "period": 2,
+      "timeInPeriod": "07:48",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "ad108ddaa2ea9a11a641f9c3ce34a3abd3de428ca53b523691bc7b9a7ae3849d",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-calgary-flames-game-recap-december-8-2026",
+          "source_sha256": "97179b65e98ab10d0366c2acecbfd7b76a092f66cdc2586a844a4c5821e12dcf",
+          "excerpt_sha256": "0b101d61ac07fab20efd1925daf2802e583c39898c03244ee9b2560cf105b6f1",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-calgary-flames-game-recap-december-8-2026",
+          "source_sha256": "97179b65e98ab10d0366c2acecbfd7b76a092f66cdc2586a844a4c5821e12dcf",
+          "excerpt_sha256": "0b101d61ac07fab20efd1925daf2802e583c39898c03244ee9b2560cf105b6f1",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "five_hole"
+        }
+      }
+    },
+    {
+      "gameId": "2026020261",
+      "eventId": 151,
+      "shooterId": 8479525,
+      "goalieId": 8478406,
+      "date": "2026-11-05",
+      "period": 1,
+      "timeInPeriod": "04:01",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "253218ce6b32f210b894d942b8f2a449a36f43ca0378dd847570d53a9d594ea6",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-colorado-avalanche-game-recap-november-5-2026",
+          "source_sha256": "56eed54600286d43b9d2a812d7cc5a115a844ab77293b26b8ec57d0cf2f23d2c",
+          "excerpt_sha256": "11116c6c4121d92e1dbaeffb2b7a580ff27436fca110fa07ad4213cdb96a8e18",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020261",
+      "eventId": 348,
+      "shooterId": 8486189,
+      "goalieId": 8478406,
+      "date": "2026-11-05",
+      "period": 1,
+      "timeInPeriod": "14:34",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "253218ce6b32f210b894d942b8f2a449a36f43ca0378dd847570d53a9d594ea6",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-colorado-avalanche-game-recap-november-5-2026",
+          "source_sha256": "56eed54600286d43b9d2a812d7cc5a115a844ab77293b26b8ec57d0cf2f23d2c",
+          "excerpt_sha256": "0377c2e4e1db55632b1705df92b97c90e2aaf19f14f0ae74b51addcfe418cedd",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/nashville-predators-colorado-avalanche-game-recap-november-5-2026",
+          "source_sha256": "56eed54600286d43b9d2a812d7cc5a115a844ab77293b26b8ec57d0cf2f23d2c",
+          "excerpt_sha256": "0377c2e4e1db55632b1705df92b97c90e2aaf19f14f0ae74b51addcfe418cedd",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "over_shoulder"
+        }
+      }
+    },
+    {
+      "gameId": "2026020368",
+      "eventId": 135,
+      "shooterId": 8480023,
+      "goalieId": 8476945,
+      "date": "2026-11-21",
+      "period": 1,
+      "timeInPeriod": "05:53",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "c71e81424f8fc3d590bda30d95bb8aceb0f548ff72e6001c74fc6008ca680000",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-jersey-devils-st-louis-blues-game-recap-november-21-2026",
+          "source_sha256": "521ce9dc86ae52855e672da48c3e2574459745b875949657edad2afd7e96bbd2",
+          "excerpt_sha256": "db4a888f507259139c9a4499566808fb37777f25fb874f2967c56d455c78a383",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020318",
+      "eventId": 370,
+      "shooterId": 8484186,
+      "goalieId": 8476945,
+      "date": "2026-11-14",
+      "period": 1,
+      "timeInPeriod": "14:34",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "64a2365040aeffd807e8701262ab4ca54e031e9bf2ee8dfbcf4ab6907c57d0b5",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-jersey-devils-washington-capitals-game-recap-november-14-2026",
+          "source_sha256": "741eabf80610e2cbc2c73b2a8b28db13b13a8f26d16e03615cc7eed10247fcac",
+          "excerpt_sha256": "f38582b25427159a18820314e27f6efae758f78b95c87bc940c23181cf6e2528",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020181",
+      "eventId": 493,
+      "shooterId": 8475151,
+      "goalieId": 8479979,
+      "date": "2026-10-25",
+      "period": 2,
+      "timeInPeriod": "04:01",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "323905cc8e5651d60bf07bda87d06f4e9691e4afe44146b46a2d8c05a3f578e8",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-islanders-dallas-stars-game-recap-october-25-2026",
+          "source_sha256": "174254186851b18c80ec65fc410cb4604c6f39d7e266d48d0935ded6e078e37c",
+          "excerpt_sha256": "e3cb05fa4ca14322d0706f472bf84010ad55d4b8ade4a0b4a93d36fbe21f6b85",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020210",
+      "eventId": 761,
+      "shooterId": 8480800,
+      "goalieId": 8478009,
+      "date": "2026-10-29",
+      "period": 2,
+      "timeInPeriod": "17:21",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "c2911833f3fe40af4e18cbd59102db36cc0333315aaa49a2db6544ba8f4eaafb",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-islanders-minnesota-wild-game-recap-october-29-2026",
+          "source_sha256": "35f8f48f1f705e9d1b8ed37ab6579db583c41e214cb4c09a155d7d138fd1d621",
+          "excerpt_sha256": "c38227b7dc2f4a85c30ccc87c8ead0feecc14b9166f48078fac2648d4f246acc",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-islanders-minnesota-wild-game-recap-october-29-2026",
+          "source_sha256": "35f8f48f1f705e9d1b8ed37ab6579db583c41e214cb4c09a155d7d138fd1d621",
+          "excerpt_sha256": "c38227b7dc2f4a85c30ccc87c8ead0feecc14b9166f48078fac2648d4f246acc",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "five_hole"
+        }
+      }
+    },
+    {
+      "gameId": "2026020452",
+      "eventId": 527,
+      "shooterId": 8475231,
+      "goalieId": 8479361,
+      "date": "2026-12-03",
+      "period": 2,
+      "timeInPeriod": "02:46",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "c0faa38582f40e5b2c062249be01fdb0189c8c778e32325205f552782baaec12",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-islanders-philadelphia-flyers-game-recap-december-3-2026",
+          "source_sha256": "09c2c3a48defec1989954a8ea41c2652161d244d11623cdf0fa4ae14f2913afe",
+          "excerpt_sha256": "504ca9d33fd04691d5be8ddd53c0ec950ffc257096330834b8faf192a5f73676",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020267",
+      "eventId": 727,
+      "shooterId": 8481604,
+      "goalieId": 8475831,
+      "date": "2026-11-07",
+      "period": 2,
+      "timeInPeriod": "12:46",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "941fac57b401ce8b3037dd3f781af7407b57d30867ea2775c0f78d365a1bebe7",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/new-york-rangers-seattle-kraken-game-recap-november-7-2026",
+          "source_sha256": "640824d37d116c67effdd0bc063bdb7d8a37840717c4ba0a1cb6cc884302441e",
+          "excerpt_sha256": "2ac1e6eb9650cb01ddd155d28b61d8eaa901d4cb38a1ff36e1e2565084867e2a",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020247",
+      "eventId": 928,
+      "shooterId": 8481596,
+      "goalieId": 8481551,
+      "date": "2026-11-04",
+      "period": 3,
+      "timeInPeriod": "11:33",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "f2ec8a476c93cad1eb080c8864ae2850db2b0c5477947cb2f2f9a703646898e3",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/ottawa-senators-buffalo-sabres-game-recap-november-4-2026",
+          "source_sha256": "e967b4c01deac6292b5e34296c0638f0bce7b84b8206a47c93474f22a38fce00",
+          "excerpt_sha256": "78138b9647238d51aead3cabd5b59228a8b75888b522ac6601359aeca9914b49",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020389",
+      "eventId": 959,
+      "shooterId": 8482113,
+      "goalieId": 8476999,
+      "date": "2026-11-25",
+      "period": 2,
+      "timeInPeriod": "18:55",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "a6ed98f65718be1638c744964a670bb6f77e7817bb49cc67208444d784119004",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/ottawa-senators-florida-panthers-game-recap-november-25-2026",
+          "source_sha256": "63da83af1812a8ac70b3240cd75458e4865f02b8c8ea0136b61aaa0380dc33e4",
+          "excerpt_sha256": "06b746288e89ca14a8a20d1fe1b448251444e164840b91d279f539f97afb5f04",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "Marchand made the backhand feed; Lundell swept in after his own initial attempt was stopped."
+        }
+      }
+    },
+    {
+      "gameId": "2026020478",
+      "eventId": 912,
+      "shooterId": 8481528,
+      "goalieId": 8482487,
+      "date": "2026-12-06",
+      "period": 3,
+      "timeInPeriod": "12:41",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "824f34a3c6da8be094d8b06bd214048a0ed1fd638716f3e090f023bb40d35314",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/ottawa-senators-montreal-canadiens-game-recap-december-6-2026",
+          "source_sha256": "141e432fa33e10a5e89108baad779b3327db7e3dadc194aed4aaa88a312325c1",
+          "excerpt_sha256": "8c0c946595bab4e49625e05eb02721fb6e8f5b4f8c37f35f5c01d48b20dd460d",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "Stutzle’s backhand pass was an earlier setup in the rush, not Cozens’ credited release."
+        }
+      }
+    },
+    {
+      "gameId": "2026020222",
+      "eventId": 695,
+      "shooterId": 8482092,
+      "goalieId": 8477968,
+      "date": "2026-10-31",
+      "period": 2,
+      "timeInPeriod": "12:17",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "e97defe95acb333dbdd16e48c6296c4b8f468f2d9c8e435114ddc74818f97db0",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/ottawa-senators-san-jose-sharks-game-recap-october-31-2026",
+          "source_sha256": "5065be7d74a5e3ed2e61203ef44bd48d6c22b8e3a5c8a909ca11c3b1777ccca2",
+          "excerpt_sha256": "1c40cda27a3801a1c3b4108285a361291ac4b248117730414d6b0afc620d2e39",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020152",
+      "eventId": 501,
+      "shooterId": 8483787,
+      "goalieId": 8480045,
+      "date": "2026-10-21",
+      "period": 1,
+      "timeInPeriod": "14:49",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "69ff6824259777cd0c5bb2cf6ddaa25dc088cd09bb50098b03553157f7b79d5e",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/philadelphia-flyers-buffalo-sabres-game-recap-october-21-2026",
+          "source_sha256": "652334d96313d0f731ee2ede980424e289d9d6969d7804a5d51fcfe9c009ea09",
+          "excerpt_sha256": "0f189481b4c3dc0acfb96b8d3ffe02d89cfaceffc084389a69905e66accee953",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020365",
+      "eventId": 503,
+      "shooterId": 8484142,
+      "goalieId": 8484170,
+      "date": "2026-11-21",
+      "period": 2,
+      "timeInPeriod": "03:18",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "70b92305d01e87485c3a8a98d7bbfdde952618022587d3253b968dfa0e9e0938",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/philadelphia-flyers-montreal-canadiens-game-recap-november-21-2026",
+          "source_sha256": "bf4a81592acbb2dc6f3a969fa3c31b5f179acab5cf1dd5fc7d86c1830a759d31",
+          "excerpt_sha256": "ff1fa356bceb6f847b01905019e91f4e7854c67a035e19b47d46a68945dd43b8",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "The no-look backhand feed was Tippett’s action, not Barkey’s scoring release."
+        }
+      }
+    },
+    {
+      "gameId": "2026020446",
+      "eventId": 442,
+      "shooterId": 8471215,
+      "goalieId": 8480981,
+      "date": "2026-12-02",
+      "period": 2,
+      "timeInPeriod": "01:22",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "5e7bad6e38905dfa21a5914844d28c3d0b5d05015ccc677cd2821792db28f207",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/pittsburgh-penguins-st-louis-blues-game-recap-december-2-2026",
+          "source_sha256": "5eae156276304a57773684568b804ae1ecae1252b7b3cf4298a7e77bdcaca55d",
+          "excerpt_sha256": "b53814bdc6da3bb0bb5348bc754519e5e9c8156c0e4339f05f37ae3f4c36bcc0",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020140",
+      "eventId": 191,
+      "shooterId": 8479343,
+      "goalieId": 8481668,
+      "date": "2026-10-19",
+      "period": 1,
+      "timeInPeriod": "06:00",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "b8bb561a13b43f726c86ba6182280954324e63664a587e9cb8994fc12a9bbf64",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/pittsburgh-penguins-utah-mammoth-game-recap-october-19-2026",
+          "source_sha256": "285a329da6a3a67244605f19ddabd3cc3090630c04dff6730bb4c179bbb6d71b",
+          "excerpt_sha256": "b99abce352eab2243988c02d729ec6c8cf69c919b68f8d6f2304b66bd22ff911",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/pittsburgh-penguins-utah-mammoth-game-recap-october-19-2026",
+          "source_sha256": "285a329da6a3a67244605f19ddabd3cc3090630c04dff6730bb4c179bbb6d71b",
+          "excerpt_sha256": "b99abce352eab2243988c02d729ec6c8cf69c919b68f8d6f2304b66bd22ff911",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020263",
+      "eventId": 1018,
+      "shooterId": 8474567,
+      "goalieId": 8482137,
+      "date": "2026-11-06",
+      "period": 3,
+      "timeInPeriod": "13:58",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "d4fd4d7ea6f1ee610b67ff45e2347597fcd4e025e85f91c87610ea58d10256ad",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/san-jose-sharks-minnesota-wild-game-recap-november-6-2026",
+          "source_sha256": "717602702e210122a75387f3335084b73228fdb9aa157331e0a4c6795816a162",
+          "excerpt_sha256": "1ad02772f86780adf8b9d37c50022003158ddacf3922951b8abb301c561d53db",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020495",
+      "eventId": 232,
+      "shooterId": 8482874,
+      "goalieId": 8482137,
+      "date": "2026-12-08",
+      "period": 1,
+      "timeInPeriod": "06:14",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "c59ded441f7aff717cc99c4f4f2e9a58b29292822b459d0bdaaf4fca056455b2",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/seattle-kraken-san-jose-sharks-game-recap-december-8-2026",
+          "source_sha256": "8ee3e8fbbfc7e07e186baa96998b05d8bb1708232a5cae0e91a5dc4559b0ed5d",
+          "excerpt_sha256": "06f43ad8e9d7e07d27033ad9710e1251bdc65537f3419473f648bab7d9e975a3",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020372",
+      "eventId": 130,
+      "shooterId": 8482858,
+      "goalieId": 8477968,
+      "date": "2026-11-21",
+      "period": 1,
+      "timeInPeriod": "05:57",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "8c9bf83d5398a44a483111dbf97dbb6aee6a62b04fd66b0bd9e276c894dc2aee",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/seattle-kraken-san-jose-sharks-game-recap-november-21-2026",
+          "source_sha256": "7a2513777336a3a09e0486e2ba8c1159d2ca6ce58ab6057d085dbfd30ab8e269",
+          "excerpt_sha256": "0d486ad2639a6f7b4f00c77142dc4a6180a1978cc34364f000a081087ccaa216",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/seattle-kraken-san-jose-sharks-game-recap-november-21-2026",
+          "source_sha256": "7a2513777336a3a09e0486e2ba8c1159d2ca6ce58ab6057d085dbfd30ab8e269",
+          "excerpt_sha256": "0d486ad2639a6f7b4f00c77142dc4a6180a1978cc34364f000a081087ccaa216",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "blocker_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020523",
+      "eventId": 653,
+      "shooterId": 8482077,
+      "goalieId": 8479979,
+      "date": "2026-12-12",
+      "period": 2,
+      "timeInPeriod": "12:06",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "99a92c947d570beb8abb98cfe91d4db92edfcf7e8237441a8105f0cc463a6b9e",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/st-louis-blues-dallas-stars-game-recap-december-12-2026",
+          "source_sha256": "1452ee3b1db76c7ccd52b0ff7a27cb8fbe309d34cf8ac72247024a5f356b2b3f",
+          "excerpt_sha256": "45049e74e666cfd89b12a23484b5b42eb06dc2c21ba65b0a368ade677744b04c",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020293",
+      "eventId": 682,
+      "shooterId": 8475722,
+      "goalieId": 8476883,
+      "date": "2026-11-11",
+      "period": 2,
+      "timeInPeriod": "19:32",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "3e5224d7642e1e37cbed6ab6006453d29f7681526a99886f92148cdcaf126b1e",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/tampa-bay-lightning-buffalo-sabres-game-recap-november-11-2026",
+          "source_sha256": "2063f922883b3b6bfa2a6140b8836a4f52d5b24ac0ec4d2bc23c06e23b1aeb86",
+          "excerpt_sha256": "87b1c54b64982353b4baba310a99e198ab638eab0cadd9ef083f5b425f0026d4",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "Ostlund delivered the backhand pass; Zucker was the credited finisher on a separate touch."
+        }
+      }
+    },
+    {
+      "gameId": "2026020273",
+      "eventId": 752,
+      "shooterId": 8477404,
+      "goalieId": 8475717,
+      "date": "2026-11-07",
+      "period": 2,
+      "timeInPeriod": "16:34",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "f7e06d2ad888ce8c68d7227efcfc01b87b95343cc130203c0281b1caa923dac4",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/tampa-bay-lightning-minnesota-wild-game-recap-november-7-2026",
+          "source_sha256": "5cc35a762c3172d001db39f23e8ba3800931b55b0d72f7032a0212292a410779",
+          "excerpt_sha256": "ba4b17a02b8addc649b65d6b49372dbc7d807368daf4bca98ec5a7412f10a663",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020224",
+      "eventId": 66,
+      "shooterId": 8477939,
+      "goalieId": 8482447,
+      "date": "2026-10-31",
+      "period": 1,
+      "timeInPeriod": "01:23",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "fbe21913afe5fd1fe755a4c1a62d675ece2cb6560467f1fe6868ed63f3f34ee7",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/toronto-maple-leafs-vancouver-canucks-game-recap-october-31-2026",
+          "source_sha256": "7aef1a974b72fdbb6bbcb3241cfc102e6e04c39227e551bd99b38007b096a038",
+          "excerpt_sha256": "42937dde612c6fde92fca7ff763c9a60d93f5471c26ac9147cfd5fd13cfbec8b",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/toronto-maple-leafs-vancouver-canucks-game-recap-october-31-2026",
+          "source_sha256": "7aef1a974b72fdbb6bbcb3241cfc102e6e04c39227e551bd99b38007b096a038",
+          "excerpt_sha256": "42937dde612c6fde92fca7ff763c9a60d93f5471c26ac9147cfd5fd13cfbec8b",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020074",
+      "eventId": 759,
+      "shooterId": 8475314,
+      "goalieId": 8481551,
+      "date": "2026-10-10",
+      "period": 2,
+      "timeInPeriod": "17:24",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "a5f4c356eeee541cd64e2a37eb6223e432314fae30385069c4d860754263f7d3",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/utah-mammoth-buffalo-sabres-game-recap-october-10-2026",
+          "source_sha256": "87e65cf402b52b25e3c74be3b82dc27fdfc27684f8eb784611bdff143d527fe2",
+          "excerpt_sha256": "3d4b49d1f965b21a72a437ddcd6e020ae63b7186b6fd2e0e330054928006e461",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020074",
+      "eventId": 828,
+      "shooterId": 8478507,
+      "goalieId": 8481551,
+      "date": "2026-10-10",
+      "period": 3,
+      "timeInPeriod": "01:45",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "a5f4c356eeee541cd64e2a37eb6223e432314fae30385069c4d860754263f7d3",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/utah-mammoth-buffalo-sabres-game-recap-october-10-2026",
+          "source_sha256": "87e65cf402b52b25e3c74be3b82dc27fdfc27684f8eb784611bdff143d527fe2",
+          "excerpt_sha256": "c96058636cdc930bc62d88e2eec835af60125202ce981d39ebac7fa11a8cb24b",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/utah-mammoth-buffalo-sabres-game-recap-october-10-2026",
+          "source_sha256": "87e65cf402b52b25e3c74be3b82dc27fdfc27684f8eb784611bdff143d527fe2",
+          "excerpt_sha256": "c96058636cdc930bc62d88e2eec835af60125202ce981d39ebac7fa11a8cb24b",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "five_hole"
+        }
+      }
+    },
+    {
+      "gameId": "2026020251",
+      "eventId": 401,
+      "shooterId": 8482964,
+      "goalieId": 8482657,
+      "date": "2026-11-05",
+      "period": 1,
+      "timeInPeriod": "17:10",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "250a40494c0b22b493a0ba829b93ac5b50ae683802fc56c246743442870688b6",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/utah-mammoth-montreal-canadiens-game-recap-november-5-2026",
+          "source_sha256": "05a76b7e2aee16a292c4fed05157b3b075832a496434a7de1b7f2ab2023a6008",
+          "excerpt_sha256": "d87e63f0990df2da1ef5824c85506c1e0843e21901ec61069606c810525cf422",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020251",
+      "eventId": 75,
+      "shooterId": 8483431,
+      "goalieId": 8482487,
+      "date": "2026-11-05",
+      "period": 1,
+      "timeInPeriod": "01:42",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "250a40494c0b22b493a0ba829b93ac5b50ae683802fc56c246743442870688b6",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/utah-mammoth-montreal-canadiens-game-recap-november-5-2026",
+          "source_sha256": "05a76b7e2aee16a292c4fed05157b3b075832a496434a7de1b7f2ab2023a6008",
+          "excerpt_sha256": "9b7d56a35bee0426ccf151d5816d34b08fee3fec9f0e82840f7c41f5666d8f63",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020402",
+      "eventId": 876,
+      "shooterId": 8479525,
+      "goalieId": 8478872,
+      "date": "2026-11-27",
+      "period": 3,
+      "timeInPeriod": "07:47",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "e9d8178869e605454b4878e2cad5514fe23958c2b0a03ebab9c4f6af618c3927",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/utah-mammoth-nashville-predators-game-recap-november-27-2026",
+          "source_sha256": "b0b3e749eba749bcf213a4bf6f40fd48767ad3f951f8eef5d9dc1e14ed96cfcd",
+          "excerpt_sha256": "a80e97d11474138a865ce58565da6d747cdfcab1fdbca074f0c83979de4775a5",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020229",
+      "eventId": 906,
+      "shooterId": 8484148,
+      "goalieId": 8478872,
+      "date": "2026-11-01",
+      "period": 3,
+      "timeInPeriod": "05:35",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "a8628f1b0f6387b4b0ccee5fdcd739e6d61a07760dc0aeb134521d8131078cb4",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/utah-mammoth-philadelphia-flyers-game-recap-november-1-2026",
+          "source_sha256": "cf21c863e65f4c8149bbaaf5440f200a1d5a7a88c0edb9bd423a1e5415b0dd4e",
+          "excerpt_sha256": "df53c2392104e1510241bca797cdc316d669ca542e63fab4709890104071375c",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020164",
+      "eventId": 572,
+      "shooterId": 8477986,
+      "goalieId": 8478872,
+      "date": "2026-10-22",
+      "period": 2,
+      "timeInPeriod": "02:23",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "c66f33d8eb8e90f7437dd3aa8de32ec6ff8ccba4a36ea49d93af5d774901d3f1",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/utah-mammoth-seattle-kraken-game-recap-october-22-2026",
+          "source_sha256": "50cafbf7ef59cbab168395dbe4d174ef92cb8b1f77f97cacaf1d02c5129948ee",
+          "excerpt_sha256": "26878dcbe87a10d0599e7eebf7f2e68771d5fb27a4fd6798d8e3da354cb0ea41",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/utah-mammoth-seattle-kraken-game-recap-october-22-2026",
+          "source_sha256": "50cafbf7ef59cbab168395dbe4d174ef92cb8b1f77f97cacaf1d02c5129948ee",
+          "excerpt_sha256": "26878dcbe87a10d0599e7eebf7f2e68771d5fb27a4fd6798d8e3da354cb0ea41",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020276",
+      "eventId": 183,
+      "shooterId": 8475218,
+      "goalieId": 8482447,
+      "date": "2026-11-07",
+      "period": 1,
+      "timeInPeriod": "09:14",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "626456e6d0188594e05a61c1a7f9c51b2375e4a59348249b424e61d276dd5fa5",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vancouver-canucks-edmonton-oilers-game-recap-november-7-2026",
+          "source_sha256": "38fd2e72552e2d9fc357bf20a066cad4366d9f4ad236450fb2417965a9eeede3",
+          "excerpt_sha256": "074fa7063e220f6a0623c38cb957e6269bbf0f504642819942917e66f3456bde",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020123",
+      "eventId": 405,
+      "shooterId": 8481024,
+      "goalieId": 8483710,
+      "date": "2026-10-17",
+      "period": 1,
+      "timeInPeriod": "15:32",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "a0615490dd198fe2c5ae7382258be9ab61015d0f2a4e88509dd3d8abf1a5034e",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vancouver-canucks-tampa-bay-lightning-game-recap-october-17-2026",
+          "source_sha256": "ec5dc28e3751e5832e3869e4c04d0def1178991b787d7b180267fd7508312fbf",
+          "excerpt_sha256": "859f7a970d23dd467c48c98f051a4d351c87b5c6dfc7541572cecfa71f402317",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020332",
+      "eventId": 1053,
+      "shooterId": 8478444,
+      "goalieId": 8478872,
+      "date": "2026-11-16",
+      "period": 3,
+      "timeInPeriod": "15:37",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "518c098fea78a07b4c2a3d2e56492760caa25de00ae19be44a1d1a1dfd95ac07",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vancouver-canucks-utah-mammoth-game-recap-november-16-2026",
+          "source_sha256": "25a8d7a056b757917fdac8d42d8e869c700061a27bc5e2e13c9f0cea4d08e372",
+          "excerpt_sha256": "814e187a5e726a7742f0aa290a79c7d68cd69aff6bcd8a80d9b38b586a18d27f",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "blocker_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020259",
+      "eventId": 157,
+      "shooterId": 8476460,
+      "goalieId": 8482447,
+      "date": "2026-11-05",
+      "period": 2,
+      "timeInPeriod": "11:36",
+      "officialShotType": "poke",
+      "nhl_play_by_play_sha256": "f5cd69b1bbc10491bf2e05174e658e2f2372daccce21dbcfca4eb080d74bedd3",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vancouver-canucks-winnipeg-jets-game-recap-november-5-2026",
+          "source_sha256": "f8808bf75d4407b68a147e546c45bd6cce03de52acbecfae2c91d99eddd203dd",
+          "excerpt_sha256": "85c6dfb20b73d51d19fc7c170480171318a3dae5c71e300ac62c250760a4ecb7",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "Connor’s backhand was the original attempt; Scheifele finished with a separate one-handed flick."
+        }
+      }
+    },
+    {
+      "gameId": "2026020385",
+      "eventId": 235,
+      "shooterId": 8484803,
+      "goalieId": 8482221,
+      "date": "2026-11-24",
+      "period": 1,
+      "timeInPeriod": "09:07",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "8a75450f06b1a23adea33cbeb8975fa706d68be653eeb387494328d8182b6a4d",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-edmonton-oilers-game-recap-november-24-2026",
+          "source_sha256": "a0cc93387aa8029e4a76f9968291dbfe9554aca198263bcc5c8f6b2e4c41996a",
+          "excerpt_sha256": "b37b60c82302fd15d7e52d19a8b9c4f85e712aa408819dcd02a80d83b33af79f",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-edmonton-oilers-game-recap-november-24-2026",
+          "source_sha256": "a0cc93387aa8029e4a76f9968291dbfe9554aca198263bcc5c8f6b2e4c41996a",
+          "excerpt_sha256": "b37b60c82302fd15d7e52d19a8b9c4f85e712aa408819dcd02a80d83b33af79f",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020160",
+      "eventId": 983,
+      "shooterId": 8482077,
+      "goalieId": 8478499,
+      "date": "2026-10-22",
+      "period": 3,
+      "timeInPeriod": "10:29",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "a840f0842bdee3f8506695af651cdc12e0c9f381e1b78805634660f8d3797995",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-st-louis-blues-game-recap-october-22-2026",
+          "source_sha256": "664f2109dd2d4ee6af573bad7d637de21e4d5b3f81611c2fe085522a3c0c3280",
+          "excerpt_sha256": "6ad35c16fc2950897ca5511958af323a150cad9f4216b4f4f534ac7deb3344aa",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand",
+          "disposition": "wrong_event",
+          "observation": "Thomas made the backhand feed; the recap identifies Holloway’s finish as a wrist shot."
+        }
+      }
+    },
+    {
+      "gameId": "2026020288",
+      "eventId": 618,
+      "shooterId": 8482092,
+      "goalieId": 8480313,
+      "date": "2026-11-10",
+      "period": 2,
+      "timeInPeriod": "11:05",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "c157aa57fcb12b89d0f1c8e90f2a6481a2a31f84ec8eab2692e50d88b7bc9892",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/washington-capitals-ottawa-senators-game-recap-november-10-2026",
+          "source_sha256": "2fd713e2ebe21da3ec575a00b2f435bfe3c49a45ef33bcc0d7edc2ac7897c236",
+          "excerpt_sha256": "a2c9ab0dc0bfd76abc5bf3dc9be42bc9f28875b14224f56bd94b49251e96ea42",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/washington-capitals-ottawa-senators-game-recap-november-10-2026",
+          "source_sha256": "2fd713e2ebe21da3ec575a00b2f435bfe3c49a45ef33bcc0d7edc2ac7897c236",
+          "excerpt_sha256": "a2c9ab0dc0bfd76abc5bf3dc9be42bc9f28875b14224f56bd94b49251e96ea42",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "blocker_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020386",
+      "eventId": 381,
+      "shooterId": 8477504,
+      "goalieId": 8480280,
+      "date": "2026-11-25",
+      "period": 1,
+      "timeInPeriod": "17:56",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "f9118eb3a707978f49c1cda326dc347dc8c0467e8d1f5a6871d74323b76b8065",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/winnipeg-jets-boston-bruins-game-recap-november-25-2026",
+          "source_sha256": "c98feb6ca0fc0877c8b0f887f81e3483acecb3df2779b98de10098376e9c0680",
+          "excerpt_sha256": "740f290513a1ce60160017c216e8e400b03d83eaf5c235b783f5bcc5706367cc",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/winnipeg-jets-boston-bruins-game-recap-november-25-2026",
+          "source_sha256": "c98feb6ca0fc0877c8b0f887f81e3483acecb3df2779b98de10098376e9c0680",
+          "excerpt_sha256": "740f290513a1ce60160017c216e8e400b03d83eaf5c235b783f5bcc5706367cc",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "glove_side"
+        }
+      }
+    },
+    {
+      "gameId": "2026020114",
+      "eventId": 354,
+      "shooterId": 8480145,
+      "goalieId": 8481519,
+      "date": "2026-10-15",
+      "period": 1,
+      "timeInPeriod": "16:57",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "4d47ac6e94f300763acb2a5c3ba9d917b274b3e30bd3205f181beb878ffa6ccb",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/winnipeg-jets-chicago-blackhawks-game-recap-october-15-2026",
+          "source_sha256": "2d52b5b2f3d739a3bf992083f42f707e7c07028a84a2425d27eabe3cbf47b587",
+          "excerpt_sha256": "d45e2ca3a2f178f09caf00b5db9b40dafd2b284e04187fa6580de15e5ce506a9",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "slap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020306",
+      "eventId": 417,
+      "shooterId": 8478449,
+      "goalieId": 8479973,
+      "date": "2026-11-12",
+      "period": 1,
+      "timeInPeriod": "18:32",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "d5f166c04296a63e74222828cfc83026193038cbe044d9d206ad23b0aa6c9a53",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/winnipeg-jets-dallas-stars-game-recap-november-12-2026",
+          "source_sha256": "ca983d50f6a9ffda31e7654bf1465ef3dbe93a2b0375aaf33773c49eacddac49",
+          "excerpt_sha256": "39cdb2d59f069bc3b8f6614bbb5b48c9bae4c636c549239e7e8231fcaf529dd2",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/winnipeg-jets-dallas-stars-game-recap-november-12-2026",
+          "source_sha256": "ca983d50f6a9ffda31e7654bf1465ef3dbe93a2b0375aaf33773c49eacddac49",
+          "excerpt_sha256": "39cdb2d59f069bc3b8f6614bbb5b48c9bae4c636c549239e7e8231fcaf529dd2",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "five_hole"
+        }
+      }
+    },
+    {
+      "gameId": "2026020237",
+      "eventId": 398,
+      "shooterId": 8476981,
+      "goalieId": 8479973,
+      "date": "2026-11-03",
+      "period": 1,
+      "timeInPeriod": "18:18",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "eecb2d62e1c90bc7d3da692af3552d4f2fc52337d203dccd76e8004e434eecf8",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/winnipeg-jets-montreal-canadiens-game-recap-november-3-2026",
+          "source_sha256": "c9f29709cf459fc14c33f2ba58df7fbce87f4de5b5c8bc9032113078d4a37954",
+          "excerpt_sha256": "49a6a06b907ae0ba4fdbefbc2b2bd944249af9e11c05453fdb1fd9f31fdf97d4",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
+        }
+      }
+    },
+    {
+      "gameId": "2026020412",
+      "eventId": 474,
+      "shooterId": 8480014,
+      "goalieId": 8473575,
+      "date": "2026-11-27",
+      "period": 2,
+      "timeInPeriod": "01:16",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "62df8bab1e350412cbe70c824348ddceb8c690f2c0fb4abc49acb911f72a87ca",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "source": "https://www.nhl.com/news/winnipeg-jets-new-york-islanders-game-recap-november-27-2026",
+          "source_sha256": "ec950db73f2df519c105283add3c4985384db581bb9b43ed52ec804ed4aa495c",
+          "excerpt_sha256": "cccb0761a222e7e386079046d86ce728c7334645fdfabe649c22e81a92e541da",
+          "receipt_kind": "official_exact_event_recap_paragraph",
+          "value": "backhand"
         }
       }
     }
