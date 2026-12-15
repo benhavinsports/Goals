@@ -53,6 +53,16 @@ def fetch(goal):
     return None
 
 
+def input_fingerprint(ledger):
+    """Fingerprint only credited goal identities and clip URLs, not volatile build timestamps."""
+    goals = [row for player in ledger["skaters"].values()
+             for row in player.get("official_goal_events", []) or []]
+    keys = sorted(tuple(str(row.get(k) or "") for k in
+                        ("gameId", "eventId", "shooterId", "goalieId", "clip"))
+                  for row in goals)
+    payload = json.dumps(keys, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
 def review_record(goal, caption, row):
     """Retain every applicable field gap with an exact event/source receipt."""
     clip = goal.get("clip")
@@ -194,6 +204,7 @@ def main():
     report = {
         "season": official["season"],
         "observed_at": datetime.now(timezone.utc).isoformat(),
+        "input_goal_clip_sha256": input_fingerprint(ledger),
         "coverage": coverage,
         "annotations": observations,
         "review_queue_version": 1,
