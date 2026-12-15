@@ -199,3 +199,31 @@ class MoneyPuckScoutingPublication(unittest.TestCase):
         self.assertEqual([result[x] for x in ("finishingAction", "goalieTarget", "edgeArea")],
                          ["one_timer", "glove_side", "r_circle"])
         self.assertEqual(publish_scouting_archetypes(fixed, saved), 0)
+
+
+    def test_open_field_conflict_is_not_republished_but_clean_evidence_is_kept(self):
+        from nhl_true_blender_engine.ledger_moneypuck_events import publish_scouting_archetypes
+        sport = "https://www.nhl.com/video/official-credited-goal-123"
+        nhl = "https://api-web.nhle.com/v1/gamecenter/2026020001/play-by-play"
+        spec = dict(finishingAction="one_timer", goalieTarget="glove_side", edgeArea="r_circle",
+                    ledgerFinishSource=sport, ledgerTargetSource=sport, edgeAreaSource=sport,
+                    shooterArchetype="interior_receiver", shooterArchetypeSource=sport)
+        flag = dict(game_id="2026020001", event_id_number="73", scorer_id="41",
+                    goalie_id="31", field="goalieTarget", resolved=False)
+        snap = view(**spec, source=nhl, date="2026-12-12", field_conflicts=[flag])
+        snap["generated_at"] = "2026-12-15T14:00:00Z"
+        before = dict(snap["skaters"]["41"]["official_goal_events"][0])
+        unrelated = dict(before, eventId=74)
+        saved = dict(schema_version=1, as_of="2026-12-15T13:00:00Z",
+                     skaters={"41":{"goals":[before.copy(), unrelated]}},
+                     goalies={"31":{"concessions":[before.copy()]}})
+        self.assertEqual(publish_scouting_archetypes(snap, saved), 1)
+        for row in (saved["skaters"]["41"]["goals"][0], saved["goalies"]["31"]["concessions"][0]):
+            self.assertNotIn("goalieTarget", row)
+            self.assertNotIn("ledgerTargetSource", row)
+            self.assertEqual(row["finishingAction"], "one_timer")
+            self.assertEqual(row["edgeArea"], "r_circle")
+            self.assertEqual(row["shooterArchetype"], "interior_receiver")
+        self.assertEqual(unrelated["goalieTarget"], "glove_side")
+        self.assertEqual(snap["skaters"]["41"]["official_goal_events"][0]["goalieTarget"], "glove_side")
+        self.assertEqual(publish_scouting_archetypes(snap, saved), 0)

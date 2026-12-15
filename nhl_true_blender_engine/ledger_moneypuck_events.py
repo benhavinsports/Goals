@@ -214,7 +214,8 @@ def publish_scouting_archetypes(snapshot, scouting):
     }
     official_tags = {"rebound_finisher", "net_front_redirector", "interior_receiver",
                      "puck_carrying_middle_lane_finisher", "point_shooter_through_traffic"}
-    count = 0
+    disputed = official_disputed_fields(snapshot, keys)
+    count = hold_disputed_scouting_fields(scouting, keys, disputed)
     for card in snapshot["skaters"].values():
         for e in card.get("official_goal_events", []):
             obs = e.get("moneyPuckGoalEvidence") or {}
@@ -222,6 +223,9 @@ def publish_scouting_archetypes(snapshot, scouting):
             source = e.get("shooterArchetypeSource") or ""
             if (e.get("emptyNet") is not False or not all(e.get(k) for k in keys)
                     or e.get("source") != f"https://api-web.nhle.com/v1/gamecenter/{e['gameId']}/play-by-play"):
+                continue
+            open_fields = disputed.get(identity(e), set())
+            if "shooterArchetype" in open_fields:
                 continue
             if source == SOURCE:
                 if obs.get("source") != SOURCE or not obs.get("archetypeBasis") or _archetype(obs, e) != tag:
@@ -269,14 +273,14 @@ def publish_scouting_archetypes(snapshot, scouting):
                     row.update(source=e["source"], emptyNet=False)
                     # Carry through only the separately sourced exact origin, if
                     # present. MoneyPuck release coordinates are not an EDGE lane.
-                    if not corrected and e.get("edgeArea") and e.get("edgeAreaSource"):
+                    if not corrected and "edgeArea" not in open_fields and e.get("edgeArea") and e.get("edgeAreaSource"):
                         row.update(edgeArea=e["edgeArea"], edgeAreaSource=e["edgeAreaSource"])
                     if corrected:
                         # Use the current official card's verified finish and
                         # side, not locations or identity from the old row.
                         for value, source in (("finishingAction", "ledgerFinishSource"),
                                               ("goalieTarget", "ledgerTargetSource")):
-                            if e.get(value) and e.get(source):
+                            if value not in open_fields and e.get(value) and e.get(source):
                                 row[value] = e[value]
                                 row["annotation_source"] = e[source]
                     if e.get("officialShotType"):
@@ -288,13 +292,13 @@ def publish_scouting_archetypes(snapshot, scouting):
                            published_at=published)
                 changed = True
             count += changed
-    count += publish_existing_official_routes(snapshot, scouting, keys, published)
+    count += publish_existing_official_routes(snapshot, scouting, keys, published, disputed)
     if count:
         scouting["as_of"] = published
     return count
 
 
-def publish_existing_official_routes(snapshot, scouting, keys, published):
+def publish_existing_official_routes(snapshot, scouting, keys, published, disputed):
     """Use only already documented complete routes, matched on both card views."""
     from urllib.parse import urlsplit
 
@@ -335,6 +339,7 @@ def publish_existing_official_routes(snapshot, scouting, keys, published):
             mirrors = goalie_cards.get(k, [])
             if (not all(k) or str(owner) != k[2] or row.get("emptyNet") is not False
                     or row.get("source") != f"https://api-web.nhle.com/v1/gamecenter/{k[0]}/play-by-play"
+                    or set(fields).intersection(disputed.get(k, set()))
                     or len(mirrors) != 1 or route(mirrors[0]) != values
                     or mirrors[0].get("source") != row["source"]
                     or not all(value and official(source) for value, source in values)):
@@ -372,3 +377,46 @@ def publish_existing_official_routes(snapshot, scouting, keys, published):
             count += changed
     return count
 
+
+
+
+def official_disputed_fields(snapshot, keys):
+    """Use the same exact-event conflict register already displayed on the cards."""
+    flags = defaultdict(set)
+    supported = {"finishingAction", "goalieTarget", "edgeArea", "shooterArchetype"}
+    for role in ("skaters", "goalies"):
+        for card in snapshot[role].values():
+            for e in card.get("official_goal_events", []):
+                k = tuple(str(e.get(field) or "") for field in keys)
+                if not all(k) or e.get("source") != f"https://api-web.nhle.com/v1/gamecenter/{k[0]}/play-by-play":
+                    continue
+                for flag in e.get("field_conflicts", []):
+                    expected = tuple(str(flag.get(field) or "") for field in
+                                     ("game_id", "event_id_number", "scorer_id", "goalie_id"))
+                    if (flag.get("resolved") is False and expected == k[:4]
+                            and flag.get("field") in supported):
+                        flags[k].add(flag["field"])
+    return flags
+
+
+def hold_disputed_scouting_fields(scouting, keys, disputed):
+    """Leave the verified remainder; withhold only disputed fields in this export."""
+    aliases = {
+        "finishingAction": ("finishingAction", "finishing_action", "ledgerFinishSource"),
+        "goalieTarget": ("goalieTarget", "goalie_target", "ledgerTargetSource"),
+        "edgeArea": ("edgeArea", "edge_area", "edgeAreaSource", "edge_area_source",
+                     "goalZone", "goal_zone"),
+        "shooterArchetype": ("shooterArchetype", "shooter_archetype",
+                             "shooterArchetypeSource", "shooter_archetype_source"),
+    }
+    changed = set()
+    for role, field in (("skaters", "goals"), ("goalies", "concessions")):
+        for card in scouting[role].values():
+            for row in card.get(field, []):
+                k = tuple(str(row.get(name) or "") for name in keys)
+                for name in disputed.get(k, ()):
+                    for column in aliases[name]:
+                        if column in row:
+                            row.pop(column)
+                            changed.add(k)
+    return len(changed)
