@@ -5,9 +5,9 @@ from nhl_true_blender_engine.player_ledger import build
 
 
 class PlayerLedgerConflictReviewTests(unittest.TestCase):
-    def record(self, status="source_conflict", field="goalieTarget"):
+    def record(self, status="source_conflict", field="goalieTarget", game="2026020001", event="15"):
         return {
-            "event_id": "nhl:game:2026020001:event:15",
+            "event_id": f"nhl:game:{game}:event:{event}",
             "scorer": "nhl:player:10",
             "goalie": "nhl:player:20",
             "field": field,
@@ -54,7 +54,7 @@ class PlayerLedgerConflictReviewTests(unittest.TestCase):
             self.record("partially_resolved", "finishingAction"),
             self.record("zone_boundary_unresolved", "edgeArea"),
             self.record("source_backed", "shooterArchetype"),
-            self.record("compatible_claims", "finishingAction"),
+            self.record("compatible_claims", "finishingAction", "2026020002", "16"),
         ]
         by_event, summary = index(self.payload(rows))
         self.assertEqual(summary["total"], 5)
@@ -62,7 +62,8 @@ class PlayerLedgerConflictReviewTests(unittest.TestCase):
         self.assertEqual(summary["resolved"], 2)
         self.assertEqual(summary["by_status"]["source_conflict"], 1)
         self.assertEqual(summary["archive_exact_event_receipts_checked"], 5)
-        self.assertEqual(len(by_event[("2026020001", "15", "10", "20")]), 5)
+        self.assertEqual(len(by_event[("2026020001", "15", "10", "20")]), 4)
+        self.assertEqual(len(by_event[("2026020002", "16", "10", "20")]), 1)
 
     def test_attachment_requires_game_event_scorer_and_goalie_identity(self):
         by_event, _ = index(self.payload())
