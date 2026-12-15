@@ -227,6 +227,12 @@ jobs:
           node --check site/app.js
       - name: Build shared MoneyPuck ledger for dashboard
         run: python -m nhl_true_blender_engine.master_ledger --download
+      - name: Restore cumulative dated player-context archive
+        uses: actions/cache@v4
+        with:
+          path: .ledger-player-context-cache
+          key: ledger-player-context-v1-${{ github.run_id }}
+          restore-keys: ledger-player-context-v1-
       - name: Preserve latest per-player scouting profiles and restore missing EDGE charts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -240,6 +246,8 @@ jobs:
           from urllib.request import Request, urlopen
           from unrestricted.permanent_gate_evidence import collect_goalie_edge
           from nhl_true_blender_engine.player_ledger_context import build_context
+          context_cache=Path('.ledger-player-context-cache/ledger-player-context.json')
+          previous_context=json.loads(context_cache.read_text()) if context_cache.exists() else {}
           repo=os.environ['GITHUB_REPOSITORY']
           def api(endpoint):
               return subprocess.check_output(['gh','api',endpoint])
@@ -272,9 +280,11 @@ jobs:
                   print('Skipping unavailable artifact',a['id'],e)
           if not snapshots:
               raise SystemExit('No valid native scouting ledger; preserving prior deployment')
-          context=build_context(context_snapshots)
+          context=build_context(context_snapshots, previous=previous_context)
           Path('site/data').mkdir(parents=True,exist_ok=True)
           Path('site/data/ledger-player-context.json').write_text(json.dumps(context,separators=(',',':')))
+          context_cache.parent.mkdir(parents=True,exist_ok=True)
+          context_cache.write_text(json.dumps(context,separators=(',',':')))
           print('Dated context artifacts:',context['source_artifact_count'],'snapshots:',context['source_snapshot_count'],
                 'skaters:',len(context['skaters']),'goalies:',len(context['goalies']))
           snapshots.sort(key=lambda x:(x[0],x[1]))
