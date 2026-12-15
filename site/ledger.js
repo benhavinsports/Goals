@@ -149,9 +149,11 @@
       const item = el("article", "event-item");
       const date = row.date || row.snapshot_date || "Date not recorded";
       const game = row.game_id || "—";
-      let status = row.goalie_status || (row.confirmed ? "CONFIRMED" : (row.mode || "UNVERIFIED").toUpperCase());
+      let status = row.confirmed ? "CONFIRMED" : (row.mode || "UNVERIFIED").toUpperCase();
       if (kind === "deployment" && row.not_current_role_confirmation) {
         status = "PROJECTED ROLE · NOT CURRENT ROLE CONFIRMATION";
+      } else if (kind === "goalie_start" && row.goalie_status) {
+        status = row.goalie_status + (row.confirmed ? "" : " · NOT CONFIRMED");
       } else if (row.mode === "projected" && row.confirmed !== true) {
         status = "PROJECTED · NOT CONFIRMED";
       }
