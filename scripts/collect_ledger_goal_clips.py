@@ -19,6 +19,8 @@ from unrestricted.nhl_recap_evidence import normalize
 from nhl_true_blender_engine.player_ledger_clips import annotation, clip_id
 
 FIELDS = ("finishingAction", "goalieTarget", "edgeArea", "shooterArchetype")
+FIELD_SOURCES = {"finishingAction": "ledgerFinishSource", "goalieTarget": "ledgerTargetSource",
+                 "edgeArea": "edgeAreaSource", "shooterArchetype": "shooterArchetypeSource"}
 
 
 class Description(HTMLParser):
@@ -78,7 +80,15 @@ def review_record(goal, caption, row):
     applicable = ["finishingAction", "edgeArea", "shooterArchetype"]
     if goal.get("emptyNet") is False:
         applicable.append("goalieTarget")
-    annotated = [field for field in FIELDS if row and row.get(field)]
+    annotated = []
+    for field in FIELDS:
+        if not row or not row.get(field):
+            continue
+        receipt = row.get(FIELD_SOURCES[field])
+        if field == "finishingAction" and not receipt:
+            receipt = row.get("source")
+        if isinstance(receipt, str) and receipt.startswith("https://"):
+            annotated.append(field)
     missing = [field for field in applicable if field not in annotated]
     if not missing:
         return None
