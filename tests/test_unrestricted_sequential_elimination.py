@@ -1,7 +1,7 @@
 import unittest
 
 from unrestricted.run_g0_g10 import (
-    run, resolve_collectively, scorer_goal_zone_alignment, evidence_axes, valid_goals,
+    run, resolve_collectively, scorer_goal_zone_alignment, evidence_axes, valid_goals, utc_instant,
 )
 from unrestricted.run_from_nhl import derive_projected_route_inputs
 from unrestricted.unrestricted_blender import goal_zone
@@ -459,7 +459,7 @@ class SequentialEliminationTests(unittest.TestCase):
                       action="put_back", target="five_hole", assist="former-teammate")
         corrected = dict(finish, assist1PlayerId="different-former-teammate")
         valid, contradictions = valid_goals(
-            {"historicalOfficialPbpEvents": [finish, corrected]}, AS_OF, DAY
+            {"historicalOfficialPbpEvents": [finish, corrected]}, utc_instant(AS_OF), DAY
         )
         self.assertEqual(contradictions, [])
         self.assertEqual(len(valid), 1)
