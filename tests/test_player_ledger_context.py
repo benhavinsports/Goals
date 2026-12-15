@@ -76,6 +76,9 @@ class PlayerLedgerContextTest(unittest.TestCase):
         home = result["goalies"]["201"]["goalie_start_observations"][0]
         self.assertEqual((away["home_away"], away["goalie_status"]), ("away", "EXPECTED"))
         self.assertEqual((home["home_away"], home["goalie_status"]), ("home", "CONFIRMED"))
+        self.assertTrue(home["confirmed"])
+        self.assertEqual(home["mode"], "confirmed")
+        self.assertFalse(home["game_confirmed"])
 
     def test_player_card_builder_attaches_dated_context_without_changing_selection(self):
         context = build_context(self.snapshots())
