@@ -11,6 +11,8 @@ on:
       - 'scripts/audit_public_ledger.py'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
+  schedule:
+    - cron: '07 */4 * * *'
   workflow_run:
     workflows: ['Unrestricted G0-G10 live execution only']
     types: [completed]
@@ -386,6 +388,7 @@ jobs:
           python -m unittest discover -s tests -p test_public_ledger_audit.py
           python -m scripts.audit_public_ledger site/data/player-ledger.json \
             site/data/ledger-coverage.json --disputes data/ledger-dec14-conflict-register.json
+          python -m scripts.verify_ledger_ingestion site/data/player-ledger.json site/data/ledger-player-context.json
       - uses: actions/configure-pages@v5
         with:
           enablement: true

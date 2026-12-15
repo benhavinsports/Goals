@@ -80,6 +80,15 @@ class PlayerLedgerContextTest(unittest.TestCase):
         self.assertEqual(home["mode"], "confirmed")
         self.assertFalse(home["game_confirmed"])
 
+    def test_expected_goalie_does_not_inherit_confirmed_game_mode(self):
+        snapshots = self.snapshots()
+        snapshots[0]["games"][0].update(mode="confirmed", confirmed=True)
+        row = build_context(snapshots)["goalies"]["200"]["goalie_start_observations"][0]
+        self.assertEqual(row["mode"], "projected")
+        self.assertFalse(row["confirmed"])
+        self.assertEqual(row["game_mode"], "confirmed")
+        self.assertTrue(row["game_confirmed"])
+
     def test_previous_context_is_preserved_when_old_input_artifacts_expire(self):
         previous = build_context(self.snapshots()[:1])
         cached = build_context(self.snapshots()[1:])

@@ -147,7 +147,7 @@ def build_context(snapshots, previous=None):
                     "opponent": game.get(f"{other}_team"),
                     "home_away": side,
                     "goalie_status": goalie_status,
-                    "mode": "confirmed" if goalie_confirmed else game.get("mode"),
+                    "mode": "confirmed" if goalie_confirmed else "projected",
                     "confirmed": goalie_confirmed,
                     "game_mode": game.get("mode"),
                     "game_confirmed": game.get("confirmed"),
