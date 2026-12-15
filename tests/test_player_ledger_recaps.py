@@ -72,7 +72,11 @@ class PlayerLedgerRecapsTest(unittest.TestCase):
         self.assertEqual(got["ledgerFinishSourceExcerpt"], excerpt)
         self.assertEqual(got["ledgerFinishSourceExcerptSha256"], excerpt_hash)
         self.assertEqual(got["ledgerFinishSourceExcerptHashKind"], "sha256_of_exact_official_excerpt")
-        self.assertNotIn("goalieTarget", got)
+        self.assertEqual(got["goalieTarget"], "blocker_side")
+        self.assertEqual(got["ledgerTargetSource"], correct_clip)
+        self.assertEqual(got["ledgerTargetReplayWindowSeconds"], [41.6, 42.1])
+        self.assertEqual(got["ledgerTargetReplaySha256"], "9b4ec256dfc58b213051f866445f626f585506e7f34a404e5a4c08543f11c6cf")
+        self.assertNotIn("goalieTarget", enrich({**row, "clip": "https://www.nhl.com/video/different-event-999"}, annotations))
         self.assertEqual(enrich(dict(got), annotations), got)
 
         for override in (
@@ -123,7 +127,8 @@ class PlayerLedgerRecapsTest(unittest.TestCase):
                 self.assertEqual(event["ledgerFinishSource"], recap)
                 self.assertEqual(event["ledgerRejectedClip"]["source"], old_clip)
                 self.assertEqual(event["finishingAction"], "deflection")
-                self.assertNotIn("goalieTarget", event)
+                self.assertEqual(event["goalieTarget"], "blocker_side")
+                self.assertEqual(event["ledgerTargetSource"], correct_clip)
 
 
     def test_game_0506_exact_finish_receipts_and_legacy_corrections(self):

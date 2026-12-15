@@ -61,6 +61,13 @@ RECAP_REVIEWED = {
         "prior_clip": "https://www.nhl.com/video/nsh-ott-pinto-scores-goal-against-matt-murray-6406627326112",
         "clip": "https://www.nhl.com/video/topic/highlights/nsh-ott-batherson-scores-goal-against-matt-murray-6406629011112",
         "clip_correction_reason": "The prior highlight is Shane Pinto's separate shootout winner. The corrected highlight is Drake Batherson's 18:37 third-period tying goal.",
+        # Overhead replay, 41.6–42.1s: the puck emerges behind the line
+        # on the same outboard side as Murray's extended right pad/blocker.
+        # Keep the recap as evidence for the credited deflection only.
+        "goalieTarget": "blocker_side",
+        "ledgerTargetSource": "https://www.nhl.com/video/topic/highlights/nsh-ott-batherson-scores-goal-against-matt-murray-6406629011112",
+        "target_replay_sha256": "9b4ec256dfc58b213051f866445f626f585506e7f34a404e5a4c08543f11c6cf",
+        "target_replay_window": [41.6, 42.1],
     },
     # Pius Suter: official clip description; no net-entry claim.
     ("2026020461", "697", "8480459", "8482123"): {
@@ -304,7 +311,7 @@ def collect(official, collector=collect_annotations, fetch=official_recap):
                     if k == "finishingAction":
                         saved["ledgerFinishSource"] = ref["source"]
                     if k == "goalieTarget":
-                        saved["ledgerTargetSource"] = ref["source"]
+                        saved["ledgerTargetSource"] = ref.get("ledgerTargetSource") or ref["source"]
             # If a broad clip collector attached the known wrong highlight,
             # replace only that exact prior clip with the reviewed event clip.
             prior = ref.get("prior_clip")
@@ -383,12 +390,18 @@ def enrich(row, by_event):
                 continue
         if row.get(field):
             continue
+        if field == "goalieTarget" and receipt.get("target_replay_sha256") and (row.get("clip") != corrected_clip
+                or source_field not in receipt or receipt[source_field] != corrected_clip):
+            continue
         if field == "goalieTarget" and row.get("finishingAction") and receipt.get("finishingAction") not in (None, row["finishingAction"]):
             continue
         if field == "finishingAction" and row.get("goalieTarget") and receipt.get("goalieTarget") not in (None, row["goalieTarget"]):
             continue
         row[field] = receipt[field]
         row[source_field] = receipt.get(source_field) or receipt["source"]
+        if field == "goalieTarget" and receipt.get("target_replay_sha256"):
+            row["ledgerTargetReplaySha256"] = receipt["target_replay_sha256"]
+            row["ledgerTargetReplayWindowSeconds"] = receipt["target_replay_window"]
     if (receipt.get("source_excerpt") and receipt.get("source_excerpt_sha256")
             and row.get("finishingAction") == receipt.get("finishingAction")
             and row.get("ledgerFinishSource") == receipt.get("source")):
