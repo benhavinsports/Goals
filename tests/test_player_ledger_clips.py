@@ -32,7 +32,7 @@ class GoalClipEvidence(unittest.TestCase):
         self.assertEqual(row["edgeArea"], "high_slot")
         self.assertEqual(row["finishingAction"], "wrist")
 
-    def test_between_the_irons_is_an_explicit_five_hole_target(self):
+    def test_between_the_irons_does_not_identify_a_goalie_pocket(self):
         goal = {
             **self.goal,
             "shooterName": "Isaac Howard",
@@ -48,7 +48,8 @@ class GoalClipEvidence(unittest.TestCase):
             url,
             "Isaac Howard sets up in the circle and rips a snap shot in between the irons for a power-play goal.",
         )
-        self.assertEqual(row["goalieTarget"], "five_hole")
+        self.assertNotIn("goalieTarget", row)
+        self.assertEqual(row["finishingAction"], "snap")
         self.assertEqual(row["source"], url)
         self.assertEqual(row["eventId"], 859)
 

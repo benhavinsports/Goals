@@ -14704,6 +14704,93 @@
           ]
         }
       }
+    },
+    {
+      "gameId": "2026020490",
+      "eventId": 618,
+      "shooterId": 8477478,
+      "goalieId": 8482193,
+      "date": "2026-12-08",
+      "period": 2,
+      "timeInPeriod": "07:01",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "9e8673a0385270af04f9947052e7c23c7ea7d09edee1c0e28fcfa3c10165a0e6",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "value": "deflection",
+          "source": "https://www.nhl.com/news/new-york-rangers-carolina-hurricanes-game-recap-december-8-2026",
+          "source_sha256": "ef7394cff7944beace11f1bc9150175dfe974afc3cb6dbfaea1d5db131b5530a",
+          "receipt_kind": "official_exact_event_recap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020449",
+      "eventId": 357,
+      "shooterId": 8481596,
+      "goalieId": 8476945,
+      "date": "2026-12-03",
+      "period": 1,
+      "timeInPeriod": "18:36",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "e3e6d0ed517da4076172f0dff8e08b269fdbb0b0440b8491639ea35163dcb5f2",
+      "fields": {
+        "finishingAction": {
+          "type": "official_recap",
+          "value": "backhand",
+          "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+          "source_sha256": "610a9f25c5a86220247328a613fac6b63bc68ce7d90c63ef612cc8251e5636ee",
+          "receipt_kind": "official_exact_event_recap"
+        },
+        "goalieTarget": {
+          "type": "official_recap",
+          "value": "over_shoulder",
+          "source": "https://www.nhl.com/news/new-jersey-devils-ottawa-senators-game-recap-december-3-2026",
+          "source_sha256": "610a9f25c5a86220247328a613fac6b63bc68ce7d90c63ef612cc8251e5636ee",
+          "receipt_kind": "official_exact_event_recap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020529",
+      "eventId": 374,
+      "shooterId": 8479318,
+      "goalieId": 8478024,
+      "date": "2026-12-13",
+      "period": 1,
+      "timeInPeriod": "19:11",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "4056eaaf5ff2550ff8a00d8105d9b4d2c70600bbafa997dfd44781600c030ed7",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_recap",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/news/anaheim-ducks-toronto-maple-leafs-game-recap-december-13-2026",
+          "source_sha256": "53ec0456349ec3d8c2c857cdb06e743c1d43f64ae7b2e83bfc034adf7edb6bc4",
+          "receipt_kind": "official_exact_event_recap"
+        }
+      }
+    },
+    {
+      "gameId": "2026020176",
+      "eventId": 1169,
+      "shooterId": 8477934,
+      "goalieId": 8476932,
+      "date": "2026-10-24",
+      "period": 3,
+      "timeInPeriod": "16:35",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "201fb68a81760853e572e1f90562101342599a0f1e0989f3dffa00ed46ce4099",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_recap",
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/news/live-updates-oilers-vs-maple-leafs",
+          "source_sha256": "371f3bf30a248446fa503a1c3e217c8a0bddf51de246a3d9c1a2f6a3366eba86",
+          "receipt_kind": "official_exact_event_recap"
+        }
+      }
     }
   ]
 }
