@@ -77,6 +77,26 @@ jobs:
           queue = bundle.get('review_queue') or []
           if not isinstance(queue, list):
               raise SystemExit('Caption review queue is not a list')
+          seen = set()
+          field_gaps = 0
+          for row in queue:
+              key = tuple(str(row.get(k) or '') for k in ('gameId', 'eventId', 'shooterId'))
+              if not all(key) or key in seen:
+                  raise SystemExit(f'Invalid or duplicate exact-goal review row: {key}')
+              seen.add(key)
+              missing = row.get('missing_fields') or []
+              if not missing or any(f not in ('finishingAction', 'goalieTarget', 'edgeArea', 'shooterArchetype') for f in missing):
+                  raise SystemExit(f'Invalid missing-field list for exact-goal review row: {key}')
+              if row.get('emptyNet') is True and 'goalieTarget' in missing:
+                  raise SystemExit(f'Empty-net review incorrectly requests a goalie target: {key}')
+              if len((row.get('review_excerpt') or '').split()) > 20:
+                  raise SystemExit(f'Review excerpt exceeds 20 words: {key}')
+              digest = row.get('description_sha256')
+              if digest is not None and (len(digest) != 64 or any(ch not in '0123456789abcdef' for ch in digest)):
+                  raise SystemExit(f'Invalid caption SHA-256 receipt: {key}')
+              field_gaps += len(missing)
+          if coverage.get('caption_review_queue_records') != len(queue) or coverage.get('caption_review_queue_field_gaps') != field_gaps:
+              raise SystemExit('Caption review queue coverage totals do not match its records')
           public = {
               'season': bundle['season'],
               'observed_at': bundle['observed_at'],
