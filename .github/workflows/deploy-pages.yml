@@ -10,7 +10,7 @@ on:
       - 'data/ledger-dec14-conflict-register.json'
       - 'data/ledger-live-conflict-register-2026-12-15.json'
       - 'scripts/audit_public_ledger.py'
-      - 'scripts/collect_ledger_goal_clips.py scripts/build_ledger_goal_clip_review_queue.py'
+      - 'scripts/collect_ledger_goal_clips.py'
       - 'scripts/build_ledger_goal_clip_review_queue.py'
       - 'tests/test_build_ledger_goal_clip_review_queue.py'
       - 'tests/test_player_ledger_clips.py'
@@ -486,7 +486,7 @@ jobs:
             --live-conflicts data/ledger-live-conflict-register-2026-12-15.json \
             --goal-clips-extra .ledger-clip-review-cache/clip-evidence.json \
             --output site/data/player-ledger.json
-          python -m py_compile nhl_true_blender_engine/master_ledger.py nhl_true_blender_engine/player_ledger.py nhl_true_blender_engine/player_ledger_clips.py nhl_true_blender_engine/player_ledger_context.py nhl_true_blender_engine/player_ledger_conflicts.py scripts/collect_ledger_goal_clips.py
+          python -m py_compile nhl_true_blender_engine/master_ledger.py nhl_true_blender_engine/player_ledger.py nhl_true_blender_engine/player_ledger_clips.py nhl_true_blender_engine/player_ledger_context.py nhl_true_blender_engine/player_ledger_conflicts.py scripts/collect_ledger_goal_clips.py scripts/build_ledger_goal_clip_review_queue.py
           python -m unittest discover -s tests -p test_player_ledger_context.py -v
           python -m unittest discover -s tests -p test_player_ledger_conflicts.py -v
           python -m unittest discover -s tests -p test_player_ledger_edge_status.py -v
