@@ -60,8 +60,8 @@ RECAP_REVIEWED = {
         "source": "https://www.nhl.com/video/chi-van-debrusk-scores-goal-against-drew-commesso-6408749455112",
         "finishingAction": "put_back",
     },
-    # Drake Batherson: the prior PBP highlight was Pinto's separate shootout
-    # winner. This exact regular-season event is Batherson's 18:37 tying goal.
+    # Drake Batherson: both highlights show the 18:37 tying goal. The
+    # prior PBP URL slug names Pinto, so prefer the credited-scorer replay.
     ("2026020076", "1091", "8480208", "8483575"): {
         "date": "2026-10-10", "period": 3, "timeInPeriod": "18:37",
         "officialShotType": "deflected", "emptyNet": False,
@@ -71,7 +71,7 @@ RECAP_REVIEWED = {
         "finishingAction": "deflection",
         "prior_clip": "https://www.nhl.com/video/nsh-ott-pinto-scores-goal-against-matt-murray-6406627326112",
         "clip": "https://www.nhl.com/video/topic/highlights/nsh-ott-batherson-scores-goal-against-matt-murray-6406629011112",
-        "clip_correction_reason": "The prior highlight is Shane Pinto's separate shootout winner. The corrected highlight is Drake Batherson's 18:37 third-period tying goal.",
+        "clip_correction_reason": "The prior URL slug names Shane Pinto, but the clip shows this same 18:37 tying goal. The replacement replay identifies credited scorer Drake Batherson.",
         # Overhead replay, 41.6–42.1s: the puck emerges behind the line
         # on the same outboard side as Murray's extended right pad/blocker.
         # Keep the recap as evidence for the credited deflection only.

@@ -68,7 +68,7 @@ class PlayerLedgerRecapsTest(unittest.TestCase):
         self.assertEqual(got["ledgerFinishSourceExcerptSha256"], excerpt_hash)
         self.assertNotIn("goalieTarget", got)
 
-    def test_batherson_shootout_clip_is_replaced_with_exact_regular_season_goal(self):
+    def test_batherson_misleading_clip_slug_is_replaced_with_credited_scorer_replay(self):
         old_clip = "https://nhl.com/video/nsh-ott-pinto-scores-goal-against-matt-murray-6406627326112"
         correct_clip = "https://www.nhl.com/video/topic/highlights/nsh-ott-batherson-scores-goal-against-matt-murray-6406629011112"
         recap = "https://www.nhl.com/news/nashville-predators-ottawa-senators-game-recap-october-10-2026"
@@ -93,6 +93,7 @@ class PlayerLedgerRecapsTest(unittest.TestCase):
         self.assertEqual(got["ledgerFinishSource"], recap)
         self.assertEqual(got["finishingAction"], "deflection")
         self.assertEqual(got["ledgerRejectedClip"]["source"], old_clip)
+        self.assertIn("shows this same 18:37 tying goal", got["ledgerRejectedClip"]["reason"])
         self.assertEqual(got["ledgerRejectedFinishSource"]["source"], old_clip)
         self.assertEqual(got["ledgerFinishSourceExcerpt"], excerpt)
         self.assertEqual(got["ledgerFinishSourceExcerptSha256"], excerpt_hash)
