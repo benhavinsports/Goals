@@ -218,6 +218,19 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(row["skater_edge_lane_evidence"]["own_credited_goals_in_g0_lane"], 0)
         self.assertEqual(row["decision"], "ELIMINATED")
 
+    def test_g4_known_lane_mismatch_is_not_hidden_by_missing_goalie_route(self):
+        ledger, roster = fixture()
+        # p1 has no action/net-entry goalie concession, but the complete
+        # official skater profile independently proves zero goals in G0's lane.
+        ledger["historicalOfficialPbpEvents"].append(
+            goal("goalie-ag", 4, "right-finisher", "AG", hand="right",
+                 action=None, target=None))
+        ledger["skater_edge_profiles"]["p1"]["areas"]["high_slot"]["goals"] = 0
+        out = run(ledger, roster, DAY)
+        row, = [r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == "p1"]
+        self.assertEqual(row["skater_edge_lane_evidence"]["decision"], "ELIMINATED")
+        self.assertEqual(row["decision"], "ELIMINATED")
+
     def test_g4_missing_skater_edge_lane_profile_stays_pending(self):
         ledger, roster = fixture()
         del ledger["skater_edge_profiles"]["p0"]
