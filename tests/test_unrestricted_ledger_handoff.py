@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 from unrestricted.ledger_handoff import (
     archetype_decision, connect_goal_events, ledgers_by_id, profile_labels, target_archetypes,
-    enrich_official_goal_events, enrich_goal_creation_evidence,
+    published_card_archetype_labels, enrich_official_goal_events, enrich_goal_creation_evidence,
 )
 
 
@@ -40,6 +40,84 @@ class LedgerHandoff(unittest.TestCase):
         joined, = connect_goal_events([official],ledgers_by_id(ledger,{},cutoff))
         self.assertEqual(joined["edgeArea"],"outside_r")
         self.assertEqual(joined["finishingAction"],"wrist")
+
+    def test_public_card_archetype_categories_are_consumed_for_both_sides_of_matchup(self):
+        cutoff = datetime(2026, 12, 16, 12, tzinfo=timezone.utc)
+        source = "https://www.nhl.com/game"
+        official = {"gameId":"2026020225", "eventId":"433", "shooterId":"1", "goalieId":"2"}
+        joined = dict(official)
+        skater = {
+            "player_id":"1", "official_goal_events":[official], "joined_goal_events":[joined],
+            "scorer_archetype_annotations":[{
+                **official, "shooterArchetype":"rebound_finisher",
+                "source":source, "published_at":"2026-12-15T00:00:00Z"
+            }]
+        }
+        goalie = {
+            "player_id":"2", "official_goal_events":[official], "joined_goal_events":[joined],
+            "scorer_annotations_against":[{
+                **official, "shooterArchetype":"rebound_finisher",
+                "source":source, "published_at":"2026-12-15T00:00:00Z"
+            }]
+        }
+        self.assertEqual(
+            published_card_archetype_labels(skater, "skaters", "20262027", cutoff),
+            ["rebound_finisher"],
+        )
+        self.assertEqual(
+            published_card_archetype_labels(goalie, "goalies", "20262027", cutoff),
+            ["rebound_finisher"],
+        )
+
+    def test_public_card_archetype_category_respects_open_field_review(self):
+        cutoff = datetime(2026, 12, 16, 12, tzinfo=timezone.utc)
+        source = "https://www.nhl.com/game"
+        official = {"gameId":"2026020225", "eventId":"433", "shooterId":"1", "goalieId":"2"}
+        card = {
+            "player_id":"1", "official_goal_events":[official],
+            "joined_goal_events":[dict(official, field_reviews=[
+                {"field":"shooterArchetype", "resolved":False}
+            ])],
+            "scorer_archetype_annotations":[{
+                **official, "shooterArchetype":"rebound_finisher",
+                "source":source, "published_at":"2026-12-15T00:00:00Z"
+            }]
+        }
+        self.assertEqual(
+            published_card_archetype_labels(card, "skaters", "20262027", cutoff), []
+        )
+
+    def test_goalie_card_scorer_annotations_against_feed_concession_lookup(self):
+        from unrestricted.ledger_handoff import concession_styles
+        cutoff = datetime(2026, 12, 16, 12, tzinfo=timezone.utc)
+        source = "https://www.nhl.com/game"
+        profile = {
+            "hand_position_concession_events":[{
+                "gameId":"2026020225", "eventId":"433", "goalie_id":"2",
+                "shooter_id":"1", "date":"2026-11-01", "target_lane":"high_slot",
+                "source":source
+            }],
+            "scorer_annotations_against":[{
+                "gameId":"2026020225", "eventId":"433", "shooterId":"1", "goalieId":"2",
+                "shooterArchetype":"rebound_finisher", "source":source,
+                "published_at":"2026-12-15T00:00:00Z"
+            }]
+        }
+        rows = concession_styles(profile, {"as_of":"2026-12-15T00:00:00Z"}, {},
+                                 "2", "high_slot", cutoff)
+        self.assertEqual([row["archetype"] for row in rows], ["rebound_finisher"])
+
+    def test_goalie_wide_weakness_category_is_not_hidden_by_an_exact_lane_category(self):
+        result = archetype_decision(["rebound_finisher"], [
+            {"lane_status":"EXACT", "archetype":"interior_receiver"},
+            {"lane_status":"GOALIE_PROFILE", "archetype":"rebound_finisher"},
+        ])
+        self.assertEqual(result["decision"], "PASS")
+        self.assertEqual(result["matching_tags"], ["rebound_finisher"])
+        self.assertEqual(
+            result["archetype_match_scope"],
+            "EXACT_TARGET_LANE_AND_GOALIE_CONCESSION_PROFILE",
+        )
 
     def test_tags_do_not_require_scorer_goal_in_target_area(self):
         target = [{"archetype":"rebound_finisher"}]
