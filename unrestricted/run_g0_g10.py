@@ -432,7 +432,38 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
         return (p["game_id"], p["player_id"])
 
     matchup_evidence = set()
+    integrated_evidence = set()
     for p, route, conclusion in established:
+        alignment = scorer_goal_zone_alignment(route)
+        # G7 must explain creation of the SAME credited finish whose action,
+        # entry and release geometry actually match the target goalie's.
+        # Otherwise separate G4 and G7 receipts do not prove one situation.
+        creation = route.get("creation_evidence") or {}
+        creation_goals = {tuple(map(str, g)) for g in creation.get("goal_event_ids", [])}
+        integrated_pairs = [
+            pair for pair in alignment["matched_zone_receipts"]
+            if creation.get("status") == "SUPPORTED"
+            and any(tuple(map(str, g)) in creation_goals for g in pair["scorer_events"])
+        ]
+        # A geometry match in a broader catalogue cannot override a known
+        # contradiction on the explicitly sourced G0 area of the same goal.
+        lane = normalize_lane(route.get("g0_lane"))
+        conflicting_zones = {
+            tuple(map(str, goal_id(e))) for e in route.get("scorer_goals", []) + route.get("goalie_goals", [])
+            if lane and e.get("edgeAreaSource") and normalize_lane(e.get("edgeArea"))
+            and normalize_lane(e.get("edgeArea")) != lane
+        }
+        joined_pairs = []
+        for pair in integrated_pairs:
+            scorer = [g for g in pair["scorer_events"]
+                      if tuple(map(str, g)) in creation_goals - conflicting_zones]
+            against = [g for g in pair["concession_events"]
+                       if tuple(map(str, g)) not in conflicting_zones]
+            if scorer and against:
+                joined_pairs.append({**pair, "scorer_events": scorer, "concession_events": against})
+        if joined_pairs and all(route["facts"].get(k) for k in (
+                "shooting_orientation", "deployment", "defense", "puck_creation")):
+            integrated_evidence.add(key(p))
         axes = evidence_axes(route)
         if route["facts"]["shooting_orientation"]:
             axes["current_shooting_orientation"] = True
@@ -454,7 +485,8 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
                "action": route["action"], "net_entry": route["target"],
                "creation": route["creation"], "origin": route["origin"],
                "defensive_breakdown": route.get("breakdown")},
-               goal_zone_alignment=scorer_goal_zone_alignment(route),
+               goal_zone_alignment=alignment,
+               integrated_scoring_alignment=joined_pairs,
                corroboration=axes)
 
     by_id = {key(p): p for p in choices}
@@ -466,15 +498,19 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
         # Keep every individual G8 survivor with its own matchup evidence.
         # Do not eliminate it for failing to replicate another player's route.
         frontier = sorted(members & matchup_evidence)
-        winner = frontier[0] if len(frontier) == 1 else None
+        integrated = sorted(members & integrated_evidence)
+        winner = (integrated[0] if len(integrated) == 1 else frontier[0]
+                  if not integrated and len(frontier) == 1 else None)
         record(9, matchup_game_id=gid, matchup_frontier=[list(pid) for pid in frontier],
+               integrated_alignment_candidates=[list(pid) for pid in integrated],
                matchup_survivor=list(winner) if winner else None,
                matchup_candidates=[list(pid) for pid in sorted(members)])
         if winner:
             matchup_frontier_candidates.append(winner)
         elif frontier:
             record(9, unresolved_matchup_boundary=[list(pid) for pid in frontier],
-                   reason="multiple independently supported scoring situations; no extra tiebreak applied")
+                   reason=("multiple matching, fully linked scoring situations" if integrated else
+                           "partial situations retained; no uniquely linked scoring alignment"))
     selected_by_game = {}
     for pid in matchup_frontier_candidates:
         gid = pid[0]
