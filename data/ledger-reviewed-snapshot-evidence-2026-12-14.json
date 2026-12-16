@@ -34940,9 +34940,42 @@
           "goalie_hand_source": "https://api-web.nhle.com/v1/player/8485545/landing",
           "goalie_hand_sha256": "8ddf334e00f953b1314f70c6638ff07b411e23ec98f7549d4ea3191bcbf97654",
           "observation": "Official goal clip shows VAN #88 converting Rossi’s cross-crease pass at 9:23 remaining in the third. On the close replay, the puck crosses toward the near post on the shooter’s right, left of the goalie facing the play, then moves up inside that side of the net. NHL’s profile confirms Postava catches left. Glove side only; do not infer exact coordinates or shot origin. Auto-caption mislabels the scorer, so identity comes from #88, official play-by-play and clip metadata."
+        },
+        "finishingAction": {
+          "value": "one_timer",
+          "source": "https://www.nhl.com/video/det-van-lekkerimaki-scores-goal-against-michal-postava-6407274599112",
+          "type": "official_clip",
+          "source_sha256": "ef635e67976111f7154e0adeb13cd80024b552c82a1f2220291b59f71f256b79",
+          "observation": "Official slow-motion angle at 34.3–34.7s: Lekkerimäki (#88) shoots Rossi’s cross-crease feed on the first blade contact, without settling the puck. The NHL play-by-play wrist shot label is retained as the official shot type."
+        },
+        "edgeArea": {
+          "value": "crease",
+          "source": "https://www.nhl.com/video/det-van-lekkerimaki-scores-goal-against-michal-postava-6407274599112",
+          "type": "official_clip",
+          "source_sha256": "ef635e67976111f7154e0adeb13cd80024b552c82a1f2220291b59f71f256b79",
+          "observation": "Official slow-motion angle at 34.4–34.6s shows Lekkerimäki’s blade releasing the finish inside the blue paint alongside Postava, not at Rossi’s pass origin."
         }
       }
     },
-{"gameId":"2026020248","eventId":982,"shooterId":8483771,"goalieId":8481519,"date":"2026-11-04","period":3,"timeInPeriod":"11:01","officialShotType":"slap","nhl_play_by_play_sha256":"187bd88d019d68c9a3cd373fa24e46c5970b34f8e56605561b38e2d78dc1d048","fields":{"goalieTarget":{"value":"blocker_side","source":"https://www.nhl.com/video/chi-fla-vilmanis-scores-goal-against-spencer-knight-6407935155112","type":"official_clip","source_sha256":"7ef47da7e8f0bdce723bd3ca0b114dfb9b4cea0916412a5b41b7335d97e53816","observation":"Behind-net replay at 30.25–31.25 s shows the puck entering on left-catching Knight’s stick side. Broad side only."}}}
+    {
+      "gameId": "2026020248",
+      "eventId": 982,
+      "shooterId": 8483771,
+      "goalieId": 8481519,
+      "date": "2026-11-04",
+      "period": 3,
+      "timeInPeriod": "11:01",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "187bd88d019d68c9a3cd373fa24e46c5970b34f8e56605561b38e2d78dc1d048",
+      "fields": {
+        "goalieTarget": {
+          "value": "blocker_side",
+          "source": "https://www.nhl.com/video/chi-fla-vilmanis-scores-goal-against-spencer-knight-6407935155112",
+          "type": "official_clip",
+          "source_sha256": "7ef47da7e8f0bdce723bd3ca0b114dfb9b4cea0916412a5b41b7335d97e53816",
+          "observation": "Behind-net replay at 30.25–31.25 s shows the puck entering on left-catching Knight’s stick side. Broad side only."
+        }
+      }
+    }
   ]
 }
