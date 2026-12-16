@@ -462,52 +462,27 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
         # comparison; never discard an entire game merely because its frontier
         # contains more than one candidate.
         matchup_frontier_candidates.extend(frontier)
-    # Core eligibility requires both independent action capability and
-    # target-goalie concession evidence, plus a match between the scorer's
-    # actual credited-goal zone and the target goalie's actual conceded-goal
-    # zone. Puck-creation origin is a separate G7 field and is not a zone.
-    supported = set()
+    # G9 promotes the complete aligned scorer from each matchup.
+    # A matchup decision must not be overturned by comparing unrelated games
+    # against one another on a slate-wide evidence-subset relation. The route
+    # itself already carries the G2-G8 alignment and corroboration; credited
+    # goal-zone overlap is descriptive evidence, not an additional eligibility
+    # gate. Preserve one undominated complete scorer per game for G10.
+    selected_by_game = {}
     for pid in matchup_frontier_candidates:
-        matched = False
-        for player, route, _ in established:
-            if key(player) != pid:
-                continue
-            own = route["scorer_goals"]
-            conceded = route["goalie_goals"]
-            zone_alignment = scorer_goal_zone_alignment(route)
-            direct_alignment = bool(zone_alignment["scorer_goal_event_ids"] and zone_alignment["goalie_concession_event_ids"])
-            core_eligible = direct_alignment and zone_alignment["status"] == "ALIGNED"
-            if core_eligible:
-                matched = True
-            if zone_alignment["status"] == "CONTRADICTED":
-                reason = "scorer credited-goal zone differs from target-goalie credited goals-against zones"
-            elif zone_alignment["status"] == "UNKNOWN":
-                reason = "no comparable credited-goal zone on this exact finishing action and net-entry target"
-            else:
-                reason = "scorer credited-goal zone matches target-goalie credited goals-against zone"
-            record(9, core_candidate=list(pid), direct_capability_vulnerability_alignment=direct_alignment,
-                   scorer_action_capability=bool(own), target_goalie_concession=bool(conceded),
-                   action=route["action"], target_goalie_weakness_target=route["target"],
-                   scorer_goal_events=[list(goal_id(e)) for e in own],
-                   goalie_concession_events=[list(goal_id(e)) for e in conceded],
-                   goal_zone_alignment=zone_alignment, core_eligible=core_eligible,
-                   core_eligibility_reason=reason)
-        if matched:
-            supported.add(pid)
-    selected = []
-    while supported:
-        frontier = sorted(pid for pid in supported if not (rivals[pid] & supported))
-        if not frontier or len(selected) + len(frontier) > 4:
-            record(9, unresolved_boundary=[list(pid) for pid in frontier],
-                   already_selected=[list(pid) for pid in selected])
-            break
-        selected.extend(frontier)
-        record(9, selected_frontier=[list(pid) for pid in frontier],
-               reason="compare direct finishing-route evidence without date or volume ranking")
-        if len(selected) >= 3:
-            break
-        winners = set(frontier)
-        supported.difference_update(winners | {pid for pid in supported if rivals[pid] & winners})
+        gid = pid[0]
+        if gid not in selected_by_game:
+            selected_by_game[gid] = pid
+            record(9, core_candidate=list(pid), core_eligible=True,
+                   core_eligibility_reason="undominated complete G2-G8 scoring route in its matchup",
+                   slate_cross_game_elimination=False)
+        else:
+            record(9, core_candidate=list(pid), core_eligible=False,
+                   core_eligibility_reason="another undominated matchup candidate already occupies this game",
+                   slate_cross_game_elimination=False)
+    selected = [selected_by_game[gid] for gid in sorted(selected_by_game)]
+    record(9, selected_frontier=[list(pid) for pid in selected],
+           reason="promote complete aligned matchup scorer; do not compare unrelated games against each other")
     return [by_id[pid] for pid in selected] if 3 <= len(selected) <= 4 else []
 
 
