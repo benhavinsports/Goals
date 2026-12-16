@@ -7,6 +7,14 @@
   "survivors": [
     {
       "game_id": "2026020548",
+      "player_id": "8475172",
+      "player": "Nazem Kadri",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020548",
       "player_id": "8480448",
       "player": "Parker Kelly",
       "team": "COL",
@@ -27,7 +35,7 @@
       "player": "Artturi Lehkonen",
       "team": "COL",
       "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020548",
@@ -106,6 +114,14 @@
   "candidate_pool": [
     {
       "game_id": "2026020548",
+      "player_id": "8475172",
+      "player": "Nazem Kadri",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020548",
       "player_id": "8480448",
       "player": "Parker Kelly",
       "team": "COL",
@@ -126,7 +142,7 @@
       "player": "Artturi Lehkonen",
       "team": "COL",
       "opponent": "NYI",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020548",
@@ -201,12 +217,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 12,
-  "publishedAt": "2026-12-16T11:46:51.523257+00:00",
-  "as_of": "2026-12-16T11:46:21Z",
-  "run_id": "2026-12-16.projected.f1a72e3df1995b7038c82d4d",
-  "source_commit": "50d6393b109d599ae9b2cebd7365f231b111a198",
-  "source_workflow_run_id": "49788956982",
+  "evaluated_players": 13,
+  "publishedAt": "2026-12-16T12:02:13.846414+00:00",
+  "as_of": "2026-12-16T12:01:37Z",
+  "run_id": "2026-12-16.projected.ce1e1be1e0313cdf24980123",
+  "source_commit": "f7ec1534af5c5f8d2f299d3b07d02b244371b498",
+  "source_workflow_run_id": "49791575929",
   "trigger_event": "push",
   "games_covered": 4,
   "games_scheduled": 4,
