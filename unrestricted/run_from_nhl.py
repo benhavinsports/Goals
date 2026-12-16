@@ -531,12 +531,18 @@ def published_player_card_inputs(document, as_of, slate_day):
     This is a source adapter only: retain documented receipts, never infer a
     gate decision or a missing field. The separate dated seed is not a live input.
     """
+    try:
+        from .ledger_handoff import published_card_archetype_labels
+    except ImportError:
+        from ledger_handoff import published_card_archetype_labels
     stamp = document["as_of"]
+    season = (document.get("official_season_coverage") or {}).get("season")
     if instant(stamp) > instant(as_of) or document["date"] > slate_day:
         raise ValueError("Published player Ledger is dated after the requested input window")
     permanent = {
         "version": "published-complete-player-ledger",
         "as_of": stamp, "coverage": document.get("coverage", {}),
+        "official_season": season,
         "goalies": {}, "skaters": {},
         "verified_goal_event_ledger": [], "scorer_archetype_annotations": [],
     }
@@ -550,6 +556,17 @@ def published_player_card_inputs(document, as_of, slate_day):
             profile = dict(card.get("permanent") or {})
             profile.update({key: card[key] for key in ("player_id", "name", "position")
                             if card.get(key) is not None})
+            # Read the same documented archetype category displayed on each
+            # public Ledger card. The helper validates the exact official goal,
+            # annotation identity, season, source receipt and open field reviews.
+            card_labels = published_card_archetype_labels(card, group, season, as_of)
+            if group == "skaters":
+                profile["documented_archetype_labels"] = sorted({
+                    *(profile.get("documented_archetype_labels") or []), *card_labels
+                })
+                profile["scorer_archetype_annotations"] = list(card.get("scorer_archetype_annotations") or [])
+            else:
+                profile["scorer_annotations_against"] = list(card.get("scorer_annotations_against") or [])
             scout = dict(card.get("scouting") or {})
             scout["name"] = card.get("name")
             scout["position"] = card.get("position")
@@ -575,7 +592,11 @@ def published_player_card_inputs(document, as_of, slate_day):
                 if all(key):
                     all_events[encoded] = event
             scout[event_field] = list(rows.values())
-            for row in card.get("scorer_archetype_annotations") or []:
+            annotation_rows = (
+                card.get("scorer_archetype_annotations") if group == "skaters"
+                else card.get("scorer_annotations_against")
+            ) or []
+            for row in annotation_rows:
                 if row.get("source") and row.get("published_at") and instant(row["published_at"]) <= instant(as_of):
                     all_annotations[json.dumps(row, sort_keys=True)] = row
             if group == "skaters":
