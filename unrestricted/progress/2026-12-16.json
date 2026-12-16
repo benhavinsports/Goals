@@ -6,6 +6,22 @@
   "core": [],
   "survivors": [
     {
+      "game_id": "2026020547",
+      "player_id": "8481789",
+      "player": "Tye Kartye",
+      "team": "NYR",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020547",
+      "player_id": "8484136",
+      "player": "Max Sasson",
+      "team": "NYR",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020548",
       "player_id": "8475172",
       "player": "Nazem Kadri",
@@ -78,6 +94,38 @@
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
+      "game_id": "2026020549",
+      "player_id": "8482055",
+      "player": "Drew O'Connor",
+      "team": "VAN",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020549",
+      "player_id": "8483499",
+      "player": "Liam Ohgren",
+      "team": "VAN",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020549",
+      "player_id": "8482079",
+      "player": "Marco Rossi",
+      "team": "VAN",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020549",
+      "player_id": "8479425",
+      "player": "Filip Hronek",
+      "team": "VAN",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020550",
       "player_id": "8484801",
       "player": "Macklin Celebrini",
@@ -105,6 +153,14 @@
       "game_id": "2026020550",
       "player_id": "8475726",
       "player": "Tyler Toffoli",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8477505",
+      "player": "Alexander Wennberg",
       "team": "SJS",
       "opponent": "VGK",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -113,6 +169,22 @@
   "pregame": true,
   "candidate_pool": [
     {
+      "game_id": "2026020547",
+      "player_id": "8481789",
+      "player": "Tye Kartye",
+      "team": "NYR",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020547",
+      "player_id": "8484136",
+      "player": "Max Sasson",
+      "team": "NYR",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020548",
       "player_id": "8475172",
       "player": "Nazem Kadri",
@@ -185,6 +257,38 @@
       "status": "G9 SUPPORTED"
     },
     {
+      "game_id": "2026020549",
+      "player_id": "8482055",
+      "player": "Drew O'Connor",
+      "team": "VAN",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020549",
+      "player_id": "8483499",
+      "player": "Liam Ohgren",
+      "team": "VAN",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020549",
+      "player_id": "8482079",
+      "player": "Marco Rossi",
+      "team": "VAN",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020549",
+      "player_id": "8479425",
+      "player": "Filip Hronek",
+      "team": "VAN",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020550",
       "player_id": "8484801",
       "player": "Macklin Celebrini",
@@ -215,14 +319,22 @@
       "team": "SJS",
       "opponent": "VGK",
       "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8477505",
+      "player": "Alexander Wennberg",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 13,
-  "publishedAt": "2026-12-16T12:18:31.851658+00:00",
-  "as_of": "2026-12-16T12:18:04Z",
-  "run_id": "2026-12-16.projected.d42472ec01ed12c7e612c08f",
-  "source_commit": "c79d3e9a09b4159f2713b9081ab5e24e89d024fd",
-  "source_workflow_run_id": "49794605624",
+  "evaluated_players": 20,
+  "publishedAt": "2026-12-16T12:58:01.356124+00:00",
+  "as_of": "2026-12-16T12:56:55Z",
+  "run_id": "2026-12-16.projected.e76f8a47741223175a1147f2",
+  "source_commit": "54878707f5519016c6add2a02b019b045d12876b",
+  "source_workflow_run_id": "49801663944",
   "trigger_event": "push",
   "games_covered": 4,
   "games_scheduled": 4,
