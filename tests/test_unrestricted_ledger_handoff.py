@@ -9,6 +9,38 @@ from unrestricted.ledger_handoff import (
 
 
 class LedgerHandoff(unittest.TestCase):
+
+    def test_complementary_concession_copies_join_exact_identity(self):
+        from unrestricted.ledger_handoff import concession_styles
+        as_of = datetime(2026, 12, 16, 12, tzinfo=timezone.utc)
+        identity = {"gameId":"2026020225", "eventId":"433", "shooterId":"1",
+                    "goalieId":"2", "date":"2026-11-01",
+                    "source":"https://www.nhl.com/game", "published_at":"2026-12-15"}
+        lane = dict(identity, edgeArea="outside_r", edgeAreaSource=identity["source"])
+        style = dict(identity, shooterArchetype="rebound_finisher",
+                     shooterArchetypeSource=identity["source"])
+        other = dict(style, shooterId="9", shooterArchetype="interior_receiver")
+        ledger = {"as_of":"2026-12-15", "skaters":{"1":{"name":"Test"}},
+                  "verified_goal_event_ledger":[lane,style,other]}
+        rows = concession_styles({},ledger,{},"2","outside_r",as_of)
+        self.assertEqual({r["archetype"] for r in rows},{"rebound_finisher"})
+
+    def test_permanent_card_concession_reaches_lookup_and_official_join(self):
+        from unrestricted.ledger_handoff import concession_styles
+        cutoff = datetime(2026,12,16,12,tzinfo=timezone.utc)
+        source = "https://www.nhl.com/game"
+        row = {"game_id":"2026020225","event_id":"433","shooter_id":"1",
+               "goalie_id":"2","date":"2026-11-01","source":source,
+               "target_lane":"outside_r","finishing_action":"wrist"}
+        ledger = {"as_of":"2026-12-15","skaters":{"1":{
+            "documented_archetype_labels":["rebound_finisher"],"goal_events":[row]}}}
+        receipts = concession_styles({},ledger,{},"2","outside_r",cutoff)
+        self.assertEqual({r["archetype"] for r in receipts},{"rebound_finisher"})
+        official = {"gameId":"2026020225","eventId":"433","shooterId":"1","goalieId":"2"}
+        joined, = connect_goal_events([official],ledgers_by_id(ledger,{},cutoff))
+        self.assertEqual(joined["edgeArea"],"outside_r")
+        self.assertEqual(joined["finishingAction"],"wrist")
+
     def test_tags_do_not_require_scorer_goal_in_target_area(self):
         target = [{"archetype":"rebound_finisher"}]
         for known in (["rebound_finisher"], ["other", "rebound_finisher"]):
