@@ -34942,6 +34942,7 @@
           "observation": "Official goal clip shows VAN #88 converting Rossi’s cross-crease pass at 9:23 remaining in the third. On the close replay, the puck crosses toward the near post on the shooter’s right, left of the goalie facing the play, then moves up inside that side of the net. NHL’s profile confirms Postava catches left. Glove side only; do not infer exact coordinates or shot origin. Auto-caption mislabels the scorer, so identity comes from #88, official play-by-play and clip metadata."
         }
       }
-    }
+    },
+{"gameId":"2026020248","eventId":982,"shooterId":8483771,"goalieId":8481519,"date":"2026-11-04","period":3,"timeInPeriod":"11:01","officialShotType":"slap","nhl_play_by_play_sha256":"187bd88d019d68c9a3cd373fa24e46c5970b34f8e56605561b38e2d78dc1d048","fields":{"goalieTarget":{"value":"blocker_side","source":"https://www.nhl.com/video/chi-fla-vilmanis-scores-goal-against-spencer-knight-6407935155112","type":"official_clip","source_sha256":"7ef47da7e8f0bdce723bd3ca0b114dfb9b4cea0916412a5b41b7335d97e53816","observation":"Behind-net replay at 30.25–31.25 s shows the puck entering on left-catching Knight’s stick side. Broad side only."}}}
   ]
 }
