@@ -491,7 +491,7 @@ def published_card_archetype_evidence(card, kind, season, as_of):
                 return
             published_at = (receipt.get("published_at") or receipt.get("observed_at")
                             or event.get("published_at") or event.get("observed_at")
-                            or as_of.isoformat())
+                            or (as_of.isoformat() if hasattr(as_of, "isoformat") else str(as_of)))
             row = {
                 "gameId": key[0], "eventId": key[1],
                 "shooterId": str(event.get("shooterId")),
