@@ -1,6 +1,6 @@
 from copy import deepcopy
 import unittest
-from unrestricted.run_from_nhl import (build_ledger, choose_projected_goalie, collect_handedness, derive_projected_route_inputs, evidence_from_source_snapshot, instant, restrict_to_future_games)
+from unrestricted.run_from_nhl import (build_ledger, choose_projected_goalie, collect_handedness, derive_projected_route_inputs, evidence_from_source_snapshot, instant, published_player_card_inputs, restrict_to_future_games)
 from unrestricted.unrestricted_blender import current_routes
 
 DATE = "2026-12-03"
@@ -282,6 +282,60 @@ class JoinTest(unittest.TestCase):
             build_ledger(CAP, EV, "confirmed")
         with self.assertRaises(ValueError):
             build_ledger(CAP, {**EV, "games": [{**GAME, "home_team": "OTT"}]}, "projected")
+
+
+class PublishedLedgerAdapterTest(unittest.TestCase):
+    def test_goalie_weakness_category_flows_directly_from_public_card_into_g2(self):
+        from unrestricted.ledger_handoff import archetype_decision, concession_styles
+        as_of_text = "2026-12-16T12:00:00Z"
+        as_of = instant(as_of_text)
+        source = "https://www.nhl.com/gamecenter/2026020225"
+        official = {
+            "gameId":"2026020225", "eventId":"433", "shooterId":"1", "goalieId":"2",
+            "date":"2026-11-01", "source":"https://api-web.nhle.com/v1/gamecenter/2026020225/play-by-play"
+        }
+        joined = dict(official)
+        annotation = {
+            **official, "shooterArchetype":"rebound_finisher",
+            "source":source, "published_at":"2026-12-15T00:00:00Z"
+        }
+        document = {
+            "as_of":"2026-12-15T18:00:00Z", "date":"2026-12-15",
+            "official_season_coverage":{"season":"20262027"}, "coverage":{},
+            "goalies":{"2":{
+                "player_id":"2", "name":"Target Goalie", "position":"G",
+                "official_goal_events":[official], "joined_goal_events":[joined],
+                "scorer_annotations_against":[annotation]
+            }},
+            "skaters":{"1":{
+                "player_id":"1", "name":"NYR Rebound Finisher", "position":"C",
+                "official_goal_events":[official], "joined_goal_events":[joined],
+                "scorer_archetype_annotations":[annotation]
+            }}
+        }
+        permanent, saved = published_player_card_inputs(
+            document, as_of_text, "2026-12-16"
+        )
+        goalie = permanent["goalies"]["2"]
+        skater = permanent["skaters"]["1"]
+        self.assertEqual(
+            goalie["documented_concession_archetype_labels"], ["rebound_finisher"]
+        )
+        self.assertEqual(
+            skater["documented_archetype_labels"], ["rebound_finisher"]
+        )
+        self.assertTrue(goalie["documented_concession_archetype_evidence"])
+        # No reconstructed hand-position concession rows are supplied here:
+        # the category already displayed on the public goalie card is enough.
+        receipts = concession_styles(
+            goalie, permanent, saved, "2", "high_slot", as_of
+        )
+        self.assertIn("rebound_finisher", {row["archetype"] for row in receipts})
+        decision = archetype_decision(
+            skater["documented_archetype_labels"], receipts
+        )
+        self.assertEqual(decision["decision"], "PASS")
+        self.assertEqual(decision["matching_tags"], ["rebound_finisher"])
 
 
 class LiveSlateFreezeTest(unittest.TestCase):

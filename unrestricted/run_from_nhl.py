@@ -532,9 +532,11 @@ def published_player_card_inputs(document, as_of, slate_day):
     gate decision or a missing field. The separate dated seed is not a live input.
     """
     try:
-        from .ledger_handoff import published_card_archetype_labels
+        from .ledger_handoff import (
+            published_card_archetype_evidence,
+        )
     except ImportError:
-        from ledger_handoff import published_card_archetype_labels
+        from ledger_handoff import published_card_archetype_evidence
     stamp = document["as_of"]
     season = (document.get("official_season_coverage") or {}).get("season")
     if instant(stamp) > instant(as_of) or document["date"] > slate_day:
@@ -559,13 +561,20 @@ def published_player_card_inputs(document, as_of, slate_day):
             # Read the same documented archetype category displayed on each
             # public Ledger card. The helper validates the exact official goal,
             # annotation identity, season, source receipt and open field reviews.
-            card_labels = published_card_archetype_labels(card, group, season, as_of)
+            card_evidence = published_card_archetype_evidence(card, group, season, as_of)
+            card_labels = sorted({row["shooterArchetype"] for row in card_evidence})
             if group == "skaters":
                 profile["documented_archetype_labels"] = sorted({
                     *(profile.get("documented_archetype_labels") or []), *card_labels
                 })
                 profile["scorer_archetype_annotations"] = list(card.get("scorer_archetype_annotations") or [])
             else:
+                # The goalie card's "Documented scorer archetypes conceded to"
+                # category is a first-class Master Ledger weakness. Preserve
+                # both its labels and the official-event source receipts for
+                # G0/G2; do not throw away the category after calculating it.
+                profile["documented_concession_archetype_labels"] = card_labels
+                profile["documented_concession_archetype_evidence"] = card_evidence
                 profile["scorer_annotations_against"] = list(card.get("scorer_annotations_against") or [])
             scout = dict(card.get("scouting") or {})
             scout["name"] = card.get("name")

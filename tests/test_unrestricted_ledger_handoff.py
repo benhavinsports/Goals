@@ -4,11 +4,18 @@ from pathlib import Path
 import unittest
 from unrestricted.ledger_handoff import (
     archetype_decision, connect_goal_events, ledgers_by_id, profile_labels, target_archetypes,
-    published_card_archetype_labels, enrich_official_goal_events, enrich_goal_creation_evidence,
+    current, published_card_archetype_labels, enrich_official_goal_events, enrich_goal_creation_evidence,
 )
 
 
 class LedgerHandoff(unittest.TestCase):
+
+    def test_freshness_cutoff_accepts_iso_string_and_aware_datetime(self):
+        row = {"published_at":"2026-12-15T18:00:00Z"}
+        self.assertTrue(current(row, "2026-12-16T12:00:00Z"))
+        self.assertTrue(current(row, datetime(2026, 12, 16, 12, tzinfo=timezone.utc)))
+        self.assertFalse(current(row, "2026-12-15T17:00:00Z"))
+        self.assertFalse(current(row, datetime(2026, 12, 15, 17, tzinfo=timezone.utc)))
 
     def test_complementary_concession_copies_join_exact_identity(self):
         from unrestricted.ledger_handoff import concession_styles
