@@ -50,7 +50,11 @@ jobs:
           for attempt in 1 2 3 4; do
             if curl --fail --silent --show-error --location --max-time 60 --retry 1 \
               https://benhavinsports.github.io/Goals/data/player-ledger.json \
-              --output .ledger-clip-review-cache/source-player-ledger.json; then
+              --output .ledger-clip-review-cache/source-player-ledger.json && \
+              curl --fail --silent --show-error --location --max-time 40 --retry 1 \
+              https://benhavinsports.github.io/Goals/data/ledger-coverage.json \
+              --output .ledger-clip-review-cache/source-ledger-coverage.json && \
+              python -c 'import hashlib,json,pathlib; p=pathlib.Path(".ledger-clip-review-cache"); d=json.loads((p/"source-ledger-coverage.json").read_bytes()); assert d["input"]["sha256"]==hashlib.sha256((p/"source-player-ledger.json").read_bytes()).hexdigest(); assert d["technical_integrity"]=="pass" and not d["failures"]'; then
               break
             fi
             if [ "$attempt" -eq 4 ]; then
@@ -358,7 +362,11 @@ jobs:
           def api(endpoint):
               return subprocess.check_output(['gh','api',endpoint])
           context_cache=Path('.ledger-player-context-cache/ledger-player-context.json')
-          previous_contexts=[]
+          baseline=json.loads(Path(".ledger-clip-review-cache/source-player-ledger.json").read_text())
+          inventory=baseline.get("source_inventory") or {}
+          previous_contexts=[{"as_of":inventory.get("dated_player_context_as_of"),
+                              "source_artifact_count":inventory.get("dated_player_context_source_artifacts",0),
+                              "goalies":baseline["goalies"],"skaters":baseline["skaters"]}]
           if context_cache.exists():
               previous_contexts.append(json.loads(context_cache.read_text()))
           cached_count=max((int(x.get('source_snapshot_count') or 0) for x in previous_contexts),default=0)
@@ -481,7 +489,8 @@ jobs:
           python -m nhl_true_blender_engine.player_ledger \
             --moneypuck-event-shots "$RUNNER_TEMP/ledger-moneypuck-shots.zip" \
             --publish-moneypuck-scouting \
-            --permanent data/permanent-player-profiles-g0-g3.json \
+            --prior-ledger .ledger-clip-review-cache/source-player-ledger.json \
+            --prior-coverage .ledger-clip-review-cache/source-ledger-coverage.json \
             --master site/data/master-ledger.json \
             --scouting site/data/scouting-ledger.json \
             --annotations data/scorer-archetype-annotations-2026-12-13.json \
@@ -493,6 +502,7 @@ jobs:
             --output site/data/player-ledger.json
           python -m py_compile nhl_true_blender_engine/master_ledger.py nhl_true_blender_engine/player_ledger.py nhl_true_blender_engine/player_ledger_clips.py nhl_true_blender_engine/player_ledger_context.py nhl_true_blender_engine/player_ledger_conflicts.py scripts/collect_ledger_goal_clips.py scripts/build_ledger_goal_clip_review_queue.py
           python -m unittest discover -s tests -p test_ledger_moneypuck_events.py -v
+          python -m unittest discover -s tests -p test_player_ledger_cumulative.py -v
           python -m unittest discover -s tests -p test_player_ledger_context.py -v
           python -m unittest discover -s tests -p test_player_ledger_conflicts.py -v
           python -m unittest discover -s tests -p test_player_ledger_edge_status.py -v

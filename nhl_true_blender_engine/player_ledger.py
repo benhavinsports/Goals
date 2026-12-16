@@ -9,6 +9,7 @@ from .player_ledger_recaps import collect as collect_recaps, enrich as enrich_re
 from .player_ledger_snapshot_review import enrich as enrich_snapshot_review, load as load_snapshot_review
 from .player_ledger_conflicts import attach as attach_field_reviews, index as index_field_reviews
 import argparse
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -165,7 +166,62 @@ def attach_matching_mirror_receipt(groups, official_by_key):
                         dst[source_field] = receipt
 
 
-def build(permanent, master, scouting, annotations, official=None, context=None, conflicts=None):
+def prior_ledger_inputs(prior, scouting):
+    """Read historical evidence from the last consolidated Ledger, not a seed file."""
+    if prior.get("schema_version") != 1 or not all(prior.get(g) for g in ("goalies", "skaters")):
+        raise ValueError("Missing complete prior player Ledger")
+    permanent = {"version": "consolidated-ledger-baseline",
+                 "as_of": prior["as_of"], "coverage": prior.get("coverage", {}),
+                 "goalies": {}, "skaters": {}}
+    # The latest scouting observations take priority over the same prior event.
+    # Keep older receipts where the new collector omitted them.
+    for group, event_field in (("goalies", "concessions"), ("skaters", "goals")):
+        fresh = scouting.setdefault(group, {})
+        for pid, card in prior[group].items():
+            if str(card.get("player_id")) != pid:
+                raise ValueError(f"Invalid prior Ledger card identity: {group}/{pid}")
+            permanent[group][pid] = dict(card.get("permanent") or {})
+            old = card.get("scouting") or {}
+            new = fresh.get(pid) or {}
+            merged = dict(old)
+            merged.update({k: v for k, v in new.items() if v not in (None, "", [], {})})
+            events = {}
+            for row in [*(old.get(event_field) or []), *(new.get(event_field) or [])]:
+                key = tuple(str(row.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId"))
+                if all(key[:3]):
+                    events[key] = row
+            merged[event_field] = list(events.values())
+            if group == "skaters":
+                receipts = {}
+                for row in [*(old.get("hands") or []), *(new.get("hands") or [])]:
+                    receipts[json.dumps(row, sort_keys=True)] = row
+                merged["hands"] = list(receipts.values())
+            fresh[pid] = merged
+    return permanent, scouting
+
+
+def verify_prior_retention(prior, result):
+    """Refuse to publish a refresh that silently drops retained cards or goals."""
+    for group in ("goalies", "skaters"):
+        missing = set(prior[group]) - set(result[group])
+        if missing:
+            raise ValueError(f"Prior {group} missing from refresh: {sorted(missing)}")
+        for pid, card in prior[group].items():
+            if card.get("permanent") != result[group][pid].get("permanent"):
+                raise ValueError(f"Historical profile changed during refresh: {group}/{pid}")
+    for field in ("official_goal_events", "joined_goal_events"):
+        before = {ledger_event_key(e) for card in prior["skaters"].values()
+                  for e in card.get(field, []) if all(ledger_event_key(e))}
+        after = {ledger_event_key(e) for card in result["skaters"].values()
+                 for e in card.get(field, []) if all(ledger_event_key(e))}
+        if before - after:
+            raise ValueError(f"Previously retained credited events missing from {field}: {len(before - after)}")
+    return {"prior_as_of": prior["as_of"], "retained_goalies": len(prior["goalies"]),
+            "retained_skaters": len(prior["skaters"]), "status": "pass"}
+
+
+def build(permanent, master, scouting, annotations, official=None, context=None, conflicts=None, prior=None):
+    prior = prior or {}
     official = official or {}
     context = context or {}
     conflict_index, conflict_summary = index_field_reviews(conflicts or {})
@@ -239,6 +295,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
         cards = {}
         for pid in ids:
             base = permanent_rows.get(pid, {})
+            previous = prior.get(kind, {}).get(pid, {})
             money = master_rows.get(pid, {})
             scout = scouting_rows.get(pid, {})
             dated_context = context_rows.get(pid, {}) or {}
@@ -250,13 +307,13 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
             goalie_start_observations = dated_context.get("goalie_start_observations", []) or []
             teams = money.get("teams") or ([base.get("team")] if base.get("team") else [])
             identity = identities.get(pid, {})
-            recovery = identity_receipts.get(pid) or {}
+            recovery = identity_receipts.get(pid) or previous.get("profile_identity_evidence") or {}
             if recovery and (recovery["positionCode"] == "G") != (kind == "goalies"):
                 recovery = {}
             official_name = name(identity)
             official_rows = [attach_field_reviews(enrich_recap(dict(row), official.get("recap_annotations", {})), conflict_index)
                              for row in official.get(kind, {}).get(pid, [])]
-            position = base.get("position") or money.get("position") or scout.get("position") or identity.get("positionCode") or recovery.get("positionCode") or ("G" if kind == "goalies" else None)
+            position = base.get("position") or money.get("position") or scout.get("position") or identity.get("positionCode") or recovery.get("positionCode") or previous.get("position") or ("G" if kind == "goalies" else None)
             display_name = base.get("name") or money.get("name") or scout.get("name") or official_name or official_names.get(pid) or KNOWN_NHL_NAMES.get(pid) or archived_display_name(recovery)
             name_source = "permanent_profile" if base.get("name") else ("moneypuck" if money.get("name") else ("scouting" if scout.get("name") else ("nhl_official_api" if official_name or official_names.get(pid) else ("verified_nhl_directory" if pid in KNOWN_NHL_NAMES else (recovery["source"] if archived_display_name(recovery) else "unresolved")))))
             # Correct explicitly audited character loss on the public display
@@ -268,8 +325,14 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
                     and archived_name.encode("ascii", "ignore").decode() == compared_name
                     and (recovery["positionCode"] == "G") == (kind == "goalies")):
                 display_name, name_source = archived_name, recovery["source"]
+            if not display_name and previous.get("name_source") not in (None, "unresolved"):
+                display_name, name_source = previous.get("name"), previous.get("name_source")
             event_index = {}
-            for event in official_rows + scout.get("goals" if kind == "skaters" else "concessions", []) + (by_shooter if kind == "skaters" else by_goalie).get(pid, []):
+            # Carry forward only prior goal receipts that still match official credit.
+            previous_events = [e for e in previous.get("joined_goal_events", [])
+                               if official_by_key.get(ledger_event_key(e))
+                               and matches_official_identity(e, official_by_key[ledger_event_key(e)])]
+            for event in previous_events + official_rows + scout.get("goals" if kind == "skaters" else "concessions", []) + (by_shooter if kind == "skaters" else by_goalie).get(pid, []):
                 key = ledger_event_key(event)
                 credited = official_by_key.get(key)
                 role_field = "shooterId" if kind == "skaters" else "goalieId"
@@ -302,6 +365,10 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
             hand_receipt = hands.get(pid)
             if not hand_receipt and recovery.get("shootsCatches") in ("L", "R"):
                 hand_receipt = (recovery["shootsCatches"], recovery["source"])
+            if not hand_receipt and (previous.get("official_handedness") or {}).get("source"):
+                old_hand = previous["official_handedness"]
+                if old_hand.get("hand") in ("L", "R"):
+                    hand_receipt = (old_hand["hand"], old_hand["source"])
             coverage = {
                 "identity": bool(display_name),
                 "position": bool(position),
@@ -430,7 +497,8 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--permanent", default="data/permanent-player-profiles-g0-g3.json")
+    parser.add_argument("--prior-ledger", required=True, type=Path)
+    parser.add_argument("--prior-coverage", required=True, type=Path)
     parser.add_argument("--master", default="site/data/master-ledger.json")
     parser.add_argument("--scouting", default="site/data/scouting-ledger.json")
     parser.add_argument("--annotations", default="data/scorer-archetype-annotations-2026-12-13.json")
@@ -445,6 +513,13 @@ def main():
     parser.add_argument("--publish-moneypuck-scouting", action="store_true")
     parser.add_argument("--output", default="site/data/player-ledger.json")
     args = parser.parse_args()
+    prior_raw = args.prior_ledger.read_bytes()
+    prior_hash = hashlib.sha256(prior_raw).hexdigest()
+    prior = json.loads(prior_raw)
+    prior_audit = read_json(args.prior_coverage)
+    if (prior_audit.get("input", {}).get("sha256") != prior_hash
+            or prior_audit.get("technical_integrity") != "pass" or prior_audit.get("failures")):
+        raise ValueError("Prior published Ledger does not match its passing audit receipt")
     master = read_json(args.master)
     official = collect(f'{master["season"]}{int(master["season"]) + 1}')
     if official["coverage"]["season"] == "20262027":
@@ -467,15 +542,16 @@ def main():
         for path in (args.conflicts, args.live_conflicts)
     ]
     conflicts = {"registers": [register for register in conflict_registers if register and register.get("results")]}
-    scouting = read_json(args.scouting)
+    permanent, scouting = prior_ledger_inputs(prior, read_json(args.scouting))
     result = build(
-        read_json(args.permanent),
+        permanent,
         master,
         scouting,
         read_json(args.annotations, required=False),
         official,
         read_json(args.context, required=False),
         conflicts,
+        prior=prior,
     )
     if args.moneypuck_event_shots:
         attach_moneypuck_goals(result, Path(args.moneypuck_event_shots).read_bytes(), int(master["season"]))
@@ -486,6 +562,10 @@ def main():
             raise ValueError("Scouting evidence exceeds the existing consumer size limit")
         Path(args.scouting).write_text(encoded, encoding="utf-8")
         print("MoneyPuck archetype events available to existing scouting lookup:", count)
+    result["source_inventory"]["prior_published_ledger"] = {
+        "source": "https://benhavinsports.github.io/Goals/data/player-ledger.json",
+        "sha256": prior_hash, **verify_prior_retention(prior, result),
+    }
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n", encoding="utf-8")
