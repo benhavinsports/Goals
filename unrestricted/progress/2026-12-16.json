@@ -11,7 +11,7 @@
       "player": "Nazem Kadri",
       "team": "COL",
       "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020548",
@@ -19,7 +19,7 @@
       "player": "Parker Kelly",
       "team": "COL",
       "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020548",
@@ -27,7 +27,7 @@
       "player": "Gabriel Landeskog",
       "team": "COL",
       "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020548",
@@ -59,7 +59,7 @@
       "player": "Jaden Schwartz",
       "team": "COL",
       "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020548",
@@ -67,7 +67,7 @@
       "player": "Fedor Svechkov",
       "team": "COL",
       "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020549",
@@ -99,7 +99,7 @@
       "player": "Will Smith",
       "team": "SJS",
       "opponent": "VGK",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020550",
@@ -118,7 +118,7 @@
       "player": "Nazem Kadri",
       "team": "COL",
       "opponent": "NYI",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020548",
@@ -126,7 +126,7 @@
       "player": "Parker Kelly",
       "team": "COL",
       "opponent": "NYI",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020548",
@@ -134,7 +134,7 @@
       "player": "Gabriel Landeskog",
       "team": "COL",
       "opponent": "NYI",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020548",
@@ -166,7 +166,7 @@
       "player": "Jaden Schwartz",
       "team": "COL",
       "opponent": "NYI",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020548",
@@ -174,7 +174,7 @@
       "player": "Fedor Svechkov",
       "team": "COL",
       "opponent": "NYI",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020549",
@@ -206,7 +206,7 @@
       "player": "Will Smith",
       "team": "SJS",
       "opponent": "VGK",
-      "status": "DEFEATED IN G9"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020550",
@@ -218,11 +218,11 @@
     }
   ],
   "evaluated_players": 13,
-  "publishedAt": "2026-12-16T12:02:13.846414+00:00",
-  "as_of": "2026-12-16T12:01:37Z",
-  "run_id": "2026-12-16.projected.ce1e1be1e0313cdf24980123",
-  "source_commit": "f7ec1534af5c5f8d2f299d3b07d02b244371b498",
-  "source_workflow_run_id": "49791575929",
+  "publishedAt": "2026-12-16T12:06:38.395103+00:00",
+  "as_of": "2026-12-16T12:06:02Z",
+  "run_id": "2026-12-16.projected.bcdb742e78580bd945e4f753",
+  "source_commit": "e572cbc4b5aca42edaf3088975cc1fe41c765a9a",
+  "source_workflow_run_id": "49792356212",
   "trigger_event": "push",
   "games_covered": 4,
   "games_scheduled": 4,
