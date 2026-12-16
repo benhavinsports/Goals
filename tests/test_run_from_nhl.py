@@ -287,7 +287,8 @@ class JoinTest(unittest.TestCase):
 class PublishedLedgerAdapterTest(unittest.TestCase):
     def test_goalie_weakness_category_flows_directly_from_public_card_into_g2(self):
         from unrestricted.ledger_handoff import archetype_decision, concession_styles
-        as_of = instant("2026-12-16T12:00:00Z")
+        as_of_text = "2026-12-16T12:00:00Z"
+        as_of = instant(as_of_text)
         source = "https://www.nhl.com/gamecenter/2026020225"
         official = {
             "gameId":"2026020225", "eventId":"433", "shooterId":"1", "goalieId":"2",
@@ -313,7 +314,7 @@ class PublishedLedgerAdapterTest(unittest.TestCase):
             }}
         }
         permanent, saved = published_player_card_inputs(
-            document, as_of, "2026-12-16"
+            document, as_of_text, "2026-12-16"
         )
         goalie = permanent["goalies"]["2"]
         skater = permanent["skaters"]["1"]
