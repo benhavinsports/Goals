@@ -440,7 +440,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
     for winner in rivals:
         for challenger in rivals:
             a, b = profiles[winner], profiles[challenger]
-            if winner != challenger and covers(a, b) and not covers(b, a):
+            if winner[0] == challenger[0] and winner != challenger and covers(a, b) and not covers(b, a):
                 rivals[challenger].add(winner)
                 record(9, better_supported=list(winner), challenger=list(challenger),
                        reason="route corroboration covers the challenger and adds direct evidence",
@@ -457,11 +457,14 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
         record(9, matchup_game_id=gid, matchup_frontier=[list(pid) for pid in frontier],
                matchup_survivor=list(frontier[0]) if len(frontier) == 1 else None,
                matchup_candidates=[list(pid) for pid in sorted(members)])
-        # Unrestricted permits multiple independent finishers from one game.
-        # Keep every undominated local frontier member for the slate-wide
-        # comparison; never discard an entire game merely because its frontier
-        # contains more than one candidate.
-        matchup_frontier_candidates.extend(frontier)
+        # G9 must resolve one recipient within each matchup before G10.
+        # A multi-player undominated frontier is unresolved, not permission to
+        # select the first sorted player or compare that game across the slate.
+        if len(frontier) == 1:
+            matchup_frontier_candidates.append(frontier[0])
+        elif frontier:
+            record(9, unresolved_matchup_boundary=[list(pid) for pid in frontier],
+                   reason="multiple undominated complete scorers remain in this matchup")
     # G9 promotes the complete aligned scorer from each matchup.
     # A matchup decision must not be overturned by comparing unrelated games
     # against one another on a slate-wide evidence-subset relation. The route
