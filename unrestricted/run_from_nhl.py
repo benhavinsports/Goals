@@ -501,6 +501,72 @@ def derive_projected_route_inputs(ledger, roster):
     return opportunities,deployments
 
 
+def published_player_card_inputs(document, as_of, slate_day):
+    """Translate the published complete Ledger into the existing gate input schema.
+
+    This is a source adapter only: retain documented receipts, never infer a
+    gate decision or a missing field. The separate dated seed is not a live input.
+    """
+    stamp = document["as_of"]
+    if instant(stamp) > instant(as_of) or document["date"] > slate_day:
+        raise ValueError("Published player Ledger is dated after the requested input window")
+    permanent = {
+        "version": "published-complete-player-ledger",
+        "as_of": stamp, "coverage": document.get("coverage", {}),
+        "goalies": {}, "skaters": {},
+        "verified_goal_event_ledger": [], "scorer_archetype_annotations": [],
+    }
+    saved = {"schema_version": 1, "as_of": stamp, "date": document["date"],
+             "goalies": {}, "skaters": {}}
+    all_events = {}
+    all_annotations = {}
+    for group, event_field in (("goalies", "concessions"), ("skaters", "goals")):
+        for pid, card in document[group].items():
+            pid = str(pid)
+            profile = dict(card.get("permanent") or {})
+            profile.update({key: card[key] for key in ("player_id", "name", "position")
+                            if card.get(key) is not None})
+            scout = dict(card.get("scouting") or {})
+            scout["name"] = card.get("name")
+            scout["position"] = card.get("position")
+            rows = {}
+            for row in [*(scout.get(event_field) or []), *(card.get("joined_goal_events") or [])]:
+                event = dict(row)
+                if not event.get("published_at") and event.get("observed_at"):
+                    event["published_at"] = event["observed_at"]
+                if not event.get("source") or not event.get("published_at"):
+                    continue
+                if instant(event["published_at"]) > instant(as_of):
+                    continue
+                key = tuple(str(event.get(k) or "") for k in
+                            ("gameId", "eventId", "shooterId", "goalieId"))
+                if not all(key[:3]):
+                    continue
+                encoded = json.dumps(event, sort_keys=True, separators=(",", ":"))
+                rows[encoded] = event
+                if all(key):
+                    all_events[encoded] = event
+            scout[event_field] = list(rows.values())
+            for row in card.get("scorer_archetype_annotations") or []:
+                if row.get("source") and row.get("published_at") and instant(row["published_at"]) <= instant(as_of):
+                    all_annotations[json.dumps(row, sort_keys=True)] = row
+            if group == "skaters":
+                hand = card.get("official_handedness") or {}
+                if hand.get("hand") in ("L", "R") and hand.get("source"):
+                    receipt = {"hand": hand["hand"], "source": hand["source"], "published_at": stamp}
+                    hands = list(scout.get("hands") or [])
+                    if receipt not in hands:
+                        hands.append(receipt)
+                    scout["hands"] = hands
+                else:
+                    scout.setdefault("hands", [])
+            permanent[group][pid] = profile
+            saved[group][pid] = scout
+    permanent["verified_goal_event_ledger"] = list(all_events.values())
+    permanent["scorer_archetype_annotations"] = list(all_annotations.values())
+    return permanent, saved
+
+
 def execute(capture, evidence, mode, input_snapshot_dir=None):
     # Use the permanent ledger for G0–G3; gather supplemental events for G4–G9.
     from unrestricted.g2_player_research import collect_player_goals
@@ -509,45 +575,21 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     from unrestricted.ledger_handoff import saved_goalie_zones
     from zoneinfo import ZoneInfo
     import os
-    from nhl_true_blender_engine.scouting_ledger import load as load_scouting
     scouting_path = Path(os.environ.get("BLENDER_EVIDENCE_CACHE", ".blender-evidence-cache")) / "g2-scouting-ledger.json"
-    published_scouting_path = Path("data/scouting-ledger.json")
-    local_saved = load_scouting(scouting_path, capture["observed_at"], capture["date"])
-    published_saved = load_scouting(published_scouting_path, capture["observed_at"], capture["date"])
-    if capture["date"] == datetime.now(ZoneInfo("America/New_York")).date().isoformat():
-        try:
-            url = "https://benhavinsports.github.io/Goals/data/scouting-ledger.json"
-            with open_public(Request(url, headers={"Accept":"application/json"}), timeout=18) as stream:
-                raw = stream.read(32_000_001)
-                if stream.geturl() != url or len(raw) > 32_000_000:
-                    raise ValueError("Unexpected scouting ledger location or size")
-            with TemporaryDirectory(prefix="published-scouting-") as folder:
-                local = Path(folder) / "scouting.json"
-                local.write_bytes(raw)
-                observed = load_scouting(local, capture["observed_at"], capture["date"])
-            if observed and (not published_saved or
-                    instant(observed["as_of"]) >= instant(published_saved["as_of"])):
-                published_saved = observed
-        except (OSError, TypeError, ValueError):
-            pass
-    saved = (published_saved if published_saved and (
-        not local_saved or instant(published_saved["as_of"]) >= instant(local_saved["as_of"]))
-        else local_saved)
-    permanent_profiles = {}
-    permanent_path = Path(__file__).resolve().parents[1] / "data" / "permanent-player-profiles-g0-g3.json"
-    if permanent_path.exists():
-        try:
-            permanent_profiles = json.loads(permanent_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            permanent_profiles = {}
-    annotation_path = Path(__file__).resolve().parents[1] / "data" / "scorer-archetype-annotations-2026-12-13.json"
-    if annotation_path.exists():
-        try:
-            annotation_doc = json.loads(annotation_path.read_text(encoding="utf-8"))
-            permanent_profiles["scorer_archetype_annotations"] = annotation_doc.get("annotations", [])
-            permanent_profiles["scorer_archetype_annotations_as_of"] = annotation_doc.get("as_of")
-        except (OSError, json.JSONDecodeError):
-            permanent_profiles["scorer_archetype_annotations"] = []
+    if capture["date"] >= datetime.now(ZoneInfo("America/New_York")).date().isoformat():
+        url = "https://benhavinsports.github.io/Goals/data/player-ledger.json"
+        with open_public(Request(url, headers={"Accept": "application/json"}), timeout=60) as stream:
+            raw = stream.read()
+        document = json.loads(raw)
+        capture["observed_at"] = utc_now()
+        permanent_profiles, saved = published_player_card_inputs(
+            document, capture["observed_at"], capture["date"])
+        permanent_profiles["published_source"] = url
+        permanent_profiles["published_sha256"] = sha256(raw).hexdigest()
+    else:
+        # Historical replays use their supplied immutable snapshots, not a live Ledger.
+        permanent_profiles = evidence.get("permanent_player_profiles") or {}
+        saved = evidence.get("scouting_ledger") or {}
     saved_hands = {}
     for pid, profile in saved.get("skaters",{}).items():
         hands = [h for h in profile.get("hands",[]) if h.get("hand") in ("L","R") and h.get("source") and h.get("published_at") and instant(h["published_at"]) <= instant(capture["observed_at"])]
@@ -684,6 +726,8 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         "scouting_ledger_coverage": scouting_coverage,
         "permanent_player_ledger_coverage": {
             "version": permanent_profiles.get("version"),
+            "published_source": permanent_profiles.get("published_source"),
+            "published_sha256": permanent_profiles.get("published_sha256"),
             "as_of": permanent_profiles.get("as_of"),
             "goalies": len(permanent_profiles.get("goalies", {})),
             "skaters": len(permanent_profiles.get("skaters", {})),
