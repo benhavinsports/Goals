@@ -27,7 +27,7 @@
       "player": "Artturi Lehkonen",
       "team": "COL",
       "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
     },
     {
       "game_id": "2026020548",
@@ -142,7 +142,7 @@
       "player": "Artturi Lehkonen",
       "team": "COL",
       "opponent": "NYI",
-      "status": "G9 SUPPORTED"
+      "status": "DEFEATED IN G9"
     },
     {
       "game_id": "2026020548",
@@ -234,11 +234,11 @@
     }
   ],
   "evaluated_players": 14,
-  "publishedAt": "2026-12-16T11:37:42.778118+00:00",
-  "as_of": "2026-12-16T11:37:19Z",
-  "run_id": "2026-12-16.projected.65de36dd903fc11467f33cac",
-  "source_commit": "e6619a76734f82d3163b8cf352a7fbbd6f1ebfa9",
-  "source_workflow_run_id": "49787429141",
+  "publishedAt": "2026-12-16T11:43:22.655883+00:00",
+  "as_of": "2026-12-16T11:42:51Z",
+  "run_id": "2026-12-16.projected.a97de75ac6cb95a98e20c3a4",
+  "source_commit": "42b403677bb3a9fa67f995c4281fca48b1cbfbee",
+  "source_workflow_run_id": "49788323308",
   "trigger_event": "push",
   "games_covered": 4,
   "games_scheduled": 4,
