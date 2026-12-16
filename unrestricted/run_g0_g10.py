@@ -41,6 +41,42 @@ def receipt(obj, as_of):
     return isinstance(obj.get("source"), str) and bool(obj["source"].strip()) and stamp and stamp <= as_of
 
 
+def selected_lane_goal_evidence(profile, selected_lane, as_of):
+    """Read the skater's own credited-goal count in the exact G0 NHL EDGE lane."""
+    lane = normalize_lane(selected_lane) if selected_lane else None
+    base = {"selected_g0_lane": lane, "decision": "PENDING"}
+    if not lane:
+        return {**base, "reason": "G0 selected shot-origin lane is unavailable"}
+    if not isinstance(profile, dict) or not receipt(profile, as_of):
+        return {**base, "reason": "dated official skater NHL EDGE goal-origin profile is unavailable"}
+    if (profile.get("sourceType") != "NHL_EDGE_OFFICIAL_SKATER_GOAL_ORIGIN"
+            or profile.get("scope") != "NHL_EDGE_SKATER_OWN_GOALS_BY_RINK_ORIGIN"):
+        return {**base, "reason": "skater profile is not the official own-credited-goal origin split"}
+    areas = profile.get("areas")
+    row = areas.get(lane) if isinstance(areas, dict) else None
+    if not isinstance(row, dict):
+        return {**base, "reason": "selected G0 lane is not present in the skater's official EDGE profile"}
+    if row.get("source") not in (None, profile.get("source")):
+        return {**base, "reason": "selected-lane row source conflicts with the official skater EDGE profile"}
+    goals = row.get("goals")
+    if type(goals) is not int or goals < 0:
+        return {**base, "reason": "selected-lane credited-goal value is not verified"}
+    return {
+        **base,
+        "decision": "PASS" if goals > 0 else "ELIMINATED",
+        "own_credited_goals_in_g0_lane": goals,
+        "source": profile.get("source"),
+        "published_at": profile.get("published_at"),
+        "scope": profile.get("scope"),
+        "source_type": profile.get("sourceType"),
+        "reason": (
+            "official NHL EDGE skater profile documents credited goals in the exact G0 lane"
+            if goals > 0 else
+            "complete official NHL EDGE skater profile documents zero credited goals in the exact G0 lane"
+        ),
+    }
+
+
 def merge_current_goalie_edge_profiles(saved_profiles, collected_profiles, as_of):
     """Merge dated current-slate NHL EDGE goalie profiles into the G0 lookup.
 
@@ -414,6 +450,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
             axes["G7_source_supported_puck_creation"] = True
         matchup_evidence.add(key(p))
         record(9, player=list(key(p)), route={"unit": route["unit"],
+               "g0_shot_origin_lane": route.get("g0_lane"),
                "action": route["action"], "net_entry": route["target"],
                "creation": route["creation"], "origin": route["origin"],
                "defensive_breakdown": route.get("breakdown")},
@@ -740,11 +777,11 @@ def run(ledger, roster, date):
                            edge_profile_status=edge_profile_status,
                            independent_of_target_goalie=True)
                     if g2_pass:
-                        g2_candidates.append((p, own, own_actions))
+                        g2_candidates.append((p, own, own_actions, edge_profile))
                     elif g2_decision == "PENDING":
                         issue(2, "candidate scorer archetype or exact target-goalie concession annotation is unresolved",
                               player_id=pid, game_id=gid, blocking=False)
-                for p, own, own_actions in g2_candidates:
+                for p, own, own_actions, edge_profile in g2_candidates:
                     pid = p["player_id"]
                     identity = dict(game_id=gid, player_id=pid)
 
@@ -880,35 +917,59 @@ def run(ledger, roster, date):
                     if not handedness_supported:
                         continue
 
-                    # G4 — match the player's independent action capability to the
-                    # target goalie's independently documented action + net-entry
-                    # concessions. No skater-vs-same-goalie history is required.
+                    # G4 — the exact G0 shot-origin lane is part of the finishing
+                    # mechanism. Use the official Master Ledger NHL EDGE skater
+                    # own-goal split; do not substitute shot attempts or a broad PBP
+                    # coordinate band for this lane.
                     goalie_routes = sorted({
                         signature(e) for e in hand_matches if all(signature(e))
                     })
+                    lane_evidence = selected_lane_goal_evidence(edge_profile, selected_lane, as_of)
+                    if not goalie_routes:
+                        record(4, **identity, decision="PENDING", advanced=False,
+                               selected_g0_lane=selected_lane,
+                               skater_edge_lane_evidence=lane_evidence,
+                               reason="target-goalie finishing-action/net-entry concessions not documented")
+                        issue(4, "target-goalie finishing-mechanism evidence must be collected",
+                              blocking=False, player_id=pid, game_id=gid, goalie_id=goalie)
+                        continue
+                    if lane_evidence["decision"] == "PENDING":
+                        record(4, **identity, decision="PENDING", advanced=False,
+                               selected_g0_lane=selected_lane,
+                               skater_edge_lane_evidence=lane_evidence,
+                               reason=lane_evidence["reason"])
+                        issue(4, "official skater credited-goal evidence for the selected G0 lane must be collected",
+                              blocking=False, player_id=pid, game_id=gid, goalie_id=goalie)
+                        continue
+                    if lane_evidence["decision"] == "ELIMINATED":
+                        record(4, **identity, decision="ELIMINATED", advanced=False,
+                               selected_g0_lane=selected_lane,
+                               skater_edge_lane_evidence=lane_evidence,
+                               reason=lane_evidence["reason"])
+                        continue
+
                     aligned_mechanisms = [
                         {"action": action, "target": target,
+                         "g0_shot_origin_lane": selected_lane,
+                         "skater_edge_lane_goal_count": lane_evidence["own_credited_goals_in_g0_lane"],
                          "goalie_goal_ids": [list(goal_id(e)) for e in conceded
                                              if signature(e) == (action, target)],
                          "scorer_goal_ids": [list(goal_id(e)) for e in own
                                              if signature(e)[0] == action]}
                         for action, target in goalie_routes if action in own_actions
                     ]
-                    if not goalie_routes:
-                        record(4, **identity, decision="PENDING", advanced=False,
-                               reason="target-goalie finishing-action/net-entry concessions not documented")
-                        issue(4, "target-goalie finishing-mechanism evidence must be collected",
-                              blocking=False, player_id=pid, game_id=gid, goalie_id=goalie)
-                        continue
                     g4_pass = bool(aligned_mechanisms)
                     record(4, **identity, decision="PASS" if g4_pass else "ELIMINATED",
                            advanced=g4_pass, player_actions=own_actions,
+                           selected_g0_lane=selected_lane,
+                           skater_edge_lane_evidence=lane_evidence,
                            target_goalie_concessions=[
                                {"action": action, "target": target}
                                for action, target in goalie_routes
                            ],
                            aligned_mechanisms=aligned_mechanisms,
-                           no_head_to_head_requirement=True)
+                           no_head_to_head_requirement=True,
+                           lane_and_action_and_net_entry_are_separate_fields=True)
                     if not g4_pass:
                         continue
                     aligned_keys = {(x["action"], x["target"]) for x in aligned_mechanisms}
@@ -933,9 +994,11 @@ def run(ledger, roster, date):
                                 if aligned_action == action:
                                     access_routes.append(dict(route, play=dict(
                                         play, historical_net_entry_target=target,
-                                        goalie_target=aligned_target)))
+                                        goalie_target=aligned_target,
+                                        g0_shot_origin_lane=selected_lane)))
                         elif (action, target) in aligned_keys:
-                            access_routes.append(route)
+                            access_routes.append(dict(route, play=dict(
+                                play, g0_shot_origin_lane=selected_lane)))
                     g5_pass = bool(access_routes)
                     record(5, **identity, decision="PASS" if g5_pass else "ELIMINATED",
                            advanced=g5_pass, entering_routes=len(player_routes),
@@ -946,6 +1009,7 @@ def run(ledger, roster, date):
                                "action": route_value(route["play"], "action"),
                                "target": route_value(route["play"], "goalie_target"),
                                "historical_net_entry_target": route["play"].get("historical_net_entry_target"),
+                               "g0_shot_origin_lane": route["play"].get("g0_shot_origin_lane"),
                                "deployment_source": route["play"].get("deployment_source"),
                                "source": route["play"].get("source"),
                                "published_at": route["play"].get("published_at"),
@@ -1082,6 +1146,7 @@ def run(ledger, roster, date):
                             }
                             finishing_routes.append(dict(
                                 action=play_action, target=play_target,
+                                g0_lane=selected_lane,
                                 creation=route_value(play, "creation"), origin=origin,
                                 breakdown=breakdown,
                                 opponent_breakdowns=sorted({
