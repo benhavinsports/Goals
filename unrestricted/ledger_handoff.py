@@ -258,10 +258,98 @@ def attach_ledger_events_to_profiles(permanent, events):
     return out
 
 
+
+def permanent_goal_rows(permanent, as_of):
+    """Expose already documented player-card events under the common event schema."""
+    stamp = permanent.get("as_of")
+    if not current({"as_of": stamp}, as_of):
+        return []
+    out = []
+    for group, field in (("skaters", "goal_events"), ("goalies", "hand_position_concession_events")):
+        for pid, profile in permanent.get(group, {}).items():
+            for original in profile.get(field, []):
+                row = dict(original)
+                # The published card is the observation receipt, not the game date.
+                row.setdefault("published_at", stamp)
+                if not current(row, as_of) or not row.get("source"):
+                    continue
+                game, event, shooter, goalie = event_key(row)
+                if not all((game, event, shooter, goalie)):
+                    continue
+                if str(pid) != (shooter if group == "skaters" else goalie):
+                    continue
+                row.update(gameId=game, eventId=event, shooterId=shooter, goalieId=goalie)
+                # A permanent card's explicit reviewed target_lane is distinct
+                # from an approximate provider zone or raw coordinates.
+                if row.get("target_lane") and not row.get("edgeArea"):
+                    row["edgeArea"] = normalize_lane(row["target_lane"])
+                    row["edgeAreaSource"] = row["source"]
+                for camel, snake in (("finishingAction", "finishing_action"),
+                                     ("goalieTarget", "goalie_target"),
+                                     ("shooterArchetype", "shooter_archetype"),
+                                     ("shooterArchetypeSource", "shooter_archetype_source"),
+                                     ("edgeArea", "edge_area"),
+                                     ("edgeAreaSource", "edge_area_source")):
+                    if not row.get(camel) and row.get(snake):
+                        row[camel] = row[snake]
+                out.append(row)
+    return out
+
+def merge_concession_receipts(rows, as_of):
+    """Join complementary fields only across the same credited goal identity.
+    Conflicting exact lanes or event-specific styles are not resolved by row order.
+    """
+    grouped = defaultdict(list)
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        key = event_key(row)
+        if not all(key) or not row.get("source"):
+            continue
+        if (row.get("published_at") or row.get("as_of")) and not current(row, as_of):
+            continue
+        grouped[key].append(row)
+    result = []
+    for key, copies in grouped.items():
+        # Keep original records and their source metadata. Add the common
+        # sourced fields to copies of the same goal; never invent a field.
+        lanes = {}
+        styles = {}
+        for row in copies:
+            zone = normalize_lane(row.get("target_lane") or
+                (row.get("edgeArea") if row.get("edgeAreaSource") else None) or
+                (row.get("edge_area") if row.get("edge_area_source") else None))
+            zone_src = row.get("edgeAreaSource") or row.get("edge_area_source") or row.get("source")
+            style = label(row.get("shooterArchetype") or row.get("shooter_archetype"))
+            style_src = row.get("shooterArchetypeSource") or row.get("shooter_archetype_source")
+            if zone and zone_src:
+                lanes[zone] = zone_src
+            if style and style_src:
+                styles[style] = style_src
+        for original in copies:
+            row = dict(original)
+            if len(lanes) == 1:
+                zone, source = next(iter(lanes.items()))
+                row.update(edgeArea=zone, edgeAreaSource=source)
+            elif len(lanes) > 1:
+                # The independent raw copies remain in the supplied Ledger.
+                row.pop("target_lane", None)
+                for field in ("edgeArea", "edgeAreaSource", "edge_area", "edge_area_source"):
+                    row.pop(field, None)
+            if len(styles) == 1:
+                style, source = next(iter(styles.items()))
+                row.update(shooterArchetype=style, shooterArchetypeSource=source)
+            elif len(styles) > 1:
+                for field in ("shooterArchetype", "shooterArchetypeSource",
+                              "shooter_archetype", "shooter_archetype_source"):
+                    row.pop(field, None)
+            result.append(row)
+    return result
+
 def ledgers_by_id(permanent, scouting, as_of):
     """Index saved event annotations across camelCase and permanent snake_case IDs."""
     out = defaultdict(list)
-    rows = list(permanent.get("verified_goal_event_ledger", []))
+    rows = list(permanent.get("verified_goal_event_ledger", [])) + permanent_goal_rows(permanent, as_of)
     for profile in (scouting or {}).get("skaters", {}).values():
         rows.extend(profile.get("goals", []))
     for profile in (scouting or {}).get("goalies", {}).values():
@@ -421,20 +509,21 @@ def concession_styles(profile, ledger, scouting, goalie_id, lane, as_of):
     saved_skaters = (scouting or {}).get("skaters") or {}
     saved_goalies = (scouting or {}).get("goalies") or {}
     verified_rows = [
-        row for row in (ledger.get("verified_goal_event_ledger") or [])
+        row for row in [*(ledger.get("verified_goal_event_ledger") or []),
+                        *permanent_goal_rows(ledger, as_of)]
         if str(row.get("goalieId") or row.get("goalie_id") or "") == str(goalie_id)
         and current(row, as_of)
     ]
     rows = [*(profile.get("hand_position_concession_events") or []),
             *((saved_goalies.get(str(goalie_id)) or {}).get("concessions") or []),
             *verified_rows]
+    rows = merge_concession_receipts(rows, as_of)
     annotations = ledger.get("scorer_archetype_annotations") or []
     annotation_index = {}
     for annotation in annotations:
         if not isinstance(annotation, dict) or not current(annotation, as_of):
             continue
-        key = tuple(str(annotation.get(k) or "") for k in
-                    ("gameId", "eventId", "shooterId", "goalieId"))
+        key = event_key(annotation)
         if all(key) and annotation.get("shooterArchetype") and annotation.get("source"):
             annotation_index[key] = annotation
 
