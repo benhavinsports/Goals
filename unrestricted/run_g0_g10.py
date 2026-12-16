@@ -387,17 +387,15 @@ def evidence_axes(route):
 
 
 def resolve_collectively(choices, established, record, *, whole_slate=False):
-    """Choose a complete evidence frontier, never half of an unresolved boundary.
+    """Preserve each G8 finisher's evidence against its own matchup.
 
-    A stronger profile must preserve every corroboration in the weaker player's
-    independent routes and supply at least one additional direct corroboration
-    across the comparison. No axis is assumed to outweigh another. A weaker
-    profile's unknowns are not evidence the underlying mechanism is absent.
+    Another player's finishing route is not a requirement. Only promote a
+    matchup recipient the supplied scoring situations actually resolve.
     """
     def key(p):
         return (p["game_id"], p["player_id"])
 
-    profiles = defaultdict(list)
+    matchup_evidence = set()
     for p, route, conclusion in established:
         axes = evidence_axes(route)
         if route["facts"]["shooting_orientation"]:
@@ -412,21 +410,9 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
             axes['credited_finisher_mechanism'] = conclusion['scorer_owned_goal_events']
         if conclusion['goalie_concession_events']:
             axes['opposing_goalie_mechanism'] = conclusion['goalie_concession_events']
-        # G4 scoring-mechanism identity is the finishing action plus
-        # goalie net-entry target. G6 defensive interaction and G7 creation
-        # remain independent corroboration axes; they must not be folded
-        # into the G4 route key or they make different arrival paths
-        # incomparable by construction.
-        route_identity = (route["action"], route["target"])
-        # G9 consumes the actual G7 conclusion, not only a narrower
-        # same-creation-route historical coincidence.
         if route["facts"].get("puck_creation"):
             axes["G7_source_supported_puck_creation"] = True
-        # Compare each coherent scoring situation across mechanisms. A player
-        # is not required to reproduce every unrelated shot of a teammate.
-        # Preserve the actual matched zones as distinct evidence, without
-        # requiring the same action/net-entry identity between rivals.
-        profiles[key(p)].append((route_identity, frozenset(axes)))
+        matchup_evidence.add(key(p))
         record(9, player=list(key(p)), route={"unit": route["unit"],
                "action": route["action"], "net_entry": route["target"],
                "creation": route["creation"], "origin": route["origin"],
@@ -434,53 +420,24 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
                goal_zone_alignment=scorer_goal_zone_alignment(route),
                corroboration=axes)
 
-    def covers(a, b):
-        # Compare the strongest individual situations, never combine axes
-        # from different routes or require an identical finishing mechanism.
-        # Remove weaker routes owned by the same candidate before comparison.
-        def strongest(rows):
-            sets = {axes for _, axes in rows}
-            return {axes for axes in sets if not any(axes < other for other in sets)}
-        left, right = strongest(a), strongest(b)
-        return bool(left and right) and all(any(challenger <= winner for winner in left)
-                                           for challenger in right)
-
-    rivals = {key(p): set() for p in choices}
     by_id = {key(p): p for p in choices}
-    for winner in rivals:
-        for challenger in rivals:
-            a, b = profiles[winner], profiles[challenger]
-            if winner[0] == challenger[0] and winner != challenger and covers(a, b) and not covers(b, a):
-                rivals[challenger].add(winner)
-                record(9, better_supported=list(winner), challenger=list(challenger),
-                       reason="strongest coherent scoring situation covers the challenger and adds direct evidence",
-                       supporting_axes=sorted(set().union(*(axes for _, axes in a))),
-                       challenger_axes=sorted(set().union(*(axes for _, axes in b))))
-    # Resolve matchup ownership separately using the exact same comparison
-    # relation. A slate-wide challenger cannot revoke a local decision.
     grouped = defaultdict(set)
-    for pid in rivals:
+    for pid in by_id:
         grouped[pid[0]].add(pid)
     matchup_frontier_candidates = []
     for gid, members in sorted(grouped.items()):
-        frontier = sorted(pid for pid in members if not (rivals[pid] & members))
+        # Keep every individual G8 survivor with its own matchup evidence.
+        # Do not eliminate it for failing to replicate another player's route.
+        frontier = sorted(members & matchup_evidence)
+        winner = frontier[0] if len(frontier) == 1 else None
         record(9, matchup_game_id=gid, matchup_frontier=[list(pid) for pid in frontier],
-               matchup_survivor=list(frontier[0]) if len(frontier) == 1 else None,
+               matchup_survivor=list(winner) if winner else None,
                matchup_candidates=[list(pid) for pid in sorted(members)])
-        # G9 must resolve one recipient within each matchup before G10.
-        # A multi-player undominated frontier is unresolved, not permission to
-        # select the first sorted player or compare that game across the slate.
-        if len(frontier) == 1:
-            matchup_frontier_candidates.append(frontier[0])
+        if winner:
+            matchup_frontier_candidates.append(winner)
         elif frontier:
             record(9, unresolved_matchup_boundary=[list(pid) for pid in frontier],
-                   reason="multiple undominated complete scorers remain in this matchup")
-    # G9 promotes the complete aligned scorer from each matchup.
-    # A matchup decision must not be overturned by comparing unrelated games
-    # against one another on a slate-wide evidence-subset relation. The route
-    # itself already carries the G2-G8 alignment and corroboration; credited
-    # goal-zone overlap is descriptive evidence, not an additional eligibility
-    # gate. Preserve one undominated complete scorer per game for G10.
+                   reason="multiple independently supported scoring situations; no extra tiebreak applied")
     selected_by_game = {}
     for pid in matchup_frontier_candidates:
         gid = pid[0]
@@ -495,7 +452,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
                    slate_cross_game_elimination=False)
     selected = [selected_by_game[gid] for gid in sorted(selected_by_game)]
     record(9, selected_frontier=[list(pid) for pid in selected],
-           reason="promote complete aligned matchup scorer; do not compare unrelated games against each other")
+           reason="promote matchup recipients resolved by their own Ledger-supported scoring situation")
     return [by_id[pid] for pid in selected] if 3 <= len(selected) <= 4 else []
 
 
@@ -1263,7 +1220,7 @@ def run(ledger, roster, date):
     elif not selected:
         reason = ("collective comparison returned fewer than three recipients"
                   if collective_frontier and len(collective_frontier) < 3
-                  and not any("unresolved_boundary" in r for r in comparison_records)
+                  and not any("unresolved_matchup_boundary" in r for r in comparison_records)
                   else "collective evidence remains incomparable at the Core cutoff; no arbitrary cutoff applied")
         issue(9, reason, candidate_count=len(choices), survivor_count=len(collective_frontier))
     record(9, evaluated=[[p["game_id"], p["player_id"]] for p in contenders],
@@ -1273,7 +1230,7 @@ def run(ledger, roster, date):
            matchup_survivors=matchup_survivors, collective_frontier=collective_frontier,
            selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
            resolved=resolved,
-           selection_policy="Compare credited goal events on the same finishing action, net-entry target, and goal-origin zone. No aggregate-zone fallback or manual fill.")
+           selection_policy="Evaluate each credited finishing situation against its target goalie and matchup. No teammate evidence requirement or manual fill.")
     trace["G9"]["records"].extend(comparison_records)
     core = selected if resolved else []
     record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),
