@@ -418,7 +418,16 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
         # into the G4 route key or they make different arrival paths
         # incomparable by construction.
         route_identity = (route["action"], route["target"])
-        profiles[key(p)].append((route_identity, frozenset(axes)))
+        # G9 consumes the actual G7 conclusion, not only a narrower
+        # same-creation-route historical coincidence.
+        if route["facts"].get("puck_creation"):
+            axes["G7_source_supported_puck_creation"] = True
+        # Compare each coherent scoring situation across mechanisms. A player
+        # is not required to reproduce every unrelated shot of a teammate.
+        # Different matching zones are equally descriptive forms of evidence.
+        comparable = {("credited_goal_zone_alignment" if axis.startswith("scorer_goal_zone_match:") else axis)
+                      for axis in axes}
+        profiles[key(p)].append((route_identity, frozenset(comparable)))
         record(9, player=list(key(p)), route={"unit": route["unit"],
                "action": route["action"], "net_entry": route["target"],
                "creation": route["creation"], "origin": route["origin"],
@@ -427,13 +436,15 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
                corroboration=axes)
 
     def covers(a, b):
-        # Different finishing mechanisms remain independent. Only the same
-        # G4 action and net-entry identity can defeat a challenger here.
-        return bool(a and b) and all(
-            any(challenger_identity == winner_identity and challenger_axes <= winner_axes
-                for winner_identity, winner_axes in a)
-            for challenger_identity, challenger_axes in b
-        )
+        # Compare the strongest individual situations, never combine axes
+        # from different routes or require an identical finishing mechanism.
+        # Remove weaker routes owned by the same candidate before comparison.
+        def strongest(rows):
+            sets = {axes for _, axes in rows}
+            return {axes for axes in sets if not any(axes < other for other in sets)}
+        left, right = strongest(a), strongest(b)
+        return bool(left and right) and all(any(challenger <= winner for winner in left)
+                                           for challenger in right)
 
     rivals = {key(p): set() for p in choices}
     by_id = {key(p): p for p in choices}
@@ -443,7 +454,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
             if winner[0] == challenger[0] and winner != challenger and covers(a, b) and not covers(b, a):
                 rivals[challenger].add(winner)
                 record(9, better_supported=list(winner), challenger=list(challenger),
-                       reason="route corroboration covers the challenger and adds direct evidence",
+                       reason="strongest coherent scoring situation covers the challenger and adds direct evidence",
                        supporting_axes=sorted(set().union(*(axes for _, axes in a))),
                        challenger_axes=sorted(set().union(*(axes for _, axes in b))))
     # Resolve matchup ownership separately using the exact same comparison
@@ -570,11 +581,21 @@ def run(ledger, roster, date):
                 permanent_goalie_profiles.get(target["goalie"], {}), permanent_profiles,
                 saved_scouting, target["goalie"], selected_lane, as_of,
             ) if target else []
+            # Preserve G0 selection. Where exact spatial annotations are absent,
+            # attach documented goalie concession archetypes for G2 mechanism
+            # comparison without pretending they were conceded in the G0 lane.
+            if target and not any(row.get("archetype") and row.get("lane_status") == "EXACT"
+                                  for row in target_style_receipts):
+                target_style_receipts += concession_styles(
+                    permanent_goalie_profiles.get(target["goalie"], {}), permanent_profiles,
+                    saved_scouting, target["goalie"], None, as_of)
             record(0, target_archetype_receipts=target_style_receipts,
                    target_archetype_exact_labels=sorted({r["archetype"] for r in target_style_receipts
                                                          if r.get("lane_status", "EXACT") == "EXACT" and r.get("archetype")}),
+                   target_goalie_profile_archetypes=sorted({r["archetype"] for r in target_style_receipts
+                                                             if r.get("lane_status") == "GOALIE_PROFILE" and r.get("archetype")}),
                    target_archetype_pending=[r for r in target_style_receipts
-                                             if r.get("lane_status") != "EXACT" or not r.get("archetype")],
+                                             if r.get("lane_status") == "PENDING" or not r.get("archetype")],
                    game_id=gid, attacking_side=selected_side,
                    attacking_sides=[selected_side] if selected_side else [],
                    target_goalie=target["goalie"] if target else None,

@@ -534,8 +534,12 @@ def published_player_card_inputs(document, as_of, slate_day):
             rows = {}
             for row in [*(scout.get(event_field) or []), *(card.get("joined_goal_events") or [])]:
                 event = dict(row)
-                if not event.get("published_at") and event.get("observed_at"):
-                    event["published_at"] = event["observed_at"]
+                if not event.get("published_at"):
+                    # A dated, published Ledger is itself an observation receipt.
+                    # Preserve the original source; use publication as the latest
+                    # known availability time, never the historical game date.
+                    event["published_at"] = event.get("observed_at") or stamp
+                    event["ledger_publication_receipt"] = stamp
                 if not event.get("source") or not event.get("published_at"):
                     continue
                 if instant(event["published_at"]) > instant(as_of):

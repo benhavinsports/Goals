@@ -346,14 +346,23 @@ def archetype_decision(known, target):
         label(t.get("archetype")) for t in target
         if t.get("lane_status", "EXACT") == "EXACT" and label(t.get("archetype"))
     }
+    scope = "EXACT_TARGET_LANE"
+    if not targets:
+        # Goalkeeper concession profiles remain valid mechanism evidence even
+        # when an exact historical EDGE zone has not been annotated. Do not
+        # relabel a broader profile observation as an exact location receipt.
+        targets = {label(t.get("archetype")) for t in target
+                   if t.get("lane_status") == "GOALIE_PROFILE" and label(t.get("archetype"))}
+        scope = "GOALIE_CONCESSION_PROFILE" if targets else "UNRESOLVED"
     known = sorted({label(value) for value in known if label(value)})
     matched = sorted(set(known) & targets)
     status = ("PENDING" if not targets or not known else
               "PASS" if matched else "ELIMINATED")
     return {"decision": status, "labels": known, "matching_tags": matched,
             "gate_0_target_archetypes": sorted(targets),
+            "archetype_match_scope": scope,
             "target_archetype_receipts": target,
-            "decision_basis": "documented scorer archetypes from credited goals matched to exact G0 goalie-concession lanes; missing or approximate evidence remains pending"}
+            "decision_basis": "documented scorer archetypes matched to target-goalie credited concessions; exact spatial receipt distinguished from goalie-profile mechanism evidence"}
 
 
 def saved_goalie_zones(profiles, as_of, scouting=None):
@@ -461,7 +470,10 @@ def concession_styles(profile, ledger, scouting, goalie_id, lane, as_of):
         )
         provider_lane = normalize_lane(row.get("providerOriginZone"))
         approximate = row.get("providerOriginApproximate") is True
-        if exact_lane == lane:
+        if lane is None:
+            lane_status = "GOALIE_PROFILE"
+            lane_reason = "goalie-wide credited concession; no exact selected-lane claim"
+        elif exact_lane == lane:
             lane_status = "EXACT"
             lane_reason = None
         elif approximate and provider_lane == lane:
