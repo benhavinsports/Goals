@@ -386,7 +386,7 @@ def evidence_axes(route):
     return axes
 
 
-def resolve_collectively(choices, established, record, *, whole_slate=False, minimum_recipients=3):
+def resolve_collectively(choices, established, record, *, whole_slate=False):
     """Choose a complete evidence frontier, never half of an unresolved boundary.
 
     A stronger profile must preserve every corroboration in the weaker player's
@@ -486,7 +486,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False, min
     selected = [selected_by_game[gid] for gid in sorted(selected_by_game)]
     record(9, selected_frontier=[list(pid) for pid in selected],
            reason="promote complete aligned matchup scorer; do not compare unrelated games against each other")
-    return [by_id[pid] for pid in selected] if minimum_recipients <= len(selected) <= 4 else []
+    return [by_id[pid] for pid in selected] if 3 <= len(selected) <= 4 else []
 
 
 def run(ledger, roster, date):
@@ -1230,27 +1230,23 @@ def run(ledger, roster, date):
     # G10 assembles exactly the names G9 selected.
     full_slate = bool(expected_games) and set(expected_games) == complete_game_ids
     full_slate = full_slate and not any(x['gate'] in ('G0', 'G1') for x in blocking_errors)
-    minimum_recipients = 2 if len(expected_games) == 2 else 3
-    selected = (resolve_collectively(choices, candidate_routes, compare_record,
-                                     whole_slate=ledger.get('whole_slate') is True,
-                                     minimum_recipients=minimum_recipients)
+    selected = (resolve_collectively(choices, candidate_routes, compare_record, whole_slate=ledger.get('whole_slate') is True)
                 if choices else [])
     matchup_survivors = [r["matchup_survivor"] for r in comparison_records
                          if r.get("matchup_survivor")]
     collective_frontier = [pid for r in comparison_records
                            for pid in r.get("selected_frontier", [])]
-    resolved = minimum_recipients <= len(selected) <= 4 and not duplicate_players
-    if len(choices) < minimum_recipients:
-        issue(9, f"collective evidence currently identifies fewer than {minimum_recipients} distinct recipients",
-              candidate_count=len(choices), minimum_recipients=minimum_recipients)
+    resolved = 3 <= len(selected) <= 4 and not duplicate_players
+    if len(choices) < 3:
+        issue(9, "collective evidence currently identifies fewer than three distinct recipients",
+              candidate_count=len(choices))
     elif not selected:
         reason = ("collective comparison returned fewer than three recipients"
                   if collective_frontier and len(collective_frontier) < 3
                   and not any("unresolved_boundary" in r for r in comparison_records)
                   else "collective evidence remains incomparable at the Core cutoff; no arbitrary cutoff applied")
         issue(9, reason, candidate_count=len(choices), survivor_count=len(collective_frontier))
-    record(9, minimum_recipients=minimum_recipients,
-           evaluated=[[p["game_id"], p["player_id"]] for p in contenders],
+    record(9, evaluated=[[p["game_id"], p["player_id"]] for p in contenders],
            complete_pool_games=sorted(complete_game_ids), full_slate_coverage=full_slate,
            candidate_profiles=collective_profiles,
            supported=[[p["game_id"], p["player_id"]] for p in choices],
