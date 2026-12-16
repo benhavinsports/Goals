@@ -533,18 +533,21 @@ def run(ledger, roster, date):
             target, comparisons = target_lane(game, edge)
             selected_side = target["side"] if target else None
             selected_lane = target["lane"] if target else None
-            target_style_receipts = concession_styles(
-                permanent_goalie_profiles.get(target["goalie"], {}), permanent_profiles,
-                saved_scouting, target["goalie"], selected_lane, as_of,
-            ) if target else []
-            # Preserve G0 selection. Where exact spatial annotations are absent,
-            # attach documented goalie concession archetypes for G2 mechanism
-            # comparison without pretending they were conceded in the G0 lane.
-            if target and not any(row.get("archetype") and row.get("lane_status") == "EXACT"
-                                  for row in target_style_receipts):
+            target_style_receipts = []
+            if target:
+                goalie_card = permanent_goalie_profiles.get(target["goalie"], {})
+                # G2 reads both views already present on the goalie's Ledger
+                # card: exact G0-lane concessions and the goalie-wide documented
+                # scorer-archetype weakness categories. One exact-lane receipt
+                # must not hide another weakness category shown on that card.
+                target_style_receipts = concession_styles(
+                    goalie_card, permanent_profiles, saved_scouting,
+                    target["goalie"], selected_lane, as_of,
+                )
                 target_style_receipts += concession_styles(
-                    permanent_goalie_profiles.get(target["goalie"], {}), permanent_profiles,
-                    saved_scouting, target["goalie"], None, as_of)
+                    goalie_card, permanent_profiles, saved_scouting,
+                    target["goalie"], None, as_of,
+                )
             record(0, target_archetype_receipts=target_style_receipts,
                    target_archetype_exact_labels=sorted({r["archetype"] for r in target_style_receipts
                                                          if r.get("lane_status", "EXACT") == "EXACT" and r.get("archetype")}),
