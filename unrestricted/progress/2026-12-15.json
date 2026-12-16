@@ -6,110 +6,6 @@
   "core": [],
   "survivors": [
     {
-      "game_id": "2026020536",
-      "player_id": "8477935",
-      "player": "Sam Bennett",
-      "team": "FLA",
-      "opponent": "BOS",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020536",
-      "player_id": "8477933",
-      "player": "Sam Reinhart",
-      "team": "FLA",
-      "opponent": "BOS",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020539",
-      "player_id": "8481721",
-      "player": "Arseny Gritsyuk",
-      "team": "NJD",
-      "opponent": "NYR",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020540",
-      "player_id": "8482201",
-      "player": "Gage Goncalves",
-      "team": "TBL",
-      "opponent": "PIT",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020540",
-      "player_id": "8477404",
-      "player": "Jake Guentzel",
-      "team": "TBL",
-      "opponent": "PIT",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020540",
-      "player_id": "8480426",
-      "player": "Charle-Edouard D'Astous",
-      "team": "TBL",
-      "opponent": "PIT",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8477940",
-      "player": "Nikolaj Ehlers",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8475791",
-      "player": "Taylor Hall",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8476873",
-      "player": "Mark Jankowski",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8473533",
-      "player": "Jordan Staal",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8482702",
-      "player": "Logan Stankoven",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8480830",
-      "player": "Andrei Svechnikov",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8476906",
-      "player": "Shayne Gostisbehere",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020538",
       "player_id": "8477960",
       "player": "Adrian Kempe",
@@ -139,22 +35,6 @@
       "player": "Philip Broberg",
       "team": "STL",
       "opponent": "WPG",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020546",
-      "player_id": "8478449",
-      "player": "Roope Hintz",
-      "team": "DAL",
-      "opponent": "WSH",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020546",
-      "player_id": "8481641",
-      "player": "Joel Kiviranta",
-      "team": "DAL",
-      "opponent": "WSH",
       "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
     },
     {
@@ -169,110 +49,6 @@
   "pregame": true,
   "candidate_pool": [
     {
-      "game_id": "2026020536",
-      "player_id": "8477935",
-      "player": "Sam Bennett",
-      "team": "FLA",
-      "opponent": "BOS",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020536",
-      "player_id": "8477933",
-      "player": "Sam Reinhart",
-      "team": "FLA",
-      "opponent": "BOS",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020539",
-      "player_id": "8481721",
-      "player": "Arseny Gritsyuk",
-      "team": "NJD",
-      "opponent": "NYR",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020540",
-      "player_id": "8482201",
-      "player": "Gage Goncalves",
-      "team": "TBL",
-      "opponent": "PIT",
-      "status": "DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020540",
-      "player_id": "8477404",
-      "player": "Jake Guentzel",
-      "team": "TBL",
-      "opponent": "PIT",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020540",
-      "player_id": "8480426",
-      "player": "Charle-Edouard D'Astous",
-      "team": "TBL",
-      "opponent": "PIT",
-      "status": "DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8477940",
-      "player": "Nikolaj Ehlers",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8475791",
-      "player": "Taylor Hall",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8476873",
-      "player": "Mark Jankowski",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8473533",
-      "player": "Jordan Staal",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8482702",
-      "player": "Logan Stankoven",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8480830",
-      "player": "Andrei Svechnikov",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020541",
-      "player_id": "8476906",
-      "player": "Shayne Gostisbehere",
-      "team": "CAR",
-      "opponent": "CBJ",
-      "status": "G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020538",
       "player_id": "8477960",
       "player": "Adrian Kempe",
@@ -306,22 +82,6 @@
     },
     {
       "game_id": "2026020546",
-      "player_id": "8478449",
-      "player": "Roope Hintz",
-      "team": "DAL",
-      "opponent": "WSH",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020546",
-      "player_id": "8481641",
-      "player": "Joel Kiviranta",
-      "team": "DAL",
-      "opponent": "WSH",
-      "status": "DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020546",
       "player_id": "8480027",
       "player": "Jason Robertson",
       "team": "DAL",
@@ -329,29 +89,29 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 20,
-  "publishedAt": "2026-12-15T22:05:19.753356+00:00",
-  "as_of": "2026-12-15T22:04:45Z",
-  "run_id": "2026-12-15.projected.38bbfe9be8a22db4c77308da",
-  "source_commit": "25ba8eedc88aaeff5e98ff4b9d3d35f11c800c29",
-  "source_workflow_run_id": "49658639264",
+  "evaluated_players": 5,
+  "publishedAt": "2026-12-16T00:17:10.561285+00:00",
+  "as_of": "2026-12-16T00:16:41Z",
+  "run_id": "2026-12-15.projected.10b509edbb4654daff5be802",
+  "source_commit": "5ee85fbde2ac610cf91aa113b3c2f25ef6789eb0",
+  "source_workflow_run_id": "49681651481",
   "trigger_event": "push",
-  "games_covered": 11,
-  "games_scheduled": 11,
+  "games_covered": 6,
+  "games_scheduled": 6,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 913,
-    "clip_event_matches": 836,
-    "clip_fields_applied": 645,
-    "clip_source_receipts_added": 99,
+    "clip_event_matches": 769,
+    "clip_fields_applied": 593,
+    "clip_source_receipts_added": 93,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1405,
-    "snapshot_review_event_matches": 1325,
+    "snapshot_review_event_matches": 1271,
     "snapshot_review_fields_available": 1908,
-    "snapshot_review_fields_applied": 1013,
-    "snapshot_review_source_receipts_added": 1753,
-    "enriched_events": 1751,
-    "conflict_count": 79,
+    "snapshot_review_fields_applied": 955,
+    "snapshot_review_source_receipts_added": 1690,
+    "enriched_events": 1650,
+    "conflict_count": 75,
     "conflicts": [
       {
         "event": [
