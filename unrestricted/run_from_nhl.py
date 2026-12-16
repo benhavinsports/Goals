@@ -416,6 +416,16 @@ def derive_projected_route_inputs(ledger, roster):
         units=row.get("projected_units") or ([row.get("projected_unit")] if row.get("projected_unit") else [])
         if gid and pid and units:
             current.setdefault((gid,pid),[]).append(row)
+    # Strength is already documented on published Ledger goal cards. Preserve
+    # it across the exact credited-goal join rather than treating a line
+    # assignment alone as access to a known different-strength finish.
+    ledger_strength = {}
+    for event in (ledger.get("permanent_player_profiles") or {}).get("verified_goal_event_ledger", []):
+        key = tuple(str(event.get(field) or "") for field in
+                    ("gameId", "eventId", "shooterId", "goalieId", "date"))
+        strength = event.get("strength")
+        if all(key) and strength in ("EV", "PP", "PK"):
+            ledger_strength.setdefault(key, set()).add(strength)
     opportunities=[]
     deployments=[]
     deployment_keys=set()
@@ -454,6 +464,14 @@ def derive_projected_route_inputs(ledger, roster):
             continue
         goal_ref={"gameId":str(goal.get("gameId")),"eventId":str(goal.get("eventId")),
                   "date":goal.get("date"),"scorerId":scorer_id}
+        strength_key = tuple(str(goal.get(field) or "") for field in
+                             ("gameId", "eventId", "shooterId", "goalieId", "date"))
+        strengths = set(ledger_strength.get(strength_key, ()))
+        if goal.get("strength") in ("EV", "PP", "PK"):
+            strengths.add(goal["strength"])
+        if len(strengths) > 1:
+            continue
+        documented_strength = next(iter(strengths), None)
         for (gid,pid),scorer_rows in current.items():
             if pid!=scorer_id or gid not in games:
                 continue
@@ -464,6 +482,9 @@ def derive_projected_route_inputs(ledger, roster):
                 units=scorer.get("projected_units") or ([scorer.get("projected_unit")] if scorer.get("projected_unit") else [])
                 for unit in units:
                     unit=str(unit)
+                    unit_strength = unit.split(":", 1)[0] if ":" in unit else None
+                    if documented_strength and unit_strength in ("EV", "PP", "PK") and unit_strength != documented_strength:
+                        continue
                     unit_source=(
                         (scorer.get("unit_source_by_unit") or {}).get(unit)
                         or scorer.get("unit_source") or scorer.get("source")
@@ -496,7 +517,8 @@ def derive_projected_route_inputs(ledger, roster):
                         "deployment_source":unit_source,
                         "historical_goal_reference":goal_ref,
                         "historical_goalie_id":str(goal.get("goalieId") or ""),
-                        "unit_kind":"PP" if unit.startswith("PP:") else "EV",
+                        "unit_kind":unit_strength,
+                        "historical_strength":documented_strength,
                         "role_projection_method":"HISTORICAL_CREDITED_GOAL_CHAIN_JOINED_TO_DATED_PROJECTED_LINE_UNIT",
                         "not_current_role_confirmation":True,
                     })
