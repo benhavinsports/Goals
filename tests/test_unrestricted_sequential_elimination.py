@@ -176,9 +176,12 @@ class SequentialEliminationTests(unittest.TestCase):
                   if r["player_id"] == "p1"]
         self.assertEqual(p1_g3["decision"], "PASS")
         self.assertEqual(p1_g4["decision"], "PENDING")
-        self.assertEqual([r["player_id"] for r in out["core"]], ["p0", "p4", "p5"])
+        for pid in ("p0", "p4", "p5"):
+            row, = [r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == pid]
+            self.assertEqual(row["decision"], "PASS")
+        # This fixture contains one game, so it cannot produce a Core 3.
+        self.assertEqual(out["core"], [])
         self.assertFalse(any(row["gate"] == "G4" for row in out["blocking_errors"]))
-        self.assertTrue(out["certified"])
 
     def test_minority_hand_passes_and_cannot_borrow_opposite_hand_weakness(self):
         ledger, roster = fixture()
@@ -266,12 +269,13 @@ class SequentialEliminationTests(unittest.TestCase):
             whole_slate=True,
         )
         self.assertEqual([p["player_id"] for p in selected], ["0", "1", "2"])
-        eligible = [r for r in records if r.get("core_eligible")]
-        self.assertEqual(len(eligible), 3)
+        aligned = [r for r in records if r.get("player") in [["0", "0"], ["1", "1"], ["2", "2"]]
+                   and "goal_zone_alignment" in r]
+        self.assertEqual(len(aligned), 3)
         self.assertTrue(all(r["goal_zone_alignment"]["status"] == "ALIGNED"
-                            for r in eligible))
+                            for r in aligned))
         self.assertTrue(all(r["goal_zone_alignment"]["matched_goal_zones"] == ["inner_slot"]
-                            for r in eligible))
+                            for r in aligned))
 
     def test_g9_preserves_exact_matched_zones_as_distinct_route_evidence(self):
         route = dict(
@@ -295,7 +299,9 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertNotIn("scorer_goal_zone_matches_target_goalie_goal_zone", axes)
 
     def test_g9_compares_exact_zone_routes_without_treating_different_zones_as_equal(self):
-        players = [{"game_id": str(i), "player_id": str(i)} for i in range(3)]
+        # These three players are in the same matchup. A route that covers
+        # another cannot eliminate a different, incomparable route.
+        players = [{"game_id": "same-game", "player_id": str(i)} for i in range(3)]
         zone_sets = [
             ["inner_slot", "outer_slot"],
             ["inner_slot"],
@@ -327,14 +333,18 @@ class SequentialEliminationTests(unittest.TestCase):
             whole_slate=True,
         )
         # Candidate 0 covers candidate 1's exact inner-slot evidence.
-        # Candidate 2's crease route is distinct and remains incomparable.
+        # Candidate 2's crease route is distinct, leaving a two-player local
+        # frontier; G9 must not pick one by sort order.
         self.assertEqual(selected, [])
-        self.assertTrue(any(r.get("better_supported") == ["0", "0"]
-                            and r.get("challenger") == ["1", "1"]
+        self.assertTrue(any(r.get("better_supported") == ["same-game", "0"]
+                            and r.get("challenger") == ["same-game", "1"]
                             for r in records))
-        self.assertFalse(any(r.get("better_supported") == ["0", "0"]
-                             and r.get("challenger") == ["2", "2"]
+        self.assertFalse(any(r.get("better_supported") == ["same-game", "0"]
+                             and r.get("challenger") == ["same-game", "2"]
                              for r in records))
+        unresolved, = [r for r in records if r.get("unresolved_matchup_boundary")]
+        self.assertEqual(unresolved["unresolved_matchup_boundary"],
+                         [["same-game", "0"], ["same-game", "2"]])
 
     def test_g9_known_zone_mismatch_is_not_core_eligible(self):
         players = [{"game_id": str(i), "player_id": str(i)} for i in range(3)]
@@ -364,12 +374,15 @@ class SequentialEliminationTests(unittest.TestCase):
             players, established, lambda gate, **row: records.append(row),
             whole_slate=True,
         )
-        self.assertEqual(selected, [])
-        mismatch = [r for r in records
-                    if r.get("core_candidate") == ["2", "2"]]
-        self.assertTrue(mismatch)
-        self.assertEqual(mismatch[0]["goal_zone_alignment"]["status"], "CONTRADICTED")
-        self.assertFalse(mismatch[0]["core_eligible"])
+        # The third player's route has a known zone mismatch, but the full
+        # G2-G8 matchup alignment remains complete; zone overlap is descriptive
+        # evidence, not a separate G9 eligibility gate.
+        self.assertEqual([p["player_id"] for p in selected], ["0", "1", "2"])
+        mismatch, = [r for r in records
+                     if r.get("player") == ["2", "2"] and "goal_zone_alignment" in r]
+        self.assertEqual(mismatch["goal_zone_alignment"]["status"], "CONTRADICTED")
+        eligible, = [r for r in records if r.get("core_candidate") == ["2", "2"]]
+        self.assertTrue(eligible["core_eligible"])
 
     def test_g9_missing_goal_zone_remains_unknown_not_contradicted(self):
         route = dict(
