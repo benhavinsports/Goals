@@ -1,10 +1,10 @@
-# NHL Blender — Unrestricted permanent gate rules (December 9, 2026)
-Authority: user-approved permanent gate screenshot, December 9. Supersedes earlier Unrestricted interpretations. One gate sequence for every matchup. Goalie weakness → Skater fit → Scoring route → Survivor → Core.
+# NHL Blender — Unrestricted permanent gate rules (current December 16, 2026)
+Authority: user-approved permanent gate screenshot, December 9, with subsequent Ledger-first and G9/G10 instructions. Supersedes earlier Unrestricted interpretations. One gate sequence for every matchup. Goalie weakness → Skater fit → Scoring route → Survivor → Core.
 
 ## 01 / Find the attack
 ### G0 — Target goalie & lane (PERMANENT)
-Compare both goalies' NHL EDGE saves, goals allowed and save rates by zone. Lock one goalie, one lane and one attacking side per game.
-- Check each goalie's NHL EDGE saves, goals and save rates by shot-origin zone.
+Compare both goalies using the saved Master Ledger weakness profiles. Lock one goalie, one lane and one attacking side per game.
+- Use existing Ledger fields first; external evidence is for absent fields or current confirmations, not a replacement for saved profiles.
 - Lock one target goalie, one weak lane and one attacking side.
 - No team-strength comparison, overall save rate, or raw-goal-total shortcut.
 ### G1 — Eligible player pool (PERMANENT)
@@ -46,9 +46,12 @@ Trace the credited goal event that created access to the finish. A previous assi
 ### G8 — Finishing ownership
 Confirm that the candidate owns the finish as the credited scorer, not merely as the setup player.
 ### G9 — Matchup & slate decision
-Compare the supported routes and their challengers. The engine resolves survivors and the slate selections; same-game picks can qualify.
+Blend the cumulative G0–G8 conclusions and promote the strongest complete aligned scoring situation per matchup. Preserve all evaluated candidates and their evidence; do not restart evaluation, introduce a new restriction, or silently drop a survivor.
 ### G10 — Core assembly
-Publish exactly what G9 selected, 3–4 names when supported. No reranking, manual adds or filler.
+Assemble the Core 3 from three different games, or Core 2 when only two games are available, from G9's resolved matchup survivors. Publish the full survivor list and the exact Core. No manual adds, same-game pairing, or filler.
+
+## Decision verification (audit only)
+Verify every recorded advancement, candidate handoff, source identity and final publication against the current trace and saved input snapshot. Report discrepancies separately; never use the audit as an additional scoring gate, silently eliminate candidates, or alter frozen records. Identical frozen inputs and engine version must reproduce the same decision. A correct execution is not a guarantee of the sporting outcome.
 
 ## Run rules
 Label projected vs. confirmed. Keep evidence and flags. Freeze at puck drop. No stale picks, manual substitutions, or forced spots. PP = power play.
