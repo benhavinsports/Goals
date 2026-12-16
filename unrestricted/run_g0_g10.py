@@ -925,13 +925,11 @@ def run(ledger, roster, date):
                         signature(e) for e in hand_matches if all(signature(e))
                     })
                     lane_evidence = selected_lane_goal_evidence(edge_profile, selected_lane, as_of)
-                    if not goalie_routes:
-                        record(4, **identity, decision="PENDING", advanced=False,
+                    if lane_evidence["decision"] == "ELIMINATED":
+                        record(4, **identity, decision="ELIMINATED", advanced=False,
                                selected_g0_lane=selected_lane,
                                skater_edge_lane_evidence=lane_evidence,
-                               reason="target-goalie finishing-action/net-entry concessions not documented")
-                        issue(4, "target-goalie finishing-mechanism evidence must be collected",
-                              blocking=False, player_id=pid, game_id=gid, goalie_id=goalie)
+                               reason=lane_evidence["reason"])
                         continue
                     if lane_evidence["decision"] == "PENDING":
                         record(4, **identity, decision="PENDING", advanced=False,
@@ -941,11 +939,13 @@ def run(ledger, roster, date):
                         issue(4, "official skater credited-goal evidence for the selected G0 lane must be collected",
                               blocking=False, player_id=pid, game_id=gid, goalie_id=goalie)
                         continue
-                    if lane_evidence["decision"] == "ELIMINATED":
-                        record(4, **identity, decision="ELIMINATED", advanced=False,
+                    if not goalie_routes:
+                        record(4, **identity, decision="PENDING", advanced=False,
                                selected_g0_lane=selected_lane,
                                skater_edge_lane_evidence=lane_evidence,
-                               reason=lane_evidence["reason"])
+                               reason="target-goalie finishing-action/net-entry concessions not documented")
+                        issue(4, "target-goalie finishing-mechanism evidence must be collected",
+                              blocking=False, player_id=pid, game_id=gid, goalie_id=goalie)
                         continue
 
                     aligned_mechanisms = [
