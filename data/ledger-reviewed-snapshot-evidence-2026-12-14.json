@@ -5869,6 +5869,13 @@
           "receipt_kind": "official_exact_event_replay_with_independent_report",
           "observation": "Exact official clip shows Stützle’s one-timer behind Murray as he reaches toward the blocker side. The Canadian Press event account independently and explicitly attributes this exact Dylan Cozens feed and scoring shot to a blocker-side finish against Murray. It is distinct from Batherson’s later redirect and the shootout.",
           "corroborating_source": "https://infonews.ca/news/7951314/senators-rally-to-beat-predators-3-2-in-shootout/"
+        },
+        "edgeArea": {
+          "value": "low_slot",
+          "source": "https://www.nhl.com/video/nsh-ott-stutzle-scores-ppg-against-matt-murray-6406624752112",
+          "type": "official_clip",
+          "source_sha256": "d2a4c36c7edf3ce299efa65c7a81ffda008bc267fdecfd059668d668c9fd0ac0",
+          "observation": "NHL rear replay at 31.9–32.6 s shows Stützle’s one-touch release between the faceoff dots, below their level and outside the crease. The official event location independently corroborates the low slot, not the entry point."
         }
       }
     },
@@ -34995,6 +35002,26 @@
           "type": "official_clip",
           "source_sha256": "7ef47da7e8f0bdce723bd3ca0b114dfb9b4cea0916412a5b41b7335d97e53816",
           "observation": "Behind-net replay at 30.25–31.25 s shows the puck entering on left-catching Knight’s stick side. Broad side only."
+        }
+      }
+    },
+    {
+      "gameId": "2026020187",
+      "eventId": 130,
+      "shooterId": 8481617,
+      "goalieId": 8485545,
+      "date": "2026-10-26",
+      "period": 1,
+      "timeInPeriod": "06:10",
+      "officialShotType": "deflected",
+      "nhl_play_by_play_sha256": "e7af5efbbb6a628d1534c50eebc500b2c6bdc8c91363cf00b65882c598599e68",
+      "fields": {
+        "edgeArea": {
+          "value": "low_slot",
+          "source": "https://www.nhl.com/video/det-edm-podkolzin-scores-goal-against-michal-postava-6407448833112",
+          "type": "official_clip",
+          "source_sha256": "f96cfb8a3090ed829e9250785e861698bb3685aea1b78051a29eb079527c9016",
+          "observation": "NHL overhead replay at 29–31 s places Podkolzin’s skates in the middle directly above the painted crease while Draisaitl’s pass redirects in off him. The official event location corroborates low slot; the camera does not establish broad net side."
         }
       }
     }
