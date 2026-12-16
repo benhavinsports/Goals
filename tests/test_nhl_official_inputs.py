@@ -26,6 +26,19 @@ class Inputs(unittest.TestCase):
         self.assertEqual(row["shot_origin_xy"], [74, -2])
         for absent in ("goalieTarget", "finishingAction", "opportunityOrigin", "published_at"):
             self.assertNotIn(absent, row)
+    def test_keeps_official_strength_from_the_scoring_teams_perspective(self):
+        for code, away, home in [("1551", "EV", "EV"), ("1451", "PK", "PP"),
+                                 ("1541", "PP", "PK"), ("1431", "PP", "PK"),
+                                 ("0651", None, None), ("", None, None)]:
+            for side, expected in [("awayTeam", away), ("homeTeam", home)]:
+                with self.subTest(code=code, side=side):
+                    p = game()
+                    p[side]["score"] = 1
+                    p["homeTeam" if side == "awayTeam" else "awayTeam"]["score"] = 0
+                    p["plays"][0]["details"]["eventOwnerTeamId"] = p[side]["id"]
+                    p["plays"][0]["situationCode"] = code
+                    self.assertEqual(self.parse(p)[0].get("strength"), expected)
+
     def test_shootout_tally_excludes_shooter(self):
         p = game()
         p["homeTeam"]["score"] = 2
