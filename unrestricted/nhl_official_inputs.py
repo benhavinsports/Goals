@@ -15,6 +15,11 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from time import sleep
 
+if __package__:
+    from .permanent_gate_evidence import strength
+else:
+    from permanent_gate_evidence import strength
+
 NHL = "https://api-web.nhle.com/v1"
 FINAL_STATES = {"OFF", "FINAL"}
 
@@ -108,7 +113,7 @@ def normalize_goals(payload, game_id, game_day, observed, source):
             raise ValueError(f"incomplete/duplicate credited goal in {game_id}/{event_id}")
         seen.add(event_id)
         goalie = d.get("goalieInNetId")
-        situation = play.get("situationCode", "")
+        situation = str(play.get("situationCode") or "")
         # Situation code is away goalie, away skaters, home skaters, home goalie.
         # Never infer an empty net merely because an event has no goalie ID.
         opposing_goalie_digit = situation[-1 if team == away["id"] else 0] if len(situation) == 4 else ""
@@ -126,6 +131,10 @@ def normalize_goals(payload, game_id, game_day, observed, source):
             "replay_url": play.get("pptReplayUrl"), "highlight_url": d.get("highlightClipSharingUrl"),
             "source": source, "observed_at": observed,
         }
+        documented_strength = strength(situation, team == home["id"])
+        if documented_strength and row["emptyNet"] is False:
+            row["strength"] = documented_strength
+            row["situationCode"] = situation
         # Capture what the source actually said, not a guessed creation or goalie target.
         if d.get("shotType") in {"tip-in", "deflected"}:
             row["official_deflection"] = d["shotType"]
