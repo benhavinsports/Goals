@@ -1,0 +1,651 @@
+{
+  "date": "2026-12-16",
+  "engine": "unrestricted-g0-g10",
+  "stage": "projected",
+  "verified": false,
+  "core": [],
+  "survivors": [],
+  "pregame": true,
+  "candidate_pool": [],
+  "evaluated_players": 0,
+  "publishedAt": "2026-12-16T05:15:20.056114+00:00",
+  "as_of": "2026-12-16T05:13:03Z",
+  "run_id": "2026-12-16.projected.20ebb7ff315ffedd5258f5e9",
+  "source_commit": "56f53c417a9ad4390ac44c6c9c1566f9de5dd960",
+  "source_workflow_run_id": "49724445162",
+  "trigger_event": "push",
+  "games_covered": 0,
+  "games_scheduled": 4,
+  "ledger_evidence_handoff": {
+    "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
+    "clip_annotations_available": 913,
+    "clip_event_matches": 699,
+    "clip_fields_applied": 539,
+    "clip_source_receipts_added": 87,
+    "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
+    "snapshot_review_events_available": 1405,
+    "snapshot_review_event_matches": 1202,
+    "snapshot_review_fields_available": 1908,
+    "snapshot_review_fields_applied": 878,
+    "snapshot_review_source_receipts_added": 1602,
+    "enriched_events": 1531,
+    "conflict_count": 65,
+    "conflicts": [
+      {
+        "event": [
+          "2026020529",
+          "885",
+          "8486067",
+          "8478024"
+        ],
+        "field": "finishingAction",
+        "existing": "snap",
+        "ledger_value": "one_timer",
+        "source": "https://www.nhl.com/video/ana-tor-mckenna-scores-goal-against-ville-husso-6409669130112"
+      },
+      {
+        "event": [
+          "2026020517",
+          "317",
+          "8478493",
+          "8482076"
+        ],
+        "field": "finishingAction",
+        "existing": "put_back",
+        "ledger_value": "wrist",
+        "source": "https://www.nhl.com/video/wpg-min-eriksson-ek-scores-goal-against-nicolas-daws-6409628562112"
+      },
+      {
+        "event": [
+          "2026020523",
+          "122",
+          "8474574",
+          "8480981"
+        ],
+        "field": "finishingAction",
+        "existing": "wrist",
+        "ledger_value": "snap",
+        "source": "https://www.nhl.com/video/tyler-myers-with-a-goal-vs-st-louis-blues-6409635623112"
+      },
+      {
+        "event": [
+          "2026020504",
+          "402",
+          "8485388",
+          "8481692"
+        ],
+        "field": "finishingAction",
+        "existing": "put_back",
+        "ledger_value": "backhand",
+        "source": "https://www.nhl.com/video/cgy-nyi-eklund-scores-goal-against-dustin-wolf-6409547475112"
+      },
+      {
+        "event": [
+          "2026020506",
+          "885",
+          "8476460",
+          "8482123"
+        ],
+        "field": "finishingAction",
+        "existing": "snap",
+        "ledger_value": "one_timer",
+        "source": "https://www.nhl.com/video/chi-wpg-scheifele-scores-goal-against-drew-commesso-6409543273112"
+      },
+      {
+        "event": [
+          "2026020486",
+          "756",
+          "8478483",
+          "8484170"
+        ],
+        "field": "finishingAction",
+        "existing": "slap",
+        "ledger_value": "snap",
+        "source": "https://www.nhl.com/video/vgk-mtl-marner-scores-ppg-against-jacob-fowler-6409450226112"
+      },
+      {
+        "event": [
+          "2026020469",
+          "408",
+          "8482095",
+          "8476883"
+        ],
+        "field": "edgeArea",
+        "existing": "l_circle",
+        "ledger_value": "high_slot",
+        "source": "https://www.nhl.com/video/tbl-ott-kleven-scores-goal-against-andrei-vasilevskiy-6409330611112"
+      },
+      {
+        "event": [
+          "2026020475",
+          "454",
+          "8483499",
+          "8479979"
+        ],
+        "field": "finishingAction",
+        "existing": "wrist",
+        "ledger_value": "snap",
+        "source": "https://www.nhl.com/video/dal-van-ohgren-scores-ppg-against-jake-oettinger-6409336662112"
+      },
+      {
+        "event": [
+          "2026020460",
+          "667",
+          "8478975",
+          "8473575"
+        ],
+        "field": "finishingAction",
+        "existing": "put_back",
+        "ledger_value": "backhand",
+        "source": "https://www.nhl.com/video/sjs-nyi-marchment-scores-goal-against-semyon-varlamov-6409295210112"
+      },
+      {
+        "event": [
+          "2026020449",
+          "537",
+          "8481721",
+          "8476999"
+        ],
+        "field": "finishingAction",
+        "existing": "snap",
+        "ledger_value": "wrist",
+        "source": "https://www.nhl.com/video/njd-ott-gritsyuk-scores-goal-against-linus-ullmark-6409242491112"
+      },
+      {
+        "event": [
+          "2026020447",
+          "230",
+          "8479343",
+          "8479973"
+        ],
+        "field": "finishingAction",
+        "existing": "wrist",
+        "ledger_value": "snap",
+        "source": "https://www.nhl.com/video/wpg-uta-keller-scores-goal-against-stuart-skinner-6409188461112"
+      },
+      {
+        "event": [
+          "2026020447",
+          "755",
+          "8479343",
+          "8479973"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "slap",
+        "source": "https://www.nhl.com/video/wpg-uta-keller-scores-goal-against-stuart-skinner-6409192372112"
+      },
+      {
+        "event": [
+          "2026020438",
+          "183",
+          "8480801",
+          "8478009"
+        ],
+        "field": "shooterArchetype",
+        "existing": "interior_receiver",
+        "ledger_value": "net_front_redirector",
+        "source": "https://www.nhl.com/video/fla-nyi-tkachuk-scores-goal-against-ilya-sorokin-6409121868112"
+      },
+      {
+        "event": [
+          "2026020433",
+          "899",
+          "8486067",
+          "8478435"
+        ],
+        "field": "finishingAction",
+        "existing": "put_back",
+        "ledger_value": "backhand",
+        "source": "https://www.nhl.com/video/phi-tor-mckenna-scores-ppg-against-dan-vladar-6409069951112"
+      },
+      {
+        "event": [
+          "2026020429",
+          "83",
+          "8478401",
+          "8482447"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "backhand",
+        "source": "https://www.nhl.com/video/van-bos-zacha-scores-ppg-against-leevi-merilainen-6409018681112"
+      },
+      {
+        "event": [
+          "2026020393",
+          "154",
+          "8480002",
+          "8475660"
+        ],
+        "field": "finishingAction",
+        "existing": "put_back",
+        "ledger_value": "snap",
+        "source": "https://www.nhl.com/video/njd-cbj-hischier-scores-goal-against-cam-talbot-6408894761112"
+      },
+      {
+        "event": [
+          "2026020394",
+          "843",
+          "8481032",
+          "8480193"
+        ],
+        "field": "finishingAction",
+        "existing": "deflection",
+        "ledger_value": "one_timer",
+        "source": "https://www.nhl.com/video/van-det-cotter-scores-goal-against-daniil-tarasov-6408901663112"
+      },
+      {
+        "event": [
+          "2026020383",
+          "909",
+          "8478407",
+          "8480843"
+        ],
+        "field": "finishingAction",
+        "existing": "slap",
+        "ledger_value": "one_timer",
+        "source": "https://www.nhl.com/video/ana-sea-dunn-scores-goal-against-lukas-dostal-6408799100112"
+      },
+      {
+        "event": [
+          "2026020375",
+          "752",
+          "8484164",
+          "8477465"
+        ],
+        "field": "finishingAction",
+        "existing": "put_back",
+        "ledger_value": "wrist",
+        "source": "https://www.nhl.com/video/edm-stl-dvorsky-scores-goal-against-tristan-jarry-6408747613112"
+      },
+      {
+        "event": [
+          "2026020359",
+          "244",
+          "8486161",
+          "8481611"
+        ],
+        "field": "finishingAction",
+        "existing": "wrist",
+        "ledger_value": "snap",
+        "source": "https://www.nhl.com/video/edm-car-michaels-scores-goal-against-pyotr-kochetkov-6408707658112"
+      },
+      {
+        "event": [
+          "2026020359",
+          "709",
+          "8475791",
+          "8482221"
+        ],
+        "field": "finishingAction",
+        "existing": "put_back",
+        "ledger_value": "backhand",
+        "source": "https://www.nhl.com/video/edm-car-hall-scores-goal-against-devon-levi-6408707230112"
+      },
+      {
+        "event": [
+          "2026020359",
+          "721",
+          "8480830",
+          "8482221"
+        ],
+        "field": "finishingAction",
+        "existing": "wrist",
+        "ledger_value": "snap",
+        "source": "https://www.nhl.com/video/edm-car-svechnikov-scores-ppg-against-devon-levi-6408708964112"
+      },
+      {
+        "event": [
+          "2026020359",
+          "947",
+          "8480830",
+          "8482221"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "slap",
+        "source": "https://www.nhl.com/video/edm-car-svechnikov-scores-goal-against-devon-levi-6408709022112"
+      },
+      {
+        "event": [
+          "2026020371",
+          "683",
+          "8481557",
+          "8482447"
+        ],
+        "field": "finishingAction",
+        "existing": "backhand",
+        "ledger_value": "one_timer",
+        "source": "https://www.nhl.com/video/min-van-boldy-scores-goal-against-leevi-merilainen-6408724400112"
+      },
+      {
+        "event": [
+          "2026020347",
+          "758",
+          "8475287",
+          "8476932"
+        ],
+        "field": "finishingAction",
+        "existing": "slap",
+        "ledger_value": "one_timer",
+        "source": "https://www.nhl.com/video/lak-tor-haula-scores-goal-against-anthony-stolarz-6408627929112"
+      },
+      {
+        "event": [
+          "2026020349",
+          "661",
+          "8474590",
+          "8482221"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "slap",
+        "source": "https://www.nhl.com/video/edm-tbl-carlson-scores-ppg-against-devon-levi-6408630403112"
+      },
+      {
+        "event": [
+          "2026020356",
+          "487",
+          "8475754",
+          "8480843"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "slap",
+        "source": "https://www.nhl.com/video/ana-col-nelson-scores-ppg-against-lukas-dostal-6408632672112"
+      },
+      {
+        "event": [
+          "2026020356",
+          "623",
+          "8475754",
+          "8480843"
+        ],
+        "field": "finishingAction",
+        "existing": "wrist",
+        "ledger_value": "backhand",
+        "source": "https://www.nhl.com/video/ana-col-nelson-scores-goal-against-lukas-dostal-6408633088112"
+      },
+      {
+        "event": [
+          "2026020357",
+          "271",
+          "8484800",
+          "8482447"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "slap",
+        "source": "https://www.nhl.com/video/van-sea-catton-scores-ppg-against-leevi-merilainen-6408633334112"
+      },
+      {
+        "event": [
+          "2026020346",
+          "554",
+          "8477070",
+          "8478406"
+        ],
+        "field": "finishingAction",
+        "existing": "wrist",
+        "ledger_value": "one_timer",
+        "source": "https://www.nhl.com/video/liam-o-brien-with-a-goal-vs-colorado-avalanche-6408578699112"
+      },
+      {
+        "event": [
+          "2026020335",
+          "703",
+          "8481617",
+          "8474593"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "wrist",
+        "source": "https://www.nhl.com/video/edm-fla-podkolzin-scores-ppg-against-jacob-markstrom-6408524097112"
+      },
+      {
+        "event": [
+          "2026020339",
+          "732",
+          "8483445",
+          "8476412"
+        ],
+        "field": "finishingAction",
+        "existing": "snap",
+        "ledger_value": "one_timer",
+        "source": "https://www.nhl.com/video/ana-stl-gauthier-scores-ppg-against-jordan-binnington-6408528517112"
+      },
+      {
+        "event": [
+          "2026020323",
+          "1090",
+          "8475200",
+          "8478872"
+        ],
+        "field": "finishingAction",
+        "existing": "deflection",
+        "ledger_value": "one_timer",
+        "source": "https://www.nhl.com/video/sjs-uta-orlov-scores-goal-against-karel-vejmelka-6408403634112"
+      },
+      {
+        "event": [
+          "2026020280",
+          "307",
+          "8480995",
+          "8479973"
+        ],
+        "field": "finishingAction",
+        "existing": "put_back",
+        "ledger_value": "backhand",
+        "source": "https://www.nhl.com/video/tbl-wpg-holmberg-scores-goal-against-stuart-skinner-6408116069112"
+      },
+      {
+        "event": [
+          "2026020270",
+          "350",
+          "8477407",
+          "8474596"
+        ],
+        "field": "finishingAction",
+        "existing": "wrist",
+        "ledger_value": "one_timer",
+        "source": "https://www.nhl.com/video/njd-nyi-duclair-scores-goal-against-jake-allen-6408082493112"
+      },
+      {
+        "event": [
+          "2026020275",
+          "770",
+          "8471675",
+          "8475311"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "deflection",
+        "source": "https://www.nhl.com/video/pit-lak-crosby-scores-goal-against-darcy-kuemper-6408089762112"
+      },
+      {
+        "event": [
+          "2026020276",
+          "183",
+          "8475218",
+          "8482447"
+        ],
+        "field": "finishingAction",
+        "existing": "slap",
+        "ledger_value": "one_timer",
+        "source": "https://www.nhl.com/video/van-edm-ekholm-scores-goal-against-leevi-merilainen-6408089638112"
+      },
+      {
+        "event": [
+          "2026020262",
+          "147",
+          "8482097",
+          "8482982"
+        ],
+        "field": "finishingAction",
+        "existing": "put_back",
+        "ledger_value": "backhand",
+        "source": "https://www.nhl.com/video/cbj-buf-quinn-scores-goal-against-jet-greaves-6408044095112"
+      },
+      {
+        "event": [
+          "2026020251",
+          "401",
+          "8482964",
+          "8482657"
+        ],
+        "field": "finishingAction",
+        "existing": "slap",
+        "ledger_value": "one_timer",
+        "source": "https://www.nhl.com/video/uta-mtl-xhekaj-scores-goal-against-sebastian-cossa-6407989679112"
+      },
+      {
+        "event": [
+          "2026020252",
+          "879",
+          "8483890",
+          "8480193"
+        ],
+        "field": "finishingAction",
+        "existing": "snap",
+        "ledger_value": "wrist",
+        "source": "https://www.nhl.com/video/vgk-det-bowman-scores-goal-against-daniil-tarasov-6407995614112"
+      },
+      {
+        "event": [
+          "2026020255",
+          "747",
+          "8485388",
+          "8483548"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "slap",
+        "source": "https://www.nhl.com/video/car-nyi-eklund-scores-goal-against-brandon-bussi-6407992666112"
+      },
+      {
+        "event": [
+          "2026020248",
+          "1049",
+          "8483493",
+          "8474593"
+        ],
+        "field": "edgeArea",
+        "existing": "r_point",
+        "ledger_value": "high_slot",
+        "source": "https://www.nhl.com/video/chi-fla-nazar-scores-goal-against-jacob-markstrom-6407934969112"
+      },
+      {
+        "event": [
+          "2026020249",
+          "684",
+          "8477960",
+          "8482137"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "deflection",
+        "source": "https://www.nhl.com/video/sjs-lak-kempe-scores-ppg-against-yaroslav-askarov-6407939970112"
+      },
+      {
+        "event": [
+          "2026020249",
+          "916",
+          "8486103",
+          "8475311"
+        ],
+        "field": "finishingAction",
+        "existing": "deflection",
+        "ledger_value": "wrist",
+        "source": "https://www.nhl.com/video/sjs-lak-stenberg-scores-ppg-against-darcy-kuemper-6407940608112"
+      },
+      {
+        "event": [
+          "2026020237",
+          "1030",
+          "8480289",
+          "8484170"
+        ],
+        "field": "finishingAction",
+        "existing": "snap",
+        "ledger_value": "wrist",
+        "source": "https://www.nhl.com/video/wpg-mtl-barron-scores-goal-against-jacob-fowler-6407879707112"
+      },
+      {
+        "event": [
+          "2026020244",
+          "534",
+          "8482705",
+          "8475809"
+        ],
+        "field": "finishingAction",
+        "existing": "put_back",
+        "ledger_value": "backhand",
+        "source": "https://www.nhl.com/video/col-cbj-sillinger-scores-goal-against-scott-wedgewood-6407874717112"
+      },
+      {
+        "event": [
+          "2026020245",
+          "353",
+          "8482809",
+          "8477424"
+        ],
+        "field": "finishingAction",
+        "existing": "put_back",
+        "ledger_value": "backhand",
+        "source": "https://www.nhl.com/video/car-nsh-blake-scores-goal-against-juuse-saros-6407878388112"
+      },
+      {
+        "event": [
+          "2026020246",
+          "419",
+          "8483445",
+          "8480947"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "slap",
+        "source": "https://www.nhl.com/video/ana-van-gauthier-scores-ppg-against-kevin-lankinen-6407880191112"
+      },
+      {
+        "event": [
+          "2026020246",
+          "804",
+          "8483445",
+          "8480947"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "slap",
+        "source": "https://www.nhl.com/video/ana-van-gauthier-scores-ppg-against-kevin-lankinen-6407882327112"
+      },
+      {
+        "event": [
+          "2026020229",
+          "627",
+          "8480220",
+          "8478872"
+        ],
+        "field": "finishingAction",
+        "existing": "snap",
+        "ledger_value": "deflection",
+        "source": "https://www.nhl.com/video/uta-phi-cates-scores-goal-against-karel-vejmelka-6407759750112"
+      }
+    ],
+    "goal_creation": {
+      "snapshot_observed_at": "2026-12-15T01:24:05Z",
+      "annotations_available": 1,
+      "exact_event_matches": 0,
+      "fields_applied": 0,
+      "unmatched_annotations": [
+        [
+          "2025020681",
+          "1035",
+          "8484801"
+        ]
+      ],
+      "conflicts": [],
+      "status": "APPLIED"
+    }
+  }
+}
