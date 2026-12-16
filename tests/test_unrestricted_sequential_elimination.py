@@ -165,11 +165,11 @@ def fixture():
 
 
 class SequentialEliminationTests(unittest.TestCase):
-    def test_pending_g4_candidate_does_not_veto_three_other_complete_survivors(self):
+    def test_g4_does_not_reuse_g3_hand_filter_to_mark_candidate_pending(self):
         ledger, roster = fixture()
-        # p1 is a documented right-shot forward, and the target goalie has a
-        # credited right-shot forward concession. The event has no documented
-        # finishing action/net-entry, so only p1 remains pending at G4.
+        # p1 is a right-shot forward. The right-shot concession has no
+        # finishing action/net-entry, but the target goalie has separate
+        # credited put-back/low-glove concessions. G3 and G4 remain independent.
         ledger["historicalOfficialPbpEvents"].append(
             goal("goalie-ag", 4, "right-finisher", "AG", hand="right",
                  action=None, target=None))
@@ -185,7 +185,8 @@ class SequentialEliminationTests(unittest.TestCase):
         p1_g4, = [r for r in out["gate_trace"]["G4"]["records"]
                   if r["player_id"] == "p1"]
         self.assertEqual(p1_g3["decision"], "PASS")
-        self.assertEqual(p1_g4["decision"], "PENDING")
+        self.assertEqual(p1_g4["decision"], "PASS")
+        self.assertTrue(p1_g4["g3_hand_filter_not_reused_for_g4"])
         for pid in ("p0", "p4", "p5"):
             row, = [r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == pid]
             self.assertEqual(row["decision"], "PASS")
@@ -193,7 +194,7 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(out["core"], [])
         self.assertFalse(any(row["gate"] == "G4" for row in out["blocking_errors"]))
 
-    def test_minority_hand_passes_and_cannot_borrow_opposite_hand_weakness(self):
+    def test_minority_hand_passes_g3_while_g4_uses_full_goalie_finish_concessions(self):
         ledger, roster = fixture()
         ledger["historicalOfficialPbpEvents"].append(
             goal("goalie-ag", 4, "right-finisher", "AG", hand="right",
@@ -203,9 +204,30 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(row3["target_goalie_credited_goals_by_hand"], {"left": 3, "right": 1})
         self.assertEqual(row3["decision"], "PASS")
         row4, = [r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == "p1"]
-        self.assertEqual([r["target"] for r in row4["aligned_mechanisms"]], ["high_glove"])
+        self.assertEqual([r["target"] for r in row4["aligned_mechanisms"]], ["high_glove", "low_glove"])
+        self.assertTrue(row4["g3_hand_filter_not_reused_for_g4"])
         row5, = [r for r in out["gate_trace"]["G5"]["records"] if r["player_id"] == "p1"]
         self.assertEqual(row5["current_access"][0]["target"], "high_glove")
+
+    def test_g4_uses_all_goalie_concessions_independent_of_g3_hand_subset(self):
+        ledger, roster = fixture()
+        # p1 shoots right. The only right-shot concession has no finish/net
+        # entry, while the goalie has a separate left-shot put-back/high-glove
+        # concession. G3 and G4 are independent: G3 uses the right-shot event;
+        # G4 must still see the goalie's full put-back/high-glove weakness.
+        ledger["historicalOfficialPbpEvents"].append(
+            goal("goalie-ag", 4, "right-finisher", "AG", hand="right",
+                 action=None, target=None))
+        ledger["historicalOfficialPbpEvents"].append(
+            goal("goalie-ag", 5, "left-finisher", "AG", hand="left",
+                 action="put_back", target="high_glove"))
+        out = run(ledger, roster, DAY)
+        row3, = [r for r in out["gate_trace"]["G3"]["records"] if r["player_id"] == "p1"]
+        row4, = [r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == "p1"]
+        self.assertEqual(row3["decision"], "PASS")
+        self.assertEqual(row4["decision"], "PASS")
+        self.assertIn("high_glove", [r["target"] for r in row4["aligned_mechanisms"]])
+        self.assertTrue(row4["g3_hand_filter_not_reused_for_g4"])
 
     def test_g4_requires_credited_goal_in_the_exact_g0_lane(self):
         ledger, roster = fixture()

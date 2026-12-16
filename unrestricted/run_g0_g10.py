@@ -921,8 +921,13 @@ def run(ledger, roster, date):
                     # mechanism. Use the official Master Ledger NHL EDGE skater
                     # own-goal split; do not substitute shot attempts or a broad PBP
                     # coordinate band for this lane.
+                    # G3 already owns shooter-hand/position matching. G4 must
+                    # read the target goalie's full credited-goal mechanism and
+                    # net-entry concessions, not re-filter them through G3's hand
+                    # subset and accidentally discard independently documented
+                    # goalie weaknesses.
                     goalie_routes = sorted({
-                        signature(e) for e in hand_matches if all(signature(e))
+                        signature(e) for e in conceded if all(signature(e))
                     })
                     lane_evidence = selected_lane_goal_evidence(edge_profile, selected_lane, as_of)
                     if lane_evidence["decision"] == "ELIMINATED":
@@ -969,6 +974,8 @@ def run(ledger, roster, date):
                            ],
                            aligned_mechanisms=aligned_mechanisms,
                            no_head_to_head_requirement=True,
+                           g3_hand_filter_not_reused_for_g4=True,
+                           g4_concession_scope="all_target_goalie_credited_concessions",
                            lane_and_action_and_net_entry_are_separate_fields=True)
                     if not g4_pass:
                         continue
