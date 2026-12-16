@@ -434,6 +434,15 @@
       "verifiedDisplayName": "Elvis Merzlikins"
     },
     {
+      "playerId": "8478888",
+      "positionCode": "C",
+      "raw_sha256": "f97d0d6e1b3b8ff85e1471b420c4209fbacbc0cb10fc58ba4076cfe1c4c3c2d1",
+      "retrieved_at": "2026-12-16T20:46:07.544961+00:00",
+      "shootsCatches": "L",
+      "source": "https://api-web.nhle.com/v1/player/8478888/landing",
+      "verifiedDisplayName": "Cameron Hughes"
+    },
+    {
       "playerId": "8478971",
       "positionCode": "G",
       "raw_sha256": "e6bfc397aae12bd734b3897fa485206576244b32ca523b401b386d58f97feaf8",
@@ -1083,6 +1092,15 @@
       "archivedRosterAppearances": 3
     },
     {
+      "playerId": "8484464",
+      "positionCode": "D",
+      "raw_sha256": "807ffec7b10cb9675bfe8581ac1257e69efff7d84ed05d18808b5596804cbb05",
+      "retrieved_at": "2026-12-16T20:46:07.472778+00:00",
+      "shootsCatches": "L",
+      "source": "https://api-web.nhle.com/v1/player/8484464/landing",
+      "verifiedDisplayName": "Noah Chadwick"
+    },
+    {
       "playerId": "8484529",
       "positionCode": "C",
       "raw_sha256": "6c108e9e3613d1a103adb06d890d85e5a958d3e5138654f877cafda6f8534bbd",
@@ -1139,6 +1157,15 @@
       "verifiedDisplayName": "Jackson Parsons"
     },
     {
+      "playerId": "8485467",
+      "positionCode": "C",
+      "raw_sha256": "7bbbc72c017c6324c1352ed7405d4b8b85929d65b55d112f605d92e43fd5bbca",
+      "retrieved_at": "2026-12-16T20:46:07.665064+00:00",
+      "shootsCatches": "L",
+      "source": "https://api-web.nhle.com/v1/player/8485467/landing",
+      "verifiedDisplayName": "Luke Haymes"
+    },
+    {
       "playerId": "8485493",
       "positionCode": "R",
       "raw_sha256": "7583deee0d9a9cb204315e7dc487cb3592eb99c6d9b2527f01283a10e6346102",
@@ -1166,6 +1193,15 @@
       "verifiedDisplayName": "Viggo Björck",
       "replacesAsciiDamagedDisplayName": "Viggo Bjrck",
       "archivedRosterAppearances": 35
+    },
+    {
+      "playerId": "8486056",
+      "positionCode": "C",
+      "raw_sha256": "a38b6b4d1af25d86bda1a3bd6a7f6f6a7b3d284c99b730b6c70370b8196f4051",
+      "retrieved_at": "2026-12-16T20:46:07.704901+00:00",
+      "shootsCatches": "R",
+      "source": "https://api-web.nhle.com/v1/player/8486056/landing",
+      "verifiedDisplayName": "Tyson Gross"
     },
     {
       "playerId": "8486540",
