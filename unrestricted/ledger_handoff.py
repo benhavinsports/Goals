@@ -427,14 +427,8 @@ def profile_labels(permanent, scouting, as_of):
     return sorted(saved - {""})
 
 
-def published_card_archetype_labels(card, kind, season, as_of):
-    """Mirror the public Ledger's sourced, current-season archetype category lookup.
-
-    The player-card UI joins its archetype annotation to the same official
-    credited goal before showing a category. The live Blender adapter must use
-    that same join rather than relying only on the older permanent/scouting
-    label fields.
-    """
+def published_card_archetype_evidence(card, kind, season, as_of):
+    """Return the exact sourced archetype receipts used by the public Ledger category view."""
     if not isinstance(card, dict) or not isinstance(season, str) or len(season) != 8:
         return []
     goalie = kind == "goalies"
@@ -470,7 +464,7 @@ def published_card_archetype_labels(card, kind, season, as_of):
                 and row.get("source") and row.get("shooterArchetype")):
             annotations.setdefault(key, []).append(row)
 
-    labels = set()
+    evidence = {}
     for event in card.get("joined_goal_events", []) or []:
         key = game_event_key(event)
         if not belongs_to_card(event) or not all(key):
@@ -491,9 +485,26 @@ def published_card_archetype_labels(card, kind, season, as_of):
         if "shooterArchetype" in blocked:
             continue
 
+        def add(value, source, receipt, evidence_type):
+            archetype = label(value)
+            if not archetype or not source:
+                return
+            published_at = (receipt.get("published_at") or receipt.get("observed_at")
+                            or event.get("published_at") or event.get("observed_at")
+                            or as_of.isoformat())
+            row = {
+                "gameId": key[0], "eventId": key[1],
+                "shooterId": str(event.get("shooterId")),
+                "goalieId": str(event.get("goalieId") or credited.get("goalieId") or ""),
+                "date": event.get("date") or credited.get("date"),
+                "shooterArchetype": archetype, "source": source,
+                "published_at": published_at, "ledger_category_evidence_type": evidence_type,
+            }
+            evidence[(key[0], key[1], archetype, source)] = row
+
         direct = label(event.get("shooterArchetype"))
         if direct and event.get("shooterArchetypeSource"):
-            labels.add(direct)
+            add(direct, event.get("shooterArchetypeSource"), event, "joined_goal_event")
 
         matched_annotations = [
             row for row in annotations.get(key, [])
@@ -502,11 +513,19 @@ def published_card_archetype_labels(card, kind, season, as_of):
         ]
         annotation_labels = {label(row.get("shooterArchetype")) for row in matched_annotations
                              if row.get("source") and label(row.get("shooterArchetype"))}
-        # Conflicting annotations for one credited goal are not resolved by
-        # ordering; the public card's unresolved field review remains pending.
         if len(annotation_labels) == 1:
-            labels.update(annotation_labels)
-    return sorted(labels)
+            for row in matched_annotations:
+                if label(row.get("shooterArchetype")) in annotation_labels:
+                    add(row.get("shooterArchetype"), row.get("source"), row,
+                        "matched_scorer_annotation")
+
+    return [evidence[key] for key in sorted(evidence)]
+
+
+def published_card_archetype_labels(card, kind, season, as_of):
+    """Mirror the public Ledger's sourced, current-season archetype category lookup."""
+    return sorted({row["shooterArchetype"]
+                   for row in published_card_archetype_evidence(card, kind, season, as_of)})
 
 
 def archetype_decision(known, target):
@@ -629,6 +648,43 @@ def concession_styles(profile, ledger, scouting, goalie_id, lane, as_of):
         season_start = f"{year}-09-01"
 
     result = {}
+    # The public Master Ledger exposes a goalie-wide "documented scorer
+    # archetypes conceded to" category. Consume those exact card receipts
+    # directly; do not require a second reconstruction through lane-event
+    # indexes before G2 can see a category already displayed on the card.
+    for category in profile.get("documented_concession_archetype_evidence", []) or []:
+        if not isinstance(category, dict) or not current(category, as_of):
+            continue
+        archetype = label(category.get("shooterArchetype"))
+        source = category.get("source")
+        game_id = str(category.get("gameId") or "")
+        event_id = str(category.get("eventId") or "")
+        shooter_id = str(category.get("shooterId") or "")
+        if not archetype or not source or not game_id or not event_id or not shooter_id:
+            continue
+        scorer = skaters.get(shooter_id) or {}
+        saved_scorer = saved_skaters.get(shooter_id) or {}
+        result[(game_id, event_id, archetype, "GOALIE_PROFILE")] = {
+            "game_id": game_id, "event_id": event_id,
+            "date": category.get("date"), "goalie_id": str(goalie_id),
+            "shooter_id": shooter_id, "shooter_name": (
+                scorer.get("name") or saved_scorer.get("name")
+            ),
+            "goal_zone": None, "lane_status": "GOALIE_PROFILE",
+            "lane_pending_reason": "documented goalie-wide Master Ledger weakness category; no exact G0 lane asserted",
+            "goal_zone_source": source,
+            "archetype": archetype, "source": source,
+            "evidence_type": "published_master_ledger_goalie_card_category",
+            "scorer_profile_receipt": {
+                "player_id": shooter_id,
+                "name": scorer.get("name") or saved_scorer.get("name"),
+                "profile_as_of": ledger.get("as_of"),
+                "documented_archetype_labels": profile_labels(
+                    {**scorer, "as_of": ledger.get("as_of")}, saved_scorer, as_of
+                ),
+                "profile_link_status": "LINKED" if scorer or saved_scorer else "PROFILE_NOT_FOUND",
+            },
+        }
     for row in rows:
         if not isinstance(row, dict):
             continue
