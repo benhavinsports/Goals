@@ -151,6 +151,16 @@ def fixture():
     ledger["permanent_player_profiles"]={"as_of": AS_OF, "skaters":profiles,
        "goalies":{"HG":{"latest_goalie_edge_zone_profile":snap(9,.8)},
                   "AG":{"latest_goalie_edge_zone_profile":snap(5,.1)}}}
+    # Same official NHL EDGE area taxonomy as the G0 target-goalie lane.
+    # Tests use credited goals only; SOG is present but never used to pass G4.
+    ledger["skater_edge_profiles"] = {
+        pid: {
+            "playerId": pid, "source": NHL, "published_at": AS_OF,
+            "scope": "NHL_EDGE_SKATER_OWN_GOALS_BY_RINK_ORIGIN",
+            "sourceType": "NHL_EDGE_OFFICIAL_SKATER_GOAL_ORIGIN",
+            "areas": {"high_slot": {"goals": 1, "sog": 2, "source": NHL}},
+        } for pid in players
+    }
     return ledger, roster
 
 
@@ -196,6 +206,28 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual([r["target"] for r in row4["aligned_mechanisms"]], ["high_glove"])
         row5, = [r for r in out["gate_trace"]["G5"]["records"] if r["player_id"] == "p1"]
         self.assertEqual(row5["current_access"][0]["target"], "high_glove")
+
+    def test_g4_requires_credited_goal_in_the_exact_g0_lane(self):
+        ledger, roster = fixture()
+        # p0 has the matching put-back action and target-goalie concession,
+        # but the official NHL EDGE profile documents no own goal in G0's lane.
+        ledger["skater_edge_profiles"]["p0"]["areas"]["high_slot"]["goals"] = 0
+        out = run(ledger, roster, DAY)
+        row, = [r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == "p0"]
+        self.assertEqual(row["selected_g0_lane"], "high_slot")
+        self.assertEqual(row["skater_edge_lane_evidence"]["own_credited_goals_in_g0_lane"], 0)
+        self.assertEqual(row["decision"], "ELIMINATED")
+
+    def test_g4_missing_skater_edge_lane_profile_stays_pending(self):
+        ledger, roster = fixture()
+        del ledger["skater_edge_profiles"]["p0"]
+        out = run(ledger, roster, DAY)
+        row, = [r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == "p0"]
+        self.assertEqual(row["decision"], "PENDING")
+        self.assertFalse(any(
+            error.get("gate") == "G4" and error.get("player_id") == "p0"
+            for error in out["blocking_errors"]
+        ))
 
     def test_g5_keeps_documented_action_with_current_unit_not_old_goal_date_or_target(self):
         ledger, roster = fixture()
