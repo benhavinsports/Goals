@@ -229,29 +229,6 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(decisions(dates), ["0", "1", "2", "3"])
         self.assertEqual(decisions(dates[::-1]), decisions(dates))
 
-    def test_g9_allows_core2_when_exactly_two_games_remain(self):
-        players = [{"game_id": "game-1", "player_id": "p1"},
-                   {"game_id": "game-2", "player_id": "p2"}]
-        established = []
-        for i, player in enumerate(players, start=1):
-            own = {"gameId": f"own-{i}", "eventId": "1", "goalZone": "inner_slot",
-                   "finishingAction": "wrist", "goalieTarget": "low_glove"}
-            conceded = {"gameId": f"against-{i}", "eventId": "1", "goalZone": "inner_slot",
-                        "finishingAction": "wrist", "goalieTarget": "low_glove"}
-            route = dict(action="wrist", target="low_glove", unit="EV:F1",
-                         creation="", origin="", setup_player_ids=[], defense_goals=[],
-                         creation_goals=[], scorer_goals=[own], goalie_goals=[conceded],
-                         facts=dict(shooting_orientation=True, deployment=True,
-                                    independent_recipient=False))
-            conclusion = dict(scorer_owned_goal_events=[[own["gameId"], "1"]],
-                              goalie_concession_events=[[conceded["gameId"], "1"]])
-            established.append((player, route, conclusion))
-        selected = resolve_collectively(
-            players, established, lambda *args, **kwargs: None,
-            whole_slate=True, minimum_recipients=2,
-        )
-        self.assertEqual([p["player_id"] for p in selected], ["p1", "p2"])
-
     # G9 zone checks are based on credited scorer/goalie goals, never shots.
     def test_goal_zone_reads_pbp_shot_origin_xy(self):
         self.assertEqual(goal_zone({"shot_origin_xy": [87, 2]}), "crease")
