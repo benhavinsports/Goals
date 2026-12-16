@@ -191,6 +191,26 @@ class PlayerLedgerRecapsTest(unittest.TestCase):
                     self.assertEqual(enrich(dict(curated), {}), curated)
 
 
+    def test_connor_wrist_replaces_legacy_pass_stamped_as_pbp_on_both_mirrors(self):
+        pbp = "https://api-web.nhle.com/v1/gamecenter/2026020506/play-by-play"
+        row = dict(gameId="2026020506", eventId=608, date="2026-12-10",
+                   shooterId=8478398, goalieId=8482123, period=2, timeInPeriod="08:10",
+                   officialShotType="wrist", official_source=pbp, emptyNet=False,
+                   annotation_source=GAME_0506_LEGACY_RECAP, finishingAction="backhand",
+                   ledgerFinishSource=pbp,
+                   clip="https://nhl.com/video/chi-wpg-connor-scores-goal-against-drew-commesso-6409541123112")
+        for player_id in (8478398, "8478398"):
+            corrected = enrich(dict(row, shooterId=player_id), {})
+            self.assertEqual(corrected["finishingAction"], "wrist")
+            self.assertEqual(corrected["ledgerFinishSource"], pbp)
+            self.assertEqual(corrected["ledgerPreviousFinish"]["value"], "backhand")
+            self.assertEqual(enrich(dict(corrected), {}), corrected)
+        for change in ({"clip": "https://nhl.com/video/other-6409543273112"},
+                       {"annotation_source": GAME_0506_RECAP},
+                       {"ledgerFinishSource": "https://www.nhl.com/news/curated-source"}):
+            candidate = dict(row, **change)
+            self.assertEqual(enrich(dict(candidate), {}), candidate)
+
     def test_spencer_knight_exact_clip_receipts_do_not_mix_fields(self):
         cases = [
             ('2026020454', 634, 8474564, '2026-12-03', 2, '09:58', 'finishingAction', 'put_back', '6409246699112'),

@@ -170,7 +170,17 @@ def enrich_reviewed_finish(row):
         return row
     if current and current != finish:
         legacy = row.get("annotation_source") or row.get("source")
-        if prior is None or prior != current or current_source or legacy != GAME_0506_LEGACY_RECAP:
+        # The merged mirror can stamp the PBP URL onto this legacy recap value.
+        # For Connor's exact clip the PBP says wrist, and the recap's backhand
+        # is Björck's pass, not the scoring touch. Keep all other sourced
+        # disagreements untouched.
+        clip = (row.get("clip") or "").replace("https://nhl.com/", "https://www.nhl.com/", 1)
+        misattributed_pbp = (
+            event_id == "608" and current_source == source
+            and clip == "https://www.nhl.com/video/chi-wpg-connor-scores-goal-against-drew-commesso-6409541123112"
+        )
+        if (prior is None or prior != current or legacy != GAME_0506_LEGACY_RECAP
+                or (current_source and not misattributed_pbp)):
             return row
         row["ledgerPreviousFinish"] = {"value": current, "source": legacy}
     row["finishingAction"] = finish
