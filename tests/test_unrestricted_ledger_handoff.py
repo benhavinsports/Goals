@@ -15,12 +15,12 @@ class LedgerHandoff(unittest.TestCase):
         as_of = datetime(2026, 12, 16, 12, tzinfo=timezone.utc)
         identity = {"gameId":"2026020225", "eventId":"433", "shooterId":"1",
                     "goalieId":"2", "date":"2026-11-01",
-                    "source":"https://www.nhl.com/game", "published_at":"2026-12-15"}
+                    "source":"https://www.nhl.com/game", "published_at":"2026-12-15T00:00:00Z"}
         lane = dict(identity, edgeArea="outside_r", edgeAreaSource=identity["source"])
         style = dict(identity, shooterArchetype="rebound_finisher",
                      shooterArchetypeSource=identity["source"])
         other = dict(style, shooterId="9", shooterArchetype="interior_receiver")
-        ledger = {"as_of":"2026-12-15", "skaters":{"1":{"name":"Test"}},
+        ledger = {"as_of":"2026-12-15T00:00:00Z", "skaters":{"1":{"name":"Test"}},
                   "verified_goal_event_ledger":[lane,style,other]}
         rows = concession_styles({},ledger,{},"2","outside_r",as_of)
         self.assertEqual({r["archetype"] for r in rows},{"rebound_finisher"})
@@ -32,7 +32,7 @@ class LedgerHandoff(unittest.TestCase):
         row = {"game_id":"2026020225","event_id":"433","shooter_id":"1",
                "goalie_id":"2","date":"2026-11-01","source":source,
                "target_lane":"outside_r","finishing_action":"wrist"}
-        ledger = {"as_of":"2026-12-15","skaters":{"1":{
+        ledger = {"as_of":"2026-12-15T00:00:00Z","skaters":{"1":{
             "documented_archetype_labels":["rebound_finisher"],"goal_events":[row]}}}
         receipts = concession_styles({},ledger,{},"2","outside_r",cutoff)
         self.assertEqual({r["archetype"] for r in receipts},{"rebound_finisher"})
