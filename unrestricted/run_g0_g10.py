@@ -424,10 +424,9 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
             axes["G7_source_supported_puck_creation"] = True
         # Compare each coherent scoring situation across mechanisms. A player
         # is not required to reproduce every unrelated shot of a teammate.
-        # Different matching zones are equally descriptive forms of evidence.
-        comparable = {("credited_goal_zone_alignment" if axis.startswith("scorer_goal_zone_match:") else axis)
-                      for axis in axes}
-        profiles[key(p)].append((route_identity, frozenset(comparable)))
+        # Preserve the actual matched zones as distinct evidence, without
+        # requiring the same action/net-entry identity between rivals.
+        profiles[key(p)].append((route_identity, frozenset(axes)))
         record(9, player=list(key(p)), route={"unit": route["unit"],
                "action": route["action"], "net_entry": route["target"],
                "creation": route["creation"], "origin": route["origin"],
