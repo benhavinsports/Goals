@@ -6,6 +6,62 @@
   "core": [],
   "survivors": [
     {
+      "game_id": "2026020548",
+      "player_id": "8480448",
+      "player": "Parker Kelly",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020548",
+      "player_id": "8476455",
+      "player": "Gabriel Landeskog",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020548",
+      "player_id": "8477476",
+      "player": "Artturi Lehkonen",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020548",
+      "player_id": "8480039",
+      "player": "Martin Necas",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020548",
+      "player_id": "8475754",
+      "player": "Brock Nelson",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020548",
+      "player_id": "8475768",
+      "player": "Jaden Schwartz",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020548",
+      "player_id": "8482768",
+      "player": "Fedor Svechkov",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+    },
+    {
       "game_id": "2026020549",
       "player_id": "8478444",
       "player": "Brock Boeser",
@@ -35,7 +91,7 @@
       "player": "Michael Misa",
       "team": "SJS",
       "opponent": "VGK",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
     },
     {
       "game_id": "2026020550",
@@ -65,6 +121,62 @@
   "pregame": true,
   "candidate_pool": [
     {
+      "game_id": "2026020548",
+      "player_id": "8480448",
+      "player": "Parker Kelly",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020548",
+      "player_id": "8476455",
+      "player": "Gabriel Landeskog",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020548",
+      "player_id": "8477476",
+      "player": "Artturi Lehkonen",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020548",
+      "player_id": "8480039",
+      "player": "Martin Necas",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020548",
+      "player_id": "8475754",
+      "player": "Brock Nelson",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020548",
+      "player_id": "8475768",
+      "player": "Jaden Schwartz",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020548",
+      "player_id": "8482768",
+      "player": "Fedor Svechkov",
+      "team": "COL",
+      "opponent": "NYI",
+      "status": "DEFEATED IN G9"
+    },
+    {
       "game_id": "2026020549",
       "player_id": "8478444",
       "player": "Brock Boeser",
@@ -94,7 +206,7 @@
       "player": "Michael Misa",
       "team": "SJS",
       "opponent": "VGK",
-      "status": "G9 SUPPORTED"
+      "status": "DEFEATED IN G9"
     },
     {
       "game_id": "2026020550",
@@ -121,12 +233,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 7,
-  "publishedAt": "2026-12-16T11:27:51.229111+00:00",
-  "as_of": "2026-12-16T11:25:31Z",
-  "run_id": "2026-12-16.projected.f4cc0386ff638e741989f40f",
-  "source_commit": "8799c5ca1cd5aace5e23feea851d30fddbe7e85a",
-  "source_workflow_run_id": "49785363587",
+  "evaluated_players": 14,
+  "publishedAt": "2026-12-16T11:37:42.778118+00:00",
+  "as_of": "2026-12-16T11:37:19Z",
+  "run_id": "2026-12-16.projected.65de36dd903fc11467f33cac",
+  "source_commit": "e6619a76734f82d3163b8cf352a7fbbd6f1ebfa9",
+  "source_workflow_run_id": "49787429141",
   "trigger_event": "push",
   "games_covered": 4,
   "games_scheduled": 4,
