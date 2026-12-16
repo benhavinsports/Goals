@@ -20,10 +20,12 @@ if __package__:
     from .nhl_official_inputs import NHL, collect, utc_now, official_json, open_public
     from .nhl_projected_lineups import projected_games
     from .execution_lock import assert_live_date, verify_runner, verify_result
+    from .decision_audit import audit_decisions
 else:
     from nhl_official_inputs import NHL, collect, utc_now, official_json, open_public
     from nhl_projected_lineups import projected_games
     from execution_lock import assert_live_date, verify_runner, verify_result
+    from decision_audit import audit_decisions
 
 ANNOTATIONS = {
     "providerOriginZone", "providerOriginSource", "providerOriginRecordId", "providerOriginApproximate",
@@ -717,6 +719,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
     verify_result(result, capture["date"], mode, version_receipt)
     result["run_id"] = f'{capture["date"]}.{mode}.{fingerprint[:24]}'
     result["input_sha256"] = fingerprint
+    result["decision_audit"] = audit_decisions(result, ledger, roster)
     result["official_input_capture"] = {
         "observed_at": capture["observed_at"],
         "source_snapshot_sha256": evidence.get("source_snapshot_sha256"),
