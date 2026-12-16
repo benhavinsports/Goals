@@ -7,6 +7,14 @@
   "survivors": [
     {
       "game_id": "2026020547",
+      "player_id": "8482157",
+      "player": "Will Cuylle",
+      "team": "NYR",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020547",
       "player_id": "8481789",
       "player": "Tye Kartye",
       "team": "NYR",
@@ -170,6 +178,14 @@
   "candidate_pool": [
     {
       "game_id": "2026020547",
+      "player_id": "8482157",
+      "player": "Will Cuylle",
+      "team": "NYR",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020547",
       "player_id": "8481789",
       "player": "Tye Kartye",
       "team": "NYR",
@@ -329,12 +345,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 20,
-  "publishedAt": "2026-12-16T12:58:01.356124+00:00",
-  "as_of": "2026-12-16T12:56:55Z",
-  "run_id": "2026-12-16.projected.e76f8a47741223175a1147f2",
-  "source_commit": "54878707f5519016c6add2a02b019b045d12876b",
-  "source_workflow_run_id": "49801663944",
+  "evaluated_players": 21,
+  "publishedAt": "2026-12-16T13:23:47.322167+00:00",
+  "as_of": "2026-12-16T13:23:13Z",
+  "run_id": "2026-12-16.projected.7ae8c5851f7806261c018248",
+  "source_commit": "e4301b1e46d8fd20f0fc74875a7725d1b9854e8d",
+  "source_workflow_run_id": "49806715997",
   "trigger_event": "push",
   "games_covered": 4,
   "games_scheduled": 4,
