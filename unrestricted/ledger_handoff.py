@@ -21,8 +21,11 @@ def label(value):
 def current(row, as_of):
     try:
         stamp = utc_instant(row.get("published_at") or row.get("as_of"))
-        return bool(stamp and as_of and stamp <= as_of)
-    except (TypeError, ValueError):
+        cutoff = (as_of if hasattr(as_of, "tzinfo") else utc_instant(as_of))
+        if cutoff is not None and cutoff.utcoffset() is None:
+            cutoff = None
+        return bool(stamp and cutoff and stamp <= cutoff)
+    except (AttributeError, TypeError, ValueError):
         return False
 
 
