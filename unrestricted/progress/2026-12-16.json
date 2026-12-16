@@ -22,22 +22,6 @@
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
-      "game_id": "2026020547",
-      "player_id": "8484136",
-      "player": "Max Sasson",
-      "team": "NYR",
-      "opponent": "PHI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
-      "player_id": "8475172",
-      "player": "Nazem Kadri",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020548",
       "player_id": "8480448",
       "player": "Parker Kelly",
@@ -47,48 +31,8 @@
     },
     {
       "game_id": "2026020548",
-      "player_id": "8476455",
-      "player": "Gabriel Landeskog",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
-      "player_id": "8477476",
-      "player": "Artturi Lehkonen",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
-      "player_id": "8480039",
-      "player": "Martin Necas",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
       "player_id": "8475754",
       "player": "Brock Nelson",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
-      "player_id": "8475768",
-      "player": "Jaden Schwartz",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
-      "player_id": "8482768",
-      "player": "Fedor Svechkov",
       "team": "COL",
       "opponent": "NYI",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -103,24 +47,8 @@
     },
     {
       "game_id": "2026020549",
-      "player_id": "8482055",
-      "player": "Drew O'Connor",
-      "team": "VAN",
-      "opponent": "ANA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020549",
       "player_id": "8483499",
       "player": "Liam Ohgren",
-      "team": "VAN",
-      "opponent": "ANA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020549",
-      "player_id": "8482079",
-      "player": "Marco Rossi",
       "team": "VAN",
       "opponent": "ANA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -161,14 +89,6 @@
       "game_id": "2026020550",
       "player_id": "8475726",
       "player": "Tyler Toffoli",
-      "team": "SJS",
-      "opponent": "VGK",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020550",
-      "player_id": "8477505",
-      "player": "Alexander Wennberg",
       "team": "SJS",
       "opponent": "VGK",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -193,22 +113,6 @@
       "status": "G9 SUPPORTED"
     },
     {
-      "game_id": "2026020547",
-      "player_id": "8484136",
-      "player": "Max Sasson",
-      "team": "NYR",
-      "opponent": "PHI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
-      "player_id": "8475172",
-      "player": "Nazem Kadri",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020548",
       "player_id": "8480448",
       "player": "Parker Kelly",
@@ -218,48 +122,8 @@
     },
     {
       "game_id": "2026020548",
-      "player_id": "8476455",
-      "player": "Gabriel Landeskog",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
-      "player_id": "8477476",
-      "player": "Artturi Lehkonen",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
-      "player_id": "8480039",
-      "player": "Martin Necas",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
       "player_id": "8475754",
       "player": "Brock Nelson",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
-      "player_id": "8475768",
-      "player": "Jaden Schwartz",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
-      "player_id": "8482768",
-      "player": "Fedor Svechkov",
       "team": "COL",
       "opponent": "NYI",
       "status": "G9 SUPPORTED"
@@ -274,24 +138,8 @@
     },
     {
       "game_id": "2026020549",
-      "player_id": "8482055",
-      "player": "Drew O'Connor",
-      "team": "VAN",
-      "opponent": "ANA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020549",
       "player_id": "8483499",
       "player": "Liam Ohgren",
-      "team": "VAN",
-      "opponent": "ANA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020549",
-      "player_id": "8482079",
-      "player": "Marco Rossi",
       "team": "VAN",
       "opponent": "ANA",
       "status": "G9 SUPPORTED"
@@ -335,22 +183,14 @@
       "team": "SJS",
       "opponent": "VGK",
       "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020550",
-      "player_id": "8477505",
-      "player": "Alexander Wennberg",
-      "team": "SJS",
-      "opponent": "VGK",
-      "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 21,
-  "publishedAt": "2026-12-16T13:23:47.322167+00:00",
-  "as_of": "2026-12-16T13:23:13Z",
-  "run_id": "2026-12-16.projected.7ae8c5851f7806261c018248",
-  "source_commit": "e4301b1e46d8fd20f0fc74875a7725d1b9854e8d",
-  "source_workflow_run_id": "49806715997",
+  "evaluated_players": 11,
+  "publishedAt": "2026-12-16T13:49:27.219348+00:00",
+  "as_of": "2026-12-16T13:47:23Z",
+  "run_id": "2026-12-16.projected.38b6b449b3b06e16be8a9bcb",
+  "source_commit": "b36dd3d28daf23781d3a9bbf39cf07977e759b1b",
+  "source_workflow_run_id": "49811374472",
   "trigger_event": "push",
   "games_covered": 4,
   "games_scheduled": 4,
