@@ -35024,6 +35024,28 @@
           "observation": "NHL overhead replay at 29–31 s places Podkolzin’s skates in the middle directly above the painted crease while Draisaitl’s pass redirects in off him. The official event location corroborates low slot; the camera does not establish broad net side."
         }
       }
+    },
+    {
+      "gameId": "2026020076",
+      "eventId": 1091,
+      "shooterId": 8480208,
+      "goalieId": 8483575,
+      "date": "2026-10-10",
+      "period": 3,
+      "timeInPeriod": "18:37",
+      "officialShotType": "deflected",
+      "nhl_play_by_play_sha256": "d5596781a4c276897aed60aa2d4a12c42d78537e9454d8082a7cee2d07da8241",
+      "fields": {
+        "edgeArea": {
+          "value": "crease",
+          "source": "https://www.nhl.com/video/topic/highlights/nsh-ott-batherson-scores-goal-against-matt-murray-6406629011112",
+          "type": "official_clip",
+          "source_sha256": "9b4ec256dfc58b213051f866445f626f585506e7f34a404e5a4c08543f11c6cf",
+          "corroborating_clip": "https://nhl.com/video/nsh-ott-pinto-scores-goal-against-matt-murray-6406627326112",
+          "corroborating_video_sha256": "8afc8f99cb55e29595d973242d586ae79550a94f8216816ec066d691236fd02c",
+          "observation": "Exact NHL rear replay shows credited Batherson (#19) at the crease by Murray’s right pad when the puck redirects off him, distinct from Pinto’s earlier touch above the crease. Both NHL versions show the same third-period 18:37 tying goal; the archived play-by-play verifies Batherson and the goalie."
+        }
+      }
     }
   ]
 }
