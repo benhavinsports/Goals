@@ -207,6 +207,26 @@ class SequentialEliminationTests(unittest.TestCase):
         row5, = [r for r in out["gate_trace"]["G5"]["records"] if r["player_id"] == "p1"]
         self.assertEqual(row5["current_access"][0]["target"], "high_glove")
 
+    def test_g4_uses_all_goalie_concessions_independent_of_g3_hand_subset(self):
+        ledger, roster = fixture()
+        # p1 shoots right. The only right-shot concession has no finish/net
+        # entry, while the goalie has a separate left-shot put-back/high-glove
+        # concession. G3 and G4 are independent: G3 uses the right-shot event;
+        # G4 must still see the goalie's full put-back/high-glove weakness.
+        ledger["historicalOfficialPbpEvents"].append(
+            goal("goalie-ag", 4, "right-finisher", "AG", hand="right",
+                 action=None, target=None))
+        ledger["historicalOfficialPbpEvents"].append(
+            goal("goalie-ag", 5, "left-finisher", "AG", hand="left",
+                 action="put_back", target="high_glove"))
+        out = run(ledger, roster, DAY)
+        row3, = [r for r in out["gate_trace"]["G3"]["records"] if r["player_id"] == "p1"]
+        row4, = [r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == "p1"]
+        self.assertEqual(row3["decision"], "PASS")
+        self.assertEqual(row4["decision"], "PASS")
+        self.assertIn("high_glove", [r["target"] for r in row4["aligned_mechanisms"]])
+        self.assertTrue(row4["g3_hand_filter_not_reused_for_g4"])
+
     def test_g4_requires_credited_goal_in_the_exact_g0_lane(self):
         ledger, roster = fixture()
         # p0 has the matching put-back action and target-goalie concession,
