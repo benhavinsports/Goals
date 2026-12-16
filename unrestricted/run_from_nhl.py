@@ -536,9 +536,7 @@ def published_player_card_inputs(document, as_of, slate_day):
             published_card_archetype_evidence,
         )
     except ImportError:
-        from ledger_handoff import (
-            published_card_archetype_evidence, published_card_archetype_labels,
-        )
+        from ledger_handoff import published_card_archetype_evidence
     stamp = document["as_of"]
     season = (document.get("official_season_coverage") or {}).get("season")
     if instant(stamp) > instant(as_of) or document["date"] > slate_day:
