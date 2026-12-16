@@ -19,9 +19,11 @@ from concurrent.futures import ThreadPoolExecutor
 if __package__:
     from .nhl_official_inputs import NHL, collect, utc_now, official_json, open_public
     from .nhl_projected_lineups import projected_games
+    from .execution_lock import assert_live_date, verify_runner, verify_result
 else:
     from nhl_official_inputs import NHL, collect, utc_now, official_json, open_public
     from nhl_projected_lineups import projected_games
+    from execution_lock import assert_live_date, verify_runner, verify_result
 
 ANNOTATIONS = {
     "providerOriginZone", "providerOriginSource", "providerOriginRecordId", "providerOriginApproximate",
@@ -689,6 +691,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         ledger["opportunities"].extend(derived_opportunities)
         ledger["deployments"].extend(derived_deployments)
     runner = Path(__file__).with_name("run_g0_g10.py")
+    version_receipt = verify_runner(runner)
     with TemporaryDirectory(prefix="blender-inputs-") as tmp:
         path = Path(tmp)
         ledger_path, roster_path = path / "ledger.json", path / "roster.json"
@@ -711,7 +714,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         result = json.loads(completed.stdout)
     canonical = json.dumps([ledger, roster], sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     fingerprint = sha256(canonical.encode("utf-8")).hexdigest()
-    result["engine"] = "unrestricted-g0-g10"
+    verify_result(result, capture["date"], mode, version_receipt)
     result["run_id"] = f'{capture["date"]}.{mode}.{fingerprint[:24]}'
     result["input_sha256"] = fingerprint
     result["official_input_capture"] = {
@@ -771,6 +774,8 @@ def main():
     parser.add_argument("--input-snapshot-dir", type=Path)
     parser.add_argument("--game-id", help="Optionally isolate one official scheduled game ID for a standalone G0-G10 run")
     args = parser.parse_args()
+    assert_live_date(args.slate_date)
+    verify_runner(Path(__file__).with_name("run_g0_g10.py"))
     capture = collect(args.slate_date, args.lookback, recaps=True)
     if args.game_id:
         selected = [g for g in capture["official_schedule"] if str(g["game_id"]) == str(args.game_id)]

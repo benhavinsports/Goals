@@ -1,4 +1,6 @@
-# Unrestricted Blender — reconstructed November 24 baseline
+# ARCHIVED — November 24 experimental baseline
+
+**Historical record only. Not an active execution contract.** Current live authority: [G0–G10 contract](G0-G10-CONTRACT.md), [Ledger cutover](LEDGER-CUTOVER.md), and [execution instructions](../AGENTS.md).
 
 This is the November 24 no-mandatory-exclusivity experiment, not the earlier November 19 exclusive-route rule. These are functional stages of the reconstruction, not a claim that the legacy G0–G18 and overlay have been executed or replaced.
 

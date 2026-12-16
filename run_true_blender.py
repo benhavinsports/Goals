@@ -453,6 +453,8 @@ def main():
     args = p.parse_args()
     date = args.date or datetime.now(ZoneInfo("America/New_York")).date().isoformat()
     datetime.strptime(date, "%Y-%m-%d")
+    if date >= datetime.now(ZoneInfo("America/New_York")).date().isoformat():
+        p.error("Archived selector cannot run a live slate; use python -m unrestricted.run_from_nhl DATE --mode MODE")
     asyncio.run(run(date, args.mode.upper()))
 
 if __name__ == "__main__":

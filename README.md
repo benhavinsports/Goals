@@ -2,19 +2,15 @@
 
 A clean repository for the user's NHL goal-scorer identification and pairing engine.
 
-## Decision authority
+## Current live execution authority (December 16, 2026)
 
-The integrated selection authority is `nhl_true_blender_engine.engine.execute`. Research adapters collect evidence; they do not choose players. The engine carries the full master gate sequence G0–G18 (including G10.5) and the independent original overlay operations. One canonical G18 card is the only selection authority.
+The **only** current selection engine is Unrestricted G0–G10: `unrestricted/run_g0_g10.py`, invoked by `unrestricted/run_from_nhl.py`. Follow [AGENTS.md](AGENTS.md), the [current gate contract](unrestricted/G0-G10-CONTRACT.md) and its [Ledger-first cutover](unrestricted/LEDGER-CUTOVER.md). The live workflow is `.github/workflows/live-execution.yml`; its version guard verifies the current Eastern slate, runner path, G0–G10 identity and returned trace. Do not reconstruct decisions from old cards or archives.
 
-## Rebuild provenance
+The published [player Ledger](https://benhavinsports.github.io/Goals/ledger.html) is the profile authority. Execution is separate from development; do not edit gates, Ledger, or saved cards to resolve an execution request.
 
-- `docs/MASTER_SPEC.md`: restored master supplied by the user.
-- `docs/ORIGINAL_BLENDER_CONFORMANCE.md`: original master-prompt conformance contract and execution-order findings recovered from the prior engine repository.
-- `nhl_true_blender_engine/`: ported engine, source adapters, evidence, storage, audit and recovery modules.
-- `run_true_blender.py`: engine runner.
-- `gate_executor.py`: ordered evidence-bound gate trace utility.
+## Historical source archive — not live selection authority
 
-The old repository is used as source material only. All new commits and future repairs are in this repository.
+The earlier engine, master spec, overlay, `run_true_blender.py`, and experimental gate documents remain for historical audit only. Do not run them for current selections. Shared evidence utilities under `nhl_true_blender_engine/` are not themselves selection engines.
 
 ## Projected lineup provenance
 
@@ -26,13 +22,13 @@ G4 collects player-owned shot-type evidence from both official NHL dated play-by
 
 MoneyPuck attribution: https://moneypuck.com/data.htm. Its published shot-event dataset excludes blocked attempts and its archive freshness is not assumed by the engine.
 
-## Critical fidelity note
+## Archived original-engine fidelity note
 
 The retrieved conformance contract documents the full G0–G18 and 16 overlay operations, their ownership map and their timing. It does **not** contain a verbatim numbered list of the user's separate 17 scoring-alignment situations. The engine must not fabricate or substitute those 17 situations. Exact situation definitions and pairing logic must be recovered from the original user-authored material before claiming that the 17-situation layer is implemented.
 
-## Current status
+## Verification note
 
-**Engine source port in progress; not yet live-certified.** No Core is claimed. A passing import/test run is not a verified live slate, canonical Core, or publication.
+A version check or passing test is not a verified live slate, canonical Core, or publication. Read the dated native G0–G10 output.
 
 ## Local verification
 
