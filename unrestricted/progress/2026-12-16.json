@@ -79,22 +79,6 @@
     },
     {
       "game_id": "2026020550",
-      "player_id": "8478975",
-      "player": "Mason Marchment",
-      "team": "SJS",
-      "opponent": "VGK",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020550",
-      "player_id": "8485402",
-      "player": "Michael Misa",
-      "team": "SJS",
-      "opponent": "VGK",
-      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020550",
       "player_id": "8480748",
       "player": "Kiefer Sherwood",
       "team": "SJS",
@@ -194,22 +178,6 @@
     },
     {
       "game_id": "2026020550",
-      "player_id": "8478975",
-      "player": "Mason Marchment",
-      "team": "SJS",
-      "opponent": "VGK",
-      "status": "DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020550",
-      "player_id": "8485402",
-      "player": "Michael Misa",
-      "team": "SJS",
-      "opponent": "VGK",
-      "status": "DEFEATED IN G9"
-    },
-    {
-      "game_id": "2026020550",
       "player_id": "8480748",
       "player": "Kiefer Sherwood",
       "team": "SJS",
@@ -233,12 +201,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 14,
-  "publishedAt": "2026-12-16T11:43:22.655883+00:00",
-  "as_of": "2026-12-16T11:42:51Z",
-  "run_id": "2026-12-16.projected.a97de75ac6cb95a98e20c3a4",
-  "source_commit": "42b403677bb3a9fa67f995c4281fca48b1cbfbee",
-  "source_workflow_run_id": "49788323308",
+  "evaluated_players": 12,
+  "publishedAt": "2026-12-16T11:46:51.523257+00:00",
+  "as_of": "2026-12-16T11:46:21Z",
+  "run_id": "2026-12-16.projected.f1a72e3df1995b7038c82d4d",
+  "source_commit": "50d6393b109d599ae9b2cebd7365f231b111a198",
+  "source_workflow_run_id": "49788956982",
   "trigger_event": "push",
   "games_covered": 4,
   "games_scheduled": 4,
@@ -246,16 +214,16 @@
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 913,
     "clip_event_matches": 757,
-    "clip_fields_applied": 52,
-    "clip_source_receipts_added": 0,
+    "clip_fields_applied": 58,
+    "clip_source_receipts_added": 1,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1405,
     "snapshot_review_event_matches": 1256,
     "snapshot_review_fields_available": 1908,
-    "snapshot_review_fields_applied": 44,
-    "snapshot_review_source_receipts_added": 1333,
+    "snapshot_review_fields_applied": 52,
+    "snapshot_review_source_receipts_added": 1338,
     "enriched_events": 1622,
-    "conflict_count": 76,
+    "conflict_count": 77,
     "conflicts": [
       {
         "event": [
@@ -643,6 +611,18 @@
       },
       {
         "event": [
+          "2026020329",
+          "260",
+          "8482055",
+          "8479394"
+        ],
+        "field": "finishingAction",
+        "existing": "wrist",
+        "ledger_value": "put_back",
+        "source": "https://www.nhl.com/video/van-vgk-o-connor-scores-goal-against-carter-hart-6408434097112"
+      },
+      {
+        "event": [
           "2026020321",
           "204",
           "8476873",
@@ -844,18 +824,6 @@
         "existing": "one_timer",
         "ledger_value": "slap",
         "source": "https://www.nhl.com/video/ana-van-gauthier-scores-ppg-against-kevin-lankinen-6407880191112"
-      },
-      {
-        "event": [
-          "2026020246",
-          "804",
-          "8483445",
-          "8480947"
-        ],
-        "field": "finishingAction",
-        "existing": "one_timer",
-        "ledger_value": "slap",
-        "source": "https://www.nhl.com/video/ana-van-gauthier-scores-ppg-against-kevin-lankinen-6407882327112"
       }
     ],
     "goal_creation": {
