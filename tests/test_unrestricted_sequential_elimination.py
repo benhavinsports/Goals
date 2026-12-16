@@ -298,9 +298,9 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertIn("scorer_goal_zone_match:outer_slot", axes)
         self.assertNotIn("scorer_goal_zone_matches_target_goalie_goal_zone", axes)
 
-    def test_g9_compares_exact_zone_routes_without_treating_different_zones_as_equal(self):
-        # These three players are in the same matchup. A route that covers
-        # another cannot eliminate a different, incomparable route.
+    def test_g9_preserves_independent_goalie_matches_without_player_comparison(self):
+        # Each player is evaluated against the goalie, not another player's
+        # collection of zones. Additional zones cannot eliminate a teammate.
         players = [{"game_id": "same-game", "player_id": str(i)} for i in range(3)]
         zone_sets = [
             ["inner_slot", "outer_slot"],
@@ -332,19 +332,11 @@ class SequentialEliminationTests(unittest.TestCase):
             players, established, lambda gate, **row: records.append(row),
             whole_slate=True,
         )
-        # Candidate 0 covers candidate 1's exact inner-slot evidence.
-        # Candidate 2's crease route is distinct, leaving a two-player local
-        # frontier; G9 must not pick one by sort order.
         self.assertEqual(selected, [])
-        self.assertTrue(any(r.get("better_supported") == ["same-game", "0"]
-                            and r.get("challenger") == ["same-game", "1"]
-                            for r in records))
-        self.assertFalse(any(r.get("better_supported") == ["same-game", "0"]
-                             and r.get("challenger") == ["same-game", "2"]
-                             for r in records))
+        self.assertFalse(any("better_supported" in r or "challenger" in r for r in records))
         unresolved, = [r for r in records if r.get("unresolved_matchup_boundary")]
         self.assertEqual(unresolved["unresolved_matchup_boundary"],
-                         [["same-game", "0"], ["same-game", "2"]])
+                         [["same-game", "0"], ["same-game", "1"], ["same-game", "2"]])
 
     def test_g9_known_zone_mismatch_is_not_core_eligible(self):
         players = [{"game_id": str(i), "player_id": str(i)} for i in range(3)]
