@@ -427,21 +427,110 @@ def profile_labels(permanent, scouting, as_of):
     return sorted(saved - {""})
 
 
+def published_card_archetype_labels(card, kind, season, as_of):
+    """Mirror the public Ledger's sourced, current-season archetype category lookup.
+
+    The player-card UI joins its archetype annotation to the same official
+    credited goal before showing a category. The live Blender adapter must use
+    that same join rather than relying only on the older permanent/scouting
+    label fields.
+    """
+    if not isinstance(card, dict) or not isinstance(season, str) or len(season) != 8:
+        return []
+    goalie = kind == "goalies"
+    own_field = "goalieId" if goalie else "shooterId"
+
+    def game_event_key(row):
+        return (str(row.get("gameId") or row.get("game_id") or ""),
+                str(row.get("eventId") or row.get("event_id") or ""))
+
+    def same_id(left, right):
+        return left is not None and right is not None and str(left) == str(right)
+
+    def in_season(row):
+        game_id = game_event_key(row)[0]
+        return (len(game_id) == 10 and game_id.isdigit()
+                and game_id.startswith(season[:4] + "02"))
+
+    def belongs_to_card(row):
+        return (isinstance(row, dict) and in_season(row)
+                and same_id(row.get(own_field) or row.get("goalie_id" if goalie else "shooter_id"),
+                            card.get("player_id")))
+
+    official = {
+        game_event_key(row): row
+        for row in card.get("official_goal_events", [])
+        if belongs_to_card(row) and game_event_key(row)[0] and game_event_key(row)[1]
+    }
+    annotation_field = "scorer_annotations_against" if goalie else "scorer_archetype_annotations"
+    annotations = {}
+    for row in card.get(annotation_field, []) or []:
+        key = game_event_key(row)
+        if (belongs_to_card(row) and all(key) and current(row, as_of)
+                and row.get("source") and row.get("shooterArchetype")):
+            annotations.setdefault(key, []).append(row)
+
+    labels = set()
+    for event in card.get("joined_goal_events", []) or []:
+        key = game_event_key(event)
+        if not belongs_to_card(event) or not all(key):
+            continue
+        credited = official.get(key)
+        if not credited or not same_id(credited.get("shooterId"), event.get("shooterId")):
+            continue
+        if ((credited.get("goalieId") is not None or event.get("goalieId") is not None)
+                and not same_id(credited.get("goalieId"), event.get("goalieId"))):
+            continue
+
+        blocked = set()
+        for source_row in (event, credited):
+            blocked.update(r.get("field") for r in source_row.get("field_conflicts", [])
+                           if isinstance(r, dict) and r.get("field"))
+            blocked.update(r.get("field") for r in source_row.get("field_reviews", [])
+                           if isinstance(r, dict) and r.get("resolved") is False and r.get("field"))
+        if "shooterArchetype" in blocked:
+            continue
+
+        direct = label(event.get("shooterArchetype"))
+        if direct and event.get("shooterArchetypeSource"):
+            labels.add(direct)
+
+        matched_annotations = [
+            row for row in annotations.get(key, [])
+            if same_id(row.get("shooterId"), event.get("shooterId"))
+            and same_id(row.get("goalieId"), event.get("goalieId"))
+        ]
+        annotation_labels = {label(row.get("shooterArchetype")) for row in matched_annotations
+                             if row.get("source") and label(row.get("shooterArchetype"))}
+        # Conflicting annotations for one credited goal are not resolved by
+        # ordering; the public card's unresolved field review remains pending.
+        if len(annotation_labels) == 1:
+            labels.update(annotation_labels)
+    return sorted(labels)
+
+
 def archetype_decision(known, target):
-    # Only exact, source-backed G0 lane events can define the target archetype
-    # set. Approximate lanes and unresolved scorer annotations remain pending.
-    targets = {
+    # G2 consumes both documented goalie-wide archetype weaknesses and any
+    # exact G0-lane concession annotations. The exact-lane records remain
+    # separately identified; they do not hide a weakness category already
+    # documented on the goalie's complete Ledger card.
+    exact_targets = {
         label(t.get("archetype")) for t in target
         if t.get("lane_status", "EXACT") == "EXACT" and label(t.get("archetype"))
     }
-    scope = "EXACT_TARGET_LANE"
-    if not targets:
-        # Goalkeeper concession profiles remain valid mechanism evidence even
-        # when an exact historical EDGE zone has not been annotated. Do not
-        # relabel a broader profile observation as an exact location receipt.
-        targets = {label(t.get("archetype")) for t in target
-                   if t.get("lane_status") == "GOALIE_PROFILE" and label(t.get("archetype"))}
-        scope = "GOALIE_CONCESSION_PROFILE" if targets else "UNRESOLVED"
+    profile_targets = {
+        label(t.get("archetype")) for t in target
+        if t.get("lane_status") == "GOALIE_PROFILE" and label(t.get("archetype"))
+    }
+    targets = exact_targets | profile_targets
+    if exact_targets and profile_targets:
+        scope = "EXACT_TARGET_LANE_AND_GOALIE_CONCESSION_PROFILE"
+    elif exact_targets:
+        scope = "EXACT_TARGET_LANE"
+    elif profile_targets:
+        scope = "GOALIE_CONCESSION_PROFILE"
+    else:
+        scope = "UNRESOLVED"
     known = sorted({label(value) for value in known if label(value)})
     matched = sorted(set(known) & targets)
     status = ("PENDING" if not targets or not known else
@@ -450,7 +539,7 @@ def archetype_decision(known, target):
             "gate_0_target_archetypes": sorted(targets),
             "archetype_match_scope": scope,
             "target_archetype_receipts": target,
-            "decision_basis": "documented scorer archetypes matched to target-goalie credited concessions; exact spatial receipt distinguished from goalie-profile mechanism evidence"}
+            "decision_basis": "documented scorer archetypes matched to target-goalie credited concessions; exact G0-lane receipts and goalie-wide Ledger weakness categories are both retained"}
 
 
 def saved_goalie_zones(profiles, as_of, scouting=None):
@@ -518,7 +607,10 @@ def concession_styles(profile, ledger, scouting, goalie_id, lane, as_of):
             *((saved_goalies.get(str(goalie_id)) or {}).get("concessions") or []),
             *verified_rows]
     rows = merge_concession_receipts(rows, as_of)
-    annotations = ledger.get("scorer_archetype_annotations") or []
+    annotations = [
+        *(ledger.get("scorer_archetype_annotations") or []),
+        *(profile.get("scorer_annotations_against") or []),
+    ]
     annotation_index = {}
     for annotation in annotations:
         if not isinstance(annotation, dict) or not current(annotation, as_of):
