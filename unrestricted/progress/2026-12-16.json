@@ -22,6 +22,14 @@
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
+      "game_id": "2026020547",
+      "player_id": "8476459",
+      "player": "Mika Zibanejad",
+      "team": "NYR",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020548",
       "player_id": "8480448",
       "player": "Parker Kelly",
@@ -41,6 +49,14 @@
       "game_id": "2026020549",
       "player_id": "8478444",
       "player": "Brock Boeser",
+      "team": "VAN",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020549",
+      "player_id": "8483476",
+      "player": "Jonathan Lekkerim\u00e4ki",
       "team": "VAN",
       "opponent": "ANA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -71,6 +87,22 @@
     },
     {
       "game_id": "2026020550",
+      "player_id": "8478975",
+      "player": "Mason Marchment",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8485402",
+      "player": "Michael Misa",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
       "player_id": "8480748",
       "player": "Kiefer Sherwood",
       "team": "SJS",
@@ -81,6 +113,14 @@
       "game_id": "2026020550",
       "player_id": "8484227",
       "player": "Will Smith",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8486103",
+      "player": "Ivar Stenberg",
       "team": "SJS",
       "opponent": "VGK",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -113,6 +153,14 @@
       "status": "G9 SUPPORTED"
     },
     {
+      "game_id": "2026020547",
+      "player_id": "8476459",
+      "player": "Mika Zibanejad",
+      "team": "NYR",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020548",
       "player_id": "8480448",
       "player": "Parker Kelly",
@@ -132,6 +180,14 @@
       "game_id": "2026020549",
       "player_id": "8478444",
       "player": "Brock Boeser",
+      "team": "VAN",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020549",
+      "player_id": "8483476",
+      "player": "Jonathan Lekkerim\u00e4ki",
       "team": "VAN",
       "opponent": "ANA",
       "status": "G9 SUPPORTED"
@@ -162,6 +218,22 @@
     },
     {
       "game_id": "2026020550",
+      "player_id": "8478975",
+      "player": "Mason Marchment",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8485402",
+      "player": "Michael Misa",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
       "player_id": "8480748",
       "player": "Kiefer Sherwood",
       "team": "SJS",
@@ -178,6 +250,14 @@
     },
     {
       "game_id": "2026020550",
+      "player_id": "8486103",
+      "player": "Ivar Stenberg",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
       "player_id": "8475726",
       "player": "Tyler Toffoli",
       "team": "SJS",
@@ -185,12 +265,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 11,
-  "publishedAt": "2026-12-16T13:52:03.700605+00:00",
-  "as_of": "2026-12-16T13:51:35Z",
-  "run_id": "2026-12-16.projected.a374c11bba7550c77e0024f9",
-  "source_commit": "78c067fe5834398d52989295f2c5ed51657c2764",
-  "source_workflow_run_id": "49812202426",
+  "evaluated_players": 16,
+  "publishedAt": "2026-12-16T13:58:43.102917+00:00",
+  "as_of": "2026-12-16T13:58:08Z",
+  "run_id": "2026-12-16.projected.1391e460c58f41266c45774f",
+  "source_commit": "cb8931325ad4f768851ee846f364bae4ab8bbe3d",
+  "source_workflow_run_id": "49813455393",
   "trigger_event": "push",
   "games_covered": 4,
   "games_scheduled": 4,
