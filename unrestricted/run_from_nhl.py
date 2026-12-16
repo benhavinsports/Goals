@@ -691,7 +691,22 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
         save_scouting(ledger, roster, input_snapshot_dir / "scouting-ledger.json")
     derived_opportunities, derived_deployments = ([], [])
     if mode == "projected":
-        derived_opportunities, derived_deployments = derive_projected_route_inputs(ledger, roster)
+        # G5 must receive the same validated, exact-ID Ledger evidence as G4.
+        # Keep the raw snapshot unchanged; only the projection input is enriched.
+        from unrestricted.run_g0_g10 import valid_goals
+        from unrestricted.ledger_handoff import (
+            connect_goal_events, ledgers_by_id, enrich_official_goal_events,
+            enrich_goal_creation_evidence,
+        )
+        cutoff = instant(ledger["as_of"])
+        projection_events, _ = valid_goals(ledger, cutoff, capture["date"])
+        projection_events = connect_goal_events(
+            projection_events, ledgers_by_id(permanent_profiles, saved, cutoff))
+        projection_events, _ = enrich_official_goal_events(projection_events, cutoff)
+        projection_events, _ = enrich_goal_creation_evidence(projection_events, cutoff)
+        projection_ledger = dict(ledger, historicalOfficialPbpEvents=projection_events)
+        derived_opportunities, derived_deployments = derive_projected_route_inputs(
+            projection_ledger, roster)
         ledger["opportunities"].extend(derived_opportunities)
         ledger["deployments"].extend(derived_deployments)
     runner = Path(__file__).with_name("run_g0_g10.py")
