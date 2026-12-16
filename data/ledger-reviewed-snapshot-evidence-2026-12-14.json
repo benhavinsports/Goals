@@ -5737,6 +5737,13 @@
             22,
             25
           ]
+        },
+        "edgeArea": {
+          "value": "center_point",
+          "source": "https://www.nhl.com/video/chi-wpg-pionk-scores-goal-against-drew-commesso-6409064808112",
+          "type": "official_clip",
+          "source_sha256": "2f8f136e71fdfb0f97eaae11a2e1323eee2c8fc36a9c7946c7d97bb3f7289455",
+          "observation": "Live angle at 15–17 s shows Pionk releasing from the middle of the offensive blue-line area, between the two faceoff-dot lanes. The official caption independently identifies his point shot."
         }
       }
     },
@@ -16901,6 +16908,13 @@
             "00:38.750",
             "00:40.300"
           ]
+        },
+        "edgeArea": {
+          "value": "l_point",
+          "source": "https://www.nhl.com/video/chi-van-buium-scores-goal-against-drew-commesso-6408748815112",
+          "type": "official_clip",
+          "source_sha256": "16a9476c07c9bd5a0fd5f9692716f12bde323e6962d327b101b0f42fb8eab909",
+          "observation": "Live angle at 7–9 s shows Buium releasing from the left half of the blue line facing Chicago’s goal. The official caption independently identifies the point; the defender’s touch is not the shooter’s release location."
         }
       }
     },
@@ -22763,6 +22777,13 @@
           "observation": "The front replay shows the credited rebound from No. 74 go over Commesso’s extended left catching glove; the puck then appears behind the line in the net. The preceding Boeser shot is not the credited finish.",
           "corroborating_source": "https://www.cbsnews.com/chicago/news/blackhawks-win-6-3-over-the-canucks/",
           "official_alternate_cut": "https://www.nhl.com/canucks/video/chi-van-debrusk-scores-goal-against-drew-commesso-6408749540112"
+        },
+        "edgeArea": {
+          "value": "crease",
+          "source": "https://www.nhl.com/video/chi-van-debrusk-scores-goal-against-drew-commesso-6408749455112",
+          "type": "official_clip",
+          "source_sha256": "dee72f58f9f17adce8d42e5c06534d68eafa4809fb4f0c25fa7402917fd4b1df",
+          "observation": "Live angle at 12–14 s shows DeBrusk lifting Boeser’s rebound with his blade at the crease beside Commesso; the official caption independently confirms the rebound belongs to DeBrusk’s finish."
         }
       }
     },
