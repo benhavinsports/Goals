@@ -229,6 +229,29 @@ class JoinTest(unittest.TestCase):
         self.assertEqual(coverage["missing_player_ids"], [])
         self.assertEqual(len(calls), 3)
 
+    def test_projected_access_respects_credited_goal_strength_from_ledger(self):
+        goal = {"type": "goal", "credited": True, "emptyNet": False,
+                "gameId": "32", "eventId": "8", "date": "2026-12-01",
+                "shooterId": "11", "goalieId": "12", "finishingAction": "one_timer",
+                "goalieTarget": "blocker", "source": "https://www.nhl.com/recap",
+                "published_at": "2026-12-03T16:30:00Z"}
+        ledger = {
+            "as_of": "2026-12-03T17:00:00Z", "slate": {"date": DATE},
+            "games": [{"game_id": "33", "start_utc": "2026-12-04T00:00:00Z"}],
+            "historicalOfficialPbpEvents": [goal],
+            "permanent_player_profiles": {"verified_goal_event_ledger": [
+                {**goal, "strength": "PP"}, {**goal, "goalieId": "99", "strength": "EV"},
+            ]},
+        }
+        roster = [{"game_id": "33", "team": "TOR", "player_id": "11",
+                   "projected_units": ["EV:F1", "PP:PP1", "PK:PK1"],
+                   "source": "https://www.nhl.com/projected-lineups",
+                   "published_at": "2026-12-03T16:00:00Z"}]
+        plays, roles = derive_projected_route_inputs(ledger, roster)
+        self.assertEqual([(r["unit"], r["historical_strength"]) for r in plays],
+                         [("PP:PP1", "PP")])
+        self.assertEqual([r["unit"] for r in roles], ["PP:PP1"])
+
     def test_no_projected_unit_or_no_goalie_target_means_no_route(self):
         ledger={
             "as_of":"2026-12-03T17:00:00Z","mode":"projected",
