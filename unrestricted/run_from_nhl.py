@@ -533,7 +533,7 @@ def published_player_card_inputs(document, as_of, slate_day):
     """
     try:
         from .ledger_handoff import (
-            published_card_archetype_evidence, published_card_archetype_labels,
+            published_card_archetype_evidence,
         )
     except ImportError:
         from ledger_handoff import (
