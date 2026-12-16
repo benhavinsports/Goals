@@ -4,32 +4,146 @@
   "stage": "projected",
   "verified": false,
   "core": [],
-  "survivors": [],
+  "survivors": [
+    {
+      "game_id": "2026020549",
+      "player_id": "8478444",
+      "player": "Brock Boeser",
+      "team": "VAN",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8484801",
+      "player": "Macklin Celebrini",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8478975",
+      "player": "Mason Marchment",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8485402",
+      "player": "Michael Misa",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8480748",
+      "player": "Kiefer Sherwood",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8484227",
+      "player": "Will Smith",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8475726",
+      "player": "Tyler Toffoli",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    }
+  ],
   "pregame": true,
-  "candidate_pool": [],
-  "evaluated_players": 0,
-  "publishedAt": "2026-12-16T05:15:20.056114+00:00",
-  "as_of": "2026-12-16T05:13:03Z",
-  "run_id": "2026-12-16.projected.20ebb7ff315ffedd5258f5e9",
-  "source_commit": "56f53c417a9ad4390ac44c6c9c1566f9de5dd960",
-  "source_workflow_run_id": "49724445162",
-  "trigger_event": "push",
-  "games_covered": 0,
+  "candidate_pool": [
+    {
+      "game_id": "2026020549",
+      "player_id": "8478444",
+      "player": "Brock Boeser",
+      "team": "VAN",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8484801",
+      "player": "Macklin Celebrini",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8478975",
+      "player": "Mason Marchment",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8485402",
+      "player": "Michael Misa",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8480748",
+      "player": "Kiefer Sherwood",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8484227",
+      "player": "Will Smith",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "DEFEATED IN G9"
+    },
+    {
+      "game_id": "2026020550",
+      "player_id": "8475726",
+      "player": "Tyler Toffoli",
+      "team": "SJS",
+      "opponent": "VGK",
+      "status": "G9 SUPPORTED"
+    }
+  ],
+  "evaluated_players": 7,
+  "publishedAt": "2026-12-16T08:13:17.729905+00:00",
+  "as_of": "2026-12-16T08:10:29Z",
+  "run_id": "2026-12-16.projected.f314aa9ce04c28ad80c03c71",
+  "source_commit": "83f7038a03b3e23a2d73a4fab59e483565be0432",
+  "source_workflow_run_id": "49750449322",
+  "trigger_event": "schedule",
+  "games_covered": 4,
   "games_scheduled": 4,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 913,
-    "clip_event_matches": 699,
-    "clip_fields_applied": 539,
-    "clip_source_receipts_added": 87,
+    "clip_event_matches": 757,
+    "clip_fields_applied": 576,
+    "clip_source_receipts_added": 94,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1405,
-    "snapshot_review_event_matches": 1202,
+    "snapshot_review_event_matches": 1256,
     "snapshot_review_fields_available": 1908,
-    "snapshot_review_fields_applied": 878,
-    "snapshot_review_source_receipts_added": 1602,
-    "enriched_events": 1531,
-    "conflict_count": 65,
+    "snapshot_review_fields_applied": 929,
+    "snapshot_review_source_receipts_added": 1670,
+    "enriched_events": 1623,
+    "conflict_count": 75,
     "conflicts": [
       {
         "event": [
@@ -635,15 +749,9 @@
     "goal_creation": {
       "snapshot_observed_at": "2026-12-15T01:24:05Z",
       "annotations_available": 1,
-      "exact_event_matches": 0,
-      "fields_applied": 0,
-      "unmatched_annotations": [
-        [
-          "2025020681",
-          "1035",
-          "8484801"
-        ]
-      ],
+      "exact_event_matches": 1,
+      "fields_applied": 2,
+      "unmatched_annotations": [],
       "conflicts": [],
       "status": "APPLIED"
     }
