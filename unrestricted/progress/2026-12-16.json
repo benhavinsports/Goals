@@ -122,11 +122,11 @@
     }
   ],
   "evaluated_players": 7,
-  "publishedAt": "2026-12-16T10:52:45.156757+00:00",
-  "as_of": "2026-12-16T10:52:16Z",
-  "run_id": "2026-12-16.projected.65f8bac435c4d2e9cc0753f7",
-  "source_commit": "93501381c34613359f58a053307e20776a8d88e8",
-  "source_workflow_run_id": "49779351512",
+  "publishedAt": "2026-12-16T11:25:24.137210+00:00",
+  "as_of": "2026-12-16T11:24:35Z",
+  "run_id": "2026-12-16.projected.8f1705f9538be5c663424bc3",
+  "source_commit": "a8657454fa18bc8497980600f3876de0d1e2614f",
+  "source_workflow_run_id": "49785130352",
   "trigger_event": "push",
   "games_covered": 4,
   "games_scheduled": 4,
@@ -134,16 +134,16 @@
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 913,
     "clip_event_matches": 757,
-    "clip_fields_applied": 576,
-    "clip_source_receipts_added": 94,
+    "clip_fields_applied": 52,
+    "clip_source_receipts_added": 0,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1405,
     "snapshot_review_event_matches": 1256,
     "snapshot_review_fields_available": 1908,
-    "snapshot_review_fields_applied": 929,
-    "snapshot_review_source_receipts_added": 1670,
-    "enriched_events": 1623,
-    "conflict_count": 75,
+    "snapshot_review_fields_applied": 44,
+    "snapshot_review_source_receipts_added": 1333,
+    "enriched_events": 1622,
+    "conflict_count": 76,
     "conflicts": [
       {
         "event": [
@@ -531,6 +531,18 @@
       },
       {
         "event": [
+          "2026020321",
+          "204",
+          "8476873",
+          "8478916"
+        ],
+        "field": "finishingAction",
+        "existing": "snap",
+        "ledger_value": "one_timer",
+        "source": "https://www.nhl.com/video/sea-car-jankowski-scores-goal-against-joey-daccord-6408384298112"
+      },
+      {
+        "event": [
           "2026020323",
           "1090",
           "8475200",
@@ -732,18 +744,6 @@
         "existing": "one_timer",
         "ledger_value": "slap",
         "source": "https://www.nhl.com/video/ana-van-gauthier-scores-ppg-against-kevin-lankinen-6407882327112"
-      },
-      {
-        "event": [
-          "2026020229",
-          "627",
-          "8480220",
-          "8478872"
-        ],
-        "field": "finishingAction",
-        "existing": "snap",
-        "ledger_value": "deflection",
-        "source": "https://www.nhl.com/video/uta-phi-cates-scores-goal-against-karel-vejmelka-6407759750112"
       }
     ],
     "goal_creation": {
