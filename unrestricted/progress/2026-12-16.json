@@ -4,82 +4,32 @@
   "stage": "projected",
   "verified": false,
   "core": [],
-  "survivors": [
-    {
-      "game_id": "2026020548",
-      "player_id": "8480448",
-      "player": "Parker Kelly",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
-      "player_id": "8475754",
-      "player": "Brock Nelson",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020549",
-      "player_id": "8479425",
-      "player": "Filip Hronek",
-      "team": "VAN",
-      "opponent": "ANA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    }
-  ],
-  "pregame": true,
-  "candidate_pool": [
-    {
-      "game_id": "2026020548",
-      "player_id": "8480448",
-      "player": "Parker Kelly",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020548",
-      "player_id": "8475754",
-      "player": "Brock Nelson",
-      "team": "COL",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020549",
-      "player_id": "8479425",
-      "player": "Filip Hronek",
-      "team": "VAN",
-      "opponent": "ANA",
-      "status": "G9 SUPPORTED"
-    }
-  ],
-  "evaluated_players": 3,
-  "publishedAt": "2026-12-17T01:04:55.310238+00:00",
-  "as_of": "2026-12-17T01:04:23Z",
-  "run_id": "2026-12-16.projected.8cfffd9ddd82ce9704bd56cc",
-  "source_commit": "82e312a0f7893e18eac3dff43089e70c0726c86d",
-  "source_workflow_run_id": "49947094692",
+  "survivors": [],
+  "pregame": false,
+  "candidate_pool": [],
+  "evaluated_players": 0,
+  "publishedAt": "2026-12-17T03:18:49.798803+00:00",
+  "as_of": "2026-12-17T03:18:22Z",
+  "run_id": "2026-12-16.projected.5505425d0d63a157f744f8ca",
+  "source_commit": "94f6c08b18fd11e7039e32fb9b998ff967d3f412",
+  "source_workflow_run_id": "49966365030",
   "trigger_event": "schedule",
-  "games_covered": 3,
-  "games_scheduled": 3,
+  "games_covered": 0,
+  "games_scheduled": 0,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 913,
-    "clip_event_matches": 750,
-    "clip_fields_applied": 52,
-    "clip_source_receipts_added": 1,
+    "clip_event_matches": 699,
+    "clip_fields_applied": 54,
+    "clip_source_receipts_added": 0,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1408,
-    "snapshot_review_event_matches": 1249,
+    "snapshot_review_event_matches": 1204,
     "snapshot_review_fields_available": 1917,
-    "snapshot_review_fields_applied": 53,
-    "snapshot_review_source_receipts_added": 1329,
-    "enriched_events": 1608,
-    "conflict_count": 74,
+    "snapshot_review_fields_applied": 55,
+    "snapshot_review_source_receipts_added": 1289,
+    "enriched_events": 1531,
+    "conflict_count": 67,
     "conflicts": [
       {
         "event": [
