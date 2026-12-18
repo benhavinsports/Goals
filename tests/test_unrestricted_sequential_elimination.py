@@ -526,6 +526,14 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(g8["ownership"][0]["decision"], "PASS")
         self.assertEqual(g8["ownership"][0]["creation_evidence_status"], "UNKNOWN")
 
+        player = next(p for p in result["evaluated"] if p["player_id"] == "p0")
+        route = player["routes"][0]
+        self.assertEqual(route["role_status"], "projected_candidate")
+        self.assertEqual(route["status"], "pending_creation")
+        profiles = result["gate_trace"]["G9"]["records"][0]["candidate_profiles"]
+        profile = next(p for p in profiles if p["player_id"] == "p0")
+        self.assertEqual(profile["routes"][0]["route_status"], "pending_creation")
+
     def test_documented_self_created_access_is_not_mislabelled_as_a_previous_assist(self):
         event = {
             "gameId": "2025020681", "eventId": 1035, "shooterId": "p0",
