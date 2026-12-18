@@ -4,274 +4,32 @@
   "stage": "projected",
   "verified": false,
   "core": [],
-  "survivors": [
-    {
-      "game_id": "2026020551",
-      "player_id": "8483516",
-      "player": "Jimmy Snuggerud",
-      "team": "STL",
-      "opponent": "BOS",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020551",
-      "player_id": "8482111",
-      "player": "Justin Barron",
-      "team": "STL",
-      "opponent": "BOS",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020551",
-      "player_id": "8481598",
-      "player": "Philip Broberg",
-      "team": "STL",
-      "opponent": "BOS",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020552",
-      "player_id": "8482679",
-      "player": "Matt Coronato",
-      "team": "CGY",
-      "opponent": "TBL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020552",
-      "player_id": "8480797",
-      "player": "Joel Farabee",
-      "team": "CGY",
-      "opponent": "TBL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020552",
-      "player_id": "8481068",
-      "player": "Yegor Sharangovich",
-      "team": "CGY",
-      "opponent": "TBL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020554",
-      "player_id": "8478550",
-      "player": "Artemi Panarin",
-      "team": "LAK",
-      "opponent": "PIT",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020554",
-      "player_id": "8475692",
-      "player": "Mats Zuccarello",
-      "team": "LAK",
-      "opponent": "PIT",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020555",
-      "player_id": "8477949",
-      "player": "Alex Tuch",
-      "team": "WSH",
-      "opponent": "DET",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020557",
-      "player_id": "8482703",
-      "player": "Colton Dach",
-      "team": "EDM",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020557",
-      "player_id": "8477934",
-      "player": "Leon Draisaitl",
-      "team": "EDM",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020557",
-      "player_id": "8478402",
-      "player": "Connor McDavid",
-      "team": "EDM",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020557",
-      "player_id": "8486161",
-      "player": "Owen Michaels",
-      "team": "EDM",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020557",
-      "player_id": "8476454",
-      "player": "Ryan Nugent-Hopkins",
-      "team": "EDM",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020557",
-      "player_id": "8481617",
-      "player": "Vasily Podkolzin",
-      "team": "EDM",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    }
-  ],
+  "survivors": [],
   "pregame": true,
-  "candidate_pool": [
-    {
-      "game_id": "2026020551",
-      "player_id": "8483516",
-      "player": "Jimmy Snuggerud",
-      "team": "STL",
-      "opponent": "BOS",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020551",
-      "player_id": "8482111",
-      "player": "Justin Barron",
-      "team": "STL",
-      "opponent": "BOS",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020551",
-      "player_id": "8481598",
-      "player": "Philip Broberg",
-      "team": "STL",
-      "opponent": "BOS",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020552",
-      "player_id": "8482679",
-      "player": "Matt Coronato",
-      "team": "CGY",
-      "opponent": "TBL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020552",
-      "player_id": "8480797",
-      "player": "Joel Farabee",
-      "team": "CGY",
-      "opponent": "TBL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020552",
-      "player_id": "8481068",
-      "player": "Yegor Sharangovich",
-      "team": "CGY",
-      "opponent": "TBL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020554",
-      "player_id": "8478550",
-      "player": "Artemi Panarin",
-      "team": "LAK",
-      "opponent": "PIT",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020554",
-      "player_id": "8475692",
-      "player": "Mats Zuccarello",
-      "team": "LAK",
-      "opponent": "PIT",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020555",
-      "player_id": "8477949",
-      "player": "Alex Tuch",
-      "team": "WSH",
-      "opponent": "DET",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020557",
-      "player_id": "8482703",
-      "player": "Colton Dach",
-      "team": "EDM",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020557",
-      "player_id": "8477934",
-      "player": "Leon Draisaitl",
-      "team": "EDM",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020557",
-      "player_id": "8478402",
-      "player": "Connor McDavid",
-      "team": "EDM",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020557",
-      "player_id": "8486161",
-      "player": "Owen Michaels",
-      "team": "EDM",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020557",
-      "player_id": "8476454",
-      "player": "Ryan Nugent-Hopkins",
-      "team": "EDM",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020557",
-      "player_id": "8481617",
-      "player": "Vasily Podkolzin",
-      "team": "EDM",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    }
-  ],
-  "evaluated_players": 15,
-  "publishedAt": "2026-12-17T23:56:50.223760+00:00",
-  "as_of": "2026-12-17T23:56:13Z",
-  "run_id": "2026-12-17.projected.6fd17355886c508862125876",
-  "source_commit": "5c8e703cade5330d126565408ff8a54aa499dd6e",
-  "source_workflow_run_id": "50187148305",
+  "candidate_pool": [],
+  "evaluated_players": 0,
+  "publishedAt": "2026-12-18T01:31:15.227670+00:00",
+  "as_of": "2026-12-18T01:30:42Z",
+  "run_id": "2026-12-17.projected.f6ff2cdf72954ca3bae5696a",
+  "source_commit": "997e383cc5d1c3b67eb1f59593f6822e34bf1702",
+  "source_workflow_run_id": "50201605492",
   "trigger_event": "schedule",
-  "games_covered": 8,
-  "games_scheduled": 8,
+  "games_covered": 1,
+  "games_scheduled": 1,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 913,
-    "clip_event_matches": 781,
-    "clip_fields_applied": 185,
+    "clip_event_matches": 694,
+    "clip_fields_applied": 156,
     "clip_source_receipts_added": 0,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1408,
-    "snapshot_review_event_matches": 1264,
+    "snapshot_review_event_matches": 1182,
     "snapshot_review_fields_available": 1917,
-    "snapshot_review_fields_applied": 181,
-    "snapshot_review_source_receipts_added": 1353,
-    "enriched_events": 1654,
-    "conflict_count": 77,
+    "snapshot_review_fields_applied": 152,
+    "snapshot_review_source_receipts_added": 1264,
+    "enriched_events": 1509,
+    "conflict_count": 70,
     "conflicts": [
       {
         "event": [
@@ -877,9 +635,15 @@
     "goal_creation": {
       "snapshot_observed_at": "2026-12-15T01:24:05Z",
       "annotations_available": 1,
-      "exact_event_matches": 1,
-      "fields_applied": 2,
-      "unmatched_annotations": [],
+      "exact_event_matches": 0,
+      "fields_applied": 0,
+      "unmatched_annotations": [
+        [
+          "2025020681",
+          "1035",
+          "8484801"
+        ]
+      ],
       "conflicts": [],
       "status": "APPLIED"
     }
