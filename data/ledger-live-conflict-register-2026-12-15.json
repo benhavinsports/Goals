@@ -4,8 +4,8 @@
   "scope": "live",
   "snapshot_as_of": "2026-12-15T09:38:00Z",
   "coverage": {
-    "disputes_reviewed": 2,
-    "disputes_remaining": 2
+    "disputes_reviewed": 3,
+    "disputes_remaining": 3
   },
   "additional_validation": {
     "archive_exact_event_receipts_checked": 2,
@@ -93,6 +93,35 @@
         ],
         "replay_sha256": "814d942c469573dfbaad1ae26a0f8f61a03ce0fffb58a89cd552e8c86d59407b",
         "exact_event_recheck_note": "The official recap says glove; the official replay call says over the blocker. Both claims concern the 08:14 breakaway immediately before Swayman was replaced. Retain the prior card value as disputed, not as an independently verified pocket."
+      }
+    },
+    {
+      "event_id": "nhl:game:2026020557:event:384",
+      "scorer": "nhl:player:8486161",
+      "goalie": "nhl:player:8479193",
+      "field": "finishingAction",
+      "status": "partially_resolved",
+      "source_variants": {
+        "legacy_backhand_misattributed_from_pass": [
+          "https://www.nhl.com/video/dal-edm-michaels-scores-goal-against-casey-desmith-6409870895112"
+        ],
+        "credited_scorer_snap": [
+          "https://www.nhl.com/video/dal-edm-michaels-scores-goal-against-casey-desmith-6409870895112"
+        ]
+      },
+      "note": "The backhand describes Kapanen’s preceding pass, not the credited shooter’s finish. Official play-by-play and the clip identify Michaels’s snap. The legacy card value is retained only as disputed pending a guarded correction. The receiver archetype and original shot-type fields are unaffected.",
+      "review": {
+        "adjudication": "confirmed_wrong_actor_legacy_value_pending_correction",
+        "reviewed_at": "2026-12-18T16:44:16.434737+00:00",
+        "period": 1,
+        "timeInPeriod": "16:25",
+        "official_play_by_play": "https://api-web.nhle.com/v1/gamecenter/2026020557/play-by-play",
+        "gamecenter_sha256": "f90b1824c18c815406a30e20d0b85cec8dea7a8b17746091c35e7439e3866afb",
+        "clip_page_sha256": "efb5d93249e05e84c00522ad38dfc51ca839eaecab4456478ee41b19f4cf001f",
+        "description_excerpt": "Owen Michaels gets Kasperi Kapanen's backhand feed and snaps it home from in tight, making it 2-0 in the 1st period",
+        "description_excerpt_sha256": "fb460daae6160ecf6436a31c7d055947bf1e729e00fffbb03e3eee7d343e5728",
+        "observed_existing_value": "backhand",
+        "official_shot_type": "snap"
       }
     }
   ]
