@@ -422,6 +422,17 @@ def evidence_axes(route):
     return axes
 
 
+def route_evidence_status(route):
+    """Separate projected role ownership from evidence for creating the chance."""
+    role = route.get("role_status", route.get("status"))
+    if role == "projected_candidate" and (
+        not route["facts"].get("puck_creation")
+        or (route.get("creation_evidence") or {}).get("status") != "SUPPORTED"
+    ):
+        return "pending_creation"
+    return role
+
+
 def resolve_collectively(choices, established, record, *, whole_slate=False):
     """Preserve each G8 finisher's evidence against its own matchup.
 
@@ -1256,6 +1267,7 @@ def run(ledger, roster, date):
                 "action": route["action"],
                 "goalie_target": route["target"],
                 "current_role_status": route["status"],
+                "route_status": route_evidence_status(route),
                 "gate_contributions": {
                     "G2_shooter_archetype": "SUPPORTED" if facts["finisher_history"] else "UNKNOWN",
                     "G3_handedness": "SUPPORTED" if facts["shooting_orientation"] else "UNKNOWN",
@@ -1320,6 +1332,11 @@ def run(ledger, roster, date):
     full_slate = full_slate and not any(x['gate'] in ('G0', 'G1') for x in blocking_errors)
     selected = (resolve_collectively(choices, candidate_routes, compare_record, whole_slate=ledger.get('whole_slate') is True)
                 if choices else [])
+    # Only annotate output after resolution. Keep all partial routes and G8 roles.
+    for player in contenders:
+        for route in player["routes"]:
+            route["role_status"] = route["status"]
+            route["status"] = route_evidence_status(route)
     matchup_survivors = [r["matchup_survivor"] for r in comparison_records
                          if r.get("matchup_survivor")]
     collective_frontier = [pid for r in comparison_records
