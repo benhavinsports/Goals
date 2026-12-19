@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-12-19T20:26:50Z",
+  "annotations": [
+    {
+      "gameId": "2025020929",
+      "eventId": "133",
+      "shooterId": "8480834",
+      "goalieId": "8475311",
+      "shooterArchetype": "rush_catch_and_release_finisher",
+      "source": "https://www.nhl.com/kings/news/2-26-26-final-kings-1-oilers-8",
+      "basis": "Took the final pass on a three-on-two and finished from the right circle."
+    },
+    {
+      "gameId": "2025020881",
+      "eventId": "778",
+      "shooterId": "8482166",
+      "goalieId": "8481519",
+      "shooterArchetype": "interior_receiver",
+      "source": "https://www.nhl.com/news/san-jose-sharks-chicago-blackhawks-game-recap-february-2-2026",
+      "basis": "Received the Kurashev feed inside and moved to his backhand. Ledger release coordinates 76, 1."
+    },
+    {
+      "gameId": "2025020885",
+      "eventId": "563",
+      "shooterId": "8479442",
+      "goalieId": "8481692",
+      "shooterArchetype": "interior_receiver",
+      "source": "https://www.nhl.com/news/toronto-maple-leafs-calgary-flames-game-recap-february-2-2026",
+      "basis": "Received a centering feed in front and finished on the backhand."
+    },
+    {
+      "gameId": "2025020602",
+      "eventId": "943",
+      "shooterId": "8480865",
+      "goalieId": "8477992",
+      "shooterArchetype": "flank_catch_and_release_finisher",
+      "source": "https://www.nhl.com/news/montreal-canadiens-tampa-bay-lightning-game-recap-december-28-2025",
+      "basis": "Wrist finish off a Caufield feed from the right circle."
+    }
+  ]
+}
