@@ -2,7 +2,9 @@
 
 ## Official pregame workflow
 
-The scheduled and requested Unrestricted workflow runs with `--apply-goal-scorer-dna`. The flag requires a pregame snapshot and the published Master Ledger receipt, and records a DNA execution receipt and input digest. Gate 9 can use a unique DNA alignment to make its real matchup decision only for a candidate already carrying a complete native scoring route. The DNA pair must independently support the same goalie, lane, finishing action, confirmed historical net-entry side, and strength. It cannot resurrect a player lost before G8 or override a different route. Ties and no matches use the native decision. G10, publication requirements and issued cards are unchanged. The Gate 0 lane rule is not changed here.
+The normal workflow loads one dated Master Ledger/DNA event index before G0. Both the collector and engine use the same cut-off. For G0, if both goalies have exact credited concessions tying an origin lane to a finish and net-entry target, the existing zone comparison operates on those corroborated lanes. A rink location by itself is not a finishing mechanism. Sparse profiles retain the existing comparison; no new eligibility gate is introduced.
+
+G1 includes the full eligible attacking roster. The same credited identities are available at G2–G8, alongside the native gate evidence. G4 can read an exact, current-season own goal in the chosen lane when the aggregate is missing or predates that credited event. Historical evidence does not confirm today's deployment, creation or finishing ownership; those checks remain native. G9 evaluates the DNA context for all G1 players, but only a unique DNA alignment corroborating a fully linked native scorer route can change a matchup result. A missing or tied DNA conclusion does not veto native decisions. G10 preserves exactly G9's decision. Receipts pin the original ledger and inputs and trace the credited events. This changes no issued cards and does not certify sporting improvement.
 
 ## Standalone historical comparison
 
