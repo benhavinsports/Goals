@@ -65,7 +65,7 @@ def selected_lane_goal_evidence(profile, selected_lane, as_of):
         return {**base, "reason": "selected-lane credited-goal value is not verified"}
     return {
         **base,
-        "decision": "PASS" if goals > 0 else "ELIMINATED",
+        "decision": "PASS" if goals > 0 else "ZERO_RECORDED",
         "own_credited_goals_in_g0_lane": goals,
         "source": profile.get("source"),
         "published_at": profile.get("published_at"),
@@ -1212,10 +1212,8 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                     if not handedness_supported:
                         continue
 
-                    # G4 — the exact G0 shot-origin lane is part of the finishing
-                    # mechanism. Use the official Master Ledger NHL EDGE skater
-                    # own-goal split; do not substitute shot attempts or a broad PBP
-                    # coordinate band for this lane.
+                    # G4 matches the scorer's finishing action to goalie concessions.
+                    # Keep prior shot origin as context, never as an eligibility test.
                     # G3 already owns shooter-hand/position matching. G4 must
                     # read the target goalie's full credited-goal mechanism and
                     # net-entry concessions, not re-filter them through G3's hand
@@ -1241,20 +1239,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                                              "ledger_dna_credited_goals": exact,
                                              "prior_aggregate": lane_evidence,
                                              "reason": "Master Ledger documents exact credited own goals in the selected lane"}
-                    if lane_evidence["decision"] == "ELIMINATED":
-                        record(4, **identity, decision="ELIMINATED", advanced=False,
-                               selected_g0_lane=selected_lane,
-                               skater_edge_lane_evidence=lane_evidence,
-                               reason=lane_evidence["reason"])
-                        continue
-                    if lane_evidence["decision"] == "PENDING":
-                        record(4, **identity, decision="PENDING", advanced=False,
-                               selected_g0_lane=selected_lane,
-                               skater_edge_lane_evidence=lane_evidence,
-                               reason=lane_evidence["reason"])
-                        issue(4, "official skater credited-goal evidence for the selected G0 lane must be collected",
-                              blocking=False, player_id=pid, game_id=gid, goalie_id=goalie)
-                        continue
+                    lane_evidence["context_only"] = True
                     if not goalie_routes:
                         record(4, **identity, decision="PENDING", advanced=False,
                                selected_g0_lane=selected_lane,
@@ -1267,7 +1252,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                     aligned_mechanisms = [
                         {"action": action, "target": target,
                          "g0_shot_origin_lane": selected_lane,
-                         "skater_edge_lane_goal_count": lane_evidence["own_credited_goals_in_g0_lane"],
+                         "skater_edge_lane_goal_count": lane_evidence.get("own_credited_goals_in_g0_lane"),
                          "goalie_goal_ids": [list(goal_id(e)) for e in conceded
                                              if signature(e) == (action, target)],
                          "scorer_goal_ids": [list(goal_id(e)) for e in own

@@ -229,7 +229,7 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertIn("high_glove", [r["target"] for r in row4["aligned_mechanisms"]])
         self.assertTrue(row4["g3_hand_filter_not_reused_for_g4"])
 
-    def test_g4_requires_credited_goal_in_the_exact_g0_lane(self):
+    def test_g4_advances_matching_action_despite_zero_prior_lane_goals(self):
         ledger, roster = fixture()
         # p0 has the matching put-back action and target-goalie concession,
         # but the official NHL EDGE profile documents no own goal in G0's lane.
@@ -238,27 +238,32 @@ class SequentialEliminationTests(unittest.TestCase):
         row, = [r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == "p0"]
         self.assertEqual(row["selected_g0_lane"], "high_slot")
         self.assertEqual(row["skater_edge_lane_evidence"]["own_credited_goals_in_g0_lane"], 0)
-        self.assertEqual(row["decision"], "ELIMINATED")
+        self.assertEqual(row["decision"], "PASS")
+        self.assertTrue(row["aligned_mechanisms"])
+        self.assertTrue(any(r["player_id"] == "p0" for r in out["gate_trace"]["G5"]["records"]))
 
-    def test_g4_known_lane_mismatch_is_not_hidden_by_missing_goalie_route(self):
+    def test_g4_missing_goalie_route_stays_pending_even_with_zero_lane_goals(self):
         ledger, roster = fixture()
-        # p1 has no action/net-entry goalie concession, but the complete
-        # official skater profile independently proves zero goals in G0's lane.
+        # Remove all AG net-entry targets while retaining handedness evidence.
+        for event in ledger["historicalOfficialPbpEvents"] + ledger["scouting_ledger"]["goalies"]["AG"]["concessions"]:
+            if event["goalieId"] == "AG":
+                event.pop("goalieTarget", None)
         ledger["historicalOfficialPbpEvents"].append(
             goal("goalie-ag", 4, "right-finisher", "AG", hand="right",
-                 action=None, target=None))
+                 action="", target=""))
         ledger["skater_edge_profiles"]["p1"]["areas"]["high_slot"]["goals"] = 0
         out = run(ledger, roster, DAY)
         row, = [r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == "p1"]
-        self.assertEqual(row["skater_edge_lane_evidence"]["decision"], "ELIMINATED")
-        self.assertEqual(row["decision"], "ELIMINATED")
+        self.assertEqual(row["skater_edge_lane_evidence"]["decision"], "ZERO_RECORDED")
+        self.assertEqual(row["decision"], "PENDING")
 
-    def test_g4_missing_skater_edge_lane_profile_stays_pending(self):
+    def test_g4_missing_lane_history_does_not_block_matching_action(self):
         ledger, roster = fixture()
         del ledger["skater_edge_profiles"]["p0"]
         out = run(ledger, roster, DAY)
         row, = [r for r in out["gate_trace"]["G4"]["records"] if r["player_id"] == "p0"]
-        self.assertEqual(row["decision"], "PENDING")
+        self.assertEqual(row["decision"], "PASS")
+        self.assertIsNone(row["aligned_mechanisms"][0]["skater_edge_lane_goal_count"])
         self.assertFalse(any(
             error.get("gate") == "G4" and error.get("player_id") == "p0"
             for error in out["blocking_errors"]
