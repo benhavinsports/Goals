@@ -48,7 +48,10 @@ Confirm that the candidate owns the finish as the credited scorer, not merely as
 ### G9 — Matchup & slate decision
 Blend the cumulative G0–G8 conclusions and promote the strongest complete aligned scoring situation per matchup. Preserve all evaluated candidates and their evidence; do not restart evaluation, introduce a new restriction, or silently drop a survivor.
 ### G10 — Core assembly
-Assemble the Core 3 from three different games, or Core 2 when only two games are available, from G9's resolved matchup survivors. Publish the full survivor list and the exact Core. No manual adds, same-game pairing, or filler.
+The native runner assembles all three or four resolved recipients from distinct games. It leaves the Core empty outside this range. Preserve the full survivor list and the exact G9 decisions. No manual adds, same-game pairing, or filler. The earlier two-game exception is absent from the current runner.
+
+### Projected unit evidence in this revision
+G8 records prior primary-assist credits involving the projected scorer and a dated unit member at the same strength. Exclude the current game and the historical game used for the route. These credits describe prior scoring connections. They do not confirm a pass or current possession. G9 can resolve a remaining alignment when only one fully linked candidate has this support on the aligned route. Preserve native decisions when evidence is missing or ambiguous, or when including the additional resolutions would overflow the Core. No eligibility changes.
 
 ## Decision verification (audit only)
 Verify every recorded advancement, candidate handoff, source identity and final publication against the current trace and saved input snapshot. Report discrepancies separately; never use the audit as an additional scoring gate, silently eliminate candidates, or alter frozen records. Identical frozen inputs and engine version must reproduce the same decision. A correct execution is not a guarantee of the sporting outcome.
