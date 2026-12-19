@@ -551,7 +551,8 @@ def attach_reviewed_scorer_evidence(permanent, saved, as_of):
         goals = profile.get("goals") or []
         matches = [goal for goal in goals if key(goal) == identity]
         records = verified[identity] + matches
-        if any(r.get("shooterArchetype") or any(
+        if any((r.get("shooterArchetype") and
+                r["shooterArchetype"] != receipt["shooterArchetype"]) or any(
                 f.get("field") == "shooterArchetype" and not f.get("resolved")
                 for f in (r.get("field_conflicts") or []) + (r.get("field_reviews") or []))
                for r in records):
@@ -560,6 +561,8 @@ def attach_reviewed_scorer_evidence(permanent, saved, as_of):
             matches = [dict(verified[identity][0])]
             goals.extend(matches)
         for goal in matches:
+            if goal.get("shooterArchetype") and goal.get("shooterArchetypeSource"):
+                continue
             goal.update(shooterArchetype=receipt["shooterArchetype"],
                         shooterArchetypeSource=receipt["source"],
                         archetypeBasis=receipt["basis"], archetypeReviewedAt=stamp)
@@ -663,7 +666,6 @@ def published_player_card_inputs(document, as_of, slate_day):
             saved[group][pid] = scout
     permanent["verified_goal_event_ledger"] = list(all_events.values())
     permanent["scorer_archetype_annotations"] = list(all_annotations.values())
-    attach_reviewed_scorer_evidence(permanent, saved, as_of)
     return permanent, saved
 
 
@@ -800,6 +802,9 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
     if handedness_coverage.get("observed_at"):
         capture["observed_at"] = max(capture["observed_at"], handedness_coverage["observed_at"], key=instant)
         ledger["as_of"] = capture["observed_at"]
+    # Refresh after scouting merges, before serialization. The verified event
+    # can already have the reviewed style while its scouting copy lacks it.
+    attach_reviewed_scorer_evidence(permanent_profiles, saved, ledger["as_of"])
     from nhl_true_blender_engine.scouting_ledger import save as save_scouting
     scouting_coverage = save_scouting(ledger, roster, scouting_path)
     if input_snapshot_dir is not None:
