@@ -60,6 +60,29 @@ class SnapshotReviewTest(unittest.TestCase):
             self.assertEqual(enrich({**first, **other}, look)["goalieTarget"],
                              other.get("goalieTarget", "blocker_side"))
 
+    def test_zellweger_wrong_actor_removes_captured_redirect_only(self):
+        reviews = load()
+        eid = ("2026020092", "77", "8482803", "8484170")
+        row = reviews[eid]
+        src = row["fields"]["shooterArchetype"]["source"]
+        goal = {k: v for k, v in row.items() if k in (
+            "gameId", "eventId", "shooterId", "goalieId", "date", "period", "timeInPeriod", "officialShotType")}
+        contaminated = dict(goal, source="https://api-web.nhle.com/v1/gamecenter/2026020092/play-by-play",
+                            clip=src, emptyNet=False, edgeArea="l_point", finishingAction="deflection",
+                            ledgerFinishSource=src, shooterArchetype="net_front_redirector", shooterArchetypeSource=src)
+        clean = enrich(dict(contaminated), reviews)
+        self.assertEqual(set(clean["ledgerRejectedLegacyFields"]), {"finishingAction", "shooterArchetype"})
+        self.assertNotIn("shooterArchetype", clean)
+        self.assertNotIn("finishingAction", clean)
+        self.assertEqual((clean["officialShotType"], clean["edgeArea"]), ("snap", "l_point"))
+        self.assertEqual(enrich(dict(clean), reviews), clean)
+        recap = "https://www.nhl.com/news/buffalo-sabres-montreal-canadiens-game-recap-october-13-2026"
+        independent = enrich(dict(contaminated, finishingAction="wrist", ledgerFinishSource=recap), reviews)
+        self.assertEqual((independent["finishingAction"], independent["ledgerFinishSource"]), ("wrist", recap))
+        for changed in (dict(shooterId=123), dict(goalieId=123), dict(timeInPeriod="02:17"),
+                        dict(eventId=78), dict(shooterArchetypeSource=recap)):
+            self.assertEqual(enrich(dict(contaminated, **changed), reviews)["shooterArchetype"], "net_front_redirector")
+
     def test_colton_dach_postava_five_hole_receipt_is_pinned_to_exact_goal(self):
         index = load()
         event = ("2026020187", "1086", "8482703", "8485545")

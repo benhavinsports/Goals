@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "season": "20262027",
+  "snapshot_as_of": "2026-12-14T17:46:25.836802+00:00",
+  "events": [
+    {
+      "gameId": "2026020092",
+      "eventId": 77,
+      "shooterId": 8482803,
+      "goalieId": 8484170,
+      "date": "2026-10-13",
+      "period": 1,
+      "timeInPeriod": "02:16",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "456d333ad7b030cc5ab54b97e87ae568b286773fc892d7573ebc3da2e7e33ac6",
+      "fields": {
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "deflection",
+          "source": "https://www.nhl.com/video/buf-mtl-zellweger-scores-goal-against-jacob-fowler-6406795082112",
+          "source_sha256": "0a6eee091a25f6c0167c7c6a4d76ebdf763921b8d990359960110ebede2f651a",
+          "disposition": "wrong_actor",
+          "observation": "The credited shooter releases from the point; a defending player makes the later redirect. The redirect does not establish the credited shooter finishing action or archetype.",
+          "review_replay_source": "https://www.nhl.com/fr/video/buf-mtl-zellweger-marque-un-but-contre-jacob-fowler-6406795291112",
+          "review_replay_seconds": [
+            26,
+            35
+          ],
+          "review_replay_sha256": "a471867e170ae9f35d562448012c23a52b2d46ce8843e8e038b55403e136b64c"
+        },
+        "shooterArchetype": {
+          "type": "official_clip",
+          "value": "net_front_redirector",
+          "source": "https://www.nhl.com/video/buf-mtl-zellweger-scores-goal-against-jacob-fowler-6406795082112",
+          "source_sha256": "0a6eee091a25f6c0167c7c6a4d76ebdf763921b8d990359960110ebede2f651a",
+          "disposition": "wrong_actor",
+          "observation": "The credited shooter releases from the point; a defending player makes the later redirect. The redirect does not establish the credited shooter finishing action or archetype.",
+          "review_replay_source": "https://www.nhl.com/fr/video/buf-mtl-zellweger-marque-un-but-contre-jacob-fowler-6406795291112",
+          "review_replay_seconds": [
+            26,
+            35
+          ],
+          "review_replay_sha256": "a471867e170ae9f35d562448012c23a52b2d46ce8843e8e038b55403e136b64c"
+        }
+      }
+    }
+  ]
+}

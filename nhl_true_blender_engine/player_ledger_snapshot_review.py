@@ -9,6 +9,7 @@ from .player_ledger_clips import clip_id
 FIELDS = {"finishingAction": "ledgerFinishSource", "goalieTarget": "ledgerTargetSource",
           "shooterArchetype": "shooterArchetypeSource", "edgeArea": "edgeAreaSource"}
 ARTIFACT = Path(__file__).resolve().parents[1] / "data" / "ledger-reviewed-snapshot-evidence-2026-12-14.json"
+ACTOR_REJECTIONS = ARTIFACT.with_name("ledger-reviewed-snapshot-evidence-rejected-actor-2026-12-14.json")
 
 
 def key(row):
@@ -30,7 +31,16 @@ def load(path=ARTIFACT):
     payload = json.loads(path.read_bytes())
     out = {}
     goals = set()
-    for review in payload["events"]:
+    events = list(payload["events"])
+    if path == ARTIFACT:
+        rejections = json.loads(ACTOR_REJECTIONS.read_bytes())
+        if any(rejections.get(field) != payload.get(field) for field in ("season", "schema_version", "snapshot_as_of")):
+            raise ValueError("Mismatched actor-rejection snapshot")
+        if any(receipt.get("disposition") != "wrong_actor"
+               for review in rejections["events"] for receipt in review["fields"].values()):
+            raise ValueError("Actor-rejection register contains a positive claim")
+        events.extend(rejections["events"])
+    for review in events:
         event = key(review)
         if not all(event) or event[:2] in goals or not review.get("fields"):
             raise ValueError(f"Invalid or duplicate reviewed goal: {event}")
@@ -40,11 +50,16 @@ def load(path=ARTIFACT):
         for field, receipt in review["fields"].items():
             if (field not in FIELDS or not receipt.get("value")
                     or not re.fullmatch(r"[0-9a-f]{64}", receipt.get("source_sha256", ""))
-                    or receipt.get("disposition", "verified") not in {"verified", "wrong_event"}
+                    or receipt.get("disposition", "verified") not in {"verified", "wrong_event", "wrong_actor"}
                     or (receipt.get("type") == "independent_recap"
                         and not valid_independent_recap(receipt))
                     or (receipt.get("disposition") == "wrong_event" and (
                         receipt.get("type") != "official_recap" or not receipt.get("observation")
+                    )) or (receipt.get("disposition") == "wrong_actor" and (
+                        field not in {"finishingAction", "shooterArchetype"}
+                        or receipt.get("type") != "official_clip" or not clip_id(receipt.get("source"))
+                        or not receipt.get("observation")
+                        or not re.fullmatch(r"[0-9a-f]{64}", receipt.get("review_replay_sha256", ""))
                     ))):
                 raise ValueError(f"Invalid field provenance: {event}/{field}")
         out[event] = review
@@ -77,7 +92,7 @@ def enrich(row, index, *, credited_source=None):
             elif receipt["type"] != "official_recap" or "/news/" not in link.path:
                 continue
         existing = row.get(k)
-        if receipt.get("disposition") == "wrong_event":
+        if receipt.get("disposition") in {"wrong_event", "wrong_actor"}:
             # Remove only the audited legacy value attached to this exact
             # source. Independent evidence can still populate the field.
             field_source = row.get(FIELDS[k])
