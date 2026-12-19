@@ -6,46 +6,6 @@
   "core": [],
   "survivors": [
     {
-      "game_id": "2026020564",
-      "player_id": "8484153",
-      "player": "Leo Carlsson",
-      "team": "ANA",
-      "opponent": "MIN",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020564",
-      "player_id": "8483445",
-      "player": "Cutter Gauthier",
-      "team": "ANA",
-      "opponent": "MIN",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020564",
-      "player_id": "8475798",
-      "player": "Mikael Granlund",
-      "team": "ANA",
-      "opponent": "MIN",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020564",
-      "player_id": "8473986",
-      "player": "Alex Killorn",
-      "team": "ANA",
-      "opponent": "MIN",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020564",
-      "player_id": "8480068",
-      "player": "Ryan Poehling",
-      "team": "ANA",
-      "opponent": "MIN",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020565",
       "player_id": "8478427",
       "player": "Sebastian Aho",
@@ -153,46 +113,6 @@
   "pregame": true,
   "candidate_pool": [
     {
-      "game_id": "2026020564",
-      "player_id": "8484153",
-      "player": "Leo Carlsson",
-      "team": "ANA",
-      "opponent": "MIN",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020564",
-      "player_id": "8483445",
-      "player": "Cutter Gauthier",
-      "team": "ANA",
-      "opponent": "MIN",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020564",
-      "player_id": "8475798",
-      "player": "Mikael Granlund",
-      "team": "ANA",
-      "opponent": "MIN",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020564",
-      "player_id": "8473986",
-      "player": "Alex Killorn",
-      "team": "ANA",
-      "opponent": "MIN",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020564",
-      "player_id": "8480068",
-      "player": "Ryan Poehling",
-      "team": "ANA",
-      "opponent": "MIN",
-      "status": "G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020565",
       "player_id": "8478427",
       "player": "Sebastian Aho",
@@ -297,29 +217,29 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 18,
-  "publishedAt": "2026-12-19T00:34:52.960088+00:00",
-  "as_of": "2026-12-19T00:34:13Z",
-  "run_id": "2026-12-18.projected.7fc44fba587f9fd559044e3a",
-  "source_commit": "78623d51c11b2a13b9f910e97b6ef53f6c01f22a",
-  "source_workflow_run_id": "50418878430",
+  "evaluated_players": 13,
+  "publishedAt": "2026-12-19T01:43:14.860981+00:00",
+  "as_of": "2026-12-19T01:42:31Z",
+  "run_id": "2026-12-18.projected.adab2c626085f5b301053f51",
+  "source_commit": "53cee0d786aa264338ca8677e2faf1ca50cb9fd3",
+  "source_workflow_run_id": "50426835064",
   "trigger_event": "schedule",
-  "games_covered": 3,
-  "games_scheduled": 3,
+  "games_covered": 2,
+  "games_scheduled": 2,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
-    "clip_annotations_available": 923,
-    "clip_event_matches": 718,
-    "clip_fields_applied": 252,
+    "clip_annotations_available": 924,
+    "clip_event_matches": 706,
+    "clip_fields_applied": 247,
     "clip_source_receipts_added": 0,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1408,
-    "snapshot_review_event_matches": 1199,
+    "snapshot_review_event_matches": 1189,
     "snapshot_review_fields_available": 1917,
-    "snapshot_review_fields_applied": 251,
-    "snapshot_review_source_receipts_added": 1278,
-    "enriched_events": 1543,
-    "conflict_count": 73,
+    "snapshot_review_fields_applied": 243,
+    "snapshot_review_source_receipts_added": 1268,
+    "enriched_events": 1525,
+    "conflict_count": 72,
     "conflicts": [
       {
         "event": [
