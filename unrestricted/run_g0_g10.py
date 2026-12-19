@@ -12,8 +12,10 @@ if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
 
 try:
+    from .core_contract import MAX_CORE, MIN_CORE, core_size_allowed
     from .unrestricted_blender import current_routes, goal_zone, route_value, utc_instant
 except ImportError:  # direct CLI
+    from core_contract import MAX_CORE, MIN_CORE, core_size_allowed
     from unrestricted_blender import current_routes, goal_zone, route_value, utc_instant
 
 try:
@@ -433,6 +435,159 @@ def route_evidence_status(route):
     return role
 
 
+def saved_g3_events(events, goalie, known, cutoff, day, profile_stamp):
+    """Recover distinct prior G3 receipts only. Never create a G4/G9 shot."""
+    from datetime import date as calendar
+    try:
+        if isinstance(profile_stamp, str) and len(profile_stamp) == 10:
+            if calendar.fromisoformat(profile_stamp) >= min(calendar.fromisoformat(day), cutoff.date()):
+                return {}
+        elif not utc_instant(profile_stamp) or utc_instant(profile_stamp) > cutoff:
+            return {}
+    except ValueError:
+        return {}
+    recovered, conflicts = {}, set()
+    for row in events:
+        key = goal_id(row)
+        shooter = eid(row.get("shooter_id") or row.get("shooterId"))
+        if (not all(key) or key in known or not shooter
+                or eid(row.get("goalie_id") or row.get("goalieId")) != goalie
+                or not str(row.get("evidence_status", "")).lower().startswith("verified")
+                or row.get("emptyNet") or row.get("credited") is False
+                or row.get("source") != f"https://api-web.nhle.com/v1/gamecenter/{key[0]}/play-by-play"
+                or any(k in row and (not utc_instant(row[k]) or utc_instant(row[k]) > cutoff)
+                       for k in ("published_at", "observed_at"))):
+            continue
+        try:
+            when = calendar.fromisoformat(row.get("date") or "")
+        except (TypeError, ValueError):
+            continue
+        if when.isoformat() >= day or when.isoformat() > profile_stamp[:10]:
+            continue
+        hand = str(row.get("hand") or "").upper()
+        pos = str(row.get("position") or "").upper()
+        group = ("D" if pos in ("D", "DEFENSE", "DEFENSEMAN") else
+                 "F" if pos in ("C", "L", "R", "LW", "RW", "F", "FORWARD") else None)
+        if hand not in ("L", "R") or not group:
+            continue
+        evidence = (f"{hand}-{group}", shooter, when.isoformat())
+        if key in recovered and recovered[key] != evidence:
+            conflicts.add(key)
+        recovered[key] = evidence
+    return {key: value[0] for key, value in recovered.items() if key not in conflicts}
+
+
+def chain_key(goal):
+    return (*goal_id(goal), eid(goal.get("shooterId") or goal.get("shooter_id")),
+            eid(goal.get("goalieId") or goal.get("goalie_id")), goal.get("date"))
+
+
+def frozen_strengths(ledger, as_of, day):
+    """Only join strength from the saved Ledger on exact historical identity."""
+    index = defaultdict(dict)
+    profile = ledger.get("permanent_player_profiles") or {}
+    stamp = profile.get("as_of")
+    if not isinstance(stamp, str):
+        return index
+    if len(stamp) == 10:
+        # A date-only Ledger is safe only after that entire calendar day.
+        if not utc_instant(stamp+"T00:00:00Z") or stamp >= min(day, as_of.date().isoformat()):
+            return index
+    elif not utc_instant(stamp) or utc_instant(stamp) > as_of:
+        return index
+    for row in profile.get("verified_goal_event_ledger") or []:
+        key = chain_key(row)
+        strength = row.get("strength")
+        if strength == "SH":
+            strength = "PK"
+        if (not all(key) or not isinstance(key[-1], str) or key[-1] >= day
+                or strength not in ("EV", "PP", "PK") or row.get("emptyNet")):
+            continue
+        source = row.get("official_source") or row.get("source")
+        if source != f"https://api-web.nhle.com/v1/gamecenter/{key[0]}/play-by-play":
+            continue
+        if any(k in row and (not utc_instant(row[k]) or utc_instant(row[k]) > as_of)
+               for k in ("published_at", "observed_at")):
+            continue
+        index[key][strength] = dict(source=source, ledger_as_of=stamp,
+                                    published_at=row.get("published_at"))
+    return index
+
+
+def unit_chains(ledger, events, roster, as_of, day):
+    """Separate prior primary-assist credits from any current receiving claim."""
+    members = defaultdict(dict)
+    counts = Counter((eid(p["game_id"]), eid(p["player_id"])) for p in roster)
+    for p in roster:
+        gid, pid = eid(p["game_id"]), eid(p["player_id"])
+        if (counts[gid, pid] != 1 or p.get("mode") != "projected"
+                or not receipt(p, as_of)):
+            continue
+        for unit in p.get("projected_units") or []:
+            source = (p.get("unit_source_by_unit") or {}).get(unit)
+            stamp = (p.get("unit_published_at_by_unit") or {}).get(unit)
+            if p.get("projected_unit") == unit:
+                source = source or p.get("unit_source")
+                stamp = stamp or p.get("unit_published_at")
+            proof = dict(source=source, published_at=stamp)
+            if receipt(proof, as_of):
+                members[gid, p["team"], unit][pid] = proof
+
+    # Normalization can collapse a secondary-only credit into the first slot.
+    # Require an explicit official primary ID on the underlying observation.
+    primary = defaultdict(set)
+    for raw in ledger.get("historicalOfficialPbpEvents", []):
+        helper = eid(raw.get("assist1PlayerId"))
+        if (helper and raw.get("credited") is True and raw.get("type") == "goal"
+                and receipt(raw, as_of) and isinstance(raw.get("date"), str)
+                and raw["date"] < day and not raw.get("emptyNet")
+                and _assist_evidence(raw, as_of)["status"] == "SUPPORTED"):
+            primary[goal_id(raw)].add(helper)
+    documented = frozen_strengths(ledger, as_of, day)
+    chains = defaultdict(list)
+    for goal in events:
+        event = goal_id(goal)
+        strengths = documented.get(chain_key(goal), {})
+        strength = goal.get("strength")
+        if len(strengths) > 1 or (strength and strengths and strength not in strengths):
+            continue
+        strength = strength or next(iter(strengths), None)
+        scorer = eid(goal.get("shooterId"))
+        if (not scorer or strength not in ("EV", "PP") or goal.get("emptyNet")
+                or not receipt(goal, as_of) or not isinstance(goal.get("date"), str)
+                or not goal["date"] or goal["date"] >= day
+                or goal.get("assistEvidenceStatus") != "SUPPORTED"):
+            continue
+        ids = goal.get("assistIds") or []
+        if not ids or primary[event] != {eid(ids[0])} or scorer == eid(ids[0]):
+            continue
+        helper = eid(ids[0])
+        proof = dict(source=goal.get("assistEvidenceSource"),
+                     published_at=goal.get("assistEvidencePublishedAt"))
+        if receipt(proof, as_of):
+            if not goal.get("strength"):
+                proof["strength_evidence"] = strengths[strength]
+            chains[strength, scorer].append(dict(event=list(event), primary_id=helper,
+                                                scorer_id=scorer, **proof))
+    return members, chains
+
+
+def projected_tendency(index, gid, team, unit, pid, seed):
+    members, chains = index
+    group = members.get((gid, team, unit), {})
+    if pid not in group or not seed:
+        return {}
+    strength = unit.split(":")[0]
+    credits = [dict(c, primary_unit=group[c["primary_id"]])
+               for c in chains.get((strength, pid), [])
+               if c["primary_id"] in group and c["event"][0] not in (gid, seed)]
+    if not credits:
+        return {}
+    return {"receiver_tendency": dict(kind="prior_primary_assist_to_scorer",
+            status="projected", unit=unit, scorer_unit=group[pid],
+            excluded_seed_game=seed, credits=credits)}
+
+
 def resolve_collectively(choices, established, record, *, whole_slate=False):
     """Preserve each G8 finisher's evidence against its own matchup.
 
@@ -444,6 +599,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
 
     matchup_evidence = set()
     integrated_evidence = set()
+    tendencies = set()
     for p, route, conclusion in established:
         alignment = scorer_goal_zone_alignment(route)
         # G7 must explain creation of the SAME credited finish whose action,
@@ -475,6 +631,8 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
         if joined_pairs and all(route["facts"].get(k) for k in (
                 "shooting_orientation", "deployment", "defense", "puck_creation")):
             integrated_evidence.add(key(p))
+            if route.get("receiver_tendency"):
+                tendencies.add(key(p))
         axes = evidence_axes(route)
         if route["facts"]["shooting_orientation"]:
             axes["current_shooting_orientation"] = True
@@ -505,6 +663,17 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
     for pid in by_id:
         grouped[pid[0]].add(pid)
     matchup_frontier_candidates = []
+    # Preserve every native resolution and never force a subset into G10.
+    supported = {}
+    native = 0
+    for gid, members in grouped.items():
+        aligned = members & integrated_evidence
+        if len(aligned) == 1 or (not aligned and len(members & matchup_evidence) == 1):
+            native += 1
+        elif len(aligned) > 1 and len(aligned & tendencies) == 1:
+            supported[gid] = next(iter(aligned & tendencies))
+    if native + len(supported) > MAX_CORE:
+        supported.clear()
     for gid, members in sorted(grouped.items()):
         # Keep every individual G8 survivor with its own matchup evidence.
         # Do not eliminate it for failing to replicate another player's route.
@@ -512,6 +681,10 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
         integrated = sorted(members & integrated_evidence)
         winner = (integrated[0] if len(integrated) == 1 else frontier[0]
                   if not integrated and len(frontier) == 1 else None)
+        if winner is None and gid in supported:
+            winner = supported[gid]
+            record(9, projected_unit_chain_resolution=list(winner),
+                   reason="unique integrated route with separate prior primary-assist support")
         record(9, matchup_game_id=gid, matchup_frontier=[list(pid) for pid in frontier],
                integrated_alignment_candidates=[list(pid) for pid in integrated],
                matchup_survivor=list(winner) if winner else None,
@@ -537,7 +710,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
     selected = [selected_by_game[gid] for gid in sorted(selected_by_game)]
     record(9, selected_frontier=[list(pid) for pid in selected],
            reason="promote matchup recipients resolved by their own Ledger-supported scoring situation")
-    return [by_id[pid] for pid in selected] if 3 <= len(selected) <= 4 else []
+    return [by_id[pid] for pid in selected] if core_size_allowed(len(selected)) else []
 
 
 def run(ledger, roster, date):
@@ -591,7 +764,13 @@ def run(ledger, roster, date):
         ledger_evidence_handoff["goal_creation"] = goal_creation_handoff
         permanent_profiles = attach_ledger_events_to_profiles(permanent_profiles, goal_events)
         permanent_goalie_profiles = permanent_profiles.get("goalies", {})
+        # Never resurrect a rejected or contradictory raw event via a saved card.
+        known_g3 = {goal_id(e) for e in ledger.get("historicalOfficialPbpEvents", [])}
+        known_g3.update(goal_id(e) for e in goal_events)
+        recovered_g3 = {}
         permanent_skater_profiles = permanent_profiles.get("skaters", {})
+        chain_index = (unit_chains(ledger, goal_events, roster, as_of, date)
+                       if mode == "projected" else None)
         ids = Counter(eid(g.get("game_id")) for g in games)
         roster_keys = Counter((eid(p.get("game_id")), eid(p.get("team")), eid(p.get("player_id")))
                               for p in roster)
@@ -891,10 +1070,19 @@ def run(ledger, roster, date):
                         else:
                             unclassified_position_events.append(event)
 
-                    # Prefer the current official PBP + ledger-position join;
-                    # retain the saved verified bucket counts as an independent
-                    # cross-check/fallback when the event join has no coverage.
-                    target_counts = dict(derived_counts) if derived_counts else dict(saved_target_counts)
+                    # Partial PBP coverage must not erase a verified Ledger bucket.
+                    if goalie not in recovered_g3:
+                        recovered_g3[goalie] = saved_g3_events(
+                            ledger_events, goalie, known_g3, as_of, date, permanent_profiles.get("as_of"))
+                    additions = recovered_g3[goalie]
+                    if derived_counts:
+                        target_counts = dict(derived_counts + Counter(additions.values()))
+                    else:
+                        # Saved aggregate counts already include the saved events.
+                        target_counts = dict(saved_target_counts)
+                        for group, count in Counter(additions.values()).items():
+                            target_counts[group] = max(count, int(target_counts.get(group) or 0))
+                    recovered_ids = sorted(k for k, v in additions.items() if v == bucket)
                     target_verified_event_count = sum(int(value or 0) for value in target_counts.values())
                     ledger_verified_events = [
                         event for event in ledger_events
@@ -906,6 +1094,9 @@ def run(ledger, roster, date):
                     if not matching_events:
                         matching_events = ledger_verified_events
                     matching_ledger_ids = {goal_id(event) for event in matching_events}
+                    if derived_counts:
+                        matching_ledger_ids = {goal_id(e) for e in derived_events_by_bucket.get(bucket, [])}
+                    matching_ledger_ids.update(recovered_ids)
                     concession_hand_position_counts = dict(target_counts)
 
                     if not hand_receipt or not position_code or not bucket:
@@ -922,7 +1113,9 @@ def run(ledger, roster, date):
                                     goal_id(event) in matching_ledger_ids
                                 )
                             ]
-                        reason = "official credited-goal events joined to permanent scorer profiles document the same shooter hand + F/D bucket"
+                        reason = ("verified saved goalie concession matches shooter hand and position"
+                                  if recovered_ids and not hand_matches else
+                                  "official credited-goal events joined to permanent scorer profiles document the same shooter hand + F/D bucket")
                     elif target_verified_event_count > 0 and not unclassified_position_events:
                         hand_decision = "ELIMINATED"
                         hand_matches = []
@@ -952,6 +1145,8 @@ def run(ledger, roster, date):
                            target_goalie_raw_hand_position_event_count=target_raw_event_count,
                            target_goalie_unclassified_position_event_count=len(unclassified_position_events),
                            matching_concession_event_ids=[list(goal_id(e)) for e in hand_matches],
+                           **({"recovered_ledger_event_ids": [list(k) for k in recovered_ids]}
+                              if recovered_ids else {}),
                            matching_permanent_ledger_event_ids=sorted([list(x) for x in matching_ledger_ids]),
                            permanent_goalie_profile_source=permanent_goalie.get("profile_sources"),
                            permanent_skater_profile_source=permanent_skater.get("profile_sources"),
@@ -1172,7 +1367,13 @@ def run(ledger, roster, date):
                                 "recipient_identified", "shared_finishing_role", "projected_candidate"
                             )
                         )
+                        tendency = {}
+                        if (chain_index and is_finisher and creation_fit
+                                and route.get("status") == "projected_candidate"):
+                            tendency = projected_tendency(chain_index, gid, team, play["unit"],
+                                                           pid, eid(goal_ref.get("gameId")))
                         g8_rows.append({
+                            **tendency,
                             "candidate_role": route.get("candidate_role"),
                             "credited_finisher_id": credited_finisher or None,
                             "finishing_player_ids": sorted(finishing_ids),
@@ -1199,6 +1400,7 @@ def run(ledger, roster, date):
                                 "independent_recipient": route.get("status") == "recipient_identified",
                             }
                             finishing_routes.append(dict(
+                                **tendency,
                                 action=play_action, target=play_target,
                                 g0_lane=selected_lane,
                                 creation=route_value(play, "creation"), origin=origin,
@@ -1267,6 +1469,8 @@ def run(ledger, roster, date):
                 "action": route["action"],
                 "goalie_target": route["target"],
                 "current_role_status": route["status"],
+                **({"receiver_tendency": route["receiver_tendency"]}
+                   if route.get("receiver_tendency") else {}),
                 "route_status": route_evidence_status(route),
                 "gate_contributions": {
                     "G2_shooter_archetype": "SUPPORTED" if facts["finisher_history"] else "UNKNOWN",
@@ -1341,13 +1545,13 @@ def run(ledger, roster, date):
                          if r.get("matchup_survivor")]
     collective_frontier = [pid for r in comparison_records
                            for pid in r.get("selected_frontier", [])]
-    resolved = 3 <= len(selected) <= 4 and not duplicate_players
-    if len(choices) < 3:
+    resolved = core_size_allowed(len(selected)) and not duplicate_players
+    if len(choices) < MIN_CORE:
         issue(9, "collective evidence currently identifies fewer than three distinct recipients",
               candidate_count=len(choices))
     elif not selected:
         reason = ("collective comparison returned fewer than three recipients"
-                  if collective_frontier and len(collective_frontier) < 3
+                  if collective_frontier and len(collective_frontier) < MIN_CORE
                   and not any("unresolved_matchup_boundary" in r for r in comparison_records)
                   else "collective evidence remains incomparable at the Core cutoff; no arbitrary cutoff applied")
         issue(9, reason, candidate_count=len(choices), survivor_count=len(collective_frontier))

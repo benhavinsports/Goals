@@ -2,9 +2,9 @@ import unittest
 from copy import deepcopy
 from unrestricted.decision_audit import audit_decisions
 
-def fixture():
+def fixture(size=2):
     games, trace, players = [], {f"G{i}":{"records":[]} for i in range(11)}, []
-    for i in (1,2):
+    for i in range(1, size+1):
         g,p,t,goalie = str(i),str(i+10),str(i+20),str(i+30)
         games.append({"game_id":g,"home_team":t,"away_goalie":goalie,"home_skater_ids":[p]})
         trace["G0"]["records"].append({"game_id":g,"attacking_side":"home","target_goalie":goalie})
@@ -45,3 +45,27 @@ class DecisionAuditTests(unittest.TestCase):
         row = result["gate_trace"]["G3"]["records"][0]
         row.update(decision="ELIMINATED",advanced=False,saved_permanent_ledger_hand_position_counts={"L-F":2})
         self.assertIn("elimination_conflicts_with_saved_ledger_bucket",[f["code"] for f in audit_decisions(result,ledger,[])["findings"]])
+
+    def test_native_core_range(self):
+        for size in (1, 2, 3, 4, 5):
+            result, ledger = fixture(size)
+            result["engine"] = "unrestricted-g0-g10"
+            codes = [x["code"] for x in audit_decisions(result, ledger, [])["findings"]]
+            self.assertEqual("core_size_contract_mismatch" in codes, size not in (3, 4))
+            if size in (3, 4):
+                self.assertEqual(codes, [])
+
+    def test_overflow_without_selection_is_native_fallback(self):
+        result, ledger = fixture(5)
+        result["engine"] = "unrestricted-g0-g10"
+        result["gate_trace"]["G9"]["records"][0]["selected"] = []
+        result["gate_trace"]["G10"]["records"][0]["player_ids"] = []
+        result["core"] = []
+        self.assertEqual(audit_decisions(result, ledger, [])["findings"], [])
+
+    def test_duplicate_still_flagged(self):
+        result, ledger = fixture(4)
+        result["core"][-1] = result["core"][0]
+        codes = [x["code"] for x in audit_decisions(result, ledger, [])["findings"]]
+        self.assertIn("duplicate_player_or_game", codes)
+        self.assertIn("core_differs_from_g9_selection", codes)
