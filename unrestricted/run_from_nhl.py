@@ -525,6 +525,47 @@ def derive_projected_route_inputs(ledger, roster):
     return opportunities,deployments
 
 
+def attach_reviewed_scorer_evidence(permanent, saved, as_of):
+    """Enrich only verified credited events. Keep the published Ledger intact."""
+    path = Path(__file__).resolve().parents[1] / "data" / "reviewed-scorer-archetypes.json"
+    bundle = json.loads(path.read_text(encoding="utf-8"))
+    stamp = bundle["observed_at"]
+    if instant(stamp) > instant(as_of):
+        return
+
+    def key(row):
+        return tuple(str(row.get(field) or "") for field in
+                     ("gameId", "eventId", "shooterId", "goalieId"))
+
+    verified = {}
+    for event in permanent.get("verified_goal_event_ledger", []):
+        if event.get("source") and event.get("published_at") and instant(event["published_at"]) <= instant(as_of):
+            verified.setdefault(key(event), []).append(event)
+    for receipt in bundle["annotations"]:
+        identity = key(receipt)
+        if not all(identity) or identity not in verified or not receipt.get("source"):
+            continue
+        profile = saved.get("skaters", {}).get(identity[2])
+        if profile is None:
+            continue
+        goals = profile.get("goals") or []
+        matches = [goal for goal in goals if key(goal) == identity]
+        records = verified[identity] + matches
+        if any(r.get("shooterArchetype") or any(
+                f.get("field") == "shooterArchetype" and not f.get("resolved")
+                for f in (r.get("field_conflicts") or []) + (r.get("field_reviews") or []))
+               for r in records):
+            continue
+        if not matches:
+            matches = [dict(verified[identity][0])]
+            goals.extend(matches)
+        for goal in matches:
+            goal.update(shooterArchetype=receipt["shooterArchetype"],
+                        shooterArchetypeSource=receipt["source"],
+                        archetypeBasis=receipt["basis"], archetypeReviewedAt=stamp)
+        profile["goals"] = goals
+
+
 def published_player_card_inputs(document, as_of, slate_day):
     """Translate the published complete Ledger into the existing gate input schema.
 
@@ -622,6 +663,7 @@ def published_player_card_inputs(document, as_of, slate_day):
             saved[group][pid] = scout
     permanent["verified_goal_event_ledger"] = list(all_events.values())
     permanent["scorer_archetype_annotations"] = list(all_annotations.values())
+    attach_reviewed_scorer_evidence(permanent, saved, as_of)
     return permanent, saved
 
 
