@@ -1,6 +1,11 @@
 """Read-only decision trace audit. Does not select, eliminate, or rerank players."""
 from collections import Counter
 
+if __package__:
+    from .core_contract import MAX_CORE, MIN_CORE, core_size_allowed
+else:
+    from core_contract import MAX_CORE, MIN_CORE, core_size_allowed
+
 def key(row):
     return str(row.get("game_id")), str(row.get("player_id"))
 
@@ -87,10 +92,14 @@ def audit_decisions(result, ledger, roster):
         compare("G10", "core_differs_from_g9_selection", selected, set(core))
         if len(core) != len(set(core)) or len({g for g,p in core}) != len(core):
             flag("G10", "duplicate_player_or_game")
-        expected_size = min(3, len(games))
-        if core and len(core) != expected_size:
-            flag("G10", "core_size_contract_mismatch", expected=expected_size, actual=len(core))
-        if not core and len(survivors) >= expected_size and expected_size >= 2:
+        # Legacy traces without native engine metadata allowed short slates.
+        native = result.get("engine") == "unrestricted-g0-g10"
+        minimum = MIN_CORE if native else min(MIN_CORE, len(games))
+        maximum = min(MAX_CORE, len(games))
+        if core and not minimum <= len(core) <= maximum:
+            flag("G10", "core_size_contract_mismatch", minimum=minimum,
+                 maximum=maximum, actual=len(core))
+        if not core and (selected or core_size_allowed(len(survivors))):
             flag("G10", "resolved_matchups_not_published", survivor_count=len(survivors))
         if len(records(10)) != 1 or [str(p) for p in records(10)[0].get("player_ids", [])] != [p for _,p in core]:
             flag("G10", "publication_trace_mismatch")
