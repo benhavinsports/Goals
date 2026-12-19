@@ -44,6 +44,44 @@ class OfficialGoalScorerDNATest(unittest.TestCase):
         self.assertEqual(unique_choice({a},{a:[{**pair("a")[1],"goalie":"goalie"}]},
                                        {"g1":{"b":[dna()]}}),(None,[]))
 
+class OfficialGateZeroDNATest(unittest.TestCase):
+    def test_same_event_route_is_used_at_gate_zero_and_reused_for_eligible_skaters(self):
+        from datetime import datetime, timezone
+        from unrestricted.ledger_dna_context import LedgerDNAContext
+
+        def goal(gid, event, pid, goalie, lane, action="snap", target="glove_side", **extra):
+            return {"gameId": gid, "eventId": event, "shooterId": pid, "goalieId": goalie,
+                    "date": "2026-10-10", "published_at": "2026-10-11T00:00:00Z",
+                    "source": "https://www.nhl.com/evidence", "edgeAreaSource": "https://www.nhl.com/evidence",
+                    "edgeArea": lane, "finishingAction": action, "goalieTarget": target, **extra}
+
+        cutoff = datetime(2026, 12, 1, tzinfo=timezone.utc)
+        base = [goal("past1", "1", "s1", "g1", "high_slot"),
+                goal("past2", "2", "s2", "g2", "high_slot"),
+                goal("past3", "3", "s3", "g1", "behind_the_net", target=""),
+                goal("past4", "4", "s4", "g1", "behind_the_net", action="",
+                     target="blocker_side"),
+                goal("today", "5", "s1", "g1", "behind_the_net"),
+                goal("past5", "6", "s1", "g1", "high_slot",
+                     ledgerRejectedLegacyFields={"edgeArea": True})]
+        context = LedgerDNAContext({"verified_goal_event_ledger": base}, {"today"}, cutoff, "2026-12-01")
+        areas = {"high_slot": {"goalsAgainst": 5, "savePctg": .85, "leaguePercentile": .4},
+                 "behind_the_net": {"goalsAgainst": 2, "savePctg": .5, "leaguePercentile": .01}}
+        game = {"game_id": "today", "home_goalie": "g1", "away_goalie": "g2"}
+        comparison = {"g1": {"areas": areas}, "g2": {"areas": {
+            "high_slot": {"goalsAgainst": 3, "savePctg": .90, "leaguePercentile": .6},
+            "behind_the_net": {"goalsAgainst": 0, "savePctg": 1, "leaguePercentile": .9}}}}
+        winner, diagnostics, used = context.g0(game, comparison)
+        self.assertTrue(used)
+        self.assertEqual((winner["goalie"], winner["lane"]), ("g1", "high_slot"))
+        self.assertEqual([r["ledger_dna_concessions"] for r in diagnostics if r["lane"] == "behind_the_net"], [[]])
+        support = context.support("s1", "g1", winner["lane"])
+        self.assertEqual(support["skater_events"][0]["event"], ["past1", "1", "s1", "g1"])
+        self.assertEqual(support["goalie_events"], support["skater_events"])
+        self.assertFalse(context.own_lane_goals("s1", "behind_the_net", ["snap"]))
+        self.assertEqual(len(context.own_lane_goals("s1", "high_slot", ["snap"])), 1)
+        self.assertFalse(context.own_lane_goals("s1", "high_slot", ["wrist"]))
+
 
 if __name__=="__main__":
     unittest.main()
