@@ -9,15 +9,15 @@
     }
   },
   "coverage": {
-    "current_total": 10114,
-    "disputes_remaining": 21,
+    "current_total": 10112,
+    "disputes_remaining": 19,
     "disputes_reviewed": 25,
     "previous_total": 10118,
     "statuses": {
-      "compatible_claims": 2,
-      "partially_resolved": 2,
-      "source_backed": 2,
-      "source_conflict": 17,
+      "compatible_claims": 3,
+      "partially_resolved": 1,
+      "source_backed": 3,
+      "source_conflict": 16,
       "zone_boundary_unresolved": 2
     }
   },
@@ -434,7 +434,7 @@
       "game_date": "2026-11-03",
       "gamecenter_sha256": "4e5bff758b03956c856762c97977d13d433cdbfdeb3affe1f81c83239518e175",
       "goalie": "nhl:player:8480947",
-      "note": "Exact 18:25 recap documents the one-timer, which describes reception timing; release is captioned slap versus official snap. No reason to equate timing with release type.",
+      "note": "The alternate exact replay corroborates the official recap’s one-timer: Gauthier hits the incoming pass in one motion. Retain the existing one-timer timing and preserve the raw snap and captioned slap as separate release labels; neither release label is adjudicated by this timing review.",
       "official_evidence_id": "sha256:e6c2533fb687abe74baaf59f95e1edf37822d0ed416ff6deb87d437a7fbc1806",
       "official_release": "snap",
       "period": 2,
@@ -449,13 +449,25 @@
       "scorer": "nhl:player:8483445",
       "source_variants": {
         "one_timer": [
-          "https://www.nhl.com/news/anaheim-ducks-vancouver-canucks-game-recap-november-3-2026"
+          "https://www.nhl.com/news/anaheim-ducks-vancouver-canucks-game-recap-november-3-2026",
+          "https://www.nhl.com/fr/video/ana-van-gauthier-marque-un-but-en-a-n-contre-kevin-lankinen-6407883097112"
         ],
         "slap": [
           "https://www.nhl.com/video/ana-van-gauthier-scores-ppg-against-kevin-lankinen-6407882327112"
         ]
       },
-      "status": "partially_resolved"
+      "status": "compatible_claims",
+      "review": {
+        "adjudication": "timing_verified_release_type_not_adjudicated",
+        "alternate_replay": "https://www.nhl.com/fr/video/ana-van-gauthier-marque-un-but-en-a-n-contre-kevin-lankinen-6407883097112",
+        "alternate_replay_seconds": [
+          32.0,
+          34.8
+        ],
+        "alternate_replay_sha256": "24133ec9fb911d94f1cfe425d9a8fc601f1ab0dcb5db922c97fe966a9adae73c",
+        "exact_retrieval_play_by_play_sha256": "4e5bff758b03956c856762c97977d13d433cdbfdeb3affe1f81c83239518e175",
+        "official_raw_shot_type": "snap"
+      }
     },
     {
       "caption_sha256": "298c0e1a294ad409c5ed6a420bd1004add373080c5ec5c43665a2d8bd6fd01f8",
@@ -844,7 +856,7 @@
       "game_date": "2026-12-08",
       "gamecenter_sha256": "f2a920664de076810fd6db8f61b20c033cc57f3f5b0323d5c6f2511619397c0b",
       "goalie": "nhl:player:8484170",
-      "note": "A distant release and traffic make the exact backswing difficult to distinguish in the public replays. Caption and play-by-play label snap while the recap labels slap.",
+      "note": "The alternate RDS slow-motion close-up shows a distinct lifted backswing and the blade driving into the ice behind the puck before contact, corroborating the dated recap’s slap-shot finish. Preserve the raw snap label and original competing caption.",
       "official_evidence_id": "sha256:5c937dcda8625d917a91c1977a5b75f7119e6bde04d5d7503f87766e53b90053",
       "official_release": "snap",
       "period": 3,
@@ -859,13 +871,25 @@
       "scorer": "nhl:player:8478483",
       "source_variants": {
         "slap": [
-          "https://www.nhl.com/news/vegas-golden-knights-montreal-canadiens-game-recap-december-8-2026"
+          "https://www.nhl.com/news/vegas-golden-knights-montreal-canadiens-game-recap-december-8-2026",
+          "https://www.nhl.com/fr/video/vgk-mtl-marner-marque-un-but-en-a-n-contre-jacob-fowler-6409449164112"
         ],
         "snap": [
           "https://www.nhl.com/video/vgk-mtl-marner-scores-ppg-against-jacob-fowler-6409450226112"
         ]
       },
-      "status": "source_conflict"
+      "status": "source_backed",
+      "review": {
+        "adjudication": "official_closeup_corroborates_recap_finish",
+        "alternate_replay": "https://www.nhl.com/fr/video/vgk-mtl-marner-marque-un-but-en-a-n-contre-jacob-fowler-6409449164112",
+        "alternate_replay_seconds": [
+          45.0,
+          47.0
+        ],
+        "alternate_replay_sha256": "b3d8ee2434fef347a150798bab4da9f13f7b684bf0a853961feff9948b1e6d16",
+        "exact_retrieval_play_by_play_sha256": "f2a920664de076810fd6db8f61b20c033cc57f3f5b0323d5c6f2511619397c0b",
+        "official_raw_shot_type": "snap"
+      }
     },
     {
       "broadcast_caption_rechecked": {
