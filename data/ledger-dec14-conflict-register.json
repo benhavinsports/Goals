@@ -10,14 +10,14 @@
   },
   "coverage": {
     "current_total": 10114,
-    "disputes_remaining": 20,
-    "disputes_reviewed": 24,
+    "disputes_remaining": 21,
+    "disputes_reviewed": 25,
     "previous_total": 10118,
     "statuses": {
       "compatible_claims": 2,
       "partially_resolved": 2,
       "source_backed": 2,
-      "source_conflict": 16,
+      "source_conflict": 17,
       "zone_boundary_unresolved": 2
     }
   },
@@ -901,6 +901,33 @@
         ]
       },
       "status": "source_conflict"
+    },
+    {
+      "event_id": "nhl:game:2026020092:event:77",
+      "scorer": "nhl:player:8482803",
+      "goalie": "nhl:player:8484170",
+      "field": "shooterArchetype",
+      "status": "source_conflict",
+      "source_variants": {
+        "net_front_redirector": [
+          "https://www.nhl.com/video/buf-mtl-zellweger-scores-goal-against-jacob-fowler-6406795082112"
+        ],
+        "not_the_credited_shooters_redirect": [
+          "https://www.nhl.com/fr/video/buf-mtl-zellweger-marque-un-but-contre-jacob-fowler-6406795291112",
+          "https://www.nhl.com/news/buffalo-sabres-montreal-canadiens-game-recap-october-13-2026"
+        ]
+      },
+      "note": "Zellweger releases from the point; the later net-front deflection is a separate opposing touch. This event is not evidence that the credited shooter is a net-front redirector. Retain the historical claim for audit and withhold it from sourced archetype evidence. No replacement archetype assigned; the wrist/snap dispute stays separate.",
+      "review": {
+        "official_period": 1,
+        "official_elapsed": "02:16",
+        "nhl_play_by_play_sha256": "456d333ad7b030cc5ab54b97e87ae568b286773fc892d7573ebc3da2e7e33ac6",
+        "alternate_replay_seconds": [
+          26,
+          35
+        ],
+        "alternate_replay_sha256": "a471867e170ae9f35d562448012c23a52b2d46ce8843e8e038b55403e136b64c"
+      }
     }
   ],
   "schema_version": 1,
