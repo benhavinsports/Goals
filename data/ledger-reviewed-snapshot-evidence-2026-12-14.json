@@ -32212,12 +32212,11 @@
         },
         "shooterArchetype": {
           "type": "official_recap",
+          "disposition": "wrong_event",
           "value": "rebound_finisher",
           "source": "https://www.nhl.com/news/chicago-blackhawks-st-louis-blues-game-recap-december-4-2026",
-          "source_sha256": "e3d632bb06bbb1090d934613608f7ace9d7bd8c634a58d484fc27e8d963d8d94",
-          "recap_paragraph_sha256": "d50437bee1bd514c8c63b2b9af2f07837308a3a6a6e986af97ec5f3b5b56d169",
-          "receipt_kind": "official_exact_event_recap_scoring_field",
-          "observation": "Snuggerud converts the live rebound after Mailloux’s blocked shot bounced off the boards; the initial shot is not his."
+          "source_sha256": "abd4a4123a85ac5c6369a0a68c2499164f303663a4218bd5dac21ec644312d95",
+          "observation": "The recap describes Mailloux’s blocked attempt rebounding off the corner boards before Snuggerud’s credited backhand, not a goalie-save rebound. Preserve the backhand and crease; do not apply the rebound-finisher label to this credited event."
         }
       }
     },
@@ -35059,6 +35058,43 @@
           "corroborating_clip": "https://nhl.com/video/nsh-ott-pinto-scores-goal-against-matt-murray-6406627326112",
           "corroborating_video_sha256": "8afc8f99cb55e29595d973242d586ae79550a94f8216816ec066d691236fd02c",
           "observation": "Exact NHL rear replay shows credited Batherson (#19) at the crease by Murray’s right pad when the puck redirects off him, distinct from Pinto’s earlier touch above the crease. Both NHL versions show the same third-period 18:37 tying goal; the archived play-by-play verifies Batherson and the goalie."
+        }
+      }
+    },
+    {
+      "gameId": "2026020043",
+      "eventId": 204,
+      "shooterId": 8481641,
+      "goalieId": 8482137,
+      "date": "2026-10-05",
+      "period": 2,
+      "timeInPeriod": "03:17",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "06ce004798ab5e20819721386348e80e549a0915978e48ec2b1f8e138e1cbcf5",
+      "fields": {
+        "edgeArea": {
+          "type": "official_recap",
+          "disposition": "wrong_event",
+          "value": "low_slot",
+          "source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-october-5-2026",
+          "source_sha256": "7bbd90b9deb72c32d46f3c406423bbc083f7556840eeaef506e2dbabbaff5e15",
+          "observation": "The recap attributes the initial low-slot shot to Oskar Back and the deflection to Jacob Trouba. Kiviranta then made his own credited snap-shot bank off Askarov from below the goal line; the preceding actions are not his release area, finish or archetype."
+        },
+        "finishingAction": {
+          "type": "official_recap",
+          "disposition": "wrong_event",
+          "value": "deflection",
+          "source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-october-5-2026",
+          "source_sha256": "7bbd90b9deb72c32d46f3c406423bbc083f7556840eeaef506e2dbabbaff5e15",
+          "observation": "The recap attributes the initial low-slot shot to Oskar Back and the deflection to Jacob Trouba. Kiviranta then made his own credited snap-shot bank off Askarov from below the goal line; the preceding actions are not his release area, finish or archetype."
+        },
+        "shooterArchetype": {
+          "type": "official_recap",
+          "disposition": "wrong_event",
+          "value": "net_front_redirector",
+          "source": "https://www.nhl.com/news/san-jose-sharks-dallas-stars-game-recap-october-5-2026",
+          "source_sha256": "7bbd90b9deb72c32d46f3c406423bbc083f7556840eeaef506e2dbabbaff5e15",
+          "observation": "The recap attributes the initial low-slot shot to Oskar Back and the deflection to Jacob Trouba. Kiviranta then made his own credited snap-shot bank off Askarov from below the goal line; the preceding actions are not his release area, finish or archetype."
         }
       }
     }
