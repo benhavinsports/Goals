@@ -7,6 +7,14 @@
   "survivors": [
     {
       "game_id": "2026020569",
+      "player_id": "8482703",
+      "player": "Colton Dach",
+      "team": "EDM",
+      "opponent": "UTA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020569",
       "player_id": "8477934",
       "player": "Leon Draisaitl",
       "team": "EDM",
@@ -23,10 +31,42 @@
     },
     {
       "game_id": "2026020569",
+      "player_id": "8476454",
+      "player": "Ryan Nugent-Hopkins",
+      "team": "EDM",
+      "opponent": "UTA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020569",
+      "player_id": "8481617",
+      "player": "Vasily Podkolzin",
+      "team": "EDM",
+      "opponent": "UTA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020569",
       "player_id": "8480803",
       "player": "Evan Bouchard",
       "team": "EDM",
       "opponent": "UTA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020570",
+      "player_id": "8476927",
+      "player": "Teddy Blueger",
+      "team": "TOR",
+      "opponent": "TBL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020570",
+      "player_id": "8479520",
+      "player": "Brandon Duhaime",
+      "team": "TOR",
+      "opponent": "TBL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
@@ -55,6 +95,14 @@
     },
     {
       "game_id": "2026020570",
+      "player_id": "8478458",
+      "player": "Jack Roslovic",
+      "team": "TOR",
+      "opponent": "TBL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020570",
       "player_id": "8475166",
       "player": "John Tavares",
       "team": "TOR",
@@ -62,9 +110,97 @@
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
+      "game_id": "2026020571",
+      "player_id": "8481013",
+      "player": "Jonatan Berggren",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8477402",
+      "player": "Pavel Buchnevich",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8482077",
+      "player": "Dylan Holloway",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8482745",
+      "player": "Mason McTavish",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8482089",
+      "player": "Jake Neighbours",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8483516",
+      "player": "Jimmy Snuggerud",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8480023",
+      "player": "Robert Thomas",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8480281",
+      "player": "Alexey Toropchenko",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8482111",
+      "player": "Justin Barron",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8481598",
+      "player": "Philip Broberg",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020572",
       "player_id": "8484166",
       "player": "Adam Fantilli",
+      "team": "CBJ",
+      "opponent": "LAK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020572",
+      "player_id": "8482720",
+      "player": "Matthew Knies",
       "team": "CBJ",
       "opponent": "LAK",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -95,8 +231,40 @@
     },
     {
       "game_id": "2026020573",
+      "player_id": "8478133",
+      "player": "Jake Evans",
+      "team": "MTL",
+      "opponent": "MIN",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020573",
+      "player_id": "8477946",
+      "player": "Dylan Larkin",
+      "team": "MTL",
+      "opponent": "MIN",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020573",
+      "player_id": "8481618",
+      "player": "Alex Newhook",
+      "team": "MTL",
+      "opponent": "MIN",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020573",
       "player_id": "8480018",
       "player": "Nick Suzuki",
+      "team": "MTL",
+      "opponent": "MIN",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020573",
+      "player_id": "8483457",
+      "player": "Lane Hutson",
       "team": "MTL",
       "opponent": "MIN",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -111,8 +279,40 @@
     },
     {
       "game_id": "2026020574",
+      "player_id": "8484829",
+      "player": "Justin Hryckowian",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
       "player_id": "8482740",
       "player": "Wyatt Johnston",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
+      "player_id": "8481641",
+      "player": "Joel Kiviranta",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
+      "player_id": "8474102",
+      "player": "David Perron",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
+      "player_id": "8478420",
+      "player": "Mikko Rantanen",
       "team": "DAL",
       "opponent": "WPG",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -135,6 +335,14 @@
     },
     {
       "game_id": "2026020575",
+      "player_id": "8481024",
+      "player": "Linus Karlsson",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
       "player_id": "8483476",
       "player": "Jonathan Lekkerim\u00e4ki",
       "team": "VAN",
@@ -143,8 +351,24 @@
     },
     {
       "game_id": "2026020575",
+      "player_id": "8482055",
+      "player": "Drew O'Connor",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
       "player_id": "8483499",
       "player": "Liam Ohgren",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
+      "player_id": "8482079",
+      "player": "Marco Rossi",
       "team": "VAN",
       "opponent": "SJS",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -162,6 +386,14 @@
   "candidate_pool": [
     {
       "game_id": "2026020569",
+      "player_id": "8482703",
+      "player": "Colton Dach",
+      "team": "EDM",
+      "opponent": "UTA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020569",
       "player_id": "8477934",
       "player": "Leon Draisaitl",
       "team": "EDM",
@@ -178,10 +410,42 @@
     },
     {
       "game_id": "2026020569",
+      "player_id": "8476454",
+      "player": "Ryan Nugent-Hopkins",
+      "team": "EDM",
+      "opponent": "UTA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020569",
+      "player_id": "8481617",
+      "player": "Vasily Podkolzin",
+      "team": "EDM",
+      "opponent": "UTA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020569",
       "player_id": "8480803",
       "player": "Evan Bouchard",
       "team": "EDM",
       "opponent": "UTA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020570",
+      "player_id": "8476927",
+      "player": "Teddy Blueger",
+      "team": "TOR",
+      "opponent": "TBL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020570",
+      "player_id": "8479520",
+      "player": "Brandon Duhaime",
+      "team": "TOR",
+      "opponent": "TBL",
       "status": "G9 SUPPORTED"
     },
     {
@@ -210,6 +474,14 @@
     },
     {
       "game_id": "2026020570",
+      "player_id": "8478458",
+      "player": "Jack Roslovic",
+      "team": "TOR",
+      "opponent": "TBL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020570",
       "player_id": "8475166",
       "player": "John Tavares",
       "team": "TOR",
@@ -217,9 +489,97 @@
       "status": "G9 SUPPORTED"
     },
     {
+      "game_id": "2026020571",
+      "player_id": "8481013",
+      "player": "Jonatan Berggren",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8477402",
+      "player": "Pavel Buchnevich",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8482077",
+      "player": "Dylan Holloway",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8482745",
+      "player": "Mason McTavish",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8482089",
+      "player": "Jake Neighbours",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8483516",
+      "player": "Jimmy Snuggerud",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8480023",
+      "player": "Robert Thomas",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8480281",
+      "player": "Alexey Toropchenko",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8482111",
+      "player": "Justin Barron",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020571",
+      "player_id": "8481598",
+      "player": "Philip Broberg",
+      "team": "STL",
+      "opponent": "WSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020572",
       "player_id": "8484166",
       "player": "Adam Fantilli",
+      "team": "CBJ",
+      "opponent": "LAK",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020572",
+      "player_id": "8482720",
+      "player": "Matthew Knies",
       "team": "CBJ",
       "opponent": "LAK",
       "status": "G9 SUPPORTED"
@@ -250,8 +610,40 @@
     },
     {
       "game_id": "2026020573",
+      "player_id": "8478133",
+      "player": "Jake Evans",
+      "team": "MTL",
+      "opponent": "MIN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020573",
+      "player_id": "8477946",
+      "player": "Dylan Larkin",
+      "team": "MTL",
+      "opponent": "MIN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020573",
+      "player_id": "8481618",
+      "player": "Alex Newhook",
+      "team": "MTL",
+      "opponent": "MIN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020573",
       "player_id": "8480018",
       "player": "Nick Suzuki",
+      "team": "MTL",
+      "opponent": "MIN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020573",
+      "player_id": "8483457",
+      "player": "Lane Hutson",
       "team": "MTL",
       "opponent": "MIN",
       "status": "G9 SUPPORTED"
@@ -266,8 +658,40 @@
     },
     {
       "game_id": "2026020574",
+      "player_id": "8484829",
+      "player": "Justin Hryckowian",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
       "player_id": "8482740",
       "player": "Wyatt Johnston",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
+      "player_id": "8481641",
+      "player": "Joel Kiviranta",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
+      "player_id": "8474102",
+      "player": "David Perron",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
+      "player_id": "8478420",
+      "player": "Mikko Rantanen",
       "team": "DAL",
       "opponent": "WPG",
       "status": "G9 SUPPORTED"
@@ -290,8 +714,24 @@
     },
     {
       "game_id": "2026020575",
+      "player_id": "8481024",
+      "player": "Linus Karlsson",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
       "player_id": "8483476",
       "player": "Jonathan Lekkerim\u00e4ki",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
+      "player_id": "8482055",
+      "player": "Drew O'Connor",
       "team": "VAN",
       "opponent": "SJS",
       "status": "G9 SUPPORTED"
@@ -306,6 +746,14 @@
     },
     {
       "game_id": "2026020575",
+      "player_id": "8482079",
+      "player": "Marco Rossi",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
       "player_id": "8479425",
       "player": "Filip Hronek",
       "team": "VAN",
@@ -313,12 +761,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 19,
-  "publishedAt": "2026-12-19T19:56:43.918546+00:00",
-  "as_of": "2026-12-19T19:56:02Z",
-  "run_id": "2026-12-19.projected.486e803d97104e4a6acb2fca.dna-g0-g10",
-  "source_commit": "0bd6e1fd00b5d44cb809f03cdbcc314d0adb4a4c",
-  "source_workflow_run_id": "50532499382",
+  "evaluated_players": 47,
+  "publishedAt": "2026-12-19T19:59:25.418807+00:00",
+  "as_of": "2026-12-19T19:58:41Z",
+  "run_id": "2026-12-19.projected.567f93dd137d87a6d4c02cf6.dna-g0-g10",
+  "source_commit": "c65114535da73f5744e32366de830b64ec43325e",
+  "source_workflow_run_id": "50532762032",
   "trigger_event": "push",
   "games_covered": 7,
   "games_scheduled": 7,
