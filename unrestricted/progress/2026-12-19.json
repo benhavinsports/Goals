@@ -71,14 +71,6 @@
     },
     {
       "game_id": "2026020571",
-      "player_id": "8477402",
-      "player": "Pavel Buchnevich",
-      "team": "STL",
-      "opponent": "WSH",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020571",
       "player_id": "8482077",
       "player": "Dylan Holloway",
       "team": "STL",
@@ -402,14 +394,6 @@
     },
     {
       "game_id": "2026020571",
-      "player_id": "8477402",
-      "player": "Pavel Buchnevich",
-      "team": "STL",
-      "opponent": "WSH",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020571",
       "player_id": "8482077",
       "player": "Dylan Holloway",
       "team": "STL",
@@ -665,12 +649,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 41,
-  "publishedAt": "2026-12-19T21:44:29.914491+00:00",
-  "as_of": "2026-12-19T21:41:48Z",
-  "run_id": "2026-12-19.projected.30fd60dd964929174c7f2a39.dna-g0-g10",
-  "source_commit": "416525fe9396d78e6828524d2f5f13438a88cd75",
-  "source_workflow_run_id": "50543156641",
+  "evaluated_players": 40,
+  "publishedAt": "2026-12-19T22:14:56.529655+00:00",
+  "as_of": "2026-12-19T22:14:13Z",
+  "run_id": "2026-12-19.projected.21a5c474a42a54cece07aeb2.dna-g0-g10",
+  "source_commit": "56810c288a950866188b7fccad8d82643fc3e923",
+  "source_workflow_run_id": "50546377535",
   "trigger_event": "schedule",
   "games_covered": 6,
   "games_scheduled": 6,
