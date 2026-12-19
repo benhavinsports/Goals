@@ -1,7 +1,8 @@
 import unittest
+from copy import deepcopy
 
 from unrestricted.run_g0_g10 import (
-    run, resolve_collectively, scorer_goal_zone_alignment, evidence_axes, valid_goals, utc_instant, goal_creation_evidence,
+    run, resolve_collectively, resolve_with_ledger_continuation, scorer_goal_zone_alignment, evidence_axes, valid_goals, utc_instant, goal_creation_evidence,
 )
 from unrestricted.run_from_nhl import derive_projected_route_inputs
 from unrestricted.unrestricted_blender import goal_zone
@@ -670,6 +671,73 @@ class SequentialEliminationTests(unittest.TestCase):
         self.assertEqual(g0["selected_edge_evidence"]["goalsAgainst"], 5)
         self.assertEqual(g0["selected_edge_evidence"]["lane"], "high_slot")
         self.assertTrue(g0.get("no_team_defense_comparison_at_G0", True))
+
+
+class LedgerContinuationTest(unittest.TestCase):
+    def fixture(self, *, rejects=(), raw=(), extra_candidate=False, shared_goal=False):
+        rows, choices, routes, g0, played = [], [], [], [], []
+        for i in range(3):
+            game = f"20260200{i+1:02}"
+            goalie = str(400+i)
+            play = dict(gameId=f"20260201{i+1:02}", eventId="1", shooterId=str(300+i),
+                        goalieId=goalie,date="2026-12-01", published_at="2026-12-01T23:00:00Z",
+                        official_source=f"https://api-web.nhle.com/v1/gamecenter/20260201{i+1:02}/play-by-play",
+                        source="https://www.nhl.com/news/source", action="wrist",
+                        finishingAction="wrist", goalieTarget="blocker_side",
+                        edgeArea="r_circle", edgeAreaSource="https://www.nhl.com/news/source", strength="EV")
+            rows.append({**play, **({"field_conflicts":[{"field":"goalieTarget"}]} if i in rejects else {})})
+            if i in raw:
+                played.append(play)
+            g0.append(dict(game_id=game,target_goalie=goalie,target_shot_origin_zone="r_circle",
+                           edge_comparisons=[dict(goalie=goalie,lane="r_circle",
+                           ledger_dna_concessions=[dict(event=[play["gameId"],"1",play["shooterId"],goalie],
+                           action="wrist",target="blocker_side")])]))
+            for j in range(2 if extra_candidate and i==0 else 1):
+                pid=str(100+i+j*50); own=dict(play,gameId=f"20260202{i*2+j:02}",eventId="2",
+                            shooterId=pid,goalieId="800",strength=("PP" if j and not shared_goal else "EV"))
+                player=dict(game_id=game,player_id=pid,goalie=goalie)
+                choices.append(player)
+                route=dict(unit="PP:PP1" if j and not shared_goal else "EV:F2",
+                           action="wrist",target="blocker_side",g0_lane="r_circle",
+                           creation="",origin="",scorer_goals=[own],goalie_goals=([play] if i in raw else []),
+                           defense_goals=[],creation_evidence={"status":"SUPPORTED","goal_event_ids":[[own["gameId"],"2"]]},
+                           facts=dict(shooting_orientation=True,deployment=True,puck_creation=True,
+                                      defense=True,independent_recipient=False))
+                routes.append((player,route,dict(scorer_owned_goal_events=[],goalie_concession_events=[])))
+        ledger=dict(permanent_player_profiles=dict(verified_goal_event_ledger=rows,as_of="2026-12-19T19:00:00Z"))
+        return choices,routes,ledger,g0,played
+
+    def try_resolve(self, **kwargs):
+        choices,routes,ledger,g0,played=self.fixture(**kwargs)
+        original=deepcopy(routes)
+        records=[]
+        picks=resolve_with_ledger_continuation(choices,routes,lambda _,**r:records.append(r),ledger=ledger,
+                     goal_events=played,g0_records=g0,as_of=utc_instant("2026-12-19T20:00:00Z"),date="2026-12-19",dna_evidence={})
+        self.assertEqual(original,routes)
+        trace=next(r["continuation"] for r in records if "continuation" in r)
+        return picks,trace
+
+    def test_reattaches_missing_exact_concessions_and_retries(self):
+        picks,trace=self.try_resolve()
+        self.assertEqual(len(picks),3)
+        self.assertEqual(trace["passes"][0]["promoted"],[])
+        self.assertEqual(len(trace["passes"][1]["new_credited_events"]),3)
+
+    def test_source_conflict_does_not_become_a_sole_candidate_promotion(self):
+        picks,trace=self.try_resolve(rejects=(0,),raw=(1,2))
+        self.assertEqual(picks,[])
+        self.assertEqual(trace["unresolved_games_after_search"],["2026020001"])
+        self.assertEqual(len(trace["passes"]),1)
+
+    def test_distinct_complete_game_situation_can_resolve_remaining_game(self):
+        picks,trace=self.try_resolve(raw=(0,1,2),extra_candidate=True)
+        self.assertEqual([v["player_id"] for v in picks],["100","101","102"])
+        self.assertEqual(trace["passes"][-1]["stage"],"same_credited_scoring_situation")
+
+    def test_equal_positive_evidence_is_not_a_manual_tiebreak(self):
+        picks,trace=self.try_resolve(raw=(0,1,2),extra_candidate=True,shared_goal=True)
+        self.assertEqual(picks,[])
+        self.assertEqual(trace["unresolved_games_after_search"],["2026020001"])
 
 
 if __name__ == "__main__":
