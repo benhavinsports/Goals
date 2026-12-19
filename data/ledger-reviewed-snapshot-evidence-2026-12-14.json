@@ -225,6 +225,28 @@
       }
     },
     {
+      "gameId": "2026020033",
+      "eventId": 1100,
+      "shooterId": 8482055,
+      "goalieId": 8482445,
+      "date": "2026-10-03",
+      "period": 3,
+      "timeInPeriod": "16:33",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "a887ad8340bd2367afa32b46ddf6e59ecdff8ae792dc70334a547a460c2695bd",
+      "fields": {
+        "edgeArea": {
+          "value": "r_circle",
+          "source": "https://www.nhl.com/canucks/news/canucks-score-four-goals-in-the-third-period-top-flames-4-1",
+          "type": "official_recap",
+          "source_sha256": "bc50ecf276cc4e5455b70d6fff6ecf64838940f3107e9cc39c1d95d1f322d319",
+          "recap_paragraph_sha256": "2299942584eb5cbb8f8aac600078db298efbf77e09a35bd07fb1d6d6215d6101",
+          "receipt_kind": "official_exact_event_recap_scoring_field",
+          "observation": "The team recap assigns the right-circle wrist-shot release to O’Connor on the two-on-one, not to a teammate or to the puck’s net entry."
+        }
+      }
+    },
+    {
       "gameId": "2026020034",
       "eventId": 352,
       "shooterId": 8477960,
