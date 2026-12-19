@@ -588,7 +588,8 @@ def projected_tendency(index, gid, team, unit, pid, seed):
             excluded_seed_game=seed, credits=credits)}
 
 
-def resolve_collectively(choices, established, record, *, whole_slate=False, dna_evidence=None):
+def resolve_collectively(choices, established, record, *, whole_slate=False, dna_evidence=None,
+                         require_integrated=False, situation_evidence=None):
     """Preserve each G8 finisher's evidence against its own matchup.
 
     Another player's finishing route is not a requirement. Only promote a
@@ -600,6 +601,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False, dna
     matchup_evidence = set()
     integrated_evidence = set()
     tendencies = set()
+    same_situation = set()
     dna_linked_routes = defaultdict(list)
     for p, route, conclusion in established:
         alignment = scorer_goal_zone_alignment(route)
@@ -636,6 +638,8 @@ def resolve_collectively(choices, established, record, *, whole_slate=False, dna
                 dna_linked_routes[key(p)].append({**route, "goalie": str(p["goalie"])})
             if route.get("receiver_tendency"):
                 tendencies.add(key(p))
+            if situation_evidence and situation_evidence(route, joined_pairs):
+                same_situation.add(key(p))
         axes = evidence_axes(route)
         if route["facts"]["shooting_orientation"]:
             axes["current_shooting_orientation"] = True
@@ -676,7 +680,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False, dna
             dna_choices[gid] = unique_choice(members & integrated_evidence, dna_linked_routes, dna_evidence)
     for gid, members in grouped.items():
         aligned = members & integrated_evidence
-        if dna_choices.get(gid, (None, ()))[0] is not None or len(aligned) == 1 or (not aligned and len(members & matchup_evidence) == 1):
+        if dna_choices.get(gid, (None, ()))[0] is not None or len(aligned) == 1 or (not require_integrated and not aligned and len(members & matchup_evidence) == 1):
             native += 1
         elif len(aligned) > 1 and len(aligned & tendencies) == 1:
             supported[gid] = next(iter(aligned & tendencies))
@@ -688,7 +692,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False, dna
         frontier = sorted(members & matchup_evidence)
         integrated = sorted(members & integrated_evidence)
         winner = (integrated[0] if len(integrated) == 1 else frontier[0]
-                  if not integrated and len(frontier) == 1 else None)
+                  if not require_integrated and not integrated and len(frontier) == 1 else None)
         dna_winner, dna_proof = dna_choices.get(gid, (None, ()))
         if dna_winner is not None:
             record(9, dna_matchup_resolution=list(dna_winner),
@@ -700,6 +704,11 @@ def resolve_collectively(choices, established, record, *, whole_slate=False, dna
             winner = supported[gid]
             record(9, projected_unit_chain_resolution=list(winner),
                    reason="unique integrated route with separate prior primary-assist support")
+        strongest = sorted(members & same_situation)
+        if winner is None and len(strongest) == 1:
+            winner = strongest[0]
+            record(9, same_situation_resolution=list(winner),
+                   reason="unique integrated scoring route with the same credited G0 geometry and manpower as the current unit")
         record(9, matchup_game_id=gid, matchup_frontier=[list(pid) for pid in frontier],
                integrated_alignment_candidates=[list(pid) for pid in integrated],
                matchup_survivor=list(winner) if winner else None,
@@ -726,6 +735,146 @@ def resolve_collectively(choices, established, record, *, whole_slate=False, dna
     record(9, selected_frontier=[list(pid) for pid in selected],
            reason="promote matchup recipients resolved by their own Ledger-supported scoring situation")
     return [by_id[pid] for pid in selected] if core_size_allowed(len(selected)) else []
+
+
+def resolve_with_ledger_continuation(choices, routes, record, *, ledger, goal_events,
+                                     g0_records, as_of, date, dna_evidence):
+    """Resolve G9 using only new dated witnesses for the existing G8 routes."""
+    if dna_evidence is None:
+        return resolve_collectively(choices, routes, record, whole_slate=ledger.get("whole_slate") is True)
+    from unrestricted.goal_scorer_dna import conflict_fields
+
+    disputed = {"finishingAction", "finishing_action", "goalieTarget", "goalie_target",
+                "edgeArea", "edge_area", "shot_origin_xy", "shotOriginXY"}
+    anchors = {}
+    for row in g0_records:
+        goalie, lane = row.get("target_goalie"), row.get("target_shot_origin_zone")
+        for comparison in row.get("edge_comparisons", []):
+            if (comparison.get("goalie"), comparison.get("lane")) == (goalie, lane):
+                sources = {tuple(map(str, e["event"])): (e["action"], e["target"])
+                           for e in comparison.get("ledger_dna_concessions", [])
+                           if len(e.get("event", [])) == 4 and e.get("action") and e.get("target")}
+                if sources:
+                    anchors[row["game_id"]] = sources
+    stable_key = lambda e: (*goal_id(e), eid(e.get("shooterId")), eid(e.get("goalieId")))
+    collected = {stable_key(e): e for e in goal_events}
+    known_ids = {goal_id(e) for e in ledger.get("historicalOfficialPbpEvents", [])}
+    permanent = ledger.get("permanent_player_profiles", {})
+    indexed = defaultdict(list)
+    target_keys = set().union(*(set(v) for v in anchors.values())) if anchors else set()
+    for e in permanent.get("verified_goal_event_ledger", []):
+        k = stable_key(e)
+        if (k in target_keys and isinstance(e.get("date"), str) and e["date"] < date
+                and not e.get("emptyNet") and not (conflict_fields(e) & disputed)
+                and e.get("official_source") == f"https://api-web.nhle.com/v1/gamecenter/{k[0]}/play-by-play"
+                and receipt(e, as_of)):
+            indexed[k].append(e)
+
+    def scope(add_verified):
+        updated, recovered = [], set()
+        for player, route, conclusion in routes:
+            selected = anchors.get(player["game_id"])
+            if not selected:
+                updated.append((player, route, conclusion))
+                continue
+            sig = route["action"], route["target"]
+            witnesses = [e for e in route["goalie_goals"]
+                         if selected.get(stable_key(e)) == sig and not (conflict_fields(e) & disputed)]
+            seen = {stable_key(e) for e in witnesses}
+            if add_verified:
+                for k, method in sorted(selected.items()):
+                    if k in seen or method != sig:
+                        continue
+                    native = collected.get(k)
+                    if native is not None:
+                        if signature(native) != sig or conflict_fields(native) & disputed:
+                            continue
+                        evidence = native
+                    else:
+                        # Never reintroduce an invalid or conflicting native goal.
+                        if k[:2] in known_ids:
+                            continue
+                        distinct = {(signature(e), tuple(e.get("shot_origin_xy") or ()),
+                                     normalize_lane(e.get("edgeArea"))) for e in indexed.get(k, [])}
+                        if len(distinct) != 1 or next(iter(distinct))[0] != sig:
+                            continue
+                        evidence = indexed[k][0]
+                    witnesses.append(evidence)
+                    recovered.add(k)
+            facts = {**route["facts"], "goalie_concession": bool(witnesses)}
+            audited = {**route, "goalie_goals": witnesses, "facts": facts}
+            proof = {**conclusion, "goalie_concession_events": [list(goal_id(e)) for e in witnesses]}
+            updated.append((player, audited, proof))
+        return updated, recovered
+
+    def evaluate(stage_routes, situation=None):
+        steps = []
+        selected = resolve_collectively(choices, stage_routes,
+            lambda _gate, **row: steps.append(row),
+            whole_slate=ledger.get("whole_slate") is True, dna_evidence=dna_evidence,
+            require_integrated=True, situation_evidence=situation)
+        return selected, steps
+
+    def promoted(steps):
+        return [r["matchup_survivor"] for r in steps if r.get("matchup_survivor")]
+
+    initial_routes, _ = scope(False)
+    selected, steps = evaluate(initial_routes)
+    passes = [{"stage": "existing_g8_evidence", "promoted": promoted(steps)}]
+    repaired_routes, recovered = scope(True)
+    if recovered:
+        selected, steps = evaluate(repaired_routes)
+        passes.append({"stage": "exact_master_ledger_concessions",
+                       "new_credited_events": [list(k) for k in sorted(recovered)],
+                       "promoted": promoted(steps)})
+
+    # Use the already-sourced scoring situation, not a rank or a comparison of
+    # players. Require an exact tracked-area receipt, a G7 creation witness
+    # already joined by the resolver, and matching documented scorer/goalie
+    # manpower to the current G5 unit. No data is not a negative vote.
+    strengths = frozen_strengths(ledger, as_of, date)
+    def strength(e):
+        values = set(strengths.get(chain_key(e), {}))
+        observed = e.get("strength")
+        if observed in ("EV","PP","PK","SH"):
+            values.add("PK" if observed == "SH" else observed)
+        return next(iter(values)) if len(values) == 1 else None
+    def evidence(route, pairs):
+        live = route["unit"].split(":", 1)[0]
+        area = normalize_lane(route.get("g0_lane"))
+        own = {goal_id(e): e for e in route["scorer_goals"]}
+        against = {goal_id(e): e for e in route["goalie_goals"]}
+        return any(pair["basis"] == "tracked_event" and pair["zone"] == area
+                   and any(s in own and strength(own[s]) == live for s in pair["scorer_events"])
+                   and any(g in against and strength(against[g]) == live for g in pair["concession_events"])
+                   for pair in pairs) if live in ("EV","PP","PK") and area else False
+
+    if any(r.get("unresolved_matchup_boundary") for r in steps):
+        support = set()
+        for player, route, _ in repaired_routes:
+            aligned = scorer_goal_zone_alignment(route)
+            creation = route.get("creation_evidence") or {}
+            linked = {tuple(map(str, k)) for k in creation.get("goal_event_ids", [])}
+            pairs = [{**p, "scorer_events": [e for e in p["scorer_events"] if e in linked]}
+                     for p in aligned["matched_zone_receipts"]] if creation.get("status") == "SUPPORTED" else []
+            if evidence(route, pairs):
+                support.add((player["game_id"], player["player_id"]))
+        incomplete = {r["matchup_game_id"] for r in steps if r.get("matchup_game_id") and not r.get("matchup_survivor")}
+        if any(g in incomplete for g, _ in support):
+            selected, steps = evaluate(repaired_routes, evidence)
+            passes.append({"stage": "same_credited_scoring_situation",
+                           "support": [list(k) for k in sorted(support)],
+                           "promoted": promoted(steps)})
+
+    for step in steps:
+        record(9, **step)
+    record(9, continuation={"passes": passes,
+                            "unresolved_games_after_search": [
+                                r["matchup_game_id"] for r in steps
+                                if r.get("matchup_game_id") and not r.get("matchup_survivor")],
+                            "stopped_at": "verified_distinct_evidence_exhausted",
+                            "no_manual_promotion": True})
+    return selected
 
 
 def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
@@ -1606,9 +1755,10 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                                r["game_id"] for r in trace["G0"]["records"]
                                if r.get("master_ledger_dna_used_for_target")
                            ])
-    selected = (resolve_collectively(choices, candidate_routes, compare_record,
-                                     whole_slate=ledger.get("whole_slate") is True, dna_evidence=dna_evidence)
-                if choices else [])
+    selected = (resolve_with_ledger_continuation(
+        choices, candidate_routes, compare_record, ledger=ledger, goal_events=goal_events,
+        g0_records=trace["G0"]["records"], as_of=as_of, date=date, dna_evidence=dna_evidence)
+        if choices else [])
     # Only annotate output after resolution. Keep all partial routes and G8 roles.
     for player in contenders:
         for route in player["routes"]:
