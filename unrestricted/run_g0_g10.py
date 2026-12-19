@@ -734,8 +734,18 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
     missing = []
     blocking_errors = []
     ledger_evidence_handoff = {"status": "NOT_RUN"}
+    dna_context = None
+    dna_by_candidate = {}
+    dna_receipt = None
 
     def record(gate, **row):
+        if dna_context and row.get("game_id") and row.get("player_id"):
+            support = dna_by_candidate.get((row["game_id"], row["player_id"]))
+            if support is not None:
+                row["master_ledger_dna_event_refs"] = {
+                    "skater": [e["event"] for e in support["skater_events"]],
+                    "goalie": [e["event"] for e in support["goalie_events"]],
+                }
         trace[f"G{gate}"]["records"].append(row)
 
     def issue(gate, reason, *, blocking=True, **keys):
@@ -745,6 +755,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
             blocking_errors.append(item)
 
     as_of = utc_instant(ledger.get("as_of"))
+    g0_as_of = utc_instant(ledger.get("g0_evidence_as_of")) or as_of
     permanent_profiles = ledger.get("permanent_player_profiles") or {}
     permanent_goalie_profiles = permanent_profiles.get("goalies", {})
     permanent_skater_profiles = permanent_profiles.get("skaters", {})
@@ -754,6 +765,20 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
     expected_games = []
     complete_game_ids = set()
     roles = defaultdict(set)
+    if apply_goal_scorer_dna:
+        from unrestricted.goal_scorer_dna import VERSION
+        from unrestricted.ledger_dna_context import LedgerDNAContext, published_ready
+        pregame = bool(as_of and games and all(utc_instant(g.get("start_utc"))
+                       and as_of < utc_instant(g["start_utc"]) for g in games))
+        dna_receipt = {"version": VERSION, "mode": "official_g0_g10", "pregame": pregame,
+                       "master_ledger_source": permanent_profiles.get("published_source"),
+                       "master_ledger_sha256": permanent_profiles.get("published_sha256"),
+                       "evaluated": False}
+        if pregame and g0_as_of <= as_of and published_ready(permanent_profiles):
+            dna_context = LedgerDNAContext(permanent_profiles, {eid(g.get("game_id")) for g in games},
+                                           g0_as_of, date)
+        else:
+            dna_receipt["reason"] = "A pregame snapshot and published Master Ledger receipt are required"
     if not as_of:
         issue(0, "timestamped snapshot required")
     if mode not in ("projected", "confirmed"):
@@ -790,10 +815,12 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
         roster_keys = Counter((eid(p.get("game_id")), eid(p.get("team")), eid(p.get("player_id")))
                               for p in roster)
         saved_scouting = ledger.get("scouting_ledger") or {}
-        edge = merge_current_goalie_edge_profiles(
-            saved_goalie_zones(permanent_profiles, as_of, saved_scouting),
-            ledger.get("goalie_edge_profiles") or {}, as_of,
-        )
+        zone_cutoff = g0_as_of if dna_context else as_of
+        saved_zones = saved_goalie_zones(permanent_profiles, zone_cutoff, saved_scouting)
+        collected_zones = ledger.get("goalie_edge_profiles") or {}
+        if dna_context:
+            collected_zones = {k: v for k, v in collected_zones.items() if k not in saved_zones}
+        edge = merge_current_goalie_edge_profiles(saved_zones, collected_zones, zone_cutoff)
         for game in games:
             gid = eid(game.get("game_id"))
             cutoff = utc_instant(game.get("start_utc"))
@@ -808,7 +835,11 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                 issue(0, "unverified scheduled game evidence", game_id=gid)
                 continue
             master = ledger.get("master_profiles", {})
-            target, comparisons = target_lane(game, edge)
+            dna_used_for_target = False
+            if dna_context:
+                target, comparisons, dna_used_for_target = dna_context.g0(game, edge)
+            else:
+                target, comparisons = target_lane(game, edge)
             selected_side = target["side"] if target else None
             selected_lane = target["lane"] if target else None
             target_style_receipts = []
@@ -855,7 +886,10 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                        for pid in (eid(game["home_goalie"]), eid(game["away_goalie"]))
                        if pid in permanent_goalie_profiles
                    },
-                   selection_basis="saved Master Ledger goalie-zone weakness; no live source override")
+                   master_ledger_dna_used_for_target=dna_used_for_target,
+                   selection_basis=("saved Master Ledger goalie-zone weakness corroborated by credited finishing events"
+                                    if dna_used_for_target else
+                                    "saved Master Ledger goalie-zone weakness; no live source override"))
             if selected_side is None:
                 issue(0, "Master Ledger decision has no sourced goalie weakness comparison", game_id=gid)
             for selected in ((selected_side,) if selected_side else ()):
@@ -891,7 +925,11 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                                                     if all(goal_id(r)) and receipt(r, as_of)}),
                         "profile_kind": "saved scouting record, not a permanent archetype",
                     }
+                if dna_context:
+                    for pid in observed:
+                        dna_by_candidate[gid, pid] = dna_context.support(pid, goalie, selected_lane)
                 record(1, game_id=gid, team=team, eligible_player_ids=sorted(observed), complete=complete,
+                       **({"dna_profiles_checked": sorted(observed)} if dna_context else {}),
                        permanent_ledger_profile_count=len(ledger_profiled_ids),
                        permanent_ledger_profiled_player_ids=ledger_profiled_ids,
                        saved_scouting_profile_attachments=scouting_fallback,
@@ -1187,6 +1225,22 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                         signature(e) for e in conceded if all(signature(e))
                     })
                     lane_evidence = selected_lane_goal_evidence(edge_profile, selected_lane, as_of)
+                    if dna_context and lane_evidence["decision"] != "PASS":
+                        # When an aggregate is missing or older than the exact
+                        # credited goal, use the dated own event in the same lane.
+                        month = int(date[5:7])
+                        season = int(date[:4]) - (month < 7)
+                        aggregate_date = str(lane_evidence.get("published_at") or "")[:10]
+                        exact = [e for e in dna_context.own_lane_goals(pid, selected_lane, own_actions)
+                                 if e["date"] >= f"{season}-07-01"
+                                 and (lane_evidence["decision"] == "PENDING" or e["date"] > aggregate_date)
+                                 and tuple(e["event"][:2]) in {goal_id(goal) for goal in own}]
+                        if exact:
+                            lane_evidence = {**lane_evidence, "decision": "PASS",
+                                             "own_credited_goals_in_g0_lane": len(exact),
+                                             "ledger_dna_credited_goals": exact,
+                                             "prior_aggregate": lane_evidence,
+                                             "reason": "Master Ledger documents exact credited own goals in the selected lane"}
                     if lane_evidence["decision"] == "ELIMINATED":
                         record(4, **identity, decision="ELIMINATED", advanced=False,
                                selected_g0_lane=selected_lane,
@@ -1550,31 +1604,23 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
     full_slate = bool(expected_games) and set(expected_games) == complete_game_ids
     full_slate = full_slate and not any(x['gate'] in ('G0', 'G1') for x in blocking_errors)
     dna_evidence = None
-    dna_receipt = None
-    if apply_goal_scorer_dna:
-        from unrestricted.goal_scorer_dna import VERSION, evaluate as evaluate_dna
-        source = permanent_profiles.get("published_source")
-        source_hash = permanent_profiles.get("published_sha256") or ""
-        pregame = bool(as_of and games and all(utc_instant(g.get("start_utc"))
-                       and as_of < utc_instant(g["start_utc"]) for g in games))
-        ledger_verified = (source == "https://benhavinsports.github.io/Goals/data/player-ledger.json"
-                           and isinstance(source_hash, str) and len(source_hash) == 64
-                           and all(c in "0123456789abcdef" for c in source_hash))
-        dna_receipt = {"version": VERSION, "mode": "official_g9", "pregame": pregame,
-                       "master_ledger_source": source, "master_ledger_sha256": source_hash,
-                       "evaluated": False}
-        if pregame and ledger_verified:
-            report = evaluate_dna(ledger, roster, {
-                "engine": "unrestricted-g0-g10", "date": date, "as_of": ledger.get("as_of"),
-                "pregame": True, "mode": mode, "games": games, "gate_trace": trace,
-                "core": [], "matchup_survivors": [],
-            }, eligible_pairs={tuple(map(str, k)) for k in choices_by_identity})
-            dna_evidence = report["evidence"]
-            dna_receipt.update(evaluated=True, input_sha256=report["input_sha256"],
-                               implementation_sha256=report["implementation_sha256"],
-                               evaluated_gate8_candidates=report["evaluated_post_g3"])
-        else:
-            dna_receipt["reason"] = "A pregame snapshot and published Master Ledger receipt are required"
+    if dna_context:
+        from unrestricted.goal_scorer_dna import evaluate as evaluate_dna
+        report = evaluate_dna(ledger, roster, {
+            "engine": "unrestricted-g0-g10", "date": date, "as_of": ledger.get("as_of"),
+            "pregame": True, "mode": mode, "games": games, "gate_trace": trace,
+            "core": [], "matchup_survivors": [],
+        }, shared_history=dna_context.history)
+        dna_evidence = report["evidence"]
+        dna_receipt.update(evaluated=True, input_sha256=report["input_sha256"],
+                           implementation_sha256=report["implementation_sha256"],
+                           evaluated_eligible_candidates=report["evaluated_post_g3"],
+                           native_gate8_candidates=len(contenders),
+                           gates_using_shared_context=[f"G{i}" for i in range(11)],
+                           g0_corroborated_games=[
+                               r["game_id"] for r in trace["G0"]["records"]
+                               if r.get("master_ledger_dna_used_for_target")
+                           ])
     selected = (resolve_collectively(choices, candidate_routes, compare_record,
                                      whole_slate=ledger.get("whole_slate") is True, dna_evidence=dna_evidence)
                 if choices else [])
@@ -1612,7 +1658,10 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
     trace["G9"]["records"].extend(comparison_records)
     core = selected if resolved else []
     record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),
-           exact_G9_decisions_preserved=True)
+           exact_G9_decisions_preserved=True,
+           **({"master_ledger_dna_input_sha256": dna_receipt["input_sha256"],
+               "master_ledger_dna_matchup_decisions": dna_receipt["matchup_decisions"]}
+              if dna_context else {}))
     gate_progression = {
         f"G{i}": {
             "entered": len(trace[f"G{i}"]["records"]),

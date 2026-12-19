@@ -634,7 +634,8 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
     from zoneinfo import ZoneInfo
     import os
     scouting_path = Path(os.environ.get("BLENDER_EVIDENCE_CACHE", ".blender-evidence-cache")) / "g2-scouting-ledger.json"
-    if capture["date"] >= datetime.now(ZoneInfo("America/New_York")).date().isoformat():
+    live_capture = capture["date"] >= datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    if live_capture:
         url = "https://benhavinsports.github.io/Goals/data/player-ledger.json"
         with open_public(Request(url, headers={"Accept": "application/json"}), timeout=60) as stream:
             raw = stream.read()
@@ -656,20 +657,38 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
             saved_hands[pid] = (h["hand"],h["source"],h["published_at"])
     # Current EDGE data must never be imported into a historical replay.
     edge_profiles, edge_errors = ({}, [])
-    if capture["date"] >= datetime.now(ZoneInfo("America/New_York")).date().isoformat():
+    if live_capture:
         edge_profiles = {pid:p["edge"] for pid,p in saved.get("goalies",{}).items() if p.get("edge",{}).get("areas")}
         missing_games = [{**g, **{k: None for k in ("home_goalie","away_goalie") if str(g.get(k)) in edge_profiles}} for g in evidence.get("games",[])]
         fresh, edge_errors = collect_goalie_edge(missing_games, capture["date"], official_json, utc_now)
         edge_profiles.update(fresh)
+        capture["observed_at"] = utc_now()
     else:
         edge_profiles = evidence.get("goalie_edge_profiles", {})
-    # Live EDGE aggregates can supplement G9, not select G0's target.
+    # The same G0 cutoff and Ledger-first profile lookup are used by the collector and solver.
+    g0_evidence_as_of = capture["observed_at"]
     g0_zones = saved_goalie_zones(permanent_profiles, instant(capture["observed_at"]), saved)
 
     attacking_roster = []
     target_lanes = {}
+    dna_context = None
+    if apply_goal_scorer_dna:
+        from unrestricted.ledger_dna_context import LedgerDNAContext, published_ready
+        if published_ready(permanent_profiles):
+            from unrestricted.run_g0_g10 import merge_current_goalie_edge_profiles
+            g0_zones = merge_current_goalie_edge_profiles(
+                g0_zones, {k: v for k, v in edge_profiles.items() if k not in g0_zones},
+                instant(capture["observed_at"]),
+            )
+            dna_context = LedgerDNAContext(
+                permanent_profiles, {str(g["game_id"]) for g in evidence.get("games", [])},
+                instant(capture["observed_at"]), capture["date"],
+            )
     for game in evidence.get("games", []):
-        target, _ = target_lane(game, g0_zones)
+        if dna_context:
+            target, _, _ = dna_context.g0(game, g0_zones)
+        else:
+            target, _ = target_lane(game, g0_zones)
         if target:
             target_lanes[str(game["game_id"])] = target["lane"]
             attacking_roster.extend(p for p in evidence.get("roster", [])
@@ -689,6 +708,8 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
     g2_coverage["moneypuck_goal_events"] = collect_and_join(capture, attacking_roster, utc_now)
     capture["observed_at"] = utc_now()
     ledger, roster = build_ledger(capture, evidence, mode)
+    if dna_context:
+        ledger["g0_evidence_as_of"] = g0_evidence_as_of
     ledger["permanent_player_profiles"] = permanent_profiles
     ledger["scouting_ledger"] = saved
     ledger["g2_research_coverage"] = g2_coverage
@@ -790,9 +811,10 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
     result["run_id"] = f'{capture["date"]}.{mode}.{fingerprint[:24]}'
     if apply_goal_scorer_dna:
         dna_receipt = result.get("goal_scorer_dna_receipt") or {}
-        if not dna_receipt.get("evaluated") or dna_receipt.get("input_sha256") != fingerprint:
+        if (dna_receipt.get("mode") != "official_g0_g10" or not dna_receipt.get("evaluated")
+                or dna_receipt.get("input_sha256") != fingerprint):
             raise RuntimeError("Requested official DNA run did not verify and evaluate its Master Ledger snapshot")
-        result["run_id"] += ".dna-v1"
+        result["run_id"] += ".dna-g0-g10"
     result["input_sha256"] = fingerprint
     result["official_input_capture"] = {
         "observed_at": capture["observed_at"],

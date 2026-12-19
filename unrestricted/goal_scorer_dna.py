@@ -35,7 +35,23 @@ def eligible_history(x,asof,date,gids):
 def rich_history(d,cutoff,date,gids):
     p=d.get('permanent_player_profiles',{}).get('verified_goal_event_ledger',[])
     for x in p:
-        if eligible_history(x,cutoff,date,gids):yield x
+        if eligible_history(x,cutoff,date,gids):
+            yield x
+
+
+def published_routes(permanent, cutoff, date, game_ids):
+    # A published card's coordinates or an orphan area label alone don't
+    # establish an exact shooting lane. Keep the remaining verified dimensions.
+    for row in permanent.get("verified_goal_event_ledger", []):
+        if not row.get("source") or not eligible_history(row, cutoff, date, game_ids):
+            continue
+        fields = {}
+        if not row.get("edgeAreaSource"):
+            fields["edgeArea"] = None
+        if row.get("shooterHandednessPublishedAt") and tm(row["shooterHandednessPublishedAt"]) > cutoff:
+            fields["shooterHandedness"] = None
+        yield {**row, **fields}
+
 def route_join(records):
     # Merge complementary fields only on the exact same game/event/scorer/goalie.
     rows=C.defaultdict(list)
@@ -64,7 +80,7 @@ def archive_routes(d,asof,date,gids):
     return route_join(inputs)
 
 
-def evaluate(ledger, roster, ranks, *, eligible_pairs=None):
+def evaluate(ledger, roster, ranks, *, eligible_pairs=None, shared_history=None):
     """Compare DNA and native results on the identical pregame input bundle."""
     date = ledger["slate"]["date"]
     cutoff = tm(ledger["as_of"])
@@ -84,10 +100,10 @@ def evaluate(ledger, roster, ranks, *, eligible_pairs=None):
               if r.get('team') for p in r.get('eligible_player_ids',[]) }
     stage=lambda name:{(str(r['game_id']),str(r['player_id'])) for r in trace[name]['records']
                        if r.get('game_id') and r.get('player_id') and r.get('decision')=='PASS'}
-    stable=eligible.keys() & stage('G2') & stage('G3')
+    stable=eligible.keys() if shared_history is not None else eligible.keys() & stage('G2') & stage('G3')
     if eligible_pairs is not None:
         stable &= eligible_pairs
-    history=profiles(archive_routes(ledger,cutoff,date,games))
+    history=shared_history if shared_history is not None else profiles(archive_routes(ledger,cutoff,date,games))
     scorer_hist, goalie_hist=history
     units=defaultdict(lambda:defaultdict(dict))
     for d in ledger.get('deployments',[]):
@@ -132,7 +148,7 @@ def evaluate(ledger, roster, ranks, *, eligible_pairs=None):
     fingerprint = sha256(json.dumps([ledger, roster], sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()).hexdigest()
     if ranks.get("input_sha256", fingerprint) != fingerprint:
         raise ValueError("Native output input fingerprint differs")
-    files = ("goal_scorer_dna.py", "goal_scorer_dna_rules.py", "goal_scorer_dna_selection.py", "run_g0_g10.py")
+    files = ("goal_scorer_dna.py", "goal_scorer_dna_rules.py", "goal_scorer_dna_selection.py", "ledger_dna_context.py", "run_g0_g10.py")
     return {
         "experiment": VERSION, "publishable": False, "date": date, "as_of": ledger["as_of"],
         "mode": ranks["mode"], "input_sha256": fingerprint,
