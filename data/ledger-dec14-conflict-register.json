@@ -9,13 +9,13 @@
     }
   },
   "coverage": {
-    "current_total": 10115,
-    "disputes_remaining": 21,
+    "current_total": 10114,
+    "disputes_remaining": 20,
     "disputes_reviewed": 24,
     "previous_total": 10118,
     "statuses": {
-      "compatible_claims": 1,
-      "partially_resolved": 3,
+      "compatible_claims": 2,
+      "partially_resolved": 2,
       "source_backed": 2,
       "source_conflict": 16,
       "zone_boundary_unresolved": 2
@@ -544,7 +544,7 @@
       "game_date": "2026-11-17",
       "gamecenter_sha256": "a06d3a9f5da8abb12fe009026aac2b2582bb2d061f799a3238da8fedbe8acef2",
       "goalie": "nhl:player:8474593",
-      "note": "Exact 14:23 recap records one-timer timing independently of shot classification. Clip labels the finishing release wrist; official feed labels it snap.",
+      "note": "The exact replay and the dated recap corroborate one-timer timing at 14:23. The finish is already recorded as one-timer; the wrist caption and raw snap classification describe release type, not whether he shot the pass in stride. Preserve both release labels without claiming either is independently verified.",
       "official_evidence_id": "sha256:931386405e11ef2acfea97f35e9dc41ce22d35ae98f4dee161384c066d4f48ce",
       "official_release": "snap",
       "period": 2,
@@ -559,13 +559,24 @@
       "scorer": "nhl:player:8481617",
       "source_variants": {
         "one_timer": [
-          "https://www.nhl.com/news/edmonton-oilers-florida-panthers-game-recap-november-17-2026"
+          "https://www.nhl.com/news/edmonton-oilers-florida-panthers-game-recap-november-17-2026",
+          "https://www.nhl.com/fr/video/edm-fla-podkolzin-marque-un-but-en-a-n-contre-jacob-markstrom-6408524096112"
         ],
         "wrist": [
           "https://www.nhl.com/video/edm-fla-podkolzin-scores-ppg-against-jacob-markstrom-6408524097112"
         ]
       },
-      "status": "partially_resolved"
+      "status": "compatible_claims",
+      "review": {
+        "adjudication": "timing_verified_release_type_not_adjudicated",
+        "alternate_replay": "https://www.nhl.com/fr/video/edm-fla-podkolzin-marque-un-but-en-a-n-contre-jacob-markstrom-6408524096112",
+        "alternate_replay_seconds": [
+          40.2,
+          42.9
+        ],
+        "alternate_replay_sha256": "3450e82456431f538e7048c1e995c6001ca866e60a2c1cb666faffcb1a1d757c",
+        "official_raw_shot_type": "snap"
+      }
     },
     {
       "broadcast_caption_rechecked": {
