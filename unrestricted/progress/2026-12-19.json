@@ -14,6 +14,22 @@
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
+      "game_id": "2026020569",
+      "player_id": "8478402",
+      "player": "Connor McDavid",
+      "team": "EDM",
+      "opponent": "UTA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020569",
+      "player_id": "8480803",
+      "player": "Evan Bouchard",
+      "team": "EDM",
+      "opponent": "UTA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020570",
       "player_id": "8479318",
       "player": "Auston Matthews",
@@ -46,6 +62,14 @@
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
+      "game_id": "2026020572",
+      "player_id": "8484166",
+      "player": "Adam Fantilli",
+      "team": "CBJ",
+      "opponent": "LAK",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020573",
       "player_id": "8482737",
       "player": "Zachary Bolduc",
@@ -60,6 +84,78 @@
       "team": "MTL",
       "opponent": "MIN",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020573",
+      "player_id": "8476479",
+      "player": "Phillip Danault",
+      "team": "MTL",
+      "opponent": "MIN",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020573",
+      "player_id": "8480018",
+      "player": "Nick Suzuki",
+      "team": "MTL",
+      "opponent": "MIN",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
+      "player_id": "8478449",
+      "player": "Roope Hintz",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
+      "player_id": "8482740",
+      "player": "Wyatt Johnston",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
+      "player_id": "8480027",
+      "player": "Jason Robertson",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
+      "player_id": "8478444",
+      "player": "Brock Boeser",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
+      "player_id": "8483476",
+      "player": "Jonathan Lekkerim\u00e4ki",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
+      "player_id": "8483499",
+      "player": "Liam Ohgren",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
+      "player_id": "8479425",
+      "player": "Filip Hronek",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     }
   ],
   "pregame": true,
@@ -68,6 +164,22 @@
       "game_id": "2026020569",
       "player_id": "8477934",
       "player": "Leon Draisaitl",
+      "team": "EDM",
+      "opponent": "UTA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020569",
+      "player_id": "8478402",
+      "player": "Connor McDavid",
+      "team": "EDM",
+      "opponent": "UTA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020569",
+      "player_id": "8480803",
+      "player": "Evan Bouchard",
       "team": "EDM",
       "opponent": "UTA",
       "status": "G9 SUPPORTED"
@@ -105,6 +217,14 @@
       "status": "G9 SUPPORTED"
     },
     {
+      "game_id": "2026020572",
+      "player_id": "8484166",
+      "player": "Adam Fantilli",
+      "team": "CBJ",
+      "opponent": "LAK",
+      "status": "G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020573",
       "player_id": "8482737",
       "player": "Zachary Bolduc",
@@ -119,31 +239,103 @@
       "team": "MTL",
       "opponent": "MIN",
       "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020573",
+      "player_id": "8476479",
+      "player": "Phillip Danault",
+      "team": "MTL",
+      "opponent": "MIN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020573",
+      "player_id": "8480018",
+      "player": "Nick Suzuki",
+      "team": "MTL",
+      "opponent": "MIN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
+      "player_id": "8478449",
+      "player": "Roope Hintz",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
+      "player_id": "8482740",
+      "player": "Wyatt Johnston",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020574",
+      "player_id": "8480027",
+      "player": "Jason Robertson",
+      "team": "DAL",
+      "opponent": "WPG",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
+      "player_id": "8478444",
+      "player": "Brock Boeser",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
+      "player_id": "8483476",
+      "player": "Jonathan Lekkerim\u00e4ki",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
+      "player_id": "8483499",
+      "player": "Liam Ohgren",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020575",
+      "player_id": "8479425",
+      "player": "Filip Hronek",
+      "team": "VAN",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 7,
-  "publishedAt": "2026-12-19T19:52:56.314195+00:00",
-  "as_of": "2026-12-19T19:51:24Z",
-  "run_id": "2026-12-19.projected.fdb8b99ff416a3ee700f2814.dna-v1",
-  "source_commit": "e1b15e3e56b5b71627dad8c9507d53174637a271",
-  "source_workflow_run_id": "50532033612",
+  "evaluated_players": 19,
+  "publishedAt": "2026-12-19T19:56:43.918546+00:00",
+  "as_of": "2026-12-19T19:56:02Z",
+  "run_id": "2026-12-19.projected.486e803d97104e4a6acb2fca.dna-g0-g10",
+  "source_commit": "0bd6e1fd00b5d44cb809f03cdbcc314d0adb4a4c",
+  "source_workflow_run_id": "50532499382",
   "trigger_event": "push",
   "games_covered": 7,
   "games_scheduled": 7,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
-    "clip_event_matches": 780,
-    "clip_fields_applied": 303,
+    "clip_event_matches": 777,
+    "clip_fields_applied": 300,
     "clip_source_receipts_added": 2,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1409,
-    "snapshot_review_event_matches": 1253,
+    "snapshot_review_event_matches": 1237,
     "snapshot_review_fields_available": 1920,
-    "snapshot_review_fields_applied": 319,
-    "snapshot_review_source_receipts_added": 1332,
-    "enriched_events": 1640,
-    "conflict_count": 80,
+    "snapshot_review_fields_applied": 310,
+    "snapshot_review_source_receipts_added": 1314,
+    "enriched_events": 1626,
+    "conflict_count": 82,
     "conflicts": [
       {
         "event": [
