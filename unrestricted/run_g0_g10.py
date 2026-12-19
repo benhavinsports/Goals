@@ -588,7 +588,7 @@ def projected_tendency(index, gid, team, unit, pid, seed):
             excluded_seed_game=seed, credits=credits)}
 
 
-def resolve_collectively(choices, established, record, *, whole_slate=False):
+def resolve_collectively(choices, established, record, *, whole_slate=False, dna_evidence=None):
     """Preserve each G8 finisher's evidence against its own matchup.
 
     Another player's finishing route is not a requirement. Only promote a
@@ -600,6 +600,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
     matchup_evidence = set()
     integrated_evidence = set()
     tendencies = set()
+    dna_linked_routes = defaultdict(list)
     for p, route, conclusion in established:
         alignment = scorer_goal_zone_alignment(route)
         # G7 must explain creation of the SAME credited finish whose action,
@@ -631,6 +632,8 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
         if joined_pairs and all(route["facts"].get(k) for k in (
                 "shooting_orientation", "deployment", "defense", "puck_creation")):
             integrated_evidence.add(key(p))
+            if dna_evidence is not None:
+                dna_linked_routes[key(p)].append({**route, "goalie": str(p["goalie"])})
             if route.get("receiver_tendency"):
                 tendencies.add(key(p))
         axes = evidence_axes(route)
@@ -666,9 +669,14 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
     # Preserve every native resolution and never force a subset into G10.
     supported = {}
     native = 0
+    dna_choices = {}
+    if dna_evidence is not None:
+        from unrestricted.goal_scorer_dna_selection import unique_choice
+        for gid, members in grouped.items():
+            dna_choices[gid] = unique_choice(members & integrated_evidence, dna_linked_routes, dna_evidence)
     for gid, members in grouped.items():
         aligned = members & integrated_evidence
-        if len(aligned) == 1 or (not aligned and len(members & matchup_evidence) == 1):
+        if dna_choices.get(gid, (None, ()))[0] is not None or len(aligned) == 1 or (not aligned and len(members & matchup_evidence) == 1):
             native += 1
         elif len(aligned) > 1 and len(aligned & tendencies) == 1:
             supported[gid] = next(iter(aligned & tendencies))
@@ -681,6 +689,13 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
         integrated = sorted(members & integrated_evidence)
         winner = (integrated[0] if len(integrated) == 1 else frontier[0]
                   if not integrated and len(frontier) == 1 else None)
+        dna_winner, dna_proof = dna_choices.get(gid, (None, ()))
+        if dna_winner is not None:
+            record(9, dna_matchup_resolution=list(dna_winner),
+                   previous_native_matchup_survivor=list(winner) if winner else None,
+                   reason="unique source-backed Goal Scorer DNA on an already linked native scoring route",
+                   goal_scorer_dna_receipts=dna_proof)
+            winner = dna_winner
         if winner is None and gid in supported:
             winner = supported[gid]
             record(9, projected_unit_chain_resolution=list(winner),
@@ -713,7 +728,7 @@ def resolve_collectively(choices, established, record, *, whole_slate=False):
     return [by_id[pid] for pid in selected] if core_size_allowed(len(selected)) else []
 
 
-def run(ledger, roster, date):
+def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
     trace = {f"G{i}": {"responsibility": name, "records": []}
              for i, name in enumerate(GATES)}
     missing = []
@@ -1534,7 +1549,34 @@ def run(ledger, roster, date):
     # G10 assembles exactly the names G9 selected.
     full_slate = bool(expected_games) and set(expected_games) == complete_game_ids
     full_slate = full_slate and not any(x['gate'] in ('G0', 'G1') for x in blocking_errors)
-    selected = (resolve_collectively(choices, candidate_routes, compare_record, whole_slate=ledger.get('whole_slate') is True)
+    dna_evidence = None
+    dna_receipt = None
+    if apply_goal_scorer_dna:
+        from unrestricted.goal_scorer_dna import VERSION, evaluate as evaluate_dna
+        source = permanent_profiles.get("published_source")
+        source_hash = permanent_profiles.get("published_sha256") or ""
+        pregame = bool(as_of and games and all(utc_instant(g.get("start_utc"))
+                       and as_of < utc_instant(g["start_utc"]) for g in games))
+        ledger_verified = (source == "https://benhavinsports.github.io/Goals/data/player-ledger.json"
+                           and isinstance(source_hash, str) and len(source_hash) == 64
+                           and all(c in "0123456789abcdef" for c in source_hash))
+        dna_receipt = {"version": VERSION, "mode": "official_g9", "pregame": pregame,
+                       "master_ledger_source": source, "master_ledger_sha256": source_hash,
+                       "evaluated": False}
+        if pregame and ledger_verified:
+            report = evaluate_dna(ledger, roster, {
+                "engine": "unrestricted-g0-g10", "date": date, "as_of": ledger.get("as_of"),
+                "pregame": True, "mode": mode, "games": games, "gate_trace": trace,
+                "core": [], "matchup_survivors": [],
+            }, eligible_pairs={tuple(map(str, k)) for k in choices_by_identity})
+            dna_evidence = report["evidence"]
+            dna_receipt.update(evaluated=True, input_sha256=report["input_sha256"],
+                               implementation_sha256=report["implementation_sha256"],
+                               evaluated_gate8_candidates=report["evaluated_post_g3"])
+        else:
+            dna_receipt["reason"] = "A pregame snapshot and published Master Ledger receipt are required"
+    selected = (resolve_collectively(choices, candidate_routes, compare_record,
+                                     whole_slate=ledger.get("whole_slate") is True, dna_evidence=dna_evidence)
                 if choices else [])
     # Only annotate output after resolution. Keep all partial routes and G8 roles.
     for player in contenders:
@@ -1563,6 +1605,10 @@ def run(ledger, roster, date):
            selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
            resolved=resolved,
            selection_policy="Evaluate each credited finishing situation against its target goalie and matchup. No teammate evidence requirement or manual fill.")
+    if dna_receipt is not None:
+        dna_receipt["matchup_decisions"] = [r["dna_matchup_resolution"] for r in comparison_records
+                                           if "dna_matchup_resolution" in r]
+        record(9, official_goal_scorer_dna=dna_receipt)
     trace["G9"]["records"].extend(comparison_records)
     core = selected if resolved else []
     record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),
@@ -1588,6 +1634,7 @@ def run(ledger, roster, date):
                        "confirmed": mode == "confirmed" and g.get("confirmed") is True}
                       for g in games],
             "gate_trace": trace, "missing_evidence": missing, "blocking_errors": blocking_errors, "evaluated": contenders,
+            **({"goal_scorer_dna_receipt": dna_receipt} if dna_receipt is not None else {}),
             "ledger_evidence_handoff": ledger_evidence_handoff,
             "selection_status": "assembled" if core else "unresolved",
             "certified": bool(core) and not blocking_errors, "certification_scope": "source-backed supplied snapshot; not independently collected", "engine": "unrestricted-g0-g10"}
@@ -1598,12 +1645,13 @@ def main():
     parser.add_argument("ledger")
     parser.add_argument("roster")
     parser.add_argument("date")
+    parser.add_argument("--apply-goal-scorer-dna", action="store_true")
     args = parser.parse_args()
     with open(args.ledger, encoding="utf-8") as f:
         ledger = json.load(f)
     with open(args.roster, encoding="utf-8") as f:
         roster = json.load(f)
-    print(json.dumps(run(ledger, roster, args.date), indent=2))
+    print(json.dumps(run(ledger, roster, args.date, apply_goal_scorer_dna=args.apply_goal_scorer_dna), indent=2))
 
 
 if __name__ == "__main__":

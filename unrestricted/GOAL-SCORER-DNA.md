@@ -1,4 +1,11 @@
 # Goal Scorer DNA v1
+
+## Official pregame workflow
+
+The scheduled and requested Unrestricted workflow runs with `--apply-goal-scorer-dna`. The flag requires a pregame snapshot and the published Master Ledger receipt, and records a DNA execution receipt and input digest. Gate 9 can use a unique DNA alignment to make its real matchup decision only for a candidate already carrying a complete native scoring route. The DNA pair must independently support the same goalie, lane, finishing action, confirmed historical net-entry side, and strength. It cannot resurrect a player lost before G8 or override a different route. Ties and no matches use the native decision. G10, publication requirements and issued cards are unchanged. The Gate 0 lane rule is not changed here.
+
+## Standalone historical comparison
+
 In the Unrestricted runner, use the same pregame snapshot as the native pass:
 ```sh
 python -m unrestricted.run_from_nhl YYYY-MM-DD --goal-scorer-dna-output path/to/new-dna-result.json

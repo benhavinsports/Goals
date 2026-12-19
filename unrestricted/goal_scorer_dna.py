@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 
 from .goal_scorer_dna_rules import align, resolve, assemble
-from .run_g0_g10 import core_size_allowed
+from .core_contract import core_size_allowed
 
 VERSION = "goal-scorer-dna-v1"
 def tm(x): return datetime.fromisoformat(x.replace('Z','+00:00'))
@@ -64,7 +64,7 @@ def archive_routes(d,asof,date,gids):
     return route_join(inputs)
 
 
-def evaluate(ledger, roster, ranks):
+def evaluate(ledger, roster, ranks, *, eligible_pairs=None):
     """Compare DNA and native results on the identical pregame input bundle."""
     date = ledger["slate"]["date"]
     cutoff = tm(ledger["as_of"])
@@ -85,6 +85,8 @@ def evaluate(ledger, roster, ranks):
     stage=lambda name:{(str(r['game_id']),str(r['player_id'])) for r in trace[name]['records']
                        if r.get('game_id') and r.get('player_id') and r.get('decision')=='PASS'}
     stable=eligible.keys() & stage('G2') & stage('G3')
+    if eligible_pairs is not None:
+        stable &= eligible_pairs
     history=profiles(archive_routes(ledger,cutoff,date,games))
     scorer_hist, goalie_hist=history
     units=defaultdict(lambda:defaultdict(dict))
@@ -130,7 +132,7 @@ def evaluate(ledger, roster, ranks):
     fingerprint = sha256(json.dumps([ledger, roster], sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()).hexdigest()
     if ranks.get("input_sha256", fingerprint) != fingerprint:
         raise ValueError("Native output input fingerprint differs")
-    files = ("goal_scorer_dna.py", "goal_scorer_dna_rules.py", "run_g0_g10.py")
+    files = ("goal_scorer_dna.py", "goal_scorer_dna_rules.py", "goal_scorer_dna_selection.py", "run_g0_g10.py")
     return {
         "experiment": VERSION, "publishable": False, "date": date, "as_of": ledger["as_of"],
         "mode": ranks["mode"], "input_sha256": fingerprint,
