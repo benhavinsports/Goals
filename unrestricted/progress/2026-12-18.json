@@ -6,78 +6,6 @@
   "core": [],
   "survivors": [
     {
-      "game_id": "2026020562",
-      "player_id": "8484142",
-      "player": "Denver Barkey",
-      "team": "PHI",
-      "opponent": "DET",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020562",
-      "player_id": "8477989",
-      "player": "Christian Dvorak",
-      "team": "PHI",
-      "opponent": "DET",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020562",
-      "player_id": "8484387",
-      "player": "Matvei Michkov",
-      "team": "PHI",
-      "opponent": "DET",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020562",
-      "player_id": "8480015",
-      "player": "Owen Tippett",
-      "team": "PHI",
-      "opponent": "DET",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020562",
-      "player_id": "8481533",
-      "player": "Trevor Zegras",
-      "team": "PHI",
-      "opponent": "DET",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020563",
-      "player_id": "8482665",
-      "player": "Matty Beniers",
-      "team": "SEA",
-      "opponent": "PIT",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020559",
-      "player_id": "8481540",
-      "player": "Cole Caufield",
-      "team": "MTL",
-      "opponent": "BUF",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020559",
-      "player_id": "8480018",
-      "player": "Nick Suzuki",
-      "team": "MTL",
-      "opponent": "BUF",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020559",
-      "player_id": "8483457",
-      "player": "Lane Hutson",
-      "team": "MTL",
-      "opponent": "BUF",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020564",
       "player_id": "8484153",
       "player": "Leo Carlsson",
@@ -225,78 +153,6 @@
   "pregame": true,
   "candidate_pool": [
     {
-      "game_id": "2026020562",
-      "player_id": "8484142",
-      "player": "Denver Barkey",
-      "team": "PHI",
-      "opponent": "DET",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020562",
-      "player_id": "8477989",
-      "player": "Christian Dvorak",
-      "team": "PHI",
-      "opponent": "DET",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020562",
-      "player_id": "8484387",
-      "player": "Matvei Michkov",
-      "team": "PHI",
-      "opponent": "DET",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020562",
-      "player_id": "8480015",
-      "player": "Owen Tippett",
-      "team": "PHI",
-      "opponent": "DET",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020562",
-      "player_id": "8481533",
-      "player": "Trevor Zegras",
-      "team": "PHI",
-      "opponent": "DET",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020563",
-      "player_id": "8482665",
-      "player": "Matty Beniers",
-      "team": "SEA",
-      "opponent": "PIT",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020559",
-      "player_id": "8481540",
-      "player": "Cole Caufield",
-      "team": "MTL",
-      "opponent": "BUF",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020559",
-      "player_id": "8480018",
-      "player": "Nick Suzuki",
-      "team": "MTL",
-      "opponent": "BUF",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020559",
-      "player_id": "8483457",
-      "player": "Lane Hutson",
-      "team": "MTL",
-      "opponent": "BUF",
-      "status": "G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020564",
       "player_id": "8484153",
       "player": "Leo Carlsson",
@@ -441,29 +297,29 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 27,
-  "publishedAt": "2026-12-18T23:52:04.585975+00:00",
-  "as_of": "2026-12-18T23:51:20Z",
-  "run_id": "2026-12-18.projected.8a15203b0d154ff6c28c4253",
-  "source_commit": "d99a9a7d260a48b72d95a4ffd57daafa2cf685a8",
-  "source_workflow_run_id": "50413326895",
-  "trigger_event": "push",
-  "games_covered": 7,
-  "games_scheduled": 7,
+  "evaluated_players": 18,
+  "publishedAt": "2026-12-19T00:34:52.960088+00:00",
+  "as_of": "2026-12-19T00:34:13Z",
+  "run_id": "2026-12-18.projected.7fc44fba587f9fd559044e3a",
+  "source_commit": "78623d51c11b2a13b9f910e97b6ef53f6c01f22a",
+  "source_workflow_run_id": "50418878430",
+  "trigger_event": "schedule",
+  "games_covered": 3,
+  "games_scheduled": 3,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 923,
-    "clip_event_matches": 767,
-    "clip_fields_applied": 261,
+    "clip_event_matches": 718,
+    "clip_fields_applied": 252,
     "clip_source_receipts_added": 0,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1408,
-    "snapshot_review_event_matches": 1253,
+    "snapshot_review_event_matches": 1199,
     "snapshot_review_fields_available": 1917,
-    "snapshot_review_fields_applied": 262,
-    "snapshot_review_source_receipts_added": 1324,
-    "enriched_events": 1631,
-    "conflict_count": 78,
+    "snapshot_review_fields_applied": 251,
+    "snapshot_review_source_receipts_added": 1278,
+    "enriched_events": 1543,
+    "conflict_count": 73,
     "conflicts": [
       {
         "event": [
