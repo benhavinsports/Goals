@@ -374,11 +374,34 @@ def enrich_reviewed_holl_finish(row):
     return row
 
 
+def enrich_reviewed_michaels_finish(row):
+    """Correct the clip's pass-versus-shot attribution for this credited goal only."""
+    if event_key(row) != ("2026020557", "384", "8486161", "8479193"):
+        return row
+    if (row.get("date"), row.get("period"), row.get("timeInPeriod"), row.get("officialShotType"), row.get("emptyNet")) != (
+        "2026-12-17", 1, "16:25", "snap", False,
+    ):
+        return row
+    official = "https://api-web.nhle.com/v1/gamecenter/2026020557/play-by-play"
+    clip = "https://www.nhl.com/video/dal-edm-michaels-scores-goal-against-casey-desmith-6409870895112"
+    if ((row.get("official_source") or row.get("source")) != official
+            or (row.get("clip") or "").replace("https://nhl.com/", "https://www.nhl.com/", 1) != clip):
+        return row
+    value, receipt = row.get("finishingAction"), row.get("ledgerFinishSource")
+    if value == "backhand" and receipt == clip:
+        row.setdefault("ledgerPreviousFinish", {"value": value, "source": receipt})
+    elif value not in (None, "", "snap") or receipt not in (None, "", clip):
+        return row
+    row["finishingAction"], row["ledgerFinishSource"] = "snap", clip
+    return row
+
+
 def enrich(row, by_event):
     """Only add missing fields. Never replace a curated scouting observation."""
     enrich_reviewed_finish(row)
     enrich_credited_touch_correction(row)
     enrich_reviewed_holl_finish(row)
+    enrich_reviewed_michaels_finish(row)
     receipt = by_event.get(event_key(row))
     if not receipt or not receipt.get("source"):
         return row
