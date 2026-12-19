@@ -625,7 +625,7 @@ def published_player_card_inputs(document, as_of, slate_day):
     return permanent, saved
 
 
-def execute(capture, evidence, mode, input_snapshot_dir=None):
+def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna_output=None):
     # Use the permanent ledger for G0–G3; gather supplemental events for G4–G9.
     from unrestricted.g2_player_research import collect_player_goals
     from unrestricted.nhl_recap_evidence import collect_annotations
@@ -831,6 +831,9 @@ def execute(capture, evidence, mode, input_snapshot_dir=None):
             else "NO_SOURCE_BACKED_CURRENT_FINISHING_ROUTE_INPUTS"
         ),
     }
+    if goal_scorer_dna_output is not None:
+        from unrestricted.goal_scorer_dna import evaluate, write
+        write(evaluate(ledger, roster, result), goal_scorer_dna_output)
     return result
 
 
@@ -844,7 +847,12 @@ def main():
     parser.add_argument("--output", type=Path)
     parser.add_argument("--input-snapshot-dir", type=Path)
     parser.add_argument("--game-id", help="Optionally isolate one official scheduled game ID for a standalone G0-G10 run")
+    parser.add_argument("--goal-scorer-dna-output", type=Path,
+                        help="Write an independent, non-publishing DNA result beside the native run")
     args = parser.parse_args()
+    if args.goal_scorer_dna_output and (args.goal_scorer_dna_output.exists() or
+            (args.output and args.goal_scorer_dna_output.resolve() == args.output.resolve())):
+        parser.error("DNA needs a fresh output path separate from the native result")
     assert_live_date(args.slate_date)
     verify_runner(Path(__file__).with_name("run_g0_g10.py"))
     capture = collect(args.slate_date, args.lookback, recaps=True)
@@ -867,7 +875,8 @@ def main():
         capture, games, roster = restrict_to_future_games(capture, games, roster, observed)
         capture["projected_lineup_errors"] = issues
         evidence = {"date":args.slate_date,"mode":args.mode,"games":games,"roster":roster,"whole_slate":False}
-    result = execute(capture, evidence, args.mode, args.input_snapshot_dir)
+    result = execute(capture, evidence, args.mode, args.input_snapshot_dir,
+                     goal_scorer_dna_output=args.goal_scorer_dna_output)
     encoded = json.dumps(result, indent=2) + "\n"
     if args.output:
         with args.output.open("x", encoding="utf-8") as f:
