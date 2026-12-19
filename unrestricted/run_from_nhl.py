@@ -625,7 +625,7 @@ def published_player_card_inputs(document, as_of, slate_day):
     return permanent, saved
 
 
-def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna_output=None):
+def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna_output=None, apply_goal_scorer_dna=False):
     # Use the permanent ledger for G0–G3; gather supplemental events for G4–G9.
     from unrestricted.g2_player_research import collect_player_goals
     from unrestricted.nhl_recap_evidence import collect_annotations
@@ -774,7 +774,8 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
             (input_snapshot_dir / "roster.json").write_bytes(roster_path.read_bytes())
         try:
             completed = subprocess.run(
-                [sys.executable, str(runner), str(ledger_path), str(roster_path), capture["date"]],
+                [sys.executable, str(runner), str(ledger_path), str(roster_path), capture["date"],
+                 *(["--apply-goal-scorer-dna"] if apply_goal_scorer_dna else [])],
                 capture_output=True, text=True, check=True,
             )
         except subprocess.CalledProcessError as exc:
@@ -787,6 +788,11 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
     fingerprint = sha256(canonical.encode("utf-8")).hexdigest()
     verify_result(result, capture["date"], mode, version_receipt)
     result["run_id"] = f'{capture["date"]}.{mode}.{fingerprint[:24]}'
+    if apply_goal_scorer_dna:
+        dna_receipt = result.get("goal_scorer_dna_receipt") or {}
+        if not dna_receipt.get("evaluated") or dna_receipt.get("input_sha256") != fingerprint:
+            raise RuntimeError("Requested official DNA run did not verify and evaluate its Master Ledger snapshot")
+        result["run_id"] += ".dna-v1"
     result["input_sha256"] = fingerprint
     result["official_input_capture"] = {
         "observed_at": capture["observed_at"],
@@ -849,7 +855,11 @@ def main():
     parser.add_argument("--game-id", help="Optionally isolate one official scheduled game ID for a standalone G0-G10 run")
     parser.add_argument("--goal-scorer-dna-output", type=Path,
                         help="Write an independent, non-publishing DNA result beside the native run")
+    parser.add_argument("--apply-goal-scorer-dna", action="store_true",
+                        help="Use Gate 9 DNA evidence in the official selection, without bypassing earlier gates")
     args = parser.parse_args()
+    if args.apply_goal_scorer_dna and args.goal_scorer_dna_output:
+        parser.error("run the unchanged baseline separately for a shadow comparison")
     if args.goal_scorer_dna_output and (args.goal_scorer_dna_output.exists() or
             (args.output and args.goal_scorer_dna_output.resolve() == args.output.resolve())):
         parser.error("DNA needs a fresh output path separate from the native result")
@@ -876,7 +886,8 @@ def main():
         capture["projected_lineup_errors"] = issues
         evidence = {"date":args.slate_date,"mode":args.mode,"games":games,"roster":roster,"whole_slate":False}
     result = execute(capture, evidence, args.mode, args.input_snapshot_dir,
-                     goal_scorer_dna_output=args.goal_scorer_dna_output)
+                     goal_scorer_dna_output=args.goal_scorer_dna_output,
+                     apply_goal_scorer_dna=args.apply_goal_scorer_dna)
     encoded = json.dumps(result, indent=2) + "\n"
     if args.output:
         with args.output.open("x", encoding="utf-8") as f:
