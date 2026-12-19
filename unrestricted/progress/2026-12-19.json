@@ -6,54 +6,6 @@
   "core": [],
   "survivors": [
     {
-      "game_id": "2026020569",
-      "player_id": "8482703",
-      "player": "Colton Dach",
-      "team": "EDM",
-      "opponent": "UTA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020569",
-      "player_id": "8477934",
-      "player": "Leon Draisaitl",
-      "team": "EDM",
-      "opponent": "UTA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020569",
-      "player_id": "8478402",
-      "player": "Connor McDavid",
-      "team": "EDM",
-      "opponent": "UTA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020569",
-      "player_id": "8476454",
-      "player": "Ryan Nugent-Hopkins",
-      "team": "EDM",
-      "opponent": "UTA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020569",
-      "player_id": "8481617",
-      "player": "Vasily Podkolzin",
-      "team": "EDM",
-      "opponent": "UTA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020569",
-      "player_id": "8480803",
-      "player": "Evan Bouchard",
-      "team": "EDM",
-      "opponent": "UTA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020570",
       "player_id": "8476927",
       "player": "Teddy Blueger",
@@ -385,54 +337,6 @@
   "pregame": true,
   "candidate_pool": [
     {
-      "game_id": "2026020569",
-      "player_id": "8482703",
-      "player": "Colton Dach",
-      "team": "EDM",
-      "opponent": "UTA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020569",
-      "player_id": "8477934",
-      "player": "Leon Draisaitl",
-      "team": "EDM",
-      "opponent": "UTA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020569",
-      "player_id": "8478402",
-      "player": "Connor McDavid",
-      "team": "EDM",
-      "opponent": "UTA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020569",
-      "player_id": "8476454",
-      "player": "Ryan Nugent-Hopkins",
-      "team": "EDM",
-      "opponent": "UTA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020569",
-      "player_id": "8481617",
-      "player": "Vasily Podkolzin",
-      "team": "EDM",
-      "opponent": "UTA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020569",
-      "player_id": "8480803",
-      "player": "Evan Bouchard",
-      "team": "EDM",
-      "opponent": "UTA",
-      "status": "G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020570",
       "player_id": "8476927",
       "player": "Teddy Blueger",
@@ -761,29 +665,29 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 47,
-  "publishedAt": "2026-12-19T20:29:48.776059+00:00",
-  "as_of": "2026-12-19T20:29:00Z",
-  "run_id": "2026-12-19.projected.9192696a184f18a89c01002a.dna-g0-g10",
-  "source_commit": "090adf5ccad3eff875b33c78696b9b3aabc4f251",
-  "source_workflow_run_id": "50535867734",
+  "evaluated_players": 41,
+  "publishedAt": "2026-12-19T20:37:52.722418+00:00",
+  "as_of": "2026-12-19T20:37:11Z",
+  "run_id": "2026-12-19.projected.2fc5fcf07544a1e86b359372.dna-g0-g10",
+  "source_commit": "c899bab16595b80b28204e9258a7d6aee996089c",
+  "source_workflow_run_id": "50536734360",
   "trigger_event": "push",
-  "games_covered": 7,
-  "games_scheduled": 7,
+  "games_covered": 6,
+  "games_scheduled": 6,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
-    "clip_event_matches": 777,
-    "clip_fields_applied": 300,
+    "clip_event_matches": 765,
+    "clip_fields_applied": 296,
     "clip_source_receipts_added": 2,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1409,
-    "snapshot_review_event_matches": 1237,
+    "snapshot_review_event_matches": 1228,
     "snapshot_review_fields_available": 1920,
-    "snapshot_review_fields_applied": 310,
-    "snapshot_review_source_receipts_added": 1314,
-    "enriched_events": 1626,
-    "conflict_count": 82,
+    "snapshot_review_fields_applied": 307,
+    "snapshot_review_source_receipts_added": 1303,
+    "enriched_events": 1608,
+    "conflict_count": 81,
     "conflicts": [
       {
         "event": [
