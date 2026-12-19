@@ -35021,7 +35021,22 @@
           "source": "https://www.nhl.com/video/det-edm-podkolzin-scores-goal-against-michal-postava-6407448833112",
           "type": "official_clip",
           "source_sha256": "f96cfb8a3090ed829e9250785e861698bb3685aea1b78051a29eb079527c9016",
-          "observation": "NHL overhead replay at 29–31 s places Podkolzin’s skates in the middle directly above the painted crease while Draisaitl’s pass redirects in off him. The official event location corroborates low slot; the camera does not establish broad net side."
+          "observation": "The overhead replay at 29–31 s places Podkolzin’s credited skate contact above the middle of the crease. The official event location corroborates low slot; traffic and the subsequent defending-skate deflection do not establish a goalie target."
+        },
+        "shooterArchetype": {
+          "type": "official_clip",
+          "value": "net_front_redirector",
+          "source": "https://www.nhl.com/video/det-edm-podkolzin-scores-goal-against-michal-postava-6407448833112",
+          "source_sha256": "f96cfb8a3090ed829e9250785e861698bb3685aea1b78051a29eb079527c9016",
+          "disposition": "wrong_actor",
+          "observation": "Draisaitl sends a centering pass; it takes a passive bounce off the credited scorer’s skate, followed by a final defending-skate deflection off Carter Mazur. That double deflection does not establish a shooter-owned net-front redirect. Keep the official credited identity, deflected shot label, and sourced low-slot evidence.",
+          "review_replay_source": "https://www.nhl.com/video/det-edm-podkolzin-scores-goal-against-michal-postava-6407448833112",
+          "review_replay_seconds": [
+            28.8,
+            32.0
+          ],
+          "review_replay_sha256": "f96cfb8a3090ed829e9250785e861698bb3685aea1b78051a29eb079527c9016",
+          "corroborating_recap_source": "https://www.nhl.com/oilers/news/topic/game-recaps/detroit-red-wings-edmonton-oilers-game-recap-october-26-2026-x5391"
         }
       }
     },
