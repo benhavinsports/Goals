@@ -55,3 +55,20 @@ class ProviderGapMirrorsTest(unittest.TestCase):
             for change in (dict(period=1), dict(timeInPeriod="08:08"), dict(goalieId=4), dict(emptyNet=True),
                            dict(source="wrong"), {field: "contradictory-existing"}):
                 self.assertEqual(enrich(row | change, {}), row | change)
+
+    def test_bratt_breakaway_finish_preserves_existing_five_hole_receipt(self):
+        source = "https://api-web.nhle.com/v1/gamecenter/2026020254/play-by-play"
+        row = dict(gameId="2026020254", eventId=1123, shooterId=8479407, goalieId=8476412,
+                   date="2026-11-05", period=4, timeInPeriod="01:26", officialShotType="wrist",
+                   emptyNet=False, source=source, goalieTarget="five_hole", ledgerTargetSource="prior exact clip")
+        for x in (row, row | dict(official_source=source, source="joined source")):
+            actual = enrich(dict(x), {})
+            self.assertEqual(actual["finishingAction"], "wrist")
+            self.assertEqual(actual["officialShotType"], "wrist")
+            self.assertEqual(actual["goalieTarget"], "five_hole")
+            self.assertEqual(actual["ledgerTargetSource"], "prior exact clip")
+            self.assertNotIn("edgeArea", actual)
+            self.assertEqual(enrich(dict(actual), {}), actual)
+        for change in (dict(eventId=1124), dict(goalieId=8476413), dict(timeInPeriod="01:27"),
+                       dict(emptyNet=True), dict(finishingAction="existing"), dict(source="untrusted")):
+            self.assertEqual(enrich(row | change, {}), row | change)

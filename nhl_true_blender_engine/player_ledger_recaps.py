@@ -483,6 +483,12 @@ REVIEWED_OVERTIME_FALLBACK = {
         "d76b15637406076cd15b4b5655149913f4fa00653dbeef595d9443538ea4f95d",
         "e325a295c47f33a0232290e75c074e54244660020c332fc9c88c1a1ae206a676",
     ),
+    ("2026020254", "1123", "8479407", "8476412"): (
+        "2026-11-05", "01:26", "wrist", "finishingAction", "wrist", "ledgerFinishSource",
+        "https://www.nhl.com/blues/news/st-louis-blues-new-jersey-devils-game-recap-november-5-2026-x9551",
+        "617fc126c0ec739781198b4c32b447004f1c7452be46159646a22dcc352b7699",
+        "010aae61ff8c9510f5afb4aa4919d939d017e03ff9c08aee4375eb596d8b3815",
+    ),
     ("2026020301", "1108", "8481596", "8475809"): (
         "2026-11-12", "02:08", "wrist", "goalieTarget", "blocker_side", "ledgerTargetSource",
         "https://www.nhl.com/news/colorado-avalanche-ottawa-senators-game-recap-november-12-2026",
