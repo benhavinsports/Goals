@@ -16,6 +16,18 @@ RECAP_ALTERNATIVES = {
 # Verified multi-sentence recap descriptions that the strict scorer-prefix
 # extractor cannot safely generalize. Keyed by all four official identities.
 RECAP_REVIEWED = {
+    # The exact French NHL highlight names Holmberg's left-circle release.
+    # Do not import its wrist label or infer goalie entry from "far side".
+    ("2026020177", "251", "8480995", "8478872"): {
+        "date": "2026-10-24", "period": 1, "timeInPeriod": "10:06",
+        "officialShotType": "snap", "emptyNet": False,
+        "source": "https://www.nhl.com/fr/video/tbl-uta-holmberg-marque-un-but-contre-karel-vejmelka-6407361078112",
+        "source_excerpt": "du cercle gauche",
+        "source_excerpt_sha256": "e5dccb7893c7a3449619d8a053ce8a1a3c21376096412abce7ba70bf6807c3d7",
+        "source_page_sha256": "8d3755b7df4927ae24615398a16e6e6ff34b5c0303deefad36f8490f19b795a6",
+        "nhl_play_by_play_sha256": "de5791d617f072f47c90e8a759d3d5bd7dcfce6369670e951c319eda33df0ac5",
+        "edgeArea": "l_circle",
+    },
     # Filip Chytil was credited on a cross-ice pass that deflected off
     # backchecking Jordan Greenway's skate; preserve the credited shooter
     # while describing the actual finishing mechanism as a deflection.
