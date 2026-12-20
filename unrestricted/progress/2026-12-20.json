@@ -7,14 +7,6 @@
   "survivors": [
     {
       "game_id": "2026020581",
-      "player_id": "8480003",
-      "player": "Jesper Boqvist",
-      "team": "NJD",
-      "opponent": "NSH",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020581",
       "player_id": "8477015",
       "player": "Connor Brown",
       "team": "NJD",
@@ -210,14 +202,6 @@
   "candidate_pool": [
     {
       "game_id": "2026020581",
-      "player_id": "8480003",
-      "player": "Jesper Boqvist",
-      "team": "NJD",
-      "opponent": "NSH",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020581",
       "player_id": "8477015",
       "player": "Connor Brown",
       "team": "NJD",
@@ -409,26 +393,26 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 25,
-  "publishedAt": "2026-12-20T22:31:43.285036+00:00",
-  "as_of": "2026-12-20T22:28:35Z",
-  "run_id": "2026-12-20.projected.0bdfa91a69ca4f2c2976cae3.dna-g0-g10",
-  "source_commit": "bb9c083d7e5d031bc473dc9b628f174050390bab",
-  "source_workflow_run_id": "50688528746",
+  "evaluated_players": 24,
+  "publishedAt": "2026-12-20T23:52:35.177388+00:00",
+  "as_of": "2026-12-20T23:51:49Z",
+  "run_id": "2026-12-20.projected.ba3b180e79cd1f0310f2608f.dna-g0-g10",
+  "source_commit": "ef2f3bafb6b4170af022032343b1eb396e993f99",
+  "source_workflow_run_id": "50697013806",
   "trigger_event": "schedule",
   "games_covered": 4,
-  "games_scheduled": 5,
+  "games_scheduled": 4,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
     "clip_event_matches": 742,
-    "clip_fields_applied": 291,
+    "clip_fields_applied": 292,
     "clip_source_receipts_added": 1,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
     "snapshot_review_event_matches": 1185,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 307,
+    "snapshot_review_fields_applied": 308,
     "snapshot_review_source_receipts_added": 1263,
     "enriched_events": 1554,
     "conflict_count": 76,
