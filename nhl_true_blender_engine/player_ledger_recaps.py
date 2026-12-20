@@ -424,8 +424,10 @@ def enrich_reviewed_ohgren_target(row):
     recap = "https://www.nhl.com/news/vancouver-canucks-san-jose-sharks-game-recap-october-29-2026"
     replay = "https://www.nhl.com/fr/video/van-sjs-ohgren-marque-un-but-contre-yaroslav-askarov-6407638781112"
     value, source = row.get("goalieTarget"), row.get("ledgerTargetSource")
-    if value == "blocker_side" and source == recap:
-        row.setdefault("ledgerPreviousTarget", {"value": value, "source": source})
+    # A joined row can carry the recap value and an already corrected
+    # source from the official mirror. Check both before repairing the pair.
+    if value == "blocker_side" and (source == recap or (source == replay and row.get("source") == recap)):
+        row.setdefault("ledgerPreviousTarget", {"value": value, "source": recap})
     elif value not in (None, "", "glove_side") or source not in (None, "", replay):
         return row
     row["goalieTarget"], row["ledgerTargetSource"] = "glove_side", replay

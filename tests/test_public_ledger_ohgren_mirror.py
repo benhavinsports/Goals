@@ -19,6 +19,10 @@ class OhgrenMirrorTest(unittest.TestCase):
             self.assertEqual(row["finishingAction"], "wrist")
         self.assertEqual(joined["ledgerPreviousTarget"], {"value": "blocker_side", "source": recap})
         self.assertEqual(enrich(dict(joined), {}), joined)
+        mixed = legacy | {"source": recap, "official_source": event["source"],
+                          "ledgerTargetSource": official["ledgerTargetSource"]}
+        self.assertEqual(enrich(dict(mixed), {})["goalieTarget"], "glove_side")
+        self.assertEqual(enrich(mixed | {"source": "https://example.com"}, {})["goalieTarget"], "blocker_side")
         for changes in (dict(shooterId=1), dict(goalieId=1), dict(timeInPeriod="18:57"),
                         dict(clip=None), dict(emptyNet=True), dict(ledgerTargetSource="unrelated")):
             self.assertEqual(enrich(dict(legacy | changes), {}), legacy | changes)
