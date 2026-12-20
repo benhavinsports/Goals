@@ -4,32 +4,722 @@
   "stage": "projected",
   "verified": false,
   "core": [],
-  "survivors": [],
+  "survivors": [
+    {
+      "game_id": "2026020577",
+      "player_id": "8481528",
+      "player": "Dylan Cozens",
+      "team": "OTT",
+      "opponent": "CHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020577",
+      "player_id": "8482116",
+      "player": "Tim St\u00fctzle",
+      "team": "OTT",
+      "opponent": "CHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020576",
+      "player_id": "8479987",
+      "player": "Morgan Geekie",
+      "team": "BOS",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020576",
+      "player_id": "8479999",
+      "player": "Casey Mittelstadt",
+      "team": "BOS",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020576",
+      "player_id": "8477956",
+      "player": "David Pastrnak",
+      "team": "BOS",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020576",
+      "player_id": "8478401",
+      "player": "Pavel Zacha",
+      "team": "BOS",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020576",
+      "player_id": "8479325",
+      "player": "Charlie McAvoy",
+      "team": "BOS",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020580",
+      "player_id": "8480289",
+      "player": "Morgan Barron",
+      "team": "WPG",
+      "opponent": "DAL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020580",
+      "player_id": "8478398",
+      "player": "Kyle Connor",
+      "team": "WPG",
+      "opponent": "DAL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020580",
+      "player_id": "8480113",
+      "player": "Alex Iafallo",
+      "team": "WPG",
+      "opponent": "DAL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020580",
+      "player_id": "8481043",
+      "player": "Cole Koepke",
+      "team": "WPG",
+      "opponent": "DAL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020580",
+      "player_id": "8476392",
+      "player": "Adam Lowry",
+      "team": "WPG",
+      "opponent": "DAL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020580",
+      "player_id": "8476460",
+      "player": "Mark Scheifele",
+      "team": "WPG",
+      "opponent": "DAL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8480003",
+      "player": "Jesper Boqvist",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8477015",
+      "player": "Connor Brown",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8481721",
+      "player": "Arseny Gritsyuk",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8480002",
+      "player": "Nico Hischier",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8481559",
+      "player": "Jack Hughes",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8477511",
+      "player": "Anthony Mantha",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8478542",
+      "player": "Evan Rodrigues",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8478445",
+      "player": "Mathew Barzal",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8475231",
+      "player": "Casey Cizikas",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8485388",
+      "player": "Victor Eklund",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8482476",
+      "player": "Emil Heineman",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8481601",
+      "player": "Simon Holmstrom",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8477500",
+      "player": "Bo Horvat",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8481711",
+      "player": "Matias Maccelli",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8476419",
+      "player": "Jean-Gabriel Pageau",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8476292",
+      "player": "Ondrej Palat",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8475170",
+      "player": "Brayden Schenn",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8485366",
+      "player": "Matthew Schaefer",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8482703",
+      "player": "Colton Dach",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8477934",
+      "player": "Leon Draisaitl",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8478402",
+      "player": "Connor McDavid",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8486161",
+      "player": "Owen Michaels",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8476454",
+      "player": "Ryan Nugent-Hopkins",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8481617",
+      "player": "Vasily Podkolzin",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8483512",
+      "player": "Matt Savoie",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8480803",
+      "player": "Evan Bouchard",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020584",
+      "player_id": "8482665",
+      "player": "Matty Beniers",
+      "team": "SEA",
+      "opponent": "COL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020584",
+      "player_id": "8481554",
+      "player": "Kaapo Kakko",
+      "team": "SEA",
+      "opponent": "COL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020584",
+      "player_id": "8477955",
+      "player": "Jared McCann",
+      "team": "SEA",
+      "opponent": "COL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020584",
+      "player_id": "8483570",
+      "player": "Ben Meyers",
+      "team": "SEA",
+      "opponent": "COL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    }
+  ],
   "pregame": true,
-  "candidate_pool": [],
-  "evaluated_players": 0,
-  "publishedAt": "2026-12-20T06:26:56.983929+00:00",
-  "as_of": "2026-12-20T06:26:22Z",
-  "run_id": "2026-12-20.projected.750372128e3a795bd0d9aa9e.dna-g0-g10",
-  "source_commit": "a7f8e8b3f51145d07284c65f20bce77e7ec7be63",
-  "source_workflow_run_id": "50590995317",
+  "candidate_pool": [
+    {
+      "game_id": "2026020577",
+      "player_id": "8481528",
+      "player": "Dylan Cozens",
+      "team": "OTT",
+      "opponent": "CHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020577",
+      "player_id": "8482116",
+      "player": "Tim St\u00fctzle",
+      "team": "OTT",
+      "opponent": "CHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020576",
+      "player_id": "8479987",
+      "player": "Morgan Geekie",
+      "team": "BOS",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020576",
+      "player_id": "8479999",
+      "player": "Casey Mittelstadt",
+      "team": "BOS",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020576",
+      "player_id": "8477956",
+      "player": "David Pastrnak",
+      "team": "BOS",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020576",
+      "player_id": "8478401",
+      "player": "Pavel Zacha",
+      "team": "BOS",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020576",
+      "player_id": "8479325",
+      "player": "Charlie McAvoy",
+      "team": "BOS",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020580",
+      "player_id": "8480289",
+      "player": "Morgan Barron",
+      "team": "WPG",
+      "opponent": "DAL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020580",
+      "player_id": "8478398",
+      "player": "Kyle Connor",
+      "team": "WPG",
+      "opponent": "DAL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020580",
+      "player_id": "8480113",
+      "player": "Alex Iafallo",
+      "team": "WPG",
+      "opponent": "DAL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020580",
+      "player_id": "8481043",
+      "player": "Cole Koepke",
+      "team": "WPG",
+      "opponent": "DAL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020580",
+      "player_id": "8476392",
+      "player": "Adam Lowry",
+      "team": "WPG",
+      "opponent": "DAL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020580",
+      "player_id": "8476460",
+      "player": "Mark Scheifele",
+      "team": "WPG",
+      "opponent": "DAL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8480003",
+      "player": "Jesper Boqvist",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8477015",
+      "player": "Connor Brown",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8481721",
+      "player": "Arseny Gritsyuk",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8480002",
+      "player": "Nico Hischier",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8481559",
+      "player": "Jack Hughes",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8477511",
+      "player": "Anthony Mantha",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020581",
+      "player_id": "8478542",
+      "player": "Evan Rodrigues",
+      "team": "NJD",
+      "opponent": "NSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8478445",
+      "player": "Mathew Barzal",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8475231",
+      "player": "Casey Cizikas",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8485388",
+      "player": "Victor Eklund",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8482476",
+      "player": "Emil Heineman",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8481601",
+      "player": "Simon Holmstrom",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8477500",
+      "player": "Bo Horvat",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8481711",
+      "player": "Matias Maccelli",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8476419",
+      "player": "Jean-Gabriel Pageau",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8476292",
+      "player": "Ondrej Palat",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8475170",
+      "player": "Brayden Schenn",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020582",
+      "player_id": "8485366",
+      "player": "Matthew Schaefer",
+      "team": "NYI",
+      "opponent": "NYR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8482703",
+      "player": "Colton Dach",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8477934",
+      "player": "Leon Draisaitl",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8478402",
+      "player": "Connor McDavid",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8486161",
+      "player": "Owen Michaels",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8476454",
+      "player": "Ryan Nugent-Hopkins",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8481617",
+      "player": "Vasily Podkolzin",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8483512",
+      "player": "Matt Savoie",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020583",
+      "player_id": "8480803",
+      "player": "Evan Bouchard",
+      "team": "EDM",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020584",
+      "player_id": "8482665",
+      "player": "Matty Beniers",
+      "team": "SEA",
+      "opponent": "COL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020584",
+      "player_id": "8481554",
+      "player": "Kaapo Kakko",
+      "team": "SEA",
+      "opponent": "COL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020584",
+      "player_id": "8477955",
+      "player": "Jared McCann",
+      "team": "SEA",
+      "opponent": "COL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020584",
+      "player_id": "8483570",
+      "player": "Ben Meyers",
+      "team": "SEA",
+      "opponent": "COL",
+      "status": "G9 SUPPORTED"
+    }
+  ],
+  "evaluated_players": 43,
+  "publishedAt": "2026-12-20T11:10:30.008395+00:00",
+  "as_of": "2026-12-20T11:09:53Z",
+  "run_id": "2026-12-20.projected.cfd065cd871c7be1bb9054b6.dna-g0-g10",
+  "source_commit": "9d15a1c6ced60b48e0e0730cbe66e9d737ab0676",
+  "source_workflow_run_id": "50617308658",
   "trigger_event": "schedule",
-  "games_covered": 0,
+  "games_covered": 7,
   "games_scheduled": 9,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
-    "clip_event_matches": 667,
-    "clip_fields_applied": 255,
+    "clip_event_matches": 770,
+    "clip_fields_applied": 297,
     "clip_source_receipts_added": 1,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
-    "snapshot_review_event_matches": 1117,
+    "snapshot_review_event_matches": 1234,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 265,
-    "snapshot_review_source_receipts_added": 1194,
-    "enriched_events": 1432,
-    "conflict_count": 71,
+    "snapshot_review_fields_applied": 313,
+    "snapshot_review_source_receipts_added": 1320,
+    "enriched_events": 1612,
+    "conflict_count": 78,
     "conflicts": [
       {
         "event": [
