@@ -6,54 +6,6 @@
   "core": [],
   "survivors": [
     {
-      "game_id": "2026020580",
-      "player_id": "8480289",
-      "player": "Morgan Barron",
-      "team": "WPG",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020580",
-      "player_id": "8478398",
-      "player": "Kyle Connor",
-      "team": "WPG",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020580",
-      "player_id": "8480113",
-      "player": "Alex Iafallo",
-      "team": "WPG",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020580",
-      "player_id": "8481043",
-      "player": "Cole Koepke",
-      "team": "WPG",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020580",
-      "player_id": "8476392",
-      "player": "Adam Lowry",
-      "team": "WPG",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020580",
-      "player_id": "8476460",
-      "player": "Mark Scheifele",
-      "team": "WPG",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020581",
       "player_id": "8480003",
       "player": "Jesper Boqvist",
@@ -257,54 +209,6 @@
   "pregame": true,
   "candidate_pool": [
     {
-      "game_id": "2026020580",
-      "player_id": "8480289",
-      "player": "Morgan Barron",
-      "team": "WPG",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020580",
-      "player_id": "8478398",
-      "player": "Kyle Connor",
-      "team": "WPG",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020580",
-      "player_id": "8480113",
-      "player": "Alex Iafallo",
-      "team": "WPG",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020580",
-      "player_id": "8481043",
-      "player": "Cole Koepke",
-      "team": "WPG",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020580",
-      "player_id": "8476392",
-      "player": "Adam Lowry",
-      "team": "WPG",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020580",
-      "player_id": "8476460",
-      "player": "Mark Scheifele",
-      "team": "WPG",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020581",
       "player_id": "8480003",
       "player": "Jesper Boqvist",
@@ -505,28 +409,28 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 31,
-  "publishedAt": "2026-12-20T20:19:35.026816+00:00",
-  "as_of": "2026-12-20T20:18:54Z",
-  "run_id": "2026-12-20.projected.9544de7f7b8786185fb186d4.dna-g0-g10",
-  "source_commit": "58dd6816ef55f9f288a9adfe54f8a3cf89e9b2a4",
-  "source_workflow_run_id": "50674832713",
+  "evaluated_players": 25,
+  "publishedAt": "2026-12-20T22:31:43.285036+00:00",
+  "as_of": "2026-12-20T22:28:35Z",
+  "run_id": "2026-12-20.projected.0bdfa91a69ca4f2c2976cae3.dna-g0-g10",
+  "source_commit": "bb9c083d7e5d031bc473dc9b628f174050390bab",
+  "source_workflow_run_id": "50688528746",
   "trigger_event": "schedule",
-  "games_covered": 5,
-  "games_scheduled": 7,
+  "games_covered": 4,
+  "games_scheduled": 5,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
-    "clip_event_matches": 752,
-    "clip_fields_applied": 295,
+    "clip_event_matches": 742,
+    "clip_fields_applied": 291,
     "clip_source_receipts_added": 1,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
-    "snapshot_review_event_matches": 1211,
+    "snapshot_review_event_matches": 1185,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 320,
-    "snapshot_review_source_receipts_added": 1293,
-    "enriched_events": 1582,
+    "snapshot_review_fields_applied": 307,
+    "snapshot_review_source_receipts_added": 1263,
+    "enriched_events": 1554,
     "conflict_count": 76,
     "conflicts": [
       {
