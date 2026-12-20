@@ -408,12 +408,37 @@ def enrich_reviewed_michaels_finish(row):
     return row
 
 
+def enrich_reviewed_ohgren_target(row):
+    """Apply the exact replay's glove-side correction on both public cards."""
+    if event_key(row) != ("2026020213", "747", "8483499", "8482137"):
+        return row
+    if (row.get("date"), row.get("period"), row.get("timeInPeriod"), row.get("officialShotType"), row.get("emptyNet")) != (
+        "2026-10-29", 2, "18:56", "wrist", False,
+    ):
+        return row
+    official = "https://api-web.nhle.com/v1/gamecenter/2026020213/play-by-play"
+    linked_clip = "https://www.nhl.com/video/van-sjs-ohgren-scores-goal-against-yaroslav-askarov-6407638495112"
+    if ((row.get("official_source") or row.get("source")) != official
+            or (row.get("clip") or "").replace("https://nhl.com/", "https://www.nhl.com/", 1) != linked_clip):
+        return row
+    recap = "https://www.nhl.com/news/vancouver-canucks-san-jose-sharks-game-recap-october-29-2026"
+    replay = "https://www.nhl.com/fr/video/van-sjs-ohgren-marque-un-but-contre-yaroslav-askarov-6407638781112"
+    value, source = row.get("goalieTarget"), row.get("ledgerTargetSource")
+    if value == "blocker_side" and source == recap:
+        row.setdefault("ledgerPreviousTarget", {"value": value, "source": source})
+    elif value not in (None, "", "glove_side") or source not in (None, "", replay):
+        return row
+    row["goalieTarget"], row["ledgerTargetSource"] = "glove_side", replay
+    return row
+
+
 def enrich(row, by_event):
     """Only add missing fields. Never replace a curated scouting observation."""
     enrich_reviewed_finish(row)
     enrich_credited_touch_correction(row)
     enrich_reviewed_holl_finish(row)
     enrich_reviewed_michaels_finish(row)
+    enrich_reviewed_ohgren_target(row)
     receipt = by_event.get(event_key(row))
     if not receipt or not receipt.get("source"):
         return row

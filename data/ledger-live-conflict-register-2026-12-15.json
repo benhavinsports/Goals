@@ -5,7 +5,7 @@
   "snapshot_as_of": "2026-12-15T09:38:00Z",
   "coverage": {
     "disputes_reviewed": 3,
-    "disputes_remaining": 2
+    "disputes_remaining": 1
   },
   "additional_validation": {
     "archive_exact_event_receipts_checked": 2,
@@ -17,17 +17,18 @@
       "scorer": "nhl:player:8483499",
       "goalie": "nhl:player:8482137",
       "field": "goalieTarget",
-      "status": "source_conflict",
+      "status": "source_backed",
       "source_variants": {
         "glove_side": [
           "https://www.nhl.com/video/van-sjs-ohgren-scores-goal-against-yaroslav-askarov-6407638495112",
-          "https://canucksarmy.com/news/instant-reaction-san-jose-sharks-three-unanswered-third-beat-vancouver-canucks-3-2"
+          "https://canucksarmy.com/news/instant-reaction-san-jose-sharks-three-unanswered-third-beat-vancouver-canucks-3-2",
+          "https://www.nhl.com/fr/video/van-sjs-ohgren-marque-un-but-contre-yaroslav-askarov-6407638781112"
         ],
         "blocker_side": [
           "https://www.nhl.com/news/vancouver-canucks-san-jose-sharks-game-recap-october-29-2026"
         ]
       },
-      "note": "The exact event-linked replay review and CanucksArmy describe glove side; the NHL.com game recap says over the blocker. Preserve both claims and do not force a winner.",
+      "note": "The French NHL rear replay shows the puck outside Askarov’s right catching glove and then inside the net on that same side. Both NHL clip IDs link to the exact goal. Keep the recap blocker claim as superseded audit evidence, not as the card target.",
       "review": {
         "visual_replay_claim": "glove_side",
         "visual_replay_source": "https://www.nhl.com/video/van-sjs-ohgren-scores-goal-against-yaroslav-askarov-6407638495112",
@@ -38,7 +39,7 @@
         "nhl_recap_claim": "blocker_side",
         "nhl_recap_excerpt": "his wrist shot from the slot beat Askarov over the blocker.",
         "nhl_recap_excerpt_sha256": "1c4d40f8a986c2dd2939d37cbad2da4daa4679396855b623d7633d4549431a1b",
-        "adjudication": "open_source_conflict",
+        "adjudication": "verified_right_catching_glove_on_exact_rear_replay",
         "caption_sha256": "3bbcade8308f2dbb45960d57371a6464f336d6936665ac7858d9f719c633f17c",
         "gamecenter_sha256": "c1774ff49b40b511d1a1d6275280088d4c768525fdd9c239648569c192b251b6",
         "independent_corroboration_of_replay_call": "https://canucksarmy.com/news/instant-reaction-san-jose-sharks-three-unanswered-third-beat-vancouver-canucks-3-2",
@@ -50,7 +51,16 @@
           39.26
         ],
         "replay_sha256": "e396390b8c45938273623b3be19780ab7b3383ec15aba94f3522663aa4362c92",
-        "exact_event_recheck_note": "The official recap says blocker. The official replay call identifies the right catching glove, and the official NHL player record says Askarov catches right. Both claims concern this same wrist shot; retain the prior card value as disputed, not as an independently verified pocket."
+        "exact_event_recheck_note": "The official recap says blocker. The official replay call identifies the right catching glove, and the official NHL player record says Askarov catches right. Both claims concern this same wrist shot; retain the prior card value as disputed, not as an independently verified pocket.",
+        "replacement_value": "glove_side",
+        "alternate_replay_source": "https://www.nhl.com/fr/video/van-sjs-ohgren-marque-un-but-contre-yaroslav-askarov-6407638781112",
+        "alternate_replay_sha256": "ded463b9a66253d81bb209b732fc173ef222dc6385bab597913be608ba0e8a45",
+        "alternate_replay_window_seconds": [
+          28.5,
+          28.75
+        ],
+        "goalie_handedness_source": "https://api-web.nhle.com/v1/player/8482137/landing",
+        "goalie_handedness_payload_sha256": "fe0586b954fca9327763c7cbdb21a9fb6cbfcab4efcc9180197d7ad4b9473be5"
       }
     },
     {
