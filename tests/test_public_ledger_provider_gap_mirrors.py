@@ -36,3 +36,22 @@ class ProviderGapMirrorsTest(unittest.TestCase):
             self.assertEqual(enrich(dict(fixed), parsed), fixed)
         other = row | dict(edgeArea="l_circle", edgeAreaSource="independent")
         self.assertEqual(enrich(dict(other), parsed), other)
+
+    def test_overtime_receipts_distinguish_same_event_number_and_preserve_other_fields(self):
+        for game, date, clock, shooter, goalie, shot, field, val, other in [
+            ("2026020108", "2026-10-15", "03:14", 8482671, 8475683, "snap", "edgeArea", "l_circle", "goalieTarget"),
+            ("2026020301", "2026-11-12", "02:08", 8481596, 8475809, "wrist", "goalieTarget", "blocker_side", "edgeArea"),
+        ]:
+            url = f"https://api-web.nhle.com/v1/gamecenter/{game}/play-by-play"
+            row = dict(gameId=game, eventId=1108, date=date, period=4, timeInPeriod=clock,
+                       shooterId=shooter, goalieId=goalie, officialShotType=shot, emptyNet=False, source=url)
+            for x in (row, row | dict(official_source=url, source="joined annotation")):
+                fixed = enrich(dict(x), {})
+                self.assertEqual(fixed[field], val)
+                self.assertEqual(fixed["officialShotType"], shot)
+                self.assertNotIn(other, fixed)
+                self.assertNotIn("finishingAction", fixed)
+                self.assertEqual(enrich(dict(fixed), {}), fixed)
+            for change in (dict(period=1), dict(timeInPeriod="08:08"), dict(goalieId=4), dict(emptyNet=True),
+                           dict(source="wrong"), {field: "contradictory-existing"}):
+                self.assertEqual(enrich(row | change, {}), row | change)

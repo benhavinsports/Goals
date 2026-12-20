@@ -474,9 +474,45 @@ def enrich_reviewed_burakovsky_target(row):
     return row
 
 
+# Dated recap evidence for exact NHL credits where MoneyPuck recorded empty net.
+# Preserve the play-by-play shot label; the Power recap's wrist does not settle snap/wrist.
+REVIEWED_OVERTIME_FALLBACK = {
+    ("2026020108", "1108", "8482671", "8475683"): (
+        "2026-10-15", "03:14", "snap", "edgeArea", "l_circle", "edgeAreaSource",
+        "https://www.nhl.com/news/buffalo-sabres-toronto-maple-leafs-game-recap-october-15-2026",
+        "d76b15637406076cd15b4b5655149913f4fa00653dbeef595d9443538ea4f95d",
+        "e325a295c47f33a0232290e75c074e54244660020c332fc9c88c1a1ae206a676",
+    ),
+    ("2026020301", "1108", "8481596", "8475809"): (
+        "2026-11-12", "02:08", "wrist", "goalieTarget", "blocker_side", "ledgerTargetSource",
+        "https://www.nhl.com/news/colorado-avalanche-ottawa-senators-game-recap-november-12-2026",
+        "d2db9dbb8ee2fe40f60ed11667ac272d2bb170355401c68e699ec6437d42b1af",
+        "786b34260478f608fd412b95f9f996d3d3bc56f2ba136ab43a01f4b7c73585da",
+    ),
+}
+
+
+def reconcile_reviewed_overtime(row, key):
+    date, clock, shot, field, value, source_field, url, page_sha, pbp_sha = REVIEWED_OVERTIME_FALLBACK[key]
+    if (row.get("date"), row.get("period"), row.get("timeInPeriod"), row.get("officialShotType"), row.get("emptyNet")) != (
+        date, 4, clock, shot, False
+    ):
+        return row
+    if (row.get("official_source") or row.get("source")) != f"https://api-web.nhle.com/v1/gamecenter/{key[0]}/play-by-play":
+        return row
+    if not row.get(field) and not row.get(source_field):
+        row[field], row[source_field] = value, url
+        row.setdefault("ledgerOvertimeRecapEvidence", {})[field] = {
+            "sourcePageSha256": page_sha, "officialPlayByPlaySha256": pbp_sha,
+        }
+    return row
+
+
 def reconcile_reviewed_provider_gap(row):
     """Keep official credit and attribute the documented action to the right player."""
     key = event_key(row)
+    if key in REVIEWED_OVERTIME_FALLBACK:
+        return reconcile_reviewed_overtime(row, key)
     checks = {
         ("2026020081", "645", "8476419", "8476883"): ("2026-10-10", 2, "11:41", "snap"),
         ("2026020150", "629", "8483395", "8481611"): ("2026-10-20", 2, "13:07", "wrist"),
