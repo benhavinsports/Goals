@@ -1130,6 +1130,15 @@
       "archivedRosterAppearances": 31
     },
     {
+      "playerId": "8484839",
+      "positionCode": "D",
+      "raw_sha256": "39bf6dd99536006ebd1b75e1fd78f1f04c946333455a8d03520a065de454da0a",
+      "retrieved_at": "2026-12-20T21:44:19.552758+00:00",
+      "shootsCatches": "R",
+      "source": "https://api-web.nhle.com/v1/player/8484839/landing",
+      "verifiedDisplayName": "Harrison Brunicke"
+    },
+    {
       "playerId": "8484900",
       "positionCode": "G",
       "raw_sha256": "668c9f089c339d7de75089ebc4d20fe528503abf6a9deff4673fd58842f5fdb1",
