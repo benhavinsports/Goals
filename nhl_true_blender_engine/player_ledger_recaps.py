@@ -474,6 +474,40 @@ def enrich_reviewed_burakovsky_target(row):
     return row
 
 
+def reconcile_reviewed_provider_gap(row):
+    """Keep official credit and attribute the documented action to the right player."""
+    key = event_key(row)
+    checks = {
+        ("2026020081", "645", "8476419", "8476883"): ("2026-10-10", 2, "11:41", "snap"),
+        ("2026020150", "629", "8483395", "8481611"): ("2026-10-20", 2, "13:07", "wrist"),
+    }
+    facts = checks.get(key)
+    if not facts or row.get("emptyNet") is not False:
+        return row
+    if tuple(row.get(k) for k in ("date", "period", "timeInPeriod", "officialShotType")) != facts:
+        return row
+    if (row.get("official_source") or row.get("source")) != f"https://api-web.nhle.com/v1/gamecenter/{key[0]}/play-by-play":
+        return row
+    if key[0] == "2026020081":
+        recap = "https://www.nhl.com/islanders/news/takeaways-islanders-lightning-oct-10-2026"
+        clip_id = "6406623409112"
+        if (str(row.get("clip") or "").endswith("-" + clip_id)
+                and not row.get("finishingAction") and not row.get("ledgerFinishSource")):
+            row.update(finishingAction="deflection", ledgerFinishSource=recap,
+                       ledgerFinishSourcePageSha256="4f708df584ad3660ea47d9a74965fb40786c3d27f00de326cffdda2db6d229b4",
+                       ledgerFinishOfficialPlaySha256="a8826dd3c7a594da0e9eb0a086737195fa9a058225b32f184ce78f72f5f75b5b")
+    else:
+        recap = "https://www.nhl.com/news/carolina-hurricanes-vancouver-canucks-game-recap-october-20-2026"
+        if row.get("edgeArea") == "l_circle" and row.get("edgeAreaSource") == recap:
+            row.setdefault("ledgerRejectedLegacyFields", {})["edgeArea"] = {
+                "value": "l_circle", "source": recap,
+                "reason": "The left-circle release was Buium's; credited scorer Bains deflected it at the net.",
+            }
+            row.pop("edgeArea")
+            row.pop("edgeAreaSource")
+    return row
+
+
 def enrich(row, by_event):
     """Only add missing fields. Never replace a curated scouting observation."""
     enrich_reviewed_finish(row)
@@ -484,7 +518,7 @@ def enrich(row, by_event):
     enrich_reviewed_burakovsky_target(row)
     receipt = by_event.get(event_key(row))
     if not receipt or not receipt.get("source"):
-        return row
+        return reconcile_reviewed_provider_gap(row)
     # Correct a known wrong event-to-highlight link only when the exact prior
     # clip is still attached to this exact credited goal.
     prior_clip = receipt.get("prior_clip")
@@ -532,4 +566,4 @@ def enrich(row, by_event):
         row["ledgerFinishSourceExcerpt"] = receipt["source_excerpt"]
         row["ledgerFinishSourceExcerptSha256"] = receipt["source_excerpt_sha256"]
         row["ledgerFinishSourceExcerptHashKind"] = "sha256_of_exact_official_excerpt"
-    return row
+    return reconcile_reviewed_provider_gap(row)
