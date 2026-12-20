@@ -6,46 +6,6 @@
   "core": [],
   "survivors": [
     {
-      "game_id": "2026020576",
-      "player_id": "8479987",
-      "player": "Morgan Geekie",
-      "team": "BOS",
-      "opponent": "PHI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020576",
-      "player_id": "8479999",
-      "player": "Casey Mittelstadt",
-      "team": "BOS",
-      "opponent": "PHI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020576",
-      "player_id": "8477956",
-      "player": "David Pastrnak",
-      "team": "BOS",
-      "opponent": "PHI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020576",
-      "player_id": "8478401",
-      "player": "Pavel Zacha",
-      "team": "BOS",
-      "opponent": "PHI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020576",
-      "player_id": "8479325",
-      "player": "Charlie McAvoy",
-      "team": "BOS",
-      "opponent": "PHI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020580",
       "player_id": "8480289",
       "player": "Morgan Barron",
@@ -147,22 +107,6 @@
       "player": "Evan Rodrigues",
       "team": "NJD",
       "opponent": "NSH",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020582",
-      "player_id": "8478445",
-      "player": "Mathew Barzal",
-      "team": "NYI",
-      "opponent": "NYR",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020582",
-      "player_id": "8475231",
-      "player": "Casey Cizikas",
-      "team": "NYI",
-      "opponent": "NYR",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
@@ -337,46 +281,6 @@
   "pregame": true,
   "candidate_pool": [
     {
-      "game_id": "2026020576",
-      "player_id": "8479987",
-      "player": "Morgan Geekie",
-      "team": "BOS",
-      "opponent": "PHI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020576",
-      "player_id": "8479999",
-      "player": "Casey Mittelstadt",
-      "team": "BOS",
-      "opponent": "PHI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020576",
-      "player_id": "8477956",
-      "player": "David Pastrnak",
-      "team": "BOS",
-      "opponent": "PHI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020576",
-      "player_id": "8478401",
-      "player": "Pavel Zacha",
-      "team": "BOS",
-      "opponent": "PHI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020576",
-      "player_id": "8479325",
-      "player": "Charlie McAvoy",
-      "team": "BOS",
-      "opponent": "PHI",
-      "status": "G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020580",
       "player_id": "8480289",
       "player": "Morgan Barron",
@@ -478,22 +382,6 @@
       "player": "Evan Rodrigues",
       "team": "NJD",
       "opponent": "NSH",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020582",
-      "player_id": "8478445",
-      "player": "Mathew Barzal",
-      "team": "NYI",
-      "opponent": "NYR",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020582",
-      "player_id": "8475231",
-      "player": "Casey Cizikas",
-      "team": "NYI",
-      "opponent": "NYR",
       "status": "G9 SUPPORTED"
     },
     {
@@ -665,29 +553,29 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 41,
-  "publishedAt": "2026-12-20T13:37:11.782751+00:00",
-  "as_of": "2026-12-20T13:36:25Z",
-  "run_id": "2026-12-20.projected.2007bd386518fdcb8cb925e4.dna-g0-g10",
-  "source_commit": "dcbce8f59dfae77667e5b15b3cbcb23bd11b1b81",
-  "source_workflow_run_id": "50631980518",
-  "trigger_event": "push",
-  "games_covered": 6,
+  "evaluated_players": 34,
+  "publishedAt": "2026-12-20T16:22:00.215176+00:00",
+  "as_of": "2026-12-20T16:21:18Z",
+  "run_id": "2026-12-20.projected.3b144d737928c65476b16f47.dna-g0-g10",
+  "source_commit": "37687173bf05e981490ead3289750648b7ae5129",
+  "source_workflow_run_id": "50649455635",
+  "trigger_event": "schedule",
+  "games_covered": 5,
   "games_scheduled": 8,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
-    "clip_event_matches": 759,
-    "clip_fields_applied": 297,
+    "clip_event_matches": 746,
+    "clip_fields_applied": 293,
     "clip_source_receipts_added": 1,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
-    "snapshot_review_event_matches": 1222,
+    "snapshot_review_event_matches": 1210,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 323,
-    "snapshot_review_source_receipts_added": 1308,
-    "enriched_events": 1594,
-    "conflict_count": 77,
+    "snapshot_review_fields_applied": 319,
+    "snapshot_review_source_receipts_added": 1294,
+    "enriched_events": 1574,
+    "conflict_count": 75,
     "conflicts": [
       {
         "event": [
