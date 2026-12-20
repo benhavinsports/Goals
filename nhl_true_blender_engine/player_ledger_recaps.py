@@ -522,6 +522,7 @@ def reconcile_reviewed_provider_gap(row):
     checks = {
         ("2026020081", "645", "8476419", "8476883"): ("2026-10-10", 2, "11:41", "snap"),
         ("2026020150", "629", "8483395", "8481611"): ("2026-10-20", 2, "13:07", "wrist"),
+        ("2026020248", "982", "8483771", "8481519"): ("2026-11-04", 3, "11:01", "slap"),
     }
     facts = checks.get(key)
     if not facts or row.get("emptyNet") is not False:
@@ -538,6 +539,14 @@ def reconcile_reviewed_provider_gap(row):
             row.update(finishingAction="deflection", ledgerFinishSource=recap,
                        ledgerFinishSourcePageSha256="4f708df584ad3660ea47d9a74965fb40786c3d27f00de326cffdda2db6d229b4",
                        ledgerFinishOfficialPlaySha256="a8826dd3c7a594da0e9eb0a086737195fa9a058225b32f184ce78f72f5f75b5b")
+    elif key[0] == "2026020248":
+        if not row.get("edgeArea") and not row.get("edgeAreaSource"):
+            row.update(
+                edgeArea="l_circle",
+                edgeAreaSource="https://www.nhl.com/news/chicago-blackhawks-florida-panthers-game-recap-november-4-2026",
+                ledgerReleaseSourcePageSha256="3ad45ccb38dcf9ddba8f69a4caabf868d4193f3ff0d3e7d514361679f01e64d5",
+                ledgerReleaseOfficialPlaySha256="187bd88d019d68c9a3cd373fa24e46c5970b34f8e56605561b38e2d78dc1d048",
+            )
     else:
         recap = "https://www.nhl.com/news/carolina-hurricanes-vancouver-canucks-game-recap-october-20-2026"
         if row.get("edgeArea") == "l_circle" and row.get("edgeAreaSource") == recap:

@@ -72,3 +72,19 @@ class ProviderGapMirrorsTest(unittest.TestCase):
         for change in (dict(eventId=1124), dict(goalieId=8476413), dict(timeInPeriod="01:27"),
                        dict(emptyNet=True), dict(finishingAction="existing"), dict(source="untrusted")):
             self.assertEqual(enrich(row | change, {}), row | change)
+
+    def test_vilmanis_second_goal_gets_only_the_credited_left_circle_release(self):
+        source = "https://api-web.nhle.com/v1/gamecenter/2026020248/play-by-play"
+        row = dict(gameId="2026020248", eventId=982, shooterId=8483771, goalieId=8481519,
+                   date="2026-11-04", period=3, timeInPeriod="11:01", officialShotType="slap",
+                   emptyNet=False, source=source, goalieTarget="blocker_side")
+        for mirror in (row, row | dict(official_source=source, source="joined annotation")):
+            fixed = enrich(dict(mirror), {})
+            self.assertEqual(fixed["edgeArea"], "l_circle")
+            self.assertEqual(fixed["officialShotType"], "slap")
+            self.assertEqual(fixed["goalieTarget"], "blocker_side")
+            self.assertNotIn("finishingAction", fixed)
+            self.assertEqual(enrich(dict(fixed), {}), fixed)
+        for change in (dict(eventId=981), dict(period=1), dict(timeInPeriod="11:02"),
+                       dict(goalieId=1), dict(source="untrusted"), dict(edgeArea="existing")):
+            self.assertEqual(enrich(row | change, {}), row | change)
