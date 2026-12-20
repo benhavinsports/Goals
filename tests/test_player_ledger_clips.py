@@ -125,3 +125,32 @@ class BurakovskyReplayEvidence(unittest.TestCase):
                     self.assertFalse(row.get("shooterArchetype"))
         other, = compile_one(goal | {"eventId": 2933481})["skaters"]["8477444"]["joined_goal_events"]
         self.assertIsNone(other.get("goalieTarget"))
+
+
+class LundFinishEvidence(unittest.TestCase):
+    def test_credited_tip_is_sourced_on_both_cards_without_inventing_a_target(self):
+        from nhl_true_blender_engine.player_ledger_recaps import collect
+
+        goal = dict(gameId="2026020575", eventId=716, shooterId="8483481",
+                    goalieId="8482447", date="2026-12-19", period=2, timeInPeriod="19:03",
+                    shooterName="Cam Lund", officialShotType="tip-in", emptyNet=False,
+                    edgeArea="high_slot")
+        players = {"8483481": {"firstName": {"default": "Cam"}, "lastName": {"default": "Lund"}, "positionCode": "C"},
+                   "8482447": {"firstName": {"default": "Leevi"}, "lastName": {"default": "Merilainen"}, "positionCode": "G"}}
+        official = {"players": players, "games": [],
+                    "skaters": {"8483481": [goal]}, "goalies": {"8482447": [goal]}}
+        official["recap_annotations"], _ = collect(official, collector=lambda *_a, **_k: ([], []))
+        d = build({}, {}, {}, {}, official)
+        for group, pid in (("skaters", "8483481"), ("goalies", "8482447")):
+            for view in ("joined_goal_events", "official_goal_events"):
+                row, = d[group][pid][view]
+                self.assertEqual(row["finishingAction"], "deflection")
+                self.assertTrue(row["ledgerFinishSource"].endswith("6409950588112"))
+                self.assertEqual(row["officialShotType"], "tip-in")
+                self.assertEqual(row["edgeArea"], "high_slot")
+                self.assertIsNone(row.get("goalieTarget"))
+                self.assertIsNone(row.get("shooterArchetype"))
+        for different in ({"eventId": 717}, {"timeInPeriod": "19:04"}, {"goalieId": "8482448"}):
+            official["skaters"]["8483481"] = [goal | different]
+            receipts, _ = collect(official, collector=lambda *_a, **_k: ([], []))
+            self.assertEqual(receipts, {})

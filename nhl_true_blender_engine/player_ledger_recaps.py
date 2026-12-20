@@ -16,6 +16,17 @@ RECAP_ALTERNATIVES = {
 # Verified multi-sentence recap descriptions that the strict scorer-prefix
 # extractor cannot safely generalize. Keyed by all four official identities.
 RECAP_REVIEWED = {
+    # The event-linked NHL clip attributes the deflection to Lund, not to
+    # the point shooter. Preserve the official tip-in and the separate release zone.
+    ("2026020575", "716", "8483481", "8482447"): {
+        "date": "2026-12-19", "period": 2, "timeInPeriod": "19:03",
+        "officialShotType": "tip-in", "emptyNet": False,
+        "source": "https://www.nhl.com/video/sjs-van-lund-scores-goal-against-leevi-merilainen-6409950588112",
+        "source_excerpt": "Cameron Lund deflects a shot from the point",
+        "source_excerpt_sha256": "4914522dace0acb4c0a2d6737f45eb13143a40e845759eaefd25874d2abcefdc",
+        "nhl_play_by_play_sha256": "5a175c25dd1dd00963f325b4fe2898fa1dde5bc6b7edf4cfc183a869d2b7f1f8",
+        "finishingAction": "deflection",
+    },
     # The exact French NHL highlight names Holmberg's left-circle release.
     # Do not import its wrist label or infer goalie entry from "far side".
     ("2026020177", "251", "8480995", "8478872"): {
