@@ -88,3 +88,19 @@ class ProviderGapMirrorsTest(unittest.TestCase):
         for change in (dict(eventId=981), dict(period=1), dict(timeInPeriod="11:02"),
                        dict(goalieId=1), dict(source="untrusted"), dict(edgeArea="existing")):
             self.assertEqual(enrich(row | change, {}), row | change)
+
+    def test_mercer_right_circle_release_does_not_inherit_pionk_blocker_target(self):
+        source = "https://api-web.nhle.com/v1/gamecenter/2026020434/play-by-play"
+        row = dict(gameId="2026020434", eventId=658, shooterId=8482110, goalieId=8482123,
+                   date="2026-11-30", period=2, timeInPeriod="13:33", officialShotType="wrist",
+                   emptyNet=False, source=source, finishingAction="one_timer")
+        for x in (row, row | dict(official_source=source, source="annotation")):
+            fixed = enrich(dict(x), {})
+            self.assertEqual(fixed["edgeArea"], "r_circle")
+            self.assertEqual(fixed["officialShotType"], "wrist")
+            self.assertEqual(fixed["finishingAction"], "one_timer")
+            self.assertNotIn("goalieTarget", fixed)
+            self.assertEqual(enrich(dict(fixed), {}), fixed)
+        for change in (dict(eventId=180), dict(period=1), dict(timeInPeriod="13:34"),
+                       dict(goalieId=1), dict(source="untrusted"), dict(edgeArea="existing")):
+            self.assertEqual(enrich(row | change, {}), row | change)

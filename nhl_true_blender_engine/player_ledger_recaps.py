@@ -523,6 +523,7 @@ def reconcile_reviewed_provider_gap(row):
         ("2026020081", "645", "8476419", "8476883"): ("2026-10-10", 2, "11:41", "snap"),
         ("2026020150", "629", "8483395", "8481611"): ("2026-10-20", 2, "13:07", "wrist"),
         ("2026020248", "982", "8483771", "8481519"): ("2026-11-04", 3, "11:01", "slap"),
+        ("2026020434", "658", "8482110", "8482123"): ("2026-11-30", 2, "13:33", "wrist"),
     }
     facts = checks.get(key)
     if not facts or row.get("emptyNet") is not False:
@@ -539,6 +540,16 @@ def reconcile_reviewed_provider_gap(row):
             row.update(finishingAction="deflection", ledgerFinishSource=recap,
                        ledgerFinishSourcePageSha256="4f708df584ad3660ea47d9a74965fb40786c3d27f00de326cffdda2db6d229b4",
                        ledgerFinishOfficialPlaySha256="a8826dd3c7a594da0e9eb0a086737195fa9a058225b32f184ce78f72f5f75b5b")
+    elif key[0] == "2026020434":
+        # The below-dot release is inside the right circle in the
+        # event-linked replay; the earlier blocker-side goal was Pionk's.
+        if not row.get("edgeArea") and not row.get("edgeAreaSource"):
+            row.update(
+                edgeArea="r_circle",
+                edgeAreaSource="https://www.nhl.com/news/chicago-blackhawks-winnipeg-jets-game-recap-november-30-2026",
+                ledgerReleaseSourcePageSha256="4f97d0f4735dd3178c2d7ee301da2207a078e8e07f49053b9bbbac5f7971ea8d",
+                ledgerReleaseOfficialPlaySha256="1720b4ded7a5ab8681223ce2fa1037dff02470d1f9e7bca2942c657da0d925b5",
+            )
     elif key[0] == "2026020248":
         if not row.get("edgeArea") and not row.get("edgeAreaSource"):
             row.update(
