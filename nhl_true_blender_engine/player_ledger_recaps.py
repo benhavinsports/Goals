@@ -434,6 +434,35 @@ def enrich_reviewed_ohgren_target(row):
     return row
 
 
+def enrich_reviewed_burakovsky_target(row):
+    """Attach one replay-verified goalie target without touching the release."""
+    if event_key(row) != ("2026020560", "2933480", "8477444", "8482123"):
+        return row
+    if (row.get("date"), row.get("period"), row.get("timeInPeriod"), row.get("officialShotType"), row.get("emptyNet")) != (
+        "2026-12-18", 3, "12:43", "snap", False,
+    ):
+        return row
+    official = "https://api-web.nhle.com/v1/gamecenter/2026020560/play-by-play"
+    replay = "https://www.nhl.com/video/chi-ott-burakovsky-scores-goal-against-drew-commesso-6409903869112"
+    if ((row.get("official_source") or row.get("source")) != official
+            or (row.get("clip") or "").replace("https://nhl.com/", "https://www.nhl.com/", 1) != replay):
+        return row
+    if row.get("goalieTarget") not in (None, "", "glove_side") or row.get("ledgerTargetSource") not in (None, "", replay):
+        return row
+    # 42.08–42.48 s: track the shot past the raised catching glove into the high
+    # net. The rear view at 28.08–28.30 s shows the glove-side netting. The
+    # official profile confirms Commesso catches left; this is not shot origin.
+    row.update(
+        goalieTarget="glove_side", ledgerTargetSource=replay,
+        ledgerTargetReplaySha256="ed030aebad8aa168a90719c85096c2ca307cb4768a47da875ff0f17804fc148a",
+        ledgerTargetReplayWindowSeconds=[42.08, 42.48],
+        ledgerTargetOfficialPlaySha256="52ea28d5eab96f5e697479806dd3c2701d446182a2adcb651a7671573df7d231",
+        ledgerTargetGoalieHandSource="https://api-web.nhle.com/v1/player/8482123/landing",
+        ledgerTargetGoalieHandSha256="228c4db5073d083e69a85da0e7f1daf62fca44ae6603b12faace037a90c09828",
+    )
+    return row
+
+
 def enrich(row, by_event):
     """Only add missing fields. Never replace a curated scouting observation."""
     enrich_reviewed_finish(row)
@@ -441,6 +470,7 @@ def enrich(row, by_event):
     enrich_reviewed_holl_finish(row)
     enrich_reviewed_michaels_finish(row)
     enrich_reviewed_ohgren_target(row)
+    enrich_reviewed_burakovsky_target(row)
     receipt = by_event.get(event_key(row))
     if not receipt or not receipt.get("source"):
         return row

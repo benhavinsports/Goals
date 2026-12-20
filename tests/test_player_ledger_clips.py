@@ -90,3 +90,38 @@ class GoalClipEvidence(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BurakovskyReplayEvidence(unittest.TestCase):
+    def test_target_is_linked_to_exact_scorer_and_conceding_goalie(self):
+        import json
+        from pathlib import Path
+        from nhl_true_blender_engine.player_ledger import prior_ledger_inputs
+
+        bundle = json.loads((Path(__file__).resolve().parents[1] / "data" /
+                             "ledger-goal-clip-evidence-2026-27.json").read_text())
+        goal = dict(gameId="2026020560", eventId=2933480, shooterId="8477444",
+                    goalieId="8482123", date="2026-12-18", period=3, timeInPeriod="12:43",
+                    shooterName="Andre Burakovsky", officialShotType="snap", emptyNet=False,
+                    clip="https://nhl.com/video/chi-ott-burakovsky-scores-goal-against-drew-commesso-6409903869112",
+                    source="https://api-web.nhle.com/v1/gamecenter/2026020560/play-by-play")
+        players = {"8477444": {"firstName": {"default": "Andre"}, "lastName": {"default": "Burakovsky"}, "positionCode": "L"},
+                   "8482123": {"firstName": {"default": "Drew"}, "lastName": {"default": "Commesso"}, "positionCode": "G"}}
+        def compile_one(event, prior=None):
+            permanent, scouting = prior_ledger_inputs(prior, {}) if prior else ({}, {})
+            return build(permanent, {}, scouting, {}, {"players": players,
+                "skaters": {"8477444": [event]}, "goalies": {"8482123": [event]},
+                "clip_annotations": index(bundle)}, prior=prior)
+        first = compile_one(goal)
+        for published in (first, compile_one(goal, first)):
+            for kind, pid in (("skaters", "8477444"), ("goalies", "8482123")):
+                for view in ("joined_goal_events", "official_goal_events"):
+                    row, = published[kind][pid][view]
+                    self.assertEqual(row["goalieTarget"], "glove_side")
+                    self.assertTrue(row["ledgerTargetSource"].endswith("6409903869112"))
+                    if view == "joined_goal_events":
+                        self.assertEqual(row["edgeArea"], "high_slot")
+                    self.assertEqual(row["officialShotType"], "snap")
+                    self.assertFalse(row.get("shooterArchetype"))
+        other, = compile_one(goal | {"eventId": 2933481})["skaters"]["8477444"]["joined_goal_events"]
+        self.assertIsNone(other.get("goalieTarget"))
