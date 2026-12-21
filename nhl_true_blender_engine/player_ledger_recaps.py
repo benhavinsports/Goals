@@ -504,6 +504,30 @@ def enrich_reviewed_kucherov_target(row):
     return row
 
 
+def enrich_reviewed_spence_target(row):
+    """Preserve the official shot label and add the explicit blocker side."""
+    if event_key(row) != ("2026020577", "123", "8481606", "8482123"):
+        return row
+    if tuple(row.get(k) for k in ("date", "period", "timeInPeriod", "officialShotType", "emptyNet")) != (
+        "2026-12-20", 1, "05:18", "snap", False,
+    ):
+        return row
+    official = "https://api-web.nhle.com/v1/gamecenter/2026020577/play-by-play"
+    clip = "https://www.nhl.com/video/ott-chi-spence-scores-goal-against-drew-commesso-6409956925112"
+    recap = ("https://www.nhl.com/blackhawks/news/"
+             "ottawa-senators-chicago-blackhawks-nhl-global-series-game-recap-december-20-2026-x4261")
+    if ((row.get("official_source") or row.get("source")) == official
+            and (row.get("clip") or "").replace("https://nhl.com/", "https://www.nhl.com/", 1) == clip
+            and row.get("goalieTarget") in (None, "", "blocker_side")
+            and row.get("ledgerTargetSource") in (None, "", recap)):
+        row.update(
+            goalieTarget="blocker_side", ledgerTargetSource=recap,
+            ledgerTargetSourcePageSha256="8bba7bcf3833ce9baa26bb9c07f6f5c0a646413707d4ea6a59804c0e32c3d5b2",
+            ledgerTargetOfficialPlaySha256="a96ef737a3cd4b23ba7b6c2dbf4cea433a3bc93bea6d58d48bd4df97bf5e57aa",
+        )
+    return row
+
+
 # Dated recap evidence for exact NHL credits where MoneyPuck recorded empty net.
 # Preserve the play-by-play shot label; the Power recap's wrist does not settle snap/wrist.
 REVIEWED_OVERTIME_FALLBACK = {
@@ -647,6 +671,7 @@ def enrich(row, by_event):
     enrich_reviewed_ohgren_target(row)
     enrich_reviewed_burakovsky_target(row)
     enrich_reviewed_kucherov_target(row)
+    enrich_reviewed_spence_target(row)
     receipt = by_event.get(event_key(row))
     if not receipt or not receipt.get("source"):
         return enrich_reviewed_kadri_finish(reconcile_reviewed_provider_gap(row))
