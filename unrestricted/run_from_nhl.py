@@ -399,7 +399,7 @@ def evidence_from_source_snapshot(snapshot, capture, mode):
     }
 
 
-def derive_projected_route_inputs(ledger, roster):
+def derive_projected_route_inputs(ledger, roster, *, missing_target_for=None):
     """Project historical scorer roles only onto a sourced current line unit.
 
     This is candidate evidence, not confirmation of tonight's finisher. A route
@@ -426,6 +426,12 @@ def derive_projected_route_inputs(ledger, roster):
         strength = event.get("strength")
         if all(key) and strength in ("EV", "PP", "PK"):
             ledger_strength.setdefault(key, set()).add(strength)
+    peers = {}
+    if missing_target_for is not None:
+        for row in roster:
+            for unit in row.get("projected_units") or []:
+                key = (str(row["game_id"]), str(row["team"]), unit)
+                peers.setdefault(key, set()).add(str(row["player_id"]))
     opportunities=[]
     deployments=[]
     deployment_keys=set()
@@ -453,7 +459,9 @@ def derive_projected_route_inputs(ledger, roster):
             continue
         if (goal.get("type")!="goal" or goal.get("credited") is not True
                 or goal.get("emptyNet") is True or not goal.get("goalieId")
-                or not goal.get("finishingAction") or not goal.get("goalieTarget")):
+                or not goal.get("finishingAction")):
+            continue
+        if bool(goal.get("goalieTarget")) != (missing_target_for is None):
             continue
         scorer_id=str(goal.get("shooterId") or "")
         if not scorer_id:
@@ -485,6 +493,14 @@ def derive_projected_route_inputs(ledger, roster):
                     unit_strength = unit.split(":", 1)[0] if ":" in unit else None
                     if documented_strength and unit_strength in ("EV", "PP", "PK") and unit_strength != documented_strength:
                         continue
+                    if missing_target_for is not None:
+                        if (gid, team, pid) in missing_target_for or not documented_strength:
+                            continue
+                        if unit_strength != documented_strength:
+                            continue
+                        mates = peers.get((gid, team, unit), set()) - {pid}
+                        if not mates.intersection(map(str, goal.get("assistIds") or [])):
+                            continue
                     unit_source=(
                         (scorer.get("unit_source_by_unit") or {}).get(unit)
                         or scorer.get("unit_source") or scorer.get("source")
@@ -508,7 +524,7 @@ def derive_projected_route_inputs(ledger, roster):
                         "start_utc":game["start_utc"],"date":slate_day,
                         "mode":"projected","confirmed":False,
                         "finishing_role":"finisher","action":goal["finishingAction"],
-                        "goalie_target":goal["goalieTarget"],
+                        "goalie_target":goal.get("goalieTarget"),
                         "shooting_orientation":None,
                         "creation":goal.get("delivery"),
                         "opportunity_origin":goal.get("opportunityOrigin"),
@@ -523,6 +539,17 @@ def derive_projected_route_inputs(ledger, roster):
                         "not_current_role_confirmation":True,
                     })
     return opportunities,deployments
+
+
+def projected_routes_with_handoff(ledger, roster):
+    """Recover only otherwise missing roles. G4 supplies the opposing target."""
+    plays, roles = derive_projected_route_inputs(ledger, roster)
+    existing = {(str(r["game_id"]), str(r["team"]), str(r["player_id"]))
+                for r in list(ledger.get("deployments") or []) + roles}
+    extra, new_roles = derive_projected_route_inputs(ledger, roster, missing_target_for=existing)
+    for play in extra:
+        play["historical_target_missing"] = True
+    return plays + extra, roles + new_roles
 
 
 def attach_reviewed_scorer_evidence(permanent, saved, as_of):
@@ -825,7 +852,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
         projection_events, _ = enrich_official_goal_events(projection_events, cutoff)
         projection_events, _ = enrich_goal_creation_evidence(projection_events, cutoff)
         projection_ledger = dict(ledger, historicalOfficialPbpEvents=projection_events)
-        derived_opportunities, derived_deployments = derive_projected_route_inputs(
+        derived_opportunities, derived_deployments = projected_routes_with_handoff(
             projection_ledger, roster)
         ledger["opportunities"].extend(derived_opportunities)
         ledger["deployments"].extend(derived_deployments)
