@@ -14,11 +14,24 @@ class GateNineTests(unittest.TestCase):
         for group in rules:
             self.assertTrue(all(0 < t <= m.bit_count() and m < 2**20 for m, t in group))
 
-    def test_three_votes_required(self):
+    def test_abstentions_do_not_veto_a_unique_leader(self):
         groups = self.groups[:3] + [[(2, 1)]] * 2
         self.assertEqual(tally(self.pool, groups)["approved"],
                          (("0", "10"), ("1", "11"), ("2", "12")))
         groups[2] = [(2, 1)]
+        self.assertTrue(tally(self.pool, groups)["approved"])
+        self.assertTrue(tally(self.pool, groups[1:]+[[(2, 1)]])["approved"])
+        self.assertFalse(tally(self.pool, [[(2, 1)]] * 5)["approved"])
+
+    def test_unique_plurality_and_tie(self):
+        self.pool["0"] = {str(20+i): ({1 << i}, False) for i in range(4)}
+        for i in ("1", "2"):
+            self.pool[i] = {str(10 + int(i)): ({15}, False)}
+        groups = [[(bit, 1)] for bit in (1, 2, 4, 8, 8)]
+        result = tally(self.pool, groups)
+        self.assertEqual(result["approved"][0], ("0", "23"))
+        self.assertEqual(result["approved"], tally(self.pool, groups[::-1])["approved"])
+        groups[0] = [(2, 1)]
         self.assertFalse(tally(self.pool, groups)["approved"])
 
     def test_no_oversized_fill_or_duplicate_identity(self):
