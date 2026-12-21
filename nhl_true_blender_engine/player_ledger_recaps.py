@@ -585,14 +585,25 @@ def enrich_reviewed_kadri_finish(row):
             or (row.get("clip") or "").replace("https://nhl.com/", "https://www.nhl.com/", 1) != clip):
         return row
     value, receipt = row.get("finishingAction"), row.get("ledgerFinishSource")
-    if (value, receipt) == ("wrist", recap):
-        row.setdefault("ledgerPreviousFinish", {"value": value, "source": receipt})
+    page_sha = "f38a7c6bca1c98ad0ba57ae32609f629788b4caa69ecd39ab53c1fd02d2332f0"
+    play_sha = "7de6119ac341ccb532a58b87b88226ab007a11a5e34a4fa55766e4c035c13497"
+    # The field-by-field join can reapply the recap's wrist value
+    # without its receipt. Recognize only this exact mixed provenance.
+    joined_recap_overlay = (
+        (value, receipt) == ("wrist", clip)
+        and (row.get("ledgerPreviousFinish") == {"value": "wrist", "source": recap}
+             or row.get("annotation_source") == recap)
+        and row.get("ledgerFinishSourcePageSha256") == page_sha
+        and row.get("ledgerFinishOfficialPlaySha256") == play_sha
+    )
+    if (value, receipt) == ("wrist", recap) or joined_recap_overlay:
+        row.setdefault("ledgerPreviousFinish", {"value": "wrist", "source": recap})
     elif value not in (None, "", "backhand") or receipt not in (None, "", clip):
         return row
     row.update(
         finishingAction="backhand", ledgerFinishSource=clip,
-        ledgerFinishSourcePageSha256="f38a7c6bca1c98ad0ba57ae32609f629788b4caa69ecd39ab53c1fd02d2332f0",
-        ledgerFinishOfficialPlaySha256="7de6119ac341ccb532a58b87b88226ab007a11a5e34a4fa55766e4c035c13497",
+        ledgerFinishSourcePageSha256=page_sha,
+        ledgerFinishOfficialPlaySha256=play_sha,
     )
     return row
 
