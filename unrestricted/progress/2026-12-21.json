@@ -7,6 +7,14 @@
   "survivors": [
     {
       "game_id": "2026020585",
+      "player_id": "8479385",
+      "player": "Jordan Kyrou",
+      "team": "WSH",
+      "opponent": "TOR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020585",
       "player_id": "8484186",
       "player": "Ryan Leonard",
       "team": "WSH",
@@ -17,6 +25,14 @@
       "game_id": "2026020585",
       "player_id": "8471214",
       "player": "Alex Ovechkin",
+      "team": "WSH",
+      "opponent": "TOR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020585",
+      "player_id": "8484999",
+      "player": "Ilya Protas",
       "team": "WSH",
       "opponent": "TOR",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -127,6 +143,14 @@
     },
     {
       "game_id": "2026020587",
+      "player_id": "8475745",
+      "player": "Charlie Coyle",
+      "team": "CBJ",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020587",
       "player_id": "8484166",
       "player": "Adam Fantilli",
       "team": "CBJ",
@@ -135,8 +159,32 @@
     },
     {
       "game_id": "2026020587",
+      "player_id": "8482660",
+      "player": "Kent Johnson",
+      "team": "CBJ",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020587",
       "player_id": "8482720",
       "player": "Matthew Knies",
+      "team": "CBJ",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020587",
+      "player_id": "8478500",
+      "player": "Ivan Provorov",
+      "team": "CBJ",
+      "opponent": "PHI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020587",
+      "player_id": "8478460",
+      "player": "Zach Werenski",
       "team": "CBJ",
       "opponent": "PHI",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -257,6 +305,14 @@
       "game_id": "2026020589",
       "player_id": "8475913",
       "player": "Mark Stone",
+      "team": "VGK",
+      "opponent": "CAR",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020589",
+      "player_id": "8477447",
+      "player": "Shea Theodore",
       "team": "VGK",
       "opponent": "CAR",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -266,6 +322,14 @@
   "candidate_pool": [
     {
       "game_id": "2026020585",
+      "player_id": "8479385",
+      "player": "Jordan Kyrou",
+      "team": "WSH",
+      "opponent": "TOR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020585",
       "player_id": "8484186",
       "player": "Ryan Leonard",
       "team": "WSH",
@@ -276,6 +340,14 @@
       "game_id": "2026020585",
       "player_id": "8471214",
       "player": "Alex Ovechkin",
+      "team": "WSH",
+      "opponent": "TOR",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020585",
+      "player_id": "8484999",
+      "player": "Ilya Protas",
       "team": "WSH",
       "opponent": "TOR",
       "status": "G9 SUPPORTED"
@@ -386,6 +458,14 @@
     },
     {
       "game_id": "2026020587",
+      "player_id": "8475745",
+      "player": "Charlie Coyle",
+      "team": "CBJ",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020587",
       "player_id": "8484166",
       "player": "Adam Fantilli",
       "team": "CBJ",
@@ -394,8 +474,32 @@
     },
     {
       "game_id": "2026020587",
+      "player_id": "8482660",
+      "player": "Kent Johnson",
+      "team": "CBJ",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020587",
       "player_id": "8482720",
       "player": "Matthew Knies",
+      "team": "CBJ",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020587",
+      "player_id": "8478500",
+      "player": "Ivan Provorov",
+      "team": "CBJ",
+      "opponent": "PHI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020587",
+      "player_id": "8478460",
+      "player": "Zach Werenski",
       "team": "CBJ",
       "opponent": "PHI",
       "status": "G9 SUPPORTED"
@@ -519,14 +623,22 @@
       "team": "VGK",
       "opponent": "CAR",
       "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020589",
+      "player_id": "8477447",
+      "player": "Shea Theodore",
+      "team": "VGK",
+      "opponent": "CAR",
+      "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 32,
-  "publishedAt": "2026-12-21T11:46:54.212176+00:00",
-  "as_of": "2026-12-21T11:46:17Z",
-  "run_id": "2026-12-21.projected.6aa24b16ce527d45ad43c1fb.dna-g0-g10",
-  "source_commit": "853e7a9572012040d7b36b7b1249952711a81ff6",
-  "source_workflow_run_id": "50793390224",
+  "evaluated_players": 39,
+  "publishedAt": "2026-12-21T12:22:31.696802+00:00",
+  "as_of": "2026-12-21T12:21:46Z",
+  "run_id": "2026-12-21.projected.af4f4ad622b02c05c9dc1b9f.dna-g0-g10",
+  "source_commit": "b8c73d6114fda3373c795601be1ade0870336e5c",
+  "source_workflow_run_id": "50799299543",
   "trigger_event": "push",
   "games_covered": 5,
   "games_scheduled": 5,
