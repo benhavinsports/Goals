@@ -481,6 +481,29 @@ def enrich_reviewed_burakovsky_target(row):
     return row
 
 
+def enrich_reviewed_kucherov_target(row):
+    """Attach the official team recap's explicit blocker-side observation."""
+    key = ("2026020578", "684", "8476453", "8485545")
+    if event_key(row) != key or tuple(row.get(k) for k in (
+        "date", "period", "timeInPeriod", "officialShotType", "emptyNet",
+    )) != ("2026-12-20", 2, "09:41", "snap", False):
+        return row
+    official = "https://api-web.nhle.com/v1/gamecenter/2026020578/play-by-play"
+    clip = "https://www.nhl.com/video/tbl-det-kucherov-scores-goal-against-michal-postava-6409965769112"
+    recap = ("https://www.nhl.com/lightning/news/topic/the-backcheck/"
+             "the-backcheck-sogaard-steady-in-lightning-road-loss-to-detroit-dec-20-2026")
+    if ((row.get("official_source") or row.get("source")) == official
+            and (row.get("clip") or "").replace("https://nhl.com/", "https://www.nhl.com/", 1) == clip
+            and row.get("goalieTarget") in (None, "", "blocker_side")
+            and row.get("ledgerTargetSource") in (None, "", recap)):
+        row.update(
+            goalieTarget="blocker_side", ledgerTargetSource=recap,
+            ledgerTargetSourcePageSha256="fdc3d2b8d2886ecf73ba7312ed912b06974b4cd00764f5bfdec7137651faeb72",
+            ledgerTargetOfficialPlaySha256="9a8c6c488c685ddd67f774de21d81be9f4b5418d968ee6d03abcdc3c5bf00f0d",
+        )
+    return row
+
+
 # Dated recap evidence for exact NHL credits where MoneyPuck recorded empty net.
 # Preserve the play-by-play shot label; the Power recap's wrist does not settle snap/wrist.
 REVIEWED_OVERTIME_FALLBACK = {
@@ -623,6 +646,7 @@ def enrich(row, by_event):
     enrich_reviewed_michaels_finish(row)
     enrich_reviewed_ohgren_target(row)
     enrich_reviewed_burakovsky_target(row)
+    enrich_reviewed_kucherov_target(row)
     receipt = by_event.get(event_key(row))
     if not receipt or not receipt.get("source"):
         return enrich_reviewed_kadri_finish(reconcile_reviewed_provider_gap(row))
