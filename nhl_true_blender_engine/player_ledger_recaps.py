@@ -570,6 +570,33 @@ def reconcile_reviewed_provider_gap(row):
     return row
 
 
+def enrich_reviewed_kadri_finish(row):
+    """The recap's wrist shot was a fake; the exact highlight shows the finish."""
+    if event_key(row) != ("2026020584", "1095", "8475172", "8475831"):
+        return row
+    if tuple(row.get(k) for k in ("date", "period", "timeInPeriod", "officialShotType", "emptyNet")) != (
+        "2026-12-20", 4, "02:03", "backhand", False,
+    ):
+        return row
+    official = "https://api-web.nhle.com/v1/gamecenter/2026020584/play-by-play"
+    recap = "https://www.nhl.com/news/seattle-kraken-colorado-avalanche-game-recap-december-20-2026"
+    clip = "https://www.nhl.com/video/sea-col-kadri-scores-goal-6409976740112"
+    if ((row.get("official_source") or row.get("source")) != official
+            or (row.get("clip") or "").replace("https://nhl.com/", "https://www.nhl.com/", 1) != clip):
+        return row
+    value, receipt = row.get("finishingAction"), row.get("ledgerFinishSource")
+    if (value, receipt) == ("wrist", recap):
+        row.setdefault("ledgerPreviousFinish", {"value": value, "source": receipt})
+    elif value not in (None, "", "backhand") or receipt not in (None, "", clip):
+        return row
+    row.update(
+        finishingAction="backhand", ledgerFinishSource=clip,
+        ledgerFinishSourcePageSha256="f38a7c6bca1c98ad0ba57ae32609f629788b4caa69ecd39ab53c1fd02d2332f0",
+        ledgerFinishOfficialPlaySha256="7de6119ac341ccb532a58b87b88226ab007a11a5e34a4fa55766e4c035c13497",
+    )
+    return row
+
+
 def enrich(row, by_event):
     """Only add missing fields. Never replace a curated scouting observation."""
     enrich_reviewed_finish(row)
@@ -580,7 +607,7 @@ def enrich(row, by_event):
     enrich_reviewed_burakovsky_target(row)
     receipt = by_event.get(event_key(row))
     if not receipt or not receipt.get("source"):
-        return reconcile_reviewed_provider_gap(row)
+        return enrich_reviewed_kadri_finish(reconcile_reviewed_provider_gap(row))
     # Correct a known wrong event-to-highlight link only when the exact prior
     # clip is still attached to this exact credited goal.
     prior_clip = receipt.get("prior_clip")
@@ -628,4 +655,4 @@ def enrich(row, by_event):
         row["ledgerFinishSourceExcerpt"] = receipt["source_excerpt"]
         row["ledgerFinishSourceExcerptSha256"] = receipt["source_excerpt_sha256"]
         row["ledgerFinishSourceExcerptHashKind"] = "sha256_of_exact_official_excerpt"
-    return reconcile_reviewed_provider_gap(row)
+    return enrich_reviewed_kadri_finish(reconcile_reviewed_provider_gap(row))
