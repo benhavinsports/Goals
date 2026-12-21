@@ -1609,6 +1609,37 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
     selected = (resolve_collectively(choices, candidate_routes, compare_record,
                                      whole_slate=ledger.get("whole_slate") is True, dna_evidence=dna_evidence)
                 if choices else [])
+    # Keep the native DNA comparison for audit. Only the approved five-family
+    # vote selects a three-game card on a full, pregame DNA slate.
+    five = None
+    if dna_context and len(expected_games) >= 3:
+        from unrestricted.g9_approaches import evaluate as evaluate_five
+        five = evaluate_five(contenders, roster, trace["G0"]["records"], date, as_of,
+                             signature=signature, goal_id=goal_id,
+                             normalize_lane=normalize_lane, receipt=receipt)
+        five["native_comparison"] = comparison_records
+        five["native_selection"] = [[p["game_id"], p["player_id"]] for p in selected]
+        dna_receipt["matchup_decisions"] = [r["dna_matchup_resolution"]
+                                           for r in comparison_records if "dna_matchup_resolution" in r]
+        five["dna_input_sha256"] = dna_receipt["input_sha256"]
+        five["master_ledger_sha256"] = dna_receipt["master_ledger_sha256"]
+        approved = five["approved"]
+        eligible = {(p["game_id"], p["player_id"]): p for p in choices}
+        selected = []
+        if not full_slate:
+            five["withheld"] = "Incomplete slate coverage; five-group results are diagnostic only"
+        elif approved and not duplicate_players and all(k in eligible for k in approved):
+            selected = [eligible[k] for k in approved]
+        elif approved:
+            five["withheld"] = "Approved recipients do not satisfy native route or identity checks"
+        comparison_records = []
+        for gid in sorted(complete_game_ids):
+            candidates = [[gid, p["player_id"]] for p in contenders if p["game_id"] == gid]
+            survivor = next((list(k) for k in approved if k[0] == gid and selected), None)
+            comparison_records.append(dict(matchup_game_id=gid, matchup_survivor=survivor,
+                                           matchup_candidates=candidates))
+        comparison_records.append(dict(selected_frontier=[list(k) for k in approved if selected],
+                                       reason="Three of five identical full-card votes required"))
     # Only annotate output after resolution. Keep all partial routes and G8 roles.
     for player in contenders:
         for route in player["routes"]:
@@ -1619,7 +1650,10 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
     collective_frontier = [pid for r in comparison_records
                            for pid in r.get("selected_frontier", [])]
     resolved = core_size_allowed(len(selected)) and not duplicate_players
-    if len(choices) < MIN_CORE:
+    if five is not None and not selected:
+        issue(9, five.get("withheld") or "No identical Core 3 received three of five votes",
+              candidate_count=len(contenders), survivor_count=0)
+    elif len(choices) < MIN_CORE:
         issue(9, "collective evidence currently identifies fewer than three distinct recipients",
               candidate_count=len(choices))
     elif not selected:
@@ -1635,10 +1669,12 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
            matchup_survivors=matchup_survivors, collective_frontier=collective_frontier,
            selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
            resolved=resolved,
-           selection_policy="Evaluate each credited finishing situation against its target goalie and matchup. No teammate evidence requirement or manual fill.")
-    if dna_receipt is not None:
+           **({"five_approaches": five} if five is not None else {}),
+           selection_policy="Five frozen families, three matching Core 3 votes" if five is not None else "Evaluate each credited finishing situation against its target goalie and matchup. No teammate evidence requirement or manual fill.")
+    if dna_receipt is not None and five is None:
         dna_receipt["matchup_decisions"] = [r["dna_matchup_resolution"] for r in comparison_records
                                            if "dna_matchup_resolution" in r]
+    if dna_receipt is not None:
         record(9, official_goal_scorer_dna=dna_receipt)
     trace["G9"]["records"].extend(comparison_records)
     core = selected if resolved else []
