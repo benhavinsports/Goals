@@ -283,9 +283,16 @@ def enrich_credited_touch_correction(row):
         return row
     if (row.get("clip") or "").replace("https://nhl.com/", "https://www.nhl.com/", 1) != ref["clip"]:
         return row
-    if row.get("ledgerFinishSource"):
-        return row
     previous = row.get("finishingAction")
+    current_source = row.get("ledgerFinishSource")
+    # Joined rows can inherit the reviewed clip URL but later restore the
+    # legacy recap value. Reconcile only the registered value + source pair.
+    joined_recap_overlay = (
+        current_source == ref["clip"] and previous == ref["prior"]
+        and (row.get("annotation_source") or row.get("source")) == ref["prior_source"]
+    )
+    if current_source and not joined_recap_overlay:
+        return row
     if previous and previous != ref["value"]:
         if previous != ref["prior"] or (row.get("annotation_source") or row.get("source")) != ref["prior_source"]:
             return row
