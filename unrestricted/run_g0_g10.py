@@ -1639,7 +1639,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
             comparison_records.append(dict(matchup_game_id=gid, matchup_survivor=survivor,
                                            matchup_candidates=candidates))
         comparison_records.append(dict(selected_frontier=[list(k) for k in approved if selected],
-                                       reason="Three of five identical full-card votes required"))
+                                       reason="Advance the unique leading complete trio across the five approaches"))
     # Only annotate output after resolution. Keep all partial routes and G8 roles.
     for player in contenders:
         for route in player["routes"]:
@@ -1651,7 +1651,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                            for pid in r.get("selected_frontier", [])]
     resolved = core_size_allowed(len(selected)) and not duplicate_players
     if five is not None and not selected:
-        issue(9, five.get("withheld") or "No identical Core 3 received three of five votes",
+        issue(9, five.get("withheld") or "Full-card vote tied or no approach returned a complete trio",
               candidate_count=len(contenders), survivor_count=0)
     elif len(choices) < MIN_CORE:
         issue(9, "collective evidence currently identifies fewer than three distinct recipients",
@@ -1670,7 +1670,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
            selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
            resolved=resolved,
            **({"five_approaches": five} if five is not None else {}),
-           selection_policy="Five dual-strength families, three matching Core 3 votes" if five is not None else "Evaluate each credited finishing situation against its target goalie and matchup. No teammate evidence requirement or manual fill.")
+           selection_policy="Five dual-strength families, unique full-card leader" if five is not None else "Evaluate each credited finishing situation against its target goalie and matchup. No teammate evidence requirement or manual fill.")
     if dna_receipt is not None and five is None:
         dna_receipt["matchup_decisions"] = [r["dna_matchup_resolution"] for r in comparison_records
                                            if "dna_matchup_resolution" in r]
