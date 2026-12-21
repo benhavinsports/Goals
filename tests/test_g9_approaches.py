@@ -41,7 +41,48 @@ class GateNineTests(unittest.TestCase):
         result = tally(self.pool, [[(1, 1), (2, 1)]] * 5)
         self.assertTrue(all(not g["vote"] and g["complete"] == 2 for g in result["groups"]))
 
-    def test_diagnostic_cannot_change_original(self):
+    def test_dual_strength_resolves_contested_game_only(self):
         self.pool["0"]["15"] = ({1}, True)
-        self.assertTrue(tally(self.pool, self.groups, diagnostic=True)["approved"])
+        self.assertEqual(tally(self.pool, self.groups)["approved"],
+                         (("0", "15"), ("1", "11"), ("2", "12")))
+        self.pool["0"]["10"] = ({1}, True)
         self.assertFalse(tally(self.pool, self.groups)["approved"])
+
+    def test_dual_strength_cannot_promote_nonqualifier(self):
+        self.pool["0"]["15"] = ({2}, True)
+        self.assertEqual(tally(self.pool, self.groups)["approved"][0], ("0", "10"))
+
+
+class ProjectedHandoffTests(unittest.TestCase):
+    def setUp(self):
+        stamp = "2026-01-01T12:00:00Z"
+        self.goal = dict(gameId="1", eventId="3", shooterId="4", goalieId="8",
+                         date="2026-01-01", strength="EV", finishingAction="wrist",
+                         type="goal", credited=True, assistIds=[5], source="pbp", published_at=stamp)
+        self.ledger = dict(slate={"date": "2026-01-02"}, as_of="2026-01-02T10:00:00Z",
+                           games=[dict(game_id="7", start_utc="2026-01-02T18:00:00Z")],
+                           historicalOfficialPbpEvents=[self.goal])
+        self.roster = [dict(game_id="7", team="T", player_id=i, projected_units=["EV:F1"],
+                            source="lineup", published_at=stamp) for i in ("4", "5")]
+
+    def project(self):
+        from unrestricted.run_from_nhl import projected_routes_with_handoff
+        return projected_routes_with_handoff(self.ledger, self.roster)
+
+    def test_missing_target_stays_unknown(self):
+        plays, roles = self.project()
+        self.assertEqual((len(plays), len(roles)), (1, 1))
+        self.assertIsNone(plays[0]["goalie_target"])
+        self.assertTrue(plays[0]["historical_target_missing"])
+
+    def test_keep_established_routes_unchanged(self):
+        self.ledger["historicalOfficialPbpEvents"].append(dict(self.goal, eventId="6", goalieTarget="five_hole"))
+        plays, roles = self.project()
+        self.assertEqual([x["goalie_target"] for x in plays], ["five_hole"])
+        self.assertEqual(len(roles), 1)
+
+    def test_missing_target_needs_sourced_strength_and_current_assister(self):
+        for change in [dict(strength=None), dict(strength="PP"), dict(assistIds=[4]),
+                       dict(assistIds=[9]), dict(date="2026-01-02"), dict(credited=False)]:
+            self.ledger["historicalOfficialPbpEvents"] = [dict(self.goal, **change)]
+            self.assertEqual(self.project(), ([], []))
