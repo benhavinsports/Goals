@@ -87,6 +87,14 @@ def route_masks(player, units, lane, day, cutoff, signature, goal_id, normalize_
             yield sum(1 << i for i, value in enumerate(checks) if value), strength
 
 
+def unique_leader(counts):
+    """Apply one rule at both levels. Never use ordering to break a tie."""
+    leaders = counts.most_common(2)
+    if not leaders or (len(leaders) == 2 and leaders[0][1] == leaders[1][1]):
+        return ()
+    return leaders[0][0]
+
+
 def tally(pool, groups):
     """Count complete three-game cards. Each family gets at most one vote."""
     votes = Counter()
@@ -109,14 +117,14 @@ def tally(pool, groups):
             if len(picks) == 3 and len({pid for _, pid in picks}) == 3:
                 cards[tuple(sorted(picks))] += 1
         leaders = cards.most_common(2)
-        winner = ()
-        if leaders and (len(leaders) == 1 or leaders[0][1] > leaders[1][1]):
-            winner = leaders[0][0]
+        winner = unique_leader(cards)
+        if winner:
             votes[winner] += 1
         reports.append(dict(approach=label, rules=len(rules), complete=sum(cards.values()),
                             leaders=leaders, vote=winner,
                             unique_counts=[[g, p, support[g, p]] for g in pool for p in pool[g]]))
-    return dict(groups=reports, approved=next((k for k, n in votes.items() if n >= 3), ()))
+    return dict(groups=reports, approved=unique_leader(votes),
+                vote_counts=votes.most_common(), decision_policy="unique_full_card_leader")
 
 
 def evaluate(players, roster, targets, day, cutoff, **helpers):
