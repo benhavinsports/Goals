@@ -87,7 +87,7 @@ def route_masks(player, units, lane, day, cutoff, signature, goal_id, normalize_
             yield sum(1 << i for i, value in enumerate(checks) if value), strength
 
 
-def tally(pool, groups, diagnostic=False):
+def tally(pool, groups):
     """Count complete three-game cards. Each family gets at most one vote."""
     votes = Counter()
     reports = []
@@ -101,7 +101,7 @@ def tally(pool, groups, diagnostic=False):
                 for pid, (masks, dual) in members.items():
                     if any((mask & bits).bit_count() >= threshold for bits in masks):
                         hits.append(pid)
-                if diagnostic and len(hits) > 1:
+                if len(hits) > 1:
                     hits = [pid for pid in hits if members[pid][1]]
                 if len(hits) == 1:
                     picks.append((game, hits[0]))
@@ -127,7 +127,8 @@ def evaluate(players, roster, targets, day, cutoff, **helpers):
             units[row["game_id"], row["team"], unit].add(row["player_id"])
     lanes = {r["game_id"]: r.get("target_shot_origin_zone") for r in targets if "game_id" in r}
     pool = defaultdict(dict)
-    comparison = defaultdict(dict)
+    # Primary assister + goalie strength, secondary assister + defense
+    # archetype, or primary assister + defense area on the same route.
     pairs = (4 | 8192, 8 | 65536, 4 | 262144)
 
     @lru_cache(None)
@@ -138,11 +139,14 @@ def evaluate(players, roster, targets, day, cutoff, **helpers):
     for player in players:
         game, pid = player["game_id"], player["player_id"]
         routes = set(route_masks(player, units, lanes.get(game), day, cutoff, **helpers))
-        pool[game][pid] = ({bits for bits, _ in routes}, False)
         good = [(b, st) for b, st in routes if any(b & pair == pair for pair in pairs)]
+        # A supported EV finish and PP finish may come from different
+        # rules. Consult this only for multiple qualifiers in one game.
         strengths = {st for b, st in good if b & 524288 and supported(b)}
-        comparison[game][pid] = ({b for b, _ in good}, {"EV", "PP"} <= strengths)
+        pool[game][pid] = ({b for b, _ in good}, {"EV", "PP"} <= strengths)
     result = tally(pool, groups)
     result.update(rule_sha256=RULE_SHA, implementation_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
-                  evaluated=len(players), diagnostic_only=tally(comparison, groups, True))
+                  evaluated=len(players), method="five_groups_dual_strength_v1",
+                  dual_strength=[[game, pid] for game, members in pool.items()
+                                 for pid, (_, both) in members.items() if both])
     return result
