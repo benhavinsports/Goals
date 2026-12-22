@@ -80,7 +80,7 @@ def archive_routes(d,asof,date,gids):
     return route_join(inputs)
 
 
-def evaluate(ledger, roster, ranks, *, eligible_pairs=None, shared_history=None):
+def evaluate(ledger, roster, ranks, *, eligible_pairs=None, shared_history=None, evidence_only=False):
     """Compare DNA and native results on the identical pregame input bundle."""
     date = ledger["slate"]["date"]
     cutoff = tm(ledger["as_of"])
@@ -142,7 +142,7 @@ def evaluate(ledger, roster, ranks, *, eligible_pairs=None, shared_history=None)
                 row.update({"attacking_team":team,"defending_team":defending,"target_goalie":goalie,
                     "native_G4":(gid,pid) in g4,"native_G8":(gid,pid) in g8,
                     "alternate_route_not_a_native_gate_pass":(gid,pid) not in g8})
-    picks, explanations=resolve(games,by_game,baseline_winners)
+    picks, explanations=({}, {}) if evidence_only else resolve(games,by_game,baseline_winners)
     assert all((gid,pid) in eligible for gid,pid in picks.items())
     core=(assemble(picks,core_size_allowed) if picks!=baseline_winners else baseline_core)
     fingerprint = sha256(json.dumps([ledger, roster], sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()).hexdigest()

@@ -99,3 +99,57 @@ class ProjectedHandoffTests(unittest.TestCase):
                        dict(assistIds=[9]), dict(date="2026-01-02"), dict(credited=False)]:
             self.ledger["historicalOfficialPbpEvents"] = [dict(self.goal, **change)]
             self.assertEqual(self.project(), ([], []))
+
+
+class UnifiedGateNineTests(unittest.TestCase):
+    def test_no_assister_pair_required(self):
+        from unittest.mock import patch
+        from unrestricted import g9_approaches as g
+        players = [dict(game_id=str(i), player_id=str(10+i)) for i in range(3)]
+        with patch.object(g, "families", return_value=[[(1, 1)]] * 5), \
+             patch.object(g, "route_masks", return_value=[(1, "EV")]):
+            report = g.evaluate(players, [], [], "2026-01-01", None)
+        self.assertEqual(len(report["approved"]), 3)
+        self.assertEqual(len(report["coverage"]), 3)
+
+    def test_dna_fields_are_event_specific(self):
+        from unrestricted.g9_approaches import ledger_event
+        event = dict(gameId=1, eventId=2, shooterId=3, goalieId=4,
+                     date="2026-01-01", strength="EV",
+                     ledgerRejectedLegacyFields=["goalieTarget"])
+        history = {("1","2","3","4"): (event["date"],
+                  ("rebound_finisher","left","snap","r_point","pp","glove_side","",""))}
+        new = ledger_event(event, history, set())
+        self.assertEqual(new["strength"], "EV")
+        self.assertEqual(new["shooterArchetype"], "rebound_finisher")
+        self.assertNotIn("goalieTarget", new)
+        for field in ("shooterId", "goalieId", "eventId", "gameId", "date"):
+            other = dict(event, **{field: 9})
+            self.assertEqual(ledger_event(other, history, set()), other)
+
+    def test_dashboard_uses_only_issued_card(self):
+        import json, tempfile, textwrap
+        from pathlib import Path
+        from unittest.mock import patch
+        source = (Path(__file__).resolve().parents[1] / ".github/workflows/deploy-pages.yml").read_text()
+        block = source.split("Build Goals dashboard from saved native output only", 1)[1]
+        code = textwrap.dedent(block.split("<<'PY'\n", 1)[1].split("\n          PY", 1)[0])
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            day = "2026-12-21"
+            record = dict(date=day, verified=True, certified=True, engine="unrestricted-g0-g10",
+                          source_commit="commit", source_workflow_run_id="1", core=["issued"])
+            for group in ("cards", "progress"):
+                (root/"unrestricted"/group).mkdir(parents=True)
+            card = root/"unrestricted/cards"/(day+".json")
+            late = root/"unrestricted/progress"/(day+".json")
+            late.write_text(json.dumps(dict(record, trigger_event="schedule", core=["other"],
+                                              games_covered=4, games_scheduled=4)))
+            def build():
+                with patch("pathlib.Path", side_effect=lambda name: root/name):
+                    exec(code, {})
+                return json.loads((root/"site/data/unrestricted-core.json").read_text())
+            self.assertEqual(build()["core"], [])
+            card.write_text(json.dumps(record))
+            self.assertEqual(build()["core"], ["issued"])
+            self.assertEqual(json.loads((root/"site/data/unrestricted-history.json").read_text())[0]["core"], ["issued"])
