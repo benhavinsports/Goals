@@ -231,6 +231,14 @@
     },
     {
       "game_id": "2026020593",
+      "player_id": "8484797",
+      "player": "Konsta Helenius",
+      "team": "BUF",
+      "opponent": "PIT",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020593",
       "player_id": "8481522",
       "player": "Peyton Krebs",
       "team": "BUF",
@@ -271,14 +279,6 @@
     },
     {
       "game_id": "2026020594",
-      "player_id": "8482737",
-      "player": "Zachary Bolduc",
-      "team": "MTL",
-      "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020594",
       "player_id": "8481540",
       "player": "Cole Caufield",
       "team": "MTL",
@@ -303,11 +303,19 @@
     },
     {
       "game_id": "2026020594",
+      "player_id": "8475184",
+      "player": "Chris Kreider",
+      "team": "MTL",
+      "opponent": "CBJ",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020594",
       "player_id": "8477946",
       "player": "Dylan Larkin",
       "team": "MTL",
       "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020594",
@@ -371,7 +379,7 @@
       "player": "Auston Matthews",
       "team": "TOR",
       "opponent": "DET",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020595",
@@ -683,7 +691,7 @@
       "player": "Jared McCann",
       "team": "SEA",
       "opponent": "SJS",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020599",
@@ -938,6 +946,14 @@
     },
     {
       "game_id": "2026020593",
+      "player_id": "8484797",
+      "player": "Konsta Helenius",
+      "team": "BUF",
+      "opponent": "PIT",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020593",
       "player_id": "8481522",
       "player": "Peyton Krebs",
       "team": "BUF",
@@ -978,14 +994,6 @@
     },
     {
       "game_id": "2026020594",
-      "player_id": "8482737",
-      "player": "Zachary Bolduc",
-      "team": "MTL",
-      "opponent": "CBJ",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020594",
       "player_id": "8481540",
       "player": "Cole Caufield",
       "team": "MTL",
@@ -1010,11 +1018,19 @@
     },
     {
       "game_id": "2026020594",
+      "player_id": "8475184",
+      "player": "Chris Kreider",
+      "team": "MTL",
+      "opponent": "CBJ",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020594",
       "player_id": "8477946",
       "player": "Dylan Larkin",
       "team": "MTL",
       "opponent": "CBJ",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020594",
@@ -1078,7 +1094,7 @@
       "player": "Auston Matthews",
       "team": "TOR",
       "opponent": "DET",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020595",
@@ -1390,7 +1406,7 @@
       "player": "Jared McCann",
       "team": "SEA",
       "opponent": "SJS",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020599",
@@ -1417,13 +1433,13 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 88,
-  "publishedAt": "2026-12-22T15:27:29.909484+00:00",
-  "as_of": "2026-12-22T15:26:32Z",
-  "run_id": "2026-12-22.projected.04d8c765cd3d59ae76165850.dna-g0-g10",
-  "source_commit": "b7071dadbafd987173655092962b2f3d45ef4515",
-  "source_workflow_run_id": "51095269365",
-  "trigger_event": "push",
+  "evaluated_players": 89,
+  "publishedAt": "2026-12-22T16:53:08.063719+00:00",
+  "as_of": "2026-12-22T16:52:09Z",
+  "run_id": "2026-12-22.projected.17225aa6dead89f1d3576c9d.dna-g0-g10",
+  "source_commit": "20fb2980bb9f65436da98ad3d091107f7a122dcf",
+  "source_workflow_run_id": "51114790333",
+  "trigger_event": "schedule",
   "games_covered": 11,
   "games_scheduled": 11,
   "ledger_evidence_handoff": {
