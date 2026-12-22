@@ -47,16 +47,16 @@
     },
     {
       "game_id": "2026020590",
-      "player_id": "8484230",
-      "player": "Otto Stenberg",
+      "player_id": "8480023",
+      "player": "Robert Thomas",
       "team": "STL",
       "opponent": "TBL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020590",
-      "player_id": "8480023",
-      "player": "Robert Thomas",
+      "player_id": "8480281",
+      "player": "Alexey Toropchenko",
       "team": "STL",
       "opponent": "TBL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -275,6 +275,14 @@
       "player": "Rasmus Dahlin",
       "team": "BUF",
       "opponent": "PIT",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020594",
+      "player_id": "8482737",
+      "player": "Zachary Bolduc",
+      "team": "MTL",
+      "opponent": "CBJ",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
@@ -762,16 +770,16 @@
     },
     {
       "game_id": "2026020590",
-      "player_id": "8484230",
-      "player": "Otto Stenberg",
+      "player_id": "8480023",
+      "player": "Robert Thomas",
       "team": "STL",
       "opponent": "TBL",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020590",
-      "player_id": "8480023",
-      "player": "Robert Thomas",
+      "player_id": "8480281",
+      "player": "Alexey Toropchenko",
       "team": "STL",
       "opponent": "TBL",
       "status": "G9 SUPPORTED"
@@ -990,6 +998,14 @@
       "player": "Rasmus Dahlin",
       "team": "BUF",
       "opponent": "PIT",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020594",
+      "player_id": "8482737",
+      "player": "Zachary Bolduc",
+      "team": "MTL",
+      "opponent": "CBJ",
       "status": "G9 SUPPORTED"
     },
     {
@@ -1433,12 +1449,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 89,
-  "publishedAt": "2026-12-22T22:03:46.959886+00:00",
-  "as_of": "2026-12-22T22:02:54Z",
-  "run_id": "2026-12-22.projected.1ca150b86fc1437ac026bb32.dna-g0-g10",
-  "source_commit": "93b93f6ff3556dc96c43f93d2dc7285d342c909e",
-  "source_workflow_run_id": "51181126062",
+  "evaluated_players": 90,
+  "publishedAt": "2026-12-22T23:59:38.287063+00:00",
+  "as_of": "2026-12-22T23:58:48Z",
+  "run_id": "2026-12-22.projected.e4bfae11d10c255c523f2f20.dna-g0-g10",
+  "source_commit": "5c4f40bc8d396d7aaa37490d57469a3c29086b38",
+  "source_workflow_run_id": "51202913467",
   "trigger_event": "schedule",
   "games_covered": 11,
   "games_scheduled": 11,
