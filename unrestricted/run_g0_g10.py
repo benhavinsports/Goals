@@ -1589,13 +1589,14 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
     full_slate = bool(expected_games) and set(expected_games) == complete_game_ids
     full_slate = full_slate and not any(x['gate'] in ('G0', 'G1') for x in blocking_errors)
     dna_evidence = None
+    use_five = bool(dna_context and len(expected_games) >= 3)
     if dna_context:
         from unrestricted.goal_scorer_dna import evaluate as evaluate_dna
         report = evaluate_dna(ledger, roster, {
             "engine": "unrestricted-g0-g10", "date": date, "as_of": ledger.get("as_of"),
             "pregame": True, "mode": mode, "games": games, "gate_trace": trace,
             "core": [], "matchup_survivors": [],
-        }, shared_history=dna_context.history)
+        }, shared_history=dna_context.history, evidence_only=use_five)
         dna_evidence = report["evidence"]
         dna_receipt.update(evaluated=True, input_sha256=report["input_sha256"],
                            implementation_sha256=report["implementation_sha256"],
@@ -1606,21 +1607,24 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                                r["game_id"] for r in trace["G0"]["records"]
                                if r.get("master_ledger_dna_used_for_target")
                            ])
-    selected = (resolve_collectively(choices, candidate_routes, compare_record,
-                                     whole_slate=ledger.get("whole_slate") is True, dna_evidence=dna_evidence)
-                if choices else [])
-    # Keep the native DNA comparison for audit. Only the approved five-family
-    # vote selects a three-game card on a full, pregame DNA slate.
     five = None
-    if dna_context and len(expected_games) >= 3:
+    selected = []
+    if not use_five and choices:
+        selected = resolve_collectively(choices, candidate_routes, compare_record,
+                                        whole_slate=ledger.get("whole_slate") is True,
+                                        dna_evidence=dna_evidence)
+    if use_five:
+        # One decision over every G8 survivor. Never preselect via another resolver.
+        choices = list(contenders)
+        duplicate_players = len({p["player_id"] for p in choices}) != len(choices)
         from unrestricted.g9_approaches import evaluate as evaluate_five
         five = evaluate_five(contenders, roster, trace["G0"]["records"], date, as_of,
                              signature=signature, goal_id=goal_id,
-                             normalize_lane=normalize_lane, receipt=receipt)
-        five["native_comparison"] = comparison_records
-        five["decision_method"] = "five_groups_dual_strength_v1"
-        dna_receipt["matchup_decisions"] = [r["dna_matchup_resolution"]
-                                           for r in comparison_records if "dna_matchup_resolution" in r]
+                             normalize_lane=normalize_lane, receipt=receipt, dna_evidence=dna_evidence,
+                             dna_history=dna_context.history[0])
+        five["decision_method"] = five["method"]
+        dna_receipt["matchup_decisions"] = []
+        dna_receipt["linked_evidence"] = five["dna_links"]
         five["dna_input_sha256"] = dna_receipt["input_sha256"]
         five["master_ledger_sha256"] = dna_receipt["master_ledger_sha256"]
         approved = five["approved"]
@@ -1632,10 +1636,10 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
             selected = [eligible[k] for k in approved]
         elif approved:
             five["withheld"] = "Approved recipients do not satisfy native route or identity checks"
-        comparison_records = []
         for gid in sorted(complete_game_ids):
             candidates = [[gid, p["player_id"]] for p in contenders if p["game_id"] == gid]
             survivor = next((list(k) for k in approved if k[0] == gid and selected), None)
+            dna_receipt["matchup_decisions"].append(dict(game_id=gid, selected=survivor, method=five["method"]))
             comparison_records.append(dict(matchup_game_id=gid, matchup_survivor=survivor,
                                            matchup_candidates=candidates))
         comparison_records.append(dict(selected_frontier=[list(k) for k in approved if selected],
@@ -1653,7 +1657,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
     if five is not None and not selected:
         issue(9, five.get("withheld") or "Full-card vote tied or no approach returned a complete trio",
               candidate_count=len(contenders), survivor_count=0)
-    elif len(choices) < MIN_CORE:
+    elif five is None and len(choices) < MIN_CORE:
         issue(9, "collective evidence currently identifies fewer than three distinct recipients",
               candidate_count=len(choices))
     elif not selected:

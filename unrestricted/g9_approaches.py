@@ -22,7 +22,32 @@ def families():
     return tuple(map(tuple, groups))
 
 
-def route_masks(player, units, lane, day, cutoff, signature, goal_id, normalize_lane, receipt):
+def ledger_event(event, history, used):
+    """Fill absent fields only from the dated DNA history of this exact goal."""
+    from .goal_scorer_dna import idkey, conflict_fields, dims, norm
+    key = idkey(event)
+    record = history.get(key)
+    if not record or record[0] != event.get("date"):
+        return event
+    banned = conflict_fields(event)
+    extra = {}
+    for field, value in zip(dims, record[1]):
+        if field in banned or not value or field == "shooterHandedness":
+            continue
+        if field == "edgeArea" and not event.get("edgeAreaSource"):
+            if not event.get(field) or norm(event[field]) == value:
+                extra["edgeAreaSource"] = "Master Ledger verified goal event"
+            else:
+                continue
+        if not event.get(field):
+            extra[field] = value.upper() if field == "strength" else value
+    if extra:
+        used.add((key, tuple(sorted(extra))))
+        return {**event, **extra}
+    return event
+
+
+def route_masks(player, units, lane, day, cutoff, signature, goal_id, normalize_lane, receipt, dna=(), linked=None, history=None, used=None):
     """The twenty saved checks, in bit order. Never pool across reference goals."""
     pid = player["player_id"]
 
@@ -45,12 +70,15 @@ def route_masks(player, units, lane, day, cutoff, signature, goal_id, normalize_
                         and normalize_lane(e.get("edgeArea")) == zone)
 
         for ref in route["creation_goals"]:
+            if history and valid(ref):
+                ref = ledger_event(ref, history, used)
             if not (valid(ref) and str(ref["shooterId"]) == pid
                     and signature(ref)[0] == route["action"]):
                 continue
 
             def supporting(key):
-                return [e for e in route[key] if valid(e) and goal_id(e) != goal_id(ref)]
+                return [ledger_event(e, history, used) if history else e
+                        for e in route[key] if valid(e) and goal_id(e) != goal_id(ref)]
 
             def same(e, key):
                 return bool(ref.get(key)) and ref[key] == e.get(key)
@@ -59,28 +87,48 @@ def route_masks(player, units, lane, day, cutoff, signature, goal_id, normalize_
             goalie = supporting("goalie_goals")
             first = str(ref.get("assist1PlayerId", ""))
             second = str(ref.get("assist2PlayerId", ""))
+            # Corroborate existing checks on this exact credited finish. DNA
+            # never supplies a second vote or a prerequisite for a candidate.
+            proof = []
+            for item in dna:
+                axes = item["axes"]
+                if (item["target_goalie"] != player["goalie"]
+                        or tuple(item["scorer_event"]) != tuple(str(ref.get(k)) for k in
+                            ("gameId", "eventId", "shooterId", "goalieId"))
+                        or item["goalie_event"][:2] == item["scorer_event"][:2]
+                        or axes["action"] != route["action"]
+                        or axes["strength"] != strength.lower()
+                        or unit not in {u["unit"] for u in item["current_units"]}
+                        or not zone or normalize_lane(axes["release_zone"]) != normalize_lane(zone)
+                        or (axes.get("goalie_target") and axes["goalie_target"] != target)):
+                    continue
+                proof.append(axes)
+                if linked is not None:
+                    linked.append(dict(game=player["game_id"], player=pid, unit=unit,
+                                       scorer=item["scorer_event"], concession=item["goalie_event"],
+                                       axes=axes))
             checks = (
                 str(ref.get("goalieId")) == player["goalie"],
                 str(ref.get("againstTeamId")) == player["opponent"],
                 first in group,
                 second in group,
                 any(same(e, "opportunityOrigin") for e in defense),
-                any(same(e, "shooterArchetype") for e in goalie),
+                bool(proof) or any(same(e, "shooterArchetype") for e in goalie),
                 any(in_lane(e) and signature(e)[1] == target
                     and e.get("strength") == strength for e in defense),
                 first in group and any(str(e.get("assist1PlayerId")) == first
                     and str(e["shooterId"]) != pid and e.get("strength") == strength
                     for e in defense),
                 bool(route.get("receiver_tendency")),
-                in_lane(ref),
-                signature(ref)[1] == target,
-                any(in_lane(e) for e in goalie),
+                bool(proof) or in_lane(ref),
+                any(a.get("goalie_target") == target for a in proof) or signature(ref)[1] == target,
+                bool(proof) or any(in_lane(e) for e in goalie),
                 any(in_lane(e) for e in defense),
-                any(e.get("strength") == strength for e in goalie),
-                any(in_lane(e) and e.get("strength") == strength for e in goalie),
-                any(same(e, "opportunityOrigin") for e in goalie),
+                bool(proof) or any(e.get("strength") == strength for e in goalie),
+                bool(proof) or any(in_lane(e) and e.get("strength") == strength for e in goalie),
+                any(a.get("opportunity") for a in proof) or any(same(e, "opportunityOrigin") for e in goalie),
                 any(same(e, "shooterArchetype") for e in defense),
-                any(same(e, "edgeArea") for e in goalie),
+                bool(proof) or any(same(e, "edgeArea") for e in goalie),
                 any(same(e, "edgeArea") for e in defense),
                 ref.get("strength") == strength,
             )
@@ -127,7 +175,7 @@ def tally(pool, groups):
                 vote_counts=votes.most_common(), decision_policy="unique_full_card_leader")
 
 
-def evaluate(players, roster, targets, day, cutoff, **helpers):
+def evaluate(players, roster, targets, day, cutoff, *, dna_evidence=None, dna_history=None, **helpers):
     groups = families()
     units = defaultdict(set)
     for row in roster:
@@ -135,10 +183,11 @@ def evaluate(players, roster, targets, day, cutoff, **helpers):
             units[row["game_id"], row["team"], unit].add(row["player_id"])
     lanes = {r["game_id"]: r.get("target_shot_origin_zone") for r in targets if "game_id" in r}
     pool = defaultdict(dict)
-    # Primary assister + goalie strength, secondary assister + defense
-    # archetype, or primary assister + defense area on the same route.
-    pairs = (4 | 8192, 8 | 65536, 4 | 262144)
-
+    history = {key: (day_seen, axes) for rows in (dna_history or {}).values()
+               for day_seen, key, _, axes in rows if day_seen < day and key[0] not in lanes}
+    used = set()
+    linked = []
+    coverage = []
     @lru_cache(None)
     def supported(bits):
         return any((bits & mask).bit_count() >= threshold
@@ -146,15 +195,19 @@ def evaluate(players, roster, targets, day, cutoff, **helpers):
 
     for player in players:
         game, pid = player["game_id"], player["player_id"]
-        routes = set(route_masks(player, units, lanes.get(game), day, cutoff, **helpers))
-        good = [(b, st) for b, st in routes if any(b & pair == pair for pair in pairs)]
+        proofs = (dna_evidence or {}).get(game, {}).get(pid, ())
+        routes = set(route_masks(player, units, lanes.get(game), day, cutoff,
+                                 dna=proofs, linked=linked, history=history, used=used, **helpers))
+        coverage.append(dict(game=game, player=pid, evidence_patterns=len(routes),
+                             matched_any_rule=any(supported(b) for b, _ in routes)))
         # A supported EV finish and PP finish may come from different
         # rules. Consult this only for multiple qualifiers in one game.
-        strengths = {st for b, st in good if b & 524288 and supported(b)}
-        pool[game][pid] = ({b for b, _ in good}, {"EV", "PP"} <= strengths)
+        strengths = {st for b, st in routes if b & 524288 and supported(b)}
+        pool[game][pid] = ({b for b, _ in routes}, {"EV", "PP"} <= strengths)
     result = tally(pool, groups)
     result.update(rule_sha256=RULE_SHA, implementation_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
-                  evaluated=len(players), method="five_groups_dual_strength_v1",
+                  evaluated=len(players), method="five_groups_dual_strength_v2",
+                  dna_links=linked, coverage=coverage, ledger_fills=sorted(used),
                   dual_strength=[[game, pid] for game, members in pool.items()
                                  for pid, (_, both) in members.items() if both])
     return result

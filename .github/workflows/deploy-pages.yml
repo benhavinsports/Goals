@@ -203,7 +203,7 @@ jobs:
               pregame = (result.get('pregame') is True and bool(result['games'])
                          and all(issued < datetime.fromisoformat(g['start_utc'].replace('Z', '+00:00'))
                                  for g in result['games']))
-              # Do not let the pregame timestamp gate hide a Core already issued by G0-G10.
+              valid = bool(valid and pregame and result.get('certified') is True)
               g9_records = trace.get('G9', {}).get('records', [])
               supported = {tuple(map(str, key)) for key in g9_records[0].get('supported', [])}
               selected = {tuple(key) for key in identities}
@@ -215,7 +215,8 @@ jobs:
                   return str(p['game_id']), str(p['player_id'])
               def display_candidate(p):
                   key = identity(p)
-                  status = ('G9 SELECTED' if key in selected else
+                  status = ('G9 RESEARCH' if key in selected and target.exists() else
+                            'G9 SELECTED' if key in selected else
                             'DEFEATED IN G9' if key in defeated else
                             'G9 SUPPORTED' if key in supported else 'NOT SELECTED AT G9')
                   return {k: p[k] for k in ('game_id','player_id','player','team','opponent') if k in p} | {'status': status}
@@ -233,7 +234,7 @@ jobs:
                   progress = Path('unrestricted/progress') / (day + '.json')
                   progress.parent.mkdir(parents=True, exist_ok=True)
                   summary = {'date': day, 'engine': result['engine'], 'stage': result['stage'],
-                             'verified': bool(valid), 'core': core, 'survivors': result['survivors'],
+                             'verified': False, 'core': [], 'survivors': result['survivors'],
                              'pregame': pregame,
                              'candidate_pool': result['candidate_pool'],
                              'evaluated_players': len(result.get('evaluated', [])),
@@ -243,6 +244,12 @@ jobs:
                              'trigger_event': os.environ['SOURCE_TRIGGER'],
                              'games_covered': len(g0 & g1), 'games_scheduled': len(expected),
                              'ledger_evidence_handoff': result.get('ledger_evidence_handoff')}
+                  if target.exists():
+                      issued_card = json.loads(target.read_text())
+                      if issued_card.get('verified') and issued_card.get('core'):
+                          summary['issued_card_run_id'] = issued_card['run_id']
+                  elif valid:
+                      summary['issued_card_run_id'] = result['run_id']
                   prior = json.loads(progress.read_text()) if progress.exists() else {}
                   if (summary['as_of'], summary['games_covered']) >= (prior.get('as_of', ''), prior.get('games_covered', -1)):
                       progress.write_text(json.dumps(summary, indent=2) + '\n')
@@ -325,13 +332,8 @@ jobs:
           for p in Path('unrestricted/progress').glob('????-??-??.json'):
               r = json.loads(p.read_text())
               if r.get('trigger_event') in ('schedule','push','workflow_dispatch'):
-                  # The current execution view follows the newest complete
-                  # native solver result, not the immutable first issued card.
-                  # Preserve historical cards in their separate archive.
-                  if r.get('core') and r.get('games_covered') == r.get('games_scheduled') and r.get('games_covered', 0) > 0:
-                      entries[r['date']] = display(r)
-                  else:
-                      entries.setdefault(r['date'], display(r))
+                  # Research can fill an empty date, never issue or replace a card.
+                  entries.setdefault(r['date'], display(dict(r, core=[], verified=False)))
           latest = entries[max(entries)] if entries else {}
           (out/'unrestricted-core.json').write_text(json.dumps(latest, indent=2)+'\n')
           (out/'unrestricted-history.json').write_text(json.dumps([display(r) for r in cards], indent=2)+'\n')
