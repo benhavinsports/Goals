@@ -176,6 +176,7 @@ jobs:
           from pathlib import Path
           from zoneinfo import ZoneInfo
           from datetime import datetime, timezone
+          from unrestricted.card_storage import save_card
           files = list(Path('native-result').rglob('*.json'))
           saved = False
           if len(files) == 1:
@@ -262,9 +263,7 @@ jobs:
                   result['evaluated_players'] = len(result.get('evaluated', []))
                   target.parent.mkdir(parents=True, exist_ok=True)
                   if not target.exists():
-                      with target.open('x') as f:
-                          json.dump(result, f, indent=2)
-                          f.write('\n')
+                      save_card(target, result, exclusive=True)
                       saved = True
                   else:
                       prior_text = target.read_text()
@@ -294,7 +293,7 @@ jobs:
                               'history_archive': str(history),
                               'selection_changed': False,
                           }
-                          target.write_text(json.dumps(result, indent=2) + '\n')
+                          save_card(target, result)
                           saved = True
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               print('saved=' + str(saved).lower(), file=f)
