@@ -345,6 +345,11 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
                 if key in official_keys:
                     official_row = official_keys[key]
                     if all(str(official_row.get(k) or "") == str(event.get(k) or "") for k in ("shooterId", "goalieId")):
+                        # The official shot label can be corrected after the archival
+                        # scouting snapshot. Preserve newer NHL PBP metadata for the exact
+                        # credited event; keep independent provider labels and finish evidence.
+                        if official_row.get("officialShotType"):
+                            event["officialShotType"] = official_row["officialShotType"]
                         enrich_recap(event, official.get("recap_annotations", {}))
                         clip = official.get("clip_annotations", {}).get(
                             tuple(str(official_row.get(k) or "") for k in ("gameId", "eventId", "shooterId", "goalieId")))
