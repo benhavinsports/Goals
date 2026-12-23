@@ -399,7 +399,7 @@ def evidence_from_source_snapshot(snapshot, capture, mode):
     }
 
 
-def derive_projected_route_inputs(ledger, roster, *, missing_target_for=None):
+def derive_projected_route_inputs(ledger, roster, *, include_unknown_targets=False):
     """Project historical scorer roles only onto a sourced current line unit.
 
     This is candidate evidence, not confirmation of tonight's finisher. A route
@@ -427,7 +427,7 @@ def derive_projected_route_inputs(ledger, roster, *, missing_target_for=None):
         if all(key) and strength in ("EV", "PP", "PK"):
             ledger_strength.setdefault(key, set()).add(strength)
     peers = {}
-    if missing_target_for is not None:
+    if include_unknown_targets:
         for row in roster:
             for unit in row.get("projected_units") or []:
                 key = (str(row["game_id"]), str(row["team"]), unit)
@@ -461,7 +461,8 @@ def derive_projected_route_inputs(ledger, roster, *, missing_target_for=None):
                 or goal.get("emptyNet") is True or not goal.get("goalieId")
                 or not goal.get("finishingAction")):
             continue
-        if bool(goal.get("goalieTarget")) != (missing_target_for is None):
+        unknown_target = not goal.get("goalieTarget")
+        if unknown_target and not include_unknown_targets:
             continue
         scorer_id=str(goal.get("shooterId") or "")
         if not scorer_id:
@@ -493,8 +494,10 @@ def derive_projected_route_inputs(ledger, roster, *, missing_target_for=None):
                     unit_strength = unit.split(":", 1)[0] if ":" in unit else None
                     if documented_strength and unit_strength in ("EV", "PP", "PK") and unit_strength != documented_strength:
                         continue
-                    if missing_target_for is not None:
-                        if (gid, team, pid) in missing_target_for or not documented_strength:
+                    if unknown_target:
+                        # Evaluate the event on its own unit even when another
+                        # goal already established a role for this player.
+                        if not documented_strength:
                             continue
                         if unit_strength != documented_strength:
                             continue
@@ -525,6 +528,7 @@ def derive_projected_route_inputs(ledger, roster, *, missing_target_for=None):
                         "mode":"projected","confirmed":False,
                         "finishing_role":"finisher","action":goal["finishingAction"],
                         "goalie_target":goal.get("goalieTarget"),
+                        **({"historical_target_missing": True} if unknown_target else {}),
                         "shooting_orientation":None,
                         "creation":goal.get("delivery"),
                         "opportunity_origin":goal.get("opportunityOrigin"),
@@ -541,15 +545,36 @@ def derive_projected_route_inputs(ledger, roster, *, missing_target_for=None):
     return opportunities,deployments
 
 
+def restore_ledger_units(ledger, roster):
+    """Supplement the live roster only with dated, same-game projected assignments."""
+    players = {(str(p["game_id"]), p["team"], str(p["player_id"])): p for p in roster}
+    cutoff = instant(ledger["as_of"])
+    for row in ledger.get("deployments", []):
+        key = (str(row.get("game_id")), row.get("team"), str(row.get("player_id")))
+        player = players.get(key)
+        unit = row.get("unit")
+        if (not player or row.get("date") != ledger["slate"]["date"]
+                or row.get("mode") != "projected" or not row.get("source")
+                or not isinstance(unit, str) or not unit.startswith(("EV:", "PP:"))
+                or not unit.split(":", 1)[1]):
+            continue
+        try:
+            if instant(row.get("published_at")) > cutoff:
+                continue
+        except (TypeError, ValueError):
+            continue
+        known = list(player.get("projected_units") or
+                     ([player["projected_unit"]] if player.get("projected_unit") else []))
+        if unit in known:
+            continue
+        player["projected_units"] = known + [unit]
+        player.setdefault("unit_source_by_unit", {})[unit] = row["source"]
+        player.setdefault("unit_published_at_by_unit", {})[unit] = row["published_at"]
+
+
 def projected_routes_with_handoff(ledger, roster):
-    """Recover only otherwise missing roles. G4 supplies the opposing target."""
-    plays, roles = derive_projected_route_inputs(ledger, roster)
-    existing = {(str(r["game_id"]), str(r["team"]), str(r["player_id"]))
-                for r in list(ledger.get("deployments") or []) + roles}
-    extra, new_roles = derive_projected_route_inputs(ledger, roster, missing_target_for=existing)
-    for play in extra:
-        play["historical_target_missing"] = True
-    return plays + extra, roles + new_roles
+    """Keep distinct goal/unit receipts. G4 supplies the opposing target."""
+    return derive_projected_route_inputs(ledger, roster, include_unknown_targets=True)
 
 
 def attach_reviewed_scorer_evidence(permanent, saved, as_of):
@@ -851,6 +876,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
             projection_events, ledgers_by_id(permanent_profiles, saved, cutoff))
         projection_events, _ = enrich_official_goal_events(projection_events, cutoff)
         projection_events, _ = enrich_goal_creation_evidence(projection_events, cutoff)
+        restore_ledger_units(ledger, roster)
         projection_ledger = dict(ledger, historicalOfficialPbpEvents=projection_events)
         derived_opportunities, derived_deployments = projected_routes_with_handoff(
             projection_ledger, roster)
@@ -994,4 +1020,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

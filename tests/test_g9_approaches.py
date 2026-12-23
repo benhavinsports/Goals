@@ -88,10 +88,10 @@ class ProjectedHandoffTests(unittest.TestCase):
         self.assertIsNone(plays[0]["goalie_target"])
         self.assertTrue(plays[0]["historical_target_missing"])
 
-    def test_keep_established_routes_unchanged(self):
+    def test_keep_both_events_on_one_unit(self):
         self.ledger["historicalOfficialPbpEvents"].append(dict(self.goal, eventId="6", goalieTarget="five_hole"))
         plays, roles = self.project()
-        self.assertEqual([x["goalie_target"] for x in plays], ["five_hole"])
+        self.assertCountEqual([x["goalie_target"] for x in plays], ["five_hole", None])
         self.assertEqual(len(roles), 1)
 
     def test_missing_target_needs_sourced_strength_and_current_assister(self):
@@ -153,3 +153,52 @@ class UnifiedGateNineTests(unittest.TestCase):
             card.write_text(json.dumps(record))
             self.assertEqual(build()["core"], ["issued"])
             self.assertEqual(json.loads((root/"site/data/unrestricted-history.json").read_text())[0]["core"], ["issued"])
+
+
+class IndependentOpportunityTests(unittest.TestCase):
+    def test_symmetric_preservation(self):
+        from unrestricted.run_from_nhl import projected_routes_with_handoff
+        fixture = ProjectedHandoffTests()
+        fixture.setUp()
+        for player in fixture.roster:
+            player["projected_units"].append("PP:PP1")
+        events = [
+            dict(fixture.goal, eventId="1", strength="EV", goalieTarget="glove_side"),
+            dict(fixture.goal, eventId="2", strength="EV", finishingAction="one_timer"),
+            dict(fixture.goal, eventId="3", strength="PP", finishingAction="deflection"),
+            dict(fixture.goal, eventId="4", strength="PP", goalieTarget="blocker_side"),
+        ]
+        for ordered in (events, events[::-1]):
+            fixture.ledger.update(historicalOfficialPbpEvents=ordered+[ordered[0]],
+                                  deployments=[dict(game_id="7",team="T",player_id="4",unit="PP:PP1")])
+            plays, roles = projected_routes_with_handoff(fixture.ledger, fixture.roster)
+            self.assertCountEqual([(p["historical_goal_reference"]["eventId"],p["unit"]) for p in plays],
+                                  [("1","EV:F1"),("2","EV:F1"),("3","PP:PP1"),("4","PP:PP1")])
+            self.assertCountEqual([p["unit"] for p in roles], ["EV:F1","PP:PP1"])
+            self.assertEqual(sum(bool(p.get("historical_target_missing")) for p in plays), 2)
+
+    def test_repeated_player_columns_are_preserved(self):
+        from unrestricted.nhl_projected_lineups import _rotowire_advanced_units
+        header = "<th>Name</th><th>Team</th><th>Pos</th>"
+        cells = "".join(f"<td>{name}</td><td>SEA</td><td>{pos}</td>"
+                        for name, pos in [("Player One","C"),("Player Two","W"),("Player Three","RW")])
+        html = f"<div>Dec 22 2026</div><div>Line 1</div><table><tr>{header*3}</tr><tr>{cells}</tr></table>"
+        units, _ = _rotowire_advanced_units(html, "2026-12-22")
+        self.assertEqual([x['name'] for x in units["SEA"]], ["Player One","Player Two","Player Three"])
+        self.assertEqual({x['unit'] for x in units["SEA"]}, {"EV:F1"})
+
+    def test_ledger_unit_joins_on_date_game_team_player_and_cutoff(self):
+        from unrestricted.run_from_nhl import restore_ledger_units
+        fixture = ProjectedHandoffTests()
+        fixture.setUp()
+        row = dict(game_id="7", team="T", player_id="4", mode="projected",
+                   source="ledger", date="2026-01-02", unit="PP:PP1",
+                   published_at="2026-01-02T09:00:00Z")
+        ledger, roster = fixture.ledger, fixture.roster
+        for change in [dict(date="2026-01-01"),dict(game_id="8"),dict(team="B"),
+                       dict(player_id="6"),dict(published_at="2026-01-02T11:00:00Z")]:
+            restore_ledger_units(dict(ledger,deployments=[dict(row,**change)]), roster)
+            self.assertEqual(roster[0]["projected_units"],["EV:F1"])
+        restore_ledger_units(dict(ledger,deployments=[row,row]),roster)
+        self.assertEqual(roster[0]["projected_units"],["EV:F1","PP:PP1"])
+        self.assertEqual(roster[0]["unit_source_by_unit"]["PP:PP1"],"ledger")
