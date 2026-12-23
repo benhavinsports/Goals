@@ -69,7 +69,10 @@ def fetch_rotowire(url):
         final = response.geturl()
         if final.split("?")[0].rstrip("/") != url.split("?")[0].rstrip("/"):
             raise ValueError("RotoWire redirected away from the lineup endpoint")
-        return response.read(2_500_000).decode("utf-8", "replace")
+        raw = response.read(12_000_001)
+        if len(raw) > 12_000_000:
+            raise ValueError("RotoWire response too large to parse completely")
+        return raw.decode("utf-8", "replace")
 
 
 ROSTER_UNAVAILABLE = {"OUT", "IR", "IR-LT", "IR-NR"}
@@ -189,25 +192,29 @@ def _rotowire_advanced_units(html, slate_day):
         if header_index is None:
             pending_line = None
             continue
+        # A table can repeat its player columns side by side. Read each
+        # Name/Team/Pos group separately, without borrowing another group's team.
         headers = [norm(cell) for cell in rows[header_index]]
-        name_index, team_index, pos_index = (
-            headers.index("name"), headers.index("team"), headers.index("pos")
-        )
-        for row in rows[header_index + 1:]:
-            if max(name_index, team_index, pos_index) >= len(row):
-                continue
-            raw_name = row[name_index].strip()
-            team = row[team_index].strip().upper()
-            pos = row[pos_index].strip().upper()
-            if team not in SLUGS or not raw_name or pos not in POSITIONS:
-                continue
-            player_name, status = _split_injury_status(raw_name)
-            if not player_name:
-                continue
-            if status:
-                injuries[team][norm(player_name)] = status
-            unit = f"EV:F{pending_line}" if pos in {"C", "LW", "RW"} else f"EV:D{pending_line}"
-            assignments[team].append({"name": player_name, "unit": unit})
+        indices = [[i for i, col in enumerate(headers) if col == field]
+                   for field in ("name", "team", "pos")]
+        for name_index, team_index, pos_index in zip(*indices):
+            for row in rows[header_index + 1:]:
+                if max(name_index, team_index, pos_index) >= len(row):
+                    continue
+                raw_name = row[name_index].strip()
+                team = row[team_index].strip().upper()
+                pos = row[pos_index].strip().upper()
+                if team not in SLUGS or not raw_name or pos not in POSITIONS | {"W", "F", "D"}:
+                    continue
+                player_name, status = _split_injury_status(raw_name)
+                if not player_name:
+                    continue
+                if status:
+                    injuries[team][norm(player_name)] = status
+                group = "D" if pos in {"D", "LD", "RD"} else "F"
+                assignment = {"name": player_name, "unit": f"EV:{group}{pending_line}"}
+                if assignment not in assignments[team]:
+                    assignments[team].append(assignment)
         pending_line = None
     return assignments, injuries
 
@@ -553,6 +560,13 @@ def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_js
                         })
                 if not rows:
                     raise ValueError(f"RotoWire/official roster join produced no eligible skaters for {team}")
+                for number in range(1, 5):
+                    unit = f"EV:F{number}"
+                    members = sorted({p["player_id"] for p in rows if unit in p["projected_units"]})
+                    if len(members) != 3:
+                        issues.append({"game_id": gid, "team": team, "unit": unit,
+                                       "source": ROTOWIRE_ADV, "observed_player_ids": members,
+                                       "reason": "Projected forward line does not contain three unique skaters"})
                 team_skater_rows[team] = rows
 
             row = {
