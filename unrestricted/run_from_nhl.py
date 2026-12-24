@@ -127,7 +127,7 @@ def build_ledger(capture, evidence, mode):
     ledger = {
         "as_of": capture["observed_at"], "mode": mode,
         "whole_slate": evidence.get("whole_slate") is True,
-        "slate": {"game_ids": list(games_by_id), "date": slate_day,
+        "slate": {"frozen_game_ids": capture.get("frozen_game_ids", []), "game_ids": list(games_by_id), "date": slate_day,
                   "source": f"{NHL}/score/{slate_day}", "published_at": capture["observed_at"]},
         "games": [supported_games.get(k, dict(v, mode=mode, published_at=v["observed_at"],
                                              schedule_only=True))
@@ -923,6 +923,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
         "source_snapshot_issues": evidence.get("source_snapshot_issues", []),
         "projected_lineup_source": capture.get("projected_lineup_source"),
         "scheduled_game_ids": capture["scheduled_game_ids"],
+        "frozen_game_ids": capture.get("frozen_game_ids", []),
         "credited_goal_count": len(capture["historicalOfficialPbpEvents"]),
         "handedness_coverage": handedness_coverage,
         "scouting_ledger_coverage": scouting_coverage,

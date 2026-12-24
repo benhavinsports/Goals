@@ -197,7 +197,11 @@ jobs:
                        and result.get('stage') == 'projected'
                        and result.get('run_id') and result.get('input_sha256')
                        and bool(expected) and expected == g0 == g1
-                       and 3 <= len(core) <= 4 and identities == front
+                       and not result['official_input_capture'].get('frozen_game_ids')
+                       and len(core) == (2 if len(expected) == 2 else 3) and identities == front
+                       and len({g for g, _ in identities}) == len(core)
+                       and len({p for _, p in identities}) == len(core)
+                       and all(g in expected for g, _ in identities)
                        and not result.get('blocking_errors'))
               target = Path('unrestricted/cards') / (day + '.json')
               issued = datetime.now(timezone.utc)
@@ -339,6 +343,7 @@ jobs:
           (out/'unrestricted-core.json').write_text(json.dumps(latest, indent=2)+'\n')
           (out/'unrestricted-history.json').write_text(json.dumps([display(r) for r in cards], indent=2)+'\n')
           PY
+          python -m unrestricted.grade_issued
           node --check site/app.js
       - name: Build shared MoneyPuck ledger for dashboard
         run: python -m nhl_true_blender_engine.master_ledger --download

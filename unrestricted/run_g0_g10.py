@@ -20,12 +20,12 @@ except ImportError:  # direct CLI
 
 try:
     from .permanent_gate_evidence import normalize_lane, target_lane
-    from .ledger_handoff import archetype_decision, concession_styles, profile_labels, saved_goalie_zones
+    from .ledger_handoff import credited_styles, verified_finish_index, archetype_decision, concession_styles, profile_labels, saved_goalie_zones
     from .ledger_handoff import connect_goal_events, ledgers_by_id
     from .ledger_handoff import enrich_official_goal_events, enrich_goal_creation_evidence, attach_ledger_events_to_profiles
 except ImportError:
     from permanent_gate_evidence import normalize_lane, target_lane
-    from ledger_handoff import archetype_decision, concession_styles, profile_labels, saved_goalie_zones
+    from ledger_handoff import credited_styles, verified_finish_index, archetype_decision, concession_styles, profile_labels, saved_goalie_zones
     from ledger_handoff import connect_goal_events, ledgers_by_id
     from ledger_handoff import enrich_official_goal_events, enrich_goal_creation_evidence, attach_ledger_events_to_profiles
 
@@ -795,6 +795,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                 or sorted(expected_games) != sorted(actual_games)):
             issue(0, "full scheduled slate coverage not established")
         goal_events, contradictions = valid_goals(ledger, as_of, date)
+        verified_finishes = verified_finish_index(permanent_profiles, as_of)
         if contradictions:
             issue(2, "conflicting credited goal records excluded from evidence", blocking=False, goal_ids=contradictions)
         goal_events = connect_goal_events(goal_events, ledgers_by_id(
@@ -1048,6 +1049,14 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                         saved_scouting.get("skaters", {}).get(pid, {}), as_of,
                     )
                     lookup = archetype_decision(known, target_style_receipts)
+                    if not known:
+                        evidence = credited_styles(own, verified_finishes, pid, as_of)
+                        if evidence:
+                            positive = archetype_decision([row["archetype"] for row in evidence],
+                                                          target_style_receipts)
+                            archetype["credited_finish_receipts"] = evidence
+                            if positive["decision"] == "PASS":
+                                lookup = positive
                     archetype.update(lookup)
                     g2_decision = lookup["decision"]
                     g2_pass = g2_decision == "PASS"
@@ -1589,7 +1598,11 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
     full_slate = bool(expected_games) and set(expected_games) == complete_game_ids
     full_slate = full_slate and not any(x['gate'] in ('G0', 'G1') for x in blocking_errors)
     dna_evidence = None
-    use_five = bool(dna_context and len(expected_games) >= 3)
+    frozen = (ledger.get("slate") or {}).get("frozen_game_ids", [])
+    if frozen:
+        full_slate = False
+    card_size = 2 if len(expected_games) == 2 and not frozen else 3
+    use_five = bool(dna_context and len(expected_games) >= 2)
     if dna_context:
         from unrestricted.goal_scorer_dna import evaluate as evaluate_dna
         report = evaluate_dna(ledger, roster, {
@@ -1621,7 +1634,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
         five = evaluate_five(contenders, roster, trace["G0"]["records"], date, as_of,
                              signature=signature, goal_id=goal_id,
                              normalize_lane=normalize_lane, receipt=receipt, dna_evidence=dna_evidence,
-                             dna_history=dna_context.history[0])
+                             dna_history=dna_context.history[0], card_size=card_size)
         five["decision_method"] = five["method"]
         dna_receipt["matchup_decisions"] = []
         dna_receipt["linked_evidence"] = five["dna_links"]
@@ -1643,7 +1656,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
             comparison_records.append(dict(matchup_game_id=gid, matchup_survivor=survivor,
                                            matchup_candidates=candidates))
         comparison_records.append(dict(selected_frontier=[list(k) for k in approved if selected],
-                                       reason="Advance the unique leading complete trio across the five approaches"))
+                                       reason="Advance the unique leading complete card across the five approaches"))
     # Only annotate output after resolution. Keep all partial routes and G8 roles.
     for player in contenders:
         for route in player["routes"]:
@@ -1653,9 +1666,9 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                          if r.get("matchup_survivor")]
     collective_frontier = [pid for r in comparison_records
                            for pid in r.get("selected_frontier", [])]
-    resolved = core_size_allowed(len(selected)) and not duplicate_players
+    resolved = (len(selected) == card_size if use_five else core_size_allowed(len(selected))) and not duplicate_players
     if five is not None and not selected:
-        issue(9, five.get("withheld") or "Full-card vote tied or no approach returned a complete trio",
+        issue(9, five.get("withheld") or "Full-card vote tied or no approach returned a complete card",
               candidate_count=len(contenders), survivor_count=0)
     elif five is None and len(choices) < MIN_CORE:
         issue(9, "collective evidence currently identifies fewer than three distinct recipients",

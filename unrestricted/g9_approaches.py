@@ -4,6 +4,7 @@ from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 import csv
+from itertools import combinations
 
 RULE_SHA = "61d4a6c5826d736972790dc68435b88582246a35bb31bc0f357cf46af6e71c4e"
 LABELS = ("Defensive exposure and goalie vulnerability", "Scoring location alignment",
@@ -143,13 +144,16 @@ def unique_leader(counts):
     return leaders[0][0]
 
 
-def tally(pool, groups):
-    """Count complete three-game cards. Each family gets at most one vote."""
+def tally(pool, groups, card_size=3):
+    """Each family votes once. A qualifying set supports every complete subset."""
+    if card_size not in (2, 3):
+        raise ValueError("Only two- or three-game cards are supported")
     votes = Counter()
     reports = []
     for label, rules in zip(LABELS, groups):
         cards = Counter()
         support = Counter()
+        sizes = Counter()
         for mask, threshold in rules:
             picks = []
             for game, members in pool.items():
@@ -162,20 +166,22 @@ def tally(pool, groups):
                 if len(hits) == 1:
                     picks.append((game, hits[0]))
                     support[picks[-1]] += 1
-            if len(picks) == 3 and len({pid for _, pid in picks}) == 3:
-                cards[tuple(sorted(picks))] += 1
+            sizes[len(picks)] += 1
+            for card in combinations(sorted(picks), card_size):
+                if len({pid for _, pid in card}) == card_size:
+                    cards[card] += 1
         leaders = cards.most_common(2)
         winner = unique_leader(cards)
         if winner:
             votes[winner] += 1
         reports.append(dict(approach=label, rules=len(rules), complete=sum(cards.values()),
-                            leaders=leaders, vote=winner,
+                            leaders=leaders, vote=winner, qualifying_game_counts=dict(sizes),
                             unique_counts=[[g, p, support[g, p]] for g in pool for p in pool[g]]))
-    return dict(groups=reports, approved=unique_leader(votes),
+    return dict(card_size=card_size, groups=reports, approved=unique_leader(votes),
                 vote_counts=votes.most_common(), decision_policy="unique_full_card_leader")
 
 
-def evaluate(players, roster, targets, day, cutoff, *, dna_evidence=None, dna_history=None, **helpers):
+def evaluate(players, roster, targets, day, cutoff, *, card_size=3, dna_evidence=None, dna_history=None, **helpers):
     groups = families()
     units = defaultdict(set)
     for row in roster:
@@ -204,9 +210,9 @@ def evaluate(players, roster, targets, day, cutoff, *, dna_evidence=None, dna_hi
         # rules. Consult this only for multiple qualifiers in one game.
         strengths = {st for b, st in routes if b & 524288 and supported(b)}
         pool[game][pid] = ({b for b, _ in routes}, {"EV", "PP"} <= strengths)
-    result = tally(pool, groups)
+    result = tally(pool, groups, card_size)
     result.update(rule_sha256=RULE_SHA, implementation_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
-                  evaluated=len(players), method="five_groups_dual_strength_v2",
+                  evaluated=len(players), method="five_groups_dual_strength_v3",
                   dna_links=linked, coverage=coverage, ledger_fills=sorted(used),
                   dual_strength=[[game, pid] for game, members in pool.items()
                                  for pid, (_, both) in members.items() if both])
