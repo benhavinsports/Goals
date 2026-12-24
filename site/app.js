@@ -256,7 +256,7 @@ function renderHeader(){
  setText("hero-date",etDate(date+"T12:00:00Z"));
  setText("hero-phase",s.phase==="NO GAMES SCHEDULED"?s.phase:saved?s.phase+(s.today?" · today":" · archived"):
     s.today?"TODAY · AWAITING CARD":"LATEST SLATE · NO CORE");
- setText("hero-sync",state.latest?.publishedAt?"Published "+etTime(state.latest.publishedAt):
+ setText("hero-sync",(saved?.report||state.latest)?.publishedAt?"Published "+etTime((saved?.report||state.latest).publishedAt):
     "Publication not available");
  const count=countSelected();
  setText("stat-legs",count?String(count):"—");
@@ -270,7 +270,16 @@ function renderHeader(){
       recent?.eligibleSkaterRows):"—");
  const notice=$("slate-notice");
  notice.replaceChildren();
- if(saved?.unrestricted){notice.appendChild(pill(saved.verified?"UNRESTRICTED · VERIFIED":"UNRESTRICTED · SOLVER OUTPUT (NOT PREGAME LOCKED)",saved.verified?"":"warning"));}else if(!s.today&&saved){
+ if(saved?.grade?.legs && saved.verified){
+   const grade=saved.grade;
+   notice.appendChild(pill(grade.result+" · "+grade.hits+"/"+grade.total,grade.result==="WIN"?"":"warning"));
+   for(const leg of grade.legs){
+     const pick=saved.current_legs.find(p=>String(p.playerId)===leg.player_id&&String(p.gameId)===leg.game_id);
+     if(pick)notice.appendChild(el("p","",pick.player+(leg.events.length?" · Scored":" · No goal")));
+   }
+ }
+ if(saved?.unrestricted&&s.phase==="NO GAMES SCHEDULED")notice.appendChild(pill(s.phase,"neutral"));
+ else if(saved?.unrestricted){notice.appendChild(pill(saved.verified?"UNRESTRICTED · VERIFIED":"UNRESTRICTED · SOLVER OUTPUT (NOT PREGAME LOCKED)",saved.verified?"":"warning"));}else if(!s.today&&saved){
    notice.appendChild(pill("ARCHIVED · "+date,"warning"));
    notice.appendChild(el("p","","This is a previously locked slate, not a new pick for today. Select a different date to inspect another card."));
  }else if(saved){
@@ -482,7 +491,7 @@ function detailsData(leg){
 function renderPool(){
  const holder=$("pool-list");if(!holder)return;
  holder.replaceChildren();
- const report=state.latest;
+ const report=isLatest()?state.latest:selectedEntry()?.report;
  if(report?.stage==="NO GAMES SCHEDULED"){holder.appendChild(el("p","empty-state","No matchups scheduled."));return;}
  const candidates=report?.candidatePool||[];
  const groups=new Map();
@@ -543,7 +552,7 @@ function publishedSignature(latest,archived){
  return JSON.stringify({
    publishedAt:latest?.publishedAt,cardId:latest?.card?.cardId,
    stage:latest?.stage,
-   archive:(archived||[]).map(x=>[x.date,x.cardId,x.revision]),
+   archive:(archived||[]).map(x=>[x.date,x.cardId,x.revision,x.grade]),
     perGame:(latest?.gameSurvivorPool||[]).map(g=>[g.gameId,g.status,g.survivor?.playerId]),
     savedOriginalGateEvidenceVerified:latest?.savedOriginalGateEvidenceVerified,
  });
@@ -595,13 +604,23 @@ function unrestrictedFeed(u){
  const entry={date,cardId:u.cardId||"unrestricted-"+date,stage:u.stage||"UNRESTRICTED",current_legs:legs,verified:u.verified===true,unrestricted:true,hasGateEvidence:false,grade:u.grade||null,revision:u.revision};
  return {latest:{date,stage:entry.stage,verified:entry.verified,card:{cardId:entry.cardId,current_legs:legs},publishedAt:u.publishedAt,selectionFunnel:{surveyedEligibleSkaters:u.evaluated_players},unrestricted:true,survivors:u.survivors||[],candidatePool:u.candidate_pool||[],gamesCovered:u.games_covered,gamesScheduled:u.games_scheduled,observedAt:u.as_of,sourceRun:u.source_workflow_run_id},archive:[entry]};
 }
+async function publishedFeed(){
+ const [current,history]=await Promise.all([json("./data/unrestricted-core.json"),
+   json("./data/unrestricted-history.json").catch(()=>[])]);
+ const feed=unrestrictedFeed(current);
+ for(const card of Array.isArray(history)?history:[]){
+   if(card?.verified!==true||card.date===current?.date||!card.core?.length)continue;
+   const prior=unrestrictedFeed(card);
+   if(prior.latest)feed.archive.push({...prior.archive[0],report:prior.latest});
+ }
+ return feed;
+}
 async function boot(){
  $("refresh").addEventListener("click",()=>window.location.reload());
  $("slate-select").addEventListener("change",e=>chooseDate(e.target.value));
  initWorkspaceNavigation();
  for(const id of ["flip-selected-card","flip-from-tray"]){const control=$(id);if(control)control.addEventListener("click",flipSelectedFromNavigation);}
- const u=await json("./data/unrestricted-core.json");
- const feed=unrestrictedFeed(u);
+ const feed=await publishedFeed();
  state.latest=feed.latest;state.archive=feed.archive;
  const days=unique([state.latest?.date,...state.archive.map(x=>x.date)]).sort().reverse();
  const request=new URL(window.location.href).searchParams.get("slate");
@@ -641,7 +660,7 @@ boot().catch(e=>{
 let latestPublishedSignature=null;
 async function pollPublishedResults(){
  if(document.hidden)return;
- const feed=unrestrictedFeed(await json("./data/unrestricted-core.json"));
+ const feed=await publishedFeed();
  const next=feed.latest, archived=feed.archive;
  if(!next)return;
  const fingerprint=publishedSignature(next,archived);

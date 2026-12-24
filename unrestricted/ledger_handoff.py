@@ -796,3 +796,39 @@ def concession_styles(profile, ledger, scouting, goalie_id, lane, as_of):
             result[(game_id, event_id, "", lane_status)] = pending
 
     return [result[key] for key in sorted(result)]
+
+
+def verified_finish_index(permanent, cutoff):
+    """Index exact credited events for the pregame scorer lookup."""
+    index = defaultdict(list)
+    if current(permanent, cutoff):
+        for event in permanent.get("verified_goal_event_ledger") or []:
+            key = event_key(event)
+            if all(key) and current(event, cutoff) and event.get("source"):
+                index[key[:2]].append(event)
+    return index
+
+
+def credited_styles(own, index, pid, cutoff):
+    """Positive evidence only. Never convert an unannotated shot into a style."""
+    receipts = []
+    for goal in own:
+        key = event_key(goal)
+        rows = index.get(key[:2])
+        if (not rows or key[2] != str(pid) or goal.get("credited") is not True
+                or goal.get("emptyNet") or not current(goal, cutoff)
+                or not goal.get("date") or any(event_key(row) != key
+                    or row.get("date") != goal["date"] or row.get("emptyNet")
+                    or row.get("credited") is False for row in rows)):
+            continue
+        tag = label(goal.get("shooterArchetype"))
+        source = goal.get("shooterArchetypeSource")
+        if (not tag and goal.get("opportunityOrigin") == "rebound"
+                and str(goal.get("annotation_source")).startswith("https://www.nhl.com/news/")):
+            tag, source = "rebound_finisher", goal["annotation_source"]
+        if not tag or not source or any(label(row.get("shooterArchetype")) not in ("", tag)
+                                         for row in rows):
+            continue
+        receipts.append(dict(event=key, archetype=tag, source=source, date=goal["date"],
+                             ledger_source=rows[0]["source"]))
+    return receipts
