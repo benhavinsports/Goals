@@ -301,14 +301,18 @@ jobs:
                           }
                           save_card(target, result)
                           saved = True
+              if pregame and (saved or (not target.exists() and not core)):
+                  from unrestricted.prospective import freeze
+                  freeze(result, datetime.now(timezone.utc), os.environ['SOURCE_COMMIT'], os.environ['SOURCE_RUN'])
           with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
               print('saved=' + str(saved).lower(), file=f)
           PY
-          if [ "$(git status --porcelain unrestricted/cards unrestricted/progress)" != "" ]; then
+          if [ "$(git status --porcelain unrestricted/cards unrestricted/progress unrestricted/validation)" != "" ]; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git add unrestricted/cards
             if [ -d unrestricted/card-history ]; then git add unrestricted/card-history; fi
+            if [ -d unrestricted/validation ]; then git add unrestricted/validation; fi
             if [ -d unrestricted/progress ]; then git add unrestricted/progress; fi
             git commit -m 'Preserve native Unrestricted research and issued cards'
             git push origin main
@@ -344,6 +348,7 @@ jobs:
           (out/'unrestricted-history.json').write_text(json.dumps([display(r) for r in cards], indent=2)+'\n')
           PY
           python -m unrestricted.grade_issued
+          python -m unrestricted.prospective
           node --check site/app.js
       - name: Build shared MoneyPuck ledger for dashboard
         run: python -m nhl_true_blender_engine.master_ledger --download
