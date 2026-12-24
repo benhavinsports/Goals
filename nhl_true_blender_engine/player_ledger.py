@@ -6,7 +6,8 @@ rank players, select a Core, or alter any Blender gate.
 from .ledger_moneypuck_events import attach as attach_moneypuck_goals, publish_scouting_archetypes
 from .player_ledger_clips import clip_id, index as clip_index
 from .player_ledger_recaps import collect as collect_recaps, enrich as enrich_recap
-from .player_ledger_snapshot_review import enrich as enrich_snapshot_review, load as load_snapshot_review
+from .player_ledger_snapshot_review import (enrich as enrich_snapshot_review, load as load_snapshot_review,
+                                            enrich_live, load_live)
 from .player_ledger_conflicts import attach as attach_field_reviews, index as index_field_reviews
 import argparse
 import hashlib
@@ -362,10 +363,13 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
                             credited_source=official_row.get("official_source") or official_row.get("source"),
                         )
                         attach_field_reviews(event, conflict_index)
+                        enrich_live(event, official.get("live_snapshot_review", {}),
+                                    credited_source=official_row.get("official_source") or official_row.get("source"))
             # The raw official and joined displays must agree on which exact
             # historical receipts were rejected, even without scouting fields.
             for event in official_rows:
                 enrich_snapshot_review(event, official.get("snapshot_review", {}))
+                enrich_live(event, official.get("live_snapshot_review", {}))
             joined_events = list(event_index.values())
             hand_receipt = hands.get(pid)
             if not hand_receipt and recovery.get("shootsCatches") in ("L", "R"):
@@ -529,6 +533,7 @@ def main():
     official = collect(f'{master["season"]}{int(master["season"]) + 1}')
     if official["coverage"]["season"] == "20262027":
         official["snapshot_review"] = load_snapshot_review()
+        official["live_snapshot_review"] = load_live()
     official["archived_profile_identities"] = read_json(args.identity_receipts, required=False)
     clips = read_json(args.goal_clips, required=False)
     extra_clips = read_json(args.goal_clips_extra, required=False) if args.goal_clips_extra else {}

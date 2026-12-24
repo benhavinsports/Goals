@@ -1,6 +1,7 @@
 """Field-level, independently checked goal evidence for the December 14 snapshot."""
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -10,6 +11,7 @@ FIELDS = {"finishingAction": "ledgerFinishSource", "goalieTarget": "ledgerTarget
           "shooterArchetype": "shooterArchetypeSource", "edgeArea": "edgeAreaSource"}
 ARTIFACT = Path(__file__).resolve().parents[1] / "data" / "ledger-reviewed-snapshot-evidence-2026-12-14.json"
 ACTOR_REJECTIONS = ARTIFACT.with_name("ledger-reviewed-snapshot-evidence-rejected-actor-2026-12-14.json")
+LIVE_ARTIFACT = ARTIFACT.with_name("ledger-reviewed-live-evidence-2026-12-24.json")
 
 
 def key(row):
@@ -108,4 +110,52 @@ def enrich(row, index, *, credited_source=None):
             continue
         row[k] = receipt["value"]
         row[FIELDS[k]] = source
+    return row
+
+
+def _instant(value):
+    result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if result.tzinfo is None:
+        raise ValueError("Reviewed evidence requires a timezone-aware timestamp")
+    return result
+
+
+def load_live(path=LIVE_ARTIFACT, *, as_of=None):
+    """Load separately dated reviewed additions without rewriting the frozen archive."""
+    if not path.is_file():
+        return {}
+    payload = json.loads(path.read_bytes())
+    if payload.get("schema_version") != 1 or payload.get("season") != "20262027":
+        raise ValueError("Invalid live Ledger review season/schema")
+    published = _instant(payload["snapshot_as_of"])
+    cutoff = _instant(as_of) if as_of else datetime.now(timezone.utc)
+    if published > cutoff:
+        return {}
+    index = load(path)
+    for event, row in index.items():
+        if not event[0].startswith("202602") or set(row["fields"]) != {"shooterArchetype"}:
+            raise ValueError(f"Unexpected incremental review scope: {event}")
+        receipt = row["fields"]["shooterArchetype"]
+        if (receipt.get("disposition", "verified") != "verified"
+                or receipt.get("type") not in {"official_clip", "official_recap"}
+                or not _instant(receipt["source_published_at"]) <= _instant(receipt["observed_at"]) <= published):
+            raise ValueError(f"Unverified incremental evidence chronology: {event}")
+        row["review_published_at"] = payload["snapshot_as_of"]
+    return index
+
+
+def enrich_live(row, index, *, credited_source=None):
+    """Preserve original facts, and date only the newly confirmed archetype field."""
+    review = index.get(key(row))
+    if not review:
+        return row
+    if any(flag.get("field") == "shooterArchetype" and flag.get("resolved") is not True
+           for flag in [*(row.get("field_reviews") or []), *(row.get("field_conflicts") or [])]):
+        return row
+    receipt = review["fields"]["shooterArchetype"]
+    was_sourced = bool(row.get("shooterArchetypeSource"))
+    enrich(row, index, credited_source=credited_source)
+    if (not was_sourced and row.get("shooterArchetype") == receipt["value"]
+            and row.get("shooterArchetypeSource") == receipt["source"]):
+        row["shooterArchetypePublishedAt"] = review["review_published_at"]
     return row
