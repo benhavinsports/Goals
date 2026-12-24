@@ -1656,7 +1656,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
             comparison_records.append(dict(matchup_game_id=gid, matchup_survivor=survivor,
                                            matchup_candidates=candidates))
         comparison_records.append(dict(selected_frontier=[list(k) for k in approved if selected],
-                                       reason="Advance the unique leading complete card across the five approaches"))
+                                       reason=five["decision_policy"]))
     # Only annotate output after resolution. Keep all partial routes and G8 roles.
     for player in contenders:
         for route in player["routes"]:
@@ -1668,7 +1668,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                            for pid in r.get("selected_frontier", [])]
     resolved = (len(selected) == card_size if use_five else core_size_allowed(len(selected))) and not duplicate_players
     if five is not None and not selected:
-        issue(9, five.get("withheld") or "Full-card vote tied or no approach returned a complete card",
+        issue(9, five.get("withheld") or "No unique complete card after the five votes and shared rule support",
               candidate_count=len(contenders), survivor_count=0)
     elif five is None and len(choices) < MIN_CORE:
         issue(9, "collective evidence currently identifies fewer than three distinct recipients",

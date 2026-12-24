@@ -87,3 +87,33 @@ class IntegrityTests(unittest.TestCase):
         self.assertFalse(read(opportunityOrigin="rush"))
         self.assertFalse(read(moneyPuckGoalEvidence=dict(provider, rebound=False)))
         self.assertFalse(read(field_reviews=[dict(field="opportunityOrigin", resolved=False)]))
+
+    def test_official_recap_without_second_ledger_copy(self):
+        stamp = "2026-12-20T14:00:00Z"
+        source = "https://www.nhl.com/news/game-recap"
+        goal = dict(type="goal", credited=True, emptyNet=False, shooterId=11, goalieId=3,
+                    gameId=123, eventId=41, date="2026-12-18", published_at=stamp,
+                    annotation_source=source, source=source, opportunityOrigin="rebound",
+                    official_source="https://api-web.nhle.com/v1/gamecenter/123/play-by-play")
+        self.assertEqual(credited_styles([goal], {}, "11", stamp)[0]["archetype"], "rebound_finisher")
+        for edits in (dict(goalieId=None), dict(official_source="other"), dict(emptyNet=True),
+                      dict(published_at="2026-12-21T14:00:00Z"), dict(credited=False)):
+            self.assertFalse(credited_styles([dict(goal, **edits)], {}, "11", stamp))
+        conflict = {("123","41"): [dict(goal, goalieId=5)]}
+        self.assertFalse(credited_styles([goal], conflict, "11", stamp))
+
+    def test_shared_support_exact_fraction_and_preserved_decision(self):
+        from unrestricted.g9_approaches import shared_support
+        reports = [dict(qualifier_masks=[["1","a","0x3"],["1","b","0x1"],
+                                          ["2","c","0x3"],["3","d","0x3"]])]
+        weights, scale = shared_support(reports, 3)
+        self.assertEqual(sorted(2*n for n in weights.values()), [scale, 3*scale])
+        pool = {"1":{"a":({1},False),"b":({2},False)},
+                "2":{"c":({3},False)}, "3":{"d":({3},False)}}
+        rules = [[(1,1)]*3, [(2,1)], [], [], []]
+        result = tally(pool, rules)
+        self.assertEqual(result["approved"][0], ("1","a"))
+        self.assertEqual(result["decision_policy"], "unique_shared_rule_support")
+        self.assertEqual(tally(pool, rules[::-1])["approved"],result["approved"])
+        rules[2] = [(2,1)]
+        self.assertEqual(tally(pool, rules)["approved"][0], ("1","b"))

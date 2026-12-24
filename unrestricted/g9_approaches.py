@@ -4,7 +4,8 @@ from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
 import csv
-from itertools import combinations
+from itertools import combinations, product
+from math import lcm
 
 RULE_SHA = "61d4a6c5826d736972790dc68435b88582246a35bb31bc0f357cf46af6e71c4e"
 LABELS = ("Defensive exposure and goalie vulnerability", "Scoring location alignment",
@@ -158,6 +159,53 @@ def complete_support(matches, card_size):
     return cards
 
 
+def shared_support(reports, card_size):
+    """Split a rule's support equally among its qualifiers in each game.
+
+    Player memberships are rule bitsets. Count intersections at each multiplicity
+    using an exact common denominator, with no rounding or player ordering.
+    """
+    totals = Counter()
+    scale = 1
+    for report in reports:
+        counts = defaultdict(Counter)
+        memberships = {}
+        for game, pid, encoded in report["qualifier_masks"]:
+            bits = int(encoded, 16)
+            memberships[game, pid] = bits
+            while bits:
+                bit = bits & -bits
+                counts[game][bit] += 1
+                bits -= bit
+        buckets = defaultdict(Counter)
+        for game, rules in counts.items():
+            for bit, count in rules.items():
+                buckets[game][count] |= bit
+        denom = lcm(*(n for group in buckets.values() for n in group)) ** card_size
+        common = lcm(scale, denom)
+        if common != scale:
+            for key in totals:
+                totals[key] *= common // scale
+            scale = common
+        terms = {key: [(n, bits & subset) for n, subset in buckets[key[0]].items()
+                       if bits & subset] for key, bits in memberships.items()}
+        for card in combinations(sorted(terms), card_size):
+            if len({g for g, _ in card}) != card_size or len({p for _, p in card}) != card_size:
+                continue
+            if card_size == 3:
+                a, b, c = card
+                if not memberships[a] & memberships[b] & memberships[c]:
+                    continue
+            for factors in product(*(terms[k] for k in card)):
+                divisor, overlap = factors[0]
+                for n, bits in factors[1:]:
+                    divisor *= n
+                    overlap &= bits
+                if overlap:
+                    totals[card] += overlap.bit_count() * (scale // divisor)
+    return totals, scale
+
+
 def tally(pool, groups, card_size=3):
     """Each family votes once. A qualifying set supports every complete subset."""
     if card_size not in (2, 3):
@@ -206,8 +254,15 @@ def tally(pool, groups, card_size=3):
                             rules=len(rules), complete=sum(cards.values()),
                             leaders=leaders, vote=winner, qualifying_game_counts=dict(sizes),
                             unique_counts=[[g, p, support[g, p]] for g in pool for p in pool[g]]))
-    return dict(card_size=card_size, groups=reports, approved=unique_leader(votes),
-                vote_counts=votes.most_common(), decision_policy="unique_full_card_leader")
+    approved = unique_leader(votes)
+    comparison = {}
+    if not approved:
+        totals, scale = shared_support(reports, card_size)
+        comparison = dict(denominator=scale, leaders=totals.most_common(2),
+                          supported_cards=len(totals), selection=unique_leader(totals))
+        approved = comparison["selection"]
+    return dict(card_size=card_size, groups=reports, approved=approved, shared_support=comparison,
+                vote_counts=votes.most_common(), decision_policy=("unique_shared_rule_support" if comparison else "unique_full_card_leader"))
 
 
 def evaluate(players, roster, targets, day, cutoff, *, card_size=3, dna_evidence=None, dna_history=None, **helpers):
@@ -241,7 +296,7 @@ def evaluate(players, roster, targets, day, cutoff, *, card_size=3, dna_evidence
         pool[game][pid] = ({b for b, _ in routes}, {"EV", "PP"} <= strengths)
     result = tally(pool, groups, card_size)
     result.update(rule_sha256=RULE_SHA, implementation_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
-                  evaluated=len(players), method="five_groups_dual_strength_v4",
+                  evaluated=len(players), method="five_groups_dual_strength_v5",
                   dna_links=linked, coverage=coverage, ledger_fills=sorted(used),
                   dual_strength=[[game, pid] for game, members in pool.items()
                                  for pid, (_, both) in members.items() if both])
