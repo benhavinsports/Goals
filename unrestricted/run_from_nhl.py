@@ -965,6 +965,22 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
     return result
 
 
+def off_day(capture, day, version):
+    """Only an empty official schedule before any filtering counts as an off day."""
+    if (capture.get("date") != day or capture.get("official_schedule") != []
+            or capture.get("scheduled_game_ids") != []):
+        return None
+    source = {"date": day, "scheduled_game_ids": [], "observed_at": capture["observed_at"],
+              "source": f"{NHL}/score/{day}"}
+    digest = sha256(json.dumps(source, sort_keys=True).encode()).hexdigest()
+    return dict(date=day, slate_date=day, as_of=capture["observed_at"],
+                engine="unrestricted-g0-g10", stage="NO GAMES SCHEDULED",
+                selection_status="no_games_scheduled", certified=False, pregame=False,
+                execution_version_receipt=version, official_input_capture=source,
+                run_id=f"{day}.off-day.{digest[:24]}", input_sha256=digest,
+                core=[], evaluated=[], games=[], gate_trace={})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("slate_date")
@@ -986,7 +1002,7 @@ def main():
             (args.output and args.goal_scorer_dna_output.resolve() == args.output.resolve())):
         parser.error("DNA needs a fresh output path separate from the native result")
     assert_live_date(args.slate_date)
-    verify_runner(Path(__file__).with_name("run_g0_g10.py"))
+    version = verify_runner(Path(__file__).with_name("run_g0_g10.py"))
     capture = collect(args.slate_date, args.lookback, recaps=True)
     if args.game_id:
         selected = [g for g in capture["official_schedule"] if str(g["game_id"]) == str(args.game_id)]

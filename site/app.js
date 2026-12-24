@@ -254,13 +254,13 @@ function renderHeader(){
  const s=currentStatus(),saved=selectedEntry();
  const date=s.date||etToday();
  setText("hero-date",etDate(date+"T12:00:00Z"));
- setText("hero-phase",saved?s.phase+(s.today?" · today":" · archived"):
+ setText("hero-phase",s.phase==="NO GAMES SCHEDULED"?s.phase:saved?s.phase+(s.today?" · today":" · archived"):
     s.today?"TODAY · AWAITING CARD":"LATEST SLATE · NO CORE");
  setText("hero-sync",state.latest?.publishedAt?"Published "+etTime(state.latest.publishedAt):
     "Publication not available");
  const count=countSelected();
  setText("stat-legs",count?String(count):"—");
- setText("stat-phase",saved?s.phase:"AWAITING");
+ setText("stat-phase",s.phase==="NO GAMES SCHEDULED"?"OFF DAY":saved?s.phase:"AWAITING");
  const valid=state.gateData?.legs?.every(x=>x.masterPassed===x.totalMaster
      &&x.overlayPassed===x.totalOverlay);
  setText("stat-gates",valid?"20 / 20":saved&&state.gateData?"REVIEW":"—");
@@ -283,6 +283,7 @@ function renderHeader(){
  }else{
    if(s.today && state.latest?.oldCoreRetractedByRuleCorrection===true)
      notice.appendChild(pill("RETRACTED · NEW CORE AWAITED","danger"));
+   else if(s.phase==="NO GAMES SCHEDULED")notice.appendChild(pill(s.phase,"neutral"));
    else notice.appendChild(pill("AWAITING VERIFIED CORE","warning"));
  }
 }
@@ -467,6 +468,7 @@ function renderCards(){
  const saved=selectedEntry();
  if(!saved?.current_legs?.length){
    holder.appendChild(el("div","empty-state",
+     currentStatus().phase==="NO GAMES SCHEDULED"?"No NHL games scheduled for this date.":
      "No source-verified Core is available for this slate. The engine must publish the authoritative card first."));
    return;
  }
@@ -481,6 +483,7 @@ function renderPool(){
  const holder=$("pool-list");if(!holder)return;
  holder.replaceChildren();
  const report=state.latest;
+ if(report?.stage==="NO GAMES SCHEDULED"){holder.appendChild(el("p","empty-state","No matchups scheduled."));return;}
  const candidates=report?.candidatePool||[];
  const groups=new Map();
  for(const r of candidates){
