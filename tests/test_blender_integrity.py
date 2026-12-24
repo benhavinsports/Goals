@@ -51,3 +51,39 @@ class IntegrityTests(unittest.TestCase):
         self.assertIsNone(grade(dict(card, verified=False), fetch))
         with self.assertRaises(ValueError):
             grade(card, lambda u: dict(fetch(u), gameState="LIVE"))
+
+    def test_contested_cards_recoverable_from_same_rule_receipts(self):
+        from unrestricted.g9_approaches import complete_support
+        pool = {"a": {"one": ({3}, False), "other": ({1}, True)},
+                "b": {"two": ({3}, True), "another": ({2}, True)},
+                "c": {"three": ({3}, False)}}
+        report = tally(pool, [[(1, 1), (2, 1)]] * 5)["groups"][0]
+        matches = {(g, p): int(bits, 16) for g, p, bits in report["qualifier_masks"]}
+        cards = complete_support(matches, 3)
+        self.assertEqual(cards[(("a","one"), ("b","two"), ("c","three"))], 2)
+        self.assertEqual(cards[(("a","other"), ("b","another"), ("c","three"))], 0)
+        self.assertEqual(sum(cards.values()), report["full_support"])
+        self.assertEqual(report["resolved_support"], 1)
+
+    def test_no_isolated_card_uses_full_qualifier_support(self):
+        pool = {"a": {"one": ({3}, True), "x": ({1}, True), "y": ({2}, True)},
+                "b": {"two": ({3}, True)}, "c": {"three": ({3}, True)}}
+        result = tally(pool, [[(1, 1), (2, 1)]] * 5)
+        self.assertEqual(result["groups"][0]["resolved_support"], 0)
+        self.assertEqual(result["approved"], (("a","one"), ("b","two"), ("c","three")))
+
+    def test_provider_rebound_requires_exact_credit(self):
+        stamp = "2026-12-21T16:00:00Z"
+        goal = dict(date="2026-12-19", gameId=101, eventId=1, shooterId=12, goalieId=13,
+                    credited=True, source="ledger", published_at=stamp)
+        provider = dict(source="https://moneypuck.com/data.htm", providerShotId="44", rebound=True)
+        def read(**changes):
+            row = dict(goal, moneyPuckGoalEvidence=provider)
+            row.update(changes)
+            data = dict(as_of=stamp, verified_goal_event_ledger=[row])
+            return credited_styles([goal], verified_finish_index(data, stamp), "12", stamp)
+        self.assertEqual(read()[0]["archetype"], "rebound_finisher")
+        self.assertFalse(read(shooterId=99))
+        self.assertFalse(read(opportunityOrigin="rush"))
+        self.assertFalse(read(moneyPuckGoalEvidence=dict(provider, rebound=False)))
+        self.assertFalse(read(field_reviews=[dict(field="opportunityOrigin", resolved=False)]))

@@ -826,6 +826,18 @@ def credited_styles(own, index, pid, cutoff):
         if (not tag and goal.get("opportunityOrigin") == "rebound"
                 and str(goal.get("annotation_source")).startswith("https://www.nhl.com/news/")):
             tag, source = "rebound_finisher", goal["annotation_source"]
+        if not tag and not goal.get("opportunityOrigin"):
+            # This is a provider flag on the exact credited goal, never a shot count.
+            evidence = [row.get("moneyPuckGoalEvidence") or {} for row in rows]
+            if (any(e.get("rebound") is True and e.get("providerShotId")
+                    and e.get("source") == "https://moneypuck.com/data.htm" for e in evidence)
+                    and not any(e.get("rebound") is False for e in evidence)
+                    and all(row.get("opportunityOrigin") in (None, "", "rebound") for row in rows)):
+                tag, source = "rebound_finisher", "https://moneypuck.com/data.htm"
+        if any(review.get("field") in ("shooterArchetype", "opportunityOrigin")
+               and not review.get("resolved") for row in [goal, *rows]
+               for review in (row.get("field_conflicts") or []) + (row.get("field_reviews") or [])):
+            continue
         if not tag or not source or any(label(row.get("shooterArchetype")) not in ("", tag)
                                          for row in rows):
             continue
