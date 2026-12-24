@@ -144,6 +144,20 @@ def unique_leader(counts):
     return leaders[0][0]
 
 
+def complete_support(matches, card_size):
+    """Intersect rule memberships. A card must qualify under one and the same rule."""
+    cards = Counter()
+    for card in combinations(sorted(matches), card_size):
+        if len({g for g, _ in card}) != card_size or len({p for _, p in card}) != card_size:
+            continue
+        bits = matches[card[0]]
+        for key in card[1:]:
+            bits &= matches[key]
+        if bits:
+            cards[card] = bits.bit_count()
+    return cards
+
+
 def tally(pool, groups, card_size=3):
     """Each family votes once. A qualifying set supports every complete subset."""
     if card_size not in (2, 3):
@@ -154,13 +168,15 @@ def tally(pool, groups, card_size=3):
         cards = Counter()
         support = Counter()
         sizes = Counter()
-        for mask, threshold in rules:
+        matches = Counter()
+        for index, (mask, threshold) in enumerate(rules):
             picks = []
             for game, members in pool.items():
                 hits = []
                 for pid, (masks, dual) in members.items():
                     if any((mask & bits).bit_count() >= threshold for bits in masks):
                         hits.append(pid)
+                        matches[game, pid] |= 1 << index
                 if len(hits) > 1:
                     hits = [pid for pid in hits if members[pid][1]]
                 if len(hits) == 1:
@@ -170,11 +186,24 @@ def tally(pool, groups, card_size=3):
             for card in combinations(sorted(picks), card_size):
                 if len({pid for _, pid in card}) == card_size:
                     cards[card] += 1
+        # Preserve all contestants, even when several have dual-strength support.
+        # Keep decisive family evidence first. Only a family without a resolved
+        # card can use its full set of supported combinations as a fallback.
+        complete = complete_support(matches, card_size)
+        resolved_count = sum(cards.values())
+        if not cards:
+            cards = complete
         leaders = cards.most_common(2)
         winner = unique_leader(cards)
         if winner:
             votes[winner] += 1
-        reports.append(dict(approach=label, rules=len(rules), complete=sum(cards.values()),
+        reports.append(dict(approach=label,
+                            resolved_support=resolved_count,
+                            full_support=sum(complete.values()),
+                            distinct_supported_cards=len(complete),
+                            # Bit i corresponds to rule i in the frozen family.
+                            qualifier_masks=[[g, p, hex(bits)] for (g, p), bits in sorted(matches.items())],
+                            rules=len(rules), complete=sum(cards.values()),
                             leaders=leaders, vote=winner, qualifying_game_counts=dict(sizes),
                             unique_counts=[[g, p, support[g, p]] for g in pool for p in pool[g]]))
     return dict(card_size=card_size, groups=reports, approved=unique_leader(votes),
@@ -212,7 +241,7 @@ def evaluate(players, roster, targets, day, cutoff, *, card_size=3, dna_evidence
         pool[game][pid] = ({b for b, _ in routes}, {"EV", "PP"} <= strengths)
     result = tally(pool, groups, card_size)
     result.update(rule_sha256=RULE_SHA, implementation_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
-                  evaluated=len(players), method="five_groups_dual_strength_v3",
+                  evaluated=len(players), method="five_groups_dual_strength_v4",
                   dna_links=linked, coverage=coverage, ledger_fills=sorted(used),
                   dual_strength=[[game, pid] for game, members in pool.items()
                                  for pid, (_, both) in members.items() if both])
