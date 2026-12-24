@@ -811,12 +811,44 @@ def verified_finish_index(permanent, cutoff):
     return index
 
 
+def documented_finish(goal, rows, cutoff):
+    """Use the scorer's own finish and an independently credited NHL play."""
+    source = goal.get("annotation_source")
+    game, event, player, goalie = event_key(goal)
+    if (not all(k.isdigit() and int(k) > 0 for k in (game, event, player, goalie))
+            or goal.get("type") != "goal" or goal.get("emptyNet") is not False
+            or goal.get("official_source") != f"https://api-web.nhle.com/v1/gamecenter/{game}/play-by-play"
+            or not str(source).startswith("https://www.nhl.com/news/")
+            or goal.get("source") != source or goal.get("edgeAreaSource") != source
+            or goal.get("opportunityOrigin") == "rebound" or goal.get("shooterArchetype")):
+        return None
+    for row in [goal, *(rows or [])]:
+        if any(r.get("field") in ("edgeArea", "finishingAction") and not r.get("resolved")
+               for r in (row.get("field_reviews") or []) + (row.get("field_conflicts") or [])):
+            return None
+        if any(row.get(k) and row[k] != goal[k] for k in ("edgeArea", "finishingAction")
+               if goal.get(k)):
+            return None
+    if (goal.get("edgeArea") == "crease" and goal.get("finishingAction") == "deflection"
+            and goal.get("officialShotType") in ("deflected", "tip-in")):
+        return "net_front_redirector"
+    if (goal.get("edgeArea") in ("low_slot", "high_slot")
+            and goal.get("finishingAction") == "one_timer"
+            and goal.get("assistEvidenceStatus") == "SUPPORTED"
+            and goal.get("assistEvidenceSource") == goal["official_source"]
+            and current({"published_at": goal.get("assistEvidencePublishedAt")}, cutoff)
+            and goal.get("assist1PlayerId") and str(goal["assist1PlayerId"]) != player):
+        return "interior_receiver"
+    return None
+
+
 def credited_styles(own, index, pid, cutoff):
     """Positive evidence only. Never convert an unannotated shot into a style."""
     receipts = []
     for goal in own:
         key = event_key(goal)
         rows = index.get(key[:2])
+        documented = documented_finish(goal, rows, cutoff)
         # valid_goals has already rejected future and contradictory PBP rows.
         # A dated official NHL goal and its own recap are independent receipts.
         if (not rows and all(k.isdigit() and int(k) > 0 for k in key)
@@ -826,7 +858,7 @@ def credited_styles(own, index, pid, cutoff):
                     f"https://api-web.nhle.com/v1/gamecenter/{key[0]}/play-by-play"
                 and goal.get("source") == goal.get("annotation_source")
                 and str(goal.get("annotation_source")).startswith("https://www.nhl.com/news/")
-                and goal.get("opportunityOrigin") == "rebound"
+                and (goal.get("opportunityOrigin") == "rebound" or documented)
                 and not goal.get("shooterArchetype")):
             rows = [dict(goal, source=goal["official_source"])]
         if (not rows or key[2] != str(pid) or goal.get("credited") is not True
@@ -840,6 +872,8 @@ def credited_styles(own, index, pid, cutoff):
         if (not tag and goal.get("opportunityOrigin") == "rebound"
                 and str(goal.get("annotation_source")).startswith("https://www.nhl.com/news/")):
             tag, source = "rebound_finisher", goal["annotation_source"]
+        if not tag and documented:
+            tag, source = documented, goal["annotation_source"]
         if not tag and not goal.get("opportunityOrigin"):
             # This is a provider flag on the exact credited goal, never a shot count.
             evidence = [row.get("moneyPuckGoalEvidence") or {} for row in rows]
