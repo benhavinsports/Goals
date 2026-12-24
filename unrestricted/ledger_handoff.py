@@ -420,12 +420,17 @@ def target_archetypes(conceded, lane):
     return out
 
 
+def style_available(row, cutoff):
+    stamp = row.get("shooterArchetypePublishedAt")
+    return not stamp or current({"published_at": stamp}, cutoff)
+
+
 def profile_labels(permanent, scouting, as_of):
     saved = set()
     if current(permanent, as_of):
         saved.update(label(v) for v in permanent.get("documented_archetype_labels", []))
     saved.update(label(e["shooterArchetype"]) for e in scouting.get("goals", [])
-                 if current(e, as_of) and e.get("shooterArchetypeSource")
+                 if current(e, as_of) and style_available(e, as_of) and e.get("shooterArchetypeSource")
                  and e.get("shooterArchetype"))
     return sorted(saved - {""})
 
@@ -736,12 +741,13 @@ def concession_styles(profile, ledger, scouting, goalie_id, lane, as_of):
         )
         key = (game_id, event_id, sid, str(goalie_id))
         annotation = annotation_index.get(key)
-        event_style = label(row.get("shooterArchetype") or
+        style_row = row if style_available(row, as_of) else {}
+        if annotation and not style_available(annotation, as_of):
+            annotation = None
+        event_style = label(style_row.get("shooterArchetype") or
                             (annotation or {}).get("shooterArchetype"))
-        event_style_source = (
-            row.get("shooterArchetypeSource") or
-            (annotation or {}).get("source")
-        )
+        event_style_source = (style_row.get("shooterArchetypeSource") or
+                              (annotation or {}).get("source"))
         tags = [event_style] if event_style else known
 
         profile_name = scorer.get("name") or saved_scorer.get("name") or row.get("shooter_name")
@@ -866,6 +872,8 @@ def credited_styles(own, index, pid, cutoff):
                 or not goal.get("date") or any(event_key(row) != key
                     or row.get("date") != goal["date"] or row.get("emptyNet")
                     or row.get("credited") is False for row in rows)):
+            continue
+        if not style_available(goal, cutoff):
             continue
         tag = label(goal.get("shooterArchetype"))
         source = goal.get("shooterArchetypeSource")

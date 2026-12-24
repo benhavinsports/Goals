@@ -70,3 +70,13 @@ class ProspectiveTests(unittest.TestCase):
                         dict(assistEvidencePublishedAt='2026-12-22T12:00:00Z'),
                         dict(field_reviews=[dict(field='edgeArea')])):
             self.assertFalse(read(**changes))
+
+    def test_later_review_cannot_enter_frozen_event(self):
+        from unrestricted.ledger_handoff import profile_labels
+        goal = dict(type='goal', credited=True, emptyNet=False, shooterId=11, goalieId=3,
+                    gameId=123, eventId=41, date='2026-12-18', published_at='2026-12-19T12:00:00Z',
+                    source='official', shooterArchetype='interior_receiver', shooterArchetypeSource='recap',
+                    shooterArchetypePublishedAt='2026-12-24T10:00:00Z')
+        for cutoff, count in [('2026-12-20T17:00:00Z',0), ('2026-12-24T12:00:00Z',1)]:
+            self.assertEqual(len(profile_labels({}, {'goals':[goal]}, cutoff)), count)
+            self.assertEqual(len(credited_styles([goal], {('123','41'):[goal]}, '11', cutoff)), count)
