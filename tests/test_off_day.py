@@ -8,7 +8,7 @@ from unittest import TestCase
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
-from unrestricted.run_from_nhl import off_day
+from unrestricted.run_from_nhl import main, off_day
 
 WORKFLOWS = Path(__file__).resolve().parents[1] / '.github/workflows'
 
@@ -38,6 +38,11 @@ class OffDayTests(TestCase):
                 SOURCE_COMMIT='test', SOURCE_RUN='1', SOURCE_TRIGGER='schedule'):
             try:
                 os.chdir(temp)
+                with patch("unrestricted.run_from_nhl.collect", return_value=self.capture), \
+                        patch("unrestricted.run_from_nhl.verify_runner", return_value={}), \
+                        patch("sys.argv", ["runner", self.day, "--apply-goal-scorer-dna", "--output", "run.json"]):
+                    main()
+                self.assertEqual(json.loads(Path("run.json").read_text()), result)
                 for folder in ('isolated-results', 'native-result'):
                     Path(folder).mkdir()
                     Path(folder, 'test.json').write_text(json.dumps(result))
