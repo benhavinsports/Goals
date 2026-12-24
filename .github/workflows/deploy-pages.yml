@@ -185,9 +185,11 @@ jobs:
               core = result.get('core', [])
               trace = result['gate_trace']
               expected = set(map(str, result['official_input_capture']['scheduled_game_ids']))
+              if not expected and result.get('selection_status') == 'no_games_scheduled' and not result.get('core'):
+                  trace = {f'G{i}': {'records': []} for i in (0, 1, 8, 9)}
               g0 = {str(x['game_id']) for x in trace['G0']['records'] if x.get('attacking_side')}
               g1 = {str(x['game_id']) for x in trace['G1']['records'] if x.get('complete')}
-              front = trace['G9']['records'][0].get('selected', [])
+              front = trace['G9']['records'][0].get('selected', []) if trace['G9']['records'] else []
               identities = [[str(x['game_id']), str(x['player_id'])] for x in core]
               valid = (day == datetime.now(ZoneInfo('America/New_York')).date().isoformat()
                        and result.get('engine') == 'unrestricted-g0-g10'
@@ -206,7 +208,7 @@ jobs:
                                  for g in result['games']))
               valid = bool(valid and pregame and result.get('certified') is True)
               g9_records = trace.get('G9', {}).get('records', [])
-              supported = {tuple(map(str, key)) for key in g9_records[0].get('supported', [])}
+              supported = {tuple(map(str, key)) for key in g9_records[0].get('supported', [])} if g9_records else set()
               selected = {tuple(key) for key in identities}
               defeated = {tuple(map(str, row['challenger'])) for row in g9_records
                           if row.get('better_supported') and row.get('challenger')}

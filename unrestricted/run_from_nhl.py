@@ -965,6 +965,22 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
     return result
 
 
+def off_day(capture, day, version):
+    """Only an empty official schedule before any filtering counts as an off day."""
+    if (capture.get("date") != day or capture.get("official_schedule") != []
+            or capture.get("scheduled_game_ids") != []):
+        return None
+    source = {"date": day, "scheduled_game_ids": [], "observed_at": capture["observed_at"],
+              "source": f"{NHL}/score/{day}"}
+    digest = sha256(json.dumps(source, sort_keys=True).encode()).hexdigest()
+    return dict(date=day, slate_date=day, as_of=capture["observed_at"],
+                engine="unrestricted-g0-g10", stage="NO GAMES SCHEDULED",
+                selection_status="no_games_scheduled", certified=False, pregame=False,
+                execution_version_receipt=version, official_input_capture=source,
+                run_id=f"{day}.off-day.{digest[:24]}", input_sha256=digest,
+                core=[], evaluated=[], games=[], gate_trace={})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("slate_date")
@@ -986,7 +1002,7 @@ def main():
             (args.output and args.goal_scorer_dna_output.resolve() == args.output.resolve())):
         parser.error("DNA needs a fresh output path separate from the native result")
     assert_live_date(args.slate_date)
-    verify_runner(Path(__file__).with_name("run_g0_g10.py"))
+    version = verify_runner(Path(__file__).with_name("run_g0_g10.py"))
     capture = collect(args.slate_date, args.lookback, recaps=True)
     if args.game_id:
         selected = [g for g in capture["official_schedule"] if str(g["game_id"]) == str(args.game_id)]
@@ -994,22 +1010,24 @@ def main():
             raise ValueError(f"requested game ID {args.game_id} is not uniquely present on the official {args.slate_date} schedule")
         capture["official_schedule"] = selected
         capture["scheduled_game_ids"] = [str(selected[0]["game_id"])]
-    evidence = json.loads(args.evidence.read_text(encoding="utf-8")) if args.evidence else {}
-    if args.mode == "projected" and args.source_snapshot:
-        snapshot=json.loads(args.source_snapshot.read_text(encoding="utf-8"))
-        evidence=evidence_from_source_snapshot(snapshot,capture,args.mode)
-        capture["projected_lineup_errors"]=evidence.get("source_snapshot_issues",[])
-        capture["projected_lineup_source"]="ORIGINAL_FROZEN_OFFICIAL_SOURCE_SNAPSHOT"
-        capture["observed_at"]=utc_now()
-    elif args.mode == "projected" and not args.evidence:
-        games, roster, issues = projected_games(capture, whole_slate=False)
-        observed = utc_now()
-        capture, games, roster = restrict_to_future_games(capture, games, roster, observed)
-        capture["projected_lineup_errors"] = issues
-        evidence = {"date":args.slate_date,"mode":args.mode,"games":games,"roster":roster,"whole_slate":False}
-    result = execute(capture, evidence, args.mode, args.input_snapshot_dir,
-                     goal_scorer_dna_output=args.goal_scorer_dna_output,
-                     apply_goal_scorer_dna=args.apply_goal_scorer_dna)
+    result = off_day(capture, args.slate_date, version)
+    if result is None:
+        evidence = json.loads(args.evidence.read_text(encoding="utf-8")) if args.evidence else {}
+        if args.mode == "projected" and args.source_snapshot:
+            snapshot=json.loads(args.source_snapshot.read_text(encoding="utf-8"))
+            evidence=evidence_from_source_snapshot(snapshot,capture,args.mode)
+            capture["projected_lineup_errors"]=evidence.get("source_snapshot_issues",[])
+            capture["projected_lineup_source"]="ORIGINAL_FROZEN_OFFICIAL_SOURCE_SNAPSHOT"
+            capture["observed_at"]=utc_now()
+        elif args.mode == "projected" and not args.evidence:
+            games, roster, issues = projected_games(capture, whole_slate=False)
+            observed = utc_now()
+            capture, games, roster = restrict_to_future_games(capture, games, roster, observed)
+            capture["projected_lineup_errors"] = issues
+            evidence = {"date":args.slate_date,"mode":args.mode,"games":games,"roster":roster,"whole_slate":False}
+        result = execute(capture, evidence, args.mode, args.input_snapshot_dir,
+                         goal_scorer_dna_output=args.goal_scorer_dna_output,
+                         apply_goal_scorer_dna=args.apply_goal_scorer_dna)
     encoded = json.dumps(result, indent=2) + "\n"
     if args.output:
         with args.output.open("x", encoding="utf-8") as f:

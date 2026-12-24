@@ -105,6 +105,8 @@ jobs:
               result = json.loads(files[0].read_text())
               expected = set(map(str, result["official_input_capture"]["scheduled_game_ids"]))
               trace = result["gate_trace"]
+              if not expected and result.get('selection_status') == 'no_games_scheduled' and not result.get('core'):
+                  trace = {f'G{i}': {'records': []} for i in (0, 1, 8, 9)}
               g0 = {str(row["game_id"]) for row in trace["G0"]["records"] if row.get("attacking_side")}
               g1 = {str(row["game_id"]) for row in trace["G1"]["records"] if row.get("complete")}
               full = bool(expected) and expected == g0 == g1
