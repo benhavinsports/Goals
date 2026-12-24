@@ -492,7 +492,7 @@ def published_card_archetype_evidence(card, kind, season, as_of):
             archetype = label(value)
             if not archetype or not source:
                 return
-            published_at = (receipt.get("published_at") or receipt.get("observed_at")
+            published_at = (receipt.get("shooterArchetypePublishedAt") or receipt.get("published_at") or receipt.get("observed_at")
                             or event.get("published_at") or event.get("observed_at")
                             or (as_of.isoformat() if hasattr(as_of, "isoformat") else str(as_of)))
             row = {
@@ -506,7 +506,9 @@ def published_card_archetype_evidence(card, kind, season, as_of):
             evidence[(key[0], key[1], archetype, source)] = row
 
         direct = label(event.get("shooterArchetype"))
-        if direct and event.get("shooterArchetypeSource"):
+        field_publication = event.get("shooterArchetypePublishedAt")
+        if (direct and event.get("shooterArchetypeSource")
+                and (not field_publication or current({"published_at": field_publication}, as_of))):
             add(direct, event.get("shooterArchetypeSource"), event, "joined_goal_event")
 
         matched_annotations = [
