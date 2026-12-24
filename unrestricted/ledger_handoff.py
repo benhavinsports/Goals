@@ -815,6 +815,18 @@ def credited_styles(own, index, pid, cutoff):
     for goal in own:
         key = event_key(goal)
         rows = index.get(key[:2])
+        # valid_goals has already rejected future and contradictory PBP rows.
+        # A dated official NHL goal and its own recap are independent receipts.
+        if (not rows and all(k.isdigit() and int(k) > 0 for k in key)
+                and goal.get("type") == "goal"
+                and goal.get("emptyNet") is False
+                and goal.get("official_source") ==
+                    f"https://api-web.nhle.com/v1/gamecenter/{key[0]}/play-by-play"
+                and goal.get("source") == goal.get("annotation_source")
+                and str(goal.get("annotation_source")).startswith("https://www.nhl.com/news/")
+                and goal.get("opportunityOrigin") == "rebound"
+                and not goal.get("shooterArchetype")):
+            rows = [dict(goal, source=goal["official_source"])]
         if (not rows or key[2] != str(pid) or goal.get("credited") is not True
                 or goal.get("emptyNet") or not current(goal, cutoff)
                 or not goal.get("date") or any(event_key(row) != key
