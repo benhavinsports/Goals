@@ -144,6 +144,22 @@ def load_live(path=LIVE_ARTIFACT, *, as_of=None):
     return index
 
 
+
+def load_live_all(directory=LIVE_ARTIFACT.parent, *, as_of=None):
+    """Combine immutable, dated supplemental reviews without retimestamping them."""
+    out = {}
+    goals = set()
+    for path in sorted(directory.glob("ledger-reviewed-live-evidence-*.json")):
+        if not re.fullmatch(r"ledger-reviewed-live-evidence-\d{4}-\d{2}-\d{2}\.json", path.name):
+            continue
+        for event, row in load_live(path, as_of=as_of).items():
+            if event[:2] in goals:
+                raise ValueError(f"Duplicate reviewed goal across dated batches: {event}")
+            goals.add(event[:2])
+            out[event] = row
+    return out
+
+
 def enrich_live(row, index, *, credited_source=None):
     """Preserve original facts, and date only the newly confirmed archetype field."""
     review = index.get(key(row))
