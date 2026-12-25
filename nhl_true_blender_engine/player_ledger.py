@@ -7,7 +7,7 @@ from .ledger_moneypuck_events import attach as attach_moneypuck_goals, publish_s
 from .player_ledger_clips import clip_id, index as clip_index
 from .player_ledger_recaps import collect as collect_recaps, enrich as enrich_recap
 from .player_ledger_snapshot_review import (enrich as enrich_snapshot_review, load as load_snapshot_review,
-                                            enrich_live, load_live)
+                                            enrich_live, load_live_all)
 from .player_ledger_conflicts import attach as attach_field_reviews, index as index_field_reviews
 import argparse
 import hashlib
@@ -533,7 +533,7 @@ def main():
     official = collect(f'{master["season"]}{int(master["season"]) + 1}')
     if official["coverage"]["season"] == "20262027":
         official["snapshot_review"] = load_snapshot_review()
-        official["live_snapshot_review"] = load_live()
+        official["live_snapshot_review"] = load_live_all()
     official["archived_profile_identities"] = read_json(args.identity_receipts, required=False)
     clips = read_json(args.goal_clips, required=False)
     extra_clips = read_json(args.goal_clips_extra, required=False) if args.goal_clips_extra else {}
