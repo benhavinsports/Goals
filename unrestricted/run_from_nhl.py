@@ -629,10 +629,10 @@ def published_player_card_inputs(document, as_of, slate_day):
     """
     try:
         from .ledger_handoff import (
-            published_card_archetype_evidence,
+            published_card_archetype_evidence, available_review_fields,
         )
     except ImportError:
-        from ledger_handoff import published_card_archetype_evidence
+        from ledger_handoff import published_card_archetype_evidence, available_review_fields
     stamp = document["as_of"]
     season = (document.get("official_season_coverage") or {}).get("season")
     if instant(stamp) > instant(as_of) or document["date"] > slate_day:
@@ -677,7 +677,7 @@ def published_player_card_inputs(document, as_of, slate_day):
             scout["position"] = card.get("position")
             rows = {}
             for row in [*(scout.get(event_field) or []), *(card.get("joined_goal_events") or [])]:
-                event = dict(row)
+                event = dict(available_review_fields(row, as_of))
                 if not event.get("published_at"):
                     # A dated, published Ledger is itself an observation receipt.
                     # Preserve the original source; use publication as the latest

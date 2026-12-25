@@ -7,7 +7,7 @@ from .ledger_moneypuck_events import attach as attach_moneypuck_goals, publish_s
 from .player_ledger_clips import clip_id, index as clip_index
 from .player_ledger_recaps import collect as collect_recaps, enrich as enrich_recap
 from .player_ledger_snapshot_review import (enrich as enrich_snapshot_review, load as load_snapshot_review,
-                                            enrich_live, load_live_all)
+                                            enrich_live, load_live_all, publish_reviewed_live_fields)
 from .player_ledger_conflicts import attach as attach_field_reviews, index as index_field_reviews
 import argparse
 import hashlib
@@ -199,6 +199,47 @@ def prior_ledger_inputs(prior, scouting):
                 merged["hands"] = list(receipts.values())
             fresh[pid] = merged
     return permanent, scouting
+
+
+def preserve_unchanged_scouting_timestamps(prior, scouting, publication_time):
+    """Never give new or modified evidence an earlier availability time."""
+    from collections import defaultdict
+    def timestamp(value):
+        try:
+            t=datetime.fromisoformat(value.replace("Z","+00:00"))
+            return t if t.tzinfo else None
+        except (ValueError,AttributeError,TypeError):
+            return None
+    limit=timestamp(publication_time)
+    prior_time=timestamp(prior.get("generated_at"))
+    if not limit or not prior_time or prior_time>limit:
+        return []
+    def key(row):
+        return tuple(str(row.get(k) or "") for k in ("gameId","eventId","shooterId","goalieId","date"))
+    def without_stamp(row):
+        return {k:v for k,v in row.items() if k!="published_at"}
+    changes=[]
+    for role,view,owner_index in (("skaters","goals",2),("goalies","concessions",3)):
+        old=defaultdict(list)
+        new=defaultdict(list)
+        for pid,card in prior.get(role,{}).items():
+            for row in (card.get("scouting") or {}).get(view,[]):
+                old[key(row)].append((str(pid),row))
+        for pid,card in scouting.get(role,{}).items():
+            for row in card.get(view,[]):
+                new[key(row)].append((str(pid),row))
+        for k,rows in new.items():
+            previous=old.get(k,[])
+            if not all(k) or len(rows)!=1 or len(previous)!=1: continue
+            old_pid,old_row=previous[0]
+            pid,row=rows[0]
+            if old_pid!=pid or pid!=k[owner_index]: continue
+            a,b=timestamp(old_row.get("published_at")),timestamp(row.get("published_at"))
+            if not a or not b or not a<=prior_time<b<=limit: continue
+            if without_stamp(old_row)!=without_stamp(row): continue
+            changes.append({"role":role,"owner":pid,"key":k,"before":row["published_at"],"after":old_row["published_at"]})
+            row["published_at"]=old_row["published_at"]
+    return changes
 
 
 def verify_prior_retention(prior, result):
@@ -566,7 +607,9 @@ def main():
     if args.moneypuck_event_shots:
         attach_moneypuck_goals(result, Path(args.moneypuck_event_shots).read_bytes(), int(master["season"]))
     if args.publish_moneypuck_scouting and args.moneypuck_event_shots:
+        publish_reviewed_live_fields(result, scouting, official.get("live_snapshot_review", {}))
         count = publish_scouting_archetypes(result, scouting)
+        preserve_unchanged_scouting_timestamps(prior, scouting, result["generated_at"])
         encoded = json.dumps(scouting, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n"
         if len(encoded.encode("utf-8")) > 32_000_000:
             raise ValueError("Scouting evidence exceeds the existing consumer size limit")

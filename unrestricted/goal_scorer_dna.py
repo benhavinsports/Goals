@@ -10,6 +10,7 @@ import re
 
 from .goal_scorer_dna_rules import align, resolve, assemble
 from .core_contract import core_size_allowed
+from .ledger_handoff import available_review_fields
 
 VERSION = "goal-scorer-dna-v1"
 def tm(x): return datetime.fromisoformat(x.replace('Z','+00:00'))
@@ -45,6 +46,7 @@ def published_routes(permanent, cutoff, date, game_ids):
     for row in permanent.get("verified_goal_event_ledger", []):
         if not row.get("source") or not eligible_history(row, cutoff, date, game_ids):
             continue
+        row = available_review_fields(row, cutoff)
         fields = {}
         if not row.get("edgeAreaSource"):
             fields["edgeArea"] = None
@@ -74,6 +76,7 @@ def archive_routes(d,asof,date,gids):
     h=(x for x in d.get('historicalOfficialPbpEvents',[]) if x.get('type')=='goal' and x.get('credited') and eligible_history(x,asof,date,gids))
     inputs=[]
     for x in list(h)+list(rich_history(d,asof,date,gids)):
+        x = available_review_fields(x, asof)
         if x.get('shooterHandednessPublishedAt') and tm(x['shooterHandednessPublishedAt'])>asof:
             x={**x,'shooterHandedness':None}
         inputs.append((x,get(x,'againstTeamId'),conflict_fields(x)))
