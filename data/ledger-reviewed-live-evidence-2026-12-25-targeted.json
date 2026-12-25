@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "season": "20262027",
+  "snapshot_as_of": "2026-12-25T17:21:23.626659+00:00",
+  "events": [
+    {
+      "gameId": "2026020016",
+      "eventId": 1181,
+      "shooterId": "8484152",
+      "goalieId": "8481033",
+      "date": "2026-10-01",
+      "period": 4,
+      "timeInPeriod": "03:14",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "b7e48eaf413eb2c06bd4785fcaebc6cd0a7ab28fcb8c02966dc23d465a2fae7e",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "flank_catch_and_release_finisher",
+          "source": "https://www.nhl.com/news/florida-panthers-san-jose-sharks-game-recap-october-1-2026",
+          "source_sha256": "53bb0657cc98c15ac2ebdfd76be37cbe58d3f38617aaa4aa85fd75a9b326326a",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Smith skates into zone and passes across to Cagnoni who scores from left circle at 3:14 OT."
+        }
+      }
+    },
+    {
+      "gameId": "2026020066",
+      "eventId": 667,
+      "shooterId": "8482171",
+      "goalieId": "8475831",
+      "date": "2026-10-09",
+      "period": 2,
+      "timeInPeriod": "04:00",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "7aba3bfe4c2776459386865149bb253d01b7f57f951c7b4b83f7641926ddfe22",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "point_shooter_through_traffic",
+          "source": "https://www.nhl.com/news/seattle-kraken-detroit-red-wings-game-recap-october-9-2026",
+          "source_sha256": "db41a8c05eac4bdbc2701073e2060a96b29dbfecfb0a867c91c4a648ea7cd418",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Wallinder exact point shot through traffic at 4:00 second; defender stick redirect is not scorer redirector."
+        }
+      }
+    },
+    {
+      "gameId": "2026020080",
+      "eventId": 89,
+      "shooterId": "8483565",
+      "goalieId": "8478406",
+      "date": "2026-10-10",
+      "period": 1,
+      "timeInPeriod": "03:03",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "3beab9260e202aa34f841359bacbca50b75d536b4352a319c8547786f55801cd",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "mobile_defenseman_stepping_inside",
+          "source": "https://www.nhl.com/news/toronto-maple-leafs-colorado-avalanche-game-recap-october-10-2026",
+          "source_sha256": "ef1d7eae2a8902e7e27566886109907d64ae277e71ae4d84e71a1afc26b3fdae",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Blankenburg activated from point down to left circle, caught crossing pass, fired wrist at 3:03."
+        }
+      }
+    },
+    {
+      "gameId": "2026020081",
+      "eventId": 572,
+      "shooterId": "8477950",
+      "goalieId": "8476883",
+      "date": "2026-10-10",
+      "period": 2,
+      "timeInPeriod": "06:27",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "a8826dd3c7a594da0e9eb0a086737195fa9a058225b32f184ce78f72f5f75b5b",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "point_shooter_through_traffic",
+          "source": "https://www.nhl.com/news/tampa-bay-lightning-new-york-islanders-game-recap-october-10-2026",
+          "source_sha256": "809948fbc1fcf9eefb80dce206a7ec28cae0961fda98dbdadcde72d5701147b4",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "DeAngelo point shot with Pageau screening Vasilevskiy, 6:27 second."
+        }
+      }
+    },
+    {
+      "gameId": "2026020134",
+      "eventId": 65,
+      "shooterId": "8478397",
+      "goalieId": "8483703",
+      "date": "2026-10-17",
+      "period": 1,
+      "timeInPeriod": "01:06",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "a364e9811cc2519d5c02393142a090f9bd0840ea7b822fde58525e5ab0ab8851",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "flank_catch_and_release_finisher",
+          "source": "https://www.nhl.com/news/pittsburgh-penguins-vegas-golden-knights-game-recap-october-17-2026",
+          "source_sha256": "de3b9b2c083d75d724da42822ff41e864749206dd03e2b9fd532ec74f5a30b4c",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Eichel found Andersson driving toward net, right-circle snap at 1:06."
+        }
+      }
+    },
+    {
+      "gameId": "2026020198",
+      "eventId": 503,
+      "shooterId": "8482803",
+      "goalieId": "8482137",
+      "date": "2026-10-27",
+      "period": 2,
+      "timeInPeriod": "00:50",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "3303dfe5eadb547df50b22e50e6d61a21591e81d2184bf739bd7ec2055871094",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "self_created_rush_finisher",
+          "source": "https://www.nhl.com/news/buffalo-sabres-san-jose-sharks-game-recap-october-27-2026",
+          "source_sha256": "e4b6205a292f654128ba728f571e4dff3e1d897565206d27bd0776b1c58ac452",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Zellweger carries puck into offensive zone down wing then scores from top left circle, 00:50 second; shot label separate."
+        }
+      }
+    },
+    {
+      "gameId": "2026020210",
+      "eventId": 913,
+      "shooterId": "8476917",
+      "goalieId": "8482661",
+      "date": "2026-10-29",
+      "period": 3,
+      "timeInPeriod": "07:14",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "c2911833f3fe40af4e18cbd59102db36cc0333315aaa49a2db6544ba8f4eaafb",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "point_shooter_through_traffic",
+          "source": "https://www.nhl.com/news/new-york-islanders-minnesota-wild-game-recap-october-29-2026",
+          "source_sha256": "59d1f33647511eed145acf1c7dbeb9cdb47be5997915bf5ee2004f4a0035267c",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Pelech own point wrist shot changes direction off defending McCarron leg at 7:14."
+        }
+      }
+    },
+    {
+      "gameId": "2026020320",
+      "eventId": 148,
+      "shooterId": "8475179",
+      "goalieId": "8480981",
+      "date": "2026-11-14",
+      "period": 1,
+      "timeInPeriod": "06:29",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "49150784835b70bd4393d9e3ab8a200e9ef09c3eae463848a84e7f7adc5742d0",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "point_shooter_through_traffic",
+          "source": "https://www.nhl.com/news/florida-panthers-st-louis-blues-game-recap-november-14-2026",
+          "source_sha256": "93eb95b82478cef99343bbba1d48479058e6599d1300884471c98eca2f0b0862",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Kulikov own left-point shot hits defender Parayko stick at 6:29; not scorer tip."
+        }
+      }
+    },
+    {
+      "gameId": "2026020372",
+      "eventId": 185,
+      "shooterId": "8482700",
+      "goalieId": "8475831",
+      "date": "2026-11-21",
+      "period": 1,
+      "timeInPeriod": "10:29",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "8c9bf83d5398a44a483111dbf97dbb6aee6a62b04fd66b0bd9e276c894dc2aee",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "point_shooter_through_traffic",
+          "source": "https://www.nhl.com/news/seattle-kraken-san-jose-sharks-game-recap-november-21-2026",
+          "source_sha256": "c2f584d5a11b1cb3ea483cb312c1c80f282f247ba46248a0663de3a807e80316",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Allan owns point shot after faceoff; puck redirects off defending Beniers stick in high slot at 10:29."
+        }
+      }
+    },
+    {
+      "gameId": "2026020430",
+      "eventId": 1054,
+      "shooterId": "8484321",
+      "goalieId": "8477424",
+      "date": "2026-11-30",
+      "period": 3,
+      "timeInPeriod": "18:37",
+      "officialShotType": "tip-in",
+      "nhl_play_by_play_sha256": "2f40f3b10d44fbf987a6a11d78b37b8f3dba521f73c9863f13e0afff8f3cbc54",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "value": "net_front_redirector",
+          "source": "https://nhl.com/video/ott-nsh-matinpalo-scores-goal-against-juuse-saros-6409053844112",
+          "source_sha256": "08bd1fc20bbb28d516ca56fb763baf184ff97c57f654d79c8a2548476780c272",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Matinpalo tips Kleven shot in front of net at 18:37; NHL tip-in and actual replay corroborate.",
+          "review_replay_sha256": "22944e47effa74acc6ac87d82cdfd4f694b5bbb46b36fba45916c039fa8c30a3"
+        }
+      }
+    },
+    {
+      "gameId": "2026020438",
+      "eventId": 808,
+      "shooterId": "8476917",
+      "goalieId": "8474593",
+      "date": "2026-12-01",
+      "period": 3,
+      "timeInPeriod": "05:10",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "670d3be4b9e6f32a3df1e516c608f654bad7f0bc8e1ba19409d491e0c1f3b104",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "interior_receiver",
+          "source": "https://www.nhl.com/news/florida-panthers-new-york-islanders-game-recap-december-1-2026",
+          "source_sha256": "623edfc1a0b7f1226e17a9455737db9d6e91f991d61435accd99fd3cf9efef32",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Horvat finds Pelech on shorthanded passing play, high-slot shot at 5:10."
+        }
+      }
+    },
+    {
+      "gameId": "2026020446",
+      "eventId": 392,
+      "shooterId": "8481056",
+      "goalieId": "8480981",
+      "date": "2026-12-02",
+      "period": 1,
+      "timeInPeriod": "18:20",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "5e7bad6e38905dfa21a5914844d28c3d0b5d05015ccc677cd2821792db28f207",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "interior_receiver",
+          "source": "https://www.nhl.com/news/pittsburgh-penguins-st-louis-blues-game-recap-december-2-2026",
+          "source_sha256": "3b07439e7651bafe47c2076b9467d4fd6a095e9b9775071987f92e0170bf7340",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Crosby feeds Stastney coming down slot on odd-man rush, screened wrist at 18:20."
+        }
+      }
+    },
+    {
+      "gameId": "2026020452",
+      "eventId": 384,
+      "shooterId": "8477950",
+      "goalieId": "8479361",
+      "date": "2026-12-03",
+      "period": 1,
+      "timeInPeriod": "15:46",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "c0faa38582f40e5b2c062249be01fdb0189c8c778e32325205f552782baaec12",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "interior_receiver",
+          "source": "https://www.nhl.com/news/new-york-islanders-philadelphia-flyers-game-recap-december-3-2026",
+          "source_sha256": "9b6e6388289efc19076b76afa787bc22d624cb66f2e81e97b266e2b2ad7f0b9f",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Cross-ice feed from Pageau to DeAngelo; toe-drag and shot from high slot at 15:46."
+        }
+      }
+    },
+    {
+      "gameId": "2026020519",
+      "eventId": 676,
+      "shooterId": "8475343",
+      "goalieId": "8476932",
+      "date": "2026-12-12",
+      "period": 2,
+      "timeInPeriod": "16:14",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "4b460b155e18ce7c5fbb334b3c399a430459b71669d5194b1b4ac3a910c1a6cc",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "rebound_finisher",
+          "source": "https://www.nhl.com/news/vegas-golden-knights-toronto-maple-leafs-game-recap-december-12-2026",
+          "source_sha256": "737937e1b0a8ed9a4afaae2581e4cb9e1da259edf569569f23c040ffd63e00fa",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Dowd own initial rush shot saved by Stolarz; he jabs rebound across goal line at 16:14."
+        }
+      }
+    },
+    {
+      "gameId": "2026020566",
+      "eventId": 919,
+      "shooterId": "8483441",
+      "goalieId": "8479394",
+      "date": "2026-12-18",
+      "period": 3,
+      "timeInPeriod": "10:51",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "9081faa5e5e22366fbed2f2af9f7688a5e136308093b4687f162f69c5dbd163f",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "flank_catch_and_release_finisher",
+          "source": "https://www.nhl.com/news/new-york-islanders-vegas-golden-knights-game-recap-december-18-2026",
+          "source_sha256": "fc10241fa461a33662a5ab2ebe097978436e809aeab20c19a06f2c1d7d56da27",
+          "observed_at": "2026-12-25T17:20:09.533529+00:00",
+          "observation": "Finley finishes Schaefer dish from top left circle at 10:51."
+        }
+      }
+    }
+  ]
+}

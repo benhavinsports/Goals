@@ -18,6 +18,18 @@ class DatedBatchTest(unittest.TestCase):
         self.assertEqual(len(rows),284)
         self.assertEqual({k:rows[k] for k in old_rows},old_rows)
         self.assertTrue(all(rows[k]["review_published_at"]==stamp.isoformat() for k in set(rows)-set(old_rows)))
+    def test_targeted_batch_keeps_previous_archetype_and_field_dates(self):
+        p=ROOT/"ledger-reviewed-live-evidence-2026-12-25-targeted.json"
+        new=load_live(p)
+        self.assertEqual(len(new),15)
+        stamp=datetime.fromisoformat(next(iter(new.values()))["review_published_at"])
+        prior=load_live_all(ROOT,as_of=(stamp-timedelta(seconds=1)).isoformat())
+        after=load_live_all(ROOT,as_of=stamp.isoformat())
+        self.assertEqual(sum("shooterArchetype" in x["fields"] for x in prior.values()),284)
+        self.assertEqual(sum("shooterArchetype" in x["fields"] for x in after.values()),299)
+        for k,r in new.items():
+            self.assertEqual(after[k]["fields"]["shooterArchetype"],r["fields"]["shooterArchetype"])
+            self.assertNotIn("shooterArchetype",prior.get(k,{}).get("fields",{}))
     def test_duplicate_goal_between_batches_rejected(self):
         src=ROOT/"ledger-reviewed-live-evidence-2026-12-24.json"
         with tempfile.TemporaryDirectory() as tmp:
