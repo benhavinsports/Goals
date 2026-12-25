@@ -29,6 +29,23 @@ def current(row, as_of):
         return False
 
 
+def available_review_fields(row, cutoff):
+    """Exclude only explicitly newer reviewed field receipts from a dated copy."""
+    result = row
+    aliases = {"shooterArchetype":("shooter_archetype","shooter_archetype_source"),
+               "edgeArea":("edge_area","edge_area_source","target_lane"),
+               "finishingAction":("finishing_action",),
+               "goalieTarget":("goalie_target",)}
+    for field,source in REVIEW_FIELDS.items():
+        stamp = row.get(field+"PublishedAt")
+        if stamp and not current({"published_at":stamp},cutoff):
+            if result is row:
+                result = dict(row)
+            for name in (field,source,field+"PublishedAt",*aliases.get(field,())):
+                result.pop(name,None)
+    return result
+
+
 def event_key(row):
     return tuple(str(row.get(camel) or row.get(snake) or "") for camel, snake in (
         ("gameId", "game_id"), ("eventId", "event_id"),
@@ -360,7 +377,7 @@ def ledgers_by_id(permanent, scouting, as_of):
     for row in rows:
         key = event_key(row)
         if all(key) and row.get("source") and current(row, as_of):
-            out[key].append(row)
+            out[key].append(available_review_fields(row, as_of))
     return out
 
 
@@ -380,7 +397,7 @@ def connect_goal_events(events, saved):
         ):
             candidates = {}
             for row in saved.get(key, ()):
-                src = row.get("annotation_source") or row.get("source")
+                src = (row.get(REVIEW_FIELDS.get(fields[0],"")) if row.get(fields[0]+"PublishedAt") else None) or row.get("annotation_source") or row.get("source")
                 values = tuple(row.get(field) or row.get(alias) for field, alias in zip(fields, aliases))
                 if not src or not all(values):
                     continue
