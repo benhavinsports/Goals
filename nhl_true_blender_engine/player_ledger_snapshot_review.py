@@ -155,7 +155,7 @@ def load_live_all(directory=LIVE_ARTIFACT.parent, *, as_of=None):
     out = {}
     goal_keys = {}
     for path in sorted(directory.glob("ledger-reviewed-live-evidence-*.json")):
-        if not re.fullmatch(r"ledger-reviewed-live-evidence-\d{4}-\d{2}-\d{2}(?:-fields)?\.json", path.name):
+        if not re.fullmatch(r"ledger-reviewed-live-evidence-\d{4}-\d{2}-\d{2}(?:-fields|-targeted)?\.json", path.name):
             continue
         for event, row in load_live(path, as_of=as_of).items():
             if event[:2] in goal_keys and goal_keys[event[:2]] != event:
