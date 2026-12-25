@@ -13,6 +13,8 @@ except ImportError:
     from nhl_true_blender_engine.player_ledger_clips import clip_id, index as clip_index
     from nhl_true_blender_engine.player_ledger_snapshot_review import FIELDS as REVIEW_FIELDS, enrich as enrich_snapshot_review, load as load_snapshot_review
 
+from nhl_true_blender_engine.player_ledger_supersessions import load_corrections, apply_corrections
+
 
 def label(value):
     return "_".join(str(value or "").lower().replace("-", " ").replace("_", " ").split())
@@ -43,6 +45,12 @@ def available_review_fields(row, cutoff):
                 result = dict(row)
             for name in (field,source,field+"PublishedAt",*aliases.get(field,())):
                 result.pop(name,None)
+    superseded = row.get("ledgerFieldSupersessions") or {}
+    visible = {f:r for f,r in superseded.items() if current({"published_at":r.get("published_at")},cutoff)}
+    if visible != superseded:
+        if result is row:result=dict(row)
+        if visible:result["ledgerFieldSupersessions"]=visible
+        else:result.pop("ledgerFieldSupersessions",None)
     return result
 
 
@@ -73,6 +81,7 @@ def enrich_official_goal_events(events, as_of, root=None):
 
     clips = clip_index(clip_bundle)
     reviews = load_snapshot_review(review_path)
+    corrections = load_corrections(base / "data", as_of=as_of)
     use_clips = current({"published_at": clip_stamp}, as_of)
     use_reviews = current({"published_at": review_stamp}, as_of)
     coverage = {
@@ -169,6 +178,7 @@ def enrich_official_goal_events(events, as_of, root=None):
             }
             row["ledger_evidence_published_at"] = max(stamps, key=utc_instant)
             coverage["enriched_events"] += 1
+        apply_corrections(row, corrections)
         enriched.append(row)
 
     coverage["conflict_count"] = len(conflicts)
@@ -374,10 +384,13 @@ def ledgers_by_id(permanent, scouting, as_of):
         rows.extend(profile.get("goals", []))
     for profile in (scouting or {}).get("goalies", {}).values():
         rows.extend(profile.get("concessions", []))
+    corrections=load_corrections(as_of=as_of)
     for row in rows:
         key = event_key(row)
         if all(key) and row.get("source") and current(row, as_of):
-            out[key].append(available_review_fields(row, as_of))
+            candidate=dict(available_review_fields(row,as_of))
+            apply_corrections(candidate,corrections,scouting=True)
+            out[key].append(candidate)
     return out
 
 

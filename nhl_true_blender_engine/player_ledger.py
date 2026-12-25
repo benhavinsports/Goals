@@ -9,6 +9,7 @@ from .player_ledger_recaps import collect as collect_recaps, enrich as enrich_re
 from .player_ledger_snapshot_review import (enrich as enrich_snapshot_review, load as load_snapshot_review,
                                             enrich_live, load_live_all, publish_reviewed_live_fields)
 from .player_ledger_conflicts import attach as attach_field_reviews, index as index_field_reviews
+from .player_ledger_supersessions import load_corrections,apply_corrections,apply_scouting_corrections
 import argparse
 import hashlib
 import json
@@ -406,11 +407,13 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
                         attach_field_reviews(event, conflict_index)
                         enrich_live(event, official.get("live_snapshot_review", {}),
                                     credited_source=official_row.get("official_source") or official_row.get("source"))
+                        apply_corrections(event, official.get("source_corrections", {}), credited_source=official_row.get("official_source") or official_row.get("source"))
             # The raw official and joined displays must agree on which exact
             # historical receipts were rejected, even without scouting fields.
             for event in official_rows:
                 enrich_snapshot_review(event, official.get("snapshot_review", {}))
                 enrich_live(event, official.get("live_snapshot_review", {}))
+                apply_corrections(event, official.get("source_corrections", {}))
             joined_events = list(event_index.values())
             hand_receipt = hands.get(pid)
             if not hand_receipt and recovery.get("shootsCatches") in ("L", "R"):
@@ -575,6 +578,7 @@ def main():
     if official["coverage"]["season"] == "20262027":
         official["snapshot_review"] = load_snapshot_review()
         official["live_snapshot_review"] = load_live_all()
+        official["source_corrections"] = load_corrections()
     official["archived_profile_identities"] = read_json(args.identity_receipts, required=False)
     clips = read_json(args.goal_clips, required=False)
     extra_clips = read_json(args.goal_clips_extra, required=False) if args.goal_clips_extra else {}
@@ -594,6 +598,7 @@ def main():
     ]
     conflicts = {"registers": [register for register in conflict_registers if register and register.get("results")]}
     permanent, scouting = prior_ledger_inputs(prior, read_json(args.scouting))
+    apply_scouting_corrections(scouting, official.get("source_corrections", {}))
     result = build(
         permanent,
         master,
@@ -609,6 +614,7 @@ def main():
     if args.publish_moneypuck_scouting and args.moneypuck_event_shots:
         publish_reviewed_live_fields(result, scouting, official.get("live_snapshot_review", {}))
         count = publish_scouting_archetypes(result, scouting)
+        apply_scouting_corrections(scouting, official.get("source_corrections", {}))
         preserve_unchanged_scouting_timestamps(prior, scouting, result["generated_at"])
         encoded = json.dumps(scouting, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n"
         if len(encoded.encode("utf-8")) > 32_000_000:

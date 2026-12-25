@@ -716,6 +716,8 @@ def published_player_card_inputs(document, as_of, slate_day):
                     scout.setdefault("hands", [])
             permanent[group][pid] = profile
             saved[group][pid] = scout
+    from nhl_true_blender_engine.player_ledger_supersessions import load_corrections, apply_permanent_corrections
+    apply_permanent_corrections(permanent, load_corrections(as_of=as_of))
     permanent["verified_goal_event_ledger"] = list(all_events.values())
     permanent["scorer_archetype_annotations"] = list(all_annotations.values())
     return permanent, saved

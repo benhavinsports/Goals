@@ -1,0 +1,1374 @@
+{
+  "schema_version": 1,
+  "season": "20262027",
+  "snapshot_as_of": "2026-12-25T17:13:39.571762+00:00",
+  "events": [
+    {
+      "gameId": "2026020063",
+      "eventId": 856,
+      "shooterId": "8484911",
+      "goalieId": "8480981",
+      "date": "2026-10-08",
+      "period": 3,
+      "timeInPeriod": "06:05",
+      "officialShotType": "snap",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/video/sjs-stl-graf-scores-goal-against-joel-hofer-6406510998112"
+          ],
+          "replacement": "snap",
+          "source": "https://www.nhl.com/video/sjs-stl-graf-scores-goal-against-joel-hofer-6406510998112",
+          "observation": "Clip says Graf snaps the resulting loose pass; recap corroborates separate shot.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "982dfad2ab576d8d9773f8770055ef94a39fc84ffc6fe2d1262440b2bb1f71d7",
+          "clip_description_sha256": "7e2fd18386a54bf83b7b821cb8d72dc1dfe6a0a6909267073d8112cfbd6d8b2b",
+          "replay_sha256": null,
+          "pbp_sha256": "0a246315b6be11e841f3cd155b021f63c6b1a2bdf17b3d93ee56a55b53554245"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020066",
+      "eventId": 667,
+      "shooterId": "8482171",
+      "goalieId": "8475831",
+      "date": "2026-10-09",
+      "period": 2,
+      "timeInPeriod": "04:00",
+      "officialShotType": "snap",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/video/sea-det-wallinder-scores-goal-against-philipp-grubauer-6406569692112"
+          ],
+          "replacement": null,
+          "source": "https://www.nhl.com/video/sea-det-wallinder-scores-goal-against-philipp-grubauer-6406569692112",
+          "observation": "Recap confirms point shot through traffic; clip names defender touch. Retain actual shot label separately.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "7732fa0c47674c65e76ada281babae13c336623d5773cb5f2b51fd5ca9650afa",
+          "clip_description_sha256": "f298435fc9961d575e351fe22a199f07f8c2a90fe53368907d22e94d43950c51",
+          "replay_sha256": null,
+          "pbp_sha256": "7aba3bfe4c2776459386865149bb253d01b7f57f951c7b4b83f7641926ddfe22"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020101",
+      "eventId": 682,
+      "shooterId": "8481726",
+      "goalieId": "8478499",
+      "date": "2026-10-13",
+      "period": 2,
+      "timeInPeriod": "08:45",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "wraparound",
+          "prior_sources": [
+            "https://www.nhl.com/video/vgk-nsh-edstrom-scores-shg-against-adin-hill-6406812985112"
+          ],
+          "replacement": null,
+          "source": "https://www.nhl.com/video/vgk-nsh-edstrom-scores-shg-against-adin-hill-6406812985112",
+          "observation": "Clip describes recovery after a denied breakaway; recap says end-board carom; neither establishes wraparound or goalie rebound.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "31b293b0c6e8a1ccfc453881caed49c38dd60de507df407a36545e2c457d4a7f",
+          "clip_description_sha256": "394c97950a5670eaf9214272614bc372ac69bce5b777863f7b59c5ac35f131af",
+          "replay_sha256": null,
+          "pbp_sha256": "a2f46bea57eb3f32f093bc3861f7327006614b2a30d8e283d0682ca1a840bc2c"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020117",
+      "eventId": 877,
+      "shooterId": "8482166",
+      "goalieId": "8478872",
+      "date": "2026-10-15",
+      "period": 3,
+      "timeInPeriod": "01:40",
+      "officialShotType": "snap",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/video/uta-edm-mukhamadullin-scores-goal-against-karel-vejmelka-6406944552112"
+          ],
+          "replacement": null,
+          "source": "https://www.nhl.com/video/uta-edm-mukhamadullin-scores-goal-against-karel-vejmelka-6406944552112",
+          "observation": "Recap establishes defender skate; official snap versus recap wrist, so no new exact action.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "b680b3ef64bde162d47b23b8e1afb03a02b602fe9a5912fb297b335c23ca3f1e",
+          "clip_description_sha256": "fadc28f440bbe0b11f12da4a5c1c86261d34d60e438b063edb534f7aede7d913",
+          "replay_sha256": null,
+          "pbp_sha256": "a6cf91a122f59ee3057816f230a7bbcb247e8bdfba15b8e140f2bb12b9842b11"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020142",
+      "eventId": 205,
+      "shooterId": "8480990",
+      "goalieId": "8475809",
+      "date": "2026-10-20",
+      "period": 2,
+      "timeInPeriod": "12:33",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/video/devils-with-a-goal-vs-colorado-avalanche-6407158259112"
+          ],
+          "replacement": null,
+          "source": "https://www.nhl.com/video/devils-with-a-goal-vs-colorado-avalanche-6407158259112",
+          "observation": "Recap establishes defender stick; official wrist versus recap snap, preserve discrepancy.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "2dd67804e7308cee7995aee4f3cfdf51974376c897aca52ca92ee3e027fbf1e7",
+          "clip_description_sha256": "194b0c9dfa9bfe8d79d919733f9c99a42c600424f6720c132a2ad46682b3c49c",
+          "replay_sha256": null,
+          "pbp_sha256": "b2e9981b5f8b39eeba1cc8012f9ce77df8a4e5604351c67c55daf4fffce12bfc"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020177",
+      "eventId": 202,
+      "shooterId": "8479977",
+      "goalieId": "8483710",
+      "date": "2026-10-24",
+      "period": 1,
+      "timeInPeriod": "07:02",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/video/tbl-uta-yamamoto-scores-goal-against-dennis-hildeby-6407360199112"
+          ],
+          "replacement": null,
+          "source": "https://www.nhl.com/video/tbl-uta-yamamoto-scores-goal-against-dennis-hildeby-6407360199112",
+          "observation": "Both sources identify intended pass and opponent stick; credited goal is preserved.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "f61eb2b9e147751f5486c6ad224beb605fa85f9cc3f35b1b7b651931b58398ae",
+          "clip_description_sha256": "24a2ccc4b9baac907a5d0ef6011c62b10ab22377ba16590abb251da29f775e20",
+          "replay_sha256": null,
+          "pbp_sha256": "de5791d617f072f47c90e8a759d3d5bd7dcfce6369670e951c319eda33df0ac5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020190",
+      "eventId": 151,
+      "shooterId": "8482726",
+      "goalieId": "8481519",
+      "date": "2026-10-27",
+      "period": 1,
+      "timeInPeriod": "02:31",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/video/lak-chi-helenius-scores-goal-against-spencer-knight-6407502520112"
+          ],
+          "replacement": "put_back",
+          "source": "https://www.nhl.com/video/lak-chi-helenius-scores-goal-against-spencer-knight-6407502520112",
+          "observation": "Both sources establish crease jam following prior shot; do not classify as a goalie rebound without proof.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "51f668cd270a0ca679ba0cdab0b94d64f0860e5cb5fdbe2ac04123322ca3fee0",
+          "clip_description_sha256": "1f185f75a5805c8f67c696326fc6d47ef5b8b5b208ca161c4d4fd6400b8ff862",
+          "replay_sha256": null,
+          "pbp_sha256": "dbbdea858fc102b7d136b3e11e1ac96ee5f536e76d5794e4a3aa6c393d94772e"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020360",
+      "eventId": 218,
+      "shooterId": "8476458",
+      "goalieId": "8481519",
+      "date": "2026-11-21",
+      "period": 1,
+      "timeInPeriod": "10:45",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/video/chi-cgy-strome-scores-goal-against-spencer-knight-6408710606112"
+          ],
+          "replacement": null,
+          "source": "https://www.nhl.com/video/chi-cgy-strome-scores-goal-against-spencer-knight-6408710606112",
+          "observation": "Both sources confirm opponent stick on a pass; independently described five-hole entry remains intact.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "e69ea83c876d33fd62d147f705c81409a1c956dc8133a3ade32d48e13cb662ab",
+          "clip_description_sha256": "4067c9b264a954c7cb9b457ca523e31dca769ce08e4ab3917928a76b99d02f8d",
+          "replay_sha256": null,
+          "pbp_sha256": "e01e0cacd5605b337fdf107ee0d7346f7abcd40bc6624db4a2fe8c641703fb48"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020412",
+      "eventId": 654,
+      "shooterId": "8478398",
+      "goalieId": "8473575",
+      "date": "2026-11-27",
+      "period": 2,
+      "timeInPeriod": "15:36",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/video/wpg-nyi-connor-scores-ppg-against-semyon-varlamov-6408974108112"
+          ],
+          "replacement": null,
+          "source": "https://www.nhl.com/video/wpg-nyi-connor-scores-ppg-against-semyon-varlamov-6408974108112",
+          "observation": "Recap confirms cross-crease pass off opponent foot; no shooter redirect.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "cac59dff33ee4fefca269b1322e9ff814111343956fa5ab18bead608588e6443",
+          "clip_description_sha256": "4f8b27a5cc1ef55bf069b47da290fa310bc1c0583e628a63422ec52b7a92456d",
+          "replay_sha256": null,
+          "pbp_sha256": "62df8bab1e350412cbe70c824348ddceb8c690f2c0fb4abc49acb911f72a87ca"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020433",
+      "eventId": 914,
+      "shooterId": "8484387",
+      "goalieId": "8476932",
+      "date": "2026-11-30",
+      "period": 3,
+      "timeInPeriod": "03:48",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/video/phi-tor-michkov-scores-goal-against-anthony-stolarz-6409070552112"
+          ],
+          "replacement": null,
+          "source": "https://www.nhl.com/video/phi-tor-michkov-scores-goal-against-anthony-stolarz-6409070552112",
+          "observation": "Recap confirms opponent stick on intended pass; independently described five-hole entry remains intact.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "3910f11c65baf05c3684aa5e8a52f4f62416434e09bb14261f82feaa93807645",
+          "clip_description_sha256": "4f4f2b3a6718a690ecd9c707036feebbe521ff205e31a38ea3b28c2e419bfc09",
+          "replay_sha256": null,
+          "pbp_sha256": "537d08ed59856473eb44b01cddb9e14b00cf922e0df813d384502c2d98c6a8ec"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020551",
+      "eventId": 151,
+      "shooterId": "8482745",
+      "goalieId": "8480280",
+      "date": "2026-12-17",
+      "period": 1,
+      "timeInPeriod": "04:11",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/video/stl-bos-mctavish-scores-goal-against-jeremy-swayman-6409866139112"
+          ],
+          "replacement": null,
+          "source": "https://www.nhl.com/video/stl-bos-mctavish-scores-goal-against-jeremy-swayman-6409866139112",
+          "observation": "Recap confirms failed redirect then separate tuck-in shot; no exact subtype from description. Official replay independently rechecked Dec 25; no exact replacement subtype inferred.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "239b9ce67ad5328df85d6d0ca223c17124029f277fbead7f9b3b0d5dbbce14e0",
+          "clip_description_sha256": "5ded17f88b733d593f374e4bf267bf5f6380d1de72d897b989af6b36ac267b48",
+          "replay_sha256": "ed0560bedbb08792e121b5c8f5d4754d86e3e9f0d959216bdd7359191c77c72a",
+          "pbp_sha256": "c3b166a51ad05904e11087a17e5e44ce54447b9605ceb0c06b1b5b48bf1922f3",
+          "prior_caption_sha256": "5869f4a9338262f830abfbf7e3aa84666d919169ea229e90c1ff0762e67424f5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020577",
+      "eventId": 2611776,
+      "shooterId": "8484197",
+      "goalieId": "8476999",
+      "date": "2026-12-20",
+      "period": 3,
+      "timeInPeriod": "17:55",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/video/ott-chi-moore-scores-goal-against-linus-ullmark-6409959663112"
+          ],
+          "replacement": null,
+          "source": "https://www.nhl.com/video/ott-chi-moore-scores-goal-against-linus-ullmark-6409959663112",
+          "observation": "Official clip confirms separate final shot after collecting deflected puck; exact official scorer/goalie/time/shot verified. No independent recap paragraph located. Official replay independently rechecked Dec 25; no exact replacement subtype inferred.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "4887b4e1413593bf6909ed95a2dd8bede40f1a13f90c9fe76d135e3bbb682ac7",
+          "clip_description_sha256": "58eea9ed8b75c7b8f8cef7a6c3a04a487346cbc87af5a2df9e0b2cde2c75a519",
+          "replay_sha256": "5f5619d6d43b2d697aec910cc8763730b2373bc36fcfdd109ad4f4d9435d53ae",
+          "pbp_sha256": "61a6e52c1ccfc0a6926f4f4dc5fe9e0d4a5422bdd226a29c988e5a7cb02532ae",
+          "prior_caption_sha256": "58eea9ed8b75c7b8f8cef7a6c3a04a487346cbc87af5a2df9e0b2cde2c75a519"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020015",
+      "eventId": 557,
+      "shooterId": "8481032",
+      "goalieId": "8482221",
+      "date": "2026-10-01",
+      "period": 2,
+      "timeInPeriod": "04:31",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "put_back",
+          "prior_sources": [
+            "https://www.nhl.com/news/edmonton-oilers-vancouver-canucks-game-recap-october-1-2026"
+          ],
+          "replacement": null,
+          "source": "https://nhl.com/video/edm-van-cotter-scores-goal-against-devon-levi-6406084765112",
+          "observation": "Cotter screened shot; rebound in same paragraph belongs to Frederic. Do not replace with a subtype solely from PBP.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "d36faa1c3d56af3373eeb52c2f6542e9d92eaa86fd09e1355d1904176e1da2e0",
+          "clip_description_sha256": "3b92803c6cb1d1a8f9ec48c08261f7da8ccfc9dea48bf77f83de56fef1b17577",
+          "replay_sha256": null,
+          "pbp_sha256": "79773c33d7b185688436671c0fab188724b7a75c888048f62afa27a62668b642"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020350",
+      "eventId": 894,
+      "shooterId": "8483516",
+      "goalieId": "8481668",
+      "date": "2026-11-19",
+      "period": 3,
+      "timeInPeriod": "07:09",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "put_back",
+          "prior_sources": [
+            "https://www.espn.com/nhl/recap?gameId=401892745"
+          ],
+          "replacement": "wrist",
+          "source": "https://nhl.com/video/stl-pit-snuggerud-scores-goal-against-arturs-silovs-6408631112112",
+          "observation": "Clip and exact NHL recap establish Thomas pass and separate wrist finish above crease; no put-back for this credited goal.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "bde4956ab9d91db1660d6c48459f750899c3bc0d740177300921ee9b098e2481",
+          "clip_description_sha256": "edb9ede5f92c3f4bcf3b2b9114e11613afb528cd9d78325aac639e92a435a59a",
+          "replay_sha256": null,
+          "pbp_sha256": "d80237d13e74bd13d3148b6b076053aab9f326b8ba24e7daae126e6b9a92eb2b"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020541",
+      "eventId": 87,
+      "shooterId": "8482809",
+      "goalieId": "8482982",
+      "date": "2026-12-15",
+      "period": 1,
+      "timeInPeriod": "03:11",
+      "officialShotType": "deflected",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/news/carolina-hurricanes-columbus-blue-jackets-game-recap-december-15-2026"
+          ],
+          "replacement": "put_back",
+          "source": "https://nhl.com/video/car-cbj-blake-scores-goal-against-jet-greaves-6409765682112",
+          "observation": "Exact recap says Stankoven tipped onto crossbar; Blake then poked puck across goal line. Preserve official deflected label separately, no inferred goalie rebound.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "46ee3168727cfb286ee4f7e49fa84d86f958c5ca5461c600f0cc37727cd3b619",
+          "clip_description_sha256": "784206d1d7616d31ddb916788d9572a8566968bbe57aa4dcd6c8694880ae6cf4",
+          "replay_sha256": null,
+          "pbp_sha256": "fa175f9d0d8b5168342f06142af97abfe089305eb457763cfeac9a8d94afae8a"
+        },
+        {
+          "field": "edgeArea",
+          "prior_value": "l_point",
+          "prior_sources": [
+            "https://www.nhl.com/news/carolina-hurricanes-columbus-blue-jackets-game-recap-december-15-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/car-cbj-blake-scores-goal-against-jet-greaves-6409765682112",
+          "observation": "The left-point release belongs to Chatfield. The puck caroms off the crossbar; Blake pokes the loose puck across the goal line at the crease.",
+          "observed_at": "2026-12-25T07:48:19.744003+00:00",
+          "recap_sha256": "75679017e1f5792a20fe5bcd5bf434b13b2b7cf29ee8a39e20a165e6c7eb3a9b",
+          "clip_description_sha256": "784206d1d7616d31ddb916788d9572a8566968bbe57aa4dcd6c8694880ae6cf4",
+          "replay_sha256": "91ed336637dd8d02307b7e6822d5c3dfaeabf8479fc1f02ed76fe4759661f6e0",
+          "pbp_sha256": "fa175f9d0d8b5168342f06142af97abfe089305eb457763cfeac9a8d94afae8a"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020589",
+      "eventId": 86,
+      "shooterId": "8478483",
+      "goalieId": "8483548",
+      "date": "2026-12-21",
+      "period": 1,
+      "timeInPeriod": "02:06",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/news/carolina-hurricanes-vegas-golden-knights-game-recap-december-21-2026"
+          ],
+          "replacement": null,
+          "source": "https://nhl.com/video/car-vgk-marner-scores-goal-against-brandon-bussi-6410020882112",
+          "observation": "Recap and clip identify defender directing Marner pass through five-hole; no scorer-owned redirect. Preserve entry and credit.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "a1abd7d964edb7dd17f0a617058df342c32f9b7dd1ee1a27b5253d16f461a564",
+          "clip_description_sha256": "1622376968cef1b26aa851e43c590f954811dd81638ca207256ec0c189d03c60",
+          "replay_sha256": null,
+          "pbp_sha256": "362bb776682bc95791956b153cd17b1bab052b18775af35b1b1e99e96b045122"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020599",
+      "eventId": 206,
+      "shooterId": "8476885",
+      "goalieId": "8475831",
+      "date": "2026-12-22",
+      "period": 1,
+      "timeInPeriod": "08:24",
+      "officialShotType": "slap",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/news/san-jose-sharks-seattle-kraken-game-recap-december-22-2026"
+          ],
+          "replacement": null,
+          "source": "https://nhl.com/video/sjs-sea-trouba-scores-goal-against-philipp-grubauer-6410075122112",
+          "observation": "Recap and clip identify opposing player Montour redirecting Trouba intended slap pass; no scorer-owned deflection. Preserve credited goal, official shot label and blocker entry.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "372215e0f0f6ed86a1a0d98e7e0a0e6cd4adfcd9ebaa8b8a3bca90304b54de2b",
+          "clip_description_sha256": "03b39456b5b1e6bfc084a66fefeff630a9eaec26ab30eed3e24173ad87ba015f",
+          "replay_sha256": null,
+          "pbp_sha256": "b6cc5cc5c49f54ba6f278c20c3d861709f2edc8dfa4c1ec8aa61629c34990ae9"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020532",
+      "eventId": 422,
+      "shooterId": "8481533",
+      "goalieId": "8481033",
+      "date": "2026-12-14",
+      "period": 2,
+      "timeInPeriod": "03:19",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "one_timer",
+          "prior_sources": [
+            "https://www.nhl.com/news/florida-panthers-philadelphia-flyers-game-recap-december-14-2026"
+          ],
+          "replacement": "wrist",
+          "source": "https://nhl.com/video/fla-phi-zegras-scores-ppg-against-akira-schmid-6409713819112",
+          "observation": "Both sources distinguish blocked initial one-timer from recovered puck and credited second shot. Clip explicitly identifies the credited shot as a wrist shot, consistent with official PBP.",
+          "observed_at": "2026-12-25T05:45:07.045528+00:00",
+          "recap_sha256": "974f8cd7da2284fc1063bce4f56b3255d1345784f9ded8b6d17b3f2ce7ba3104",
+          "clip_description_sha256": "467c366bab590dabc9fef7baa298e4a8324b33bd99082683b8dc13485ad03ae1",
+          "replay_sha256": null,
+          "pbp_sha256": "579dae667c2e10ef6aa2b1958a762579e0f1c728d0cda0758c1883da5228f0c5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020148",
+      "eventId": 1102,
+      "shooterId": "8477451",
+      "goalieId": "8482221",
+      "date": "2026-10-20",
+      "period": 3,
+      "timeInPeriod": "13:07",
+      "officialShotType": "snap",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "backhand",
+          "prior_sources": [
+            "https://www.nhl.com/news/minnesota-wild-edmonton-oilers-game-recap-october-20-2026"
+          ],
+          "replacement": "one_timer",
+          "source": "https://nhl.com/video/min-edm-hartman-scores-goal-against-devon-levi-6407164443112",
+          "observation": "Brink owns the backhand pass; Hartman receives and shoots immediately from the slot.",
+          "observed_at": "2026-12-25T12:46:39.904084+00:00",
+          "recap_sha256": "4cd9f6e186fa007d12c060dff75b2e82f2111b06b87b432b79a4fd8c63322ded",
+          "clip_description_sha256": "2b397c78f7e8207089069bfe0edfccb4c19e5cdb97cadf65a86527882ed00be5",
+          "replay_sha256": "b3b85d0624837c063cc85f0c109bac504d0537a889ea8dd54613299029d682a7",
+          "pbp_sha256": "b4b3c92496e76ec1319ec9d4a2f327c11362c08cad5a0c7b49f5c9340ea43d36"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020249",
+      "eventId": 916,
+      "shooterId": "8486103",
+      "goalieId": "8475311",
+      "date": "2026-11-04",
+      "period": 3,
+      "timeInPeriod": "09:41",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/news/san-jose-sharks-los-angeles-kings-game-recap-november-4-2026"
+          ],
+          "replacement": "wrist",
+          "source": "https://nhl.com/video/sjs-lak-stenberg-scores-ppg-against-darcy-kuemper-6407940608112",
+          "observation": "Stenberg owns the wrist release; Edmundson is the defender whose contact redirected it. Preserve that downstream contact separately, not as a shooter-owned tip.",
+          "observed_at": "2026-12-25T12:46:39.904084+00:00",
+          "recap_sha256": "a37a0a67ab65b1430431a749f732d3397648653ec4f02b2b0d1cdf9f8068eb96",
+          "clip_description_sha256": "0eeae1b4eeb69baa504d4fe1fe2009b6cad1f53153dfeb203df407967606b3c1",
+          "replay_sha256": "1cf1372ff25e060ff9ff80a01703b0da22b593a0755dd00269598ef4c14568f1",
+          "pbp_sha256": "ec2861e08ea157ed0d2f31d0ee3e86b3b314a7e94374fc890d12267fde3db3d9"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020323",
+      "eventId": 1090,
+      "shooterId": "8475200",
+      "goalieId": "8478872",
+      "date": "2026-11-14",
+      "period": 3,
+      "timeInPeriod": "14:17",
+      "officialShotType": "slap",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/news/san-jose-sharks-utah-mammoth-game-recap-november-14-2026"
+          ],
+          "replacement": "one_timer",
+          "source": "https://nhl.com/video/sjs-uta-orlov-scores-goal-against-karel-vejmelka-6408403634112",
+          "observation": "Graf feeds Orlov, who hits the one-timer. Recap separately describes an opponent redirect later and a different goal tipped from Orlov\u2019s point shot.",
+          "observed_at": "2026-12-25T12:46:39.904084+00:00",
+          "recap_sha256": "1c7084aca32e61ddfdd84b2b87a16403287a6d6f521f63e78b829879803fc485",
+          "clip_description_sha256": "72732668af4ff298b79db155e5d2f6842b07d0abc3ee65dc1b44041cc67d2b4d",
+          "replay_sha256": "b9481187e9a2ce2d9be50f6718f40287b17b8e8d73bd867a21f3c52c2ad78752",
+          "pbp_sha256": "73f2e47a0fac10f7de234f7c510f7dd4ef4a27ae9fa8ad6df365c9fa68d9d5e8"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020360",
+      "eventId": 500,
+      "shooterId": "8484390",
+      "goalieId": "8481692",
+      "date": "2026-11-21",
+      "period": 2,
+      "timeInPeriod": "02:33",
+      "officialShotType": "snap",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/news/chicago-blackhawks-calgary-flames-game-recap-november-21-2026"
+          ],
+          "replacement": "snap",
+          "source": "https://nhl.com/video/chi-cgy-kantserov-scores-goal-against-dustin-wolf-6408710041112",
+          "observation": "Kane\u2019s skate contact precedes Kantserov\u2019s independent snap shot; scorer is not the redirecting actor.",
+          "observed_at": "2026-12-25T12:46:39.904084+00:00",
+          "recap_sha256": "7aa8430ae420bdaea0d1b02b89a8609965d0e720cbd400a350cfd8cc7437e041",
+          "clip_description_sha256": "733e67fc1b70fe17f09b9c53c76e32d33999a49667ec649a369ad5b83a42dd21",
+          "replay_sha256": "b019806ceb02c5598463ec9408234c29e53fc92c612888979b74b0bab56ba680",
+          "pbp_sha256": "e01e0cacd5605b337fdf107ee0d7346f7abcd40bc6624db4a2fe8c641703fb48"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020371",
+      "eventId": 683,
+      "shooterId": "8481557",
+      "goalieId": "8482447",
+      "date": "2026-11-21",
+      "period": 2,
+      "timeInPeriod": "08:58",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "backhand",
+          "prior_sources": [
+            "https://www.nhl.com/news/minnesota-wild-vancouver-canucks-game-recap-november-21-2026"
+          ],
+          "replacement": "one_timer",
+          "source": "https://nhl.com/video/min-van-boldy-scores-goal-against-leevi-merilainen-6408724400112",
+          "observation": "Kaprizov owns the below-line backhand pass; Boldy completes immediate shot. Recap calls it quick snap, clip calls it one-timer, official release wrist; timing and release category are compatible.",
+          "observed_at": "2026-12-25T12:46:39.904084+00:00",
+          "recap_sha256": "e4318eeb1b13b1bcecaf1aec55714364a4842c87623c03d4b24807a237ba0572",
+          "clip_description_sha256": "61f6368c8158bf5ae5636e200d31f5b4d52ff0d67cddd1c10a44ed5eba1d810e",
+          "replay_sha256": "f921a5fe833dcaf0c6067398d780cdd149138dcd4ca610ca2cf5be9197c4836f",
+          "pbp_sha256": "fd17b0f5adfc338cf96873690c45d832a70d2fc058836558fcf4dfd86e35d75f"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020394",
+      "eventId": 843,
+      "shooterId": "8481032",
+      "goalieId": "8480193",
+      "date": "2026-11-25",
+      "period": 3,
+      "timeInPeriod": "07:26",
+      "officialShotType": "snap",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/news/vancouver-canucks-detroit-red-wings-game-recap-november-25-2026"
+          ],
+          "replacement": "one_timer",
+          "source": "https://nhl.com/video/van-det-cotter-scores-goal-against-daniil-tarasov-6408901663112",
+          "observation": "Cotter receives the Reinhardt feed in the middle and shoots; recap\u2019s deflection belongs to Arvidsson\u2019s later goal.",
+          "observed_at": "2026-12-25T12:46:39.904084+00:00",
+          "recap_sha256": "9751c40236e601eba56f9e2af3a5800b23031c769e1154f715b17d648ff7b563",
+          "clip_description_sha256": "24c3d91d3e729f8428fa13e3cf1191fe93e91ab03ac631ffb2e68674498ee206",
+          "replay_sha256": "c69cd7825d7d350bb64ce867218c37cdf6f2488da3281b830516b61e57331731",
+          "pbp_sha256": "7385d4ba88cde2b994cefe78f796b31d1db5bae3de53033290b3d71ed2500b21"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020475",
+      "eventId": 270,
+      "shooterId": "8478449",
+      "goalieId": "8480947",
+      "date": "2026-12-05",
+      "period": 1,
+      "timeInPeriod": "11:47",
+      "officialShotType": "snap",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "backhand",
+          "prior_sources": [
+            "https://www.nhl.com/news/dallas-stars-vancouver-canucks-game-recap-december-5-2026"
+          ],
+          "replacement": "snap",
+          "source": "https://nhl.com/video/dal-van-hintz-scores-goal-against-kevin-lankinen-6409336630112",
+          "observation": "Robertson owns the backhand pass; Hintz snaps home from circle, not a backhand.",
+          "observed_at": "2026-12-25T12:46:39.904084+00:00",
+          "recap_sha256": "67a74299a33ab30eab9c7cacb9a508893578ca5fcfaf4a1a226d7874cd8e46ab",
+          "clip_description_sha256": "450ce0bdc193d28d151557d4f2236a53a8b10309426b7c8ff95963309c2ff24f",
+          "replay_sha256": "274040804c5e441e30804924306032225754116d9be5f063048f0ab82131511b",
+          "pbp_sha256": "ddaa5b772ffb2de826da3f0a0a79e239dfb231a5ba5f11bf2c42fb4aa2e76aef"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020259",
+      "eventId": 157,
+      "shooterId": "8476460",
+      "goalieId": "8482447",
+      "date": "2026-11-05",
+      "period": 2,
+      "timeInPeriod": "11:36",
+      "officialShotType": "poke",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "backhand",
+          "prior_sources": [
+            "https://www.nhl.com/news/vancouver-canucks-winnipeg-jets-game-recap-november-5-2026"
+          ],
+          "replacement": "poke",
+          "source": "https://nhl.com/video/van-wpg-scheifele-scores-goal-against-leevi-merilainen-6407991553112",
+          "observation": "Connor owns earlier backhand; Scheifele one-handed flick/poke on rebound supported by replay, PBP and recap.",
+          "observed_at": "2026-12-25T14:46:57.295927+00:00",
+          "recap_sha256": "54b24d4c77c225cdedaa4ffadfa2aa5baf4a699f264cf3f2dfa335dc8620306f",
+          "clip_description_sha256": "d41949252f7584533e8a230a2c511558edbfd18854fe8643b9f1e7a609f7d13e",
+          "replay_sha256": "96ab0c0fd1069ea6ea44a600d0d212cd9f1351b164ff8efe75e17c92c2373629",
+          "pbp_sha256": "f5cd69b1bbc10491bf2e05174e658e2f2372daccce21dbcfca4eb080d74bedd3"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020351",
+      "eventId": 450,
+      "shooterId": "8484145",
+      "goalieId": "8479292",
+      "date": "2026-11-19",
+      "period": 1,
+      "timeInPeriod": "15:55",
+      "officialShotType": "poke",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "deflection",
+          "prior_sources": [
+            "https://www.nhl.com/news/buffalo-sabres-washington-capitals-game-recap-november-19-2026"
+          ],
+          "replacement": "poke",
+          "source": "https://nhl.com/video/buf-wsh-benson-scores-goal-against-charlie-lindgren-6408626108112",
+          "observation": "Krebs pass was deflected before Benson jabbed loose puck home; previous deflection describes preceding pass.",
+          "observed_at": "2026-12-25T14:46:57.295927+00:00",
+          "recap_sha256": "7920c5a073655ee52ca5805f1b1eb93389706cea07e576af8e702176d567e0bf",
+          "clip_description_sha256": "f910c3cc063c4a4482365c5f9ab40d122fadd23955459d2a5b8cd2c8673c3259",
+          "replay_sha256": "dc6a3fd87c7b5805e6270c5ea5fd44ad4257c063144475007ba2d5f81e9dd89d",
+          "pbp_sha256": "5efddab867b627efb0a900b3537bffc96e97eb1b880715c01fc5f96162abb436"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020386",
+      "eventId": 801,
+      "shooterId": "8480289",
+      "goalieId": "8480280",
+      "date": "2026-11-25",
+      "period": 2,
+      "timeInPeriod": "17:53",
+      "officialShotType": "backhand",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "wrist",
+          "prior_sources": [
+            "https://www.nhl.com/news/winnipeg-jets-boston-bruins-game-recap-november-25-2026"
+          ],
+          "replacement": "put_back",
+          "source": "https://nhl.com/video/wpg-bos-barron-scores-goal-against-jeremy-swayman-6408899566112",
+          "observation": "Ferraro owns original wrist shot. After save, Barron pokes rebound home, physical put-back; preserve original official backhand release label.",
+          "observed_at": "2026-12-25T14:46:57.295927+00:00",
+          "recap_sha256": "d2b8fab0c27d6ee3b121f7a1111031ff84fe62745b03a38efdd4e7fc29694610",
+          "clip_description_sha256": "47755938791d95f1f48f645dcf114db72ee1009ed95e88900dab2f30e51837f5",
+          "replay_sha256": "3ae2b8d2a473fa66208db24b8d3da7ad118c31c785a224e802db5493db712a27",
+          "pbp_sha256": "f9118eb3a707978f49c1cda326dc347dc8c0467e8d1f5a6871d74323b76b8065"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020101",
+      "eventId": 104,
+      "shooterId": "8475158",
+      "goalieId": "8478499",
+      "date": "2026-10-13",
+      "period": 1,
+      "timeInPeriod": "03:55",
+      "officialShotType": "backhand",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "l_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/vegas-golden-knights-nashville-predators-game-recap-october-13-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/vgk-nsh-o-reilly-scores-goal-against-adin-hill-6406807917112",
+          "observation": "Forsberg releases from the left circle; O\u2019Reilly finishes the rebound next to the crease, not from that circle.",
+          "observed_at": "2026-12-25T07:48:19.744003+00:00",
+          "recap_sha256": "33873759526040f9e8cc1fc52c747cc1f467c99e6ec5868bd71cd73cd976d2f3",
+          "clip_description_sha256": "c302d7cbcabaa991c2b66cb14bce9ae4cec0ae8e93400e6785a042c98abf2248",
+          "replay_sha256": "6a93f423ddea701637f36a63f753cf0bfb0692f25f9a4f2e402e1236222aabd4",
+          "pbp_sha256": "a2f46bea57eb3f32f093bc3861f7327006614b2a30d8e283d0682ca1a840bc2c"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020165",
+      "eventId": 351,
+      "shooterId": "8482078",
+      "goalieId": "8480947",
+      "date": "2026-10-22",
+      "period": 1,
+      "timeInPeriod": "08:56",
+      "officialShotType": "backhand",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "l_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/detroit-red-wings-vancouver-canucks-game-recap-october-22-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/det-van-raymond-scores-ppg-against-kevin-lankinen-6407268470112",
+          "observation": "DeBrincat introduces the puck from the left circle; Raymond reaches into the crease to backhand home the loose puck.",
+          "observed_at": "2026-12-25T07:48:19.744003+00:00",
+          "recap_sha256": "71b31e73787962b58724e8b3c4e3d1be8dfd694d29ad784d7b1750da5db41ece",
+          "clip_description_sha256": "3781ce42b4d5a5cbb6fa39e2511a4cb39a6d9118ba9aabacbb4ba86eb978d501",
+          "replay_sha256": "9804044dd248861b623fe5d4bcd65f008bb8bc51c6b76d6752bd3ecb37b7b602",
+          "pbp_sha256": "4abd1b8edef73a8df2695b2f7fe7974ac4db846fad219d95222bb1f328fe222e"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020252",
+      "eventId": 848,
+      "shooterId": "8483679",
+      "goalieId": "8479394",
+      "date": "2026-11-05",
+      "period": 3,
+      "timeInPeriod": "02:02",
+      "officialShotType": "snap",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "l_point",
+          "prior_sources": [
+            "https://www.nhl.com/news/vegas-golden-knights-detroit-red-wings-game-recap-november-5-2026"
+          ],
+          "replacement": "r_circle",
+          "source": "https://nhl.com/video/anton-johansson-with-a-goal-vs-vegas-golden-knights-6407994531112",
+          "observation": "Mazur takes the first shot from the left point; Johansson collects the end-board carom and shoots from the bottom of the right circle. Exact recap names right circle for Johansson.",
+          "observed_at": "2026-12-25T07:48:19.744003+00:00",
+          "recap_sha256": "05fc83f52d564b3b917c39fdc8b47008fd04eaf0637a003eb6b8938f583831af",
+          "clip_description_sha256": "8a44400334908bdc214e6928d64b0a5a0003b8c7cfd4a46d5f4213c6eea0171b",
+          "replay_sha256": "f827dd47291f2c53a059e01f58e8d0741f23071bbde06fbaf559a9396c693a52",
+          "pbp_sha256": "3e2bf6781e103e2bd4fafcb7ad8e875e941f0ecdc91ea54eab957b9fd1ee98a0"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020270",
+      "eventId": 578,
+      "shooterId": "8480990",
+      "goalieId": "8478009",
+      "date": "2026-11-07",
+      "period": 2,
+      "timeInPeriod": "04:42",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "r_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/new-jersey-devils-new-york-islanders-game-recap-november-7-2026"
+          ],
+          "replacement": null,
+          "source": "https://nhl.com/video/njd-nyi-chisholm-scores-goal-against-ilya-sorokin-6408084096112",
+          "observation": "Bratt shoots from the right circle. Chisholm is adjacent to the goal line left of the crease, not in the right circle. Remove the wrong actor lane; do not force a different exact category.",
+          "observed_at": "2026-12-25T07:48:19.744003+00:00",
+          "recap_sha256": "41e608669a4c3e231d51534908ebc294fa602fa053dc0733026596eba68c0c9a",
+          "clip_description_sha256": "2dcf3b7af37d1d561edd234c77e9b1c33ed1f88f4f81cb685d12402c14846915",
+          "replay_sha256": "d641ed9fc5e4fc25ffd77169a705acb2fb5fb2618ff3bf83c9730b37a165640a",
+          "pbp_sha256": "5eb295f9661d6e28e48e35f9e593e7ea3f43ae1dfb8b601945093f90f0da4543"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020377",
+      "eventId": 153,
+      "shooterId": "8484390",
+      "goalieId": "8480947",
+      "date": "2026-11-22",
+      "period": 3,
+      "timeInPeriod": "11:07",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "r_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/chicago-blackhawks-vancouver-canucks-game-recap-november-22-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/chi-van-kantserov-scores-ppg-against-kevin-lankinen-6408750134112",
+          "observation": "Kane shoots from the right circle and Lankinen stops the shot. Kantserov sweeps the rebound into the goal from the edge of the crease.",
+          "observed_at": "2026-12-25T07:48:19.744003+00:00",
+          "recap_sha256": "11c6bdce8038dd5fa355146ec1e02a2671ee197236ee526dc81efeb4464db360",
+          "clip_description_sha256": "f679afaa319b11350f8bb6480d33d3c5109ba019b8a683819affdb527a919af7",
+          "replay_sha256": "7da08a77141c75c352fe2e4575b8de0dd8fe8cf7a99a6959907bae729219c2dc",
+          "pbp_sha256": "162cf172570ace3c89e952437caab4432426a6130884f34be58a48e4a62d9fc5"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020384",
+      "eventId": 192,
+      "shooterId": "8475726",
+      "goalieId": "8479406",
+      "date": "2026-11-23",
+      "period": 1,
+      "timeInPeriod": "10:47",
+      "officialShotType": "backhand",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "l_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/minnesota-wild-san-jose-sharks-game-recap-november-23-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/min-sjs-toffoli-scores-ppg-against-filip-gustavsson-6408797245112",
+          "observation": "Marchment takes the left-circle shot; Toffoli collects the rebound near the blue paint and backhands the puck into the opening.",
+          "observed_at": "2026-12-25T07:48:19.744003+00:00",
+          "recap_sha256": "ba871ead6a8c10b72eae7ebb5304d19094461c1f0b567af5aafdabf9213f3a99",
+          "clip_description_sha256": "f4e1d8293330518bcfb45df40763e4fbdd26115e058f011679b56e492d50963b",
+          "replay_sha256": "35f7822e645a575c0a5b623dea1188c7003e5250f7d721842948977cf45707e9",
+          "pbp_sha256": "c2211841b08ce5a0daa87099cda7a5c97693210820cfb26d74da9e000e03ff11"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020465",
+      "eventId": 151,
+      "shooterId": "8477933",
+      "goalieId": "8484170",
+      "date": "2026-12-05",
+      "period": 1,
+      "timeInPeriod": "01:17",
+      "officialShotType": "backhand",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "r_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/florida-panthers-montreal-canadiens-game-recap-december-5-2026"
+          ],
+          "replacement": "low_slot",
+          "source": "https://nhl.com/video/fla-mtl-reinhart-scores-goal-against-jacob-fowler-6409321733112",
+          "observation": "Ekblad shoots from the right circle; Reinhart finishes the rebound from the left side of the low slot, not from the right circle.",
+          "observed_at": "2026-12-25T07:48:19.744003+00:00",
+          "recap_sha256": "937b31460cb8de2973a90cd44527ec562a4e994d5a0f3ef4ecfa9887e4aaa822",
+          "clip_description_sha256": "7e4768d2efcfc1125b087fdc283d20f3d59f6b9c715d4e1a73b7a75c5c6242bc",
+          "replay_sha256": "7226107bea4540785e69a9fcf8975d88c3bcd77553837506bbd6ee8a5a08f148",
+          "pbp_sha256": "95927070dd0b5bbd2de397e3bf0535e65a31e6e18b1a7ee1688de59348990526"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020479",
+      "eventId": 458,
+      "shooterId": "8478472",
+      "goalieId": "8481519",
+      "date": "2026-12-06",
+      "period": 2,
+      "timeInPeriod": "02:08",
+      "officialShotType": "backhand",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "r_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/edmonton-oilers-chicago-blackhawks-game-recap-december-6-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/edm-chi-joseph-scores-goal-against-spencer-knight-6409363666112",
+          "observation": "Formenton releases in the right circle; Joseph finishes the loose puck immediately in front of the crease.",
+          "observed_at": "2026-12-25T07:48:19.744003+00:00",
+          "recap_sha256": "92b79956656c59b1b78c4237b461e397d3993eaf3cbe953b5999d5d22f280a1b",
+          "clip_description_sha256": "b459cc02e9a6246d1e8487c0919bce0a70816454e5df65e5f4a65720d1b293f9",
+          "replay_sha256": "fb97a3ff78c2aa378e95453bd5afa85f3b3ee37bebdcf6621445ba8d1c4d80e8",
+          "pbp_sha256": "77f0fbcc234439ae4c8849f13fffa0ce9594190ab58130c1a58ea696a0eb5bde"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020504",
+      "eventId": 401,
+      "shooterId": "8480028",
+      "goalieId": "8478009",
+      "date": "2026-12-10",
+      "period": 1,
+      "timeInPeriod": "16:56",
+      "officialShotType": "tip-in",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "r_point",
+          "prior_sources": [
+            "https://www.nhl.com/news/calgary-flames-new-york-islanders-game-recap-december-10-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/cgy-nyi-frost-scores-goal-against-ilya-sorokin-6409537034112",
+          "observation": "Kuznetsov takes the point shot; Frost pokes the loose puck from directly in the crease.",
+          "observed_at": "2026-12-25T07:48:19.744003+00:00",
+          "recap_sha256": "bd9bb5c88601604b3ff887d016023d6ccaa90852211f833dfdf110dde1556d73",
+          "clip_description_sha256": "d31c76a0b35044a4bb5e9079ecb9fa2bf93f2ab2d262f9bac6e7fec6617d48c1",
+          "replay_sha256": "403d8c0365daa1e9d7f6192723b4b1354ef54051ce8f91b179062d6f78ab67d1",
+          "pbp_sha256": "50002e0d6500f588241afea2e1fe87636c07f3ff841ba076b2b8d1d325087d00"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020587",
+      "eventId": 507,
+      "shooterId": "8482660",
+      "goalieId": "8479361",
+      "date": "2026-12-21",
+      "period": 3,
+      "timeInPeriod": "08:38",
+      "officialShotType": "backhand",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "high_slot",
+          "prior_sources": [
+            "https://www.nhl.com/news/columbus-blue-jackets-philadelphia-flyers-game-recap-december-21-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/cbj-phi-johnson-scores-goal-against-joseph-woll-6410018274112",
+          "observation": "High-slot shot belongs to Severson; Johnson touches the puck at the crease. Both descriptions place the final touch near the goal, even though they differ on finishing-action subtype. Only the lane is corrected here.",
+          "observed_at": "2026-12-25T07:48:19.744003+00:00",
+          "recap_sha256": "bb82f8218a04ba7fe3a3e499e1e15e329604a51f1ba4a4d949e5f57ddaf2e01a",
+          "clip_description_sha256": "fbb60a61ef8c1b3afc7302c5135b51a1fd3b8087c9adeb08fb29c958e60325a4",
+          "replay_sha256": "72be20ff9dd3f88820edc8da517d32d203781fe61e6c6d92153f1b15eb3d3a64",
+          "pbp_sha256": "5c99a18f534301cf3e0ef3837843fb3914263d6966c1c5dbc13f137b64b28ae6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020115",
+      "eventId": 885,
+      "shooterId": "8475158",
+      "goalieId": "8477968",
+      "date": "2026-10-15",
+      "period": 3,
+      "timeInPeriod": "09:05",
+      "officialShotType": "backhand",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "l_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/san-jose-sharks-nashville-predators-game-recap-october-15-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/sjs-nsh-o-reilly-scores-ppg-against-alex-nedeljkovic-6406943808112",
+          "observation": "Marchessault shoots from the circle; O\u2019Reilly chips his own final touch at the crease.",
+          "observed_at": "2026-12-25T08:46:47.720718+00:00",
+          "recap_sha256": "a34c3e8eed572ce970d22af0c0b57b3ad0f69a08e3d2efdbab96747df27261fa",
+          "clip_description_sha256": "7143c4b9884ca0706be4fcfce43cbc0d5184d460995a32c668ad1c5171fa5ff8",
+          "replay_sha256": "0b472cadf5bff37e1d8e78dd771c399fc4d4a15908845c70be87c9c0559444b1",
+          "pbp_sha256": "da1e7804c445f36db14b4923c7d48cdcc002f00f6e1b223a31e206743e2e43a9"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020152",
+      "eventId": 460,
+      "shooterId": "8481533",
+      "goalieId": "8480045",
+      "date": "2026-10-21",
+      "period": 1,
+      "timeInPeriod": "19:17",
+      "officialShotType": "bat",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "r_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/philadelphia-flyers-buffalo-sabres-game-recap-october-21-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/phi-buf-zegras-scores-ppg-against-ukko-pekka-luukkonen-6407207917112",
+          "observation": "Michkov takes the right-circle shot; Zegras bats the rebound immediately in front of the net, at the top of the crease. The recap misnames a goalie but official credited identity and video match.",
+          "observed_at": "2026-12-25T08:46:47.720718+00:00",
+          "recap_sha256": "fea6f7050b35be8e58b5f78d7bfec2edef3e601d01b97d267ff38fa7f66f0153",
+          "clip_description_sha256": "579723c09dcc99989157120cacb442b2b4a1bde266fda1ff277cbfd25e61d00b",
+          "replay_sha256": "671865e3d63756f45cc30bcf3d65b8e38bc5db4a85d0ddc44163b408df600bdb",
+          "pbp_sha256": "69ff6824259777cd0c5bb2cf6ddaa25dc088cd09bb50098b03553157f7b79d5e"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020160",
+      "eventId": 520,
+      "shooterId": "8479353",
+      "goalieId": "8480981",
+      "date": "2026-10-22",
+      "period": 2,
+      "timeInPeriod": "05:38",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "l_point",
+          "prior_sources": [
+            "https://www.nhl.com/news/vegas-golden-knights-st-louis-blues-game-recap-october-22-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/vgk-stl-howden-scores-goal-against-joel-hofer-6407266888112",
+          "observation": "Hanifin releases from left point; Howden collects his loose puck and tucks it in next to the goalie in the crease.",
+          "observed_at": "2026-12-25T08:46:47.720718+00:00",
+          "recap_sha256": "bc1b0dd7c130eb4309635b6a74c79c878c299b7b5d8b55684d57bc64e2d25e31",
+          "clip_description_sha256": "f7d02196a7d02976a8880a939cde7df5cf3804576740bc37da4d356a93768484",
+          "replay_sha256": "ef4176d9330440f7638e052e8482a91b00f5b3c3666e9fb0240d742caf4c9f28",
+          "pbp_sha256": "a840f0842bdee3f8506695af651cdc12e0c9f381e1b78805634660f8d3797995"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020262",
+      "eventId": 147,
+      "shooterId": "8482097",
+      "goalieId": "8482982",
+      "date": "2026-11-06",
+      "period": 1,
+      "timeInPeriod": "06:50",
+      "officialShotType": "backhand",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "r_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/columbus-blue-jackets-buffalo-sabres-game-recap-november-6-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/cbj-buf-quinn-scores-goal-against-jet-greaves-6408044095112",
+          "observation": "Quinn shoots from the circle, drives to the net, then sweeps the rebound at the crease as documented in recap.",
+          "observed_at": "2026-12-25T08:46:47.720718+00:00",
+          "recap_sha256": "95818293a2c2a95ab0ba26f6fd6b51c617d4ad10edec67aa885bbcfb85fc6b97",
+          "clip_description_sha256": "9c127ac1b83a73c703b5dce66df2cb966a8dec593c7002de8910dd0b402f24d2",
+          "replay_sha256": "4ead9d53b6ed3a75b0d13186cae6fa9b9f34cff7851d01ee25e9d821aa8fff16",
+          "pbp_sha256": "8c416c8dea0fa5270b24a5877c21753a7710e84f20cb2f1781a2f53e40979047"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020304",
+      "eventId": 86,
+      "shooterId": "8479542",
+      "goalieId": "8482982",
+      "date": "2026-11-12",
+      "period": 1,
+      "timeInPeriod": "02:57",
+      "officialShotType": "tip-in",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "high_slot",
+          "prior_sources": [
+            "https://www.nhl.com/news/tampa-bay-lightning-columbus-blue-jackets-game-recap-november-12-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/tbl-cbj-hagel-scores-goal-against-jet-greaves-6408309088112",
+          "observation": "High-slot first release belongs to D\u2019Astous; Hagel reaches the rebound next to the blue paint.",
+          "observed_at": "2026-12-25T08:46:47.720718+00:00",
+          "recap_sha256": "4d13af9b2ce2645ca3a79729abe8249622eedd4ddce0ecbaec30632ea1a56ba2",
+          "clip_description_sha256": "1721d2a52a97819cbe24607ede3b720345566eebc752275974743a7fee226116",
+          "replay_sha256": "dceecc61bfe0e8d134c17f83fa7d7f5337645194bfbabaf5eb385e271039e902",
+          "pbp_sha256": "0de1946f94fe97cc58fa494cdd30de97e0184db705adc68356db47f53a455254"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020358",
+      "eventId": 392,
+      "shooterId": "8482740",
+      "goalieId": "8478499",
+      "date": "2026-11-19",
+      "period": 1,
+      "timeInPeriod": "14:35",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "r_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/dallas-stars-vegas-golden-knights-game-recap-november-19-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/dal-vgk-johnston-scores-goal-against-adin-hill-6408634963112",
+          "observation": "Johnston drives past the defense, first shot from circle, retrieves his own rebound beside the crease and puts it in from close range.",
+          "observed_at": "2026-12-25T08:46:47.720718+00:00",
+          "recap_sha256": "25060f64626a24e6cf26eae52e245a439fdb1380380a2816df2e89f2ebd7792c",
+          "clip_description_sha256": "ae70f33190133e2a175ed6a88cafd299f328820ab5c974b1995c002ace16d0d3",
+          "replay_sha256": "0f807e7cb83dec808267ca21d5c857985b62b240a7ec10b4df09ba023597de56",
+          "pbp_sha256": "b3d5ee4e9af289823b0c255fb81d6f06cbf7d7ce6598811dc65305b037f6e64d"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020447",
+      "eventId": 110,
+      "shooterId": "8476392",
+      "goalieId": "8478872",
+      "date": "2026-12-02",
+      "period": 1,
+      "timeInPeriod": "04:05",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "r_point",
+          "prior_sources": [
+            "https://www.nhl.com/news/winnipeg-jets-utah-mammoth-game-recap-december-2-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/wpg-uta-lowry-scores-goal-against-karel-vejmelka-6409187472112",
+          "observation": "Pionk shoots from the right point; Lowry reaches the loose puck at the edge of the crease.",
+          "observed_at": "2026-12-25T08:46:47.720718+00:00",
+          "recap_sha256": "301ac6dbcf4cf6ddc122174bc7ef629eddc9fe80d50eef601ba285cfadcc55bb",
+          "clip_description_sha256": "ecd77d7e54375924e5e9739b3e231c18c08e635a3247447e837639a49fb1d319",
+          "replay_sha256": "a12ce4e1aae4cf12b86b7f7277e289cca953f3d7295916891ee927a4b1492948",
+          "pbp_sha256": "b4fcac3278c2a272b22117c34c5810630ad93d2fbd1a9f487345a75b67c6eb91"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020468",
+      "eventId": 152,
+      "shooterId": "8476432",
+      "goalieId": "8481692",
+      "date": "2026-12-05",
+      "period": 2,
+      "timeInPeriod": "06:19",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "r_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/washington-capitals-calgary-flames-game-recap-december-5-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/wsh-cgy-jenner-scores-goal-against-dustin-wolf-6409327997112",
+          "observation": "Jenner taps home at the crease after a scramble; the recap right-circle reference belongs to a later Strome goal.",
+          "observed_at": "2026-12-25T08:46:47.720718+00:00",
+          "recap_sha256": "ad883c5e453ee55a47e413935fa9fe98b327a0b7399d3551293aa31b5f4fd75f",
+          "clip_description_sha256": "c3eb546d322037ca31ea908cf60af9e99cb31f33d759854cf7ff87529ef79d23",
+          "replay_sha256": "81b34bf8a5b2e19671da924e7933ad0f99e47ceefea864935bc61a82602c670e",
+          "pbp_sha256": "6dff7ec180e686a21585f36f4ca0d0bdae1aebf783b40887ce1e5e8566e41882"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020576",
+      "eventId": 201,
+      "shooterId": "8480220",
+      "goalieId": "8480280",
+      "date": "2026-12-20",
+      "period": 1,
+      "timeInPeriod": "07:57",
+      "officialShotType": "snap",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "l_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/philadelphia-flyers-boston-bruins-game-recap-december-20-2026"
+          ],
+          "replacement": "low_slot",
+          "source": "https://nhl.com/video/phi-bos-cates-scores-goal-against-jeremy-swayman-6409962501112",
+          "observation": "Martone shoots from left circle; Cates collects the deflected puck in the low slot next to the crease and scores. Recap explicitly assigns slot to Cates.",
+          "observed_at": "2026-12-25T08:46:47.720718+00:00",
+          "recap_sha256": "442005355c402c34747c3a0f95ef604544ce45494a1d42d9c84f991725071f2e",
+          "clip_description_sha256": "fdf528e9550e8cf3ef1fd0ed7eb198104546249706cce81c17325afdececd871",
+          "replay_sha256": "824f38ff3319afc78978cc0885ee05eb787440f7b84e4c796596f54777443aee",
+          "pbp_sha256": "e382df88fbc82e5c77f0f61ae85e43485fdebebb69d13c95c14fa9c558f774d7"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020594",
+      "eventId": 395,
+      "shooterId": "8477946",
+      "goalieId": "8482982",
+      "date": "2026-12-22",
+      "period": 1,
+      "timeInPeriod": "19:35",
+      "officialShotType": "snap",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "high_slot",
+          "prior_sources": [
+            "https://www.nhl.com/news/montreal-canadiens-columbus-blue-jackets-game-recap-december-22-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/mtl-cbj-larkin-scores-goal-against-jet-greaves-6410065189112",
+          "observation": "Hutson launches the high-slot shot; Larkin recovers its end-wall carom and finishes next to the crease.",
+          "observed_at": "2026-12-25T08:46:47.720718+00:00",
+          "recap_sha256": "ee66c8254d54eb331c5d76a2fa1399020c5e1b89bf573fa15e8df1d211e141ad",
+          "clip_description_sha256": "54e0349dd95b3eb234ffe0c191e46fd5357e8741e5307c98e70c13a1b44df6c6",
+          "replay_sha256": "a6b2370d626000a7f96915283510fc7012b152df6ffb14fa5518b9765fde6b16",
+          "pbp_sha256": "6cfdc3cf5382c7d169004358e1cb7b5b7ed05bb5c7206023da6da868737ccd4e"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020010",
+      "eventId": 121,
+      "shooterId": "8476459",
+      "goalieId": "8476883",
+      "date": "2026-10-01",
+      "period": 1,
+      "timeInPeriod": "05:34",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "r_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/tampa-bay-lightning-new-york-rangers-game-recap-october-1-2026"
+          ],
+          "replacement": "l_circle",
+          "source": "https://nhl.com/video/tbl-nyr-zibanejad-scores-ppg-against-andrei-vasilevskiy-6406071121112",
+          "observation": "Dorofeyev releases from right circle; the crossbar rebound reaches Zibanejad in left circle. Official recap names both actors and both locations.",
+          "observed_at": "2026-12-25T09:46:33.059031+00:00",
+          "recap_sha256": "3e336263035d8ff97704983af11cfaa28dfc010f55110f06ee16b5ee86080c26",
+          "clip_description_sha256": "bee15b00d78e0e1f3dd3b9aa6c7fa67124499b8a347b1924f77ad25740309891",
+          "replay_sha256": "f976ea301c038cf01178e700f325dbd07362a2227763e2c46ecd594f93154aed",
+          "pbp_sha256": "9477646c4977a4f323dfc04e0f9c41eb9e4998a708033eb9702f7dfabbb77717"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020014",
+      "eventId": 184,
+      "shooterId": "8474586",
+      "goalieId": "8481692",
+      "date": "2026-10-01",
+      "period": 1,
+      "timeInPeriod": "09:10",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "r_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/seattle-kraken-calgary-flames-game-recap-october-1-2026"
+          ],
+          "replacement": "crease",
+          "source": "https://nhl.com/video/sea-cgy-eberle-scores-ppg-against-dustin-wolf-6406080578112",
+          "observation": "McCann releases from the top of the right circle; Eberle collects the deflected puck and finishes immediately beside the crease. Official recap explicitly separates initial shooter and final scorer.",
+          "observed_at": "2026-12-25T09:46:33.059031+00:00",
+          "recap_sha256": "88b8ef84a8759b83ad4f52a72a1fa50c2fcc72a30f96a1ebe9251b89eaeac4ed",
+          "clip_description_sha256": "92fb3baaabf703586b2c71966d1c8c64cd8b1e038b4980335180a0b7b461d5f1",
+          "replay_sha256": "8334a0cb2d6134d41cffd1d3a96b2bff524963c24379740d6f9f0664f7cb9ea3",
+          "pbp_sha256": "ebe86458fb41b3f2728e7e2a0b4137ea9fa4e53327ea2ae4963a1238874758c5"
+        }
+      ]
+    }
+  ]
+}
