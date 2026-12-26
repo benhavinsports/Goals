@@ -591,6 +591,14 @@
     },
     {
       "game_id": "2026020610",
+      "player_id": "8477942",
+      "player": "Kevin Fiala",
+      "team": "LAK",
+      "opponent": "UTA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020610",
       "player_id": "8475287",
       "player": "Erik Haula",
       "team": "LAK",
@@ -641,14 +649,6 @@
       "game_id": "2026020610",
       "player_id": "8478550",
       "player": "Artemi Panarin",
-      "team": "LAK",
-      "opponent": "UTA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020610",
-      "player_id": "8470621",
-      "player": "Corey Perry",
       "team": "LAK",
       "opponent": "UTA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -1330,6 +1330,14 @@
     },
     {
       "game_id": "2026020610",
+      "player_id": "8477942",
+      "player": "Kevin Fiala",
+      "team": "LAK",
+      "opponent": "UTA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020610",
       "player_id": "8475287",
       "player": "Erik Haula",
       "team": "LAK",
@@ -1380,14 +1388,6 @@
       "game_id": "2026020610",
       "player_id": "8478550",
       "player": "Artemi Panarin",
-      "team": "LAK",
-      "opponent": "UTA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020610",
-      "player_id": "8470621",
-      "player": "Corey Perry",
       "team": "LAK",
       "opponent": "UTA",
       "status": "G9 SUPPORTED"
@@ -1482,11 +1482,11 @@
     }
   ],
   "evaluated_players": 92,
-  "publishedAt": "2026-12-26T18:14:39.564286+00:00",
-  "as_of": "2026-12-26T18:13:44Z",
-  "run_id": "2026-12-26.projected.3f12cb83b47d852fc3cb4de9.dna-g0-g10",
-  "source_commit": "9de6e4921f3ddb251a65d2ed3f3e579f53c89245",
-  "source_workflow_run_id": "51987885932",
+  "publishedAt": "2026-12-26T20:29:17.773681+00:00",
+  "as_of": "2026-12-26T20:28:27Z",
+  "run_id": "2026-12-26.projected.f24161cc7d0d788eb5cb2244.dna-g0-g10",
+  "source_commit": "35969c1786e0d41875a32859347b518966132b22",
+  "source_workflow_run_id": "52004078520",
   "trigger_event": "schedule",
   "games_covered": 11,
   "games_scheduled": 11,
@@ -1500,7 +1500,7 @@
     "snapshot_review_events_available": 1411,
     "snapshot_review_event_matches": 1246,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 366,
+    "snapshot_review_fields_applied": 367,
     "snapshot_review_source_receipts_added": 1306,
     "enriched_events": 1648,
     "conflict_count": 82,
