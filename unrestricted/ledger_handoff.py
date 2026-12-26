@@ -14,6 +14,7 @@ except ImportError:
     from nhl_true_blender_engine.player_ledger_snapshot_review import FIELDS as REVIEW_FIELDS, enrich as enrich_snapshot_review, load as load_snapshot_review
 
 from nhl_true_blender_engine.player_ledger_supersessions import load_corrections, apply_corrections
+from nhl_true_blender_engine.player_ledger_resolutions import restore_prior_reviews
 
 
 def label(value):
@@ -51,7 +52,7 @@ def available_review_fields(row, cutoff):
         if result is row:result=dict(row)
         if visible:result["ledgerFieldSupersessions"]=visible
         else:result.pop("ledgerFieldSupersessions",None)
-    return result
+    return restore_prior_reviews(result,cutoff.isoformat() if hasattr(cutoff,"isoformat") else cutoff)
 
 
 def event_key(row):
@@ -490,7 +491,7 @@ def published_card_archetype_evidence(card, kind, season, as_of):
                             card.get("player_id")))
 
     official = {
-        game_event_key(row): row
+        game_event_key(row): available_review_fields(row,as_of)
         for row in card.get("official_goal_events", [])
         if belongs_to_card(row) and game_event_key(row)[0] and game_event_key(row)[1]
     }
@@ -504,6 +505,7 @@ def published_card_archetype_evidence(card, kind, season, as_of):
 
     evidence = {}
     for event in card.get("joined_goal_events", []) or []:
+        event=available_review_fields(event,as_of)
         key = game_event_key(event)
         if not belongs_to_card(event) or not all(key):
             continue
