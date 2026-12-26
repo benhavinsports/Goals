@@ -195,7 +195,7 @@
       "player": "Tage Thompson",
       "team": "BUF",
       "opponent": "NJD",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020603",
@@ -299,7 +299,7 @@
       "player": "Sidney Crosby",
       "team": "PIT",
       "opponent": "CAR",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020606",
@@ -347,14 +347,6 @@
       "player": "Bryan Rust",
       "team": "PIT",
       "opponent": "CAR",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020607",
-      "player_id": "8479525",
-      "player": "Ross Colton",
-      "team": "NSH",
-      "opponent": "DET",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
@@ -723,7 +715,7 @@
       "player": "Jack Eichel",
       "team": "VGK",
       "opponent": "SJS",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020611",
@@ -958,7 +950,7 @@
       "player": "Tage Thompson",
       "team": "BUF",
       "opponent": "NJD",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020603",
@@ -1062,7 +1054,7 @@
       "player": "Sidney Crosby",
       "team": "PIT",
       "opponent": "CAR",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020606",
@@ -1110,14 +1102,6 @@
       "player": "Bryan Rust",
       "team": "PIT",
       "opponent": "CAR",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020607",
-      "player_id": "8479525",
-      "player": "Ross Colton",
-      "team": "NSH",
-      "opponent": "DET",
       "status": "G9 SUPPORTED"
     },
     {
@@ -1486,7 +1470,7 @@
       "player": "Jack Eichel",
       "team": "VGK",
       "opponent": "SJS",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020611",
@@ -1529,12 +1513,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 95,
-  "publishedAt": "2026-12-26T09:07:11.248137+00:00",
-  "as_of": "2026-12-26T09:06:01Z",
-  "run_id": "2026-12-26.projected.9b7d8e383fa7f5cb37ca1181.dna-g0-g10",
-  "source_commit": "d84fdb47a329d7e5b6556470e74fba5adeac09d0",
-  "source_workflow_run_id": "51925528428",
+  "evaluated_players": 94,
+  "publishedAt": "2026-12-26T13:15:23.418528+00:00",
+  "as_of": "2026-12-26T13:14:26Z",
+  "run_id": "2026-12-26.projected.9b66b4f5a93895ad5bb13e84.dna-g0-g10",
+  "source_commit": "93c7f106198daa39ab23f6a613d053f39f51feb0",
+  "source_workflow_run_id": "51952718437",
   "trigger_event": "schedule",
   "games_covered": 11,
   "games_scheduled": 11,
@@ -1542,13 +1526,13 @@
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
     "clip_event_matches": 792,
-    "clip_fields_applied": 314,
+    "clip_fields_applied": 329,
     "clip_source_receipts_added": 2,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
     "snapshot_review_event_matches": 1239,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 342,
+    "snapshot_review_fields_applied": 362,
     "snapshot_review_source_receipts_added": 1301,
     "enriched_events": 1636,
     "conflict_count": 84,
