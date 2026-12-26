@@ -9,6 +9,7 @@ from .player_ledger_recaps import collect as collect_recaps, enrich as enrich_re
 from .player_ledger_snapshot_review import (enrich as enrich_snapshot_review, load as load_snapshot_review,
                                             enrich_live, load_live_all, publish_reviewed_live_fields)
 from .player_ledger_conflicts import attach as attach_field_reviews, index as index_field_reviews
+from .player_ledger_resolutions import load_resolutions, apply_to_groups
 from .player_ledger_supersessions import load_corrections,apply_corrections,apply_scouting_corrections
 import argparse
 import hashlib
@@ -470,6 +471,7 @@ def build(permanent, master, scouting, annotations, official=None, context=None,
     attach_matching_mirror_receipt(groups, official_by_key)
 
     generated = datetime.now(timezone.utc).isoformat()
+    conflict_summary = apply_to_groups(groups, official.get("dated_resolutions", []), official.get("live_snapshot_review", {}), conflict_summary, as_of=generated)
     stamps = [str(x) for x in (
         permanent.get("as_of"), master.get("observed_at"), scouting.get("as_of"), annotations.get("as_of")
     ) if x]
@@ -578,6 +580,7 @@ def main():
     if official["coverage"]["season"] == "20262027":
         official["snapshot_review"] = load_snapshot_review()
         official["live_snapshot_review"] = load_live_all()
+        official["dated_resolutions"] = load_resolutions(as_of=datetime.now(timezone.utc).isoformat())
         official["source_corrections"] = load_corrections()
     official["archived_profile_identities"] = read_json(args.identity_receipts, required=False)
     clips = read_json(args.goal_clips, required=False)

@@ -7,7 +7,9 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from nhl_true_blender_engine.player_ledger_snapshot_review import FIELDS
+from nhl_true_blender_engine.player_ledger_snapshot_review import FIELDS, load_live_all
+from nhl_true_blender_engine.player_ledger_resolutions import apply_resolution, active_summary, load_resolutions
+from nhl_true_blender_engine.player_ledger_conflicts import attach as attach_field_reviews
 from nhl_true_blender_engine.player_ledger_conflicts import index as index_field_reviews
 
 PARTS = {
@@ -48,7 +50,7 @@ def latest_observation(rows):
     return max(rows or [], key=lambda row: str(row.get("published_at") or row.get("snapshot_as_of") or ""), default={})
 
 
-def audit(snapshot, disputes=None):
+def audit(snapshot, disputes=None, resolutions=None, dated_index=None):
     generated = snapshot["generated_at"]
     season = str(snapshot["official_season_coverage"]["season"])
     failures, roles = [], []
@@ -56,12 +58,6 @@ def audit(snapshot, disputes=None):
     field_states = {f: Counter() for f in FIELDS}
     provenance = {}
     review_index, review_summary = index_field_reviews(disputes or {})
-    dispute_keys = {
-        (*key, review["field"]): review
-        for key, reviews in review_index.items()
-        for review in reviews
-        if not review["resolved"]
-    }
     for kind, owner_key in PARTS.items():
         official[kind], joined[kind] = {}, {}
         for pid, card in sorted(snapshot[kind].items()):
@@ -75,6 +71,39 @@ def audit(snapshot, disputes=None):
                     if str(event.get(owner_key)) != pid or k in destination[kind]:
                         failures.append({"problem": "event_owner_or_duplicate", "role": kind, "id": pid, "event": k, "view": field})
                     destination[kind][k] = event
+    applied=[]
+    for r in resolutions or []:
+        k=tuple(r["key"]); field=r["field"]; expected_reviews=review_index.get(k)
+        rebuilt=[]
+        for view in (official,joined):
+            for role in PARTS:
+                actual=view[role].get(k[:2])
+                if not actual or not expected_reviews or field not in FIELDS:
+                    continue
+                reconstructed=dict(actual)
+                for f in (field,FIELDS[field],field+"PublishedAt"):
+                    reconstructed.pop(f,None)
+                attach_field_reviews(reconstructed,review_index)
+                expected=apply_resolution(reconstructed,r,dated_index or {},as_of=generated)
+                if expected is reconstructed or any(expected.get(f)!=actual.get(f) for f in (
+                    field,FIELDS[field],field+"PublishedAt","field_reviews","field_conflicts","field_review_status")):
+                    continue
+                rebuilt.append(expected)
+        if len(rebuilt)!=4 or any(e["field_reviews"]!=rebuilt[0]["field_reviews"] for e in rebuilt):
+            failures.append({"problem":"dated_resolution_invalid_or_incomplete","event":k,"field":field})
+            continue
+        prior=next(v for v in expected_reviews if v["field"]==field and not v["resolved"])
+        applied.append((r,prior))
+        review_index[k]=rebuilt[0]["field_reviews"]
+    review_summary=active_summary(review_summary,applied)
+    if applied and snapshot.get("field_review_summary")!=review_summary:
+        failures.append({"problem":"dated_resolution_summary_mismatch"})
+    dispute_keys = {
+        (*key, review["field"]): review
+        for key, reviews in review_index.items()
+        for review in reviews
+        if not review["resolved"]
+    }
     shared_ids = sorted(snapshot["skaters"].keys() & snapshot["goalies"].keys())
     for pid in shared_ids:
         scoring_view = snapshot["skaters"][pid]
@@ -228,7 +257,8 @@ def main():
             register = json.loads(path.read_bytes())
             if register.get("results"):
                 registers.append(register)
-    doc = audit(json.loads(raw), {"registers": registers})
+    snapshot=json.loads(raw)
+    doc = audit(snapshot, {"registers": registers}, load_resolutions(as_of=snapshot["generated_at"]), load_live_all(as_of=snapshot["generated_at"]))
     doc["input"] = {"sha256": hashlib.sha256(raw).hexdigest()}
     args.output.write_text(json.dumps(doc, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n")
     print(json.dumps({k: doc[k] for k in ("generated_at", "technical_integrity", "profile_totals", "credited_goals", "event_field_states", "open_conflict_fields_in_frozen_review", "open_conflict_fields_in_live_review", "open_conflict_fields_total", "field_review_summary")}, sort_keys=True))

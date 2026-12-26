@@ -1,0 +1,756 @@
+{
+  "schema_version": 1,
+  "season": "20262027",
+  "snapshot_as_of": "2026-12-26T01:56:14.161648+00:00",
+  "events": [
+    {
+      "gameId": "2026020092",
+      "eventId": 77,
+      "shooterId": "8482803",
+      "goalieId": "8484170",
+      "date": "2026-10-13",
+      "period": 1,
+      "timeInPeriod": "02:16",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "456d333ad7b030cc5ab54b97e87ae568b286773fc892d7573ebc3da2e7e33ac6",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_recap",
+          "value": "point_shooter_through_traffic",
+          "source": "https://www.nhl.com/news/buffalo-sabres-montreal-canadiens-game-recap-october-13-2026",
+          "source_sha256": "aca471b143d6b67c6b27bbf49be70a84fbcba95d616cabcf54aa9728e70a1109",
+          "review_replay_sha256": "a471867e170ae9f35d562448012c23a52b2d46ce8843e8e038b55403e136b64c",
+          "review_replay_seconds": [
+            26,
+            35
+          ],
+          "observed_at": "2026-12-25T19:45:17.208100+00:00",
+          "observation": "Official recap and alternate replay show the credited player shooting from the left point; puck travels through the net-front players and deflects off a Montreal defender, not the credited shooter. Does not resolve wrist versus snap."
+        }
+      }
+    },
+    {
+      "gameId": "2026020169",
+      "eventId": 838,
+      "shooterId": "8477488",
+      "goalieId": "8476341",
+      "date": "2026-10-24",
+      "period": 3,
+      "timeInPeriod": "08:08",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "46eef23669a74e0af1fc0a022d0591185dee202f07e0b9df79bc4365664a23d4",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "value": "mobile_defenseman_stepping_inside",
+          "source": "https://nhl.com/video/lak-njd-pesce-scores-goal-against-anton-forsberg-6407351707112",
+          "source_sha256": "73de1a78b0b49a12ed7432ef02f03b676654aa64a7ca2a93f4d6dbb414b448ad",
+          "observed_at": "2026-12-25T17:46:22.067400+00:00",
+          "observation": "Official clip identifies wrist finish in high slot; replay 9\u201314 and 24\u201327 seconds shows #22 moving from perimeter to high slot and carrying around defender before wrist release. PBP confirms identity and wrist label.",
+          "review_replay_sha256": "a2a7dcddbb088cd769e1c2bf7729255dcd82ce9fda078b4195f343e94cf207df"
+        },
+        "finishingAction": {
+          "type": "official_clip",
+          "value": "wrist",
+          "source": "https://nhl.com/video/lak-njd-pesce-scores-goal-against-anton-forsberg-6407351707112",
+          "source_sha256": "73de1a78b0b49a12ed7432ef02f03b676654aa64a7ca2a93f4d6dbb414b448ad",
+          "observed_at": "2026-12-25T17:46:22.067400+00:00",
+          "observation": "Official clip identifies wrist finish in high slot; replay 9\u201314 and 24\u201327 seconds shows #22 moving from perimeter to high slot and carrying around defender before wrist release. PBP confirms identity and wrist label.",
+          "review_replay_sha256": "a2a7dcddbb088cd769e1c2bf7729255dcd82ce9fda078b4195f343e94cf207df"
+        }
+      }
+    },
+    {
+      "gameId": "2026020120",
+      "eventId": 574,
+      "shooterId": "8483017",
+      "goalieId": "8480843",
+      "date": "2026-10-16",
+      "period": 2,
+      "timeInPeriod": "03:15",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "cd745c8f3812f2ae42e6ec424b6f6e709154f10f8743f4ab28c8ec9e362997b7",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/bos-ana-brunet-scores-ppg-against-lukas-dostal-6406995562112",
+          "source_sha256": "8d5e2aec6b621e227a21d4776f2567c89bd2c83d17a6f569b2cab4ecf78e2cb3",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-25T22:47:16.609434+00:00",
+          "review_replay_sha256": "3dff4b660df8ed938ee43745a5560440a161bb0a3a64c805bb650d86da7c61cd",
+          "review_replay_seconds": [
+            29,
+            33
+          ],
+          "observation": "Credited #42 receives along blue line, releases from point with defenders and teammate crossing goalie sightline. Exact official caption corroborates point shot. Shot subtype not independently established."
+        }
+      }
+    },
+    {
+      "gameId": "2026020535",
+      "eventId": 304,
+      "shooterId": "8474568",
+      "goalieId": "8482137",
+      "date": "2026-12-14",
+      "period": 1,
+      "timeInPeriod": "15:20",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "5d542484a25f0160e5d8a5ffc4e9a4a7a34ef51d8bd38e138f63279cb09542ca",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/van-sjs-schenn-scores-goal-against-yaroslav-askarov-6409718870112",
+          "source_sha256": "cc241d6f8b89dc00b7eb59a1d3f27ab4a0478f647b54443dea6e6348dea8f490",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-25T22:47:16.609434+00:00",
+          "review_replay_sha256": "76397a67f343f5518cd25525de5f503c386e1da760bd19fadcd0b477b85060c5",
+          "review_replay_seconds": [
+            34,
+            39
+          ],
+          "observation": "Credited #2 at blue line releases long shot toward net through clustered defending and attacking players in slot. Official caption corroborates blue-line release."
+        }
+      }
+    },
+    {
+      "gameId": "2026020535",
+      "eventId": 74,
+      "shooterId": "8484152",
+      "goalieId": "8480947",
+      "date": "2026-12-14",
+      "period": 1,
+      "timeInPeriod": "01:50",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "5d542484a25f0160e5d8a5ffc4e9a4a7a34ef51d8bd38e138f63279cb09542ca",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/van-sjs-cagnoni-scores-goal-against-kevin-lankinen-6409715207112",
+          "source_sha256": "582e4018c85d59615c976188fc4c6d18ecee8737d5ad8a367d656d6631fc514b",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-25T22:47:16.609434+00:00",
+          "review_replay_sha256": "15133970b55e53d777c27d69e449275b5e381c5cd939802d7152faed2ef48674",
+          "review_replay_seconds": [
+            33,
+            40
+          ],
+          "observation": "Official caption corroborates slap from point. Behind-net replay shows point release through net-front traffic, credited #42."
+        }
+      }
+    },
+    {
+      "gameId": "2026020089",
+      "eventId": 446,
+      "shooterId": "8478397",
+      "goalieId": "8482661",
+      "date": "2026-10-12",
+      "period": 2,
+      "timeInPeriod": "02:37",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "49c6bf5757e8ed2fc6c7783a2f13a697d2762b989d1c9cb5bb0f5ab21703e9c5",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/vgk-min-andersson-scores-goal-against-jesper-wallstedt-6406724695112",
+          "source_sha256": "317f28544474ec78ba49265862c579907d28d8a74b9f42b6899185854bc77531",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-25T23:45:55.993737+00:00",
+          "review_replay_sha256": "d8f0afcec6c9facd1177dbb6c31e42fb4caf3dbe9121442a1444d4d07c81d006",
+          "review_replay_seconds": [
+            25,
+            30
+          ],
+          "observation": "Credited point shooter winds up and releases with multiple skaters between the release and goal; exact caption confirms point release and NHL event is slap."
+        },
+        "finishingAction": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/vgk-min-andersson-scores-goal-against-jesper-wallstedt-6406724695112",
+          "source_sha256": "317f28544474ec78ba49265862c579907d28d8a74b9f42b6899185854bc77531",
+          "value": "slap",
+          "observed_at": "2026-12-25T23:45:55.993737+00:00",
+          "review_replay_sha256": "d8f0afcec6c9facd1177dbb6c31e42fb4caf3dbe9121442a1444d4d07c81d006",
+          "review_replay_seconds": [
+            25,
+            30
+          ],
+          "observation": "Credited point shooter winds up and releases with multiple skaters between the release and goal; exact caption confirms point release and NHL event is slap."
+        }
+      }
+    },
+    {
+      "gameId": "2026020156",
+      "eventId": 356,
+      "shooterId": "8482700",
+      "goalieId": "8481035",
+      "date": "2026-10-22",
+      "period": 1,
+      "timeInPeriod": "11:04",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "423ee2bf00cb16f1be2b865476877a6f5423a7eff66518d99a085932d7bfca97",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/sjs-ott-allan-scores-goal-against-samuel-ersson-6407260951112",
+          "source_sha256": "7b57679f048f53fb5657076a57d80ac326fd3fe1f424a5426dfaefca96dfa9cc",
+          "value": "mobile_defenseman_stepping_inside",
+          "observed_at": "2026-12-25T23:45:55.993737+00:00",
+          "review_replay_sha256": "445b05ebfc3f086e43f851e4ca0ed77bcef8d0c781a3f4a44fcb444f97499a22",
+          "review_replay_seconds": [
+            19,
+            25
+          ],
+          "observation": "Credited defenseman #5 joins from the wall near the blue line, advances into the low interior, receives the pass and finishes. Exact PBP confirms SJS #5 and OTT goalie #30; no reliance on mismatching recap team slug."
+        }
+      }
+    },
+    {
+      "gameId": "2026020237",
+      "eventId": 1022,
+      "shooterId": "8482459",
+      "goalieId": "8484170",
+      "date": "2026-11-03",
+      "period": 3,
+      "timeInPeriod": "17:21",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "eecb2d62e1c90bc7d3da692af3552d4f2fc52337d203dccd76e8004e434eecf8",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/wpg-mtl-bauer-scores-goal-against-jacob-fowler-6407879709112",
+          "source_sha256": "b8bad722ab0696a47144c32f810cd29b3c4ba51b6df505a954b46dea62ef3783",
+          "value": "mobile_defenseman_stepping_inside",
+          "observed_at": "2026-12-25T23:45:55.993737+00:00",
+          "review_replay_sha256": "8d54b0469c716407b8e06f2ae0013f1cfd4145bd0deac19b6db9608737dbf81b",
+          "review_replay_seconds": [
+            25,
+            29
+          ],
+          "observation": "Credited #77 joins the interior off the wall battle, retrieves loose puck high slot, shifts it to forehand and releases while moving inside. Official caption corroborates forehand adjustment and high slot."
+        }
+      }
+    },
+    {
+      "gameId": "2026020458",
+      "eventId": 933,
+      "shooterId": "8478468",
+      "goalieId": "8482657",
+      "date": "2026-12-03",
+      "period": 3,
+      "timeInPeriod": "11:42",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "2380c2ce65a08a09e8ca1431a6a8c73703cfff5fb5f275f9ef5e9b6d435cbcbd",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/uta-vgk-lauzon-scores-goal-against-sebastian-cossa-6409253966112",
+          "source_sha256": "38c05dd68a59b37cb199f0b3674b0fcb5ef02e4693d4f328d0f97d41c8e9e65c",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-25T23:45:55.993737+00:00",
+          "review_replay_sha256": "d796d5e5410253894cfdb51431b3403884305ad1399b8e9b11b96d2183168953",
+          "review_replay_seconds": [
+            26,
+            31
+          ],
+          "observation": "Credited #5 releases from high edge of circle toward the goal through skaters clustered in the slot and directly screening goalie. Behind-net view shows obstruction on shooting line."
+        }
+      }
+    },
+    {
+      "gameId": "2026020034",
+      "eventId": 677,
+      "shooterId": "8482700",
+      "goalieId": "8476341",
+      "date": "2026-10-03",
+      "period": 2,
+      "timeInPeriod": "12:32",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "d19e583805f4b51dbc113f1be3578afbda51cb3d7e2445dc19f9430c78c96cf6",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/lak-sjs-allan-scores-goal-against-anton-forsberg-6406196940112",
+          "source_sha256": "239fe3673ed6f90c8ce8c753876a7e397a1048622fcf2741698cdf35952bc7d2",
+          "value": "mobile_defenseman_stepping_inside",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "c05ec05cceea5b7728661f11c3c68981cec44148703be7ebcb4fcd48d899acbb",
+          "review_replay_seconds": [
+            21,
+            27
+          ],
+          "observation": "#5 follows zone entry into the interior, drops low as puck moves across and releases close to the net. Exact credited event and sweater confirmation."
+        }
+      }
+    },
+    {
+      "gameId": "2026020092",
+      "eventId": 725,
+      "shooterId": "8482803",
+      "goalieId": "8484170",
+      "date": "2026-10-13",
+      "period": 3,
+      "timeInPeriod": "05:25",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "456d333ad7b030cc5ab54b97e87ae568b286773fc892d7573ebc3da2e7e33ac6",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/buf-mtl-zellweger-scores-goal-against-jacob-fowler-6406807294112",
+          "source_sha256": "b29a7b39d0ddf94b1812d44bff6464027ac879dc526ec5374cbf9b6421c4854b",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "c66a2706f4202415890af6b8f5ee20109321b54c3733a8d8341770294cc33243",
+          "review_replay_seconds": [
+            26,
+            32
+          ],
+          "observation": "#8 takes lateral pass at blue line and releases through multiple players toward screened goalie; puck finishes in net. Separate event from disputed #77."
+        }
+      }
+    },
+    {
+      "gameId": "2026020094",
+      "eventId": 661,
+      "shooterId": "8482866",
+      "goalieId": "8478435",
+      "date": "2026-10-13",
+      "period": 2,
+      "timeInPeriod": "08:54",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "b5a4b1ecb58d0820d3fe22ecd63620b9e6a686cd535d54f84b451626f9bd5001",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/sea-phi-ottavainen-scores-goal-against-dan-vladar-6406804874112",
+          "source_sha256": "37d6301b54afd58ac7e00559b89c0b50b589fc49fcdfcb891ae4e492f65b895e",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "adffc2c067ec0cdd69b0ca48723c061420ab4ee92783ed2ac1194f02155070ef",
+          "review_replay_seconds": [
+            27,
+            32
+          ],
+          "observation": "Behind-net replay shows shot from point through clustered skaters and net-front screen; official caption explicitly corroborates traffic."
+        }
+      }
+    },
+    {
+      "gameId": "2026020145",
+      "eventId": 1113,
+      "shooterId": "8483546",
+      "goalieId": "8475660",
+      "date": "2026-10-20",
+      "period": 3,
+      "timeInPeriod": "16:58",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "3f3b8695e42b4435e535cea94fc26d19c09ecaec6863eb2a1313022f021387f2",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/tor-cbj-rifai-scores-goal-against-cam-talbot-6407160600112",
+          "source_sha256": "577c8f8e8e2c32e42a3c2209b2173f121c15427ee67f36581706fd3fee6ba885",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "473934a80259d47202d2cf6182d7137ffc460749b194255047adc1961972a5eb",
+          "review_replay_seconds": [
+            28,
+            31
+          ],
+          "observation": "Puck comes back from wall to high defenseman above circle, who releases past defenders and teammate near crease; exact credited scorer and clip."
+        }
+      }
+    },
+    {
+      "gameId": "2026020163",
+      "eventId": 1089,
+      "shooterId": "8479976",
+      "goalieId": "8482221",
+      "date": "2026-10-22",
+      "period": 3,
+      "timeInPeriod": "17:20",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "c329d00a0d29e43630d265d48e0dc2d26eb10c5519f772929f4ff642c258f6ca",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/car-edm-valimaki-scores-goal-against-devon-levi-6407272989112",
+          "source_sha256": "cca7bf448bbb838fb9177d4334e184caf2a91af61f10cb7077c5fbd2f0d2d0e1",
+          "value": "mobile_defenseman_stepping_inside",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "589ece2065db14f163227ed094f939a9c7b9ad4f1b6145cc5dabed32d1703833",
+          "review_replay_seconds": [
+            26,
+            32
+          ],
+          "observation": "#8 trails play at blue line, advances into high then lower slot, gathers puck and finishes near net after teammate ties up defenders."
+        }
+      }
+    },
+    {
+      "gameId": "2026020227",
+      "eventId": 455,
+      "shooterId": "8479976",
+      "goalieId": "8479973",
+      "date": "2026-11-01",
+      "period": 2,
+      "timeInPeriod": "01:55",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "5ed083264769c97a650c434ee7b16cb20774377a0049f1850c0f13fa12872b35",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/wpg-car-valimaki-scores-goal-against-stuart-skinner-6407755703112",
+          "source_sha256": "58127c3c469e069d7dd57ccb7600059a9e1ea99ecd288cf51f8967478631c42f",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "739c9b6b1df7b5cbfe710015950fe5a0333a75489f7adb4ffd6d5d48f4c523f3",
+          "review_replay_seconds": [
+            25,
+            32
+          ],
+          "observation": "#8 receives after faceoff at point, raises stick and drives slap through traffic directly toward goal. Exact official slap label corroborates full winding release."
+        },
+        "finishingAction": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/wpg-car-valimaki-scores-goal-against-stuart-skinner-6407755703112",
+          "source_sha256": "58127c3c469e069d7dd57ccb7600059a9e1ea99ecd288cf51f8967478631c42f",
+          "value": "slap",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "739c9b6b1df7b5cbfe710015950fe5a0333a75489f7adb4ffd6d5d48f4c523f3",
+          "review_replay_seconds": [
+            25,
+            32
+          ],
+          "observation": "#8 receives after faceoff at point, raises stick and drives slap through traffic directly toward goal. Exact official slap label corroborates full winding release."
+        }
+      }
+    },
+    {
+      "gameId": "2026020235",
+      "eventId": 947,
+      "shooterId": "8484806",
+      "goalieId": "8481692",
+      "date": "2026-11-02",
+      "period": 3,
+      "timeInPeriod": "11:57",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "eff0306ae21a83f2cf9cbb462e308ccec888619e6692014a5c72864b3d333624",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/cgy-sjs-dickinson-scores-goal-against-dustin-wolf-6407825040112",
+          "source_sha256": "88763fb0225c1ce209763c78759a4f71a05804b963730c5f1aa07fbcc5521b6a",
+          "value": "mobile_defenseman_stepping_inside",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "f3ae6141108903b566ae750932311fe1750e84a4c391368134641fc0ef6e52ab",
+          "review_replay_seconds": [
+            26,
+            31
+          ],
+          "observation": "#6 moves down into slot from high zone during net-front scrum, finds loose puck and finishes. No claim of save-generated rebound."
+        }
+      }
+    },
+    {
+      "gameId": "2026020311",
+      "eventId": 679,
+      "shooterId": "8478397",
+      "goalieId": "8477424",
+      "date": "2026-11-13",
+      "period": 2,
+      "timeInPeriod": "10:48",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "3f34a4f70325e344e33e09c3636276b576b0e88f20b385f99a93dd4cbfc67145",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/nsh-vgk-andersson-scores-goal-against-juuse-saros-6408369003112",
+          "source_sha256": "20b8adc7abdac439b4f4e84cf20ce7595b30c82f351f419c05a2817cde2bd6d8",
+          "value": "mobile_defenseman_stepping_inside",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "0a66df5bae58dc9e591666e566efedc623ed324e42a5835a5afca4b30fb3aa01",
+          "review_replay_seconds": [
+            28,
+            34
+          ],
+          "observation": "#4 trails rush into right interior, gathers puck near inside circle and follows play inward to finish during scramble."
+        }
+      }
+    },
+    {
+      "gameId": "2026020336",
+      "eventId": 919,
+      "shooterId": "8477950",
+      "goalieId": "8475660",
+      "date": "2026-11-17",
+      "period": 3,
+      "timeInPeriod": "11:52",
+      "officialShotType": "backhand",
+      "nhl_play_by_play_sha256": "3ca5dd54d3c5369652eb005192a6f4c92bb05f92ae9ba993f8721a8aeb60afd1",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/cbj-nyi-deangelo-scores-goal-against-cam-talbot-6408526315112",
+          "source_sha256": "df83b2786d53bce162b1b74e7aa26629fbd78c74c295b8eedbe1109d5ef2fe74",
+          "value": "mobile_defenseman_stepping_inside",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "bc9121fcf1fba48852229563a941a42f96dcee2e8d3daadf80ab02a2efe57078",
+          "review_replay_seconds": [
+            27,
+            34
+          ],
+          "observation": "Defenseman #77 peels in from left wall into interior, collects puck close in and completes own backhand. Finishing action already sourced."
+        }
+      }
+    },
+    {
+      "gameId": "2026020404",
+      "eventId": 950,
+      "shooterId": "8482245",
+      "goalieId": "8483710",
+      "date": "2026-11-27",
+      "period": 3,
+      "timeInPeriod": "06:17",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "a5452f4d99d6faa87f451f3d1df53a83ff1b62fc14819950f29519b0e9d57f6d",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/ott-tbl-zub-scores-goal-against-dennis-hildeby-6408965599112",
+          "source_sha256": "4e320d40cf0f7465ea5a30de7aaf7378cf6d7a67f76021279963232d4eae7d04",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "a83a4ca5208923d2dfec07876141b3eb15e5581fe9348f4a3118d98716ae2416",
+          "review_replay_seconds": [
+            23,
+            27
+          ],
+          "observation": "Point release travels toward clustered attackers and defending skaters screening the goalie; replay corroborates point shot and traffic."
+        }
+      }
+    },
+    {
+      "gameId": "2026020451",
+      "eventId": 233,
+      "shooterId": "8477969",
+      "goalieId": "8477968",
+      "date": "2026-12-03",
+      "period": 1,
+      "timeInPeriod": "13:53",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "8bcca92520d0d20f2c4f2117f01eda78b22751eed2f7e47d61ff7e80b3bef9b6",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/sjs-nyr-pettersson-scores-goal-against-alex-nedeljkovic-6409241756112",
+          "source_sha256": "4ce1a0b14b45234690ea7e652f0a83d2a6a33ff139065d9519a3370f70b0afad",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "1edca1b55ff4f478ca2fd7d1434c4806d622b6e5100c41a76c43ebb12466a2bc",
+          "review_replay_seconds": [
+            34,
+            37
+          ],
+          "observation": "High defenseman #26 receives puck back from wall and hammers from distance through net-front traffic; official recap separately identifies Matt Rempe screening. Existing one-timer preserved."
+        }
+      }
+    },
+    {
+      "gameId": "2026020484",
+      "eventId": 666,
+      "shooterId": "8478399",
+      "goalieId": "8476914",
+      "date": "2026-12-07",
+      "period": 2,
+      "timeInPeriod": "07:53",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "df61479f93bdfc73d4b2476487c90c5b9ae2f2cbbd3e3440b720da810e97ddf2",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/njd-nyr-siegenthaler-scores-goal-against-joonas-korpisalo-6409405598112",
+          "source_sha256": "761f28106a2da09e9e1410e0346c248e63f28204192bb599157c8bf3880bf642",
+          "value": "mobile_defenseman_stepping_inside",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "b56419599b7678f88fffe455dc5def231c1ed8006cce43e48fe5adde8d9d21fa",
+          "review_replay_seconds": [
+            27,
+            33
+          ],
+          "observation": "#71 carries from own end, exchanges puck and continues into circle on rush for own finish. Defenseman actively joins interior."
+        }
+      }
+    },
+    {
+      "gameId": "2026020519",
+      "eventId": 1136,
+      "shooterId": "8478397",
+      "goalieId": "8476932",
+      "date": "2026-12-12",
+      "period": 3,
+      "timeInPeriod": "18:56",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "4b460b155e18ce7c5fbb334b3c399a430459b71669d5194b1b4ac3a910c1a6cc",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/vgk-tor-andersson-scores-ppg-against-anthony-stolarz-6409640348112",
+          "source_sha256": "f14aac5959d0ff412537f2f08d30a1fdb9b72356f01a7b32a5244bee8f54b470",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "b42d33812482a93fbec09b585d9417729a0323ac065d380acde9429b3787fbaa",
+          "review_replay_seconds": [
+            21,
+            24
+          ],
+          "observation": "Long-range high release with teammate #48 and defenders in goalie sightline; confirmed official scorer and screen in behind-net replay."
+        }
+      }
+    },
+    {
+      "gameId": "2026020549",
+      "eventId": 238,
+      "shooterId": "8474568",
+      "goalieId": "8478024",
+      "date": "2026-12-16",
+      "period": 1,
+      "timeInPeriod": "09:42",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "c30e3d6f8c5fe712c3b6245289b36196cdb8de2c92e66b1118af73dcdceba68e",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/van-ana-schenn-scores-goal-against-ville-husso-6409821883112",
+          "source_sha256": "a265d3963deb8858c764d9f3dacf91639535e4482a5bf5502525154203b733b8",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-26T00:46:02.416459+00:00",
+          "review_replay_sha256": "3df15895a622c87a032cce89c0d0b8115c14b2e80a02feef6138a226b69c3dd3",
+          "review_replay_seconds": [
+            15,
+            22
+          ],
+          "observation": "#2 receives near blue line after draw and releases through multiple skaters toward screened goalie; close replay corroborates scorer."
+        }
+      }
+    },
+    {
+      "gameId": "2026020117",
+      "eventId": 877,
+      "shooterId": "8482166",
+      "goalieId": "8478872",
+      "date": "2026-10-15",
+      "period": 3,
+      "timeInPeriod": "01:40",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "a6cf91a122f59ee3057816f230a7bbcb247e8bdfba15b8e140f2bb12b9842b11",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/uta-edm-mukhamadullin-scores-goal-against-karel-vejmelka-6406944552112",
+          "source_sha256": "fadc28f440bbe0b11f12da4a5c1c86261d34d60e438b063edb534f7aede7d913",
+          "value": "flank_shooter_through_traffic",
+          "observed_at": "2026-12-26T01:46:18.796348+00:00",
+          "review_replay_sha256": "7933aa732b1262e97b6a8d251e93ba4efbae355e5a320bcc204d792240e4fab0",
+          "observation": "25-second behind-net replay shows half-wall shooter firing through skaters and defender skate. French official caption independently confirms defender skate changed path. Not attacking redirector. Existing documented flank traffic label is distinct from point shot.",
+          "alternate_source": "https://nhl.com/fr/video/uta-edm-mukhamadullin-marque-un-but-contre-karel-vejmelka-6406945606112",
+          "alternate_source_sha256": "beab447c7a008bd9c7dfc47bfb768e664859cb3139b0aa94637ae0a70e839008",
+          "alternate_replay_sha256": "26fb1d718dd1f3f8dae2332bf4ba827ab54dbcc8bf9841b6625bac2f85ce8c3e",
+          "alternate_replay_seconds": [
+            21,
+            29
+          ],
+          "prior_caption_sha256": "de3fa10c0fbaaebc1c586bc52fca056186e6247aa8694c51b2ebc68ff8b9820e"
+        }
+      }
+    },
+    {
+      "gameId": "2026020165",
+      "eventId": 130,
+      "shooterId": "8482171",
+      "goalieId": "8480947",
+      "date": "2026-10-22",
+      "period": 1,
+      "timeInPeriod": "06:04",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "4abd1b8edef73a8df2695b2f7fe7974ac4db846fad219d95222bb1f328fe222e",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/det-van-wallinder-scores-goal-against-kevin-lankinen-6407268356112",
+          "source_sha256": "73620d47a92ecdad20fc8966be2946a91f9f02d8e0bd2b863dc1749c283eb60c",
+          "value": "rebound_finisher",
+          "observed_at": "2026-12-26T01:46:18.796348+00:00",
+          "review_replay_sha256": "ccc3cfe54b11b33de84f593d14599e683b0bd0e0878c8749f1119761e04e49ed",
+          "observation": "Alternate close replay: first shot stopped by #32 Lankinen, puck comes out to credited #54 Wallinder, who gathers and shoots near net. French official caption confirms recovered rebound and pad touch.",
+          "alternate_source": "https://nhl.com/fr/video/det-van-wallinder-marque-un-but-contre-kevin-lankinen-6407267762112",
+          "alternate_source_sha256": "3e64fad7a7511593fd244893ee82360c77dadd5b60f864f6269cab4b3291e6f0",
+          "alternate_replay_sha256": "bb2a8dff1ca0fca411b163ea21bceb7fc65382ba5193c0ae92b51f247f41b624",
+          "alternate_replay_seconds": [
+            27,
+            32
+          ],
+          "prior_caption_sha256": "73620d47a92ecdad20fc8966be2946a91f9f02d8e0bd2b863dc1749c283eb60c"
+        }
+      }
+    },
+    {
+      "gameId": "2026020309",
+      "eventId": 3279414,
+      "shooterId": "8479976",
+      "goalieId": "8475831",
+      "date": "2026-11-12",
+      "period": 2,
+      "timeInPeriod": "09:34",
+      "officialShotType": "snap",
+      "nhl_play_by_play_sha256": "c0522e7db59fbf07cb749c398fc7fe19f077e26a599c0003313afc14d861f4e0",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/car-sea-valimaki-scores-goal-against-philipp-grubauer-6408299367112",
+          "source_sha256": "8c6d7f58f4f0097c26e5642ba1bcf874efaf8c507c585a19bb43ed86cd17433d",
+          "value": "point_shooter_through_traffic",
+          "observed_at": "2026-12-26T01:46:18.796348+00:00",
+          "review_replay_sha256": "edd8a3c5cca2be3e8499906d7b51e09f69607b4babdfee4a480e3aba79067d18",
+          "observation": "French official caption confirms receiving at blue line, puck threading through to goalie. Replay confirms #8 release above circle through cluster of faceoff skaters with no separate attacking final touch.",
+          "alternate_source": "https://nhl.com/fr/video/car-sea-valimaki-marque-un-but-contre-philipp-grubauer-6408296609112",
+          "alternate_source_sha256": "dac97fa9844075230130148b4369fe43adeb4b962d458d665b7bb4be84382544",
+          "alternate_replay_sha256": "e6d56288340b7ea68202dc6e910274ca524d07d4ffa620d0d85fc07cedb7a522",
+          "alternate_replay_seconds": [
+            22,
+            25
+          ],
+          "prior_caption_sha256": "8c6d7f58f4f0097c26e5642ba1bcf874efaf8c507c585a19bb43ed86cd17433d"
+        }
+      }
+    },
+    {
+      "gameId": "2026020385",
+      "eventId": 966,
+      "shooterId": "8475343",
+      "goalieId": "8482221",
+      "date": "2026-11-24",
+      "period": 3,
+      "timeInPeriod": "02:08",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "8a75450f06b1a23adea33cbeb8975fa706d68be653eeb387494328d8182b6a4d",
+      "fields": {
+        "shooterArchetype": {
+          "type": "official_clip",
+          "source": "https://nhl.com/video/vgk-edm-dowd-scores-goal-against-devon-levi-6408852120112",
+          "source_sha256": "cb33fec8be9531fba2105cd2998bb771e3a24ccc2900ea5c199aff34544956e7",
+          "value": "interior_receiver",
+          "observed_at": "2026-12-26T01:46:18.796348+00:00",
+          "review_replay_sha256": "f0a69d05b7462fab01aed60fe5c2108c5999fdd1e3997951f11ec5c4279c74e3",
+          "observation": "Behind-net angle: #17 Gatcomb protects puck, takes it around goal and sends pass to #26 Dowd inside low slot for finish as Levi stretches across. French caption independently names pass and both skaters; exact fresh PBP confirms credited scorer/assist and goalie. Current English caption hash differs from frozen receipt, both retained.",
+          "alternate_source": "https://nhl.com/fr/video/vgk-edm-dowd-marque-un-but-contre-devon-levi-6408852898112",
+          "alternate_source_sha256": "1ba22ed7f53e984a6df855b4df050a5e0781aec58cab5392b24e1c39f460b622",
+          "alternate_replay_sha256": "5783f047dd34d45c15e6d071410830cd849f9deaed313bf5b02c949bce0b6bfd",
+          "alternate_replay_seconds": [
+            29,
+            35
+          ],
+          "prior_caption_sha256": "e9299d0d1f2d385bf5db38853da0363ac779560a886414a47a571888bdbea45c"
+        }
+      }
+    }
+  ]
+}

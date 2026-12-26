@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "season": "20262027",
+  "resolutions": [
+    {
+      "key": [
+        "2026020092",
+        "77",
+        "8482803",
+        "8484170"
+      ],
+      "field": "shooterArchetype",
+      "prior_review_sha256": "7e0ffced73f96cacd06956b940c77e21cbc1ba6190df922f5a502ee0404f7be2",
+      "prior_review_register": "frozen-2026-12-14",
+      "replacement_value": "point_shooter_through_traffic",
+      "source": "https://www.nhl.com/news/buffalo-sabres-montreal-canadiens-game-recap-october-13-2026",
+      "source_sha256": "aca471b143d6b67c6b27bbf49be70a84fbcba95d616cabcf54aa9728e70a1109",
+      "review_replay_sha256": "a471867e170ae9f35d562448012c23a52b2d46ce8843e8e038b55403e136b64c",
+      "review_replay_seconds": [
+        26,
+        35
+      ],
+      "published_at": "2026-12-26T01:56:14.161648+00:00",
+      "nhl_play_by_play_sha256": "456d333ad7b030cc5ab54b97e87ae568b286773fc892d7573ebc3da2e7e33ac6",
+      "replay_source": "https://www.nhl.com/fr/video/buf-mtl-zellweger-marque-un-but-contre-jacob-fowler-6406795291112",
+      "register_id": "staged-exact-dated-resolution"
+    }
+  ]
+}
