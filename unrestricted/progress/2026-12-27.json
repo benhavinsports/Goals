@@ -6,46 +6,6 @@
   "core": [],
   "survivors": [
     {
-      "game_id": "2026020612",
-      "player_id": "8477479",
-      "player": "Tyler Bertuzzi",
-      "team": "CHI",
-      "opponent": "PHI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020612",
-      "player_id": "8485391",
-      "player": "Anton Frondell",
-      "team": "CHI",
-      "opponent": "PHI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020612",
-      "player_id": "8484390",
-      "player": "Roman Kantserov",
-      "team": "CHI",
-      "opponent": "PHI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020612",
-      "player_id": "8483493",
-      "player": "Frank Nazar",
-      "team": "CHI",
-      "opponent": "PHI",
-      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
-    },
-    {
-      "game_id": "2026020612",
-      "player_id": "8476882",
-      "player": "Teuvo Teravainen",
-      "team": "CHI",
-      "opponent": "PHI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020614",
       "player_id": "8477402",
       "player": "Pavel Buchnevich",
@@ -187,7 +147,7 @@
       "player": "Zach Werenski",
       "team": "CBJ",
       "opponent": "EDM",
-      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020615",
@@ -387,7 +347,7 @@
       "player": "Shane Pinto",
       "team": "OTT",
       "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020617",
@@ -489,46 +449,6 @@
   "pregame": true,
   "candidate_pool": [
     {
-      "game_id": "2026020612",
-      "player_id": "8477479",
-      "player": "Tyler Bertuzzi",
-      "team": "CHI",
-      "opponent": "PHI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020612",
-      "player_id": "8485391",
-      "player": "Anton Frondell",
-      "team": "CHI",
-      "opponent": "PHI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020612",
-      "player_id": "8484390",
-      "player": "Roman Kantserov",
-      "team": "CHI",
-      "opponent": "PHI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020612",
-      "player_id": "8483493",
-      "player": "Frank Nazar",
-      "team": "CHI",
-      "opponent": "PHI",
-      "status": "G9 RESEARCH"
-    },
-    {
-      "game_id": "2026020612",
-      "player_id": "8476882",
-      "player": "Teuvo Teravainen",
-      "team": "CHI",
-      "opponent": "PHI",
-      "status": "G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020614",
       "player_id": "8477402",
       "player": "Pavel Buchnevich",
@@ -670,7 +590,7 @@
       "player": "Zach Werenski",
       "team": "CBJ",
       "opponent": "EDM",
-      "status": "G9 RESEARCH"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020615",
@@ -870,7 +790,7 @@
       "player": "Shane Pinto",
       "team": "OTT",
       "opponent": "NYI",
-      "status": "G9 RESEARCH"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020617",
@@ -969,29 +889,29 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 60,
-  "publishedAt": "2026-12-27T19:11:00.248475+00:00",
-  "as_of": "2026-12-27T19:09:58Z",
-  "run_id": "2026-12-27.projected.a59e79390686a993b539cc46.dna-g0-g10",
-  "source_commit": "33407de0df4856661328d27e7cd695c96b333937",
-  "source_workflow_run_id": "52157389894",
+  "evaluated_players": 55,
+  "publishedAt": "2026-12-27T21:29:11.029044+00:00",
+  "as_of": "2026-12-27T21:28:29Z",
+  "run_id": "2026-12-27.projected.b01b8cf485797fbd83615ac3.dna-g0-g10",
+  "source_commit": "b16401b5225742bdad1f218e7300ac2b53edbf54",
+  "source_workflow_run_id": "52174049398",
   "trigger_event": "schedule",
-  "games_covered": 7,
-  "games_scheduled": 7,
+  "games_covered": 6,
+  "games_scheduled": 6,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
-    "clip_event_matches": 719,
-    "clip_fields_applied": 325,
+    "clip_event_matches": 701,
+    "clip_fields_applied": 317,
     "clip_source_receipts_added": 0,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
-    "snapshot_review_event_matches": 1120,
+    "snapshot_review_event_matches": 1098,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 329,
-    "snapshot_review_source_receipts_added": 1180,
-    "enriched_events": 1479,
-    "conflict_count": 73,
+    "snapshot_review_fields_applied": 319,
+    "snapshot_review_source_receipts_added": 1162,
+    "enriched_events": 1447,
+    "conflict_count": 70,
     "conflicts": [
       {
         "event": [
