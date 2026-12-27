@@ -6,62 +6,6 @@
   "core": [],
   "survivors": [
     {
-      "game_id": "2026020605",
-      "player_id": "8475745",
-      "player": "Charlie Coyle",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020605",
-      "player_id": "8478856",
-      "player": "Conor Garland",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020605",
-      "player_id": "8482720",
-      "player": "Matthew Knies",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020605",
-      "player_id": "8479066",
-      "player": "Ryan Lomberg",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020605",
-      "player_id": "8482451",
-      "player": "Mikael Pyyhtia",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020605",
-      "player_id": "8482705",
-      "player": "Cole Sillinger",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020605",
-      "player_id": "8478460",
-      "player": "Zach Werenski",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020609",
       "player_id": "8478444",
       "player": "Brock Boeser",
@@ -281,62 +225,6 @@
   "pregame": true,
   "candidate_pool": [
     {
-      "game_id": "2026020605",
-      "player_id": "8475745",
-      "player": "Charlie Coyle",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020605",
-      "player_id": "8478856",
-      "player": "Conor Garland",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020605",
-      "player_id": "8482720",
-      "player": "Matthew Knies",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020605",
-      "player_id": "8479066",
-      "player": "Ryan Lomberg",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020605",
-      "player_id": "8482451",
-      "player": "Mikael Pyyhtia",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020605",
-      "player_id": "8482705",
-      "player": "Cole Sillinger",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020605",
-      "player_id": "8478460",
-      "player": "Zach Werenski",
-      "team": "CBJ",
-      "opponent": "WSH",
-      "status": "G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020609",
       "player_id": "8478444",
       "player": "Brock Boeser",
@@ -553,28 +441,28 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 34,
-  "publishedAt": "2026-12-27T00:03:44.701182+00:00",
-  "as_of": "2026-12-27T00:03:00Z",
-  "run_id": "2026-12-26.projected.5cff39daf4df86bcf160e9f9.dna-g0-g10",
-  "source_commit": "f04abca93590c31125427e715b007306ad63d06e",
-  "source_workflow_run_id": "52028660228",
+  "evaluated_players": 27,
+  "publishedAt": "2026-12-27T01:35:12.246066+00:00",
+  "as_of": "2026-12-27T01:34:31Z",
+  "run_id": "2026-12-26.projected.fd7d37dedcb0cfe5c26e6435.dna-g0-g10",
+  "source_commit": "bb82c23db5ebd9a8c16903fa0335461d96f56987",
+  "source_workflow_run_id": "52038643524",
   "trigger_event": "schedule",
-  "games_covered": 4,
-  "games_scheduled": 4,
+  "games_covered": 3,
+  "games_scheduled": 3,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
-    "clip_event_matches": 685,
-    "clip_fields_applied": 283,
+    "clip_event_matches": 673,
+    "clip_fields_applied": 276,
     "clip_source_receipts_added": 1,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
-    "snapshot_review_event_matches": 1111,
+    "snapshot_review_event_matches": 1102,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 318,
-    "snapshot_review_source_receipts_added": 1173,
-    "enriched_events": 1442,
+    "snapshot_review_fields_applied": 313,
+    "snapshot_review_source_receipts_added": 1164,
+    "enriched_events": 1422,
     "conflict_count": 71,
     "conflicts": [
       {
