@@ -191,14 +191,6 @@
     },
     {
       "game_id": "2026020615",
-      "player_id": "8482737",
-      "player": "Zachary Bolduc",
-      "team": "MTL",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020615",
       "player_id": "8481540",
       "player": "Cole Caufield",
       "team": "MTL",
@@ -225,14 +217,6 @@
       "game_id": "2026020615",
       "player_id": "8475184",
       "player": "Chris Kreider",
-      "team": "MTL",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020615",
-      "player_id": "8477946",
-      "player": "Dylan Larkin",
       "team": "MTL",
       "opponent": "DAL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -690,14 +674,6 @@
     },
     {
       "game_id": "2026020615",
-      "player_id": "8482737",
-      "player": "Zachary Bolduc",
-      "team": "MTL",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020615",
       "player_id": "8481540",
       "player": "Cole Caufield",
       "team": "MTL",
@@ -724,14 +700,6 @@
       "game_id": "2026020615",
       "player_id": "8475184",
       "player": "Chris Kreider",
-      "team": "MTL",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020615",
-      "player_id": "8477946",
-      "player": "Dylan Larkin",
       "team": "MTL",
       "opponent": "DAL",
       "status": "G9 SUPPORTED"
@@ -1001,29 +969,29 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 62,
-  "publishedAt": "2026-12-27T16:17:54.904758+00:00",
-  "as_of": "2026-12-27T16:17:01Z",
-  "run_id": "2026-12-27.projected.96e34ff0ccd0c2d3b24ff600.dna-g0-g10",
-  "source_commit": "a5be12b8c5af8eba670ca7a1c01f89c3b44e4c0f",
-  "source_workflow_run_id": "52136098811",
+  "evaluated_players": 60,
+  "publishedAt": "2026-12-27T19:11:00.248475+00:00",
+  "as_of": "2026-12-27T19:09:58Z",
+  "run_id": "2026-12-27.projected.a59e79390686a993b539cc46.dna-g0-g10",
+  "source_commit": "33407de0df4856661328d27e7cd695c96b333937",
+  "source_workflow_run_id": "52157389894",
   "trigger_event": "schedule",
   "games_covered": 7,
   "games_scheduled": 7,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
-    "clip_event_matches": 723,
-    "clip_fields_applied": 328,
-    "clip_source_receipts_added": 1,
+    "clip_event_matches": 719,
+    "clip_fields_applied": 325,
+    "clip_source_receipts_added": 0,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
-    "snapshot_review_event_matches": 1123,
+    "snapshot_review_event_matches": 1120,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 331,
-    "snapshot_review_source_receipts_added": 1184,
-    "enriched_events": 1484,
-    "conflict_count": 74,
+    "snapshot_review_fields_applied": 329,
+    "snapshot_review_source_receipts_added": 1180,
+    "enriched_events": 1479,
+    "conflict_count": 73,
     "conflicts": [
       {
         "event": [
