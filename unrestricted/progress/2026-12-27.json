@@ -11,7 +11,7 @@
       "player": "Tyler Bertuzzi",
       "team": "CHI",
       "opponent": "PHI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020612",
@@ -35,7 +35,7 @@
       "player": "Frank Nazar",
       "team": "CHI",
       "opponent": "PHI",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020612",
@@ -99,7 +99,7 @@
       "player": "Robert Thomas",
       "team": "STL",
       "opponent": "NYR",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020614",
@@ -195,7 +195,7 @@
       "player": "Zach Werenski",
       "team": "CBJ",
       "opponent": "EDM",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020615",
@@ -231,19 +231,11 @@
     },
     {
       "game_id": "2026020615",
-      "player_id": "8475184",
-      "player": "Chris Kreider",
-      "team": "MTL",
-      "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020615",
       "player_id": "8477946",
       "player": "Dylan Larkin",
       "team": "MTL",
       "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020615",
@@ -395,7 +387,7 @@
       "player": "Ridly Greig",
       "team": "OTT",
       "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020617",
@@ -510,7 +502,7 @@
       "player": "Tyler Bertuzzi",
       "team": "CHI",
       "opponent": "PHI",
-      "status": "G9 SUPPORTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020612",
@@ -534,7 +526,7 @@
       "player": "Frank Nazar",
       "team": "CHI",
       "opponent": "PHI",
-      "status": "G9 SELECTED"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020612",
@@ -598,7 +590,7 @@
       "player": "Robert Thomas",
       "team": "STL",
       "opponent": "NYR",
-      "status": "G9 SUPPORTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020614",
@@ -694,7 +686,7 @@
       "player": "Zach Werenski",
       "team": "CBJ",
       "opponent": "EDM",
-      "status": "G9 SELECTED"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020615",
@@ -730,19 +722,11 @@
     },
     {
       "game_id": "2026020615",
-      "player_id": "8475184",
-      "player": "Chris Kreider",
-      "team": "MTL",
-      "opponent": "DAL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020615",
       "player_id": "8477946",
       "player": "Dylan Larkin",
       "team": "MTL",
       "opponent": "DAL",
-      "status": "G9 SUPPORTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020615",
@@ -894,7 +878,7 @@
       "player": "Ridly Greig",
       "team": "OTT",
       "opponent": "NYI",
-      "status": "G9 SELECTED"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020617",
@@ -1001,12 +985,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 62,
-  "publishedAt": "2026-12-27T08:57:25.795551+00:00",
-  "as_of": "2026-12-27T08:54:35Z",
-  "run_id": "2026-12-27.projected.ec82897cd045508f9feb9be6.dna-g0-g10",
-  "source_commit": "091b393cedb2221dc3bce0d4e2c203be24dfab17",
-  "source_workflow_run_id": "52084201205",
+  "evaluated_players": 61,
+  "publishedAt": "2026-12-27T14:00:01.812909+00:00",
+  "as_of": "2026-12-27T13:59:06Z",
+  "run_id": "2026-12-27.projected.ff49ca3c5384322e3b1fefbf.dna-g0-g10",
+  "source_commit": "dd02354bfb94a49f1abc31b14a3c7b64259eb992",
+  "source_workflow_run_id": "52119101107",
   "trigger_event": "schedule",
   "games_covered": 7,
   "games_scheduled": 7,
@@ -1014,7 +998,7 @@
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
     "clip_event_matches": 710,
-    "clip_fields_applied": 314,
+    "clip_fields_applied": 318,
     "clip_source_receipts_added": 1,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
