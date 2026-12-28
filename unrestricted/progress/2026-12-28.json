@@ -55,50 +55,82 @@
     },
     {
       "game_id": "2026020621",
-      "player_id": "8479525",
-      "player": "Ross Colton",
-      "team": "NSH",
-      "opponent": "FLA",
+      "player_id": "8477935",
+      "player": "Sam Bennett",
+      "team": "FLA",
+      "opponent": "NSH",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020621",
-      "player_id": "8480835",
-      "player": "Jack Drury",
-      "team": "NSH",
-      "opponent": "FLA",
+      "player_id": "8474189",
+      "player": "Lars Eller",
+      "team": "FLA",
+      "opponent": "NSH",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020621",
-      "player_id": "8476887",
-      "player": "Filip Forsberg",
-      "team": "NSH",
-      "opponent": "FLA",
+      "player_id": "8482113",
+      "player": "Anton Lundell",
+      "team": "FLA",
+      "opponent": "NSH",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020621",
-      "player_id": "8476539",
-      "player": "Jonathan Marchessault",
-      "team": "NSH",
-      "opponent": "FLA",
+      "player_id": "8480185",
+      "player": "Eetu Luostarinen",
+      "team": "FLA",
+      "opponent": "NSH",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020621",
-      "player_id": "8475158",
-      "player": "Ryan O'Reilly",
-      "team": "NSH",
-      "opponent": "FLA",
+      "player_id": "8473419",
+      "player": "Brad Marchand",
+      "team": "FLA",
+      "opponent": "NSH",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020621",
-      "player_id": "8474564",
-      "player": "Steven Stamkos",
-      "team": "NSH",
-      "opponent": "FLA",
+      "player_id": "8477933",
+      "player": "Sam Reinhart",
+      "team": "FLA",
+      "opponent": "NSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020621",
+      "player_id": "8480801",
+      "player": "Brady Tkachuk",
+      "team": "FLA",
+      "opponent": "NSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020621",
+      "player_id": "8479314",
+      "player": "Matthew Tkachuk",
+      "team": "FLA",
+      "opponent": "NSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020621",
+      "player_id": "8477409",
+      "player": "Carter Verhaeghe",
+      "team": "FLA",
+      "opponent": "NSH",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020621",
+      "player_id": "8483771",
+      "player": "Sandis Vilmanis",
+      "team": "FLA",
+      "opponent": "NSH",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
@@ -450,50 +482,82 @@
     },
     {
       "game_id": "2026020621",
-      "player_id": "8479525",
-      "player": "Ross Colton",
-      "team": "NSH",
-      "opponent": "FLA",
+      "player_id": "8477935",
+      "player": "Sam Bennett",
+      "team": "FLA",
+      "opponent": "NSH",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020621",
-      "player_id": "8480835",
-      "player": "Jack Drury",
-      "team": "NSH",
-      "opponent": "FLA",
+      "player_id": "8474189",
+      "player": "Lars Eller",
+      "team": "FLA",
+      "opponent": "NSH",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020621",
-      "player_id": "8476887",
-      "player": "Filip Forsberg",
-      "team": "NSH",
-      "opponent": "FLA",
+      "player_id": "8482113",
+      "player": "Anton Lundell",
+      "team": "FLA",
+      "opponent": "NSH",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020621",
-      "player_id": "8476539",
-      "player": "Jonathan Marchessault",
-      "team": "NSH",
-      "opponent": "FLA",
+      "player_id": "8480185",
+      "player": "Eetu Luostarinen",
+      "team": "FLA",
+      "opponent": "NSH",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020621",
-      "player_id": "8475158",
-      "player": "Ryan O'Reilly",
-      "team": "NSH",
-      "opponent": "FLA",
+      "player_id": "8473419",
+      "player": "Brad Marchand",
+      "team": "FLA",
+      "opponent": "NSH",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020621",
-      "player_id": "8474564",
-      "player": "Steven Stamkos",
-      "team": "NSH",
-      "opponent": "FLA",
+      "player_id": "8477933",
+      "player": "Sam Reinhart",
+      "team": "FLA",
+      "opponent": "NSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020621",
+      "player_id": "8480801",
+      "player": "Brady Tkachuk",
+      "team": "FLA",
+      "opponent": "NSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020621",
+      "player_id": "8479314",
+      "player": "Matthew Tkachuk",
+      "team": "FLA",
+      "opponent": "NSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020621",
+      "player_id": "8477409",
+      "player": "Carter Verhaeghe",
+      "team": "FLA",
+      "opponent": "NSH",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020621",
+      "player_id": "8483771",
+      "player": "Sandis Vilmanis",
+      "team": "FLA",
+      "opponent": "NSH",
       "status": "G9 SUPPORTED"
     },
     {
@@ -793,12 +857,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 49,
-  "publishedAt": "2026-12-28T20:53:03.381648+00:00",
-  "as_of": "2026-12-28T20:51:57Z",
-  "run_id": "2026-12-28.projected.2763fa174f3b359cf1d44875.dna-g0-g10",
-  "source_commit": "437d1ae9d820e715de5ce36f20ce360b31ea6ec5",
-  "source_workflow_run_id": "52382914632",
+  "evaluated_players": 53,
+  "publishedAt": "2026-12-28T23:00:36.886646+00:00",
+  "as_of": "2026-12-28T22:59:38Z",
+  "run_id": "2026-12-28.projected.e571f3189d75fff00900bf60.dna-g0-g10",
+  "source_commit": "9b6c66f8cd1cba3e4b1cc59725c181de4afd8b7f",
+  "source_workflow_run_id": "52403863492",
   "trigger_event": "schedule",
   "games_covered": 6,
   "games_scheduled": 6,
@@ -812,7 +876,7 @@
     "snapshot_review_events_available": 1411,
     "snapshot_review_event_matches": 1133,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 326,
+    "snapshot_review_fields_applied": 324,
     "snapshot_review_source_receipts_added": 1207,
     "enriched_events": 1481,
     "conflict_count": 71,
