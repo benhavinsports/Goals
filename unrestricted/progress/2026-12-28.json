@@ -107,7 +107,7 @@
       "player": "Tage Thompson",
       "team": "BUF",
       "opponent": "DET",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020621",
@@ -203,7 +203,7 @@
       "player": "Connor McDavid",
       "team": "EDM",
       "opponent": "WSH",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020622",
@@ -283,7 +283,7 @@
       "player": "Brandon Hagel",
       "team": "TBL",
       "opponent": "CAR",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020623",
@@ -558,7 +558,7 @@
       "player": "Tage Thompson",
       "team": "BUF",
       "opponent": "DET",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020621",
@@ -654,7 +654,7 @@
       "player": "Connor McDavid",
       "team": "EDM",
       "opponent": "WSH",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020622",
@@ -734,7 +734,7 @@
       "player": "Brandon Hagel",
       "team": "TBL",
       "opponent": "CAR",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020623",
@@ -906,11 +906,11 @@
     }
   ],
   "evaluated_players": 56,
-  "publishedAt": "2026-12-28T09:58:26.161431+00:00",
-  "as_of": "2026-12-28T09:55:09Z",
-  "run_id": "2026-12-28.projected.484d0e17a88d385b83aa399a.dna-g0-g10",
-  "source_commit": "725782d433087ff0c5d8a97dc2e5ea724af7d3c7",
-  "source_workflow_run_id": "52270307656",
+  "publishedAt": "2026-12-28T12:29:03.918119+00:00",
+  "as_of": "2026-12-28T12:28:07Z",
+  "run_id": "2026-12-28.projected.ff52f7ba53201eca763b0850.dna-g0-g10",
+  "source_commit": "1710db63fbcc8fb5bbe8e66a0f489a12daa54306",
+  "source_workflow_run_id": "52294689857",
   "trigger_event": "schedule",
   "games_covered": 7,
   "games_scheduled": 7,
@@ -918,16 +918,16 @@
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
     "clip_event_matches": 730,
-    "clip_fields_applied": 310,
+    "clip_fields_applied": 247,
     "clip_source_receipts_added": 2,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
     "snapshot_review_event_matches": 1171,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 339,
-    "snapshot_review_source_receipts_added": 1239,
-    "enriched_events": 1528,
-    "conflict_count": 74,
+    "snapshot_review_fields_applied": 265,
+    "snapshot_review_source_receipts_added": 1240,
+    "enriched_events": 1529,
+    "conflict_count": 71,
     "conflicts": [
       {
         "event": [
@@ -1108,18 +1108,6 @@
         "existing": "put_back",
         "ledger_value": "backhand",
         "source": "https://www.nhl.com/video/phi-tor-mckenna-scores-ppg-against-dan-vladar-6409069951112"
-      },
-      {
-        "event": [
-          "2026020434",
-          "180",
-          "8480145",
-          "8482123"
-        ],
-        "field": "finishingAction",
-        "existing": "one_timer",
-        "ledger_value": "slap",
-        "source": "https://www.nhl.com/video/chi-wpg-pionk-scores-goal-against-drew-commesso-6409064808112"
       },
       {
         "event": [
@@ -1387,18 +1375,6 @@
       },
       {
         "event": [
-          "2026020329",
-          "260",
-          "8482055",
-          "8479394"
-        ],
-        "field": "finishingAction",
-        "existing": "wrist",
-        "ledger_value": "put_back",
-        "source": "https://www.nhl.com/video/van-vgk-o-connor-scores-goal-against-carter-hart-6408434097112"
-      },
-      {
-        "event": [
           "2026020323",
           "1090",
           "8475200",
@@ -1528,6 +1504,30 @@
         "existing": "r_point",
         "ledger_value": "high_slot",
         "source": "https://www.nhl.com/video/chi-fla-nazar-scores-goal-against-jacob-markstrom-6407934969112"
+      },
+      {
+        "event": [
+          "2026020249",
+          "684",
+          "8477960",
+          "8482137"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "deflection",
+        "source": "https://www.nhl.com/video/sjs-lak-kempe-scores-ppg-against-yaroslav-askarov-6407939970112"
+      },
+      {
+        "event": [
+          "2026020249",
+          "916",
+          "8486103",
+          "8475311"
+        ],
+        "field": "finishingAction",
+        "existing": "deflection",
+        "ledger_value": "wrist",
+        "source": "https://www.nhl.com/video/sjs-lak-stenberg-scores-ppg-against-darcy-kuemper-6407940608112"
       }
     ],
     "goal_creation": {
