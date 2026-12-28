@@ -6,62 +6,6 @@
   "core": [],
   "survivors": [
     {
-      "game_id": "2026020619",
-      "player_id": "8483890",
-      "player": "Braeden Bowman",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020619",
-      "player_id": "8484803",
-      "player": "Trevor Connelly",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020619",
-      "player_id": "8478403",
-      "player": "Jack Eichel",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020619",
-      "player_id": "8476881",
-      "player": "Tomas Hertl",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020619",
-      "player_id": "8478483",
-      "player": "Mitch Marner",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020619",
-      "player_id": "8475913",
-      "player": "Mark Stone",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020619",
-      "player_id": "8477447",
-      "player": "Shea Theodore",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020620",
       "player_id": "8484145",
       "player": "Zach Benson",
@@ -107,7 +51,7 @@
       "player": "Tage Thompson",
       "team": "BUF",
       "opponent": "DET",
-      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020621",
@@ -129,14 +73,6 @@
       "game_id": "2026020621",
       "player_id": "8476887",
       "player": "Filip Forsberg",
-      "team": "NSH",
-      "opponent": "FLA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020621",
-      "player_id": "8477021",
-      "player": "Alexander Kerfoot",
       "team": "NSH",
       "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -166,22 +102,6 @@
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
-      "game_id": "2026020621",
-      "player_id": "8483524",
-      "player": "Shane Wright",
-      "team": "NSH",
-      "opponent": "FLA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020621",
-      "player_id": "8474600",
-      "player": "Roman Josi",
-      "team": "NSH",
-      "opponent": "FLA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020622",
       "player_id": "8482703",
       "player": "Colton Dach",
@@ -203,7 +123,7 @@
       "player": "Connor McDavid",
       "team": "EDM",
       "opponent": "WSH",
-      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020622",
@@ -279,14 +199,6 @@
     },
     {
       "game_id": "2026020623",
-      "player_id": "8479542",
-      "player": "Brandon Hagel",
-      "team": "TBL",
-      "opponent": "CAR",
-      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
-    },
-    {
-      "game_id": "2026020623",
       "player_id": "8476453",
       "player": "Nikita Kucherov",
       "team": "TBL",
@@ -311,16 +223,16 @@
     },
     {
       "game_id": "2026020623",
-      "player_id": "8477149",
-      "player": "Scott Sabourin",
+      "player_id": "8479705",
+      "player": "Jeffrey Viel",
       "team": "TBL",
       "opponent": "CAR",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020623",
-      "player_id": "8479705",
-      "player": "Jeffrey Viel",
+      "player_id": "8475167",
+      "player": "Victor Hedman",
       "team": "TBL",
       "opponent": "CAR",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -337,6 +249,22 @@
       "game_id": "2026020624",
       "player_id": "8478398",
       "player": "Kyle Connor",
+      "team": "WPG",
+      "opponent": "SJS",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020624",
+      "player_id": "8480113",
+      "player": "Alex Iafallo",
+      "team": "WPG",
+      "opponent": "SJS",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020624",
+      "player_id": "8481043",
+      "player": "Cole Koepke",
       "team": "WPG",
       "opponent": "SJS",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -391,128 +319,88 @@
     },
     {
       "game_id": "2026020625",
-      "player_id": "8478444",
-      "player": "Brock Boeser",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8482124",
+      "player": "Quinton Byfield",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8481032",
-      "player": "Paul Cotter",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8477942",
+      "player": "Kevin Fiala",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8481024",
-      "player": "Linus Karlsson",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8475287",
+      "player": "Erik Haula",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8483476",
-      "player": "Jonathan Lekkerim\u00e4ki",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8477960",
+      "player": "Adrian Kempe",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8482055",
-      "player": "Drew O'Connor",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8482155",
+      "player": "Alex Laferriere",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8483499",
-      "player": "Liam Ohgren",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8476872",
+      "player": "Scott Laughton",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8482079",
-      "player": "Marco Rossi",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8481732",
+      "player": "Andre Lee",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8479425",
-      "player": "Filip Hronek",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8479675",
+      "player": "Trevor Moore",
+      "team": "LAK",
+      "opponent": "VAN",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020625",
+      "player_id": "8478550",
+      "player": "Artemi Panarin",
+      "team": "LAK",
+      "opponent": "VAN",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020625",
+      "player_id": "8475692",
+      "player": "Mats Zuccarello",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     }
   ],
   "pregame": true,
   "candidate_pool": [
     {
-      "game_id": "2026020619",
-      "player_id": "8483890",
-      "player": "Braeden Bowman",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020619",
-      "player_id": "8484803",
-      "player": "Trevor Connelly",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020619",
-      "player_id": "8478403",
-      "player": "Jack Eichel",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020619",
-      "player_id": "8476881",
-      "player": "Tomas Hertl",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020619",
-      "player_id": "8478483",
-      "player": "Mitch Marner",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020619",
-      "player_id": "8475913",
-      "player": "Mark Stone",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020619",
-      "player_id": "8477447",
-      "player": "Shea Theodore",
-      "team": "VGK",
-      "opponent": "MIN",
-      "status": "G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020620",
       "player_id": "8484145",
       "player": "Zach Benson",
@@ -558,7 +446,7 @@
       "player": "Tage Thompson",
       "team": "BUF",
       "opponent": "DET",
-      "status": "G9 RESEARCH"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020621",
@@ -580,14 +468,6 @@
       "game_id": "2026020621",
       "player_id": "8476887",
       "player": "Filip Forsberg",
-      "team": "NSH",
-      "opponent": "FLA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020621",
-      "player_id": "8477021",
-      "player": "Alexander Kerfoot",
       "team": "NSH",
       "opponent": "FLA",
       "status": "G9 SUPPORTED"
@@ -617,22 +497,6 @@
       "status": "G9 SUPPORTED"
     },
     {
-      "game_id": "2026020621",
-      "player_id": "8483524",
-      "player": "Shane Wright",
-      "team": "NSH",
-      "opponent": "FLA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020621",
-      "player_id": "8474600",
-      "player": "Roman Josi",
-      "team": "NSH",
-      "opponent": "FLA",
-      "status": "G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020622",
       "player_id": "8482703",
       "player": "Colton Dach",
@@ -654,7 +518,7 @@
       "player": "Connor McDavid",
       "team": "EDM",
       "opponent": "WSH",
-      "status": "G9 RESEARCH"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020622",
@@ -730,14 +594,6 @@
     },
     {
       "game_id": "2026020623",
-      "player_id": "8479542",
-      "player": "Brandon Hagel",
-      "team": "TBL",
-      "opponent": "CAR",
-      "status": "G9 RESEARCH"
-    },
-    {
-      "game_id": "2026020623",
       "player_id": "8476453",
       "player": "Nikita Kucherov",
       "team": "TBL",
@@ -762,16 +618,16 @@
     },
     {
       "game_id": "2026020623",
-      "player_id": "8477149",
-      "player": "Scott Sabourin",
+      "player_id": "8479705",
+      "player": "Jeffrey Viel",
       "team": "TBL",
       "opponent": "CAR",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020623",
-      "player_id": "8479705",
-      "player": "Jeffrey Viel",
+      "player_id": "8475167",
+      "player": "Victor Hedman",
       "team": "TBL",
       "opponent": "CAR",
       "status": "G9 SUPPORTED"
@@ -788,6 +644,22 @@
       "game_id": "2026020624",
       "player_id": "8478398",
       "player": "Kyle Connor",
+      "team": "WPG",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020624",
+      "player_id": "8480113",
+      "player": "Alex Iafallo",
+      "team": "WPG",
+      "opponent": "SJS",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020624",
+      "player_id": "8481043",
+      "player": "Cole Koepke",
       "team": "WPG",
       "opponent": "SJS",
       "status": "G9 SUPPORTED"
@@ -842,91 +714,107 @@
     },
     {
       "game_id": "2026020625",
-      "player_id": "8478444",
-      "player": "Brock Boeser",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8482124",
+      "player": "Quinton Byfield",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8481032",
-      "player": "Paul Cotter",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8477942",
+      "player": "Kevin Fiala",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8481024",
-      "player": "Linus Karlsson",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8475287",
+      "player": "Erik Haula",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8483476",
-      "player": "Jonathan Lekkerim\u00e4ki",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8477960",
+      "player": "Adrian Kempe",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8482055",
-      "player": "Drew O'Connor",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8482155",
+      "player": "Alex Laferriere",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8483499",
-      "player": "Liam Ohgren",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8476872",
+      "player": "Scott Laughton",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8482079",
-      "player": "Marco Rossi",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8481732",
+      "player": "Andre Lee",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020625",
-      "player_id": "8479425",
-      "player": "Filip Hronek",
-      "team": "VAN",
-      "opponent": "LAK",
+      "player_id": "8479675",
+      "player": "Trevor Moore",
+      "team": "LAK",
+      "opponent": "VAN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020625",
+      "player_id": "8478550",
+      "player": "Artemi Panarin",
+      "team": "LAK",
+      "opponent": "VAN",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020625",
+      "player_id": "8475692",
+      "player": "Mats Zuccarello",
+      "team": "LAK",
+      "opponent": "VAN",
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 56,
-  "publishedAt": "2026-12-28T12:29:03.918119+00:00",
-  "as_of": "2026-12-28T12:28:07Z",
-  "run_id": "2026-12-28.projected.ff52f7ba53201eca763b0850.dna-g0-g10",
-  "source_commit": "1710db63fbcc8fb5bbe8e66a0f489a12daa54306",
-  "source_workflow_run_id": "52294689857",
+  "evaluated_players": 49,
+  "publishedAt": "2026-12-28T20:53:03.381648+00:00",
+  "as_of": "2026-12-28T20:51:57Z",
+  "run_id": "2026-12-28.projected.2763fa174f3b359cf1d44875.dna-g0-g10",
+  "source_commit": "437d1ae9d820e715de5ce36f20ce360b31ea6ec5",
+  "source_workflow_run_id": "52382914632",
   "trigger_event": "schedule",
-  "games_covered": 7,
-  "games_scheduled": 7,
+  "games_covered": 6,
+  "games_scheduled": 6,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
-    "clip_event_matches": 730,
-    "clip_fields_applied": 247,
+    "clip_event_matches": 704,
+    "clip_fields_applied": 305,
     "clip_source_receipts_added": 2,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
-    "snapshot_review_event_matches": 1171,
+    "snapshot_review_event_matches": 1133,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 265,
-    "snapshot_review_source_receipts_added": 1240,
-    "enriched_events": 1529,
+    "snapshot_review_fields_applied": 326,
+    "snapshot_review_source_receipts_added": 1207,
+    "enriched_events": 1481,
     "conflict_count": 71,
     "conflicts": [
       {
@@ -1108,6 +996,18 @@
         "existing": "put_back",
         "ledger_value": "backhand",
         "source": "https://www.nhl.com/video/phi-tor-mckenna-scores-ppg-against-dan-vladar-6409069951112"
+      },
+      {
+        "event": [
+          "2026020434",
+          "180",
+          "8480145",
+          "8482123"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "slap",
+        "source": "https://www.nhl.com/video/chi-wpg-pionk-scores-goal-against-drew-commesso-6409064808112"
       },
       {
         "event": [
@@ -1375,6 +1275,18 @@
       },
       {
         "event": [
+          "2026020329",
+          "260",
+          "8482055",
+          "8479394"
+        ],
+        "field": "finishingAction",
+        "existing": "wrist",
+        "ledger_value": "put_back",
+        "source": "https://www.nhl.com/video/van-vgk-o-connor-scores-goal-against-carter-hart-6408434097112"
+      },
+      {
+        "event": [
           "2026020323",
           "1090",
           "8475200",
@@ -1504,47 +1416,17 @@
         "existing": "r_point",
         "ledger_value": "high_slot",
         "source": "https://www.nhl.com/video/chi-fla-nazar-scores-goal-against-jacob-markstrom-6407934969112"
-      },
-      {
-        "event": [
-          "2026020249",
-          "684",
-          "8477960",
-          "8482137"
-        ],
-        "field": "finishingAction",
-        "existing": "one_timer",
-        "ledger_value": "deflection",
-        "source": "https://www.nhl.com/video/sjs-lak-kempe-scores-ppg-against-yaroslav-askarov-6407939970112"
-      },
-      {
-        "event": [
-          "2026020249",
-          "916",
-          "8486103",
-          "8475311"
-        ],
-        "field": "finishingAction",
-        "existing": "deflection",
-        "ledger_value": "wrist",
-        "source": "https://www.nhl.com/video/sjs-lak-stenberg-scores-ppg-against-darcy-kuemper-6407940608112"
       }
     ],
     "goal_creation": {
       "snapshot_observed_at": "2026-12-15T01:24:05Z",
       "annotations_available": 1,
-      "exact_event_matches": 0,
-      "fields_applied": 0,
-      "unmatched_annotations": [
-        [
-          "2025020681",
-          "1035",
-          "8484801"
-        ]
-      ],
+      "exact_event_matches": 1,
+      "fields_applied": 2,
+      "unmatched_annotations": [],
       "conflicts": [],
       "status": "APPLIED"
     }
   },
-  "issued_card_run_id": "2026-12-28.projected.484d0e17a88d385b83aa399a.dna-g0-g10"
+  "issued_card_run_id": "2026-12-28.projected.ff52f7ba53201eca763b0850.dna-g0-g10"
 }
