@@ -19,7 +19,7 @@
       "player": "Adam Fantilli",
       "team": "CBJ",
       "opponent": "MTL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020626",
@@ -41,6 +41,14 @@
       "game_id": "2026020626",
       "player_id": "8482720",
       "player": "Matthew Knies",
+      "team": "CBJ",
+      "opponent": "MTL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020626",
+      "player_id": "8480806",
+      "player": "Isac Lundestr\u00f6m",
       "team": "CBJ",
       "opponent": "MTL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -259,7 +267,7 @@
       "player": "Mika Zibanejad",
       "team": "NYR",
       "opponent": "DET",
-      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020629",
@@ -593,6 +601,14 @@
       "game_id": "2026020635",
       "player_id": "8484142",
       "player": "Denver Barkey",
+      "team": "PHI",
+      "opponent": "SEA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020635",
+      "player_id": "8478047",
+      "player": "Michael Bunting",
       "team": "PHI",
       "opponent": "SEA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -750,7 +766,7 @@
       "player": "Adam Fantilli",
       "team": "CBJ",
       "opponent": "MTL",
-      "status": "G9 SUPPORTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020626",
@@ -772,6 +788,14 @@
       "game_id": "2026020626",
       "player_id": "8482720",
       "player": "Matthew Knies",
+      "team": "CBJ",
+      "opponent": "MTL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020626",
+      "player_id": "8480806",
+      "player": "Isac Lundestr\u00f6m",
       "team": "CBJ",
       "opponent": "MTL",
       "status": "G9 SUPPORTED"
@@ -990,7 +1014,7 @@
       "player": "Mika Zibanejad",
       "team": "NYR",
       "opponent": "DET",
-      "status": "G9 RESEARCH"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020629",
@@ -1330,6 +1354,14 @@
     },
     {
       "game_id": "2026020635",
+      "player_id": "8478047",
+      "player": "Michael Bunting",
+      "team": "PHI",
+      "opponent": "SEA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020635",
       "player_id": "8480220",
       "player": "Noah Cates",
       "team": "PHI",
@@ -1465,12 +1497,12 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 91,
-  "publishedAt": "2026-12-29T20:51:34.780934+00:00",
-  "as_of": "2026-12-29T20:50:30Z",
-  "run_id": "2026-12-29.projected.9a916c3b6fdf8c9327e998e3.dna-g0-g10",
-  "source_commit": "c972ce401b53cf365dc06d81c7e108af8f3144ab",
-  "source_workflow_run_id": "52610755891",
+  "evaluated_players": 93,
+  "publishedAt": "2026-12-29T21:35:53.417717+00:00",
+  "as_of": "2026-12-29T21:34:44Z",
+  "run_id": "2026-12-29.projected.a6fc7fc9e0ea0ddc01000282.dna-g0-g10",
+  "source_commit": "c366a2dab4fb87e9a8dbebe06871948b0fdf58d0",
+  "source_workflow_run_id": "52618385948",
   "trigger_event": "schedule",
   "games_covered": 10,
   "games_scheduled": 11,
