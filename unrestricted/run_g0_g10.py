@@ -1643,8 +1643,16 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
         approved = five["approved"]
         eligible = {(p["game_id"], p["player_id"]): p for p in choices}
         selected = []
-        if not full_slate:
-            five["withheld"] = "Incomplete slate coverage; withholding Core"
+        # A pending matchup affects coverage, not a decision in another game.
+        # Preserve frozen cards, slate-level checks and selected-game errors.
+        pending = set(expected_games) - complete_game_ids
+        selected_games = {gid for gid, _ in approved}
+        unsafe_scope = any(
+            x.get("game_id") not in pending or x.get("game_id") in selected_games
+            for x in blocking_errors if x["gate"] in ("G0", "G1")
+        )
+        if frozen or unsafe_scope or not selected_games <= complete_game_ids:
+            five["withheld"] = "Frozen slate or invalid slate/selected matchup evidence"
         elif approved and not duplicate_players and all(k in eligible for k in approved):
             selected = [eligible[k] for k in approved]
         elif approved:
@@ -1695,6 +1703,12 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
         record(9, official_goal_scorer_dna=dna_receipt)
     trace["G9"]["records"].extend(comparison_records)
     core = selected if resolved else []
+    # Keep pending matchup evidence visible without certifying that matchup.
+    pending_matchups = []
+    if core and use_five and not full_slate:
+        pending_matchups = [x for x in blocking_errors
+                            if x["gate"] in ("G0", "G1") and x.get("game_id") in pending]
+        blocking_errors = [x for x in blocking_errors if x not in pending_matchups]
     record(10, player_ids=[p["player_id"] for p in core], assembled=bool(core),
            exact_G9_decisions_preserved=True,
            **({"master_ledger_dna_input_sha256": dna_receipt["input_sha256"],
@@ -1724,7 +1738,9 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
             **({"goal_scorer_dna_receipt": dna_receipt} if dna_receipt is not None else {}),
             "ledger_evidence_handoff": ledger_evidence_handoff,
             "selection_status": "assembled" if core else "unresolved",
-            "certified": bool(core) and not blocking_errors, "certification_scope": "source-backed supplied snapshot; not independently collected", "engine": "unrestricted-g0-g10"}
+            "certified": bool(core) and not blocking_errors, "pending_matchups": pending_matchups,
+            "certification_scope": ("selected games only; incomplete slate" if core and not full_slate
+                                    else "source-backed supplied snapshot; not independently collected"), "engine": "unrestricted-g0-g10"}
 
 
 def main():
