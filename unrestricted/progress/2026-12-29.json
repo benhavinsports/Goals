@@ -7,82 +7,66 @@
   "survivors": [
     {
       "game_id": "2026020626",
-      "player_id": "8482737",
-      "player": "Zachary Bolduc",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8475745",
+      "player": "Charlie Coyle",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8481540",
-      "player": "Cole Caufield",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8484166",
+      "player": "Adam Fantilli",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8476479",
-      "player": "Phillip Danault",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8478856",
+      "player": "Conor Garland",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8478133",
-      "player": "Jake Evans",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8482660",
+      "player": "Kent Johnson",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8475184",
-      "player": "Chris Kreider",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8482720",
+      "player": "Matthew Knies",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8481618",
-      "player": "Alex Newhook",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8482451",
+      "player": "Mikael Pyyhtia",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8480018",
-      "player": "Nick Suzuki",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8478500",
+      "player": "Ivan Provorov",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8480074",
-      "player": "Alexandre Texier",
-      "team": "MTL",
-      "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020626",
-      "player_id": "8480865",
-      "player": "Noah Dobson",
-      "team": "MTL",
-      "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020626",
-      "player_id": "8483457",
-      "player": "Lane Hutson",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8478460",
+      "player": "Zach Werenski",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
@@ -107,7 +91,7 @@
       "player": "Andre Burakovsky",
       "team": "OTT",
       "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
     },
     {
       "game_id": "2026020627",
@@ -145,6 +129,14 @@
       "game_id": "2026020627",
       "player_id": "8482116",
       "player": "Tim St\u00fctzle",
+      "team": "OTT",
+      "opponent": "DAL",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020627",
+      "player_id": "8480188",
+      "player": "Fabian Zetterlund",
       "team": "OTT",
       "opponent": "DAL",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -267,7 +259,7 @@
       "player": "Mika Zibanejad",
       "team": "NYR",
       "opponent": "DET",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
     },
     {
       "game_id": "2026020629",
@@ -487,14 +479,6 @@
     },
     {
       "game_id": "2026020633",
-      "player_id": "8480459",
-      "player": "Pius Suter",
-      "team": "STL",
-      "opponent": "COL",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020633",
       "player_id": "8480023",
       "player": "Robert Thomas",
       "team": "STL",
@@ -537,6 +521,14 @@
       "game_id": "2026020634",
       "player_id": "8477015",
       "player": "Connor Brown",
+      "team": "NJD",
+      "opponent": "UTA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020634",
+      "player_id": "8479996",
+      "player": "Cody Glass",
       "team": "NJD",
       "opponent": "UTA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -715,7 +707,7 @@
       "player": "Alex Killorn",
       "team": "ANA",
       "opponent": "TOR",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
     },
     {
       "game_id": "2026020636",
@@ -746,82 +738,66 @@
   "candidate_pool": [
     {
       "game_id": "2026020626",
-      "player_id": "8482737",
-      "player": "Zachary Bolduc",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8475745",
+      "player": "Charlie Coyle",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8481540",
-      "player": "Cole Caufield",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8484166",
+      "player": "Adam Fantilli",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8476479",
-      "player": "Phillip Danault",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8478856",
+      "player": "Conor Garland",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8478133",
-      "player": "Jake Evans",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8482660",
+      "player": "Kent Johnson",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8475184",
-      "player": "Chris Kreider",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8482720",
+      "player": "Matthew Knies",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8481618",
-      "player": "Alex Newhook",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8482451",
+      "player": "Mikael Pyyhtia",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8480018",
-      "player": "Nick Suzuki",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8478500",
+      "player": "Ivan Provorov",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020626",
-      "player_id": "8480074",
-      "player": "Alexandre Texier",
-      "team": "MTL",
-      "opponent": "CBJ",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020626",
-      "player_id": "8480865",
-      "player": "Noah Dobson",
-      "team": "MTL",
-      "opponent": "CBJ",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020626",
-      "player_id": "8483457",
-      "player": "Lane Hutson",
-      "team": "MTL",
-      "opponent": "CBJ",
+      "player_id": "8478460",
+      "player": "Zach Werenski",
+      "team": "CBJ",
+      "opponent": "MTL",
       "status": "G9 SUPPORTED"
     },
     {
@@ -846,7 +822,7 @@
       "player": "Andre Burakovsky",
       "team": "OTT",
       "opponent": "DAL",
-      "status": "G9 SUPPORTED"
+      "status": "G9 SELECTED"
     },
     {
       "game_id": "2026020627",
@@ -884,6 +860,14 @@
       "game_id": "2026020627",
       "player_id": "8482116",
       "player": "Tim St\u00fctzle",
+      "team": "OTT",
+      "opponent": "DAL",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020627",
+      "player_id": "8480188",
+      "player": "Fabian Zetterlund",
       "team": "OTT",
       "opponent": "DAL",
       "status": "G9 SUPPORTED"
@@ -1006,7 +990,7 @@
       "player": "Mika Zibanejad",
       "team": "NYR",
       "opponent": "DET",
-      "status": "G9 SUPPORTED"
+      "status": "G9 SELECTED"
     },
     {
       "game_id": "2026020629",
@@ -1226,14 +1210,6 @@
     },
     {
       "game_id": "2026020633",
-      "player_id": "8480459",
-      "player": "Pius Suter",
-      "team": "STL",
-      "opponent": "COL",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020633",
       "player_id": "8480023",
       "player": "Robert Thomas",
       "team": "STL",
@@ -1276,6 +1252,14 @@
       "game_id": "2026020634",
       "player_id": "8477015",
       "player": "Connor Brown",
+      "team": "NJD",
+      "opponent": "UTA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020634",
+      "player_id": "8479996",
+      "player": "Cody Glass",
       "team": "NJD",
       "opponent": "UTA",
       "status": "G9 SUPPORTED"
@@ -1454,7 +1438,7 @@
       "player": "Alex Killorn",
       "team": "ANA",
       "opponent": "TOR",
-      "status": "G9 SUPPORTED"
+      "status": "G9 SELECTED"
     },
     {
       "game_id": "2026020636",
@@ -1481,28 +1465,28 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 92,
-  "publishedAt": "2026-12-29T13:59:46.295419+00:00",
-  "as_of": "2026-12-29T13:58:47Z",
-  "run_id": "2026-12-29.projected.1402653863fb3850ec87b780.dna-g0-g10",
-  "source_commit": "84ab0e07ed197698774b6a451cebb1013cf2f4b5",
-  "source_workflow_run_id": "52535807750",
-  "trigger_event": "schedule",
+  "evaluated_players": 91,
+  "publishedAt": "2026-12-29T20:12:06.707649+00:00",
+  "as_of": "2026-12-29T20:10:48Z",
+  "run_id": "2026-12-29.projected.1742606f1b2c6d56953bdb58.dna-g0-g10",
+  "source_commit": "09b7c65b986a9a026d18763554b38a8781345a9d",
+  "source_workflow_run_id": "52603767378",
+  "trigger_event": "push",
   "games_covered": 10,
   "games_scheduled": 11,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
-    "clip_event_matches": 762,
-    "clip_fields_applied": 234,
+    "clip_event_matches": 760,
+    "clip_fields_applied": 329,
     "clip_source_receipts_added": 0,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
-    "snapshot_review_event_matches": 1181,
+    "snapshot_review_event_matches": 1177,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 230,
-    "snapshot_review_source_receipts_added": 1233,
-    "enriched_events": 1567,
+    "snapshot_review_fields_applied": 349,
+    "snapshot_review_source_receipts_added": 1230,
+    "enriched_events": 1563,
     "conflict_count": 78,
     "conflicts": [
       {
@@ -1856,6 +1840,18 @@
       {
         "event": [
           "2026020350",
+          "643",
+          "8482077",
+          "8481668"
+        ],
+        "field": "finishingAction",
+        "existing": "skate_deflection",
+        "ledger_value": "deflection",
+        "source": "https://www.nhl.com/video/stl-pit-holloway-scores-goal-against-arturs-silovs-6408627151112"
+      },
+      {
+        "event": [
+          "2026020350",
           "894",
           "8483516",
           "8481668"
@@ -2092,18 +2088,6 @@
         "existing": "r_point",
         "ledger_value": "high_slot",
         "source": "https://www.nhl.com/video/chi-fla-nazar-scores-goal-against-jacob-markstrom-6407934969112"
-      },
-      {
-        "event": [
-          "2026020249",
-          "684",
-          "8477960",
-          "8482137"
-        ],
-        "field": "finishingAction",
-        "existing": "one_timer",
-        "ledger_value": "deflection",
-        "source": "https://www.nhl.com/video/sjs-lak-kempe-scores-ppg-against-yaroslav-askarov-6407939970112"
       }
     ],
     "goal_creation": {
@@ -2121,5 +2105,6 @@
       "conflicts": [],
       "status": "APPLIED"
     }
-  }
+  },
+  "issued_card_run_id": "2026-12-29.projected.1742606f1b2c6d56953bdb58.dna-g0-g10"
 }
