@@ -1482,11 +1482,11 @@
     }
   ],
   "evaluated_players": 92,
-  "publishedAt": "2026-12-29T12:43:42.249903+00:00",
-  "as_of": "2026-12-29T12:39:50Z",
-  "run_id": "2026-12-29.projected.a1d199561ffa0039d6ad12a0.dna-g0-g10",
-  "source_commit": "a35d6f2b4032340e2f8fd905ae05ac68b4a695fc",
-  "source_workflow_run_id": "52522277154",
+  "publishedAt": "2026-12-29T13:59:46.295419+00:00",
+  "as_of": "2026-12-29T13:58:47Z",
+  "run_id": "2026-12-29.projected.1402653863fb3850ec87b780.dna-g0-g10",
+  "source_commit": "84ab0e07ed197698774b6a451cebb1013cf2f4b5",
+  "source_workflow_run_id": "52535807750",
   "trigger_event": "schedule",
   "games_covered": 10,
   "games_scheduled": 11,
@@ -1494,16 +1494,16 @@
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
     "clip_event_matches": 762,
-    "clip_fields_applied": 329,
+    "clip_fields_applied": 234,
     "clip_source_receipts_added": 0,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
     "snapshot_review_event_matches": 1181,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 345,
-    "snapshot_review_source_receipts_added": 1232,
+    "snapshot_review_fields_applied": 230,
+    "snapshot_review_source_receipts_added": 1233,
     "enriched_events": 1567,
-    "conflict_count": 79,
+    "conflict_count": 78,
     "conflicts": [
       {
         "event": [
@@ -1856,18 +1856,6 @@
       {
         "event": [
           "2026020350",
-          "643",
-          "8482077",
-          "8481668"
-        ],
-        "field": "finishingAction",
-        "existing": "skate_deflection",
-        "ledger_value": "deflection",
-        "source": "https://www.nhl.com/video/stl-pit-holloway-scores-goal-against-arturs-silovs-6408627151112"
-      },
-      {
-        "event": [
-          "2026020350",
           "894",
           "8483516",
           "8481668"
@@ -2104,6 +2092,18 @@
         "existing": "r_point",
         "ledger_value": "high_slot",
         "source": "https://www.nhl.com/video/chi-fla-nazar-scores-goal-against-jacob-markstrom-6407934969112"
+      },
+      {
+        "event": [
+          "2026020249",
+          "684",
+          "8477960",
+          "8482137"
+        ],
+        "field": "finishingAction",
+        "existing": "one_timer",
+        "ledger_value": "deflection",
+        "source": "https://www.nhl.com/video/sjs-lak-kempe-scores-ppg-against-yaroslav-askarov-6407939970112"
       }
     ],
     "goal_creation": {
