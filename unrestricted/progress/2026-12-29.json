@@ -91,7 +91,7 @@
       "player": "Andre Burakovsky",
       "team": "OTT",
       "opponent": "DAL",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020627",
@@ -259,7 +259,7 @@
       "player": "Mika Zibanejad",
       "team": "NYR",
       "opponent": "DET",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020629",
@@ -707,7 +707,7 @@
       "player": "Alex Killorn",
       "team": "ANA",
       "opponent": "TOR",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020636",
@@ -822,7 +822,7 @@
       "player": "Andre Burakovsky",
       "team": "OTT",
       "opponent": "DAL",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020627",
@@ -990,7 +990,7 @@
       "player": "Mika Zibanejad",
       "team": "NYR",
       "opponent": "DET",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020629",
@@ -1438,7 +1438,7 @@
       "player": "Alex Killorn",
       "team": "ANA",
       "opponent": "TOR",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020636",
@@ -1466,12 +1466,12 @@
     }
   ],
   "evaluated_players": 91,
-  "publishedAt": "2026-12-29T20:12:06.707649+00:00",
-  "as_of": "2026-12-29T20:10:48Z",
-  "run_id": "2026-12-29.projected.1742606f1b2c6d56953bdb58.dna-g0-g10",
-  "source_commit": "09b7c65b986a9a026d18763554b38a8781345a9d",
-  "source_workflow_run_id": "52603767378",
-  "trigger_event": "push",
+  "publishedAt": "2026-12-29T20:51:34.780934+00:00",
+  "as_of": "2026-12-29T20:50:30Z",
+  "run_id": "2026-12-29.projected.9a916c3b6fdf8c9327e998e3.dna-g0-g10",
+  "source_commit": "c972ce401b53cf365dc06d81c7e108af8f3144ab",
+  "source_workflow_run_id": "52610755891",
+  "trigger_event": "schedule",
   "games_covered": 10,
   "games_scheduled": 11,
   "ledger_evidence_handoff": {
