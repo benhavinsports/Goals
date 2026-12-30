@@ -538,25 +538,25 @@
     }
   ],
   "evaluated_players": 33,
-  "publishedAt": "2026-12-30T09:54:35.674826+00:00",
-  "as_of": "2026-12-30T09:53:54Z",
-  "run_id": "2026-12-30.projected.059a923217a10dc5abda2066.dna-g0-g10",
-  "source_commit": "e23eb54f7850b5a66b3f94b2c296cedc0ae5c3ce",
-  "source_workflow_run_id": "52725146835",
-  "trigger_event": "schedule",
+  "publishedAt": "2026-12-30T12:09:21.287207+00:00",
+  "as_of": "2026-12-30T12:08:33Z",
+  "run_id": "2026-12-30.projected.2e4f78c9b2d1d7b49094c1b2.dna-g0-g10",
+  "source_commit": "2d1ad3a569247223e46405dfdf87b52f692a232d",
+  "source_workflow_run_id": "52746627159",
+  "trigger_event": "push",
   "games_covered": 3,
   "games_scheduled": 5,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
     "clip_event_matches": 633,
-    "clip_fields_applied": 247,
+    "clip_fields_applied": 269,
     "clip_source_receipts_added": 0,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
     "snapshot_review_event_matches": 1018,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 262,
+    "snapshot_review_fields_applied": 286,
     "snapshot_review_source_receipts_added": 1087,
     "enriched_events": 1330,
     "conflict_count": 67,
@@ -1172,5 +1172,5 @@
       "status": "APPLIED"
     }
   },
-  "issued_card_run_id": "2026-12-30.projected.6d5b9aa10d071994807f1fae.dna-g0-g10"
+  "issued_card_run_id": "2026-12-30.projected.059a923217a10dc5abda2066.dna-g0-g10"
 }
