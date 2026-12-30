@@ -6,6 +6,62 @@
   "core": [],
   "survivors": [
     {
+      "game_id": "2026020637",
+      "player_id": "8484186",
+      "player": "Ryan Leonard",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020637",
+      "player_id": "8471214",
+      "player": "Alex Ovechkin",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020637",
+      "player_id": "8484999",
+      "player": "Ilya Protas",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020637",
+      "player_id": "8477949",
+      "player": "Alex Tuch",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
+    },
+    {
+      "game_id": "2026020637",
+      "player_id": "8476880",
+      "player": "Tom Wilson",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020637",
+      "player_id": "8479345",
+      "player": "Jakob Chychrun",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020637",
+      "player_id": "8484873",
+      "player": "Cole Hutson",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020638",
       "player_id": "8484145",
       "player": "Zach Benson",
@@ -27,7 +83,7 @@
       "player": "Konsta Helenius",
       "team": "BUF",
       "opponent": "FLA",
-      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020638",
@@ -225,6 +281,62 @@
   "pregame": true,
   "candidate_pool": [
     {
+      "game_id": "2026020637",
+      "player_id": "8484186",
+      "player": "Ryan Leonard",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020637",
+      "player_id": "8471214",
+      "player": "Alex Ovechkin",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020637",
+      "player_id": "8484999",
+      "player": "Ilya Protas",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020637",
+      "player_id": "8477949",
+      "player": "Alex Tuch",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G9 RESEARCH"
+    },
+    {
+      "game_id": "2026020637",
+      "player_id": "8476880",
+      "player": "Tom Wilson",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020637",
+      "player_id": "8479345",
+      "player": "Jakob Chychrun",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020637",
+      "player_id": "8484873",
+      "player": "Cole Hutson",
+      "team": "WSH",
+      "opponent": "NYI",
+      "status": "G9 SUPPORTED"
+    },
+    {
       "game_id": "2026020638",
       "player_id": "8484145",
       "player": "Zach Benson",
@@ -246,7 +358,7 @@
       "player": "Konsta Helenius",
       "team": "BUF",
       "opponent": "FLA",
-      "status": "G9 RESEARCH"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020638",
@@ -441,14 +553,14 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 27,
-  "publishedAt": "2026-12-30T13:01:02.223848+00:00",
-  "as_of": "2026-12-30T13:00:19Z",
-  "run_id": "2026-12-30.projected.6ec8c6bb342d856a90497ef9.dna-g0-g10",
-  "source_commit": "4a590d9be4ca9fb1b31a8818b7ab6f022cc50980",
-  "source_workflow_run_id": "52754937859",
+  "evaluated_players": 34,
+  "publishedAt": "2026-12-30T13:15:10.049740+00:00",
+  "as_of": "2026-12-30T13:13:10Z",
+  "run_id": "2026-12-30.projected.7ce2db34f62897a75c5963e0.dna-g0-g10",
+  "source_commit": "75dc1f761fd52e507ff33ed811079e7be271dcc3",
+  "source_workflow_run_id": "52757116907",
   "trigger_event": "push",
-  "games_covered": 3,
+  "games_covered": 4,
   "games_scheduled": 5,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
@@ -460,7 +572,7 @@
     "snapshot_review_events_available": 1411,
     "snapshot_review_event_matches": 1180,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 346,
+    "snapshot_review_fields_applied": 350,
     "snapshot_review_source_receipts_added": 1255,
     "enriched_events": 1565,
     "conflict_count": 78,
@@ -1082,5 +1194,5 @@
       "status": "APPLIED"
     }
   },
-  "issued_card_run_id": "2026-12-30.projected.059a923217a10dc5abda2066.dna-g0-g10"
+  "issued_card_run_id": "2026-12-30.projected.6ec8c6bb342d856a90497ef9.dna-g0-g10"
 }
