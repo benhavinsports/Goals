@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "season": "20262027",
+  "snapshot_as_of": "2026-12-30T13:07:38.627122+00:00",
+  "events": [
+    {
+      "gameId": "2026020566",
+      "eventId": 1010,
+      "shooterId": "8478483",
+      "goalieId": "8478009",
+      "date": "2026-12-18",
+      "period": 3,
+      "timeInPeriod": "14:19",
+      "officialShotType": "wrist",
+      "nhl_play_by_play_sha256": "9081faa5e5e22366fbed2f2af9f7688a5e136308093b4687f162f69c5dbd163f",
+      "fields": {
+        "edgeArea": {
+          "type": "official_recap",
+          "value": "r_circle",
+          "source": "https://www.nhl.com/news/new-york-islanders-vegas-golden-knights-game-recap-december-18-2026",
+          "source_sha256": "963ab7f047ce820d8db5ab784764b4ad783bf9ba8d0616e438873fed6c5141c3",
+          "observed_at": "2026-12-30T13:07:38.627122+00:00",
+          "observation": "Official recap identifies credited Marner goal at 14:19 from the edge of the right circle after deep-zone turnover."
+        },
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "blocker_side",
+          "source": "https://nhl.com/video/nyi-vgk-marner-scores-goal-against-ilya-sorokin-6409925154112",
+          "source_sha256": "5d18583ed44505abb06d56be94fafb108fda2af61cdd243c78a7606980b98627",
+          "observed_at": "2026-12-30T13:07:38.627122+00:00",
+          "observation": "Front replay 49.95\u201350.60 s shows #93 Marner releasing from edge of circle; puck rises past Sorokin right/stick arm (screen-left), inside high near post. Broadcast at 51.92\u201354.40 corroborates post and height; exact glove/blocker orientation visible. No shot-origin inference."
+        }
+      }
+    }
+  ],
+  "scope": "Exact published-source field recovery, not gate change."
+}

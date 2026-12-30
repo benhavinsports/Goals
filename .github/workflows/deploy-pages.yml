@@ -7,6 +7,7 @@ on:
       - 'nhl_true_blender_engine/player_ledger*.py'
       - 'nhl_true_blender_engine/ledger_moneypuck_events.py'
       - 'data/ledger-reviewed-snapshot-evidence-*.json'
+      - 'data/ledger-reviewed-live-evidence-*.json'
       - 'data/ledger-official-player-identity-recovery.json'
       - 'data/ledger-dec14-conflict-register.json'
       - 'data/ledger-live-conflict-register-2026-12-15.json'
