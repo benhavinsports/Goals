@@ -163,7 +163,7 @@ jobs:
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
           path: native-result
-      - name: Save or refresh same-core native card with archived evidence audit
+      - name: Save or revise pregame native card with archived evidence audit
         id: save
         if: github.event_name == 'workflow_run' && steps.native.outputs.name != ''
         env:
@@ -177,7 +177,7 @@ jobs:
           from pathlib import Path
           from zoneinfo import ZoneInfo
           from datetime import datetime, timezone
-          from unrestricted.card_storage import save_card
+          from unrestricted.card_storage import save_card, reviewed_g0_coverage_revision
           files = list(Path('native-result').rglob('*.json'))
           saved = False
           if len(files) == 1:
@@ -294,18 +294,20 @@ jobs:
                       new_supported, new_pending = g7_coverage(result)
                       old_supported, old_pending = g7_coverage(prior)
                       improves_g7 = new_supported > old_supported or new_pending < old_pending
-                      if same_core and newer_run and improves_g7:
+                      gate_change = reviewed_g0_coverage_revision(prior, result, issued=issued)
+                      if (same_core and newer_run and improves_g7) or gate_change:
                           prior_run = str(prior.get('run_id') or 'previous-card').replace('/', '_')
                           history = Path('unrestricted/card-history') / day / (prior_run + '.json')
                           history.parent.mkdir(parents=True, exist_ok=True)
                           if not history.exists():
                               history.write_text(prior_text + ('\n' if not prior_text.endswith('\n') else ''))
                           result['card_revision'] = {
-                              'reason': 'same Core; improved source-backed G7 creation evidence coverage',
+                              'reason': gate_change['reason'] if gate_change else 'same Core; improved source-backed G7 creation evidence coverage',
                               'prior_run_id': prior.get('run_id'),
                               'prior_as_of': prior.get('as_of'),
                               'history_archive': str(history),
-                              'selection_changed': False,
+                              'selection_changed': not same_core,
+                              **(gate_change or {}),
                           }
                           save_card(target, result)
                           saved = True
