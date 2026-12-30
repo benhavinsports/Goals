@@ -8,6 +8,7 @@ from .permanent_gate_evidence import normalize_lane, target_lane
 class LedgerDNAContext:
     def __init__(self, permanent, game_ids, cutoff, date):
         self.cutoff = cutoff
+        self.season_start = f"{int(date[:4]) - (int(date[5:7]) < 7)}-07-01"
         self.permanent = permanent
         # Both the live collector and solver must make G0 from the same inputs.
         # Supplemental scouting collected after G0 is not a different G0 vote.
@@ -29,28 +30,57 @@ class LedgerDNAContext:
                     self.concessions[key[3]][lane].append(evidence)
 
     def g0(self, game, zones):
-        native, comparisons = target_lane(game, zones)
-        # A zone label is not the mechanism. Where the published Ledger gives
-        # exact concessions for both goalies, compare only documented lanes;
-        # retain the native ordering rather than adding weights or counting shots.
+        # Distinct credited finishing-action/net-entry routes, not goal totals
+        # or save percentiles, identify documented vulnerability. Retain the
+        # stored EDGE observations for audit, never use them to break a tie.
+        _, comparison = target_lane(game, zones)
         ids = [str(game.get(k, "")) for k in ("home_goalie", "away_goalie")]
-        match = {
-            (row["goalie"], row["lane"]): self.concessions[row["goalie"]].get(row["lane"], [])
-            for row in comparisons
-        }
-        corroborated = {goalie for (goalie, _), events in match.items() if events}
-        use_routes = set(ids) <= corroborated
-        if use_routes:
-            narrowed = {gid: {**zones[gid], "areas": {
-                lane: row if match.get((gid, normalize_lane(lane)))
-                else {**row, "goalsAgainst": 0}
-                for lane, row in zones[gid]["areas"].items()
-            }} for gid in ids}
-            native, _ = target_lane(game, narrowed)
-        return native, [
-            {**row, "ledger_dna_concessions": match[(row["goalie"], row["lane"])]}
-            for row in comparisons
-        ], bool(use_routes)
+        side = {ids[0]: "away", ids[1]: "home"}
+        records = {}
+        for goalie in ids:
+            records[goalie] = {lane: [e for e in events if e["date"] >= self.season_start]
+                for lane,events in self.concessions[goalie].items()
+                if lane != "behind_the_net"}
+        def route_key(events):
+            routes = {(e["action"],e["target"]) for e in events}
+            return len(routes), len({t for _,t in routes})
+        profiles = {gid:route_key([r for rows in records[gid].values() for r in rows]) for gid in ids}
+        viable = all(profiles[gid][0] for gid in ids)
+        by_key = {(r["goalie"],r["lane"]):r for r in comparison}
+        diagnostics = []
+        for gid in ids:
+            for lane, events in sorted(records[gid].items()):
+                if not events: continue
+                original = by_key.get((gid,lane), {})
+                diagnostics.append({**original,"goalie":gid,"side":side[gid],"lane":lane,
+                    "ledger_dna_concessions":events,"credited_route_count":route_key(events)[0],
+                    "distinct_entry_targets":route_key(events)[1],
+                    "goalie_route_profile":list(profiles[gid]),"evidence_basis":"current_season_credited_finishing_routes"})
+        # Preserve incomparable stored EDGE rows as audit context, not votes.
+        documented_keys = {(r["goalie"],r["lane"]) for r in diagnostics}
+        diagnostics.extend({**r,"ledger_dna_concessions":[],"credited_route_count":0,
+                            "distinct_entry_targets":0,"goalie_route_profile":list(profiles[r["goalie"]]),
+                            "evidence_basis":"context_only_not_a_vote"} for r in comparison
+                           if (r["goalie"],r["lane"]) not in documented_keys)
+        if not viable:
+            return None, diagnostics, False
+        best = max(profiles.values())
+        leaders = [gid for gid in ids if profiles[gid] == best]
+        if len(leaders) > 1:
+            # Continue the same comparison at the individual documented
+            # weakness area: a concentrated diverse route is different from
+            # disconnected single-action areas. No raw goal or save totals.
+            area_profiles = {gid:max((route_key(events) for events in records[gid].values() if events),
+                                     default=(0,0)) for gid in leaders}
+            best_area = max(area_profiles.values())
+            leaders = [gid for gid in leaders if area_profiles[gid] == best_area]
+        if len(leaders) != 1:
+            return None, diagnostics, True
+        gid = leaders[0]
+        areas = [r for r in diagnostics if r["goalie"] == gid and r["credited_route_count"]]
+        strongest = max((r["credited_route_count"],r["distinct_entry_targets"]) for r in areas)
+        selected = [r for r in areas if (r["credited_route_count"],r["distinct_entry_targets"]) == strongest]
+        return (selected[0] if len(selected)==1 else None), diagnostics, True
 
     def support(self, skater, goalie, lane):
         """Keep the same event identities available at each downstream gate."""

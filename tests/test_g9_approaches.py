@@ -94,11 +94,14 @@ class ProjectedHandoffTests(unittest.TestCase):
         self.assertCountEqual([x["goalie_target"] for x in plays], ["five_hole", None])
         self.assertEqual(len(roles), 1)
 
-    def test_missing_target_needs_sourced_strength_and_current_assister(self):
-        for change in [dict(strength=None), dict(strength="PP"), dict(assistIds=[4]),
-                       dict(assistIds=[9]), dict(date="2026-01-02"), dict(credited=False)]:
+    def test_missing_target_needs_sourced_strength_not_current_assister(self):
+        for change in [dict(strength=None), dict(strength="PP"),
+                       dict(date="2026-01-02"), dict(credited=False)]:
             self.ledger["historicalOfficialPbpEvents"] = [dict(self.goal, **change)]
             self.assertEqual(self.project(), ([], []))
+        self.ledger["historicalOfficialPbpEvents"] = [dict(self.goal, assistIds=[9])]
+        plays, _ = self.project()
+        self.assertTrue(plays[0]["historical_target_missing"])
 
 
 class UnifiedGateNineTests(unittest.TestCase):
@@ -107,7 +110,7 @@ class UnifiedGateNineTests(unittest.TestCase):
         from unrestricted import g9_approaches as g
         players = [dict(game_id=str(i), player_id=str(10+i)) for i in range(3)]
         with patch.object(g, "families", return_value=[[(1, 1)]] * 5), \
-             patch.object(g, "route_masks", return_value=[(1, "EV")]):
+             patch.object(g, "linked_situations", return_value=[dict(bits=1, strength="EV", linked_receipts=[], goal_ref=["x","y"])]):
             report = g.evaluate(players, [], [], "2026-01-01", None)
         self.assertEqual(len(report["approved"]), 3)
         self.assertEqual(len(report["coverage"]), 3)
@@ -202,3 +205,37 @@ class IndependentOpportunityTests(unittest.TestCase):
         restore_ledger_units(dict(ledger,deployments=[row,row]),roster)
         self.assertEqual(roster[0]["projected_units"],["EV:F1","PP:PP1"])
         self.assertEqual(roster[0]["unit_source_by_unit"]["PP:PP1"],"ledger")
+
+class IntegratedRuleRegression(unittest.TestCase):
+    def test_all_five_vote_with_distinct_rules_across_games(self):
+        from unrestricted.g9_approaches import integrated_tally
+        # 3 independent matchups, each with its own scoring mechanism/rule.
+        # The same mask never qualifies all 3; nevertheless all 3 survive.
+        pool={str(i):{str(i+10):[dict(bits=1<<i,linked_receipts=[{"receipt":i}])]} for i in range(3)}
+        groups=[[(1,1),(2,1),(4,1)]]*5
+        report=integrated_tally(pool,groups)
+        self.assertEqual(set(report["approved"]),{("0","10"),("1","11"),("2","12")})
+        self.assertEqual(len(report["groups"]),5)
+    def test_linked_reference_resolves_rule_without_ev_pp_preference(self):
+        from unrestricted.g9_approaches import integrated_tally
+        pool={str(i):{str(i+10):[dict(bits=1,linked_receipts=[])]} for i in range(3)}
+        pool["0"]={"10":[dict(bits=1,linked_receipts=[{"event":"same_reference"}],strength="EV")],
+                   "20":[dict(bits=1,linked_receipts=[],strength="EV"),dict(bits=1,linked_receipts=[],strength="PP")]}
+        report=integrated_tally(pool,[[(1,1)]]*5)
+        self.assertIn(("0","10"),report["approved"])
+        self.assertEqual(report["matchup_decisions"][0]["candidates"],["10","20"])
+    def test_two_partial_references_do_not_make_one_complete_rule(self):
+        from unrestricted.g9_approaches import integrated_tally
+        pool={"0":{"10":[dict(bits=1,linked_receipts=[]),dict(bits=2,linked_receipts=[])],
+                   "20":[dict(bits=3,linked_receipts=[])]},
+              "1":{"11":[dict(bits=3,linked_receipts=[])]},"2":{"12":[dict(bits=3,linked_receipts=[])]}}
+        report=integrated_tally(pool,[[(3,2)]]*5)
+        self.assertIn(("0","20"),report["approved"])
+        self.assertNotIn(("0","10"),report["approved"])
+    def test_order_not_tiebreak(self):
+        from unrestricted.g9_approaches import integrated_tally
+        pool={"0":{"10":[dict(bits=1,linked_receipts=[])],"20":[dict(bits=1,linked_receipts=[])]},
+              "1":{"11":[dict(bits=1,linked_receipts=[])]},"2":{"12":[dict(bits=1,linked_receipts=[])]}}
+        report=integrated_tally(pool,[[(1,1)]]*5)
+        self.assertFalse(report["approved"])
+        self.assertEqual(report["matchup_decisions"][0]["leaders"],["10","20"])

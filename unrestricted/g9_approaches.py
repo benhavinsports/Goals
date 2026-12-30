@@ -6,6 +6,7 @@ from pathlib import Path
 import csv
 from itertools import combinations, product
 from math import lcm
+from fractions import Fraction
 
 RULE_SHA = "61d4a6c5826d736972790dc68435b88582246a35bb31bc0f357cf46af6e71c4e"
 LABELS = ("Defensive exposure and goalie vulnerability", "Scoring location alignment",
@@ -207,7 +208,7 @@ def shared_support(reports, card_size):
 
 
 def tally(pool, groups, card_size=3):
-    """Each family votes once. A qualifying set supports every complete subset."""
+    """Archived v5 tally; retained only to reproduce prior immutable outputs."""
     if card_size not in (2, 3):
         raise ValueError("Only two- or three-game cards are supported")
     votes = Counter()
@@ -265,6 +266,169 @@ def tally(pool, groups, card_size=3):
                 vote_counts=votes.most_common(), decision_policy=("unique_shared_rule_support" if comparison else "unique_full_card_leader"))
 
 
+def linked_situations(player, units, lane, day, cutoff, *, dna=(), history=None, used=None, linked=None, target_receipts=(), **helpers):
+    """Attach native exact scoring-situation resolution to EACH rule reference.
+
+    Never treat a different goal's matching release as proof of this reference.
+    Missing geometry is partial evidence, not a new eligibility restriction.
+    """
+    from .run_g0_g10 import scorer_goal_zone_alignment
+    from .goal_scorer_dna import conflict_fields
+    gid, pid = player["game_id"], player["player_id"]
+    id_of, norm_lane = helpers["goal_id"], helpers["normalize_lane"]
+    signature, receipt = helpers["signature"], helpers["receipt"]
+    # The existing season is the reference period, not a trailing streak.
+    season_start = f"{int(day[:4]) - (int(day[5:7]) < 7)}-07-01"
+    def eligible(e):
+        return (season_start <= e.get("date", "") < day and not e.get("emptyNet")
+                and receipt(e, cutoff))
+    out = []
+    documented = {(e["action"],e["target"]):set() for e in target_receipts}
+    for e in target_receipts:
+        documented[e["action"],e["target"]].add(tuple(map(str,e["event"][:2])))
+    for original in player["routes"]:
+        route = {**original}
+        # Keep source dates and all G8 identities immutable; previous season
+        # history stays in the archived route, not in the current G9 ballots.
+        for field in ("scorer_goals", "goalie_goals", "defense_goals", "creation_goals"):
+            route[field] = [e for e in original.get(field, []) if eligible(e)]
+        if not route["creation_goals"]:
+            continue
+        # An alternate goalie weakness cannot masquerade as the selected G0
+        # finishing route. Retain its raw reference in G9 as contextual.
+        g0_match = not documented or (route["action"],route["target"]) in documented
+        if documented and g0_match:
+            ids = documented[route["action"],route["target"]]
+            route["goalie_goals"] = [e for e in route["goalie_goals"] if tuple(map(str,id_of(e))) in ids]
+        creation = route.get("creation_evidence") or {}
+        creation_ids = {tuple(map(str, x)) for x in creation.get("goal_event_ids", [])}
+        zone = norm_lane(route.get("g0_lane") or lane)
+        # Explicit sourced G0-lane conflicts cannot be overridden with an
+        # approximate coordinate. Preserve the native matching taxonomy.
+        disallowed = {tuple(map(str, id_of(e))) for e in route["scorer_goals"] + route["goalie_goals"]
+            if conflict_fields(e).intersection({"edgeArea", "finishingAction", "goalieTarget"})
+            or (zone and e.get("edgeAreaSource") and norm_lane(e.get("edgeArea"))
+                and norm_lane(e.get("edgeArea")) != zone)}
+        alignment = scorer_goal_zone_alignment(route)
+        pairs = defaultdict(list)
+        if creation.get("status") == "SUPPORTED" and all(route.get("facts", {}).get(k) for k in
+                ("shooting_orientation", "deployment", "defense", "puck_creation")):
+            for pair in alignment["matched_zone_receipts"]:
+                if pair["basis"] != "tracked_event" or norm_lane(pair["zone"]) != zone:
+                    continue
+                concessions = {tuple(map(str, x)) for x in pair["concession_events"]} - disallowed
+                own = {tuple(map(str, x)) for x in pair["scorer_events"]} & creation_ids - disallowed
+                for rid in own:
+                    if concessions:
+                        pairs[rid].append({**pair, "scorer_events":[list(rid)],
+                                          "concession_events":[list(x) for x in sorted(concessions)]})
+        for ref in route["creation_goals"]:
+            rid = tuple(map(str, id_of(ref)))
+            ref_target = signature(ref)[1]
+            ref_lane = norm_lane(ref.get("edgeArea")) if ref.get("edgeAreaSource") else None
+            contradicted = (not g0_match or (bool(ref_target) and ref_target != route["target"])
+                            or (bool(zone) and bool(ref_lane) and ref_lane != zone))
+            one = {**player, "routes": [{**route, "creation_goals": [ref]}]}
+            for bits, strength in route_masks(one, units, lane, day, cutoff,
+                    dna=dna, linked=linked, history=history, used=used, **helpers):
+                out.append(dict(bits=bits, strength=strength, goal_ref=list(rid),
+                    unit=route["unit"], action=route["action"], net_entry=route["target"],
+                    ballot_eligible=not contradicted,
+                    own_lane=ref_lane, own_target=ref_target or None,
+                    g0_goalie_route_match=g0_match,
+                    linked_receipts=pairs.get(rid, []) if not contradicted else []))
+    # No occurrence-count weighting: exact and partial rule membership is boolean.
+    return out
+
+
+def integrated_tally(pool, groups, card_size=3):
+    """Existing five families + linked scoring-situation resolution, per game.
+
+    One rule qualifies on one reference. Prefer that rule's complete native
+    scoring-situation links when present; otherwise retain all partial
+    qualifiers. Each rule divides one vote among its qualifiers. All five
+    family shares are normalized by family size, as in the frozen linked
+    research. Neither EV+PP nor a shared rule across different games is needed.
+    """
+    if card_size not in (2, 3):
+        raise ValueError("Only two- or three-game cards are supported")
+    reports = [dict(approach=label, rules=len(rules), game_ballots=[])
+               for label,rules in zip(LABELS, groups)]
+    decisions = []
+    all_scores = {}
+    for game, candidates in sorted(pool.items()):
+        ids = sorted(candidates)
+        support = {pid: [Fraction(0) for _ in groups] for pid in ids}
+        linked_support = {pid: [Fraction(0) for _ in groups] for pid in ids}
+        family_votes = {pid: [0 for _ in groups] for pid in ids}
+        for fi, rules in enumerate(groups):
+            # Deduplicate route evidence before applying the immutable rules.
+            masks = {pid:{row["bits"] for row in candidates[pid] if row.get("ballot_eligible",True)} for pid in ids}
+            exact = {pid:{row["bits"] for row in candidates[pid] if row.get("ballot_eligible",True) and row.get("linked_receipts")}
+                     for pid in ids}
+            qualified, connected = Counter(), Counter()
+            raw_votes, links = Counter(), Counter()
+            # Accumulate integer shares by denominator; exact fractions are
+            # constructed once per unique denominator, not per rule.
+            for rule, threshold in rules:
+                active = [pid for pid in ids if any((b & rule).bit_count() >= threshold for b in masks[pid])]
+                linked_ids = [pid for pid in active if any((b & rule).bit_count() >= threshold for b in exact[pid])]
+                qualified.update(active); connected.update(linked_ids)
+                chosen = linked_ids or active
+                for pid in chosen:
+                    raw_votes[pid, len(chosen)] += 1
+                for pid in linked_ids:
+                    links[pid, len(linked_ids)] += 1
+            if rules:
+                for (pid,n), count in raw_votes.items():
+                    support[pid][fi] += Fraction(count,n*len(rules))
+                for (pid,n), count in links.items():
+                    linked_support[pid][fi] += Fraction(count,n*len(rules))
+            best = max((support[pid][fi] for pid in ids), default=Fraction(0))
+            leaders = [pid for pid in ids if best > 0 and support[pid][fi] == best]
+            for pid in leaders: family_votes[pid][fi] = 1
+            reports[fi]["game_ballots"].append(dict(game_id=game, family_leaders=leaders,
+                candidates=[dict(player_id=pid, qualified_rules=qualified[pid], linked_rules=connected[pid],
+                                 share=str(support[pid][fi]), linked_share=str(linked_support[pid][fi])) for pid in ids]))
+        # Exact previous research tuple: number of families won, then
+        # full-rule linked support, then total resolved rule support.
+        rank = {pid:(sum(family_votes[pid]),sum(linked_support[pid]),sum(support[pid])) for pid in ids}
+        all_scores[game] = {pid:[rank[pid][0],str(rank[pid][1]),str(rank[pid][2])] for pid in ids}
+        best = max(rank.values(), default=(0,Fraction(0),Fraction(0)))
+        leaders = [pid for pid in ids if rank[pid] == best and any(best)]
+        decisions.append(dict(game_id=game, candidates=ids, leaders=leaders,
+                              rank=[best[0],str(best[1]),str(best[2])]))
+    # Preserve the five individually frozen comparison cards for the
+    # existing prospective audit. They are never a replacement Core.
+    for report in reports:
+        candidates=[]
+        for row in report["game_ballots"]:
+            if len(row["family_leaders"]) != 1: continue
+            pid=row["family_leaders"][0]
+            share=next(Fraction(p["share"]) for p in row["candidates"] if p["player_id"]==pid)
+            candidates.append((row["game_id"],pid,share))
+        candidates.sort(key=lambda e:e[2],reverse=True)
+        report["vote"]=()
+        if len(candidates)>=card_size and (len(candidates)==card_size or candidates[card_size-1][2]!=candidates[card_size][2]):
+            proposal=tuple((g,p) for g,p,_ in candidates[:card_size])
+            if len({p for _,p in proposal})==card_size:
+                report["vote"]=proposal
+    game_winners = []
+    for d in decisions:
+        if len(d["leaders"]) == 1:
+            p=d["leaders"][0]
+            game_winners.append((d["game_id"],p,(d["rank"][0],Fraction(d["rank"][1]),Fraction(d["rank"][2]))))
+    game_winners.sort(key=lambda e:e[2],reverse=True)
+    approved = ()
+    if len(game_winners) >= card_size and (len(game_winners)==card_size or game_winners[card_size-1][2] != game_winners[card_size][2]):
+        proposed=tuple((gid,pid) for gid,pid,_ in game_winners[:card_size])
+        if len({pid for _,pid in proposed})==card_size:
+            approved=proposed
+    return dict(card_size=card_size, groups=reports, approved=approved,
+                matchup_decisions=decisions, candidate_scores=all_scores,
+                decision_policy="five_families_linked_scoring_situations_per_game")
+
+
 def evaluate(players, roster, targets, day, cutoff, *, card_size=3, dna_evidence=None, dna_history=None, **helpers):
     groups = families()
     units = defaultdict(set)
@@ -272,32 +436,30 @@ def evaluate(players, roster, targets, day, cutoff, *, card_size=3, dna_evidence
         for unit in row.get("projected_units") or []:
             units[row["game_id"], row["team"], unit].add(row["player_id"])
     lanes = {r["game_id"]: r.get("target_shot_origin_zone") for r in targets if "game_id" in r}
-    pool = defaultdict(dict)
     history = {key: (day_seen, axes) for rows in (dna_history or {}).values()
                for day_seen, key, _, axes in rows if day_seen < day and key[0] not in lanes}
     used = set()
     linked = []
     coverage = []
+    pool = defaultdict(dict)
+    target_refs = {r["game_id"]:(r.get("selected_edge_evidence") or {}).get("ledger_dna_concessions",[]) for r in targets if "game_id" in r}
     @lru_cache(None)
     def supported(bits):
         return any((bits & mask).bit_count() >= threshold
                    for group in groups for mask, threshold in group)
-
     for player in players:
         game, pid = player["game_id"], player["player_id"]
         proofs = (dna_evidence or {}).get(game, {}).get(pid, ())
-        routes = set(route_masks(player, units, lanes.get(game), day, cutoff,
-                                 dna=proofs, linked=linked, history=history, used=used, **helpers))
-        coverage.append(dict(game=game, player=pid, evidence_patterns=len(routes),
-                             matched_any_rule=any(supported(b) for b, _ in routes)))
-        # A supported EV finish and PP finish may come from different
-        # rules. Consult this only for multiple qualifiers in one game.
-        strengths = {st for b, st in routes if b & 524288 and supported(b)}
-        pool[game][pid] = ({b for b, _ in routes}, {"EV", "PP"} <= strengths)
-    result = tally(pool, groups, card_size)
+        rows = linked_situations(player, units, lanes.get(game), day, cutoff,
+                                dna=proofs, history=history, used=used, linked=linked, target_receipts=target_refs.get(game,[]), **helpers)
+        pool[game][pid] = rows
+        coverage.append(dict(game=game, player=pid, evidence_patterns=len({(r["bits"],r["strength"]) for r in rows}),
+                             matched_any_rule=any(r.get("ballot_eligible",True) and supported(r["bits"]) for r in rows),
+                             linked_reference_count=len({tuple(r["goal_ref"]) for r in rows if r.get("linked_receipts")})))
+    result = integrated_tally(pool, groups, card_size)
     result.update(rule_sha256=RULE_SHA, implementation_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),
-                  evaluated=len(players), method="five_groups_dual_strength_v5",
+                  evaluated=len(players), method="five_families_linked_same_event_v1",
                   dna_links=linked, coverage=coverage, ledger_fills=sorted(used),
-                  dual_strength=[[game, pid] for game, members in pool.items()
-                                 for pid, (_, both) in members.items() if both])
+                  scoring_situations=[dict(game=game,player=pid,references=rows)
+                    for game,players in sorted(pool.items()) for pid,rows in sorted(players.items())])
     return result

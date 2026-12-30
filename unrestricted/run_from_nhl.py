@@ -501,9 +501,9 @@ def derive_projected_route_inputs(ledger, roster, *, include_unknown_targets=Fal
                             continue
                         if unit_strength != documented_strength:
                             continue
-                        mates = peers.get((gid, team, unit), set()) - {pid}
-                        if not mates.intersection(map(str, goal.get("assistIds") or [])):
-                            continue
+                        # Historical setup presence is G7 evidence, not a G5 veto.
+                        # Unknown net target is carried with a flag; use the exact
+                        # credited event and verified current unit at its strength.
                     unit_source=(
                         (scorer.get("unit_source_by_unit") or {}).get(unit)
                         or scorer.get("unit_source") or scorer.get("source")

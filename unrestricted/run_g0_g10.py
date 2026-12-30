@@ -1449,7 +1449,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                             play_action = route_value(play, "action")
                             play_target = route_value(play, "goalie_target")
                             own_fit = [e for e in own if signature(e)[0] == play_action]
-                            goalie_fit = [e for e in hand_matches
+                            goalie_fit = [e for e in conceded
                                           if signature(e) == (play_action, play_target)]
                             origin = route_value(play, "opportunity_origin")
                             breakdown = route_value(play, "defensive_breakdown")
@@ -1602,7 +1602,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
     if frozen:
         full_slate = False
     card_size = 2 if len(expected_games) == 2 and not frozen else 3
-    use_five = bool(dna_context and len(expected_games) >= 2)
+    use_five = bool(dna_context and expected_games)
     if dna_context:
         from unrestricted.goal_scorer_dna import evaluate as evaluate_dna
         report = evaluate_dna(ledger, roster, {
@@ -1676,7 +1676,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                            for pid in r.get("selected_frontier", [])]
     resolved = (len(selected) == card_size if use_five else core_size_allowed(len(selected))) and not duplicate_players
     if five is not None and not selected:
-        issue(9, five.get("withheld") or "No unique complete card after the five votes and shared rule support",
+        issue(9, five.get("withheld") or "No unique complete card after five families and linked scoring-situation resolution",
               candidate_count=len(contenders), survivor_count=0)
     elif five is None and len(choices) < MIN_CORE:
         issue(9, "collective evidence currently identifies fewer than three distinct recipients",
@@ -1695,7 +1695,7 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
            selected=[[p["game_id"], p["player_id"]] for p in selected] if resolved else [],
            resolved=resolved,
            **({"five_approaches": five} if five is not None else {}),
-           selection_policy="Five dual-strength families, unique full-card leader" if five is not None else "Evaluate each credited finishing situation against its target goalie and matchup. No teammate evidence requirement or manual fill.")
+           selection_policy="Five rule families with same-event scoring-situation resolution" if five is not None else "Evaluate each credited finishing situation against its target goalie and matchup. No teammate evidence requirement or manual fill.")
     if dna_receipt is not None and five is None:
         dna_receipt["matchup_decisions"] = [r["dna_matchup_resolution"] for r in comparison_records
                                            if "dna_matchup_resolution" in r]

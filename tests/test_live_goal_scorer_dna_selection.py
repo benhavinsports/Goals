@@ -58,6 +58,7 @@ class OfficialGateZeroDNATest(unittest.TestCase):
         cutoff = datetime(2026, 12, 1, tzinfo=timezone.utc)
         base = [goal("past1", "1", "s1", "g1", "high_slot"),
                 goal("past2", "2", "s2", "g2", "high_slot"),
+                goal("past7", "7", "s7", "g1", "high_slot", action="wrist", target="blocker_side"),
                 goal("past3", "3", "s3", "g1", "behind_the_net", target=""),
                 goal("past4", "4", "s4", "g1", "behind_the_net", action="",
                      target="blocker_side"),
@@ -77,7 +78,8 @@ class OfficialGateZeroDNATest(unittest.TestCase):
         self.assertEqual([r["ledger_dna_concessions"] for r in diagnostics if r["lane"] == "behind_the_net"], [[]])
         support = context.support("s1", "g1", winner["lane"])
         self.assertEqual(support["skater_events"][0]["event"], ["past1", "1", "s1", "g1"])
-        self.assertEqual(support["goalie_events"], support["skater_events"])
+        self.assertIn(support["skater_events"][0], support["goalie_events"])
+        self.assertEqual(len(support["goalie_events"]), 2)
         self.assertFalse(context.own_lane_goals("s1", "behind_the_net", ["snap"]))
         self.assertEqual(len(context.own_lane_goals("s1", "high_slot", ["snap"])), 1)
         self.assertFalse(context.own_lane_goals("s1", "high_slot", ["wrist"]))
