@@ -6,303 +6,239 @@
   "core": [],
   "survivors": [
     {
-      "game_id": "2026020635",
-      "player_id": "8484142",
-      "player": "Denver Barkey",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8478047",
-      "player": "Michael Bunting",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8480220",
-      "player": "Noah Cates",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8477989",
-      "player": "Christian Dvorak",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8482159",
-      "player": "Tyson Foerster",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8478439",
-      "player": "Travis Konecny",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8485406",
-      "player": "Porter Martone",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8484387",
-      "player": "Matvei Michkov",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8481533",
-      "player": "Trevor Zegras",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8482142",
-      "player": "Jamie Drysdale",
-      "team": "PHI",
-      "opponent": "SEA",
+      "game_id": "2026020636",
+      "player_id": "8476927",
+      "player": "Teddy Blueger",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8484153",
-      "player": "Leo Carlsson",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8484158",
+      "player": "Easton Cowan",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8481538",
-      "player": "Judd Caulfield",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8479520",
+      "player": "Brandon Duhaime",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8483445",
-      "player": "Cutter Gauthier",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8480893",
+      "player": "Kirill Marchenko",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8475798",
-      "player": "Mikael Granlund",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8479318",
+      "player": "Auston Matthews",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8473986",
-      "player": "Alex Killorn",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8486067",
+      "player": "Gavin McKenna",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8480068",
-      "player": "Ryan Poehling",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8477939",
+      "player": "William Nylander",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8484762",
-      "player": "Beckett Sennecke",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8477426",
+      "player": "Nick Paul",
+      "team": "TOR",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020636",
+      "player_id": "8478458",
+      "player": "Jack Roslovic",
+      "team": "TOR",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020636",
+      "player_id": "8476925",
+      "player": "Colton Sissons",
+      "team": "TOR",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020636",
+      "player_id": "8475166",
+      "player": "John Tavares",
+      "team": "TOR",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020636",
+      "player_id": "8478178",
+      "player": "Darren Raddysh",
+      "team": "TOR",
+      "opponent": "ANA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020636",
+      "player_id": "8476853",
+      "player": "Morgan Rielly",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     }
   ],
   "pregame": true,
   "candidate_pool": [
     {
-      "game_id": "2026020635",
-      "player_id": "8484142",
-      "player": "Denver Barkey",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8478047",
-      "player": "Michael Bunting",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8480220",
-      "player": "Noah Cates",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8477989",
-      "player": "Christian Dvorak",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8482159",
-      "player": "Tyson Foerster",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8478439",
-      "player": "Travis Konecny",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8485406",
-      "player": "Porter Martone",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8484387",
-      "player": "Matvei Michkov",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8481533",
-      "player": "Trevor Zegras",
-      "team": "PHI",
-      "opponent": "SEA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020635",
-      "player_id": "8482142",
-      "player": "Jamie Drysdale",
-      "team": "PHI",
-      "opponent": "SEA",
+      "game_id": "2026020636",
+      "player_id": "8476927",
+      "player": "Teddy Blueger",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8484153",
-      "player": "Leo Carlsson",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8484158",
+      "player": "Easton Cowan",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8481538",
-      "player": "Judd Caulfield",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8479520",
+      "player": "Brandon Duhaime",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8483445",
-      "player": "Cutter Gauthier",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8480893",
+      "player": "Kirill Marchenko",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8475798",
-      "player": "Mikael Granlund",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8479318",
+      "player": "Auston Matthews",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8473986",
-      "player": "Alex Killorn",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8486067",
+      "player": "Gavin McKenna",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8480068",
-      "player": "Ryan Poehling",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8477939",
+      "player": "William Nylander",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020636",
-      "player_id": "8484762",
-      "player": "Beckett Sennecke",
-      "team": "ANA",
-      "opponent": "TOR",
+      "player_id": "8477426",
+      "player": "Nick Paul",
+      "team": "TOR",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020636",
+      "player_id": "8478458",
+      "player": "Jack Roslovic",
+      "team": "TOR",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020636",
+      "player_id": "8476925",
+      "player": "Colton Sissons",
+      "team": "TOR",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020636",
+      "player_id": "8475166",
+      "player": "John Tavares",
+      "team": "TOR",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020636",
+      "player_id": "8478178",
+      "player": "Darren Raddysh",
+      "team": "TOR",
+      "opponent": "ANA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020636",
+      "player_id": "8476853",
+      "player": "Morgan Rielly",
+      "team": "TOR",
+      "opponent": "ANA",
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 17,
-  "publishedAt": "2026-12-30T02:16:09.259160+00:00",
-  "as_of": "2026-12-30T02:15:22Z",
-  "run_id": "2026-12-29.projected.2f218ec91215ec0d0ff7e77c.dna-g0-g10",
-  "source_commit": "9682b2390895ae1d4edcfa9c037cf53996f36b3a",
-  "source_workflow_run_id": "52661065475",
-  "trigger_event": "schedule",
-  "games_covered": 2,
-  "games_scheduled": 2,
+  "evaluated_players": 13,
+  "publishedAt": "2026-12-30T02:56:48.511810+00:00",
+  "as_of": "2026-12-30T02:56:05Z",
+  "run_id": "2026-12-29.projected.b6cfa846da2b1892c0e4e252.dna-g0-g10",
+  "source_commit": "9dd933e65858817d989759f962f60c3d7bfa869f",
+  "source_workflow_run_id": "52666610481",
+  "trigger_event": "push",
+  "games_covered": 1,
+  "games_scheduled": 1,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
-    "clip_event_matches": 615,
-    "clip_fields_applied": 263,
+    "clip_event_matches": 600,
+    "clip_fields_applied": 252,
     "clip_source_receipts_added": 0,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
-    "snapshot_review_event_matches": 1002,
+    "snapshot_review_event_matches": 978,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 282,
-    "snapshot_review_source_receipts_added": 1058,
-    "enriched_events": 1302,
+    "snapshot_review_fields_applied": 270,
+    "snapshot_review_source_receipts_added": 1035,
+    "enriched_events": 1266,
     "conflict_count": 65,
     "conflicts": [
       {
