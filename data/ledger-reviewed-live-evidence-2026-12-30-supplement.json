@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "season": "20262027",
+  "snapshot_as_of": "2026-12-30T13:12:41.660315+00:00",
+  "events": [
+    {
+      "gameId": "2026020349",
+      "eventId": 892,
+      "shooterId": "8481624",
+      "goalieId": "8482221",
+      "date": "2026-11-19",
+      "period": 3,
+      "timeInPeriod": "10:46",
+      "officialShotType": "slap",
+      "nhl_play_by_play_sha256": "f4234f12fb0fda82bfcc4d1a0ceb8ca083b777fb94abd5c3dc34873b8e5f8bef",
+      "fields": {
+        "goalieTarget": {
+          "type": "official_clip",
+          "value": "glove_side",
+          "source": "https://nhl.com/video/edm-tbl-mikheyev-scores-goal-against-devon-levi-6408632733112",
+          "source_sha256": "61c30b266eee44b817807843b9af07ba9d1d95f80e9d5c5a0230a4afdfeabab5",
+          "observed_at": "2026-12-30T13:12:41.660315+00:00",
+          "observation": "Front slow-motion replay 46.6\u201348.4 s shows credited #95 Mikheyev strike the rebound; at 46.9\u201347.0 s puck visibly in air to Levi left of helmet and above catching glove (screen-right), inside the right half of goal mouth. Goalkeeper orange blocker/stick clearly screen-left. Puck travels over glove-side shoulder; no inferred target from release location."
+        }
+      }
+    }
+  ],
+  "scope": "Exact replay-supported missing entry field only."
+}
