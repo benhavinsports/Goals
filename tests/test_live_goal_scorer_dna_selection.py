@@ -87,3 +87,24 @@ class OfficialGateZeroDNATest(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+class CurrentSeasonContinuationTest(unittest.TestCase):
+    def test_exact_route_tie_continues_to_independent_partial_action_lanes(self):
+        from datetime import datetime, timezone
+        from unrestricted.ledger_dna_context import LedgerDNAContext
+        def row(game,goalie,action,lane,target,date="2026-10-10"):
+            return dict(gameId=game,eventId="1",shooterId="s"+game,goalieId=goalie,date=date,
+                        published_at=date+"T20:00:00Z",source="https://www.nhl.com/evidence",
+                        edgeAreaSource="https://www.nhl.com/evidence",edgeArea=lane,
+                        finishingAction=action,goalieTarget=target)
+        goals=[row("1","g1","wrist","l_circle","glove_side"),
+               row("2","g2","wrist","r_circle","glove_side"),
+               row("3","g1","snap","l_circle",""),
+               row("4","g2","slap","r_circle","blocker_side","2026-03-01")]
+        context=LedgerDNAContext({"verified_goal_event_ledger":goals},{"today"},datetime(2026,12,1,tzinfo=timezone.utc),"2026-12-01")
+        winner,rows,used=context.g0({"game_id":"today","home_goalie":"g1","away_goalie":"g2"}, {})
+        self.assertTrue(used)
+        self.assertEqual((winner["goalie"],winner["lane"]),("g1","l_circle"))
+        self.assertEqual(winner["credited_route_count"],1)
+        self.assertEqual(winner["partial_action_lane_paths"],2)
+        self.assertEqual(len(winner["ledger_dna_concessions"]),1)
