@@ -791,9 +791,16 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
             target_lanes[str(game["game_id"])] = target["lane"]
             attacking_roster.extend(p for p in evidence.get("roster", [])
                 if str(p.get("game_id")) == str(game["game_id"]) and p.get("team") == game.get(target["side"] + "_team"))
+    # Acquire evidence independently of the eventual attack-direction verdict.
+    # A goalie update must not make a previously credited current-season goal
+    # appear/disappear merely because its scorer belongs to the other team.
+    # G1 and subsequent eligibility remain restricted to the selected side.
+    research_roster = evidence.get("roster", []) if dna_context else attacking_roster
     new_goals, extra_games, g2_coverage = collect_player_goals(
-        attacking_roster, capture["historicalOfficialPbpEvents"], capture["date"]
+        research_roster, capture["historicalOfficialPbpEvents"], capture["date"]
     )
+    g2_coverage["acquisition_scope"] = ("full_slate_roster_current_season"
+                                        if dna_context else "selected_attack_side")
     capture["historicalOfficialPbpEvents"].extend(new_goals)
     if extra_games:
         annotations, errors = collect_annotations(extra_games, new_goals)
@@ -801,9 +808,10 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
         capture.setdefault("recap_errors", []).extend(errors)
     capture["observed_at"] = utc_now()
     from unrestricted.g2_expanded_research import expand
-    g2_coverage["expanded_research"] = expand(capture, attacking_roster, target_lanes, reuse_path=scouting_path)
+    g2_coverage["expanded_research"] = expand(capture, research_roster, target_lanes, reuse_path=scouting_path,
+                                                    allow_prior_season=not bool(dna_context))
     from unrestricted.g2_moneypuck import collect_and_join
-    g2_coverage["moneypuck_goal_events"] = collect_and_join(capture, attacking_roster, utc_now)
+    g2_coverage["moneypuck_goal_events"] = collect_and_join(capture, research_roster, utc_now)
     capture["observed_at"] = utc_now()
     ledger, roster = build_ledger(capture, evidence, mode)
     if dna_context:
@@ -816,11 +824,11 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
     cached_edge = {pid:p["edge"] for pid,p in saved.get("skaters",{}).items()
                    if p.get("edge",{}).get("areas") or
                    p.get("edge",{}).get("status") == "NO_CURRENT_SEASON_TRACKING_DATA"}
-    needed = [p for p in attacking_roster if str(p["player_id"]) not in cached_edge]
+    needed = [p for p in research_roster if str(p["player_id"]) not in cached_edge]
     fresh_edge, ledger["skater_edge_coverage"] = collect_skater_edge(needed, capture["date"])
     # Persist an explicit no-current-season-tracking status after the official
     # NHL game-log check, so the same absent profile is not fetched repeatedly.
-    roster_by_id = {str(p.get("player_id")): p for p in attacking_roster}
+    roster_by_id = {str(p.get("player_id")): p for p in research_roster}
     for pid, profile in fresh_edge.items():
         if profile.get("status") == "NO_CURRENT_SEASON_TRACKING_DATA":
             saved.setdefault("skaters", {}).setdefault(pid, {
@@ -828,7 +836,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
                 "name": roster_by_id.get(pid, {}).get("player"),
             })["edge"] = profile
     ledger["skater_edge_profiles"] = {**cached_edge, **fresh_edge}
-    ledger["skater_edge_coverage"]["reused"] = len({str(p["player_id"]) for p in attacking_roster} & set(cached_edge))
+    ledger["skater_edge_coverage"]["reused"] = len({str(p["player_id"]) for p in research_roster} & set(cached_edge))
     ledger["g2_research_coverage"]["skater_edge"] = ledger["skater_edge_coverage"]
     # Attach independently sourced aggregate profiles by stable NHL identity.
     # These are context receipts only, not gate weights or substitute routes.

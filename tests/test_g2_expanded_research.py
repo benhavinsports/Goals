@@ -58,3 +58,17 @@ class G2Expansion(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+class CurrentSeasonExpansion(unittest.TestCase):
+    def test_official_current_season_does_not_acquire_prior_season_on_lane_change(self):
+        capture={"date":"2026-12-30","historicalOfficialPbpEvents":[goal("a",1,"high_slot","receiver")],"historical_goal_annotations":[]}
+        roster=[{"player_id":p,"game_id":"g"} for p in ("a","b")]
+        def forbidden(*args,**kwargs):
+            self.fail("official DNA path must not add lane-dependent prior-season evidence")
+        a=expand(capture,roster,{"g":"high_slot"},collect=forbidden,allow_prior_season=False)
+        b=expand(capture,roster,{"g":"r_circle"},collect=forbidden,allow_prior_season=False)
+        self.assertEqual(a["evaluated_ids"],["a","b"])
+        self.assertEqual(a["evaluated_ids"],b["evaluated_ids"])
+        self.assertEqual(a["passes"],[])
+        self.assertEqual(b["passes"],[])
+        self.assertEqual(len(capture["historicalOfficialPbpEvents"]),1)

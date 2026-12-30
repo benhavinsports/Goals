@@ -892,7 +892,9 @@ def run(ledger, roster, date, *, apply_goal_scorer_dna=False):
                                     if dna_used_for_target else
                                     "saved Master Ledger goalie-zone weakness; no live source override"))
             if selected_side is None:
-                issue(0, "Master Ledger decision has no sourced goalie weakness comparison", game_id=gid)
+                issue(0, ("Master Ledger credited goalie weakness comparisons remain tied"
+                          if dna_used_for_target else "Master Ledger decision has no sourced goalie weakness comparison"),
+                      game_id=gid)
             for selected in ((selected_side,) if selected_side else ()):
                 other = "home" if selected == "away" else "away"
                 team = eid(game[f"{selected}_team"])

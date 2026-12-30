@@ -47,7 +47,7 @@ def reuse_scouting(capture, path, roster):
     capture["historical_goal_annotations"] = list(annotations.values())
     return reused
 
-def expand(capture, roster, lanes, *, collect=collect_player_goals, annotate=collect_annotations, reuse_path=None):
+def expand(capture, roster, lanes, *, collect=collect_player_goals, annotate=collect_annotations, reuse_path=None, allow_prior_season=True):
     def profiles():
         tags = {key(e):e for e in capture["historical_goal_annotations"]}
         by = {}
@@ -62,7 +62,7 @@ def expand(capture, roster, lanes, *, collect=collect_player_goals, annotate=col
     before = profiles()
     remaining = [p for p in roster if before[str(p["player_id"])]["decision"] != "PASS"]
     coverage = {"reused_events":reused,"initial_unresolved":sorted({str(p["player_id"]) for p in remaining}),"passes":[]}
-    if remaining:
+    if remaining and allow_prior_season:
         goals, games, receipts = collect(remaining,capture["historicalOfficialPbpEvents"],capture["date"],season_offset=1)
         capture["historicalOfficialPbpEvents"].extend(goals)
         if games:
