@@ -6,62 +6,6 @@
   "core": [],
   "survivors": [
     {
-      "game_id": "2026020637",
-      "player_id": "8484186",
-      "player": "Ryan Leonard",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020637",
-      "player_id": "8471214",
-      "player": "Alex Ovechkin",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020637",
-      "player_id": "8484999",
-      "player": "Ilya Protas",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020637",
-      "player_id": "8477949",
-      "player": "Alex Tuch",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020637",
-      "player_id": "8476880",
-      "player": "Tom Wilson",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020637",
-      "player_id": "8479345",
-      "player": "Jakob Chychrun",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020637",
-      "player_id": "8484873",
-      "player": "Cole Hutson",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020638",
       "player_id": "8484145",
       "player": "Zach Benson",
@@ -147,7 +91,7 @@
       "player": "Casey Mittelstadt",
       "team": "BOS",
       "opponent": "EDM",
-      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020639",
@@ -187,7 +131,7 @@
       "player": "Matty Beniers",
       "team": "SEA",
       "opponent": "VAN",
-      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020640",
@@ -275,7 +219,7 @@
       "player": "Quinton Byfield",
       "team": "LAK",
       "opponent": "TOR",
-      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020641",
@@ -337,62 +281,6 @@
   "pregame": true,
   "candidate_pool": [
     {
-      "game_id": "2026020637",
-      "player_id": "8484186",
-      "player": "Ryan Leonard",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020637",
-      "player_id": "8471214",
-      "player": "Alex Ovechkin",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020637",
-      "player_id": "8484999",
-      "player": "Ilya Protas",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020637",
-      "player_id": "8477949",
-      "player": "Alex Tuch",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020637",
-      "player_id": "8476880",
-      "player": "Tom Wilson",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020637",
-      "player_id": "8479345",
-      "player": "Jakob Chychrun",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020637",
-      "player_id": "8484873",
-      "player": "Cole Hutson",
-      "team": "WSH",
-      "opponent": "NYI",
-      "status": "G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020638",
       "player_id": "8484145",
       "player": "Zach Benson",
@@ -478,7 +366,7 @@
       "player": "Casey Mittelstadt",
       "team": "BOS",
       "opponent": "EDM",
-      "status": "G9 RESEARCH"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020639",
@@ -518,7 +406,7 @@
       "player": "Matty Beniers",
       "team": "SEA",
       "opponent": "VAN",
-      "status": "G9 RESEARCH"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020640",
@@ -606,7 +494,7 @@
       "player": "Quinton Byfield",
       "team": "LAK",
       "opponent": "TOR",
-      "status": "G9 RESEARCH"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020641",
@@ -665,29 +553,29 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 41,
-  "publishedAt": "2026-12-30T18:03:19.541862+00:00",
-  "as_of": "2026-12-30T18:02:27Z",
-  "run_id": "2026-12-30.projected.8cea13a8cae3a59034187afd.dna-g0-g10",
-  "source_commit": "6f00cfbb232e1a91e9afc87a24f8062b27677316",
-  "source_workflow_run_id": "52808397869",
+  "evaluated_players": 34,
+  "publishedAt": "2026-12-30T23:41:32.768620+00:00",
+  "as_of": "2026-12-30T23:40:49Z",
+  "run_id": "2026-12-30.projected.995d53c50c2f25b176ebe1f6.dna-g0-g10",
+  "source_commit": "f96e971dc45db784e5c60aba2ec29839087a47b4",
+  "source_workflow_run_id": "52863761308",
   "trigger_event": "schedule",
-  "games_covered": 5,
-  "games_scheduled": 5,
+  "games_covered": 4,
+  "games_scheduled": 4,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
-    "clip_event_matches": 755,
-    "clip_fields_applied": 326,
+    "clip_event_matches": 734,
+    "clip_fields_applied": 314,
     "clip_source_receipts_added": 2,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
-    "snapshot_review_event_matches": 1182,
+    "snapshot_review_event_matches": 1150,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 350,
-    "snapshot_review_source_receipts_added": 1257,
-    "enriched_events": 1567,
-    "conflict_count": 78,
+    "snapshot_review_fields_applied": 336,
+    "snapshot_review_source_receipts_added": 1223,
+    "enriched_events": 1523,
+    "conflict_count": 77,
     "conflicts": [
       {
         "event": [
