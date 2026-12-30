@@ -27,7 +27,7 @@
       "player": "Konsta Helenius",
       "team": "BUF",
       "opponent": "FLA",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020638",
@@ -91,7 +91,7 @@
       "player": "Matty Beniers",
       "team": "SEA",
       "opponent": "VAN",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020640",
@@ -187,7 +187,7 @@
       "player": "Quinton Byfield",
       "team": "LAK",
       "opponent": "TOR",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020641",
@@ -294,7 +294,7 @@
       "player": "Konsta Helenius",
       "team": "BUF",
       "opponent": "FLA",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020638",
@@ -358,7 +358,7 @@
       "player": "Matty Beniers",
       "team": "SEA",
       "opponent": "VAN",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020640",
@@ -454,7 +454,7 @@
       "player": "Quinton Byfield",
       "team": "LAK",
       "opponent": "TOR",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020641",
@@ -538,11 +538,11 @@
     }
   ],
   "evaluated_players": 33,
-  "publishedAt": "2026-12-30T09:28:41.066775+00:00",
-  "as_of": "2026-12-30T09:25:20Z",
-  "run_id": "2026-12-30.projected.6d5b9aa10d071994807f1fae.dna-g0-g10",
-  "source_commit": "af2c6b0e75f8aa4d7ccb743da493d49c9c16dfa7",
-  "source_workflow_run_id": "52720589261",
+  "publishedAt": "2026-12-30T09:54:35.674826+00:00",
+  "as_of": "2026-12-30T09:53:54Z",
+  "run_id": "2026-12-30.projected.059a923217a10dc5abda2066.dna-g0-g10",
+  "source_commit": "e23eb54f7850b5a66b3f94b2c296cedc0ae5c3ce",
+  "source_workflow_run_id": "52725146835",
   "trigger_event": "schedule",
   "games_covered": 3,
   "games_scheduled": 5,
@@ -550,13 +550,13 @@
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
     "clip_event_matches": 633,
-    "clip_fields_applied": 267,
+    "clip_fields_applied": 247,
     "clip_source_receipts_added": 0,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
     "snapshot_review_event_matches": 1018,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 286,
+    "snapshot_review_fields_applied": 262,
     "snapshot_review_source_receipts_added": 1087,
     "enriched_events": 1330,
     "conflict_count": 67,
