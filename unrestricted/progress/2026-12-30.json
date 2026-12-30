@@ -35,7 +35,7 @@
       "player": "Alex Tuch",
       "team": "WSH",
       "opponent": "NYI",
-      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020637",
@@ -123,6 +123,70 @@
       "player": "Rasmus Dahlin",
       "team": "BUF",
       "opponent": "FLA",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8479987",
+      "player": "Morgan Geekie",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8485395",
+      "player": "James Hagens",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8483489",
+      "player": "Fraser Minten",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8479999",
+      "player": "Casey Mittelstadt",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8477956",
+      "player": "David Pastrnak",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8482175",
+      "player": "JJ Peterka",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8483505",
+      "player": "Matthew Poitras",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8478401",
+      "player": "Pavel Zacha",
+      "team": "BOS",
+      "opponent": "EDM",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
@@ -310,7 +374,7 @@
       "player": "Alex Tuch",
       "team": "WSH",
       "opponent": "NYI",
-      "status": "G9 RESEARCH"
+      "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020637",
@@ -398,6 +462,70 @@
       "player": "Rasmus Dahlin",
       "team": "BUF",
       "opponent": "FLA",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8479987",
+      "player": "Morgan Geekie",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8485395",
+      "player": "James Hagens",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8483489",
+      "player": "Fraser Minten",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8479999",
+      "player": "Casey Mittelstadt",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G9 RESEARCH"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8477956",
+      "player": "David Pastrnak",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8482175",
+      "player": "JJ Peterka",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8483505",
+      "player": "Matthew Poitras",
+      "team": "BOS",
+      "opponent": "EDM",
+      "status": "G9 SUPPORTED"
+    },
+    {
+      "game_id": "2026020639",
+      "player_id": "8478401",
+      "player": "Pavel Zacha",
+      "team": "BOS",
+      "opponent": "EDM",
       "status": "G9 SUPPORTED"
     },
     {
@@ -553,14 +681,14 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 34,
-  "publishedAt": "2026-12-30T13:15:10.049740+00:00",
-  "as_of": "2026-12-30T13:13:10Z",
-  "run_id": "2026-12-30.projected.7ce2db34f62897a75c5963e0.dna-g0-g10",
-  "source_commit": "75dc1f761fd52e507ff33ed811079e7be271dcc3",
-  "source_workflow_run_id": "52757116907",
+  "evaluated_players": 42,
+  "publishedAt": "2026-12-30T13:19:28.686522+00:00",
+  "as_of": "2026-12-30T13:18:44Z",
+  "run_id": "2026-12-30.projected.0155c8d3c81533795a8c0642.dna-g0-g10",
+  "source_commit": "c39a14e5f44f75f6dc2c3ed67df06736df01b875",
+  "source_workflow_run_id": "52758069372",
   "trigger_event": "push",
-  "games_covered": 4,
+  "games_covered": 5,
   "games_scheduled": 5,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
