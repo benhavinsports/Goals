@@ -79,14 +79,6 @@
     },
     {
       "game_id": "2026020638",
-      "player_id": "8484797",
-      "player": "Konsta Helenius",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
       "player_id": "8481522",
       "player": "Peyton Krebs",
       "team": "BUF",
@@ -103,16 +95,16 @@
     },
     {
       "game_id": "2026020638",
-      "player_id": "8479359",
-      "player": "Beck Malenstyn",
+      "player_id": "8479420",
+      "player": "Tage Thompson",
       "team": "BUF",
       "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020638",
-      "player_id": "8479420",
-      "player": "Tage Thompson",
+      "player_id": "8475722",
+      "player": "Jason Zucker",
       "team": "BUF",
       "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
@@ -418,14 +410,6 @@
     },
     {
       "game_id": "2026020638",
-      "player_id": "8484797",
-      "player": "Konsta Helenius",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
       "player_id": "8481522",
       "player": "Peyton Krebs",
       "team": "BUF",
@@ -442,16 +426,16 @@
     },
     {
       "game_id": "2026020638",
-      "player_id": "8479359",
-      "player": "Beck Malenstyn",
+      "player_id": "8479420",
+      "player": "Tage Thompson",
       "team": "BUF",
       "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020638",
-      "player_id": "8479420",
-      "player": "Tage Thompson",
+      "player_id": "8475722",
+      "player": "Jason Zucker",
       "team": "BUF",
       "opponent": "FLA",
       "status": "G9 SUPPORTED"
@@ -681,13 +665,13 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 42,
-  "publishedAt": "2026-12-30T13:24:25.672515+00:00",
-  "as_of": "2026-12-30T13:22:49Z",
-  "run_id": "2026-12-30.projected.b759ff9d544df54458f2c09e.dna-g0-g10",
-  "source_commit": "952bc215a308fb5905bcf976c13ce6f77f505c33",
-  "source_workflow_run_id": "52758751971",
-  "trigger_event": "push",
+  "evaluated_players": 41,
+  "publishedAt": "2026-12-30T17:43:26.651945+00:00",
+  "as_of": "2026-12-30T17:42:40Z",
+  "run_id": "2026-12-30.projected.4042e82b2b7d471e74977532.dna-g0-g10",
+  "source_commit": "63edf4037cb2889ef98b2cc0004293a7ce8e0f2c",
+  "source_workflow_run_id": "52804918758",
+  "trigger_event": "schedule",
   "games_covered": 5,
   "games_scheduled": 5,
   "ledger_evidence_handoff": {
@@ -698,11 +682,11 @@
     "clip_source_receipts_added": 2,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
-    "snapshot_review_event_matches": 1180,
+    "snapshot_review_event_matches": 1182,
     "snapshot_review_fields_available": 1924,
     "snapshot_review_fields_applied": 350,
-    "snapshot_review_source_receipts_added": 1255,
-    "enriched_events": 1565,
+    "snapshot_review_source_receipts_added": 1257,
+    "enriched_events": 1567,
     "conflict_count": 78,
     "conflicts": [
       {
@@ -1322,5 +1306,5 @@
       "status": "APPLIED"
     }
   },
-  "issued_card_run_id": "2026-12-30.projected.6ec8c6bb342d856a90497ef9.dna-g0-g10"
+  "issued_card_run_id": "2026-12-30.projected.b759ff9d544df54458f2c09e.dna-g0-g10"
 }
