@@ -110,6 +110,13 @@ jobs:
               g0 = {str(row["game_id"]) for row in trace["G0"]["records"] if row.get("attacking_side")}
               g1 = {str(row["game_id"]) for row in trace["G1"]["records"] if row.get("complete")}
               full = bool(expected) and expected == g0 == g1
+              # Keep projected picks auditable even if coverage is incomplete.
+              receipt = {key: result.get(key) for key in ('date','stage','selection_status','certification_scope','gate_progression','matchup_survivors','pending_matchups','execution_version_receipt')}
+              receipt['core'] = [{k: p.get(k) for k in ('game_id','player','team','opponent','availability','confirmed')} for p in (result.get('core') or []) if isinstance(p,dict)]
+              receipt['missing_G0'] = sorted(expected - g0)
+              receipt['missing_G1'] = sorted(expected - g1)
+              receipt['needs_pregame_recheck'] = [p['player'] for p in receipt['core'] if not p['confirmed']]
+              print("BLENDER_RECEIPT " + json.dumps(receipt, ensure_ascii=True))
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               print("full_slate=" + str(full).lower(), file=f)
           PY
