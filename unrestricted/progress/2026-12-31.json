@@ -123,7 +123,7 @@
       "player": "Lucas Raymond",
       "team": "DET",
       "opponent": "CAR",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020644",
@@ -235,7 +235,7 @@
       "player": "Ilya Protas",
       "team": "WSH",
       "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020645",
@@ -283,14 +283,6 @@
       "player": "Cole Hutson",
       "team": "WSH",
       "opponent": "CBJ",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020646",
-      "player_id": "8482077",
-      "player": "Dylan Holloway",
-      "team": "STL",
-      "opponent": "VGK",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
@@ -451,7 +443,7 @@
       "player": "Morgan Frost",
       "team": "CGY",
       "opponent": "WPG",
-      "status": "G8 SURVIVOR \u00b7 G9 SELECTED"
+      "status": "G8 SURVIVOR \u00b7 G9 RESEARCH"
     },
     {
       "game_id": "2026020648",
@@ -614,7 +606,7 @@
       "player": "Lucas Raymond",
       "team": "DET",
       "opponent": "CAR",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020644",
@@ -726,7 +718,7 @@
       "player": "Ilya Protas",
       "team": "WSH",
       "opponent": "CBJ",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020645",
@@ -774,14 +766,6 @@
       "player": "Cole Hutson",
       "team": "WSH",
       "opponent": "CBJ",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020646",
-      "player_id": "8482077",
-      "player": "Dylan Holloway",
-      "team": "STL",
-      "opponent": "VGK",
       "status": "G9 SUPPORTED"
     },
     {
@@ -942,7 +926,7 @@
       "player": "Morgan Frost",
       "team": "CGY",
       "opponent": "WPG",
-      "status": "G9 SELECTED"
+      "status": "G9 RESEARCH"
     },
     {
       "game_id": "2026020648",
@@ -985,26 +969,26 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 61,
-  "publishedAt": "2026-12-31T13:18:47.777447+00:00",
-  "as_of": "2026-12-31T13:18:01Z",
-  "run_id": "2026-12-31.projected.59002e4815285fa737121ed2.dna-g0-g10",
-  "source_commit": "b86403c48141907ccc272b9e5e506222854be985",
-  "source_workflow_run_id": "52971492304",
-  "trigger_event": "push",
+  "evaluated_players": 60,
+  "publishedAt": "2026-12-31T15:22:11.883888+00:00",
+  "as_of": "2026-12-31T15:21:18Z",
+  "run_id": "2026-12-31.projected.58deb2fada465d27681c34a4.dna-g0-g10",
+  "source_commit": "b0aef10b0fb57dcaf0113c6ded676b67360b2ba2",
+  "source_workflow_run_id": "52989425837",
+  "trigger_event": "schedule",
   "games_covered": 7,
   "games_scheduled": 8,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
     "clip_event_matches": 834,
-    "clip_fields_applied": 367,
+    "clip_fields_applied": 386,
     "clip_source_receipts_added": 1,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
     "snapshot_review_event_matches": 1283,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 381,
+    "snapshot_review_fields_applied": 390,
     "snapshot_review_source_receipts_added": 1345,
     "enriched_events": 1705,
     "conflict_count": 88,
