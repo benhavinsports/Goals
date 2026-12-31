@@ -6,62 +6,6 @@
   "core": [],
   "survivors": [
     {
-      "game_id": "2026020638",
-      "player_id": "8484145",
-      "player": "Zach Benson",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
-      "player_id": "8482659",
-      "player": "Josh Doan",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
-      "player_id": "8481522",
-      "player": "Peyton Krebs",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
-      "player_id": "8483468",
-      "player": "Jiri Kulich",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
-      "player_id": "8479420",
-      "player": "Tage Thompson",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
-      "player_id": "8475722",
-      "player": "Jason Zucker",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
-      "player_id": "8480839",
-      "player": "Rasmus Dahlin",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020639",
       "player_id": "8479987",
       "player": "Morgan Geekie",
@@ -281,62 +225,6 @@
   "pregame": true,
   "candidate_pool": [
     {
-      "game_id": "2026020638",
-      "player_id": "8484145",
-      "player": "Zach Benson",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
-      "player_id": "8482659",
-      "player": "Josh Doan",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
-      "player_id": "8481522",
-      "player": "Peyton Krebs",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
-      "player_id": "8483468",
-      "player": "Jiri Kulich",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
-      "player_id": "8479420",
-      "player": "Tage Thompson",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
-      "player_id": "8475722",
-      "player": "Jason Zucker",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020638",
-      "player_id": "8480839",
-      "player": "Rasmus Dahlin",
-      "team": "BUF",
-      "opponent": "FLA",
-      "status": "G9 SUPPORTED"
-    },
-    {
       "game_id": "2026020639",
       "player_id": "8479987",
       "player": "Morgan Geekie",
@@ -553,29 +441,29 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 34,
-  "publishedAt": "2026-12-30T23:41:32.768620+00:00",
-  "as_of": "2026-12-30T23:40:49Z",
-  "run_id": "2026-12-30.projected.995d53c50c2f25b176ebe1f6.dna-g0-g10",
-  "source_commit": "f96e971dc45db784e5c60aba2ec29839087a47b4",
-  "source_workflow_run_id": "52863761308",
+  "evaluated_players": 27,
+  "publishedAt": "2026-12-31T00:05:12.039362+00:00",
+  "as_of": "2026-12-31T00:01:38Z",
+  "run_id": "2026-12-30.projected.743ae75d95e15019143e4967.dna-g0-g10",
+  "source_commit": "e600d2c4d9a58581cec3b8ac2eabaa751b62a15e",
+  "source_workflow_run_id": "52866656107",
   "trigger_event": "schedule",
-  "games_covered": 4,
-  "games_scheduled": 4,
+  "games_covered": 3,
+  "games_scheduled": 3,
   "ledger_evidence_handoff": {
     "clip_bundle_observed_at": "2026-12-14T14:31:30.836066+00:00",
     "clip_annotations_available": 925,
-    "clip_event_matches": 734,
-    "clip_fields_applied": 314,
+    "clip_event_matches": 698,
+    "clip_fields_applied": 294,
     "clip_source_receipts_added": 2,
     "snapshot_review_as_of": "2026-12-14T17:46:25.836802+00:00",
     "snapshot_review_events_available": 1411,
-    "snapshot_review_event_matches": 1150,
+    "snapshot_review_event_matches": 1111,
     "snapshot_review_fields_available": 1924,
-    "snapshot_review_fields_applied": 336,
-    "snapshot_review_source_receipts_added": 1223,
-    "enriched_events": 1523,
-    "conflict_count": 77,
+    "snapshot_review_fields_applied": 323,
+    "snapshot_review_source_receipts_added": 1187,
+    "enriched_events": 1458,
+    "conflict_count": 74,
     "conflicts": [
       {
         "event": [
