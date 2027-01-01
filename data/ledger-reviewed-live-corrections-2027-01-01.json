@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "season": "20262027",
+  "snapshot_as_of": "2027-01-01T15:47:26.286988+00:00",
+  "events": [
+    {
+      "gameId": "2026020628",
+      "eventId": 75,
+      "shooterId": "8482518",
+      "goalieId": "8477424",
+      "date": "2026-12-29",
+      "period": 1,
+      "timeInPeriod": "01:50",
+      "officialShotType": "snap",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "snap",
+          "prior_sources": [
+            "https://www.nhl.com/news/nashville-predators-tampa-bay-lightning-game-recap-december-29-2026"
+          ],
+          "replacement": "one_timer",
+          "source": "https://nhl.com/video/nsh-tbl-mercuri-scores-goal-against-juuse-saros-6410291712112",
+          "observation": "Exact recap identifies direct centering-feed one-timer from low slot; clip confirms scorer is the interior recipient. Exact official recap: Mercuri gave Tampa Bay a 1-0 lead at 1:50 of the first period, scoring on a one-timer from the low slot off a backhand centering feed from Scott Sabourin , who was behind the net. Raw official shot type remains snap.",
+          "observed_at": "2027-01-01T15:47:26.173173+00:00",
+          "recap_sha256": "7fd6ba448ac1d22d060fb5434aac94adbc02f2c957bbfe52ed379c6cdffb3bda",
+          "clip_description_sha256": "bea762bc07a17e4af13828f1f85428eba50ce4fccfa106f57a58678e8eb2313f",
+          "replay_sha256": null,
+          "pbp_sha256": "cd61204a952773b00fad287faa9862711c2ffd066cc20a9fa337ca7c1836d94a"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020631",
+      "eventId": 364,
+      "shooterId": "8477987",
+      "goalieId": "8478499",
+      "date": "2026-12-29",
+      "period": 1,
+      "timeInPeriod": "12:42",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "edgeArea",
+          "prior_value": "r_circle",
+          "prior_sources": [
+            "https://www.nhl.com/news/vegas-golden-knights-chicago-blackhawks-game-recap-december-29-2026"
+          ],
+          "replacement": "l_circle",
+          "source": "https://nhl.com/video/vgk-chi-donato-scores-goal-against-adin-hill-6410296762112",
+          "observation": "Exact recap identifies Donato receiving cross-circle pass and wrist finish from left circle, glove side. Exact official recap: Donato did put Chicago ahead 1-0 at 12:42 of the first period. Nazar passed the puck from the right circle to the left circle, where Donato put a wrist shot past Hill glove side. Raw official shot type remains wrist.",
+          "observed_at": "2027-01-01T15:47:26.226791+00:00",
+          "recap_sha256": "074a27c3c10af4edb5482be75a9a6a6cd599446e1c46d4ea1834ab459e716673",
+          "clip_description_sha256": "ecd1be3592dc6d817d9ccb6ddbfbf3b2160c972912d84acc8f3169a9b29e9ac4",
+          "replay_sha256": "69ed0de131aedef18264f7d557cdb741565b036028d932a75a503303616fbd4e",
+          "pbp_sha256": "4e03e5bbffb6b4f775de87aee6d2e20b8e9e1b27280183dab862b0758bb9f4a6"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020632",
+      "eventId": 639,
+      "shooterId": "8482679",
+      "goalieId": "8477480",
+      "date": "2026-12-29",
+      "period": 2,
+      "timeInPeriod": "06:57",
+      "officialShotType": "wrist",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "wrist",
+          "prior_sources": [
+            "https://www.nhl.com/video/matt-coronato-with-a-goal-vs-san-jose-sharks-6410299165112"
+          ],
+          "replacement": "put_back",
+          "source": "https://nhl.com/video/matt-coronato-with-a-goal-vs-san-jose-sharks-6410299165112",
+          "observation": "Credited scorer deposits rebound of Backlund shot; do not transfer Backlund right-circle origin. Exact official recap: Coronato extended the lead to 3-0 at 6:57 of the second period, depositing the rebound of Mikael Backlund 's shot from the right circle past a diving Comrie. Raw official shot type remains wrist.",
+          "observed_at": "2027-01-01T15:47:26.276678+00:00",
+          "recap_sha256": "0eced442bf3e63a1738e0eac261deb7b6b1369c3c8444aab58fad11488acea4b",
+          "clip_description_sha256": "5044ae14883dee346f107e33e2e5b88da5c2b79318483e906a6db06b2c5926d8",
+          "replay_sha256": null,
+          "pbp_sha256": "d3c79138f137eaf57066a4f3e2c096c4cc1bba092b9ec07de11757ff5e37e462"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020634",
+      "eventId": 220,
+      "shooterId": "8480002",
+      "goalieId": "8478872",
+      "date": "2026-12-29",
+      "period": 1,
+      "timeInPeriod": "11:37",
+      "officialShotType": "slap",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "slap",
+          "prior_sources": [
+            "https://www.nhl.com/news/new-jersey-devils-utah-mammoth-game-recap-december-29-2026"
+          ],
+          "replacement": "one_timer",
+          "source": "https://nhl.com/video/njd-uta-hischier-scores-goal-against-karel-vejmelka-6410298293112",
+          "observation": "Official caption identifies Evangelista backhand pass to Hischier for one-time blast in transition. Exact official recap: Nico Hischier opened the scoring at 11:37 of the first period, beating Vejmelka on the blocker side with a one-timer off a backhanded cross-ice pass from Evangelista to give the Devils a 1-0 lead. Raw official shot type remains slap.",
+          "observed_at": "2027-01-01T15:47:26.276122+00:00",
+          "recap_sha256": "ae6034f60aa64e96e6eea6c0f17d4df5527444df075acdc8612e067ad9c4b013",
+          "clip_description_sha256": "5c9fa702ab38355c09a2e6a1bdd141602de1599271d1f56d80b7448af51bb05e",
+          "replay_sha256": null,
+          "pbp_sha256": "6c5027ef94ad308479350c6db17a38b6c703560f730cc1d39702f4dac2e8d534"
+        }
+      ]
+    },
+    {
+      "gameId": "2026020633",
+      "eventId": 367,
+      "shooterId": "8482745",
+      "goalieId": "8475809",
+      "date": "2026-12-29",
+      "period": 1,
+      "timeInPeriod": "17:54",
+      "officialShotType": "snap",
+      "corrections": [
+        {
+          "field": "finishingAction",
+          "prior_value": "snap",
+          "prior_sources": [
+            "https://www.nhl.com/news/st-louis-blues-colorado-avalanche-game-recap-december-29-2026"
+          ],
+          "replacement": "one_timer",
+          "source": "https://nhl.com/video/stl-col-mctavish-scores-goal-against-scott-wedgewood-6410301474112",
+          "observation": "McTavish bottom of left circle one-timer under Wedgewood glove. Exact official recap: McTavish tied it 1-1 at 17:54 with a one-timer from the bottom of the left circle that went over the left pad and under the glove of Wedgewood. Connor McMichael set him up with a backhand pass from below the goal line. Raw official shot type remains snap.",
+          "observed_at": "2027-01-01T15:47:26.251898+00:00",
+          "recap_sha256": "3f1b86913b59e7addac16bc7ab39301885ad849b0014946e99b8682d6d4b96bf",
+          "clip_description_sha256": "63321c8a41bbb0c080acfeafe53206eb466c15007e05564c7e4fa8fcf24ec07e",
+          "replay_sha256": null,
+          "pbp_sha256": "be3dfdf354cd2349fea09ae1e21b744d68c30fe4c1195c61f7ce395c14f907ae"
+        }
+      ]
+    }
+  ]
+}

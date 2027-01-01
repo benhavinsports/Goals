@@ -8,11 +8,15 @@ ROOT=Path(__file__).resolve().parents[1]/"data"
 class SupersessionTest(unittest.TestCase):
     def test_exact_actor_value_and_source(self):
         rows=load_corrections(ROOT)
-        self.assertEqual(sum(len(r['corrections']) for r in rows.values()),51)
+        self.assertEqual(sum(len(r['corrections']) for r in rows.values()),56)
+        self.assertEqual(sum(len(r['corrections']) for r in load_corrections(ROOT,as_of='2026-12-31T23:59:59Z').values()),51)
         stamp=next(iter(rows.values()))['published_at']
         prior=(datetime.fromisoformat(stamp)-timedelta(seconds=1)).isoformat()
         self.assertFalse(load_corrections(ROOT,as_of=prior))
         for k,review in rows.items():
+            stamp=review['published_at']
+            prior=(datetime.fromisoformat(stamp)-timedelta(seconds=1)).isoformat()
+            self.assertNotIn(k,load_corrections(ROOT,as_of=prior))
             row={f:review[f] for f in ("gameId","eventId","shooterId","goalieId","date","period","timeInPeriod","officialShotType")}
             row.update(source=f"https://api-web.nhle.com/v1/gamecenter/{k[0]}/play-by-play",emptyNet=False,clip=review["corrections"][0]["source"],published_at="2026-12-24T00:00:00Z")
             for r in review['corrections']:

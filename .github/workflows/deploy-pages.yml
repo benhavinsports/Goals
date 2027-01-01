@@ -147,22 +147,13 @@ jobs:
           )
           print('Goal caption review coverage:', json.dumps(coverage, sort_keys=True))
           PY
-      - name: Locate completed native solver artifact
+      - name: Locate and download the exact completed native solver attempt
         id: native
         if: github.event_name == 'workflow_run'
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
-          name=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[] | select(.expired == false and (.name | startswith("nhl-blender-isolated-"))) | .name')
-          echo "name=$name" >> "$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@v4
-        if: github.event_name == 'workflow_run' && steps.native.outputs.name != ''
-        with:
-          name: ${{ steps.native.outputs.name }}
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ github.token }}
-          path: native-result
+          python -m scripts.select_native_artifact
       - name: Save or revise pregame native card with archived evidence audit
         id: save
         if: github.event_name == 'workflow_run' && steps.native.outputs.name != ''
@@ -170,6 +161,7 @@ jobs:
           SOURCE_COMMIT: ${{ github.event.workflow_run.head_sha }}
           SOURCE_RUN: ${{ github.event.workflow_run.id }}
           SOURCE_TRIGGER: ${{ github.event.workflow_run.event }}
+          SOURCE_ARTIFACT_RECEIPT: ${{ steps.native.outputs.receipt }}
         run: |
           python - <<'PY'
           import json, os
@@ -182,6 +174,7 @@ jobs:
           saved = False
           if len(files) == 1:
               result = json.loads(files[0].read_text())
+              result['native_artifact_receipt'] = json.loads(os.environ['SOURCE_ARTIFACT_RECEIPT'])
               day = date.fromisoformat(result['date']).isoformat()
               core = result.get('core', [])
               trace = result['gate_trace']
@@ -257,6 +250,7 @@ jobs:
                              'run_id': result['run_id'], 'source_commit': os.environ['SOURCE_COMMIT'],
                              'source_workflow_run_id': os.environ['SOURCE_RUN'],
                              'trigger_event': os.environ['SOURCE_TRIGGER'],
+                             'native_artifact_receipt': result['native_artifact_receipt'],
                              'games_covered': len(g0 & g1), 'games_scheduled': len(expected),
                              'ledger_evidence_handoff': result.get('ledger_evidence_handoff'),
                              'lineup_source_receipts': result['official_input_capture'].get('lineup_source_receipts', []),
