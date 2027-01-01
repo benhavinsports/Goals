@@ -648,7 +648,7 @@ def lineup_source_receipts(games, roster):
     rows = []
     for g in games:
         gid = str(g["game_id"])
-        record = {k:g.get(k) for k in ("game_id","start_utc","source","published_at","home_team","away_team","home_goalie","away_goalie","home_goalie_status","away_goalie_status","home_goalie_sources","away_goalie_sources","secondary_lineup_receipts")}
+        record = {k:g.get(k) for k in ("game_id","start_utc","source","published_at","home_team","away_team","home_goalie","away_goalie","home_goalie_status","away_goalie_status","home_goalie_sources","away_goalie_sources","secondary_lineup_receipts","official_playing_roster_receipt")}
         record["teams"] = {}
         for side in ("home", "away"):
             team = g.get(side+"_team")
@@ -1144,7 +1144,8 @@ def main():
                 from .secondary_lineups import fetch_secondary
             else:
                 from secondary_lineups import fetch_secondary
-            games, roster, issues = projected_games(capture, whole_slate=False, fetch_supplement=fetch_secondary)
+            from unrestricted.official_playing_roster import fetch_playing_roster
+            games, roster, issues = projected_games(capture, whole_slate=False, fetch_supplement=fetch_secondary, fetch_dressed=fetch_playing_roster)
             observed = utc_now()
             capture, games, roster = restrict_to_future_games(capture, games, roster, observed)
             capture["projected_lineup_errors"] = issues

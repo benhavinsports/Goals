@@ -124,3 +124,142 @@ def reviewed_g0_coverage_revision(prior, result, *, issued, review_index=None):
             "old_master_ledger_sha256": old_sha, "new_master_ledger_sha256": new_sha,
             "prior_resolved_games": sorted(before), "current_resolved_games": sorted(after),
             "gate_changing_evidence": receipts}
+
+
+def reviewed_pregame_roster_revision(prior, result, *, issued):
+    """Assemble a revision from already-issued legs and exact native per-game G9.
+
+    This never reranks candidates, introduces a new gate, or changes a started
+    game. A full original card and the actual new native receipt are both
+    required; a frozen-slate G10 refusal is not an authorization to hand-fill.
+    """
+    from copy import deepcopy
+    from datetime import datetime
+    import re
+    import base64
+    def instant(v):
+        t=datetime.fromisoformat(v.replace("Z","+00:00"))
+        if t.tzinfo is None: raise ValueError("Missing timezone")
+        return t
+    def ident(p):return (str(p["game_id"]),str(p["player_id"]))
+    if not prior.get("verified") or not prior.get("certified") or result.get("date")!=prior.get("date"):
+        return None
+    if result.get("engine")!="unrestricted-g0-g10" or result.get("stage")!="projected" or not result.get("pregame"):
+        return None
+    if not result.get("run_id") or not result.get("input_sha256") or not result.get("native_artifact_receipt"):
+        return None
+    if not result.get("goal_scorer_dna_receipt",{}).get("evaluated"):
+        return None
+    try:
+        if not instant(prior["as_of"])<instant(result["as_of"])<=issued: return None
+        oldgames={str(g["game_id"]):g["start_utc"] for g in prior["games"]}
+        freshgames={str(g["game_id"]):g["start_utc"] for g in result["games"]}
+        if not freshgames or any(oldgames.get(g)!=start for g,start in freshgames.items()): return None
+        oldcore=prior["core"]
+        if len(oldcore) not in (2,3) or len({ident(p)[0] for p in oldcore})!=len(oldcore):return None
+        capture=result["official_input_capture"]
+        if set(map(str,capture["scheduled_game_ids"]))!=set(freshgames):return None
+        frozen=set(map(str,capture.get("frozen_game_ids",[])))
+        if frozen&set(freshgames) or frozen|set(freshgames)!=set(oldgames):return None
+        traces=result["gate_trace"]
+        g0={str(r["game_id"]):r for r in traces["G0"]["records"] if r.get("attacking_side")}
+        g1={str(r["game_id"]):r for r in traces["G1"]["records"] if r.get("complete")}
+        g8={ident(r) for r in traces["G8"]["records"] if r.get("advanced") is True}
+        decisions=traces["G9"]["records"][0]["five_approaches"]["matchup_decisions"]
+        if len({str(d["game_id"]) for d in decisions})!=len(decisions):return None
+        decision_map={str(d["game_id"]):d for d in decisions}
+        lineups={str(r["game_id"]):r for r in capture["lineup_source_receipts"]}
+        evaluated={ident(p):p for p in result["evaluated"]}
+        core=deepcopy(oldcore); changes=[]
+        for idx,old in enumerate(oldcore):
+            gid,pid=ident(old)
+            if gid not in freshgames:continue
+            lineup=lineups.get(gid,{})
+            receipt=lineup.get("official_playing_roster_receipt") or {}
+            if (receipt.get("game_id")!=gid or receipt.get("date")!=result["date"]
+                    or receipt.get("status")!="OFFICIAL_DRESSED_COMPLETE"
+                    or not re.fullmatch(r"[0-9a-f]{64}",receipt.get("source_sha256",""))
+                    or not re.fullmatch(r"https://www\.nhl\.com/scores/htmlreports/[0-9]{8}/RO"+gid[-6:]+r"\.HTM",receipt.get("source",""))):
+                continue
+            raw=base64.b64decode(receipt.get("source_payload_base64",""),validate=True)
+            if not raw or hashlib.sha256(raw).hexdigest()!=receipt["source_sha256"]:return None
+            if not instant(prior["as_of"])<instant(receipt["observed_at"])<=instant(result["as_of"]):continue
+            teams=receipt["teams"]
+            if set(teams)!={lineup["home_team"],lineup["away_team"]}:return None
+            if any(len(set(t["dressed_skater_ids"]))!=18 or len(set(t["dressed_goalie_ids"]))!=2 for t in teams.values()):return None
+            old_team=str(old["team"])
+            if old_team not in teams:return None
+            # A final complete roster excludes the previously projected player.
+            scratched=pid not in set(map(str,teams[old_team]["dressed_skater_ids"]))
+            if not scratched:continue
+            if issued>=instant(freshgames[gid]):return None
+            # Do not silently replace a second scratched leg after its game starts.
+            if gid not in g0 or gid not in g1 or gid not in decision_map:return None
+            if any(x.get("gate") in ("G0","G1","G2","G3","G4","G5","G6","G7","G8")
+                   and x.get("game_id") in (None,gid) for x in result.get("blocking_errors",[])):return None
+            decision=decision_map[gid]
+            if len(decision.get("leaders",[]))!=1:return None
+            new_id=str(decision["leaders"][0]); new=evaluated.get((gid,new_id))
+            if not new or (gid,new_id) not in g8 or new_id==pid:return None
+            team=str(new["team"])
+            if team not in teams or new_id not in teams[team]["dressed_skater_ids"]:return None
+            if set(map(str,g1[gid]["eligible_player_ids"]))!=set(map(str,teams[team]["dressed_skater_ids"])):return None
+            if g1[gid]["team"]!=team or not new.get("pool_complete"):return None
+            if str(g0[gid]["target_goalie"])!=str(new["goalie"]):return None
+            core[idx]=deepcopy(new)
+            changes.append({"game_id":gid,"original_player_id":pid,"replacement_player_id":new_id,
+                            "reason":"issued player absent from complete official pregame playing roster",
+                            "official_roster":{k:deepcopy(v) for k,v in receipt.items() if k!="source_payload_base64"},"native_g9_matchup_decision":deepcopy(decision)})
+        if not changes:return None
+        if len({ident(p)[1] for p in core})!=len(core):return None
+    except (KeyError,TypeError,ValueError,AttributeError):
+        return None
+    revision=deepcopy(prior)
+    revision.pop("grade",None)
+    revision.pop("full_result",None)
+    revision["core"]=core
+    # The previous card's full trace remains exact in card-history. This
+    # composite card explicitly records only the new per-game native result
+    # and does not pretend a second whole slate was run after a puck dropped.
+    affected={x["game_id"] for x in changes}
+    rev_source=result["run_id"]
+    serial={"prior":prior["run_id"],"native":rev_source,"changes":[(x["game_id"],x["original_player_id"],x["replacement_player_id"]) for x in changes]}
+    fingerprint=hashlib.sha256(json.dumps(serial,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+    revision.update(run_id=f'{prior["date"]}.roster-revision.{fingerprint[:24]}',
+                    as_of=result["as_of"],publishedAt=issued.isoformat(),verified=True,
+                    input_sha256=fingerprint,input_kind="assembled_card_revision",
+                    certified=True,pregame=True,revision_scope="affected games before puck; prior legs preserved",
+                    source_commit=result.get("source_commit"),source_workflow_run_id=result.get("source_workflow_run_id"),
+                    native_artifact_receipt=result["native_artifact_receipt"])
+    revision["card_revision"]={"reason":"Official pregame playing-roster correction",
+        "prior_run_id":prior["run_id"],"prior_as_of":prior["as_of"],"selection_changed":True,
+        "native_run_id":rev_source,"native_input_sha256":result["input_sha256"],
+        "prior_input_sha256":prior.get("input_sha256"),"revision_assembly_sha256":fingerprint,
+        "gate_changing_evidence":changes,"preserved_legs":[list(ident(p)) for p in oldcore if ident(p)[0] not in affected],
+        "native_artifact_receipt":result["native_artifact_receipt"]}
+    for field in ("evaluated","survivors","candidate_pool"):
+        revision[field]=[p for p in prior.get(field,[]) if str(p.get("game_id")) not in affected]+[p for p in result.get(field,[]) if str(p.get("game_id")) in affected]
+    revision["evaluated_players"]=len(revision.get("evaluated",[]))
+    revision["g8_survivor_count"]=len(revision.get("survivors",[]))
+    # Separate composite assembly receipt; exact source trace retained in the
+    # workflow artifact and original card archive, never rewrite native gate trace.
+    revision["revision_gate10"]={"assembled":True,"player_ids":[str(p["player_id"]) for p in core],
+        "exact_native_g9_matchup_decisions_preserved":True,"preserved_prior_legs":revision["card_revision"]["preserved_legs"]}
+    prior_trace=prior.get("gate_trace",{})
+    composite={}
+    for i in range(9):
+        gate=f"G{i}"
+        oldgate=prior_trace.get(gate,{})
+        currentgate=result["gate_trace"][gate]
+        composite[gate]={"responsibility":currentgate["responsibility"],"records":
+            [deepcopy(x) for x in oldgate.get("records",[]) if str(x.get("game_id")) not in affected]+
+            [deepcopy(x) for x in currentgate.get("records",[]) if str(x.get("game_id")) in affected],
+            "revision_scope":"preserved prior records plus exact affected-game native records"}
+    composite["G9"]={"responsibility":"Collective resolution","records":[{
+        "selected":[list(ident(p)) for p in core],"resolved":True,
+        "revision_scope":"prior card plus unique native matchup decisions; no new collective ranking",
+        "native_matchup_decisions":[x["native_g9_matchup_decision"] for x in changes],
+        "preserved_prior_legs":revision["card_revision"]["preserved_legs"]}]}
+    composite["G10"]={"responsibility":"Core assembly","records":[revision["revision_gate10"]]}
+    revision["gate_trace"]=composite
+    return revision
