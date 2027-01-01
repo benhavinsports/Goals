@@ -7,122 +7,114 @@
   "survivors": [
     {
       "game_id": "2026020650",
-      "player_id": "8477493",
-      "player": "Aleksander Barkov",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8480835",
+      "player": "Jack Drury",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8477935",
-      "player": "Sam Bennett",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8481726",
+      "player": "Adam Edstrom",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8474189",
-      "player": "Lars Eller",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8476887",
+      "player": "Filip Forsberg",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8482113",
-      "player": "Anton Lundell",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8481535",
+      "player": "Nils Hoglander",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8480185",
-      "player": "Eetu Luostarinen",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8477021",
+      "player": "Alexander Kerfoot",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8473419",
-      "player": "Brad Marchand",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8476539",
+      "player": "Jonathan Marchessault",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8477933",
-      "player": "Sam Reinhart",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8475158",
+      "player": "Ryan O'Reilly",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8480801",
-      "player": "Brady Tkachuk",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8483513",
+      "player": "Reid Schaefer",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8479314",
-      "player": "Matthew Tkachuk",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8474564",
+      "player": "Steven Stamkos",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8477409",
-      "player": "Carter Verhaeghe",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8483524",
+      "player": "Shane Wright",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8483771",
-      "player": "Sandis Vilmanis",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8479980",
+      "player": "Nicolas Hague",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8477932",
-      "player": "Aaron Ekblad",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8474600",
+      "player": "Roman Josi",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8478055",
-      "player": "Gustav Forsling",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8480246",
+      "player": "Nick Perbix",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8477495",
-      "player": "Seth Jones",
-      "team": "FLA",
-      "opponent": "NSH",
-      "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020650",
-      "player_id": "8478859",
-      "player": "Niko Mikkola",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8481593",
+      "player": "Jayden Struble",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G8 SURVIVOR \u00b7 G9 SUPPORTED"
     },
     {
@@ -586,122 +578,114 @@
   "candidate_pool": [
     {
       "game_id": "2026020650",
-      "player_id": "8477493",
-      "player": "Aleksander Barkov",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8480835",
+      "player": "Jack Drury",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8477935",
-      "player": "Sam Bennett",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8481726",
+      "player": "Adam Edstrom",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8474189",
-      "player": "Lars Eller",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8476887",
+      "player": "Filip Forsberg",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8482113",
-      "player": "Anton Lundell",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8481535",
+      "player": "Nils Hoglander",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8480185",
-      "player": "Eetu Luostarinen",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8477021",
+      "player": "Alexander Kerfoot",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8473419",
-      "player": "Brad Marchand",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8476539",
+      "player": "Jonathan Marchessault",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8477933",
-      "player": "Sam Reinhart",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8475158",
+      "player": "Ryan O'Reilly",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8480801",
-      "player": "Brady Tkachuk",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8483513",
+      "player": "Reid Schaefer",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8479314",
-      "player": "Matthew Tkachuk",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8474564",
+      "player": "Steven Stamkos",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8477409",
-      "player": "Carter Verhaeghe",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8483524",
+      "player": "Shane Wright",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8483771",
-      "player": "Sandis Vilmanis",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8479980",
+      "player": "Nicolas Hague",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8477932",
-      "player": "Aaron Ekblad",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8474600",
+      "player": "Roman Josi",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8478055",
-      "player": "Gustav Forsling",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8480246",
+      "player": "Nick Perbix",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
       "game_id": "2026020650",
-      "player_id": "8477495",
-      "player": "Seth Jones",
-      "team": "FLA",
-      "opponent": "NSH",
-      "status": "G9 SUPPORTED"
-    },
-    {
-      "game_id": "2026020650",
-      "player_id": "8478859",
-      "player": "Niko Mikkola",
-      "team": "FLA",
-      "opponent": "NSH",
+      "player_id": "8481593",
+      "player": "Jayden Struble",
+      "team": "NSH",
+      "opponent": "FLA",
       "status": "G9 SUPPORTED"
     },
     {
@@ -1161,23 +1145,23 @@
       "status": "G9 SUPPORTED"
     }
   ],
-  "evaluated_players": 72,
-  "publishedAt": "2027-01-01T17:33:08.301565+00:00",
-  "as_of": "2027-01-01T17:32:13Z",
-  "run_id": "2027-01-01.projected.720ae34e16c3b0ddeafbf628.dna-g0-g10",
-  "source_commit": "e7d8fac601b429ec9fdb1914c931f865081cd044",
-  "source_workflow_run_id": "53173642989",
-  "trigger_event": "push",
+  "evaluated_players": 71,
+  "publishedAt": "2027-01-01T18:33:03.780773+00:00",
+  "as_of": "2027-01-01T18:32:11Z",
+  "run_id": "2027-01-01.projected.b4e1087c068059d76d5c0d69.dna-g0-g10",
+  "source_commit": "0bd0e18b03c8eb122b31ecaf3d3453db941fe1c0",
+  "source_workflow_run_id": "53180947946",
+  "trigger_event": "schedule",
   "native_artifact_receipt": {
-    "run_id": 53173642989,
+    "run_id": 53180947946,
     "run_attempt": 1,
-    "head_sha": "e7d8fac601b429ec9fdb1914c931f865081cd044",
-    "artifact_id": 18414902905,
-    "artifact_digest": "sha256:2ce4c06c3b4c9e9d0690c75c212dbe1ab1dfdafedffd574d3746981f12c8d589",
-    "artifact_created_at": "2027-01-01T17:32:25Z",
-    "input_artifact_id": 18415476541,
-    "input_artifact_digest": "sha256:550afb1da77b5a23119323a7f8a7f311e5a9ff3830f096852e07906b9d20bd71",
-    "input_artifact_created_at": "2027-01-01T17:32:26Z"
+    "head_sha": "0bd0e18b03c8eb122b31ecaf3d3453db941fe1c0",
+    "artifact_id": 18417228631,
+    "artifact_digest": "sha256:473a92a1556033dc502a99a61f77cdfb38bb62b4245e2b14a4e7aa9f7b8b2bc9",
+    "artifact_created_at": "2027-01-01T18:32:19Z",
+    "input_artifact_id": 18418281210,
+    "input_artifact_digest": "sha256:c4c2590e128ad4dcb5c6cc0a342d3bba4a8658e9d696b67a8b837a5dd36939b4",
+    "input_artifact_created_at": "2027-01-01T18:32:20Z"
   },
   "games_covered": 5,
   "games_scheduled": 5,
@@ -1818,12 +1802,12 @@
       "game_id": "2026020650",
       "start_utc": "2027-01-01T19:00:00Z",
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2027-01-01T17:31:59Z",
+      "published_at": "2027-01-01T18:32:00Z",
       "home_team": "NSH",
       "away_team": "FLA",
-      "home_goalie": "8477424",
+      "home_goalie": "8481020",
       "away_goalie": "8481033",
-      "home_goalie_status": "EXPECTED",
+      "home_goalie_status": "CONFIRMED",
       "away_goalie_status": "CONFIRMED",
       "home_goalie_sources": null,
       "away_goalie_sources": null,
@@ -1867,7 +1851,7 @@
           "unavailable_units": [],
           "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
           "published_at": "2026-12-31T08:04:00-05:00",
-          "observed_at": "2027-01-01T17:32:00Z",
+          "observed_at": "2027-01-01T18:32:00Z",
           "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
           "status": "PROJECTED",
           "assignments": [
@@ -1876,7 +1860,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Brady Tkachuk",
@@ -1887,7 +1871,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Aleksander Barkov",
@@ -1898,7 +1882,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Sam Reinhart",
@@ -1909,7 +1893,7 @@
               "unit": "EV:F2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Carter Verhaeghe",
@@ -1920,7 +1904,7 @@
               "unit": "EV:F2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Sam Bennett",
@@ -1931,7 +1915,7 @@
               "unit": "EV:F2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Matthew Tkachuk",
@@ -1942,7 +1926,7 @@
               "unit": "EV:F3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Eetu Luostarinen",
@@ -1953,7 +1937,7 @@
               "unit": "EV:F3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Anton Lundell",
@@ -1964,7 +1948,7 @@
               "unit": "EV:F3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Brad Marchand",
@@ -1975,7 +1959,7 @@
               "unit": "EV:F4",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Garnet Hathaway",
@@ -1986,7 +1970,7 @@
               "unit": "EV:F4",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Lars Eller",
@@ -1997,7 +1981,7 @@
               "unit": "EV:F4",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Sandis Vilmanis",
@@ -2008,7 +1992,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Gustav Forsling",
@@ -2019,7 +2003,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Aaron Ekblad",
@@ -2030,7 +2014,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Niko Mikkola",
@@ -2041,7 +2025,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Seth Jones",
@@ -2052,7 +2036,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Uvis Balinskis",
@@ -2063,7 +2047,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-31T08:04:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Dmitry Kulikov",
@@ -2111,7 +2095,7 @@
           "unavailable_units": [],
           "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
           "published_at": "2026-12-30T09:25:00-05:00",
-          "observed_at": "2027-01-01T17:32:00Z",
+          "observed_at": "2027-01-01T18:32:00Z",
           "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
           "status": "PROJECTED",
           "assignments": [
@@ -2120,7 +2104,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Steven Stamkos",
@@ -2131,7 +2115,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Ryan O'Reilly",
@@ -2142,7 +2126,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Nino Niederreiter",
@@ -2153,7 +2137,7 @@
               "unit": "EV:F2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Filip Forsberg",
@@ -2164,7 +2148,7 @@
               "unit": "EV:F2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Shane Wright",
@@ -2175,7 +2159,7 @@
               "unit": "EV:F2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Nils Hoglander",
@@ -2186,7 +2170,7 @@
               "unit": "EV:F3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Vitali Pinchuk",
@@ -2197,7 +2181,7 @@
               "unit": "EV:F3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Alex Kerfoot",
@@ -2208,7 +2192,7 @@
               "unit": "EV:F3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Jonathan Marchessault",
@@ -2219,7 +2203,7 @@
               "unit": "EV:F4",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Reid Schaefer",
@@ -2230,7 +2214,7 @@
               "unit": "EV:F4",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Jack Drury",
@@ -2241,7 +2225,7 @@
               "unit": "EV:F4",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Adam Edstrom",
@@ -2252,7 +2236,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Roman Josi",
@@ -2263,7 +2247,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Adam Wilsby",
@@ -2274,7 +2258,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Brady Skjei",
@@ -2285,7 +2269,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Nick Perbix",
@@ -2296,7 +2280,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Nicolas Hague",
@@ -2307,7 +2291,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
               "published_at": "2026-12-30T09:25:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:00Z",
               "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
               "status": "PROJECTED",
               "source_player_name": "Jayden Struble",
@@ -2328,7 +2312,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Nino Niederreiter",
@@ -2342,7 +2326,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Ryan O'Reilly",
@@ -2356,7 +2340,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Steven Stamkos",
@@ -2372,7 +2356,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Filip Forsberg",
@@ -2386,7 +2370,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Nils Hoglander",
@@ -2400,7 +2384,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Shane Wright",
@@ -2416,7 +2400,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Alex Kerfoot",
@@ -2430,7 +2414,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Jonathan Marchessault",
@@ -2444,7 +2428,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Vitali Pinchuk",
@@ -2460,7 +2444,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Jack Drury",
@@ -2474,7 +2458,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Adam Edstrom",
@@ -2488,7 +2472,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Reid Schaefer",
@@ -2504,7 +2488,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Roman Josi",
@@ -2518,7 +2502,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Adam Wilsby",
@@ -2534,7 +2518,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Nick Perbix",
@@ -2548,7 +2532,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Brady Skjei",
@@ -2564,7 +2548,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Nicolas Hague",
@@ -2578,7 +2562,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-30T09:25:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Jayden Struble",
@@ -2590,54 +2574,54 @@
               {
                 "player_id": "8476887",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8476539",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8475158",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8474564",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8474600",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "PP:PP2": [
               {
                 "player_id": "8477021",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8475799",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8486189",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483524",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8476869",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ]
           },
@@ -2669,7 +2653,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Aleksander Barkov",
@@ -2683,7 +2667,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Sam Reinhart",
@@ -2697,7 +2681,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Brady Tkachuk",
@@ -2713,7 +2697,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Sam Bennett",
@@ -2727,7 +2711,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Matthew Tkachuk",
@@ -2741,7 +2725,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Carter Verhaeghe",
@@ -2757,7 +2741,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Anton Lundell",
@@ -2771,7 +2755,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Eetu Luostarinen",
@@ -2785,7 +2769,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Brad Marchand",
@@ -2801,7 +2785,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Lars Eller",
@@ -2815,7 +2799,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Garnet Hathaway",
@@ -2829,7 +2813,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Sandis Vilmanis",
@@ -2845,7 +2829,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Aaron Ekblad",
@@ -2859,7 +2843,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Gustav Forsling",
@@ -2875,7 +2859,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Seth Jones",
@@ -2889,7 +2873,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Niko Mikkola",
@@ -2905,7 +2889,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Uvis Balinskis",
@@ -2919,7 +2903,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_florida-panthers_at_nashville-predators/lines-stats",
                   "published_at": "2026-12-31T08:04:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:00Z",
                   "source_sha256": "bdfc46886f7e6542a2a85fa27d0e62e540ace02ec186579eb2b6e34801b24a19",
                   "status": "PROJECTED",
                   "source_player_name": "Dmitry Kulikov",
@@ -2931,54 +2915,54 @@
               {
                 "player_id": "8477493",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8477933",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8480801",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8479314",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8477495",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "PP:PP2": [
               {
                 "player_id": "8477935",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8482113",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8473419",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8477409",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8477932",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ]
           },
@@ -3005,7 +2989,7 @@
       "game_id": "2026020651",
       "start_utc": "2027-01-01T20:00:00Z",
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2027-01-01T17:31:59Z",
+      "published_at": "2027-01-01T18:32:00Z",
       "home_team": "CHI",
       "away_team": "BOS",
       "home_goalie": "8481519",
@@ -3054,7 +3038,7 @@
           "unavailable_units": [],
           "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
           "published_at": "2026-12-31T12:56:00-05:00",
-          "observed_at": "2027-01-01T17:32:00Z",
+          "observed_at": "2027-01-01T18:32:01Z",
           "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
           "status": "PROJECTED",
           "assignments": [
@@ -3063,7 +3047,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T12:56:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "David Pastrnak",
@@ -3074,7 +3058,7 @@
               "unit": "EV:F2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T12:56:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Marat Khusnutdinov",
@@ -3085,7 +3069,7 @@
               "unit": "EV:F3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T12:56:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "James Hagens",
@@ -3096,7 +3080,7 @@
               "unit": "EV:F4",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T12:56:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Mark Kastelic",
@@ -3107,7 +3091,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T12:56:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Jonathan Aspirot",
@@ -3118,7 +3102,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T12:56:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Charlie McAvoy",
@@ -3129,7 +3113,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T12:56:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Mason Lohrei",
@@ -3140,7 +3124,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T12:56:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Henri Jokiharju",
@@ -3151,7 +3135,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T12:56:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Frederic Brunet",
@@ -3162,7 +3146,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T12:56:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Connor Clifton",
@@ -3210,7 +3194,7 @@
           "unavailable_units": [],
           "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
           "published_at": "2026-12-31T13:00:00-05:00",
-          "observed_at": "2027-01-01T17:32:00Z",
+          "observed_at": "2027-01-01T18:32:01Z",
           "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
           "status": "PROJECTED",
           "assignments": [
@@ -3219,7 +3203,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T13:00:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Tyler Bertuzzi",
@@ -3230,7 +3214,7 @@
               "unit": "EV:F2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T13:00:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Ryan Donato",
@@ -3241,7 +3225,7 @@
               "unit": "EV:F4",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T13:00:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Andrew Mangiapane",
@@ -3252,7 +3236,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T13:00:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Alex Vlasic",
@@ -3263,7 +3247,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T13:00:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Sam Rinzel",
@@ -3274,7 +3258,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T13:00:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Wyatt Kaiser",
@@ -3285,7 +3269,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T13:00:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Ian Cole",
@@ -3296,7 +3280,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T13:00:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Ethan Del Mastro",
@@ -3307,7 +3291,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
               "published_at": "2026-12-31T13:00:00-05:00",
-              "observed_at": "2027-01-01T17:32:00Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
               "status": "PROJECTED",
               "source_player_name": "Artyom Levshunov",
@@ -3342,7 +3326,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T13:00:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Tyler Bertuzzi",
@@ -3352,12 +3336,12 @@
               {
                 "player_id": "8485391",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8484390",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F2": [
@@ -3368,7 +3352,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T13:00:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Ryan Donato",
@@ -3378,31 +3362,31 @@
               {
                 "player_id": "8484197",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483493",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F3": [
               {
                 "player_id": "8483450",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8478413",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F4": [
               {
                 "player_id": "8476822",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8478233",
@@ -3411,7 +3395,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T13:00:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Andrew Mangiapane",
@@ -3421,7 +3405,7 @@
               {
                 "player_id": "8482062",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:D1": [
@@ -3432,7 +3416,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T13:00:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Sam Rinzel",
@@ -3446,7 +3430,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T13:00:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Alex Vlasic",
@@ -3462,7 +3446,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T13:00:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Ian Cole",
@@ -3476,7 +3460,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T13:00:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Wyatt Kaiser",
@@ -3492,7 +3476,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T13:00:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Ethan Del Mastro",
@@ -3506,7 +3490,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T13:00:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Artyom Levshunov",
@@ -3518,54 +3502,54 @@
               {
                 "player_id": "8477479",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8485391",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8484390",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483493",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483506",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "PP:PP2": [
               {
                 "player_id": "8477987",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483450",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8484197",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8476882",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8484783",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ]
           },
@@ -3596,7 +3580,7 @@
               {
                 "player_id": "8479987",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8477956",
@@ -3605,7 +3589,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T12:56:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "David Pastrnak",
@@ -3615,7 +3599,7 @@
               {
                 "player_id": "8478401",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F2": [
@@ -3626,7 +3610,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T12:56:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Marat Khusnutdinov",
@@ -3636,12 +3620,12 @@
               {
                 "player_id": "8482175",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483505",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F3": [
@@ -3652,7 +3636,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T12:56:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "James Hagens",
@@ -3662,24 +3646,24 @@
               {
                 "player_id": "8483489",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8479999",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F4": [
               {
                 "player_id": "8483930",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8479661",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8480355",
@@ -3688,7 +3672,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T12:56:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Mark Kastelic",
@@ -3704,7 +3688,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T12:56:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Jonathan Aspirot",
@@ -3718,7 +3702,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T12:56:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Charlie McAvoy",
@@ -3734,7 +3718,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T12:56:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Henri Jokiharju",
@@ -3748,7 +3732,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T12:56:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Mason Lohrei",
@@ -3764,7 +3748,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T12:56:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Frederic Brunet",
@@ -3778,7 +3762,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_boston-bruins_at_chicago-blackhawks/lines-stats",
                   "published_at": "2026-12-31T12:56:00-05:00",
-                  "observed_at": "2027-01-01T17:32:00Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "94fd8103961f2f1a2d0df04d25085061aeb89acf1fb06ff762cd1c2122c922df",
                   "status": "PROJECTED",
                   "source_player_name": "Connor Clifton",
@@ -3790,54 +3774,54 @@
               {
                 "player_id": "8479987",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8477956",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8482175",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8478401",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8479325",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "PP:PP2": [
               {
                 "player_id": "8485395",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483489",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8479999",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483505",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8482511",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ]
           },
@@ -3867,7 +3851,7 @@
       "game_id": "2026020652",
       "start_utc": "2027-01-01T21:00:00Z",
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2027-01-01T17:31:59Z",
+      "published_at": "2027-01-01T18:32:00Z",
       "home_team": "ANA",
       "away_team": "NJD",
       "home_goalie": "8476316",
@@ -3921,7 +3905,7 @@
           ],
           "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
           "published_at": "2026-12-31T23:48:00-05:00",
-          "observed_at": "2027-01-01T17:32:01Z",
+          "observed_at": "2027-01-01T18:32:01Z",
           "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
           "status": "PROJECTED",
           "assignments": [
@@ -3930,7 +3914,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T23:48:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Connor Brown",
@@ -3941,7 +3925,7 @@
               "unit": "EV:F2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T23:48:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Luke Evangelista",
@@ -3952,7 +3936,7 @@
               "unit": "EV:F3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T23:48:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Jesper Bratt",
@@ -3963,7 +3947,7 @@
               "unit": "EV:F4",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T23:48:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Amadeus Lombardi",
@@ -3974,7 +3958,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T23:48:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Jonas Siegenthaler",
@@ -3985,7 +3969,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T23:48:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Dougie Hamilton",
@@ -3996,7 +3980,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T23:48:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Declan Chisholm",
@@ -4007,7 +3991,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T23:48:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Brenden Dillon",
@@ -4064,7 +4048,7 @@
           "unavailable_units": [],
           "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
           "published_at": "2026-12-31T14:11:00-05:00",
-          "observed_at": "2027-01-01T17:32:01Z",
+          "observed_at": "2027-01-01T18:32:01Z",
           "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
           "status": "PROJECTED",
           "assignments": [
@@ -4073,7 +4057,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T14:11:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Cutter Gauthier",
@@ -4084,7 +4068,7 @@
               "unit": "EV:F2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T14:11:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Beckett Sennecke",
@@ -4095,7 +4079,7 @@
               "unit": "EV:F3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T14:11:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Judd Caulfield",
@@ -4106,7 +4090,7 @@
               "unit": "EV:F4",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T14:11:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Sam Colangelo",
@@ -4117,7 +4101,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T14:11:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Jackson Lacombe",
@@ -4128,7 +4112,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T14:11:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Ian Moore",
@@ -4139,7 +4123,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T14:11:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Stian Solberg",
@@ -4150,7 +4134,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T14:11:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Tristan Luneau",
@@ -4161,7 +4145,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T14:11:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Tyson Hinds",
@@ -4172,7 +4156,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
               "published_at": "2026-12-31T14:11:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:01Z",
               "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
               "status": "PROJECTED",
               "source_player_name": "Drew Helleson",
@@ -4189,7 +4173,7 @@
               {
                 "player_id": "8484153",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483445",
@@ -4198,7 +4182,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T14:11:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Cutter Gauthier",
@@ -4208,19 +4192,19 @@
               {
                 "player_id": "8481754",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F2": [
               {
                 "player_id": "8475798",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8473986",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8484762",
@@ -4229,7 +4213,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T14:11:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Beckett Sennecke",
@@ -4245,7 +4229,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T14:11:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Judd Caulfield",
@@ -4255,12 +4239,12 @@
               {
                 "player_id": "8484201",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8480068",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F4": [
@@ -4271,7 +4255,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T14:11:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Sam Colangelo",
@@ -4281,12 +4265,12 @@
               {
                 "player_id": "8478421",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8484238",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:D1": [
@@ -4297,7 +4281,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T14:11:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Jackson Lacombe",
@@ -4311,7 +4295,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T14:11:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Ian Moore",
@@ -4327,7 +4311,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T14:11:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Tristan Luneau",
@@ -4341,7 +4325,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T14:11:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Stian Solberg",
@@ -4357,7 +4341,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T14:11:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Drew Helleson",
@@ -4371,7 +4355,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T14:11:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Tyson Hinds",
@@ -4383,54 +4367,54 @@
               {
                 "player_id": "8484153",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483445",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8475798",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8484762",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8481605",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "PP:PP2": [
               {
                 "player_id": "8481538",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8473986",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8480068",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483482",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8484859",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ]
           },
@@ -4461,7 +4445,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T23:48:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Connor Brown",
@@ -4471,12 +4455,12 @@
               {
                 "player_id": "8481559",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8478414",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F2": [
@@ -4487,7 +4471,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T23:48:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Luke Evangelista",
@@ -4497,19 +4481,19 @@
               {
                 "player_id": "8481721",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8480002",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F3": [
               {
                 "player_id": "8480003",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8479407",
@@ -4518,7 +4502,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T23:48:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Jesper Bratt",
@@ -4528,7 +4512,7 @@
               {
                 "player_id": "8479996",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F4": [
@@ -4539,7 +4523,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T23:48:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Amadeus Lombardi",
@@ -4549,12 +4533,12 @@
               {
                 "player_id": "8477511",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8478542",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:D1": [],
@@ -4566,7 +4550,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T23:48:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Dougie Hamilton",
@@ -4580,7 +4564,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T23:48:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Jonas Siegenthaler",
@@ -4596,7 +4580,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T23:48:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Declan Chisholm",
@@ -4610,7 +4594,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_new-jersey-devils_at_anaheim-ducks/lines-stats",
                   "published_at": "2026-12-31T23:48:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:01Z",
                   "source_sha256": "02c7bc5da0f252f78668505ef71e74c465fd0c158afdeeb72ebef818162670ed",
                   "status": "PROJECTED",
                   "source_player_name": "Brenden Dillon",
@@ -4622,54 +4606,54 @@
               {
                 "player_id": "8479407",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8480002",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8481559",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8478414",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8476462",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "PP:PP2": [
               {
                 "player_id": "8477015",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8482146",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8481721",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8477511",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8480990",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ]
           },
@@ -4703,7 +4687,7 @@
       "game_id": "2026020653",
       "start_utc": "2027-01-01T21:00:00Z",
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2027-01-01T17:31:59Z",
+      "published_at": "2027-01-01T18:32:00Z",
       "home_team": "SJS",
       "away_team": "PHI",
       "home_goalie": "8477968",
@@ -4752,7 +4736,7 @@
           "unavailable_units": [],
           "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
           "published_at": "2026-12-31T14:07:00-05:00",
-          "observed_at": "2027-01-01T17:32:01Z",
+          "observed_at": "2027-01-01T18:32:02Z",
           "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
           "status": "PROJECTED",
           "assignments": [
@@ -4761,7 +4745,7 @@
               "unit": "EV:F3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T14:07:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Cole Knuble",
@@ -4772,7 +4756,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T14:07:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Travis Sanheim",
@@ -4783,7 +4767,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T14:07:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Rasmus Ristolainen",
@@ -4794,7 +4778,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T14:07:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Simon Benoit",
@@ -4805,7 +4789,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T14:07:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Jamie Drysdale",
@@ -4816,7 +4800,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T14:07:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Cam York",
@@ -4827,7 +4811,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T14:07:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Oliver Bonk",
@@ -4915,7 +4899,7 @@
           "unavailable_units": [],
           "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
           "published_at": "2026-12-31T23:17:00-05:00",
-          "observed_at": "2027-01-01T17:32:01Z",
+          "observed_at": "2027-01-01T18:32:02Z",
           "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
           "status": "PROJECTED",
           "assignments": [
@@ -4924,7 +4908,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T23:17:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Will Smith",
@@ -4935,7 +4919,7 @@
               "unit": "EV:F4",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T23:17:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Cameron Lund",
@@ -4946,7 +4930,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T23:17:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Darnell Nurse",
@@ -4957,7 +4941,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T23:17:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Luca Cagnoni",
@@ -4968,7 +4952,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T23:17:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Sam Dickinson",
@@ -4979,7 +4963,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T23:17:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Jacob Trouba",
@@ -4990,7 +4974,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T23:17:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Dmitry Orlov",
@@ -5001,7 +4985,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
               "published_at": "2026-12-31T23:17:00-05:00",
-              "observed_at": "2027-01-01T17:32:01Z",
+              "observed_at": "2027-01-01T18:32:02Z",
               "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
               "status": "PROJECTED",
               "source_player_name": "Michael Kesselring",
@@ -5045,7 +5029,7 @@
               {
                 "player_id": "8484801",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8484227",
@@ -5054,7 +5038,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T23:17:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Will Smith",
@@ -5064,43 +5048,43 @@
               {
                 "player_id": "8486103",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F2": [
               {
                 "player_id": "8475726",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8477505",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F3": [
               {
                 "player_id": "8478874",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8478975",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F4": [
               {
                 "player_id": "8480825",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8476624",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483481",
@@ -5109,7 +5093,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T23:17:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Cameron Lund",
@@ -5125,7 +5109,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T23:17:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Luca Cagnoni",
@@ -5139,7 +5123,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T23:17:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Darnell Nurse",
@@ -5155,7 +5139,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T23:17:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Sam Dickinson",
@@ -5169,7 +5153,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T23:17:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Jacob Trouba",
@@ -5185,7 +5169,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T23:17:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Michael Kesselring",
@@ -5199,7 +5183,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T23:17:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Dmitry Orlov",
@@ -5211,54 +5195,54 @@
               {
                 "player_id": "8484801",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8484227",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8486103",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8477505",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8484152",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "PP:PP2": [
               {
                 "player_id": "8478975",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8480748",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8475726",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8475200",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8476885",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ]
           },
@@ -5290,36 +5274,36 @@
               {
                 "player_id": "8477989",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8481533",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F2": [
               {
                 "player_id": "8483731",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8480220",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F3": [
               {
                 "player_id": "8484142",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8482159",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483787",
@@ -5328,7 +5312,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T14:07:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Cole Knuble",
@@ -5340,12 +5324,12 @@
               {
                 "player_id": "8478047",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8476461",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:D1": [
@@ -5356,7 +5340,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T14:07:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Rasmus Ristolainen",
@@ -5370,7 +5354,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T14:07:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Travis Sanheim",
@@ -5386,7 +5370,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T14:07:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Simon Benoit",
@@ -5400,7 +5384,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T14:07:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Jamie Drysdale",
@@ -5416,7 +5400,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T14:07:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Oliver Bonk",
@@ -5430,7 +5414,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_philadelphia-flyers_at_san-jose-sharks/lines-stats",
                   "published_at": "2026-12-31T14:07:00-05:00",
-                  "observed_at": "2027-01-01T17:32:01Z",
+                  "observed_at": "2027-01-01T18:32:02Z",
                   "source_sha256": "c0f1f5b430230ab0877a9cbca2970bff8c085b5d2973e0625e55e7de53b05182",
                   "status": "PROJECTED",
                   "source_player_name": "Cam York",
@@ -5442,54 +5426,54 @@
               {
                 "player_id": "8484142",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8480220",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8485406",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8484387",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8482142",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "PP:PP2": [
               {
                 "player_id": "8477989",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8482159",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8478439",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8481533",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8484148",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ]
           },
@@ -5521,7 +5505,7 @@
       "game_id": "2026020654",
       "start_utc": "2027-01-01T23:00:00Z",
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2027-01-01T17:31:59Z",
+      "published_at": "2027-01-01T18:32:00Z",
       "home_team": "PIT",
       "away_team": "MIN",
       "home_goalie": "8483703",
@@ -5570,7 +5554,7 @@
           "unavailable_units": [],
           "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
           "published_at": "2026-12-31T13:01:00-05:00",
-          "observed_at": "2027-01-01T17:32:02Z",
+          "observed_at": "2027-01-01T18:32:03Z",
           "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
           "status": "PROJECTED",
           "assignments": [
@@ -5579,7 +5563,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:01:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Joel Eriksson Ek",
@@ -5590,7 +5574,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:01:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Matt Boldy",
@@ -5601,7 +5585,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:01:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Quinn Hughes",
@@ -5612,7 +5596,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:01:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Jared Spurgeon",
@@ -5623,7 +5607,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:01:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Jonas Brodin",
@@ -5634,7 +5618,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:01:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Brock Faber",
@@ -5645,7 +5629,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:01:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Olli Maatta",
@@ -5656,7 +5640,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:01:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Matt Kiersted",
@@ -5731,7 +5715,7 @@
           "unavailable_units": [],
           "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
           "published_at": "2026-12-31T13:41:00-05:00",
-          "observed_at": "2027-01-01T17:32:02Z",
+          "observed_at": "2027-01-01T18:32:03Z",
           "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
           "status": "PROJECTED",
           "assignments": [
@@ -5740,7 +5724,7 @@
               "unit": "EV:F1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:41:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Bryan Rust",
@@ -5751,7 +5735,7 @@
               "unit": "EV:F2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:41:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Evgeni Malkin",
@@ -5762,7 +5746,7 @@
               "unit": "EV:F3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:41:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Ville Koivunen",
@@ -5773,7 +5757,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:41:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Spencer Stastney",
@@ -5784,7 +5768,7 @@
               "unit": "EV:D1",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:41:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Erik Karlsson",
@@ -5795,7 +5779,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:41:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Samuel Girard",
@@ -5806,7 +5790,7 @@
               "unit": "EV:D2",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:41:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Kaedan Korczak",
@@ -5817,7 +5801,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:41:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Trevor van Riemsdyk",
@@ -5828,7 +5812,7 @@
               "unit": "EV:D3",
               "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
               "published_at": "2026-12-31T13:41:00-05:00",
-              "observed_at": "2027-01-01T17:32:02Z",
+              "observed_at": "2027-01-01T18:32:03Z",
               "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
               "status": "PROJECTED",
               "source_player_name": "Kris Letang",
@@ -5845,12 +5829,12 @@
               {
                 "player_id": "8471675",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8481582",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8475810",
@@ -5859,7 +5843,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:41:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Bryan Rust",
@@ -5871,7 +5855,7 @@
               {
                 "player_id": "8485414",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8471215",
@@ -5880,7 +5864,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:41:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Evgeni Malkin",
@@ -5890,7 +5874,7 @@
               {
                 "player_id": "8478438",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F3": [
@@ -5901,7 +5885,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:41:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Ville Koivunen",
@@ -5911,24 +5895,24 @@
               {
                 "player_id": "8482148",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483487",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F4": [
               {
                 "player_id": "8480980",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8481725",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8485351",
@@ -5944,7 +5928,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:41:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Erik Karlsson",
@@ -5958,7 +5942,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:41:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Spencer Stastney",
@@ -5974,7 +5958,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:41:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Samuel Girard",
@@ -5988,7 +5972,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:41:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Kaedan Korczak",
@@ -6004,7 +5988,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:41:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Kris Letang",
@@ -6018,7 +6002,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:41:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Trevor van Riemsdyk",
@@ -6030,54 +6014,54 @@
               {
                 "player_id": "8471675",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8471215",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8478438",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8474578",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8471724",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "PP:PP2": [
               {
                 "player_id": "8485414",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8482758",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483487",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8475810",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8481725",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ]
           },
@@ -6109,7 +6093,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:01:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Matt Boldy",
@@ -6123,7 +6107,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:01:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Joel Eriksson Ek",
@@ -6133,43 +6117,43 @@
               {
                 "player_id": "8478864",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F2": [
               {
                 "player_id": "8476399",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483525",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F3": [
               {
                 "player_id": "8475220",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8477446",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "EV:F4": [
               {
                 "player_id": "8477451",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483478",
                 "source": "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8481477",
@@ -6185,7 +6169,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:01:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Quinn Hughes",
@@ -6199,7 +6183,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:01:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Jared Spurgeon",
@@ -6215,7 +6199,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:01:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Jonas Brodin",
@@ -6229,7 +6213,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:01:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Brock Faber",
@@ -6245,7 +6229,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:01:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Matt Kiersted",
@@ -6259,7 +6243,7 @@
                 "secondary_receipt": {
                   "source": "https://bettorscoutingreport.com/nhl/game/2027-01-01_minnesota-wild_at_pittsburgh-penguins/lines-stats",
                   "published_at": "2026-12-31T13:01:00-05:00",
-                  "observed_at": "2027-01-01T17:32:02Z",
+                  "observed_at": "2027-01-01T18:32:03Z",
                   "source_sha256": "61d89de49b1344b76c6f0307844d4c6e336484f8216ad6ce547d187871451de3",
                   "status": "PROJECTED",
                   "source_player_name": "Olli Maatta",
@@ -6271,54 +6255,54 @@
               {
                 "player_id": "8481557",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8478493",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8478864",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8485702",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8480800",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ],
             "PP:PP2": [
               {
                 "player_id": "8481553",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8476399",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8477451",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8483525",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               },
               {
                 "player_id": "8482122",
                 "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-                "published_at": "2027-01-01T17:31:59Z"
+                "published_at": "2027-01-01T18:32:00Z"
               }
             ]
           },
@@ -6633,7 +6617,7 @@
     }
   ],
   "frozen_game_ids": [],
-  "issued_card_run_id": "2027-01-01.projected.62e48ff9994da50f8293e280.dna-g0-g10",
+  "issued_card_run_id": "2027-01-01.projected.720ae34e16c3b0ddeafbf628.dna-g0-g10",
   "issued_goalie_confirmation_audit": [
     {
       "game_id": "2026020654",
@@ -6641,25 +6625,25 @@
       "issued_goalie": "8482661",
       "fresh_goalie": "8482661",
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2027-01-01T17:31:59Z",
+      "published_at": "2027-01-01T18:32:00Z",
       "status": "SAME_CONFIRMED_GOALIE"
     },
     {
-      "game_id": "2026020653",
-      "player_id": "8481533",
-      "issued_goalie": "8477968",
-      "fresh_goalie": "8477968",
-      "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2027-01-01T17:31:59Z",
-      "status": "PROJECTED_UNCONFIRMED"
-    },
-    {
       "game_id": "2026020651",
-      "player_id": "8483489",
+      "player_id": "8479325",
       "issued_goalie": "8481519",
       "fresh_goalie": "8481519",
       "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
-      "published_at": "2027-01-01T17:31:59Z",
+      "published_at": "2027-01-01T18:32:00Z",
+      "status": "PROJECTED_UNCONFIRMED"
+    },
+    {
+      "game_id": "2026020652",
+      "player_id": "8484762",
+      "issued_goalie": "8476945",
+      "fresh_goalie": "8476945",
+      "source": "https://www.rotowire.com/hockey/nhl-lineups.php",
+      "published_at": "2027-01-01T18:32:00Z",
       "status": "PROJECTED_UNCONFIRMED"
     }
   ]
