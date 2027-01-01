@@ -37,6 +37,27 @@ def load_corrections(directory=ROOT,as_of=None):
                     instant(rec["observed_at"])>instant(stamp)):
                     raise ValueError(f"Invalid exact source correction {k}/{f}")
                 if f=="edgeArea" and not re.fullmatch("[0-9a-f]{64}",rec.get("replay_sha256") or ""):raise ValueError("Lane correction requires replay proof")
+                followup=rec.get("later_withdrawal")
+                if followup is not None:
+                    # A later-reviewed withdrawal may revoke only a specific
+                    # newly introduced conflicting claim. Preserve the older
+                    # correction exactly in historical reads.
+                    if (f!="finishingAction" or rec["replacement"] is not None
+                        or not followup.get("prior_value") or followup["prior_value"]==rec["prior_value"]
+                        or not followup.get("prior_sources") or not all(source_key(v) for v in followup["prior_sources"])
+                        or {source_key(v) for v in followup["prior_sources"]} & {source_key(v) for v in rec["prior_sources"]}
+                        or not re.fullmatch("[0-9a-f]{64}",followup.get("source_sha256") or "")
+                        or not followup.get("observation")
+                        or not instant(stamp)<instant(followup["published_at"])
+                        or not instant(followup["observed_at"])<=instant(followup["published_at"])):
+                        raise ValueError(f"Invalid later source withdrawal {k}/{f}")
+                    receipt=followup.get("prior_receipt") or {}
+                    if (receipt.get("value")!=followup["prior_value"]
+                        or receipt.get("source") not in followup["prior_sources"]
+                        or receipt.get("source_sha256")!=followup["source_sha256"]):
+                        raise ValueError(f"Later withdrawal does not match exact prior receipt {k}/{f}")
+                    if instant(followup["published_at"])>cutoff:
+                        rec.pop("later_withdrawal")
                 seen.add(f)
             out[k]={**row,"published_at":stamp}
     return out
@@ -61,6 +82,22 @@ def apply_corrections(row,index,*,scouting=False,credited_source=None):
             continue
         prior_sources={source_key(s) for s in rec["prior_sources"]}
         existing_src=row.get(src) or (row.get("ledger_evidence_sources") or {}).get(f) or (row.get("saved_ledger_annotation_sources") or {}).get(f) or row.get("annotation_source") or row.get("source")
+        publication=review["published_at"]
+        followup=rec.get("later_withdrawal")
+        if followup:
+            prior_marker=(row.get("ledgerFieldSupersessions") or {}).get(f) or {}
+            if (prev in (None,"") and prior_marker.get("published_at")==followup["published_at"]
+                and prior_marker.get("prior_value")==followup["prior_value"]):
+                continue  # idempotent later withdrawal, do not revive old stamp
+            if prev==followup["prior_value"] and source_key(existing_src) in {source_key(s) for s in followup["prior_sources"]}:
+                # Withdraw only the identified later claim; retain older
+                # correction as nested audit history, never change raw shot.
+                previous={k:rec[k] for k in ("prior_value","prior_sources","replacement","source","observation")}
+                previous["published_at"]=publication
+                rec={**rec,**{k:followup[k] for k in ("prior_value","prior_sources","observation")},
+                     "earlier_withdrawal":previous}
+                publication=followup["published_at"]
+                prior_sources={source_key(s) for s in rec["prior_sources"]}
         if prev not in (None,""):
             if prev==replacement and source_key(existing_src)==source_key(rec["source"]) and row.get(f+"PublishedAt"):
                 continue
@@ -70,10 +107,11 @@ def apply_corrections(row,index,*,scouting=False,credited_source=None):
             row[f]=replacement;row[src]=rec["source"]
         else:
             row.pop(f,None);row.pop(src,None)
-        row[f+"PublishedAt"]=review["published_at"]
+        row[f+"PublishedAt"]=publication
         row["ledgerFieldSupersessions"]={**(row.get("ledgerFieldSupersessions") or {}), f:{
             "prior_value":rec["prior_value"],"prior_sources":rec["prior_sources"],"replacement":replacement,
-            "source":rec["source"],"published_at":review["published_at"],"observation":rec["observation"]}}
+            "source":rec["source"],"published_at":publication,"observation":rec["observation"],
+            **({"earlier_withdrawal":rec["earlier_withdrawal"]} if rec.get("earlier_withdrawal") else {})}}
         # Preserve generic source and NHL shot label. Only remove/replace
         # aliases that are literally the superseded field.
         for alias in (("finishing_action",) if f=="finishingAction" else ("edge_area","target_lane")):

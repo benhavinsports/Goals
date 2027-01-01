@@ -107,7 +107,28 @@
           "recap_sha256": "b680b3ef64bde162d47b23b8e1afb03a02b602fe9a5912fb297b335c23ca3f1e",
           "clip_description_sha256": "fadc28f440bbe0b11f12da4a5c1c86261d34d60e438b063edb534f7aede7d913",
           "replay_sha256": null,
-          "pbp_sha256": "a6cf91a122f59ee3057816f230a7bbcb247e8bdfba15b8e140f2bb12b9842b11"
+          "pbp_sha256": "a6cf91a122f59ee3057816f230a7bbcb247e8bdfba15b8e140f2bb12b9842b11",
+          "later_withdrawal": {
+            "published_at": "2027-01-01T17:09:30.212513+00:00",
+            "prior_value": "wrist",
+            "prior_sources": [
+              "https://www.nhl.com/news/utah-mammoth-edmonton-oilers-game-recap-october-15-2026"
+            ],
+            "source_sha256": "e2a05f2f0b174796d719652237f72e6309cfec3b36ce3558bba3e98505ecc891",
+            "observed_at": "2027-01-01T08:44:26.860462+00:00",
+            "observation": "Withdraw the later recap-only wrist annotation: NHL credited-event raw shot type is snap; the recap says wrist and bounced off defender skate. The earlier Dec25 reviewed withdrawal explicitly retained no exact finishing action. Preserve the raw official snap label and both dated source receipts.",
+            "prior_receipt": {
+              "type": "official_recap",
+              "value": "wrist",
+              "source": "https://www.nhl.com/news/utah-mammoth-edmonton-oilers-game-recap-october-15-2026",
+              "source_sha256": "e2a05f2f0b174796d719652237f72e6309cfec3b36ce3558bba3e98505ecc891",
+              "observed_at": "2027-01-01T08:44:26.860462+00:00",
+              "observation": "Exact credited goal and elapsed time in official recap linked to this same game: his wrist shot from the point bounced in",
+              "official_recap_paragraph": "Mukhamadullin closed it to 3-2 at 1:40 of the third period when his wrist shot from the point bounced in off the skate of Mammoth defenseman Andrew Peeke . It was his first goal with the Oilers after being traded from the San Jose Sharks on July 1.",
+              "exact_goal_event_source": "https://api-web.nhle.com/v1/gamecenter/2026020117/play-by-play",
+              "exact_goal_event_reverified_at": "2027-01-01T12:46:07.444880+00:00"
+            }
+          }
         }
       ]
     },
