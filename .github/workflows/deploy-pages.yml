@@ -169,7 +169,7 @@ jobs:
           from pathlib import Path
           from zoneinfo import ZoneInfo
           from datetime import datetime, timezone
-          from unrestricted.card_storage import save_card, reviewed_g0_coverage_revision
+          from unrestricted.card_storage import save_card, reviewed_g0_coverage_revision, reviewed_pregame_roster_revision
           files = list(Path('native-result').rglob('*.json'))
           saved = False
           if len(files) == 1:
@@ -327,6 +327,31 @@ jobs:
                           }
                           save_card(target, result)
                           saved = True
+              # A late scratch can require a per-game correction after another
+              # matchup has started. Native G9 already resolves each game; the
+              # publisher preserves every unaffected original leg.
+              if target.exists() and not saved:
+                  prior_text = target.read_text()
+                  prior = json.loads(prior_text)
+                  result['source_commit'] = os.environ['SOURCE_COMMIT']
+                  result['source_workflow_run_id'] = os.environ['SOURCE_RUN']
+                  revised = reviewed_pregame_roster_revision(prior, result, issued=issued)
+                  if revised:
+                      prior_run = str(prior['run_id']).replace('/', '_')
+                      history = Path('unrestricted/card-history') / day / (prior_run + '.json')
+                      history.parent.mkdir(parents=True, exist_ok=True)
+                      if not history.exists():
+                          history.write_text(prior_text)
+                      elif history.read_text() != prior_text:
+                          raise ValueError('Existing issued-card archive differs; refuse overwrite')
+                      revised['card_revision']['history_archive'] = str(history)
+                      save_card(target, revised)
+                      saved = True
+                      if progress.exists():
+                          latest = json.loads(progress.read_text())
+                          latest['issued_card_run_id'] = revised['run_id']
+                          latest['issued_card_revision'] = revised['card_revision']
+                          progress.write_text(json.dumps(latest, indent=2) + '\n')
               if pregame and (saved or (not target.exists() and not core)):
                   from unrestricted.prospective import freeze
                   freeze(result, datetime.now(timezone.utc), os.environ['SOURCE_COMMIT'], os.environ['SOURCE_RUN'])
@@ -361,7 +386,7 @@ jobs:
           def display(r):
               return {k:r[k] for k in ('date','engine','stage','verified','publishedAt',
                   'core','survivors','candidate_pool','evaluated_players','grade','run_id','source_commit',
-                  'source_workflow_run_id','games_covered','games_scheduled','as_of','pregame') if k in r}
+                  'source_workflow_run_id','games_covered','games_scheduled','as_of','pregame','revision_scope','card_revision','revision_gate10') if k in r}
           # A verified card wins for its own date; otherwise expose research, not a fabricated Core.
           entries = {r['date']: display(r) for r in cards}
           for p in Path('unrestricted/progress').glob('????-??-??.json'):
@@ -371,7 +396,13 @@ jobs:
                   entries.setdefault(r['date'], display(dict(r, core=[], verified=False)))
           latest = entries[max(entries)] if entries else {}
           (out/'unrestricted-core.json').write_text(json.dumps(latest, indent=2)+'\n')
-          (out/'unrestricted-history.json').write_text(json.dumps([display(r) for r in cards], indent=2)+'\n')
+          archived = []
+          for p in sorted(Path('unrestricted/card-history').glob('????-??-??/*.json')):
+              r = json.loads(p.read_text())
+              if r.get('engine') == 'unrestricted-g0-g10' and r.get('verified') and r.get('core'):
+                  archived.append(r)
+          all_history = {(r['date'],r['run_id']):display(r) for r in [*archived, *cards] if r.get('run_id')}
+          (out/'unrestricted-history.json').write_text(json.dumps(list(all_history.values()), indent=2)+'\n')
           progress_rows = [json.loads(p.read_text()) for p in sorted(Path('unrestricted/progress').glob('????-??-??.json'))]
           if progress_rows:
               latest_progress = max(progress_rows, key=lambda r: (r.get('date',''),r.get('as_of','')))

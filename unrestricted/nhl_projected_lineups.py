@@ -375,7 +375,7 @@ def _game_lines(lines, game):
     return lines[start + 2:end]
 
 
-def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_json, observed_at=utc_now, *, whole_slate=False, fetch_supplement=None):
+def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_json, observed_at=utc_now, *, whole_slate=False, fetch_supplement=None, fetch_dressed=None):
     """Build projected NHL player pools from RotoWire; NHL feeds supply identity only."""
     slate_day = capture["date"]
     now = datetime.fromisoformat(observed_at().replace("Z", "+00:00"))
@@ -470,6 +470,19 @@ def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_js
                     )
                 goalie_ids[team] = str(goalie["id"])
 
+            dressed_receipt = None
+            if fetch_dressed is not None and 0 < (start - datetime.fromisoformat(observed_at().replace("Z", "+00:00"))).total_seconds() <= 3600:
+                from .official_playing_roster import parse_playing_roster, roster_url
+                try:
+                    # A full official game roster supersedes stale projected availability,
+                    # but does not invent even-strength / power-play assignments.
+                    raw = fetch_dressed(roster_url(game))
+                    dressed_receipt = parse_playing_roster(raw, game, roster_data, observed_at())
+                except Exception as exc:
+                    dressed_receipt = None
+                    issues.append({"game_id":gid,"source":"official NHL playing roster","reason":str(exc)})
+                if dressed_receipt and any(goalie_ids[t] not in dressed_receipt["teams"][t]["dressed_goalie_ids"] for t in (away, home)):
+                    raise ValueError("Projected starter not dressed on verified official game roster; refresh goalie source")
             team_skater_rows = {}
             for team, other in ((away, home), (home, away)):
                 entries = [p for kind in ("forwards", "defensemen", "goalies")
@@ -540,7 +553,10 @@ def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_js
                         if not player_id:
                             continue
                         injury_status = injuries_by_id.get(player_id)
-                        if injury_status in ROSTER_UNAVAILABLE:
+                        if dressed_receipt:
+                            if player_id not in dressed_receipt["teams"][team]["dressed_skater_ids"]:
+                                continue
+                        elif injury_status in ROSTER_UNAVAILABLE:
                             continue
                         units = sorted(set(units_by_id.get(player_id, [])))
                         unit_sources = unit_sources_by_id.get(player_id, {})
@@ -564,10 +580,10 @@ def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_js
                             "unit_published_at": unit_times.get(units[0]) if units else None,
                             "unit_source_by_unit": unit_sources,
                             "unit_published_at_by_unit": unit_times,
-                            "availability": "QUESTIONABLE" if injury_status == "DTD" else "UNVERIFIED",
-                            "availability_source": (injury_sources_by_id.get(player_id) or [primary_url])[0]
-                                if injury_status else None,
-                            "availability_published_at": observed if injury_status else None,
+                            "availability": "DRESSED" if dressed_receipt else "QUESTIONABLE" if injury_status == "DTD" else "UNVERIFIED",
+                            "availability_source": dressed_receipt["source"] if dressed_receipt else
+                                (injury_sources_by_id.get(player_id) or [primary_url])[0] if injury_status else None,
+                            "availability_published_at": dressed_receipt["observed_at"] if dressed_receipt else observed if injury_status else None,
                         })
                 if not rows:
                     raise ValueError(f"RotoWire/official roster join produced no eligible skaters for {team}")
@@ -621,6 +637,7 @@ def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_js
                 "published_at": observed,
                 "lineup_source": primary_url,
                 "secondary_lineup_receipts": secondary_receipts,
+                **({"official_playing_roster_receipt": dressed_receipt} if dressed_receipt else {}),
             }
             games.append(row)
             roster.extend(team_skater_rows[away])
