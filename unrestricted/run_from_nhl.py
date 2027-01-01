@@ -171,6 +171,15 @@ def choose_projected_goalie(rows, as_of, start_utc):
     # use one preferred candidate, or the sole candidate not explicitly
     # disfavored by the dated projection source. Multiple neutral candidates
     # remain unresolved; never choose by list order.
+    # Conflicting explicit confirmations cannot be converted to a projected
+    # preference. A later report from the same source supersedes its own prior report.
+    confirmed_rows = [x for x in valid if x["status"] == "CONFIRMED"]
+    latest_by_source = {}
+    for x in confirmed_rows:
+        latest_by_source[x["source"]] = max(latest_by_source.get(x["source"], instant(x["published_at"])), instant(x["published_at"]))
+    confirmed = {x["id"] for x in confirmed_rows if instant(x["published_at"]) == latest_by_source[x["source"]]}
+    if len(confirmed) > 1:
+        return None, valid
     selected=(confirmed if len(confirmed)==1 else
               preferred if len(preferred)==1 else
               remaining if len(remaining)==1 else set())
@@ -549,6 +558,7 @@ def restore_ledger_units(ledger, roster):
     """Supplement the live roster only with dated, same-game projected assignments."""
     players = {(str(p["game_id"]), p["team"], str(p["player_id"])): p for p in roster}
     cutoff = instant(ledger["as_of"])
+    game_starts = {str(g["game_id"]): g.get("start_utc") for g in ledger.get("games", [])}
     for row in ledger.get("deployments", []):
         key = (str(row.get("game_id")), row.get("team"), str(row.get("player_id")))
         player = players.get(key)
@@ -559,7 +569,8 @@ def restore_ledger_units(ledger, roster):
                 or not unit.split(":", 1)[1]):
             continue
         try:
-            if instant(row.get("published_at")) > cutoff:
+            observed = instant(row.get("published_at"))
+            if observed > cutoff or observed >= instant(game_starts.get(key[0])):
                 continue
         except (TypeError, ValueError):
             continue
@@ -567,9 +578,95 @@ def restore_ledger_units(ledger, roster):
                      ([player["projected_unit"]] if player.get("projected_unit") else []))
         if unit in known:
             continue
+        family = unit.split(":", 1)[0]
+        if any(u.split(":", 1)[0] == family for u in known):
+            continue  # Existing dated assignment controls; no invented second line.
         player["projected_units"] = known + [unit]
         player.setdefault("unit_source_by_unit", {})[unit] = row["source"]
         player.setdefault("unit_published_at_by_unit", {})[unit] = row["published_at"]
+
+
+def restore_current_lineup_observations(document, ledger, roster):
+    """Fill only missing current units from an exact dated Ledger lineup receipt."""
+    from unrestricted.nhl_projected_lineups import ROTOWIRE, ROTOWIRE_ADV
+    cutoff = instant(ledger["as_of"])
+    games = {str(g["game_id"]):g for g in ledger["games"]}
+    allowed = {ROTOWIRE, ROTOWIRE_ADV}
+    units_allowed = {*[f"EV:F{i}" for i in range(1,5)], *[f"EV:D{i}" for i in range(1,4)],
+                     "PP:PP1", "PP:PP2", "PK:PK1", "PK:PK2"}
+    receipts = []
+    for p in roster:
+        gid,pid = str(p["game_id"]),str(p["player_id"])
+        game = games.get(gid)
+        if not game or game.get("schedule_only"): continue
+        start=instant(game["start_utc"])
+        known=list(p.get("projected_units") or ([p["projected_unit"]] if p.get("projected_unit") else []))
+        known_kinds={u.split(":",1)[0] for u in known}
+        candidates={}
+        for o in (document.get("skaters",{}).get(pid,{}) or {}).get("lineup_observations",[]):
+            if str(o.get("game_id"))!=gid or str(o.get("player_id"))!=pid or o.get("team")!=p["team"] or o.get("mode")!="projected" or o.get("source") not in allowed: continue
+            try:
+                obs_at=instant(o["published_at"])
+                if obs_at>cutoff or obs_at>=start: continue
+            except (KeyError,TypeError,ValueError): continue
+            units=o.get("projected_units") or ([o["projected_unit"]] if o.get("projected_unit") else [])
+            for unit in units:
+                if unit not in units_allowed: continue
+                kind=unit.split(":",1)[0]
+                if kind in known_kinds: continue
+                src=(o.get("unit_source_by_unit") or {}).get(unit) or (o.get("unit_source") if len(units)==1 else None)
+                stamp=(o.get("unit_published_at_by_unit") or {}).get(unit) or (o.get("unit_published_at") if len(units)==1 else None)
+                try:
+                    stamp_at=instant(stamp)
+                    if src not in allowed or stamp_at>obs_at or stamp_at>cutoff or stamp_at>=start: continue
+                except (TypeError,ValueError): continue
+                candidates.setdefault(kind,[]).append((obs_at,stamp_at,unit,src,stamp))
+        added=False
+        for kind,rows in candidates.items():
+            latest=max(r[0] for r in rows)
+            recent=[r for r in rows if r[0]==latest]
+            if len({r[2] for r in recent})!=1: continue
+            _,_,unit,source,stamp=max(recent,key=lambda r:r[1])
+            known.append(unit)
+            p["unit_source_by_unit"]={**(p.get("unit_source_by_unit") or {}),unit:source}
+            p["unit_published_at_by_unit"]={**(p.get("unit_published_at_by_unit") or {}),unit:stamp}
+            receipts.append(dict(game_id=gid,player_id=pid,team=p["team"],unit=unit,source=source,published_at=stamp))
+            added=True
+        if added:
+            p["projected_units"]=known
+            p["projected_unit"]=known[0]
+            p["unit_source"]=(p.get("unit_source_by_unit") or {}).get(known[0],p.get("unit_source"))
+            p["unit_published_at"]=(p.get("unit_published_at_by_unit") or {}).get(known[0],p.get("unit_published_at"))
+    return receipts
+
+
+def lineup_source_receipts(games, roster):
+    """Audit exact supplied goalie and unit evidence; never add or remove a skater."""
+    expected = {**{f"EV:F{i}": 3 for i in range(1,5)},
+                **{f"EV:D{i}": 2 for i in range(1,4)},
+                "PP:PP1": 5, "PP:PP2": 5}
+    rows = []
+    for g in games:
+        gid = str(g["game_id"])
+        record = {k:g.get(k) for k in ("game_id","start_utc","source","published_at","home_team","away_team","home_goalie","away_goalie","home_goalie_status","away_goalie_status","home_goalie_sources","away_goalie_sources")}
+        record["teams"] = {}
+        for side in ("home", "away"):
+            team = g.get(side+"_team")
+            if not team: continue
+            ps = [p for p in roster if str(p.get("game_id")) == gid and p.get("team") == team]
+            units = {u:[] for u in expected}
+            for p in ps:
+                for unit in (p.get("projected_units") or ([p["projected_unit"]] if p.get("projected_unit") else [])):
+                    units.setdefault(unit,[]).append({
+                        "player_id":str(p["player_id"]),
+                        "source":p.get("unit_source_by_unit",{}).get(unit) or p.get("unit_source"),
+                        "published_at":p.get("unit_published_at_by_unit",{}).get(unit) or p.get("unit_published_at")})
+            counts = {u:len({m["player_id"] for m in units[u]}) for u in expected}
+            record["teams"][team] = {"units":units,"unit_counts":counts,
+                "incomplete_units":[u for u,n in expected.items() if counts[u]!=n],
+                "skaters_without_units":[str(p["player_id"]) for p in ps if not (p.get("projected_units") or p.get("projected_unit"))]}
+        rows.append(record)
+    return rows
 
 
 def projected_routes_with_handoff(ledger, roster):
@@ -733,6 +830,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
     import os
     scouting_path = Path(os.environ.get("BLENDER_EVIDENCE_CACHE", ".blender-evidence-cache")) / "g2-scouting-ledger.json"
     live_capture = capture["date"] >= datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+    document = {}
     if live_capture:
         url = "https://benhavinsports.github.io/Goals/data/player-ledger.json"
         with open_public(Request(url, headers={"Accept": "application/json"}), timeout=60) as stream:
@@ -814,6 +912,7 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
     g2_coverage["moneypuck_goal_events"] = collect_and_join(capture, research_roster, utc_now)
     capture["observed_at"] = utc_now()
     ledger, roster = build_ledger(capture, evidence, mode)
+    restored_lineup_receipts = restore_current_lineup_observations(document, ledger, roster) if live_capture and mode == "projected" else []
     if dna_context:
         ledger["g0_evidence_as_of"] = g0_evidence_as_of
     ledger["permanent_player_profiles"] = permanent_profiles
@@ -953,6 +1052,8 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
         "annotated_goal_count": sum(1 for g in ledger["historicalOfficialPbpEvents"] if g.get("annotation_source")),
         "recap_errors": capture.get("recap_errors", []),
         "projected_lineup_errors": capture.get("projected_lineup_errors", []),
+        "lineup_source_receipts": lineup_source_receipts(ledger["games"], roster),
+        "restored_ledger_lineup_receipts": restored_lineup_receipts,
         "sourced_game_lineups": sum(not g.get("schedule_only") for g in ledger["games"]),
         "collection_errors": capture["collection_errors"],
         "source_limitations": capture["missing_from_source"],
