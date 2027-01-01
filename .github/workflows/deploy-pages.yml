@@ -258,11 +258,33 @@ jobs:
                              'source_workflow_run_id': os.environ['SOURCE_RUN'],
                              'trigger_event': os.environ['SOURCE_TRIGGER'],
                              'games_covered': len(g0 & g1), 'games_scheduled': len(expected),
-                             'ledger_evidence_handoff': result.get('ledger_evidence_handoff')}
+                             'ledger_evidence_handoff': result.get('ledger_evidence_handoff'),
+                             'lineup_source_receipts': result['official_input_capture'].get('lineup_source_receipts', []),
+                             'restored_ledger_lineup_receipts': result['official_input_capture'].get('restored_ledger_lineup_receipts', []),
+                             'projected_lineup_errors': result['official_input_capture'].get('projected_lineup_errors', []),
+                             'frozen_game_ids': result['official_input_capture'].get('frozen_game_ids', [])}
                   if target.exists():
                       issued_card = json.loads(target.read_text())
                       if issued_card.get('verified') and issued_card.get('core'):
                           summary['issued_card_run_id'] = issued_card['run_id']
+                          current_receipts = {str(r['game_id']):r for r in summary['lineup_source_receipts']}
+                          confirmations = []
+                          for leg in issued_card['core']:
+                              gid = str(leg['game_id'])
+                              r = current_receipts.get(gid)
+                              if not r:
+                                  confirmations.append({'game_id':gid,'player_id':str(leg['player_id']), 'status':'FROZEN_OR_NO_NEW_RECEIPT'})
+                                  continue
+                              side = 'away' if r.get('home_team') == leg.get('team') else 'home' if r.get('away_team') == leg.get('team') else None
+                              if not side: continue
+                              goalie = r.get(side + '_goalie')
+                              status = str(r.get(side + '_goalie_status') or '').upper()
+                              if any(x.get('status') == 'CONFIRMED' and str(x.get('id')) == str(goalie) for x in (r.get(side + '_goalie_sources') or [])):
+                                  status = 'CONFIRMED'
+                              confirmations.append({'game_id':gid,'player_id':str(leg['player_id']),'issued_goalie':str(leg.get('goalie')), 'fresh_goalie':str(goalie),
+                                  'source':r.get('source'),'published_at':r.get('published_at'),
+                                  'status':('CONFIRMED_GOALIE_CHANGED' if str(goalie)!=str(leg.get('goalie')) else 'SAME_CONFIRMED_GOALIE') if status=='CONFIRMED' else 'PROJECTED_UNCONFIRMED'})
+                          summary['issued_goalie_confirmation_audit'] = confirmations
                   elif valid:
                       summary['issued_card_run_id'] = result['run_id']
                   prior = json.loads(progress.read_text()) if progress.exists() else {}
@@ -356,6 +378,10 @@ jobs:
           latest = entries[max(entries)] if entries else {}
           (out/'unrestricted-core.json').write_text(json.dumps(latest, indent=2)+'\n')
           (out/'unrestricted-history.json').write_text(json.dumps([display(r) for r in cards], indent=2)+'\n')
+          progress_rows = [json.loads(p.read_text()) for p in sorted(Path('unrestricted/progress').glob('????-??-??.json'))]
+          if progress_rows:
+              latest_progress = max(progress_rows, key=lambda r: (r.get('date',''),r.get('as_of','')))
+              (out/'unrestricted-execution-status.json').write_text(json.dumps(latest_progress, indent=2)+'\n')
           PY
           python -m unrestricted.grade_issued
           python -m unrestricted.prospective
