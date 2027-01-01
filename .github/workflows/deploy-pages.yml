@@ -401,7 +401,7 @@ jobs:
               r = json.loads(p.read_text())
               if r.get('engine') == 'unrestricted-g0-g10' and r.get('verified') and r.get('core'):
                   archived.append(r)
-          all_history = {(r['date'],r['run_id']):display(r) for r in [*archived, *cards] if r.get('run_id')}
+          all_history = {(r['date'],r.get('run_id') or 'legacy-issued-card'):display(r) for r in [*archived, *cards]}
           (out/'unrestricted-history.json').write_text(json.dumps(list(all_history.values()), indent=2)+'\n')
           progress_rows = [json.loads(p.read_text()) for p in sorted(Path('unrestricted/progress').glob('????-??-??.json'))]
           if progress_rows:

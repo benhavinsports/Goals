@@ -35,7 +35,7 @@ class OffDayTests(TestCase):
         result = off_day(self.capture, self.day, {})
         previous = Path.cwd()
         with TemporaryDirectory() as temp, patch.dict(os.environ, GITHUB_OUTPUT='outputs',
-                SOURCE_COMMIT='test', SOURCE_RUN='1', SOURCE_TRIGGER='schedule'):
+                SOURCE_COMMIT='test', SOURCE_RUN='1', SOURCE_TRIGGER='schedule', SOURCE_ARTIFACT_RECEIPT='{}'):
             try:
                 os.chdir(temp)
                 with patch("unrestricted.run_from_nhl.collect", return_value=self.capture), \
