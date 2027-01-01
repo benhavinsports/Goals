@@ -588,10 +588,10 @@ def restore_ledger_units(ledger, roster):
 
 def restore_current_lineup_observations(document, ledger, roster):
     """Fill only missing current units from an exact dated Ledger lineup receipt."""
-    from unrestricted.nhl_projected_lineups import ROTOWIRE, ROTOWIRE_ADV
+    from unrestricted.nhl_projected_lineups import ROTOWIRE, ROTOWIRE_ADV, ROTOWIRE_TOMORROW
     cutoff = instant(ledger["as_of"])
     games = {str(g["game_id"]):g for g in ledger["games"]}
-    allowed = {ROTOWIRE, ROTOWIRE_ADV}
+    allowed = {ROTOWIRE, ROTOWIRE_ADV, ROTOWIRE_TOMORROW}
     units_allowed = {*[f"EV:F{i}" for i in range(1,5)], *[f"EV:D{i}" for i in range(1,4)],
                      "PP:PP1", "PP:PP2", "PK:PK1", "PK:PK2"}
     receipts = []
@@ -648,7 +648,7 @@ def lineup_source_receipts(games, roster):
     rows = []
     for g in games:
         gid = str(g["game_id"])
-        record = {k:g.get(k) for k in ("game_id","start_utc","source","published_at","home_team","away_team","home_goalie","away_goalie","home_goalie_status","away_goalie_status","home_goalie_sources","away_goalie_sources")}
+        record = {k:g.get(k) for k in ("game_id","start_utc","source","published_at","home_team","away_team","home_goalie","away_goalie","home_goalie_status","away_goalie_status","home_goalie_sources","away_goalie_sources","secondary_lineup_receipts")}
         record["teams"] = {}
         for side in ("home", "away"):
             team = g.get(side+"_team")
@@ -660,7 +660,8 @@ def lineup_source_receipts(games, roster):
                     units.setdefault(unit,[]).append({
                         "player_id":str(p["player_id"]),
                         "source":p.get("unit_source_by_unit",{}).get(unit) or p.get("unit_source"),
-                        "published_at":p.get("unit_published_at_by_unit",{}).get(unit) or p.get("unit_published_at")})
+                        "published_at":p.get("unit_published_at_by_unit",{}).get(unit) or p.get("unit_published_at"),
+                        **({"secondary_receipt":p["unit_secondary_receipts"][unit]} if unit in p.get("unit_secondary_receipts",{}) else {})})
             counts = {u:len({m["player_id"] for m in units[u]}) for u in expected}
             record["teams"][team] = {"units":units,"unit_counts":counts,
                 "incomplete_units":[u for u,n in expected.items() if counts[u]!=n],
@@ -912,7 +913,14 @@ def execute(capture, evidence, mode, input_snapshot_dir=None, *, goal_scorer_dna
     g2_coverage["moneypuck_goal_events"] = collect_and_join(capture, research_roster, utc_now)
     capture["observed_at"] = utc_now()
     ledger, roster = build_ledger(capture, evidence, mode)
-    restored_lineup_receipts = restore_current_lineup_observations(document, ledger, roster) if live_capture and mode == "projected" else []
+    restored_lineup_receipts = []
+    if live_capture and mode == "projected":
+        if __package__:
+            from .secondary_lineups import merge_after_primary_ledger
+        else:
+            from secondary_lineups import merge_after_primary_ledger
+        restored_lineup_receipts = merge_after_primary_ledger(
+            ledger, roster, lambda: restore_current_lineup_observations(document, ledger, roster))
     if dna_context:
         ledger["g0_evidence_as_of"] = g0_evidence_as_of
     ledger["permanent_player_profiles"] = permanent_profiles
@@ -1132,7 +1140,11 @@ def main():
             capture["projected_lineup_source"]="ORIGINAL_FROZEN_OFFICIAL_SOURCE_SNAPSHOT"
             capture["observed_at"]=utc_now()
         elif args.mode == "projected" and not args.evidence:
-            games, roster, issues = projected_games(capture, whole_slate=False)
+            if __package__:
+                from .secondary_lineups import fetch_secondary
+            else:
+                from secondary_lineups import fetch_secondary
+            games, roster, issues = projected_games(capture, whole_slate=False, fetch_supplement=fetch_secondary)
             observed = utc_now()
             capture, games, roster = restrict_to_future_games(capture, games, roster, observed)
             capture["projected_lineup_errors"] = issues

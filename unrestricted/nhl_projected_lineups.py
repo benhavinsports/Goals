@@ -14,6 +14,7 @@ except ImportError:
 
 ROTOWIRE = "https://www.rotowire.com/hockey/nhl-lineups.php"
 ROTOWIRE_ADV = "https://www.rotowire.com/daily/nhl/nhl_adv_lineups.php"
+ROTOWIRE_TOMORROW = ROTOWIRE + "?date=tomorrow"
 
 
 def norm(value):
@@ -374,19 +375,29 @@ def _game_lines(lines, game):
     return lines[start + 2:end]
 
 
-def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_json, observed_at=utc_now, *, whole_slate=False):
+def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_json, observed_at=utc_now, *, whole_slate=False, fetch_supplement=None):
     """Build projected NHL player pools from RotoWire; NHL feeds supply identity only."""
     slate_day = capture["date"]
     now = datetime.fromisoformat(observed_at().replace("Z", "+00:00"))
     issues = []
     games = []
     roster = []
+    primary_url = ROTOWIRE
     try:
-        html = fetch_html(ROTOWIRE)
+        html = fetch_html(primary_url)
         lines = _rotowire_blocks(html, slate_day)
         observed = observed_at()
     except Exception as exc:
-        return [], [], [{"source": ROTOWIRE, "reason": str(exc)}]
+        # The site's day rollover can lag Eastern midnight. Read only the
+        # RotoWire alternate day page when its own heading matches the slate.
+        if fetch_supplement is None or str(exc)!=f"RotoWire lineup page is not dated {slate_day}":
+            return [], [], [{"source": primary_url, "reason": str(exc)}]
+        try:
+            primary_url = ROTOWIRE_TOMORROW
+            lines = _rotowire_blocks(fetch_html(primary_url), slate_day)
+            observed = observed_at()
+        except Exception as second:
+            return [], [], [{"source": ROTOWIRE, "reason": str(exc)}, {"source": primary_url, "reason": str(second)}]
 
     advanced_assignments = {team: [] for team in SLUGS}
     advanced_injuries = {team: {} for team in SLUGS}
@@ -477,7 +488,7 @@ def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_js
                         if status in ROSTER_UNAVAILABLE or prior not in ROSTER_UNAVAILABLE:
                             injuries_by_id[player_id] = status
                         injury_sources_by_id.setdefault(player_id, []).append(
-                            ROTOWIRE_ADV if injury_name in advanced_injuries.get(team, {}) else ROTOWIRE
+                            ROTOWIRE_ADV if injury_name in advanced_injuries.get(team, {}) else primary_url
                         )
                     else:
                         issues.append({
@@ -502,7 +513,7 @@ def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_js
                     unit = assignment["unit"]
                     units_by_id.setdefault(player_id, [])
                     units_by_id[player_id].append(unit)
-                    unit_sources_by_id.setdefault(player_id, {})[unit] = ROTOWIRE
+                    unit_sources_by_id.setdefault(player_id, {})[unit] = primary_url
                     unit_times_by_id.setdefault(player_id, {})[unit] = observed
 
                 for assignment in advanced_assignments.get(team, []):
@@ -543,7 +554,7 @@ def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_js
                             "shoots": player.get("shootsCatches"),
                             "mode": "projected",
                             "confirmed": False,
-                            "source": ROTOWIRE,
+                            "source": primary_url,
                             "published_at": observed,
                             "identity_source": roster_urls[team],
                             "identity_published_at": observed,
@@ -554,12 +565,36 @@ def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_js
                             "unit_source_by_unit": unit_sources,
                             "unit_published_at_by_unit": unit_times,
                             "availability": "QUESTIONABLE" if injury_status == "DTD" else "UNVERIFIED",
-                            "availability_source": (injury_sources_by_id.get(player_id) or [ROTOWIRE])[0]
+                            "availability_source": (injury_sources_by_id.get(player_id) or [primary_url])[0]
                                 if injury_status else None,
                             "availability_published_at": observed if injury_status else None,
                         })
                 if not rows:
                     raise ValueError(f"RotoWire/official roster join produced no eligible skaters for {team}")
+                team_skater_rows[team] = rows
+
+            secondary_receipts = []
+            if fetch_supplement is not None and any(
+                    len({p["player_id"] for p in rs if u in p["projected_units"]}) != n
+                    for rs in team_skater_rows.values()
+                    for u,n in {**{f"EV:F{i}":3 for i in range(1,5)},**{f"EV:D{i}":2 for i in range(1,4)}}.items()):
+                try:
+                    from .secondary_lineups import secondary_url, parse_secondary, fill_missing_units
+                except ImportError:
+                    from secondary_lineups import secondary_url, parse_secondary, fill_missing_units
+                secondary_source = secondary_url(game)
+                try:
+                    supplied = parse_secondary(fetch_supplement(secondary_source), game, observed_at())
+                    for team, rows in team_skater_rows.items():
+                        additions, held = fill_missing_units(rows, supplied[team])
+                        secondary_receipts.append({"team":team,**supplied[team],
+                                                  "assignments": additions,"conflicts":held})
+                        for h in held:
+                            issues.append({"game_id":gid,"team":team,"source":secondary_source,**h})
+                except Exception as exc:
+                    issues.append({"game_id":gid,"source":secondary_source,"reason":str(exc)})
+
+            for team, rows in team_skater_rows.items():
                 for number in range(1, 5):
                     unit = f"EV:F{number}"
                     members = sorted({p["player_id"] for p in rows if unit in p["projected_units"]})
@@ -567,7 +602,6 @@ def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_js
                         issues.append({"game_id": gid, "team": team, "unit": unit,
                                        "source": ROTOWIRE_ADV, "observed_player_ids": members,
                                        "reason": "Projected forward line does not contain three unique skaters"})
-                team_skater_rows[team] = rows
 
             row = {
                 "game_id": gid,
@@ -583,13 +617,14 @@ def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_js
                 "home_goalie_status": team_data[home]["goalie_status"],
                 "mode": "projected",
                 "confirmed": False,
-                "source": ROTOWIRE,
+                "source": primary_url,
                 "published_at": observed,
-                "lineup_source": ROTOWIRE,
+                "lineup_source": primary_url,
+                "secondary_lineup_receipts": secondary_receipts,
             }
             games.append(row)
             roster.extend(team_skater_rows[away])
             roster.extend(team_skater_rows[home])
         except Exception as exc:
-            issues.append({"game_id": gid, "source": ROTOWIRE, "reason": str(exc)})
+            issues.append({"game_id": gid, "source": primary_url, "reason": str(exc)})
     return games, roster, issues
