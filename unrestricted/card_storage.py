@@ -169,6 +169,7 @@ def reviewed_pregame_roster_revision(prior, result, *, issued):
         if len({str(d["game_id"]) for d in decisions})!=len(decisions):return None
         decision_map={str(d["game_id"]):d for d in decisions}
         lineups={str(r["game_id"]):r for r in capture["lineup_source_receipts"]}
+        old_lineups={str(r["game_id"]):r for r in prior.get("official_input_capture",{}).get("lineup_source_receipts",[])}
         evaluated={ident(p):p for p in result["evaluated"]}
         core=deepcopy(oldcore); changes=[]
         for idx,old in enumerate(oldcore):
@@ -189,9 +190,32 @@ def reviewed_pregame_roster_revision(prior, result, *, issued):
             if any(len(set(t["dressed_skater_ids"]))!=18 or len(set(t["dressed_goalie_ids"]))!=2 for t in teams.values()):return None
             old_team=str(old["team"])
             if old_team not in teams:return None
-            # A final complete roster excludes the previously projected player.
+            # A complete official roster excludes a scratched leg. A newly
+            # confirmed starter can also invalidate an existing G0 matchup.
             scratched=pid not in set(map(str,teams[old_team]["dressed_skater_ids"]))
-            if not scratched:continue
+            goalie_changes=[]
+            old_lineup=old_lineups.get(gid,{})
+            for side in ("away","home"):
+                target_team=lineup.get(side+"_team")
+                if target_team not in teams:continue
+                previous=old_lineup.get(side+"_goalie")
+                if previous is None and target_team!=old_team:previous=old.get("goalie")
+                fresh=lineup.get(side+"_goalie")
+                if not previous or not fresh or str(previous)==str(fresh):continue
+                q=(lineup.get("goalie_confirmation_receipts") or {}).get(target_team,{})
+                if (str(q.get("game_id"))!=gid or q.get("date")!=result["date"]
+                    or q.get("team")!=target_team or str(q.get("goalie_id"))!=str(fresh)
+                    or q.get("status")!="CONFIRMED" or lineup.get(side+"_goalie_status")!="CONFIRMED"
+                    or q.get("source") not in ("https://www.rotowire.com/hockey/nhl-lineups.php",
+                                               "https://www.rotowire.com/hockey/nhl-lineups.php?date=tomorrow")
+                    or not re.fullmatch(r"[0-9a-f]{64}",q.get("source_sha256",""))
+                    or str(fresh) not in set(map(str,teams[target_team]["dressed_goalie_ids"]))):
+                    continue
+                if not instant(prior["as_of"])<instant(q["observed_at"])<=instant(result["as_of"]):continue
+                if instant(q["observed_at"])>=instant(freshgames[gid]):continue
+                goalie_changes.append({"team":target_team,"issued_goalie_id":str(previous),
+                                       "confirmed_goalie_id":str(fresh),"confirmation":deepcopy(q)})
+            if not scratched and not goalie_changes:continue
             if issued>=instant(freshgames[gid]):return None
             # Do not silently replace a second scratched leg after its game starts.
             if gid not in g0 or gid not in g1 or gid not in decision_map:return None
@@ -200,15 +224,20 @@ def reviewed_pregame_roster_revision(prior, result, *, issued):
             decision=decision_map[gid]
             if len(decision.get("leaders",[]))!=1:return None
             new_id=str(decision["leaders"][0]); new=evaluated.get((gid,new_id))
-            if not new or (gid,new_id) not in g8 or new_id==pid:return None
+            if not new or (gid,new_id) not in g8 or (scratched and new_id==pid):return None
             team=str(new["team"])
             if team not in teams or new_id not in teams[team]["dressed_skater_ids"]:return None
             if set(map(str,g1[gid]["eligible_player_ids"]))!=set(map(str,teams[team]["dressed_skater_ids"])):return None
             if g1[gid]["team"]!=team or not new.get("pool_complete"):return None
             if str(g0[gid]["target_goalie"])!=str(new["goalie"]):return None
+            if goalie_changes:
+                opposing_side="home" if lineup["away_team"]==team else "away"
+                if str(lineup.get(opposing_side+"_goalie"))!=str(new["goalie"]):return None
             core[idx]=deepcopy(new)
             changes.append({"game_id":gid,"original_player_id":pid,"replacement_player_id":new_id,
-                            "reason":"issued player absent from complete official pregame playing roster",
+                            "reason":("issued player absent from complete official pregame playing roster" if scratched else
+                                      "confirmed starter changed; exact native G0–G9 re-evaluated"),
+                            "confirmed_goalie_changes":goalie_changes,
                             "official_roster":{k:deepcopy(v) for k,v in receipt.items() if k!="source_payload_base64"},"native_g9_matchup_decision":deepcopy(decision)})
         if not changes:return None
         if len({ident(p)[1] for p in core})!=len(core):return None
@@ -218,6 +247,13 @@ def reviewed_pregame_roster_revision(prior, result, *, issued):
     revision.pop("grade",None)
     revision.pop("full_result",None)
     revision["core"]=core
+    # Keep the newest receipts for the corrected games and prior receipts
+    # for frozen/unaffected games. A subsequent refresh compares against
+    # the revised card, not the original starter.
+    affected={x["game_id"] for x in changes}
+    original_capture=deepcopy(prior.get("official_input_capture") or {})
+    original_capture["lineup_source_receipts"]=[deepcopy(r) for r in original_capture.get("lineup_source_receipts", []) if str(r.get("game_id")) not in affected]+[deepcopy(r) for r in capture["lineup_source_receipts"] if str(r.get("game_id")) in affected]
+    revision["official_input_capture"]=original_capture
     # The previous card's full trace remains exact in card-history. This
     # composite card explicitly records only the new per-game native result
     # and does not pretend a second whole slate was run after a puck dropped.
@@ -231,8 +267,8 @@ def reviewed_pregame_roster_revision(prior, result, *, issued):
                     certified=True,pregame=True,revision_scope="affected games before puck; prior legs preserved",
                     source_commit=result.get("source_commit"),source_workflow_run_id=result.get("source_workflow_run_id"),
                     native_artifact_receipt=result["native_artifact_receipt"])
-    revision["card_revision"]={"reason":"Official pregame playing-roster correction",
-        "prior_run_id":prior["run_id"],"prior_as_of":prior["as_of"],"selection_changed":True,
+    revision["card_revision"]={"reason":"Official pregame roster or confirmed-goalie correction",
+        "prior_run_id":prior["run_id"],"prior_as_of":prior["as_of"],"selection_changed":any(x["original_player_id"]!=x["replacement_player_id"] for x in changes),
         "native_run_id":rev_source,"native_input_sha256":result["input_sha256"],
         "prior_input_sha256":prior.get("input_sha256"),"revision_assembly_sha256":fingerprint,
         "gate_changing_evidence":changes,"preserved_legs":[list(ident(p)) for p in oldcore if ident(p)[0] not in affected],

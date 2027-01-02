@@ -327,7 +327,7 @@ jobs:
                           }
                           save_card(target, result)
                           saved = True
-              # A late scratch can require a per-game correction after another
+              # A late scratch or confirmed goalie change can require a per-game correction after another
               # matchup has started. Native G9 already resolves each game; the
               # publisher preserves every unaffected original leg.
               if target.exists() and not saved:
