@@ -648,7 +648,7 @@ def lineup_source_receipts(games, roster):
     rows = []
     for g in games:
         gid = str(g["game_id"])
-        record = {k:g.get(k) for k in ("game_id","start_utc","source","published_at","home_team","away_team","home_goalie","away_goalie","home_goalie_status","away_goalie_status","home_goalie_sources","away_goalie_sources","secondary_lineup_receipts","official_playing_roster_receipt")}
+        record = {k:g.get(k) for k in ("game_id","start_utc","source","published_at","home_team","away_team","home_goalie","away_goalie","home_goalie_status","away_goalie_status","home_goalie_sources","away_goalie_sources","secondary_lineup_receipts","official_playing_roster_receipt","goalie_confirmation_receipts")}
         record["teams"] = {}
         for side in ("home", "away"):
             team = g.get(side+"_team")

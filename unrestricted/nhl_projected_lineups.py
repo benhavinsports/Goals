@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from urllib.request import Request
 import re
 import unicodedata
+import hashlib
 
 try:
     from .nhl_official_inputs import NHL, official_json, utc_now, open_public
@@ -394,7 +395,8 @@ def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_js
             return [], [], [{"source": primary_url, "reason": str(exc)}]
         try:
             primary_url = ROTOWIRE_TOMORROW
-            lines = _rotowire_blocks(fetch_html(primary_url), slate_day)
+            html = fetch_html(primary_url)
+            lines = _rotowire_blocks(html, slate_day)
             observed = observed_at()
         except Exception as second:
             return [], [], [{"source": ROTOWIRE, "reason": str(exc)}, {"source": primary_url, "reason": str(second)}]
@@ -637,6 +639,13 @@ def projected_games(capture, fetch_html=fetch_rotowire, fetch_roster=official_js
                 "published_at": observed,
                 "lineup_source": primary_url,
                 "secondary_lineup_receipts": secondary_receipts,
+                "goalie_confirmation_receipts": {
+                    team: {"game_id": gid, "date": slate_day, "team": team,
+                           "goalie_id": goalie_ids[team], "goalie_name": team_data[team]["goalie_name"],
+                           "status": team_data[team]["goalie_status"], "source": primary_url,
+                           "observed_at": observed, "source_sha256": hashlib.sha256(html.encode("utf-8")).hexdigest()}
+                    for team in (away, home)
+                },
                 **({"official_playing_roster_receipt": dressed_receipt} if dressed_receipt else {}),
             }
             games.append(row)

@@ -68,3 +68,42 @@ class ScratchRevision(unittest.TestCase):
         self.receipt["observed_at"]="2027-01-01T22:46:22Z"
         self.native["gate_trace"]["G1"]["records"][0]["eligible_player_ids"].pop()
         self.assertIsNone(reviewed_pregame_roster_revision(self.card,self.native,issued=self.issued))
+
+class ConfirmedGoalieRevision(ScratchRevision):
+    def setUp(self):
+        super().setUp()
+        # The earlier leg is dressed; only target starter changes.
+        self.card["core"][0].update(player_id="201",goalie="119")
+        self.card["official_input_capture"]={"lineup_source_receipts":[{"game_id":self.gid,"home_team":"PIT","away_team":"MIN","home_goalie":"219","away_goalie":"119"}]}
+        self.lineup=self.native["official_input_capture"]["lineup_source_receipts"][0]
+        self.q={"game_id":self.gid,"date":self.slate_date,"team":"MIN","goalie_id":"118","goalie_name":"Confirmed Goalie","status":"CONFIRMED",
+                "source":"https://www.rotowire.com/hockey/nhl-lineups.php","source_sha256":hashlib.sha256(b"dated RotoWire source").hexdigest(),"observed_at":"2027-01-01T22:46:22Z"}
+        self.lineup.update(away_goalie="118",home_goalie="219",away_goalie_status="CONFIRMED",goalie_confirmation_receipts={"MIN":self.q})
+    def test_goalie_changes_with_player_still_dressed(self):
+        prior=deepcopy(self.card)
+        r=reviewed_pregame_roster_revision(self.card,self.native,issued=self.issued)
+        self.assertEqual([p["player_id"] for p in r["core"]],["200","888"])
+        self.assertEqual(r["card_revision"]["gate_changing_evidence"][0]["confirmed_goalie_changes"][0]["confirmed_goalie_id"],"118")
+        self.assertEqual(r["official_input_capture"]["lineup_source_receipts"][0]["away_goalie"],"118")
+        self.assertEqual(self.card,prior)
+    def test_same_player_can_reconfirm_route(self):
+        self.card["core"][0]["player_id"]="200"
+        r=reviewed_pregame_roster_revision(self.card,self.native,issued=self.issued)
+        self.assertIsNotNone(r)
+        self.assertFalse(r["card_revision"]["selection_changed"])
+        self.assertEqual(r["core"][0]["goalie"],"118")
+    def test_unconfirmed_or_missing_dressed_goalie_cannot_revise(self):
+        self.q["status"]="EXPECTED"
+        self.assertIsNone(reviewed_pregame_roster_revision(self.card,self.native,issued=self.issued))
+        self.q["status"]="CONFIRMED"
+        self.receipt["teams"]["MIN"]["dressed_goalie_ids"]=["117","119"]
+        self.assertIsNone(reviewed_pregame_roster_revision(self.card,self.native,issued=self.issued))
+    def test_goalie_receipt_wrong_date_stale_or_missing_hash_rejected(self):
+        for key,value in [("date","2027-01-02"),("observed_at","2027-01-01T17:00:00Z"),("source_sha256","bad")]:
+            saved=self.q[key];self.q[key]=value
+            self.assertIsNone(reviewed_pregame_roster_revision(self.card,self.native,issued=self.issued))
+            self.q[key]=saved
+    def test_already_revised_goalie_does_not_trigger_again(self):
+        self.card["core"][0]["goalie"]="118"
+        self.card["official_input_capture"]["lineup_source_receipts"][0]["away_goalie"]="118"
+        self.assertIsNone(reviewed_pregame_roster_revision(self.card,self.native,issued=self.issued))
